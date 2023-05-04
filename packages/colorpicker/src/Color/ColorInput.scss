@@ -6,7 +6,7 @@
     --cmds-interface-colorpicker-input-padding: px(16);
 }
 
-.cmds-colorpicker__color-input {
+.cmds-colorpicker__color-input-text {
     appearance: none;
     background: #fff;
     border: 0;
@@ -21,7 +21,7 @@
 
 }
 
-.cmds-colorpicker__color-input:focus {
+.cmds-colorpicker__color-input-text:focus {
     box-shadow: inset 0 0 0 1px #509cf6, 0 0 0 2px #fff, 0 0 0 4px #63b1f9;
     outline: 0;
 }

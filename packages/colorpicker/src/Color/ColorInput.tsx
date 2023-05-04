@@ -1,5 +1,4 @@
 import React, {useRef} from 'react';
-import classNames from 'classnames';
 import './ColorInput.scss';
 
 interface ColorInputProps {
@@ -9,8 +8,7 @@ interface ColorInputProps {
     onChange: (colorString: string) => void;
 }
 
-// this will just be an input that has a hex code, not necessarily the output swatch
-const ColorInput = ({className, color, id, onChange}: ColorInputProps) => {
+const ColorInput = ({color, id, onChange}: ColorInputProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -32,7 +30,7 @@ const ColorInput = ({className, color, id, onChange}: ColorInputProps) => {
                 className="cmds-colorpicker__color-input-text"
                 type="text"
                 spellCheck={false}
-                maxLength={20}
+                maxLength={30}
                 onChange={onInputChange}
                 value={color}
                 ref={inputRef}
