@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {forwardRef} from 'react';
 import {ColorSwatch} from './ColorSwatch';
 import './SwatchInput.scss';
 
@@ -11,7 +11,7 @@ interface SwatchInputProps {
     id?: string;
 }
 
-const SwatchInput = ({color, onChange, onClick, onFocus, onSelect, id}: SwatchInputProps) => {
+const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onChange, onClick, onFocus, onSelect, id}: SwatchInputProps, ref) => {
 
     const onInputChange = (event: React.FormEvent<HTMLInputElement>) => {
         const {currentTarget} = event;
@@ -41,10 +41,11 @@ const SwatchInput = ({color, onChange, onClick, onFocus, onSelect, id}: SwatchIn
                 onChange={onInputChange}
                 value={color}
                 id={id}
+                ref={ref}
             />
 
         </div>
     )
-}
+});
 
 export {SwatchInput};

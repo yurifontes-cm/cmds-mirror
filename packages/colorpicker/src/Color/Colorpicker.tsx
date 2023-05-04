@@ -1,8 +1,10 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import classNames from 'classnames';
 import {ColorPopup} from './ColorPopup';
 import {ColorPanel} from './ColorPanel';
 import {SwatchInput} from './SwatchInput';
+import {ColorKeys} from './ColorKeys';
 import './Colorpicker.scss';
 
 interface ColorpickerProps {
@@ -50,15 +52,34 @@ interface ColorpickerProps {
 
 const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride, hueSliderOrientation = 'horizontal', isColorpickerControlledOpen, beforeMapSlot, afterMapSlot}: ColorpickerProps) => {
 
-    const [isColorpickerActive, setColorpickerActive] = useState(true);
+    const [isColorpickerActive, setColorpickerActive] = useState(false);
+
+    const inputRef = useRef<HTMLInputElement>(null);
 
     const onColorChange = (newColor: string) => {
+        if (!isColorpickerActive) {
+            setColorpickerActive(true);
+        }
         onChange(newColor);
     }
 
     const onActivate = () => {
         setColorpickerActive(true);
     }
+
+    const setPickerInactive = () => {
+        setColorpickerActive(false);
+    }
+
+    const onEscape = () => {
+
+        if (inputRef && inputRef.current) {
+            inputRef.current.focus();
+        }
+        setColorpickerActive(false);
+    }
+
+    const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isColorpickerActive;
 
     return (
         <div
@@ -77,11 +98,16 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
                 {label}
             </label>
             <div className="cmds-colorpicker__inner">
-                <SwatchInput id={id} color={color} onClick={onActivate} onFocus={onActivate} onChange={onColorChange} />
+                <SwatchInput ref={inputRef} id={id} color={color} onClick={onActivate} onChange={onColorChange} />
 
-                {isColorpickerActive ? <ColorPopup>
-                    <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={onColorChange} color={color} />
-                    </ColorPopup> : null}
+                {activeProperty
+                ? <ReactClickOutside
+                        id={`click-colorpicker-${id}`} callback={() => {
+                            setPickerInactive();
+                }}><ColorKeys keyMap={{Escape: onEscape}}>
+                    <ColorPopup><ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={onColorChange} color={color} /></ColorPopup>
+                    </ColorKeys>
+                    </ReactClickOutside> : null}
             </div>
         </div>
     )
