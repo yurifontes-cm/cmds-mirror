@@ -6,9 +6,9 @@ interface SwatchInputProps {
     color: string;
     onClick: () => void;
     onChange: (newColor: string) => void;
-    onFocus: () => void;
-    onSelect: () => void;
-    id: string;
+    onFocus?: () => void;
+    onSelect?: () => void;
+    id?: string;
 }
 
 const SwatchInput = ({color, onChange, onClick, onFocus, onSelect, id}: SwatchInputProps) => {
@@ -20,13 +20,19 @@ const SwatchInput = ({color, onChange, onClick, onFocus, onSelect, id}: SwatchIn
         onChange(value);
     }
 
-    return (
-        <div className="cmds-colorpicker__swatch-input">
+    const onSwatchClick = () => {
 
-            <ColorSwatch hasFocusRing={false} color={color} onClick={onClick} />
+        onClick();
+
+    }
+
+    return (
+        <div className="cmds-colorpicker-swatch-input">
+
+            <ColorSwatch hasFocusRing={false} color={color} onClick={onSwatchClick} />
 
             <input
-                className="cmds-colorpicker__swatch-input-text"
+                className="cmds-colorpicker-swatch-input__text"
                 onFocus={onFocus}
                 onSelect={onFocus}
                 type="text"

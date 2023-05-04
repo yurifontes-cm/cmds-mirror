@@ -3,6 +3,8 @@ import {ColorPanel} from '../src/Color/ColorPanel';
 import {ColorInput} from '../src/Color/ColorInput';
 import {ColorSwatch} from '../src/Color/ColorSwatch';
 import {SwatchInput} from '../src/Color/SwatchInput';
+import {Colorpicker} from '../src/Color/Colorpicker';
+import {ColorPopup} from '../src/Color/ColorPopup';
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
 import {rgbToHex} from '@cm-utils/rgb-to-hex';
 
@@ -116,7 +118,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     console.log('chosen color', color);
                 }}
             /> */}
-            <div>
+            {/* <div>
                 <h2>ColorInput</h2>
                 <ColorInput color={outputColor} onChange={setOutputColor} />
             </div>
@@ -131,11 +133,23 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
             <div>
                 <h2>ColorPanel</h2>
-                <div style={{position: 'absolute', left: '100px'}}><ColorPanel color={outputColor} onChange={setOutputColor} /></div>
+                <ColorPanel color={outputColor} onChange={setOutputColor} />
             </div>
 
             <div>
-                <h2>Colorpicker</h2>
+                <h2>ColorPopup</h2>
+
+                <ColorPopup><ColorPanel color={outputColor} onChange={setOutputColor} /></ColorPopup>
+            </div> */}
+
+            <div>
+
+                <Colorpicker
+                    label="Favorite color"
+                    hideLabel={!exampleState.label}
+                    id="example"
+                    color={outputColor}
+                    onChange={setOutputColor} />
             </div>
         </div>);
 }

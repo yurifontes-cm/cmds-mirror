@@ -9,6 +9,7 @@
 .cmds-colorpicker-swatch {
     border: 1px solid rgba(0, 0, 0, 0.4);
     border-radius: var(--cmds-interface-colorpicker-swatch-border-radius);
+    flex-shrink: 0;
     height: var(--cmds-interface-colorpicker-swatch-size);
     position: relative;
     width: var(--cmds-interface-colorpicker-swatch-size);
