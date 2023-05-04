@@ -6,7 +6,7 @@
     --cmds-interface-colorpicker-swatch-border-radius: px($cmds-colorpicker-inner-border-radius); // 3px
 }
 
-.cmds-colorpicker__swatch {
+.cmds-colorpicker-swatch {
     border: 1px solid rgba(0, 0, 0, 0.4);
     border-radius: var(--cmds-interface-colorpicker-swatch-border-radius);
     height: var(--cmds-interface-colorpicker-swatch-size);
@@ -14,7 +14,12 @@
     width: var(--cmds-interface-colorpicker-swatch-size);
 
     &:focus {
-        box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
         outline: 0;
+    }
+}
+
+.cmds-colorpicker-swatch.cmds-colorpicker-swatch--has-focus-ring {
+    &:focus {
+        box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
     }
 }

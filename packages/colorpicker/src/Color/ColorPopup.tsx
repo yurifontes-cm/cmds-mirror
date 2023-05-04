@@ -6,7 +6,7 @@ interface ColorPopupProps {
 }
 const ColorPopup = ({children}: ColorPopupProps) => {
     return (
-        <div className="cmds-colorpicker__popup">
+        <div className="cmds-colorpicker-popup">
             {children}
         </div>
     )

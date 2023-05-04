@@ -22,7 +22,8 @@ const SwatchInput = ({color, onChange, onClick, onFocus, onSelect, id}: SwatchIn
 
     return (
         <div className="cmds-colorpicker__swatch-input">
-            <ColorSwatch color={color} onClick={onClick} />
+
+            <ColorSwatch hasFocusRing={false} color={color} onClick={onClick} />
 
             <input
                 className="cmds-colorpicker__swatch-input-text"

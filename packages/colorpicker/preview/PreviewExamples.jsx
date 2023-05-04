@@ -128,12 +128,14 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 <h2>SwatchInput</h2>
                 <SwatchInput color={outputColor} onChange={setOutputColor} />
             </div>
-            <div>
-                <h2>Colorpicker</h2>
-            </div>
+
             <div>
                 <h2>ColorPanel</h2>
                 <div style={{position: 'absolute', left: '100px'}}><ColorPanel color={outputColor} onChange={setOutputColor} /></div>
+            </div>
+
+            <div>
+                <h2>Colorpicker</h2>
             </div>
         </div>);
 }

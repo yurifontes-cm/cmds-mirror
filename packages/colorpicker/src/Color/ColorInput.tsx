@@ -23,11 +23,11 @@ const ColorInput = ({color, id, onChange}: ColorInputProps) => {
     }
 
     return (
-        <div className="cmds-colorpicker__color-input">
+        <div className="cmds-colorpicker-color-input">
             <input
                 onFocus={onFocus}
                 onSelect={onFocus}
-                className="cmds-colorpicker__color-input-text"
+                className="cmds-colorpicker-color-input__text"
                 type="text"
                 spellCheck={false}
                 maxLength={30}

@@ -28,7 +28,7 @@ const ColorPanel = ({
 
   return (
     <ColorPopup>
-      <div className="cmds-colorpicker__panel">
+      <div className="cmds-colorpicker-panel">
         <SaturationMap hsva={hsva} onChange={updateHsva} />
         <HueSlider hue={hsva.h} onChange={updateHsva} />
       </div>

@@ -89,19 +89,19 @@ const ColorPicker = ({
 
     useEffect(() => {
 
-        const namedMatch = namedColorDictionary[color];
+        // const namedMatch = namedColorDictionary[color];
 
-        const newColor = parseToHsv(namedMatch || color);
+        // const newColor = parseToHsv(namedMatch || color);
 
-        const newColorValid = newColor.filter((colorValue) => colorValue >= 0);
+        // const newColorValid = newColor.filter((colorValue) => colorValue >= 0);
 
-        const isValidUpdate = newColorValid.length === 4;
+        // const isValidUpdate = newColorValid.length === 4;
 
-        if (isValidUpdate) {
-            setLastValidColor(newColor);
-        }
+        // if (isValidUpdate) {
+        //     setLastValidColor(newColor);
+        // }
 
-        setColorAsHSV(newColor);
+        // setColorAsHSV(newColor);
 
     }, [color]);
 
