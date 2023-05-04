@@ -4,11 +4,11 @@ import classNames from 'classnames';
 interface PointerProps {
   type: 'hue' | 'saturation';
   top?: number;
-  left: number;
+  left?: number;
   color: string;
 }
 
-const Pointer = ({color, left, top = 0.5, type}: PointerProps) => {
+const Pointer = ({color, left = 0.5, top = 0.5, type}: PointerProps) => {
 
   return (
     <span

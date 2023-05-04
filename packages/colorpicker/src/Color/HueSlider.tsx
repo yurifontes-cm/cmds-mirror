@@ -10,15 +10,22 @@ import {round} from '@cm-utils/round';
 interface HueSliderProps {
   hue: number;
   onChange: (newHue: { h: number }) => void;
+  orientation: 'horizontal' | 'vertical'
 }
 
-const HueSliderBase = ({hue, onChange}: HueSliderProps) => {
+const HueSliderBase = ({hue, onChange, orientation = 'horizontal'}: HueSliderProps) => {
+
+  const orientationProperty = orientation === 'horizontal' ? 'left' : 'top';
+
+  console.log(orientationProperty);
+
   const handleMove = (interaction: Interaction) => {
-    onChange({h: 360 * interaction.left});
+    console.log(interaction);
+    onChange({h: 360 * interaction[orientationProperty]});
   };
 
   const handleKey = (offset: Interaction) => {
-    onChange({h: clamp(hue + offset.left * 360, 0, 360)});
+    onChange({h: clamp(hue + offset[orientationProperty] * 360, 0, 360)});
   };
 
   return (
@@ -33,7 +40,8 @@ const HueSliderBase = ({hue, onChange}: HueSliderProps) => {
       >
         <Pointer
             type="hue"
-            left={hue / 360}
+            left={orientation === 'horizontal' ? hue / 360 : undefined}
+            top={orientation === 'vertical' ? hue / 360 : undefined}
             color={hsvaToHslString({h: hue, s: 100, v: 100, a: 1})}
         />
       </PickerInteractions>

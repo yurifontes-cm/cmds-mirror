@@ -30,6 +30,8 @@
     width: 100%;
 }
 
+
+
 .cmds-colorpicker__saturation-map {
   background-image: linear-gradient(to top, #000, rgba(0, 0, 0, 0)),
     linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
@@ -55,6 +57,18 @@
   cursor: ew-resize;
   height: var(--cmds-interface-colorpicker-hue-slider-height);
   position: relative;
+}
+
+.cmds-colorpicker-panel.cmds-colorpicker-panel--hue-orientation-vertical .cmds-colorpicker__hue-slider {
+  --cmds-interface-colorpicker-hue-slider-direction: to bottom;
+  bottom: 0;
+  cursor: ns-resize;
+  position: absolute;
+  top: 0;
+  width: 10px;
+  bottom: 0;
+  right: -20px;
+  height: 100%;
 }
   
 .cmds-colorpicker__pointer {

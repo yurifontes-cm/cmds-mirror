@@ -1,4 +1,5 @@
 import React from 'react';
+import classNames from 'classnames';
 import {HueSlider} from './HueSlider';
 import {SaturationMap} from './SaturationMap';
 
@@ -26,9 +27,13 @@ const ColorPanel = ({
   const [hsva, updateHsva] = useColorConversion(color, onChange);
 
   return (
-      <div className="cmds-colorpicker-panel">
+      <div
+          className={classNames({
+        'cmds-colorpicker-panel': true,
+        [`cmds-colorpicker-panel--hue-orientation-${hueSliderOrientation}`]: true,
+      })}>
         <SaturationMap hsva={hsva} onChange={updateHsva} />
-        <HueSlider hue={hsva.h} onChange={updateHsva} />
+        <HueSlider orientation={hueSliderOrientation} hue={hsva.h} onChange={updateHsva} />
       </div>
   );
 };
