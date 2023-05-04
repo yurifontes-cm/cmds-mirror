@@ -17,10 +17,7 @@ const HueSliderBase = ({hue, onChange, orientation = 'horizontal'}: HueSliderPro
 
   const orientationProperty = orientation === 'horizontal' ? 'left' : 'top';
 
-  console.log(orientationProperty);
-
   const handleMove = (interaction: Interaction) => {
-    console.log(interaction);
     onChange({h: 360 * interaction[orientationProperty]});
   };
 
