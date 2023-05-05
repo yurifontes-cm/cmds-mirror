@@ -29,8 +29,6 @@ const ColorPanel = ({
 
   const [hsva, updateHsva] = useColorConversion(parsedColor, onChange);
 
-  console.log('hsva: ', hsva);
-
   return (
       <div
           className={classNames({
