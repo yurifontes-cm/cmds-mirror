@@ -25,6 +25,8 @@ const ColorPanel = ({
   hueSliderOrientation = 'horizontal',
 }: ColorPanelProps) => {
 
+  // TODO: extract color parsing util since we use it here and in the main colorpicker
+  // the end result should be a hex value regardless of the input
   const parsedColor = namedColorDictionary[color] || color;
 
   const [hsva, updateHsva] = useColorConversion(parsedColor, onChange);

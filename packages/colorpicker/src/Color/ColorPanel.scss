@@ -7,7 +7,7 @@
   --cmds-interface-colorpicker-saturation-map-box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
 
   --cmds-interface-colorpicker-hue-slider-direction: to right;
-  --cmds-interface-colorpicker-hue-slider-height: 10px;
+  --cmds-interface-colorpicker-hue-slider-size: 10px;
   --cmds-interface-colorpicker-hue-slider-border-radius: 3px;
 
   --cmds-interface-colorpicker-pointer-size: 16px;
@@ -16,7 +16,8 @@
   --cmds-interface-colorpicker-pointer-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   --cmds-interface-colorpicker-pointer-z-index: 1;
 
-  --cmds-interface-colorpicker-saturation-map-hue-slider-gutter: 10px;
+  --cmds-interface-colorpicker-saturation-map-hue-slider-gutter: 12px;
+  
 }
 
 .cmds-colorpicker-panel {
@@ -28,6 +29,12 @@
     position: relative;
     user-select: none;
     width: 100%;
+}
+
+.cmds-colorpicker-panel.cmds-colorpicker-panel--hue-orientation-vertical {
+  display: grid;
+  grid-template-columns: 1fr var(--cmds-interface-colorpicker-hue-slider-size);
+  gap: var(--cmds-interface-colorpicker-saturation-map-hue-slider-gutter);
 }
 
 .cmds-colorpicker__saturation-map {
@@ -53,7 +60,7 @@
   );
   border-radius: var(--cmds-interface-colorpicker-hue-slider-border-radius);
   cursor: ew-resize;
-  height: var(--cmds-interface-colorpicker-hue-slider-height);
+  height: var(--cmds-interface-colorpicker-hue-slider-size);
   position: relative;
 }
 
@@ -63,9 +70,9 @@
   cursor: ns-resize;
   position: absolute;
   top: 0;
-  width: 10px;
+  width: var(--cmds-interface-colorpicker-hue-slider-size);
   bottom: 0;
-  right: -20px;
+  right: 0;
   height: 100%;
 }
   
