@@ -87,11 +87,16 @@
   border: var(--cmds-interface-colorpicker-pointer-border);
   border-radius: var(--cmds-interface-colorpicker-pointer-border-radius);
   box-shadow: var(--cmds-interface-colorpicker-pointer-box-shadow);
+  transition: transform 200ms ease-in-out;
 }
 
 /* Focus state for interactions such as keyboard */
 .cmds-colorpicker__interactions:focus .cmds-colorpicker__pointer {
   transform: translate(-50%, -50%) scale(1.1);
+}
+.cmds-colorpicker__interactions:focus-visible .cmds-colorpicker__pointer {
+  --cmds-interface-colorpicker-pointer-border: 2px solid transparent;
+  box-shadow: inset 0 0 0 1px #509cf6, 0 0 0 3px #63b1f9;
 }
 
 /* Allows for us to fill the inside of the pointer with the chosen colour */
