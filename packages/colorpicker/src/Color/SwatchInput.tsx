@@ -6,7 +6,7 @@ interface SwatchInputProps {
     color: string;
     onClick: () => void;
     onChange: (newColor: string) => void;
-    onBlur: () => {}
+    onBlur: () => void;
     onFocus?: () => void;
     onSelect?: () => void;
     id?: string;

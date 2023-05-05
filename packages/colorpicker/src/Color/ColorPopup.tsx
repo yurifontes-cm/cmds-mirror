@@ -4,7 +4,7 @@ import './ColorPopup.scss';
 
 interface ColorPopupProps {
     children: React.ReactNode;
-    onClose: () => void;
+    onClose: (triggerKey: string) => void;
 }
 const ColorPopup = ({children, onClose = () => {}}: ColorPopupProps) => {
 
@@ -21,7 +21,7 @@ const ColorPopup = ({children, onClose = () => {}}: ColorPopupProps) => {
         }
 
         if (key === 'Escape') {
-            onClose();
+            onClose('Escape');
             // TODO: focus the next element that tab would have
             return;
         }
@@ -35,7 +35,7 @@ const ColorPopup = ({children, onClose = () => {}}: ColorPopupProps) => {
         // Ensure shift doesn't close it
 
         if (isLastElement && key === 'Tab' && !event.shiftKey) {
-            onClose();
+            onClose('Tab');
             return;
         }
 

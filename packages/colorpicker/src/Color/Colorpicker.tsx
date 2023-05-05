@@ -120,12 +120,6 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
         onChange(lastValidColor);
     }
 
-    const onTab = (event: React.KeyboardEvent) => {
-        const element = document.activeElement;
-
-        console.log(element);
-        // check what is focused
-    }
 
     const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isColorpickerActive;
 
@@ -158,8 +152,12 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
                             setPickerInactive();
                 }}>
                     <ColorPopup
-                        onClose={() => {
+                        onClose={(triggerKey) => {
                         setColorpickerActive(false);
+                        validateAndApplyColor();
+                        if (triggerKey === 'Escape' && inputRef && inputRef.current) {
+                            inputRef.current.focus();
+                        }
                     }}>
                         <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={onColorChange} color={color} />
                     </ColorPopup>
