@@ -75,6 +75,13 @@ const BeforeSlotDemo = ({onClick}) => {
     )
 }
 
+const AfterSlotDemo = () => {
+    return (
+        <div>
+            Hello friends!
+        </div>
+    )
+}
 
 const controlSetup = {
     controls,
@@ -114,7 +121,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 color={outputColor}
                 isColorpickerControlledOpen={exampleState.isManual ? true : undefined}
                 hueSliderOrientation={hasVerticalSlider ? 'vertical' : 'horizontal'}
-                beforeMapSlot={<BeforeSlotDemo onClick={updateColorWithRGB} />}
+                beforeMapSlot={exampleState.hasBeforeSlot ? <BeforeSlotDemo onClick={updateColorWithRGB} /> : undefined}
+                afterMapSlot={exampleState.hasAfterSlot ? <AfterSlotDemo /> : undefined}
                 onChange={setOutputColor} />
             </div>
             {/* <div>

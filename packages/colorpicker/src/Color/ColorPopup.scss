@@ -22,3 +22,7 @@
     width: var(--cmds-interface-colorpicker-popup-width);
     z-index: $cmds-colorpicker-zindex-layer;
 }
+
+.cmds-colorpicker-popup > * + * {
+    margin-top: 8px;
+}

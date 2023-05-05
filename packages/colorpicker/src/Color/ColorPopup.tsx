@@ -22,7 +22,6 @@ const ColorPopup = ({children, onClose = () => {}}: ColorPopupProps) => {
 
         if (key === 'Escape') {
             onClose('Escape');
-            // TODO: focus the next element that tab would have
             return;
         }
 
@@ -32,7 +31,7 @@ const ColorPopup = ({children, onClose = () => {}}: ColorPopupProps) => {
 
         const isLastElement = activeElement && activeElement.isSameNode(focusableElements.slice(-1)[0]);
 
-        // Ensure shift doesn't close it
+        // Ensure shift tab doesn't close it
 
         if (isLastElement && key === 'Tab' && !event.shiftKey) {
             onClose('Tab');

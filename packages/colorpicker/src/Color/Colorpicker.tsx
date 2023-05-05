@@ -79,7 +79,7 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
         onChange(newColor);
     }
 
-    const onActivate = () => {
+    const activatePicker = () => {
         setColorpickerActive(true);
     }
 
@@ -111,16 +111,6 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
 
     }
 
-    const onEscape = () => {
-
-        if (inputRef && inputRef.current) {
-            inputRef.current.focus();
-        }
-        setColorpickerActive(false);
-        onChange(lastValidColor);
-    }
-
-
     const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isColorpickerActive;
 
     return (
@@ -142,7 +132,7 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
             <div
                 className="cmds-colorpicker__inner">
                 <SwatchInput
-                    ref={inputRef} id={id} color={color} onClick={onActivate} onChange={onColorChange} onBlur={() => {
+                    ref={inputRef} id={id} color={color} onClick={activatePicker} onChange={onColorChange} onBlur={() => {
                     validateAndApplyColor();
                 }} />
 
@@ -159,7 +149,9 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
                             inputRef.current.focus();
                         }
                     }}>
+                        {beforeMapSlot}
                         <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={onColorChange} color={color} />
+                        {afterMapSlot}
                     </ColorPopup>
                     </ReactClickOutside> : null}
             </div>
