@@ -5,19 +5,19 @@ import './ColorSwatch.scss';
 interface ColorSwatchProps {
     color: string;
     onClick: (event: React.FormEvent<HTMLButtonElement>) => void;
-    hasFocusRing?: boolean;
+    isFocusable?: boolean;
     onKeyDown?: (event: React.KeyboardEvent) => void;
 }
 
-const ColorSwatch = ({color, onClick, hasFocusRing = true, onKeyDown}: ColorSwatchProps) => {
+const ColorSwatch = ({color, onClick, isFocusable = true, onKeyDown}: ColorSwatchProps) => {
 
     return (
         <button
             onKeyDown={onKeyDown}
             type="button" className={classNames({
             'cmds-colorpicker-swatch': true,
-            'cmds-colorpicker-swatch--has-focus-ring': hasFocusRing,
-        })} style={{background: color}} onClick={onClick}>
+            'cmds-colorpicker-swatch--has-focus-ring': isFocusable,
+        })} tabIndex={isFocusable ? undefined : -1} style={{background: color}} onClick={onClick}>
             <span className="cmds-g-visuallyhidden">Colour selected: {color}</span>
             <svg className="cmds-colorpicker__swatch-corner" focusable={false} width="9" height="9" xmlns="http://www.w3.org/2000/svg">
                 <path

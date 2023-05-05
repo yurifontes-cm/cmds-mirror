@@ -1,15 +1,58 @@
-import React from 'react';
+import React, {useEffect, forwardRef, useRef} from 'react';
+import {getFocusableElements} from './focusUtils';
 import './ColorPopup.scss';
 
 interface ColorPopupProps {
     children: React.ReactNode;
+    onClose: () => void;
 }
-const ColorPopup = ({children}: ColorPopupProps) => {
+const ColorPopup = ({children, onClose = () => {}}: ColorPopupProps) => {
+
+    const popupRef = useRef<HTMLDivElement>(null);
+
+    const keydownListener = (event: KeyboardEvent) => {
+
+        const {key} = event;
+
+        const popup = popupRef.current;
+
+        if (!popup) {
+            return;
+        }
+
+        if (key === 'Escape') {
+            onClose();
+            // TODO: focus the next element that tab would have
+            return;
+        }
+
+        const focusableElements = getFocusableElements(popupRef.current);
+
+        const {activeElement} = document;
+
+        const isLastElement = activeElement && activeElement.isSameNode(focusableElements.slice(-1)[0]);
+
+        // Ensure shift doesn't close it
+
+        if (isLastElement && key === 'Tab' && !event.shiftKey) {
+            onClose();
+            return;
+        }
+
+    }
+
+    useEffect(() => {
+        window.addEventListener('keydown', keydownListener);
+        return () => {
+          window.removeEventListener('keydown', keydownListener);
+        };
+      }, [keydownListener]);
+
     return (
-        <div className="cmds-colorpicker-popup">
+        <div className="cmds-colorpicker-popup" ref={popupRef}>
             {children}
         </div>
     )
-}
+};
 
 export {ColorPopup}

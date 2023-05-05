@@ -2,6 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import {HueSlider} from './HueSlider';
 import {SaturationMap} from './SaturationMap';
+import {namedColorDictionary} from '../namedColorDictionary';
 
 import './ColorPanel.scss';
 
@@ -24,7 +25,11 @@ const ColorPanel = ({
   hueSliderOrientation = 'horizontal',
 }: ColorPanelProps) => {
 
-  const [hsva, updateHsva] = useColorConversion(color, onChange);
+  const parsedColor = namedColorDictionary[color] || color;
+
+  const [hsva, updateHsva] = useColorConversion(parsedColor, onChange);
+
+  console.log('hsva: ', hsva);
 
   return (
       <div

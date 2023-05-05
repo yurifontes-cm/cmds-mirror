@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import {ColorPopup} from './ColorPopup';
 import {ColorPanel} from './ColorPanel';
 import {SwatchInput} from './SwatchInput';
-import {ColorKeys} from './ColorKeys';
+import {namedColorDictionary} from '../namedColorDictionary';
 import './Colorpicker.scss';
 
 interface ColorpickerProps {
@@ -54,6 +54,22 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
 
     const [isColorpickerActive, setColorpickerActive] = useState(false);
 
+    const [lastValidColor, setLastValidColor] = useState('#000000');
+
+    const isColorValid = (colorString: string) => {
+        return colorString.startsWith('#') && colorString.length === 7;
+    }
+
+    useEffect(() => {
+
+        const parsedColor = namedColorDictionary[color] || color;
+
+        if (isColorValid(parsedColor)) {
+            setLastValidColor(parsedColor);
+        }
+
+    }, [color]);
+
     const inputRef = useRef<HTMLInputElement>(null);
 
     const onColorChange = (newColor: string) => {
@@ -69,6 +85,30 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
 
     const setPickerInactive = () => {
         setColorpickerActive(false);
+
+        if (!isColorValid(color)) {
+            onChange(lastValidColor);
+        }
+    }
+
+    const validateAndApplyColor = () => {
+        const parsedNameMatch = namedColorDictionary[color] || color;
+
+        if (!parsedNameMatch.startsWith('#')) {
+            onChange(lastValidColor);
+            return;
+        }
+
+        // check for RGB
+        // do all checks
+
+        // if we're satisfied, we apply
+
+        // if we're not we apply last valid
+
+        onChange(parsedNameMatch);
+
+
     }
 
     const onEscape = () => {
@@ -77,6 +117,14 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
             inputRef.current.focus();
         }
         setColorpickerActive(false);
+        onChange(lastValidColor);
+    }
+
+    const onTab = (event: React.KeyboardEvent) => {
+        const element = document.activeElement;
+
+        console.log(element);
+        // check what is focused
     }
 
     const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isColorpickerActive;
@@ -97,16 +145,24 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
                 htmlFor={id}>
                 {label}
             </label>
-            <div className="cmds-colorpicker__inner">
-                <SwatchInput ref={inputRef} id={id} color={color} onClick={onActivate} onChange={onColorChange} />
+            <div
+                className="cmds-colorpicker__inner">
+                <SwatchInput
+                    ref={inputRef} id={id} color={color} onClick={onActivate} onChange={onColorChange} onBlur={() => {
+                    validateAndApplyColor();
+                }} />
 
                 {activeProperty
                 ? <ReactClickOutside
                         id={`click-colorpicker-${id}`} callback={() => {
                             setPickerInactive();
-                }}><ColorKeys keyMap={{Escape: onEscape}}>
-                    <ColorPopup><ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={onColorChange} color={color} /></ColorPopup>
-                    </ColorKeys>
+                }}>
+                    <ColorPopup
+                        onClose={() => {
+                        setColorpickerActive(false);
+                    }}>
+                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={onColorChange} color={color} />
+                    </ColorPopup>
                     </ReactClickOutside> : null}
             </div>
         </div>

@@ -6,12 +6,13 @@ interface SwatchInputProps {
     color: string;
     onClick: () => void;
     onChange: (newColor: string) => void;
+    onBlur: () => {}
     onFocus?: () => void;
     onSelect?: () => void;
     id?: string;
 }
 
-const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onChange, onClick, onFocus, onSelect, id}: SwatchInputProps, ref) => {
+const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onChange, onClick, onFocus, onSelect, onBlur, id}: SwatchInputProps, ref) => {
 
     const onInputChange = (event: React.FormEvent<HTMLInputElement>) => {
         const {currentTarget} = event;
@@ -37,10 +38,11 @@ const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onCh
     return (
         <div className="cmds-colorpicker-swatch-input">
 
-            <ColorSwatch hasFocusRing={false} onKeyDown={onKeys} color={color} onClick={onSwatchClick} />
+            <ColorSwatch isFocusable={false} onKeyDown={onKeys} color={color} onClick={onSwatchClick} />
 
             <input
                 onClick={onClick}
+                onBlur={onBlur}
                 className="cmds-colorpicker-swatch-input__text"
                 onFocus={onFocus}
                 onSelect={onFocus}
