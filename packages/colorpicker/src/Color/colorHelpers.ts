@@ -1,7 +1,13 @@
 import {hexToRgba} from '@cm-utils/hsva-conversion';
+import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
+import {rgbToHex as rgbColorToHex} from '@cm-utils/rgb-to-hex';
 import {clamp} from '@cm-utils/clamp';
 import {Interaction} from './PickerInteractions';
 import {AllColors} from './ColorTypes';
+
+export const convertRgbStringToHex = (color: string) => {
+  return rgbColorToHex(colorStringToRgb(color));
+}
 
 export const equalColorObjects = (first: AllColors, second: AllColors): boolean => {
   if (first === second) {

@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import {HueSlider} from './HueSlider';
 import {SaturationMap} from './SaturationMap';
 import {namedColorDictionary} from '../namedColorDictionary';
+import {convertRgbStringToHex} from './colorHelpers';
 
 import './ColorPanel.scss';
 
@@ -25,11 +26,13 @@ const ColorPanel = ({
   hueSliderOrientation = 'horizontal',
 }: ColorPanelProps) => {
 
+  const parsedRgbColor = color.startsWith('rgb') && color.trim().endsWith(')') ? convertRgbStringToHex(color) : color;
+
   // TODO: extract color parsing util since we use it here and in the main colorpicker
   // the end result should be a hex value regardless of the input
-  const parsedColor = namedColorDictionary[color] || color;
+  const parsedDictionaryColor = namedColorDictionary[color] || parsedRgbColor;
 
-  const [hsva, updateHsva] = useColorConversion(parsedColor, onChange);
+  const [hsva, updateHsva] = useColorConversion(parsedDictionaryColor, onChange);
 
   return (
       <div

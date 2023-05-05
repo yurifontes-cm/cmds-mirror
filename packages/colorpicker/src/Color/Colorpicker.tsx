@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import {ColorPopup} from './ColorPopup';
 import {ColorPanel} from './ColorPanel';
 import {SwatchInput} from './SwatchInput';
+import {convertRgbStringToHex} from './colorHelpers';
 import {namedColorDictionary} from '../namedColorDictionary';
 import './Colorpicker.scss';
 
@@ -92,22 +93,18 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
     }
 
     const validateAndApplyColor = () => {
-        const parsedNameMatch = namedColorDictionary[color] || color;
 
+        const parsedRgbColor = color.startsWith('rgb') && color.trim().endsWith(')') ? convertRgbStringToHex(color) : color;
+
+        const parsedNameMatch = namedColorDictionary[color] || parsedRgbColor;
+
+        // TODO: better validation
         if (!parsedNameMatch.startsWith('#')) {
             onChange(lastValidColor);
             return;
         }
 
-        // check for RGB
-        // do all checks
-
-        // if we're satisfied, we apply
-
-        // if we're not we apply last valid
-
         onChange(parsedNameMatch);
-
 
     }
 
