@@ -6,6 +6,7 @@ import {ColorPanel} from './ColorPanel';
 import {SwatchInput} from './SwatchInput';
 import {convertRgbStringToHex} from './colorHelpers';
 import {namedColorDictionary} from '../namedColorDictionary';
+import { normalizeColorInput } from './colorHelpers';
 import './Colorpicker.scss';
 
 interface ColorpickerProps {
@@ -87,24 +88,27 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
     const setPickerInactive = () => {
         setColorpickerActive(false);
 
-        if (!isColorValid(color)) {
-            onChange(lastValidColor);
-        }
-    }
+        const normalizedColor = normalizeColorInput(color);
 
-    const validateAndApplyColor = () => {
-
-        const parsedRgbColor = color.startsWith('rgb') && color.trim().endsWith(')') ? convertRgbStringToHex(color) : color;
-
-        const parsedNameMatch = namedColorDictionary[color] || parsedRgbColor;
-
-        // TODO: better validation
-        if (!parsedNameMatch.startsWith('#')) {
+        if (!isColorValid(normalizedColor)) {
             onChange(lastValidColor);
             return;
         }
 
-        onChange(parsedNameMatch);
+        onChange(normalizedColor);
+    }
+
+    const validateAndApplyColor = () => {
+
+        const normalizedColor = normalizeColorInput(color);
+
+        // if we don't get a hex value from above - we know it's not valid
+        if (!isColorValid(normalizedColor)) {
+            onChange(lastValidColor);
+            return;
+        }
+
+        onChange(normalizedColor);
 
     }
 

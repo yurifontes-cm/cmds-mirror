@@ -4,10 +4,25 @@ import {rgbToHex as rgbColorToHex} from '@cm-utils/rgb-to-hex';
 import {clamp} from '@cm-utils/clamp';
 import {Interaction} from './PickerInteractions';
 import {AllColors} from './ColorTypes';
+import {namedColorDictionary} from '../namedColorDictionary';
 
 export const convertRgbStringToHex = (color: string) => {
   return rgbColorToHex(colorStringToRgb(color));
 }
+
+
+export const normalizeColorInput = (color: string): string => {
+
+  // check if its an rgb string - if it is, parse it, otherwise just return the color
+  const parsedRgbColor = color.startsWith('rgb') && color.trim().endsWith(')') ? convertRgbStringToHex(color) : color;
+
+  // check if it exists in our color named dictionary, if it doesn't - return the color
+  const parsedDictionaryColor = namedColorDictionary[color] || parsedRgbColor;
+
+  return parsedDictionaryColor;
+
+}
+
 
 export const equalColorObjects = (first: AllColors, second: AllColors): boolean => {
   if (first === second) {
@@ -35,6 +50,7 @@ export const isEqualHex = (first: string, second: string): boolean => {
   return equalColorObjects(hexToRgba(first), hexToRgba(second));
 };
 
+// Most of the stuff below this comment could probably be extracted as touch utils for things like sliders etc
 export const isTouch = (event: MouseEvent | TouchEvent): event is TouchEvent => 'touches' in event;
 
 export const getTouchPoint = (touches: TouchList, touchId: null | number): Touch => {
