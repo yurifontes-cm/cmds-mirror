@@ -7,7 +7,7 @@
     --cmds-interface-colorpicker-saturation-map-border-radius: 3px;
     --cmds-interface-colorpicker-saturation-map-box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
 
-    --cmds-interface-colorpicker-hue-slider-direction: to right;
+    --cmds-interface-colorpicker-hue-slider-gradient-direction: to right;
     --cmds-interface-colorpicker-hue-slider-size: 10px;
     --cmds-interface-colorpicker-hue-slider-border-radius: 3px;
 
@@ -49,7 +49,7 @@
 
 .cmds-colorpicker__hue-slider {
     background: linear-gradient(
-        var(--cmds-interface-colorpicker-hue-slider-direction),
+        var(--cmds-interface-colorpicker-hue-slider-gradient-direction),
         #f00 0%,
         #ff0 17%,
         #0f0 33%,
@@ -65,7 +65,7 @@
 }
 
 .cmds-colorpicker-panel.cmds-colorpicker-panel--hue-orientation-vertical .cmds-colorpicker__hue-slider {
-    --cmds-interface-colorpicker-hue-slider-direction: to bottom;
+    --cmds-interface-colorpicker-hue-slider-gradient-direction: to bottom;
     bottom: 0;
     cursor: ns-resize;
     height: 100%;
