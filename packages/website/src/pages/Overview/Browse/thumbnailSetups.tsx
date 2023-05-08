@@ -329,7 +329,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
     ColorPicker: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
             <div style={{display: 'flex', justifyContent: 'center'}}>
-                <ColorPicker defaultColor="#7856ff" />
+                <ColorPicker color="#7856ff" onChange={() => {}} id="testymctest" />
             </div>
         </ComponentThumbnail>
     ),
