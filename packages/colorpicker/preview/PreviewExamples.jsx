@@ -90,7 +90,7 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
 
     const {variant} = exampleState;
 
-
+    // we had on input click and onClose hooks before to ensure that manual could work
 
     return (<div>
 
@@ -100,7 +100,13 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
                 hideLabel={!exampleState.label}
                 id="example"
                 color={outputColor}
-                isColorpickerControlledOpen={exampleState.isManual ? true : undefined}
+                onOpenPicker={() => {
+                    setPickerActive(true);
+                }}
+                onClosePicker={() => {
+                    setPickerActive(false);
+                }}
+                isColorpickerControlledOpen={exampleState.isManual ? isPickerActive : undefined}
                 hueSliderOrientation={hasVerticalSlider ? 'vertical' : 'horizontal'}
                 beforeMapSlot={exampleState.hasBeforeSlot ? <BeforeSlotDemo onClick={updateColorWithRGB} /> : undefined}
                 afterMapSlot={exampleState.hasAfterSlot ? <AfterSlotDemo /> : undefined}
@@ -135,7 +141,13 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
                 hideLabel={!exampleState.label}
                 id="example"
                 color={outputColor}
-                isColorpickerControlledOpen={exampleState.isManual ? true : undefined}
+                onOpenPicker={() => {
+                    setPickerActive(true);
+                }}
+                onClosePicker={() => {
+                    setPickerActive(false);
+                }}
+                isColorpickerControlledOpen={exampleState.isManual ? isPickerActive : undefined}
                 hueSliderOrientation={hasVerticalSlider ? 'vertical' : 'horizontal'}
                 beforeMapSlot={exampleState.hasBeforeSlot ? <BeforeSlotDemo onClick={updateColorWithRGB} /> : undefined}
                 afterMapSlot={exampleState.hasAfterSlot ? <AfterSlotDemo /> : undefined}

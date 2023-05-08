@@ -37,6 +37,14 @@ export interface ColorPickerProps {
      */
     onChange: (color: string) => void;
     /**
+     * Hooks into changes to the picker opening for manual control. Only to be used with `isColorpickerControlledOpen`.
+     */
+    onOpenPicker: () => void;
+    /**
+     * Hooks into changes to the picker closing for manual control. Only to be used with `isColorpickerControlledOpen`.
+     */
+    onClosePicker: () => void;
+    /**
      * Manually sets the colorpicker open.
      */
     isColorpickerControlledOpen?: boolean;
@@ -50,7 +58,7 @@ export interface ColorPickerProps {
     qaOverride?: string;
 }
 
-const ColorPicker = ({id, label, hideLabel = false, color, onChange, qaOverride, hueSliderOrientation = 'horizontal', isColorpickerControlledOpen, beforeMapSlot, afterMapSlot}: ColorPickerProps) => {
+const ColorPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorpickerControlledOpen, beforeMapSlot, afterMapSlot}: ColorPickerProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -81,10 +89,12 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
 
     const activatePicker = () => {
         setColorpickerActive(true);
+        onOpenPicker();
     }
 
     const setPickerInactive = () => {
         setColorpickerActive(false);
+        onClosePicker();
 
         const normalizedColor = normalizeColorInput(color);
 
@@ -137,6 +147,7 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
                     <ColorPopup
                         onClose={(triggerKey) => {
                             setColorpickerActive(false);
+                            onClosePicker();
                             validateAndApplyColor();
                             if (triggerKey === 'Escape' && inputRef && inputRef.current) {
                                 inputRef.current.focus();

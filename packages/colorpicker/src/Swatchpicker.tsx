@@ -38,6 +38,14 @@ export interface SwatchPickerProps {
      */
     onChange: (color: string) => void;
     /**
+     * Hooks into changes to the picker opening for manual control. Only to be used with `isColorpickerControlledOpen`.
+     */
+    onOpenPicker: () => void;
+    /**
+     * Hooks into changes to the picker closing for manual control. Only to be used with `isColorpickerControlledOpen`.
+     */
+    onClosePicker: () => void;
+    /**
      * Manually sets the colorpicker open.
      */
     isColorpickerControlledOpen?: boolean;
@@ -51,7 +59,7 @@ export interface SwatchPickerProps {
     qaOverride?: string;
 }
 
-const SwatchPicker = ({id, label, hideLabel = false, color, onChange, qaOverride, hueSliderOrientation = 'horizontal', isColorpickerControlledOpen, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
+const SwatchPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorpickerControlledOpen, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
 
     const triggerButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -82,10 +90,12 @@ const SwatchPicker = ({id, label, hideLabel = false, color, onChange, qaOverride
 
     const activatePicker = () => {
         setColorpickerActive(true);
+        onOpenPicker();
     }
 
     const setPickerInactive = () => {
         setColorpickerActive(false);
+        onClosePicker();
 
         const normalizedColor = normalizeColorInput(color);
 
@@ -146,6 +156,7 @@ const SwatchPicker = ({id, label, hideLabel = false, color, onChange, qaOverride
                     <ColorPopup
                         onClose={(triggerKey) => {
                         setColorpickerActive(false);
+                        onClosePicker();
                         validateAndApplyColor();
                         if (triggerKey === 'Escape' && triggerButtonRef && triggerButtonRef.current) {
                             triggerButtonRef.current.focus();
