@@ -9,10 +9,11 @@ interface SwatchInputProps {
     onBlur: () => void;
     onFocus?: () => void;
     onSelect?: () => void;
+    onClose?: () => void;
     id: string;
 }
 
-const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onChange, onClick, onFocus, onSelect, onBlur, id}: SwatchInputProps, ref) => {
+const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onChange, onClick, onFocus, onBlur, id, onClose = () => {}}: SwatchInputProps, ref) => {
 
     const onInputChange = (event: React.FormEvent<HTMLInputElement>) => {
         const {currentTarget} = event;
@@ -21,24 +22,22 @@ const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onCh
         onChange(value);
     }
 
-    const onSwatchClick = () => {
-
-        onClick();
-
-    }
-
-    const onKeys = (event: React.KeyboardEvent) => {
+    const handleKeys = (event: React.KeyboardEvent) => {
 
         if (event.key === 'ArrowDown' || event.key === 'Enter') {
             event.preventDefault();
             onClick();
+        }
+
+        if (event.key === 'Tab' && event.shiftKey) {
+            onClose();
         }
     }
 
     return (
         <div className="cmds-colorpicker-swatch-input">
 
-            <ColorSwatch id={`cmds-colorpicker-swatch-${id}`} isFocusable={false} onKeyDown={onKeys} color={color} onClick={onSwatchClick} />
+            <ColorSwatch id={`cmds-colorpicker-swatch-${id}`} isFocusable={false} onKeyDown={handleKeys} color={color} onClick={onClick} />
 
             <input
                 onClick={onClick}
@@ -46,7 +45,7 @@ const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onCh
                 className="cmds-colorpicker-swatch-input__text"
                 onFocus={onFocus}
                 onSelect={onFocus}
-                onKeyDown={onKeys}
+                onKeyDown={handleKeys}
                 type="text"
                 spellCheck={false}
                 maxLength={30}

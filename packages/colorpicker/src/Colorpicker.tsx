@@ -131,6 +131,7 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
             <div
                 className="cmds-colorpicker__inner">
                 <SwatchInput
+                    onClose={setPickerInactive}
                     ref={inputRef} id={id} color={color} onClick={activatePicker} onChange={onColorChange} onBlur={() => {
                     validateAndApplyColor();
                 }} />
