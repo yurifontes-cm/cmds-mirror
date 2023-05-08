@@ -31,12 +31,12 @@ const SaturationMapBase = ({hsva, onChange}: SaturationMapProps) => {
     });
   };
 
-  const containerStyle = {
+  const style = {
     backgroundColor: hsvaToHslString({h: hsva.h, s: 100, v: 100, a: 1}),
   };
 
   return (
-    <div className="cmds-colorpicker__saturation-map" style={containerStyle}>
+    <div className="cmds-colorpicker__saturation-map" style={style}>
       <PickerInteractions
           onMove={handleMove}
           onKey={handleKey}
