@@ -35,7 +35,7 @@
     color: $cmds-colorpicker-preview-text-color;
     line-height: 1.5;
     transition: box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
-    width: 100%;
+    width: px($cmds-colorpicker-preview-text-width);
 }
 
 .cmds-colorpicker-swatch-input__text:focus {
