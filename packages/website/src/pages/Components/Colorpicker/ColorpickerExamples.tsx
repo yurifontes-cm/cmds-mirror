@@ -46,6 +46,10 @@ const controls = [
                 name: 'Manual control',
                 id: 'isManual',
             },
+            {
+                name: 'Vertical hue slider',
+                id: 'isHueVertical',
+            },
         ],
     },
 ];
@@ -65,6 +69,7 @@ const ColorpickerExamples = () => {
         label: true,
         isManual: false,
         viewCategory: 'colorpicker',
+        isHueVertical: false,
     });
 
     useEffect(() => {
@@ -129,10 +134,11 @@ const ColorpickerExamples = () => {
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
-                        componentSlot={viewCategory === 'colorpicker' ?
-                            <div>
+                        componentSlot={viewCategory === 'colorpicker'
+                            ? <div>
                                 <ColorPicker
                                     label="Favorite color"
+                                    hueSliderOrientation={exampleState.isHueVertical ? 'vertical' : 'horizontal'}
                                     hideLabel={!exampleState.label}
                                     beforeMapSlot={hasBeforeMapSlot ? <div style={{paddingBottom: '4px'}}>
                                             <h3 style={{fontSize: '10px', fontWeight: '500', textTransform: 'uppercase', marginBottom: '4px'}}>Recent colors</h3>
@@ -161,6 +167,7 @@ const ColorpickerExamples = () => {
                             </div> : <div>
                                 <SwatchPicker
                                     label="Favorite color"
+                                    hueSliderOrientation={exampleState.isHueVertical ? 'vertical' : 'horizontal'}
                                     hideLabel={!exampleState.label}
                                     beforeMapSlot={hasBeforeMapSlot ? <div style={{paddingBottom: '4px'}}>
                                             <h3 style={{fontSize: '10px', fontWeight: '500', textTransform: 'uppercase', marginBottom: '4px'}}>Recent colors</h3>
