@@ -111,6 +111,13 @@ const SwatchPicker = ({id, label, hideLabel = false, color, onChange, qaOverride
 
     }
 
+    const handleKeys = (event: React.KeyboardEvent) => {
+
+        if (event.key === 'Tab' && event.shiftKey) {
+            setPickerInactive();
+        }
+    }
+
     const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isColorpickerActive;
 
     return (
@@ -132,7 +139,7 @@ const SwatchPicker = ({id, label, hideLabel = false, color, onChange, qaOverride
             </label>
             <div
                 className="cmds-colorpicker__inner">
-                    <ColorSwatch ref={triggerButtonRef} id={`cmds-colorpicker-swatch-${id}`} color={color} onClick={activatePicker} />
+                    <ColorSwatch onKeyDown={handleKeys} ref={triggerButtonRef} id={`cmds-colorpicker-swatch-${id}`} color={color} onClick={activatePicker} />
 
                 {activeProperty
                 ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
