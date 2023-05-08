@@ -51,7 +51,7 @@ export interface SwatchPickerProps {
     qaOverride?: string;
 }
 
-const SwatchPicker = ({id, label, hideLabel = false, color, onChange, qaOverride, hueSliderOrientation = 'horizontal', isColorpickerControlledOpen, beforeMapSlot, afterMapSlot}: ColorPickerProps) => {
+const SwatchPicker = ({id, label, hideLabel = false, color, onChange, qaOverride, hueSliderOrientation = 'horizontal', isColorpickerControlledOpen, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
 
     const triggerButtonRef = useRef<HTMLButtonElement>(null);
 

@@ -7,7 +7,6 @@
     --cmds-interface-colorpicker-swatch-input-gutter: 10px;
 }
 
-
 .cmds-colorpicker-swatch-input {
     align-items: center;
     background: $cmds-colorpicker-background;
@@ -37,10 +36,8 @@
     line-height: 1.5;
     transition: box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
     width: 100%;
-
 }
 
 .cmds-colorpicker-swatch-input__text:focus {
     outline: 0;
 }
-
