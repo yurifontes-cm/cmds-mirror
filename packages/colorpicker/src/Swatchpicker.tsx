@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import {ColorPopup} from './ColorPopup';
 import {ColorPanel} from './ColorPanel';
 import {ColorSwatch} from './ColorSwatch';
+import {ColorInput} from './ColorInput';
 import {normalizeColorInput} from './colorHelpers';
 import './Colorpicker.scss';
 
@@ -134,10 +135,7 @@ const SwatchPicker = ({id, label, hideLabel = false, color, onChange, qaOverride
                     <ColorSwatch ref={triggerButtonRef} id={`cmds-colorpicker-swatch-${id}`} color={color} onClick={activatePicker} />
 
                 {activeProperty
-                ? <ReactClickOutside
-                        id={`click-colorpicker-${id}`} callback={() => {
-                            setPickerInactive();
-                }}>
+                ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
                     <ColorPopup
                         onClose={(triggerKey) => {
                         setColorpickerActive(false);
@@ -147,7 +145,12 @@ const SwatchPicker = ({id, label, hideLabel = false, color, onChange, qaOverride
                         }
                     }}>
                         {beforeMapSlot}
-                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={onColorChange} color={color} />
+                        <div className="cmds-colorpicker__panel-input-group">
+                            <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={onColorChange} color={color} />
+                            <div className="cmds-colorpicker__panel-input">
+                                <ColorInput onChange={onColorChange} color={color} id={`cmds-colorpicker-input-${id}`} />
+                            </div>
+                        </div>
                         {afterMapSlot}
                     </ColorPopup>
                     </ReactClickOutside> : null}

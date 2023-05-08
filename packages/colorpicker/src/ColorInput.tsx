@@ -12,8 +12,6 @@ const ColorInput = ({color, id, onChange}: ColorInputProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
 
-    const onFocus = () => {}
-
     const onInputChange = (event: React.FormEvent<HTMLInputElement>) => {
         const {currentTarget} = event;
         const {value} = currentTarget;
@@ -25,8 +23,6 @@ const ColorInput = ({color, id, onChange}: ColorInputProps) => {
     return (
         <div className="cmds-colorpicker-color-input">
             <input
-                onFocus={onFocus}
-                onSelect={onFocus}
                 className="cmds-colorpicker-color-input__text"
                 type="text"
                 spellCheck={false}

@@ -136,10 +136,7 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
                 }} />
 
                 {activeProperty
-                ? <ReactClickOutside
-                        id={`click-colorpicker-${id}`} callback={() => {
-                            setPickerInactive();
-                }}>
+                ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
                     <ColorPopup
                         onClose={(triggerKey) => {
                         setColorpickerActive(false);
