@@ -214,7 +214,7 @@ const ColorpickerExamples = () => {
                 hiddenProps={['isManual']}
                 overrideOutput={`
 import React, {useState} from 'react';
-import {ColorPicker} from '@cmds/colorpicker';${exampleState.hasBeforeMapSlot ? `
+import {ColorPicker, SwatchPicker} from '@cmds/colorpicker';${exampleState.hasBeforeMapSlot ? `
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
 import {rgbToHex} from '@cm-utils/rgb-to-hex';
 ` : ''}
@@ -236,7 +236,7 @@ const Example = () => {
     }
     return (
         
-        <ColorPicker ${
+        <${exampleState.viewCategory === 'colorpicker' ? 'ColorPicker' : 'SwatchPicker'} ${
             exampleState.isManual
                 ? `
             onInputClick={() => {
@@ -248,7 +248,12 @@ const Example = () => {
             isColorpickerControlledOpen={isPickerActive}`
                 : ``
         }
-            id="example-colorpicker"
+            id="example-colorpicker"${
+                exampleState.isHueVertical
+                    ? `
+            hueSliderOrientation="vertical"`
+                    : ``
+            }
             color={color} ${exampleState.hasBeforeMapSlot ? `
             beforeMapSlot={<div style={{paddingBottom: '4px'}}>
                 <h3 style={{fontSize: '10px', fontWeight: '500', textTransform: 'uppercase', marginBottom: '4px'}}>Recent colors</h3>
