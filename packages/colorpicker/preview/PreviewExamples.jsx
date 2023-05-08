@@ -1,10 +1,10 @@
 import React, {useState, Component} from 'react';
-import {ColorPanel} from '../src/Color/ColorPanel';
-import {ColorInput} from '../src/Color/ColorInput';
-import {ColorSwatch} from '../src/Color/ColorSwatch';
-import {SwatchInput} from '../src/Color/SwatchInput';
-import {Colorpicker} from '../src/Color/Colorpicker';
-import {ColorPopup} from '../src/Color/ColorPopup';
+import {ColorPanel} from '../src/ColorPanel';
+import {ColorInput} from '../src/ColorInput';
+import {ColorSwatch} from '../src/ColorSwatch';
+import {SwatchInput} from '../src/SwatchInput';
+import {ColorPicker} from '../src/Colorpicker';
+import {ColorPopup} from '../src/ColorPopup';
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
 import {rgbToHex} from '@cm-utils/rgb-to-hex';
 
@@ -114,7 +114,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     return (<div>
 
         <div>
-            <Colorpicker
+            <ColorPicker
                 label="Favorite color"
                 hideLabel={!exampleState.label}
                 id="example"

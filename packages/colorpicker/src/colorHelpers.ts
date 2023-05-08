@@ -4,7 +4,7 @@ import {rgbToHex as rgbColorToHex} from '@cm-utils/rgb-to-hex';
 import {clamp} from '@cm-utils/clamp';
 import {Interaction} from './PickerInteractions';
 import {AllColors} from './ColorTypes';
-import {namedColorDictionary} from '../namedColorDictionary';
+import {namedColorDictionary} from './namedColorDictionary';
 
 
 /**
@@ -34,7 +34,6 @@ export const normalizeColorInput = (color: string): string => {
   return parsedDictionaryColor;
 
 }
-
 
 export const equalColorObjects = (first: AllColors, second: AllColors): boolean => {
   if (first === second) {
