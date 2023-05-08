@@ -2,9 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import {HueSlider} from './HueSlider';
 import {SaturationMap} from './SaturationMap';
-import {namedColorDictionary} from '../namedColorDictionary';
-import {convertRgbStringToHex} from './colorHelpers';
-import { normalizeColorInput } from './colorHelpers';
+import {normalizeColorInput} from './colorHelpers';
 
 import './ColorPanel.scss';
 
