@@ -1,11 +1,10 @@
-import {hexToRgba} from '@cm-utils/hsva-conversion';
+import {hexToRgba, hsvaToHex, hexToHsva, hslStringToHsva, hslaToHsva} from '@cm-utils/hsva-conversion';
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
 import {rgbToHex as rgbColorToHex} from '@cm-utils/rgb-to-hex';
 import {clamp} from '@cm-utils/clamp';
 import {Interaction} from './PickerInteractions';
 import {AllColors} from './ColorTypes';
 import {namedColorDictionary} from './namedColorDictionary';
-
 
 /**
  * Takes a domNode and returns an array of focusable elements. Excludes disabled, and anything with a negative tabIndex
@@ -19,6 +18,17 @@ export const convertRgbStringToHex = (color: string) => {
   return rgbColorToHex(colorStringToRgb(color));
 }
 
+export const convertHSLStringToHex = (color: string) => {
+  const colorObject = hslStringToHsva(color);
+
+  const {h, s, v} = colorObject;
+
+  const hexConvertedObject = hsvaToHex({h, s, v, a: 1});
+
+  return hexConvertedObject;
+
+}
+
 export const normalizeColorInput = (color: string): string => {
 
   if (color === undefined) {
@@ -26,10 +36,12 @@ export const normalizeColorInput = (color: string): string => {
   }
 
   // check if its an rgb string - if it is, parse it, otherwise just return the color
-  const parsedRgbColor = color.startsWith('rgb') && color.trim().endsWith(')') ? convertRgbStringToHex(color) : color;
+  const parsedRgbColor = color.startsWith('rgb(') && color.trim().endsWith(')') ? convertRgbStringToHex(color) : color;
+
+  const parsedHSLColor = color.startsWith('hsl(') && color.trim().endsWith(')') ? convertHSLStringToHex(parsedRgbColor) : parsedRgbColor
 
   // check if it exists in our color named dictionary, if it doesn't - return the color
-  const parsedDictionaryColor = namedColorDictionary[color.toLowerCase()] || parsedRgbColor;
+  const parsedDictionaryColor = namedColorDictionary[color.toLowerCase()] || parsedHSLColor;
 
   return parsedDictionaryColor;
 
