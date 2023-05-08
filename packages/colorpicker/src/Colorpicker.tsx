@@ -39,11 +39,11 @@ export interface ColorPickerProps {
     /**
      * Hooks into changes to the picker opening for manual control. Only to be used with `isColorpickerControlledOpen`.
      */
-    onOpenPicker: () => void;
+    onOpenPicker?: () => void;
     /**
      * Hooks into changes to the picker closing for manual control. Only to be used with `isColorpickerControlledOpen`.
      */
-    onClosePicker: () => void;
+    onClosePicker?: () => void;
     /**
      * Manually sets the colorpicker open.
      */
