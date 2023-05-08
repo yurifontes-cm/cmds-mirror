@@ -12,7 +12,7 @@ const ColorInput = ({color, id, onChange}: ColorInputProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
 
-    const onInputChange = (event: React.FormEvent<HTMLInputElement>) => {
+    const handleInputChange = (event: React.FormEvent<HTMLInputElement>) => {
         const {currentTarget} = event;
         const {value} = currentTarget;
 
@@ -27,7 +27,7 @@ const ColorInput = ({color, id, onChange}: ColorInputProps) => {
                 type="text"
                 spellCheck={false}
                 maxLength={30}
-                onChange={onInputChange}
+                onChange={handleInputChange}
                 value={color}
                 ref={inputRef}
                 id={id}

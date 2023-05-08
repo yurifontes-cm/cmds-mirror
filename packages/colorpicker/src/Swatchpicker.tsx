@@ -73,7 +73,7 @@ const SwatchPicker = ({id, label, hideLabel = false, color, onChange, qaOverride
 
     }, [color]);
 
-    const onColorChange = (newColor: string) => {
+    const handleColorchange = (newColor: string) => {
         if (!isColorpickerActive) {
             setColorpickerActive(true);
         }
@@ -153,9 +153,9 @@ const SwatchPicker = ({id, label, hideLabel = false, color, onChange, qaOverride
                     }}>
                         {beforeMapSlot}
                         <div className="cmds-colorpicker__panel-input-group">
-                            <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={onColorChange} color={color} />
+                            <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={handleColorchange} color={color} />
                             <div className="cmds-colorpicker__panel-input">
-                                <ColorInput onChange={onColorChange} color={color} id={`cmds-colorpicker-input-${id}`} />
+                                <ColorInput onChange={handleColorchange} color={color} id={`cmds-colorpicker-input-${id}`} />
                             </div>
                         </div>
                         {afterMapSlot}

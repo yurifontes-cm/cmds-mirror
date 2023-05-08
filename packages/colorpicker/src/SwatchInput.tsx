@@ -15,7 +15,7 @@ interface SwatchInputProps {
 
 const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onChange, onClick, onFocus, onBlur, id, onClose = () => {}}: SwatchInputProps, ref) => {
 
-    const onInputChange = (event: React.FormEvent<HTMLInputElement>) => {
+    const handleInputChange = (event: React.FormEvent<HTMLInputElement>) => {
         const {currentTarget} = event;
         const {value} = currentTarget;
 
@@ -49,7 +49,7 @@ const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onCh
                 type="text"
                 spellCheck={false}
                 maxLength={30}
-                onChange={onInputChange}
+                onChange={handleInputChange}
                 value={color}
                 id={id}
                 ref={ref}

@@ -52,6 +52,8 @@ export interface ColorPickerProps {
 
 const ColorPicker = ({id, label, hideLabel = false, color, onChange, qaOverride, hueSliderOrientation = 'horizontal', isColorpickerControlledOpen, beforeMapSlot, afterMapSlot}: ColorPickerProps) => {
 
+    const inputRef = useRef<HTMLInputElement>(null);
+
     const [isColorpickerActive, setColorpickerActive] = useState(false);
 
     const [lastValidColor, setLastValidColor] = useState('#000000');
@@ -70,9 +72,7 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
 
     }, [color]);
 
-    const inputRef = useRef<HTMLInputElement>(null);
-
-    const onColorChange = (newColor: string) => {
+    const handleColorChange = (newColor: string) => {
         if (!isColorpickerActive) {
             setColorpickerActive(true);
         }
@@ -130,24 +130,20 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
             </label>
             <div
                 className="cmds-colorpicker__inner">
-                <SwatchInput
-                    onClose={setPickerInactive}
-                    ref={inputRef} id={id} color={color} onClick={activatePicker} onChange={onColorChange} onBlur={() => {
-                    validateAndApplyColor();
-                }} />
+                <SwatchInput onClose={setPickerInactive} ref={inputRef} id={id} color={color} onClick={activatePicker} onChange={handleColorChange} onBlur={validateAndApplyColor} />
 
                 {activeProperty
                 ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
                     <ColorPopup
                         onClose={(triggerKey) => {
-                        setColorpickerActive(false);
-                        validateAndApplyColor();
-                        if (triggerKey === 'Escape' && inputRef && inputRef.current) {
-                            inputRef.current.focus();
-                        }
+                            setColorpickerActive(false);
+                            validateAndApplyColor();
+                            if (triggerKey === 'Escape' && inputRef && inputRef.current) {
+                                inputRef.current.focus();
+                            }
                     }}>
                         {beforeMapSlot}
-                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={onColorChange} color={color} />
+                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={handleColorChange} color={color} />
                         {afterMapSlot}
                     </ColorPopup>
                     </ReactClickOutside> : null}
