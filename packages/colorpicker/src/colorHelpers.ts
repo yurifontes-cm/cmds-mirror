@@ -1,4 +1,4 @@
-import {hexToRgba, hsvaToHex, hexToHsva, hslStringToHsva, hslaToHsva} from '@cm-utils/hsva-conversion';
+import {hexToRgba, hsvaToHex, hslStringToHsva} from '@cm-utils/hsva-conversion';
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
 import {rgbToHex as rgbColorToHex} from '@cm-utils/rgb-to-hex';
 import {clamp} from '@cm-utils/clamp';
