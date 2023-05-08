@@ -131,7 +131,7 @@ const SwatchPicker = ({id, label, hideLabel = false, color, onChange, qaOverride
             </label>
             <div
                 className="cmds-colorpicker__inner">
-                    <ColorSwatch ref={triggerButtonRef} id={`cmds-color-swatch-${id}`} color={color} onClick={activatePicker} />
+                    <ColorSwatch ref={triggerButtonRef} id={`cmds-colorpicker-swatch-${id}`} color={color} onClick={activatePicker} />
 
                 {activeProperty
                 ? <ReactClickOutside
@@ -142,9 +142,8 @@ const SwatchPicker = ({id, label, hideLabel = false, color, onChange, qaOverride
                         onClose={(triggerKey) => {
                         setColorpickerActive(false);
                         validateAndApplyColor();
-                        if (triggerKey === 'Escape') {
-                            // re focus the trigger
-                            // inputRef.current.focus();
+                        if (triggerKey === 'Escape' && triggerButtonRef && triggerButtonRef.current) {
+                            triggerButtonRef.current.focus();
                         }
                     }}>
                         {beforeMapSlot}
