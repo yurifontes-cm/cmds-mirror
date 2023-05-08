@@ -23,6 +23,10 @@
     z-index: $cmds-colorpicker-zindex-layer;
 }
 
+.cmds-colorpicker.cmds-colorpicker--swatchpicker .cmds-colorpicker-popup {
+    top: px(40);
+}
+
 .cmds-colorpicker-popup > * + * {
     margin-top: 8px;
 }

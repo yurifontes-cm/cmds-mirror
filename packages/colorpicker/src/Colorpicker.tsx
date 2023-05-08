@@ -7,7 +7,7 @@ import {SwatchInput} from './SwatchInput';
 import {normalizeColorInput} from './colorHelpers';
 import './Colorpicker.scss';
 
-interface ColorPickerProps {
+export interface ColorPickerProps {
     /*
      * Slot to add custom content after the color map in the popup.
      */

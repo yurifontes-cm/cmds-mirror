@@ -1,29 +1,10 @@
 import React, {useState, Component} from 'react';
-import {ColorPanel} from '../src/ColorPanel';
-import {ColorInput} from '../src/ColorInput';
-import {ColorSwatch} from '../src/ColorSwatch';
-import {SwatchInput} from '../src/SwatchInput';
 import {ColorPicker} from '../src/Colorpicker';
-import {ColorPopup} from '../src/ColorPopup';
+import {SwatchPicker} from '../src/Swatchpicker';
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
 import {rgbToHex} from '@cm-utils/rgb-to-hex';
 
 const controls = [
-    {
-        name: 'Variant',
-        id: 'variant',
-        type: 'select',
-        values: [
-            {
-                name: 'Input',
-                id: 'input',
-            },
-            {
-                name: 'Button',
-                id: 'button',
-            },
-        ],
-    },
     {
         name: 'Attributes',
         id: 'attributes',
@@ -93,7 +74,7 @@ const controlSetup = {
     },
 }
 
-const InteractiveExample = ({controlState: exampleState}) => {
+const InteractiveColorpickerExample = ({controlState: exampleState}) => {
 
     const [isPickerActive, setPickerActive] = useState(true);
     const [outputColor, setOutputColor] = useState('#cc0000');
@@ -125,39 +106,57 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 afterMapSlot={exampleState.hasAfterSlot ? <AfterSlotDemo /> : undefined}
                 onChange={setOutputColor} />
             </div>
-            {/* <div>
-                <h2>ColorInput</h2>
-                <ColorInput color={outputColor} onChange={setOutputColor} />
-            </div>
-            <div>
-                <h2>ColorSwatch</h2>
-                <ColorSwatch color={outputColor} onClick={() => {}} />
-            </div>
-            <div>
-                <h2>SwatchInput</h2>
-                <SwatchInput color={outputColor} onChange={setOutputColor} />
-            </div>
-
-            <div>
-                <h2>ColorPanel</h2>
-                <ColorPanel color={outputColor} onChange={setOutputColor} />
-            </div>
-
-            <div>
-                <h2>ColorPopup</h2>
-
-                <ColorPopup><ColorPanel color={outputColor} onChange={setOutputColor} /></ColorPopup>
-            </div> */}
-
-
         </div>);
 }
 
+const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
+
+    const [isPickerActive, setPickerActive] = useState(true);
+    const [outputColor, setOutputColor] = useState('#cc0000');
+
+    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider} = exampleState;
+
+    const updateColorWithRGB = (rgbString) => {
+
+        const rgbAsArray = colorStringToRgb(rgbString);
+
+        setOutputColor(rgbToHex(rgbAsArray));
+    }
+
+    const {variant} = exampleState;
+
+
+
+    return (<div>
+
+        <div>
+            <SwatchPicker
+                label="Favorite color"
+                hideLabel={!exampleState.label}
+                id="example"
+                color={outputColor}
+                isColorpickerControlledOpen={exampleState.isManual ? true : undefined}
+                hueSliderOrientation={hasVerticalSlider ? 'vertical' : 'horizontal'}
+                beforeMapSlot={exampleState.hasBeforeSlot ? <BeforeSlotDemo onClick={updateColorWithRGB} /> : undefined}
+                afterMapSlot={exampleState.hasAfterSlot ? <AfterSlotDemo /> : undefined}
+                onChange={setOutputColor} />
+            </div>
+        </div>);
+}
+
+
 const examples = [
     {
-        name: 'Interactive',
+        name: 'Colorpicker',
         category: 'Interactive',
-        component: InteractiveExample,
+        component: InteractiveColorpickerExample,
+        controlSetup,
+    },
+
+    {
+        name: 'Swatch picker',
+        category: 'Interactive',
+        component: InteractiveSwatchPickerExample,
         controlSetup,
     },
 ];

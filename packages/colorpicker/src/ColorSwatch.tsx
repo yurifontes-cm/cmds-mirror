@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {forwardRef} from 'react';
 import classNames from 'classnames';
 import './ColorSwatch.scss';
 
@@ -7,12 +7,15 @@ interface ColorSwatchProps {
     onClick: (event: React.FormEvent<HTMLButtonElement>) => void;
     isFocusable?: boolean;
     onKeyDown?: (event: React.KeyboardEvent) => void;
+    id: string;
 }
 
-const ColorSwatch = ({color, onClick, isFocusable = true, onKeyDown}: ColorSwatchProps) => {
+const ColorSwatch = forwardRef<HTMLButtonElement, ColorSwatchProps>(({id, color, onClick, isFocusable = true, onKeyDown}: ColorSwatchProps, ref) => {
 
     return (
         <button
+            ref={ref}
+            id={id}
             onKeyDown={onKeyDown}
             type="button" className={classNames({
             'cmds-colorpicker-swatch': true,
@@ -28,6 +31,6 @@ const ColorSwatch = ({color, onClick, isFocusable = true, onKeyDown}: ColorSwatc
             </svg>
         </button>
     )
-}
+});
 
 export {ColorSwatch};
