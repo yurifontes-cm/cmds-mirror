@@ -6,18 +6,30 @@ import {Interaction} from './PickerInteractions';
 import {AllColors} from './ColorTypes';
 import {namedColorDictionary} from '../namedColorDictionary';
 
+
+/**
+ * Takes a domNode and returns an array of focusable elements. Excludes disabled, and anything with a negative tabIndex
+ * @param domNode HTML Element
+ */
+export const getFocusableElements = (domNode: HTMLElement) => {
+  return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled]), [tabindex]:not([disabled]):not([tabindex="-1"]'));
+};
+
 export const convertRgbStringToHex = (color: string) => {
   return rgbColorToHex(colorStringToRgb(color));
 }
 
-
 export const normalizeColorInput = (color: string): string => {
+
+  if (color === undefined) {
+    return color;
+  }
 
   // check if its an rgb string - if it is, parse it, otherwise just return the color
   const parsedRgbColor = color.startsWith('rgb') && color.trim().endsWith(')') ? convertRgbStringToHex(color) : color;
 
   // check if it exists in our color named dictionary, if it doesn't - return the color
-  const parsedDictionaryColor = namedColorDictionary[color] || parsedRgbColor;
+  const parsedDictionaryColor = namedColorDictionary[color.toLowerCase()] || parsedRgbColor;
 
   return parsedDictionaryColor;
 

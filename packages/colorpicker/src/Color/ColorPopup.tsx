@@ -1,5 +1,5 @@
 import React, {useEffect, forwardRef, useRef} from 'react';
-import {getFocusableElements} from './focusUtils';
+import {getFocusableElements} from './colorHelpers';
 import './ColorPopup.scss';
 
 interface ColorPopupProps {

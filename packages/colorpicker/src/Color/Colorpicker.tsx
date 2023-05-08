@@ -4,9 +4,8 @@ import classNames from 'classnames';
 import {ColorPopup} from './ColorPopup';
 import {ColorPanel} from './ColorPanel';
 import {SwatchInput} from './SwatchInput';
-import {convertRgbStringToHex} from './colorHelpers';
 import {namedColorDictionary} from '../namedColorDictionary';
-import { normalizeColorInput } from './colorHelpers';
+import {normalizeColorInput} from './colorHelpers';
 import './Colorpicker.scss';
 
 interface ColorpickerProps {
@@ -64,10 +63,10 @@ const Colorpicker = ({id, label, hideLabel = false, color, onChange, qaOverride,
 
     useEffect(() => {
 
-        const parsedColor = namedColorDictionary[color] || color;
+        const normalizedColor = normalizeColorInput(color)
 
-        if (isColorValid(parsedColor)) {
-            setLastValidColor(parsedColor);
+        if (isColorValid(normalizedColor)) {
+            setLastValidColor(normalizedColor);
         }
 
     }, [color]);
