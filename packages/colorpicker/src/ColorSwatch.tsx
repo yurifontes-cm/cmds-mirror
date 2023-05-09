@@ -23,7 +23,6 @@ const ColorSwatch = forwardRef<HTMLButtonElement, ColorSwatchProps>(({id, color,
 
     const normalizedColor = normalizeHSL(color);
 
-
     return (
         <button
             ref={ref}

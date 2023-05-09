@@ -128,7 +128,6 @@ const ColorpickerExamples = () => {
         setColor(rgbToHex(rgbAsArray));
     }
 
-
     return (
         <div>
             <div className="cmds-docs-example-panel">
