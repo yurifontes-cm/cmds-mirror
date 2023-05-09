@@ -58,10 +58,10 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/use-event-callback/-/use-event-callback-0.0.2.tgz#5428d56081a1b421033ba614e009148c064eb5a7"
   integrity sha512-aoEStLnuBgdz0Z/WKYSE8QVL7fcvrawgdNF7l/FojODqilB3bSml4Ijwhb3Xd5bg5yMgI43wG4lx88DPdi29MQ==
 
-"@cmds/css-internal@^6.1.0":
-  version "6.4.1"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.4.1.tgz#eba5c9ef46009683ccf09300b635874dd0ea732d"
-  integrity sha512-NxC7Hue94oLgCTuywV07gMKldUAM6J+gPs35ldyTacJhSV8gCeNZF2jfiWW/FnZa5B7zKFx+q+Scj2sBAvRO2A==
+"@cmds/css-internal@^7.1.0":
+  version "7.1.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-7.1.0.tgz#cd96ed4c92245f03cfdcb3b3e02cbf960c41fc32"
+  integrity sha512-7laRfk5Brj3Tq3kf7JhIXYIG4aX4NStRhG66x8Zh5dbHPzegy6OkcNZMzWeO9JdQN+6TA6y9zNBwIqrG4DQ/VQ==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"

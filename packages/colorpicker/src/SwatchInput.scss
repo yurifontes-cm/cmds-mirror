@@ -2,9 +2,9 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-colorpicker-swatch-input-height: 40px;
-    --cmds-interface-colorpicker-swatch-input-padding: px(16);
-    --cmds-interface-colorpicker-swatch-input-gutter: 10px;
+    --cmds-interface-colorpicker-swatch-input-height: px(40);
+    --cmds-interface-colorpicker-swatch-input-padding: px($cmds-g-space-small);
+    --cmds-interface-colorpicker-swatch-input-gutter: px(10);
 }
 
 .cmds-colorpicker-swatch-input {
@@ -30,7 +30,7 @@
 
 .cmds-colorpicker-swatch-input__text {
     appearance: none;
-    background: #fff;
+    background: $cmds-g-color-white;
     border: 0;
     color: $cmds-colorpicker-preview-text-color;
     line-height: 1.5;

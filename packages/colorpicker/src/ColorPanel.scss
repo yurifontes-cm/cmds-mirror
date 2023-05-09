@@ -1,23 +1,23 @@
 @import '@cmds/css-internal/index.scss';
 
 :root {
-    --cmds-interface-colorpicker-panel-height: 260px;
-    --cmds-interface-colorpicker-panel-input-gutter: 12px;
+    --cmds-interface-colorpicker-panel-height: px(260);
+    --cmds-interface-colorpicker-panel-input-gutter: px($cmds-g-space-mini);
 
-    --cmds-interface-colorpicker-saturation-map-border-radius: 3px;
+    --cmds-interface-colorpicker-saturation-map-border-radius: px($cmds-g-border-radius-small);
     --cmds-interface-colorpicker-saturation-map-box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
 
     --cmds-interface-colorpicker-hue-slider-gradient-direction: to right;
-    --cmds-interface-colorpicker-hue-slider-size: 10px;
-    --cmds-interface-colorpicker-hue-slider-border-radius: 3px;
+    --cmds-interface-colorpicker-hue-slider-size: px(10);
+    --cmds-interface-colorpicker-hue-slider-border-radius: px(3);
 
-    --cmds-interface-colorpicker-pointer-size: 16px;
-    --cmds-interface-colorpicker-pointer-border: 2px solid #fff;
+    --cmds-interface-colorpicker-pointer-size: px(16);
+    --cmds-interface-colorpicker-pointer-border: 2px solid $cmds-g-color-white;
     --cmds-interface-colorpicker-pointer-border-radius: 50%;
     --cmds-interface-colorpicker-pointer-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     --cmds-interface-colorpicker-pointer-z-index: 1;
 
-    --cmds-interface-colorpicker-saturation-map-hue-slider-gutter: 12px;
+    --cmds-interface-colorpicker-saturation-map-hue-slider-gutter: px($cmds-g-space-mini);
 }
 
 .cmds-colorpicker-panel {
@@ -76,7 +76,7 @@
 }
 
 .cmds-colorpicker__pointer {
-    background-color: #fff;
+    background-color: $cmds-g-color-white;
     border: var(--cmds-interface-colorpicker-pointer-border);
     border-radius: var(--cmds-interface-colorpicker-pointer-border-radius);
     box-shadow: var(--cmds-interface-colorpicker-pointer-box-shadow);

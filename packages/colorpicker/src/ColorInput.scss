@@ -2,13 +2,13 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-colorpicker-input-height: 40px;
+    --cmds-interface-colorpicker-input-height: px(40);
     --cmds-interface-colorpicker-input-padding: px(16);
 }
 
 .cmds-colorpicker-color-input__text {
     appearance: none;
-    background: #fff;
+    background: $cmds-g-color-white;
     border: 0;
     border-radius: px($cmds-g-border-radius-small);
     box-shadow: inset 0 0 0 1px $cmds-g-color-grey-300;
@@ -21,6 +21,6 @@
 }
 
 .cmds-colorpicker-color-input__text:focus {
-    box-shadow: inset 0 0 0 1px #509cf6, 0 0 0 2px #fff, 0 0 0 4px #63b1f9;
+    box-shadow: inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
     outline: 0;
 }
