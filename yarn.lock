@@ -1056,6 +1056,13 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/hsv-to-rgb/-/hsv-to-rgb-3.2.0.tgz#bbe7722b1ac58515d27492a7f5cbe3ecd81ee70f"
   integrity sha512-CIEFqobxqUMBSvYnk88J02dJ6/Hd+YxEviZpezsRttMVTqY+Xt66gxJrfOgfmmp1XUFjbZnscOommHvQPwgaYg==
 
+"@cm-utils/hsva-conversion@^0.0.2":
+  version "0.0.2"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/hsva-conversion/-/hsva-conversion-0.0.2.tgz#130fb025380b9507f7ff86e0b8d2c8f1cd66d6cd"
+  integrity sha512-3Ip8nAjCbsCMgjEGzo/bj3fWKBktLG1NdVdeR1Y8bcipfRQogkX0rmWQtDZ4hYFxBNO9CrO7tv4ACCBcUs/ScQ==
+  dependencies:
+    "@cm-utils/round" "^0.0.2"
+
 "@cm-utils/is-color-dark@^3.2.0":
   version "3.2.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/is-color-dark/-/is-color-dark-3.2.0.tgz#0fd1d3dd73c7c1f4278d7a636ea9d2602f328438"
@@ -1166,10 +1173,20 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/rgb-to-string/-/rgb-to-string-3.2.0.tgz#8a7b6602157151c6ec523270f23a850dea045ce9"
   integrity sha512-RtbF+q1HTQhL/5WPrPWuStDz+Vx0sV/e9vInz1lx0IgWK1nmryxfRyfd4dyvOydQKDbbJOispyCUe+uQo/7llA==
 
+"@cm-utils/round@^0.0.2":
+  version "0.0.2"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/round/-/round-0.0.2.tgz#988263db9a02c592b7f4b81476d415bfea9e7a6a"
+  integrity sha512-Ir+24GgI+pPARH2lfkFflMSzope7OPSFVhnY/uFbgxMOBWEbYOBB0yQU+1oxs2heglZv2WXbHANmTfBV/oKZbQ==
+
 "@cm-utils/string-replace@^3.2.0":
   version "3.2.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
   integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
+
+"@cm-utils/use-event-callback@^0.0.2":
+  version "0.0.2"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/use-event-callback/-/use-event-callback-0.0.2.tgz#5428d56081a1b421033ba614e009148c064eb5a7"
+  integrity sha512-aoEStLnuBgdz0Z/WKYSE8QVL7fcvrawgdNF7l/FojODqilB3bSml4Ijwhb3Xd5bg5yMgI43wG4lx88DPdi29MQ==
 
 "@cm-utils/use-media-query@^1.0.0":
   version "1.0.0"
@@ -1358,18 +1375,21 @@
     clipboard-copy "^3.1.0"
     prismjs "^1.20.0"
 
-"@cmds/colorpicker@^5.1.1":
-  version "5.1.1"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/colorpicker/-/colorpicker-5.1.1.tgz#c8cbe50e4691ab15191d62ebaf9508a8ebfc55a7"
-  integrity sha512-RP96Qjg0fRGk8wT+G2Wumcce4vzLoeT0vlTt+z2giFkLN3E37aYe4GKAOmaTgdeXZheOPnP5t95W63kz1Cg6Gg==
+"@cmds/colorpicker@^5.1.2-7":
+  version "5.1.2-7"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/colorpicker/-/colorpicker-5.1.2-7.tgz#d76dd17f4384a865d76b2a509cf40d9b0678bfa2"
+  integrity sha512-88QSNWMX3CnK6tmnQgUPOd1ZpKDFbzKoeoXDXYyDG/ixhcUvDlMuTGxgVW6LesS5eDZUxMAjXPcB+q1Ql2gFQA==
   dependencies:
     "@cm-utils/clamp" "^3.2.0"
     "@cm-utils/color-string-to-rgb" "^3.2.0"
     "@cm-utils/hsv-to-rgb" "^3.2.0"
+    "@cm-utils/hsva-conversion" "^0.0.2"
     "@cm-utils/rgb-to-hex" "^3.2.0"
     "@cm-utils/rgb-to-hsv" "^3.2.0"
     "@cm-utils/rgb-to-string" "^3.2.0"
-    "@cmds/css-internal" "^6.1.0"
+    "@cm-utils/round" "^0.0.2"
+    "@cm-utils/use-event-callback" "^0.0.2"
+    "@cmds/css-internal" "^7.1.0"
 
 "@cmds/css-global@^15.1.2":
   version "15.1.4"

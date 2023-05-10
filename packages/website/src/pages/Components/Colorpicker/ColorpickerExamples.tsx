@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {ColorPicker} from '@cmds/colorpicker';
+import {SwatchPicker} from '@cmds/colorpicker';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -13,9 +14,25 @@ import {rgbToHex} from '@cm-utils/rgb-to-hex';
  */
 const controls = [
     {
+        name: 'Examples',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Colorpicker',
+                id: 'colorpicker',
+            },
+            {
+                name: 'Swatchpicker',
+                id: 'swatchpicker',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
+        viewCategories: ['swatchpicker', 'colorpicker'],
         values: [
             {
                 name: 'Label',
@@ -28,6 +45,10 @@ const controls = [
             {
                 name: 'Manual control',
                 id: 'isManual',
+            },
+            {
+                name: 'Vertical hue slider',
+                id: 'isHueVertical',
             },
         ],
     },
@@ -47,6 +68,8 @@ const ColorpickerExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         label: true,
         isManual: false,
+        viewCategory: 'colorpicker',
+        isHueVertical: false,
     });
 
     useEffect(() => {
@@ -95,7 +118,7 @@ const ColorpickerExamples = () => {
     const [isPickerActive, setPickerActive] = useState(true);
 
 
-    const {hasBeforeMapSlot} = exampleState;
+    const {hasBeforeMapSlot, viewCategory} = exampleState;
 
     const [color, setColor] = useState('#cc0000');
 
@@ -110,10 +133,11 @@ const ColorpickerExamples = () => {
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
-                        componentSlot={
-                            <div>
+                        componentSlot={viewCategory === 'colorpicker'
+                            ? <div>
                                 <ColorPicker
                                     label="Favorite color"
+                                    hueSliderOrientation={exampleState.isHueVertical ? 'vertical' : 'horizontal'}
                                     hideLabel={!exampleState.label}
                                     beforeMapSlot={hasBeforeMapSlot ? <div style={{paddingBottom: '4px'}}>
                                             <h3 style={{fontSize: '10px', fontWeight: '500', textTransform: 'uppercase', marginBottom: '4px'}}>Recent colors</h3>
@@ -126,7 +150,8 @@ const ColorpickerExamples = () => {
                                                     style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(201, 84, 84)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
                                                         updateColorWithRGB('rgb(201, 84, 84)');
                                             }} />
-                                                <button style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(155 68 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                                                <button
+                                                    style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(155 68 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
                                                     updateColorWithRGB('rgb(155, 68, 199)');
                                                 }} />
                                         </div>
@@ -136,13 +161,36 @@ const ColorpickerExamples = () => {
                                     onChange={(newColor) => {
                                         setColor(newColor)
                                     }}
-                                    onInputClick={() => {
-                                        setPickerActive(true);
+                                    isColorPickerActive={exampleState.isManual ? isPickerActive : undefined}
+                                />
+                            </div> : <div>
+                                <SwatchPicker
+                                    label="Favorite color"
+                                    hueSliderOrientation={exampleState.isHueVertical ? 'vertical' : 'horizontal'}
+                                    hideLabel={!exampleState.label}
+                                    beforeMapSlot={hasBeforeMapSlot ? <div style={{paddingBottom: '4px'}}>
+                                            <h3 style={{fontSize: '10px', fontWeight: '500', textTransform: 'uppercase', marginBottom: '4px'}}>Recent colors</h3>
+                                            <div style={{display: 'flex', gap: '4px'}}>
+                                                <button
+                                                    style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(68, 168, 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                                                        updateColorWithRGB('rgb(68, 168, 199)');
+                                            }} />
+                                                <button
+                                                    style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(201, 84, 84)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                                                        updateColorWithRGB('rgb(201, 84, 84)');
+                                            }} />
+                                                <button
+                                                    style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(155 68 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                                                    updateColorWithRGB('rgb(155, 68, 199)');
+                                                }} />
+                                        </div>
+                                    </div> : undefined}
+                                    color={color}
+                                    id="example"
+                                    onChange={(newColor) => {
+                                        setColor(newColor)
                                     }}
-                                    onClose={() => {
-                                        setPickerActive(false);
-                                    }}
-                                    isColorpickerControlledOpen={exampleState.isManual ? isPickerActive : undefined}
+                                    isColorPickerActive={exampleState.isManual ? isPickerActive : undefined}
                                 />
                             </div>
                         }
@@ -165,7 +213,7 @@ const ColorpickerExamples = () => {
                 hiddenProps={['isManual']}
                 overrideOutput={`
 import React, {useState} from 'react';
-import {ColorPicker} from '@cmds/colorpicker';${exampleState.hasBeforeMapSlot ? `
+import {ColorPicker, SwatchPicker} from '@cmds/colorpicker';${exampleState.hasBeforeMapSlot ? `
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
 import {rgbToHex} from '@cm-utils/rgb-to-hex';
 ` : ''}
@@ -187,19 +235,24 @@ const Example = () => {
     }
     return (
         
-        <ColorPicker ${
+        <${exampleState.viewCategory === 'colorpicker' ? 'ColorPicker' : 'SwatchPicker'} ${
             exampleState.isManual
                 ? `
-            onInputClick={() => {
+            onOpenPicker={() => {
                 setPickerActive(true);
             }}
-            onClose={() => {
+            onClosePicker={() => {
                 setPickerActive(false);
             }}
-            isColorpickerControlledOpen={isPickerActive}`
+            isColorPickerActive={isPickerActive}`
                 : ``
         }
-            id="example-colorpicker"
+            id="example-colorpicker"${
+                exampleState.isHueVertical
+                    ? `
+            hueSliderOrientation="vertical"`
+                    : ``
+            }
             color={color} ${exampleState.hasBeforeMapSlot ? `
             beforeMapSlot={<div style={{paddingBottom: '4px'}}>
                 <h3 style={{fontSize: '10px', fontWeight: '500', textTransform: 'uppercase', marginBottom: '4px'}}>Recent colors</h3>

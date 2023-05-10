@@ -1,0 +1,180 @@
+import React, {useState, useEffect, useRef} from 'react';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
+import classNames from 'classnames';
+import {ColorPopup} from './ColorPopup';
+import {ColorPanel} from './ColorPanel';
+import {ColorSwatch} from './ColorSwatch';
+import {ColorInput} from './ColorInput';
+import {normalizeColorInput} from './colorHelpers';
+import './Colorpicker.scss';
+
+export interface SwatchPickerProps {
+    /*
+     * Slot to add custom content after the color map in the popup.
+     */
+    afterMapSlot?: React.ReactNode;
+    /*
+     * Slot to add custom content before the color map popup.
+     */
+    beforeMapSlot?: React.ReactNode;
+    /**
+     * Sets a default color for the Colorpicker.
+     */
+    color: string;
+    /**
+     * Visually hides the label.
+     */
+    hideLabel?: boolean;
+    /**
+     * A unique identifier for the component.
+     */
+    id: string;
+    /**
+     * Provides a label for the component. Hide with `hideLabel`.
+     */
+    label?: string;
+    /**
+     * Triggers any time a color changes, returns a color string.
+     */
+    onChange: (color: string) => void;
+    /**
+     * Hooks into changes to the picker opening for manual control. Only to be used with `isColorpickerControlledOpen`.
+     */
+    onOpenPicker?: () => void;
+    /**
+     * Hooks into changes to the picker closing for manual control. Only to be used with `isColorpickerControlledOpen`.
+     */
+    onClosePicker?: () => void;
+    /**
+     * The option to manually manage the picker's active state instead of internally.
+     */
+    isColorPickerActive?: boolean;
+    /**
+     * Allows setting the hue slider orientation. Defaults to horizontal.
+     */
+    hueSliderOrientation?: 'horizontal' | 'vertical';
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
+    qaOverride?: string;
+}
+
+const SwatchPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
+
+    const triggerButtonRef = useRef<HTMLButtonElement>(null);
+
+    const [isColorpickerActive, setColorpickerActive] = useState(false);
+
+    const [lastValidColor, setLastValidColor] = useState('#000000');
+
+    const isColorValid = (colorString: string) => {
+        return colorString.startsWith('#') && colorString.length === 7;
+    }
+
+    useEffect(() => {
+
+        const normalizedColor = normalizeColorInput(color)
+
+        if (isColorValid(normalizedColor)) {
+            setLastValidColor(normalizedColor);
+        }
+
+    }, [color]);
+
+    const handleColorchange = (newColor: string) => {
+        if (!isColorpickerActive) {
+            setColorpickerActive(true);
+        }
+        onChange(newColor);
+    }
+
+    const activatePicker = () => {
+        setColorpickerActive(true);
+        onOpenPicker();
+    }
+
+    const setPickerInactive = () => {
+        setColorpickerActive(false);
+        onClosePicker();
+
+        const normalizedColor = normalizeColorInput(color);
+
+        if (!isColorValid(normalizedColor)) {
+            onChange(lastValidColor);
+            return;
+        }
+
+        onChange(normalizedColor);
+    }
+
+    const validateAndApplyColor = () => {
+
+        const normalizedColor = normalizeColorInput(color);
+
+        // if we don't get a hex value from above - we know it's not valid
+        if (!isColorValid(normalizedColor)) {
+            onChange(lastValidColor);
+            return;
+        }
+
+        onChange(normalizedColor);
+
+    }
+
+    const handleKeys = (event: React.KeyboardEvent) => {
+
+        if (event.key === 'Tab' && event.shiftKey) {
+            setPickerInactive();
+        }
+    }
+
+    const activeProperty = isColorpickerExternallyActive !== undefined ? isColorpickerExternallyActive : isColorpickerActive;
+
+    return (
+        <div
+            className={classNames({
+            'cmds-colorpicker': true,
+            'cmds-colorpicker--swatchpicker': true,
+            [`qa-colorpicker-${id}`]: id && !qaOverride,
+            [`cmds-colorpicker--hue-orientation-${hueSliderOrientation}`]: true,
+            [`qa-${qaOverride}`]: qaOverride,
+        })}>
+            <label
+                className={classNames({
+                    'cmds-g-visuallyhidden': hideLabel,
+                    'cmds-label': true,
+                })}
+                htmlFor={id}>
+                {label}
+            </label>
+            <div
+                className="cmds-colorpicker__inner">
+                    <ColorSwatch onKeyDown={handleKeys} ref={triggerButtonRef} id={`cmds-colorpicker-swatch-${id}`} color={color} onClick={activatePicker} />
+
+                {activeProperty
+                ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
+                    <ColorPopup
+                        onClose={(triggerKey) => {
+                        setColorpickerActive(false);
+                        onClosePicker();
+                        validateAndApplyColor();
+                        if (triggerKey === 'Escape' && triggerButtonRef && triggerButtonRef.current) {
+                            triggerButtonRef.current.focus();
+                        }
+                    }}>
+                        {beforeMapSlot}
+                        <div className="cmds-colorpicker__panel-input-group">
+                            <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={handleColorchange} color={color} />
+                            <div className="cmds-colorpicker__panel-input">
+                                <ColorInput onChange={handleColorchange} color={color} id={`cmds-colorpicker-input-${id}`} />
+                            </div>
+                        </div>
+                        {afterMapSlot}
+                    </ColorPopup>
+                    </ReactClickOutside> : null}
+            </div>
+        </div>
+    )
+}
+
+export {SwatchPicker};

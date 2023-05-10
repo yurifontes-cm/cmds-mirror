@@ -1,0 +1,29 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+:root {
+    --cmds-interface-colorpicker-swatch-size: px($cmds-colorpicker-output-size); // 32
+    --cmds-interface-colorpicker-swatch-border-radius: px($cmds-colorpicker-inner-border-radius); // 3px
+}
+
+.cmds-colorpicker-swatch {
+    border-bottom: 1px solid rgba(0,0,0,0.25);
+    border-left: 1px solid rgba(0,0,0,0.2);
+    border-right: 1px solid rgba(0,0,0,0.2);
+    border-top: 1px solid rgba(0,0,0,0.15);
+    border-radius: var(--cmds-interface-colorpicker-swatch-border-radius);
+    flex-shrink: 0;
+    height: var(--cmds-interface-colorpicker-swatch-size);
+    position: relative;
+    width: var(--cmds-interface-colorpicker-swatch-size);
+
+    &:focus {
+        outline: 0;
+    }
+}
+
+.cmds-colorpicker-swatch.cmds-colorpicker-swatch--has-focus-ring {
+    &:focus {
+        box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+    }
+}

@@ -1,3 +1,15 @@
+
+#### 6.0.0 (8 May 2023)
+* Add: `<SwatchPicker />` child component, this uses the same interface as `<ColorPicker />` but is launched from a swatch button and contains the input inside of the colorpicker popup.
+* Add: Touch and Keyboard support to the picker interface.
+* Add: `hsl()` conversion capabilities to the `<Colorpicker />`
+* Change: The Colorpicker no longer accepts `rgba`, this will be re-introduced (as well as hsla and hex with alpha) when we add the flag ability to do opacity in the future.
+* Change: No longer accepts hex with alpha as input, it will revert to last valid colour if hex with alpha is used.
+* Change: border around the swatch better responds to lighter colors.
+* Change: many internals have been changed to address a bug discovered which affected the ability to move around darker colours introduced in `5.0.0`
+* Change: `isColorpickerControlledOpen` renamed to `isColorPickerActive` for clarity.
+* Fix: when hue slider gets to its max value, it no longer reverts to its min value.
+
 #### 5.1.1 (27 Apr 2023)
 * Fix: ensure custom property interfaces are correctly named with `cmds-interface-colorpicker` prefix.
 
