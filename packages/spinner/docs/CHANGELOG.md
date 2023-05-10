@@ -1,3 +1,6 @@
+#### 6.0.0 (10 May 2023)
+* Change: Spinner is now a function component.
+
 #### 5.2.0 (26 Oct 2022)
 * Add: Interface css Custom properties.
 
