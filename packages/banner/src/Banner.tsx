@@ -43,7 +43,7 @@ interface AppearanceDictionary {
     [key: string]: React.ReactNode;
 }
 
-const Banner = ({appearance = 'info', hasIcon = true, children, heading, id, onClose = () => {}, type = 'simple', qaOverride}) => {
+const Banner = ({appearance = 'info', hasIcon = true, children, heading, id, onClose = () => {}, type = 'simple', qaOverride}: BannerProps) => {
 
     const callBackFn = onClose;
 
