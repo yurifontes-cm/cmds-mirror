@@ -7,6 +7,7 @@ interface Props extends BaseIconProps {
     size: IconSize;
 }
 
+
 const CautionIcon = ({color = 'currentColor', ...rest}: Props) => {
 
     return (
