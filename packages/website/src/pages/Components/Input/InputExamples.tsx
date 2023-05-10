@@ -176,6 +176,7 @@ const InputExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -224,15 +225,20 @@ const InputExamples = () => {
         button: <Button appearance="flat-primary" id="example-input-connect-right">Submit</Button>,
     };
 
+    const [inputValue, setInputValue] = useState('');
+
     const displayComponent = {
         'single':
             <div style={{width: '100%'}}>
-                {exampleState.component === 'input' ?
-                    <Input
-                        id="example-input"
-                        label="Full name"
-                        onChange={() => {}}
-                        {...{
+                {exampleState.component === 'input'
+                    ? <Input
+                            id="example-input"
+                            label="Full name"
+                            onChange={(e) => {
+                                setInputValue(e.currentTarget.value);
+                            }}
+                            value={inputValue}
+                            {...{
                             connectRight: displayConnectRight[exampleState.connectRight],
                             required: exampleState.required,
                             hideLabel: !exampleState.hasLabel,
@@ -248,8 +254,7 @@ const InputExamples = () => {
                             iconSlotRight: exampleState.iconSlotRight && <CloseIcon size="16" />,
                         }}
                     />
-                :
-                    <SearchInput
+                : <SearchInput
                         id="example-search-input"
                         label="Search lists"
                         onChange={(event: React.FormEvent<HTMLInputElement>) => {
@@ -486,7 +491,7 @@ export {Example};`,
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={exampleState.viewCategory === 'multi' ? codeSample['multi'] : codeSample[exampleState.component]}
+                overrideOutput={exampleState.viewCategory === 'multi' ? codeSample.multi : codeSample[exampleState.component]}
                 cssCode={exampleState.viewCategory === 'multi' && `.c-form-row {
     display: flex;
 }
