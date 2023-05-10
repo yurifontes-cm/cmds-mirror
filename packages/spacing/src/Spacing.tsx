@@ -1,155 +1,80 @@
-import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
+import React from 'react';
 import classNames from 'classnames';
 import './Spacing.scss';
 
 type Sizes = 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
 
 interface Props {
+    /**
+     * Adds spacing to a single side. Bottom.
+     */
     bottom?: Sizes;
+    /**
+     * Adds spacing to a single side. Top.
+     */
     top?: Sizes;
+    /**
+     * Adds spacing to a single side. Left.
+     */
     left?: Sizes;
+    /**
+     * Adds spacing to a single side. Right.
+     */
     right?: Sizes;
+    /**
+     * Adds spacing to the inside of the content on the left and right sides.
+     */
     horizontal?: Sizes;
+    /**
+     * Adds spacing to the inside of the content on the top and bottom.
+     */
     vertical?: Sizes;
+    /**
+     * Adds spacing inside the content.
+     */
     inside?: Sizes;
+    /**
+     * Adds spacing to the bottom of the content only.
+     */
     below?: Sizes;
+    /**
+     * Adds spacing between child elements.
+     */
     between?: Sizes;
+    /**
+     * Contents of the Spacing area.
+     */
     children: React.ReactNode | React.ReactNode[];
 }
 
-class Spacing extends PureComponent<Props> {
-    static propTypes = {
-        /**
-         * Contents of the Spacing area.
-         */
-        children: PropTypes.node.isRequired,
-        /**
-         * Adds spacing to a single side. Top.
-         */
-        top: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
-        /**
-         * Adds spacing to a single side. Right.
-         */
-        right: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
-        /**
-         * Adds spacing to a single side. Bottom.
-         */
-        bottom: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
-        /**
-         * Adds spacing to a single side. Left.
-         */
-        left: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
-        /**
-         * Adds spacing to the inside of the content on the left and right sides.
-         */
-        horizontal: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
-        /**
-         * Adds spacing to the inside of the content on the top and bottom.
-         */
-        vertical: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
-        /**
-         * Adds spacing inside the content.
-         */
-        inside: PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'large', 'x-large', 'xx-large', 'none']),
-        /**
-         * Adds spacing to the bottom of the content only.
-         */
-        below: PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'large', 'x-large', 'xx-large', 'none']),
-        /**
-         * Adds spacing between child elements.
-         */
-        between: PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'large', 'x-large', 'xx-large', 'none']),
-    };
+const Spacing = ({
+    bottom,
+    top,
+    left,
+    right,
+    horizontal,
+    vertical,
+    inside = 'none',
+    below,
+    between,
+    children,
+}: Props) => {
 
-    static defaultProps = {
-        inside: 'none',
-    };
+    const classList = classNames({
+        'cmds-spacing': true,
+        [`cmds-spacing--inside-top-${top || vertical || inside}`]: (top || vertical || inside),
+        [`cmds-spacing--inside-right-${right || horizontal || inside}`]: (top || horizontal || inside),
+        [`cmds-spacing--inside-bottom-${bottom || vertical || inside}`]: (top || vertical || inside),
+        [`cmds-spacing--inside-left-${left || horizontal || inside}`]: (top || horizontal || inside),
+        [`cmds-spacing--outside-${below}`]: below,
+        [`cmds-spacing--children`]: between,
+        [`cmds-spacing--children-${between}`]: between,
+    });
 
-    render() {
-        const {
-            children,
-            horizontal,
-            vertical,
-            inside,
-            below,
-            between,
-            top,
-            right,
-            bottom,
-            left,
-        } = this.props;
-
-        const classList = classNames({
-            'cmds-spacing': true,
-            [`cmds-spacing--inside-top-${top || vertical || inside}`]: (top || vertical || inside),
-            [`cmds-spacing--inside-right-${right || horizontal || inside}`]: (top || horizontal || inside),
-            [`cmds-spacing--inside-bottom-${bottom || vertical || inside}`]: (top || vertical || inside),
-            [`cmds-spacing--inside-left-${left || horizontal || inside}`]: (top || horizontal || inside),
-            [`cmds-spacing--outside-${below}`]: below,
-            [`cmds-spacing--children`]: between,
-            [`cmds-spacing--children-${between}`]: between,
-        });
-
-        return (
-            <div className={classList}>
-                <div className="cmds-spacing__inner">{children}</div>
-            </div>);
-    }
+    return (
+        <div className={classList}>
+            <div className="cmds-spacing__inner">{children}</div>
+        </div>);
 }
 
 export {Spacing};
