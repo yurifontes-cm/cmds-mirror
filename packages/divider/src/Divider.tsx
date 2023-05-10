@@ -1,61 +1,38 @@
-import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
+import React from 'react';
 import classNames from 'classnames';
 import './Divider.scss';
 
-interface Props {
+interface SpacingDictionary {
+    [key: string]: string;
+}
+
+export interface DividerProps {
     /**
      * Specifies amount of spacing above and below the Divider.
      */
     spacing: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
 }
 
-interface SpacingDictionary {
-    [key: string]: string;
-}
-// need to make typescript understand a default prop
-
-class Divider extends PureComponent<Props> {
-    static propTypes = {
-        spacing: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
+const Divider = ({spacing = 'none'}) => {
+    const spacingTypes: SpacingDictionary = {
+        tiny: 'tiny',
+        small: 'small',
+        base: 'base',
+        medium: 'medium',
+        large: 'large',
+        'x-large': 'x-large',
+        'xx-large': 'xx-large',
+        none: 'none',
     };
 
-    static defaultProps = {
-        spacing: 'none',
-    };
+    const spacingType = spacingTypes[spacing];
 
-    render() {
-        const {spacing} = this.props;
+    const classList = classNames({
+        'cmds-divider': true,
+        [`cmds-divider--spacing-${spacingType}`]: spacingType,
+    });
 
-        const spacingTypes: SpacingDictionary = {
-            tiny: 'tiny',
-            small: 'small',
-            base: 'base',
-            medium: 'medium',
-            large: 'large',
-            'x-large': 'x-large',
-            'xx-large': 'xx-large',
-            none: 'none',
-        };
-
-        const spacingType = spacingTypes[spacing];
-
-        const classList = classNames({
-            'cmds-divider': true,
-            [`cmds-divider--spacing-${spacingType}`]: spacingType,
-        });
-
-        return <div className={classList} />;
-    }
+    return <div className={classList} />;
 }
 
 export {Divider};
