@@ -1,5 +1,4 @@
-import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
+import React from 'react';
 import classNames from 'classnames';
 import './Progress.scss';
 import {PulsingBar} from './PulsingBar';
@@ -22,20 +21,38 @@ interface ProgressTheme {
     borderRadius?: string;
 }
 
-interface Props {
+interface ProgressProps {
+    /** Adds actions on the right side underneath the progress bar. */
     actionSlot?: React.ReactNode | React.ReactNode[];
+    /** Adds an accessible name to the progress bar. */
     ariaLabel?: string;
+    /* Deprecated */
+    children?: React.ReactNode;
+    /** Adds styling to the component. */
     appearance: 'line' | 'line-top';
+    /** Specifies the color of the progress bar. */
     color: 'green' | 'yellow';
+     /** Content that displays above the component. */
     descriptionSlot?: React.ReactNode | React.ReactNode[];
+    /** A unique identifier used for testing. */
     id?: string;
+    /** Add a pulsing animation to the bar. */
     isPulsing?: boolean;
+    /** Specifies the percentage of the progress bar, out of 100%. */
     percent: number;
+    /** Content that displays percent related text on the left side underneath the progress bar */
     percentSlot?: React.ReactNode | React.ReactNode[];
+    /** Specifies speed of the transition. */
     speed?: 'slow' | 'base' | 'fast' | 'instant';
+    /** Adds the maximum number of increments in the component. */
     stepMax: number;
+    /** Adds the value of the current increment. */
     stepNow?: number;
-    theme?: ProgressTheme;
+    /**
+     * Allows setting theme for trackColor, backgroundColor, stroke width, and border-radius.
+     */
+    theme?: Partial<ProgressTheme>;
+    /** Custom qa hook */
     qaOverride?: string;
 }
 
@@ -46,74 +63,24 @@ interface Props {
  *
  * If the text is provided, the screenreader will announce the updates of the text.
  */
-class Progress extends PureComponent<Props> {
-    static propTypes = {
-        /** Adds actions on the right side underneath the progress bar. */
-        actionSlot: PropTypes.node,
-        /** Adds styling to the component. */
-        appearance: PropTypes.oneOf(['line', 'line-top']),
-        /** Adds an accessible name to the progress bar. */
-        ariaLabel: PropTypes.string,
-        /** 💀 Deprecated - use `descriptionSlot` for displaying content above the component. */
-        children: PropTypes.node,
-        /** Specifies the color of the progress bar. */
-        color: PropTypes.oneOf(['green', 'yellow']),
-        /** Content that displays above the component. */
-        descriptionSlot: PropTypes.node,
-        /** A unique identifier used for testing. */
-        id: PropTypes.string,
-        /** Add a pulsing animation to the bar. */
-        isPulsing: PropTypes.bool,
-        /** Specifies the percentage of the progress bar, out of 100%. */
-        percent: PropTypes.number.isRequired,
-        /** Content that displays percent related text on the left side underneath the progress bar */
-        percentSlot: PropTypes.node,
-        /** Custom qa hook */
-        qaOverride: PropTypes.string,
-        /** Specifies speed of the transition. */
-        speed: PropTypes.oneOf(['slow', 'base', 'fast', 'instant']),
-        /** Adds the maximum number of increments in the component. */
-        stepMax: PropTypes.number,
-        /** Adds the value of the current increment. */
-        stepNow: PropTypes.number,
-        /**
-         * Allows setting theme for trackColor, backgroundColor, stroke width, and border-radius.
-         */
-        theme: PropTypes.shape({
-            trackColor: PropTypes.string,
-            backgroundColor: PropTypes.string,
-            strokeWidth: PropTypes.string,
-            borderRadius: PropTypes.string,
-        }),
-    };
 
-    static defaultProps = {
-        appearance: 'line',
-        color: 'green',
-        percent: 0,
-        speed: 'base',
-        stepMax: 100,
-    };
 
-    render() {
-        const {
-            actionSlot,
-            ariaLabel,
-            appearance,
-            children,
-            color,
-            descriptionSlot,
-            id,
-            isPulsing,
-            percentSlot,
-            percent,
-            qaOverride,
-            speed,
-            stepMax,
-            stepNow,
-            theme = {},
-            ...props
-        } = this.props;
+const Progress = ({
+    actionSlot,
+    ariaLabel,
+    appearance = 'line',
+    children,
+    color = 'green',
+    descriptionSlot,
+    id,
+    isPulsing,
+    percentSlot,
+    percent = 0,
+    qaOverride,
+    speed = 'base',
+    stepMax = 100,
+    stepNow,
+    theme = {}, ...rest}: ProgressProps) => {
 
         const appearanceTypes = {
             line: 'line',
@@ -164,7 +131,7 @@ class Progress extends PureComponent<Props> {
         }
 
         return (
-            <div {...props} className={classList}>
+            <div {...rest} className={classList}>
                 {(children || descriptionSlot) && appearance !== 'line-top' && (
                     <div aria-live="polite" className="cmds-progress__heading">
                         {children}
@@ -219,7 +186,6 @@ class Progress extends PureComponent<Props> {
                 )}
             </div>
         );
-    }
 }
 
 export {Progress};
