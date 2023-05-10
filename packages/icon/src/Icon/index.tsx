@@ -1,5 +1,4 @@
 import React, {PureComponent, SVGProps} from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Icon.scss';
 
@@ -25,54 +24,45 @@ interface IconProps extends BaseIconProps {
     children: React.ReactNode;
 }
 
-class Icon extends PureComponent<IconProps & SVGProps<SVGSVGElement>> {
-    static defaultProps = {
-        color: 'currentColor',
-        size: 'small',
+const Icon = ({
+    color = 'currentColor',
+    size = 'small',
+    label,
+    viewBox,
+    isInlineBlock,
+    children,
+    isExactSize = false,
+    ...rest
+}: IconProps) => {
+    const iconSizes = [
+        '8', '16', '20', '24', '28', '32', '64', 'tiny', 'small', 'base', 'medium', 'x-large',
+    ];
+
+    const isStandardSize = iconSizes.includes(size);
+
+    const iconStyles = {
+        height: size,
+        width: size,
     };
 
-    render() {
-        const {
-            color,
-            label,
-            size,
-            viewBox,
-            isInlineBlock,
-            children,
-            isExactSize = false,
-            ...props
-        } = this.props;
-
-        const iconSizes = [
-            '8', '16', '20', '24', '28', '32', '64', 'tiny', 'small', 'base', 'medium', 'x-large',
-        ];
-
-        const isStandardSize = iconSizes.includes(size);
-
-        const iconStyles = {
-            height: size,
-            width: size,
-        };
-
-        return (
-            <svg
-                aria-hidden="true"
-                aria-label={label}
-                className={classNames('cmds-icon', {
-                    [`cmds-icon--size-${size}`]: isStandardSize,
-                    'cmds-icon--block': !isInlineBlock,
-                    'cmds-icon--is-exact-size': isExactSize,
-                })}
-                focusable="false"
-                fill={color}
-                viewBox={viewBox}
-                style={!isStandardSize && size ? iconStyles : {}}
-                xmlns="http://www.w3.org/2000/svg"
-                {...props}>
-                {children}
-            </svg>
-        );
-    }
+    return (
+        <svg
+            aria-hidden="true"
+            aria-label={label}
+            className={classNames('cmds-icon', {
+                [`cmds-icon--size-${size}`]: isStandardSize,
+                'cmds-icon--block': !isInlineBlock,
+                'cmds-icon--is-exact-size': isExactSize,
+            })}
+            focusable="false"
+            fill={color}
+            viewBox={viewBox}
+            style={!isStandardSize && size ? iconStyles : {}}
+            xmlns="http://www.w3.org/2000/svg"
+            {...rest}>
+            {children}
+        </svg>
+    );
 }
 
 export {Icon};
