@@ -1,4 +1,4 @@
-import React, {PureComponent} from 'react';
+import React from 'react';
 import './SkeletonLoader.scss';
 
 const I18N = {
@@ -14,9 +14,8 @@ interface Props {
     children: React.ReactNode | React.ReactNode[];
 }
 
-class SkeletonLoader extends PureComponent<Props> {
-    render() {
-        const {children} = this.props;
+const SkeletonLoader = (props: Props) => {
+    const {children} = props;
 
         return (
             <div className="cmds-skeleton-loader">
@@ -24,7 +23,6 @@ class SkeletonLoader extends PureComponent<Props> {
                 <div aria-hidden="true">{children}</div>
             </div>
         );
-    }
 }
 
 export {SkeletonLoader};

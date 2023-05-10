@@ -5,9 +5,8 @@ interface Props {
     width?: string;
 }
 
-class SkeletonLoaderItem extends PureComponent<Props> {
-    render() {
-        const {width} = this.props;
+const SkeletonLoaderItem = (props: Props) => {
+    const {width} = props;
 
         const itemWidth = {
             width: `${width}`,
@@ -16,7 +15,6 @@ class SkeletonLoaderItem extends PureComponent<Props> {
         return (
             <div className="cmds-skeleton-loader__row-item" style={itemWidth} />
         );
-    }
 }
 
 export {SkeletonLoaderItem};

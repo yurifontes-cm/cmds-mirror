@@ -5,16 +5,14 @@ interface Props {
     children: React.ReactNode | React.ReactNode[];
 }
 
-class SkeletonLoaderRow extends PureComponent<Props> {
-    render() {
-        const {children} = this.props;
+const SkeletonLoaderRow = (props: Props) => {
+    const {children} = props;
 
         return (
             <div className="cmds-skeleton-loader__row">
                 {children}
             </div>
         );
-    }
 }
 
 export {SkeletonLoaderRow};
