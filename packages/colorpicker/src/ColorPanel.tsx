@@ -41,4 +41,4 @@ const ColorPanel = ({
   );
 };
 
-export {ColorPanel}
+export {ColorPanel};
