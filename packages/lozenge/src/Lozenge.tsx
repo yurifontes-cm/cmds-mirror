@@ -1,60 +1,40 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
-import React, {PureComponent} from 'react';
+import React from 'react';
 import './Lozenge.scss';
 
 interface Props {
+    /**
+     * Applies styling to the component.
+     */
     appearance?: 'light' | 'dark';
+    /**
+     * Contents of the Lozenge.
+     */
     children: React.ReactNode | React.ReactNode[];
-    theme?: {
+    /**
+     * Allows you to set the theme for background and text color.
+     */
+    theme?: Partial<{
         color: string;
         backgroundColor: string;
-    }
+    }>
+    /**
+     * Specifies if the component’s text is uppercase.
+     */
     isUppercase?: boolean;
 }
 
-class Lozenge extends PureComponent<Props> {
-    static propTypes = {
-        /**
-         * Applies styling to the component.
-         */
-        appearance: PropTypes.oneOf(['light', 'dark']),
-        /**
-         * Allows you to set the theme for background and text color.
-         */
-        theme: PropTypes.shape({
-            color: PropTypes.string,
-            backgroundColor: PropTypes.string,
-        }),
-        /**
-         * Contents of the Lozenge.
-         */
-        children: PropTypes.node.isRequired,
-        /**
-         * Specifies if the component’s text is uppercase.
-         */
-        isUppercase: PropTypes.bool,
-    };
+const Lozenge = ({appearance = 'light', children, theme = {}, isUppercase = true}: Props) => {
+    const classList = classNames(
+        {
+            'cmds-lozenge': true,
+            [`cmds-lozenge--${appearance}`]: appearance,
+            [`cmds-lozenge--uppercase`]: isUppercase,
+        },
+    );
 
-    static defaultProps = {
-        appearance: 'light',
-        isUppercase: true,
-    };
-
-    render() {
-        const {appearance, children, theme = {}, isUppercase} = this.props;
-
-        const classList = classNames(
-            {
-                'cmds-lozenge': true,
-                [`cmds-lozenge--${appearance}`]: appearance,
-                [`cmds-lozenge--uppercase`]: isUppercase,
-            },
-        );
-
-        return (<span
-            style={{...theme}} className={classList}>{children}</span>);
-    }
+    return (<span
+        style={{...theme}} className={classList}>{children}</span>);
 }
 
 export {Lozenge};
