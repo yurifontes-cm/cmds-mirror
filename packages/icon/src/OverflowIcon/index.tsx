@@ -8,7 +8,7 @@ interface Props extends BaseIconProps {
 
 const OverflowIcon = ({color = 'currentColor', ...rest}: Props) => {
     return (
-        <Icon fill="none" viewBox="0 0 24 24" {...this.props}>
+        <Icon fill="none" viewBox="0 0 24 24" {...rest}>
             <circle
                 cx="12"
                 cy="12"

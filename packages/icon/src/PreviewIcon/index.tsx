@@ -8,7 +8,7 @@ interface Props extends BaseIconProps {
 
 const PreviewIcon = ({color = 'currentColor', ...rest}: Props) => {
     return (
-        <Icon fill="none" viewBox="0 0 24 24" {...this.props}>
+        <Icon fill="none" viewBox="0 0 24 24" {...rest}>
             <rect
                 x="2"
                 y="3"

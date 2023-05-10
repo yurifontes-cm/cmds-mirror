@@ -14,7 +14,7 @@ const LoaderIcon = ({color = 'currentColor', ...rest}: Props) => {
             strokeLinecap="round"
             strokeLinejoin="round"
             viewBox="0 0 24 24"
-            {...this.props}
+            {...rest}
             fill="none"
     >
         <line x1="12" y1="2" x2="12" y2="6" />

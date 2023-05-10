@@ -8,7 +8,7 @@ interface Props extends BaseIconProps {
 
 const ThumbnailIcon = ({color = 'currentColor', ...rest}) => {
     return (
-        <Icon fill="none" viewBox="0 0 24 24" {...this.props}>
+        <Icon fill="none" viewBox="0 0 24 24" {...rest}>
             <path
                 d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"
                 stroke={color}

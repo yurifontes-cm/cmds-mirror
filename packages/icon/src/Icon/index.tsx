@@ -14,7 +14,7 @@ export interface BaseIconProps {
     /** Ensures the icon can not be smaller than the dimensions given */
     isExactSize?: boolean;
     /** Allows you to choose from a number of standard sizes. */
-    size: '8' | '16' | '20' | '24' | '28' | '32' | '64' | 'tiny' | 'small' | 'base' | 'medium' | 'x-large' | string;
+    size?: '8' | '16' | '20' | '24' | '28' | '32' | '64' | 'tiny' | 'small' | 'base' | 'medium' | 'x-large' | string;
 }
 
 interface IconProps extends BaseIconProps {
@@ -33,7 +33,7 @@ const Icon = ({
     children,
     isExactSize = false,
     ...rest
-}: IconProps) => {
+}: IconProps & SVGProps<SVGSVGElement>) => {
     const iconSizes = [
         '8', '16', '20', '24', '28', '32', '64', 'tiny', 'small', 'base', 'medium', 'x-large',
     ];
