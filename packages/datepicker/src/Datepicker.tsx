@@ -103,7 +103,6 @@ interface HorizontalPosition {
     left: string;
 }
 
-const DATEPICKER_TOP_SPACE = 4;
 const DATEPICKER_BOTTOM_SPACE = -20;
 
 /**
@@ -598,7 +597,7 @@ const Datepicker = ({
 
         const {viewportHeight, pixelsRequiredToOpenBottom, pixelsRequiredToOpenTop, datepickerHeight} = viewportDetails;
 
-        const defaultTopPosition = `${datepickerHeight + DATEPICKER_TOP_SPACE}px`;
+        const defaultTopPosition = `${datepickerHeight}px`;
         const defaultBottomPosition = `${datepickerHeight + DATEPICKER_BOTTOM_SPACE}px`;
 
         const horizontalPosition = getHorizontalPosition(viewportDetails);
