@@ -1,3 +1,6 @@
+#### 3.1.0 (11 May 2023)
+* Update: handle horizontal alignment based on viewport detection  
+
 #### 3.0.0 (26 Sep 2022)
 * Remove: `version` property.
 
