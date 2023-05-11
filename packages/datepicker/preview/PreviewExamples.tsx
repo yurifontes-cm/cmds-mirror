@@ -39,10 +39,9 @@ const controlSetup = {
         label: true,
         isClearable: false,
     },
-}
+};
 
 const ViewportExample = ({controlState: exampleState}) => {
-
     const [inputChangePicker, setInputChangePicker] = useState(undefined);
 
     const disabledDateProps = exampleState.hasDisabledDates
@@ -52,27 +51,28 @@ const ViewportExample = ({controlState: exampleState}) => {
           }
         : {};
 
-    return (<div style={{height: '200vh', display: 'flex', 'align-items': 'center'}}>
-        <Datepicker
-            isDateError={exampleState.isDateError}
-            date={{year: '2018', month: '11', day: '18'}}
-            disableDates={disabledDateProps}
-            isDateBlank={true}
-            hideLabel={!exampleState.label}
-            validateErrorMessage="Formatting error"
-            label="Start Date"
-            onDateChange={(dateObj) => {}}
-            isClearable={exampleState.isClearable}
-            onInputChange={(value) => {
-                        setInputChangePicker(value);
-                    }}
-            id="start-date-example-viewport"
-                />
-    </div>);
-}
+    return (
+        <div style={{height: '200vh', display: 'flex', 'align-items': 'center'}}>
+            <Datepicker
+                isDateError={exampleState.isDateError}
+                date={{year: '2018', month: '11', day: '18'}}
+                disableDates={disabledDateProps}
+                isDateBlank={true}
+                hideLabel={!exampleState.label}
+                validateErrorMessage="Formatting error"
+                label="Start Date"
+                onDateChange={(dateObj) => {}}
+                isClearable={exampleState.isClearable}
+                onInputChange={(value) => {
+                    setInputChangePicker(value);
+                }}
+                id="start-date-example-viewport"
+            />
+        </div>
+    );
+};
 
 const InteractiveExample = ({controlState: exampleState}) => {
-
     const [inputChangePicker, setInputChangePicker] = useState(undefined);
 
     const disabledDateProps = exampleState.hasDisabledDates
@@ -83,34 +83,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
         : {};
 
     useEffect(() => {
-         console.log({inputChangePicker});
+        console.log({inputChangePicker});
     }, [inputChangePicker]);
 
-
-    return (<div>
-                <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
-            <Datepicker
-                isDateError={exampleState.isDateError}
-                date={{year: '2018', month: '11', day: '18'}}
-                disableDates={disabledDateProps}
-                isDateBlank={true}
-                hideLabel={!exampleState.label}
-                validateErrorMessage="Formatting error"
-                label="Start Date"
-                onOpen={() => {
-                    console.log('calendar opened!');
-                }}
-                onClose={() => {
-                    console.log('calendar closed');
-                }}
-                onDateChange={(dateObj) => {}}
-                isClearable={exampleState.isClearable}
-                onInputChange={(value) => {
-                    setInputChangePicker(value);
-                }}
-                id="start-date-example"
-            />
-            {exampleState.isRanged ? (
+    return (
+        <div>
+            <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
                 <Datepicker
                     isDateError={exampleState.isDateError}
                     date={{year: '2018', month: '11', day: '18'}}
@@ -119,16 +97,40 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     hideLabel={!exampleState.label}
                     validateErrorMessage="Formatting error"
                     label="Start Date"
+                    onOpen={() => {
+                        console.log('calendar opened!');
+                    }}
+                    onClose={() => {
+                        console.log('calendar closed');
+                    }}
                     onDateChange={(dateObj) => {}}
                     isClearable={exampleState.isClearable}
                     onInputChange={(value) => {
                         setInputChangePicker(value);
                     }}
                     id="start-date-example"
-                />) : null}
+                />
+                {exampleState.isRanged ? (
+                    <Datepicker
+                        isDateError={exampleState.isDateError}
+                        date={{year: '2018', month: '11', day: '18'}}
+                        disableDates={disabledDateProps}
+                        isDateBlank={true}
+                        hideLabel={!exampleState.label}
+                        validateErrorMessage="Formatting error"
+                        label="End Date"
+                        onDateChange={(dateObj) => {}}
+                        isClearable={exampleState.isClearable}
+                        onInputChange={(value) => {
+                            setInputChangePicker(value);
+                        }}
+                        id="end-date-example"
+                    />
+                ) : null}
             </div>
-        </div>);
-}
+        </div>
+    );
+};
 
 const examples = [
     {

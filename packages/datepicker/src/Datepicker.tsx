@@ -1,15 +1,24 @@
-import React, {useState, useEffect, useRef, Fragment} from 'react';
+import React, {useState, useEffect, useRef, Fragment, useLayoutEffect} from 'react';
 import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {CloseIcon} from '@cmds/icon';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {getJsDate, createCalendarBase, displayDate, getCalDetails, checkIfNan, checkDisabledDate, isSetDate} from './utils/calendarUtils';
+import {
+    getJsDate,
+    createCalendarBase,
+    displayDate,
+    getCalDetails,
+    checkIfNan,
+    checkDisabledDate,
+    isSetDate,
+} from './utils/calendarUtils';
 import {dateObjectToState} from './utils/dateObjectToState';
 import {monthMinMax} from './utils/monthMinMax';
 import {CalendarTable} from './CalendarTable';
 import {CalendarHeader} from './CalendarHeader';
 import {DateInput} from './DateInput';
 import {CalendarNav} from './CalendarNav';
+import {getViewportDetails} from './utils/viewportUtils';
 
 interface DatepickerProps {
     /** Objects with year, month and day. */
@@ -82,6 +91,21 @@ export type CallbackTypes = {
     errorCode: ErrorCodes;
 };
 
+interface PopupOffset {
+    left: string;
+    right: string;
+    bottom: string;
+    top: string;
+}
+
+interface HorizontalPosition {
+    right: string;
+    left: string;
+}
+
+const DATEPICKER_TOP_SPACE = 4;
+const DATEPICKER_BOTTOM_SPACE = -20;
+
 /**
  * The currentDate, currentMonth, currentYear is the value choosen and displayed in the input field.
  * The selectedDate, selectedMonth, selectedYear is the value selected and updated with the keyboard keys.
@@ -112,7 +136,7 @@ const Datepicker = ({
     const datepickerPopupRef = useRef<HTMLDivElement>(null!);
     const datePickerRef = useRef<HTMLDivElement>(null!);
 
-    const [popupDirection, setPopupDirection] = useState('below');
+    const [offset, setOffset] = useState<PopupOffset>();
 
     // declare const
     const calId = `${date.year}${date.month}${date.day}-${id}`;
@@ -530,42 +554,92 @@ const Datepicker = ({
         focusableElement.focus();
     });
 
-    const manageViewport = () => {
+    const getHorizontalPosition = (viewportDetails: {
+        datepickerLeft: number;
+        viewportWidth: number;
+        pixelsRequiredToOpenLeft: number;
+        pixelsRequiredToOpenRight: number;
+    }): HorizontalPosition => {
+        const {datepickerLeft, viewportWidth, pixelsRequiredToOpenLeft, pixelsRequiredToOpenRight} = viewportDetails;
+
+        // we need to open from the right edge of the trigger
+        if (pixelsRequiredToOpenRight >= viewportWidth && pixelsRequiredToOpenLeft >= 0) {
+            return {
+                right: '0px',
+                left: 'auto',
+            };
+        }
+
+        // there isn't enough room left or right, so we try and open the dialog box on the left edge of the screen
+        if (pixelsRequiredToOpenRight >= viewportWidth && pixelsRequiredToOpenLeft < 0) {
+            return {
+                left: `-${datepickerLeft}px`,
+                right: 'auto',
+            };
+        }
+
+        // we need to open from the left edge of the trigger
+        return {
+            left: '0px',
+            right: 'auto',
+        };
+    };
+
+    const getViewportOffset = (): PopupOffset | undefined => {
         const popupElement = datepickerPopupRef.current;
 
         const datepickerElement = datePickerRef.current;
 
         if (!popupElement || !datepickerElement) {
-            return;
+            return undefined;
         }
 
-        const boundingClientRect = popupElement.getBoundingClientRect();
+        const viewportDetails = getViewportDetails(popupElement, datepickerElement);
 
-        const datepickerDimensions = datepickerElement.getBoundingClientRect();
+        const {viewportHeight, pixelsRequiredToOpenBottom, pixelsRequiredToOpenTop, datepickerHeight} = viewportDetails;
 
-        const {height, bottom, right, left, width} = boundingClientRect;
+        const defaultTopPosition = `${datepickerHeight + DATEPICKER_TOP_SPACE}px`;
+        const defaultBottomPosition = `${datepickerHeight + DATEPICKER_BOTTOM_SPACE}px`;
 
-        const {top: datePickerTop} = datepickerDimensions;
+        const horizontalPosition = getHorizontalPosition(viewportDetails);
 
-        const COLLISION_BUFFER = 48;
+        // it should open bottom if it has space to open bottom
+        const hasSpaceToOpenBottom = pixelsRequiredToOpenBottom <= viewportHeight;
+        // and if there's no space either side
+        const hasNoSpaceEitherTopOrBottom = pixelsRequiredToOpenBottom > viewportHeight && pixelsRequiredToOpenTop < 0;
 
-        const viewportBottom = window.innerHeight;
+        if (hasSpaceToOpenBottom || hasNoSpaceEitherTopOrBottom) {
+            return {
+                top: defaultTopPosition,
+                bottom: 'auto',
+                ...horizontalPosition,
+            };
+        }
 
-        const availableSpaceTop = datePickerTop - height + COLLISION_BUFFER;
+        if (!hasSpaceToOpenBottom) {
+            return {
+                top: 'auto',
+                bottom: defaultBottomPosition,
+                ...horizontalPosition,
+            };
+        }
 
-        const availableSpaceBottom = (datePickerTop + height + COLLISION_BUFFER);
+        return {
+            top: defaultTopPosition,
+            bottom: 'auto',
+            ...horizontalPosition,
+        };
+    };
 
-        const isOutOfBoundsTop = availableSpaceTop < 0;
+    useLayoutEffect(() => {
+        if (showCal) {
+            const viewportOffset = getViewportOffset();
 
-        const isOutOfBoundsBottom = viewportBottom < availableSpaceBottom;
-
-        const shouldOpenBottom = (isOutOfBoundsTop && isOutOfBoundsBottom) || !isOutOfBoundsBottom;
-
-        const direction = shouldOpenBottom ? 'bottom' : 'top';
-
-        setPopupDirection(direction);
-
-    }
+            if (viewportOffset !== undefined) {
+                setOffset(viewportOffset);
+            }
+        }
+    }, [showCal]);
 
     // set the initial height of the calendar
     // mark the current date in the calendar
@@ -584,10 +658,8 @@ const Datepicker = ({
 
         // trigger callback if the calendar opens
         if (showCal === true) {
-            manageViewport();
-           onOpen();
+            onOpen();
         }
-
     }, [showCal]);
 
     // Update the error message
@@ -604,7 +676,6 @@ const Datepicker = ({
     // classNames
     const datepickerClassNames = classNames({
         'cmds-datepicker': true,
-        [`cmds-date-picker--direction-${popupDirection}`]: popupDirection,
         [`qa-datepicker-${qaOverride}`]: qaOverride,
         'has-no-label': hideLabel,
     });
@@ -613,9 +684,10 @@ const Datepicker = ({
         <ReactClickOutside id={`datepicker-${calId}`} callback={handleClickOutside}>
             <div
                 ref={datePickerRef}
-                className={datepickerClassNames} onKeyDown={(event) => {
-                onKeyChange(event);
-            }}>
+                className={datepickerClassNames}
+                onKeyDown={(event) => {
+                    onKeyChange(event);
+                }}>
                 <div className="cmds-datepicker__input-wrapper">
                     <DateInput
                         onChangeDate={onChangeDate}
@@ -643,8 +715,11 @@ const Datepicker = ({
                 </div>
                 {showCal && (
                     <Fragment>
-                        <div ref={datepickerPopupRef} className={`qa-cmds-datepicker-calendar-view-${id} cmds-datepicker__calendars-view`}>
-                        <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
+                        <div
+                            style={offset}
+                            ref={datepickerPopupRef}
+                            className={`qa-cmds-datepicker-calendar-view-${id} cmds-datepicker__calendars-view`}>
+                            <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
                             <div ref={calendars} className="cmds-datepicker__calendars">
                                 <div ref={prevCal} className="cmds-datepicker__calendar">
                                     <CalendarHeader monthTitle={`${prevSelectedDisplayMonth} ${prevSelectedYear}`} />

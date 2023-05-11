@@ -51,20 +51,16 @@
     width: rem($cmds-datepicker-icon-clear-size);
 }
 
-/**
- * [1]: to stack the calendar above the sticky header (z-index: 6), it should be at least 7
- */
-
-.cmds-date-picker--direction-top .cmds-datepicker__calendars-view {
-    top: calc(-1px * ($cmds-datepicker-calendar-height - 10));
-}
-
 .cmds-datepicker__nav {
     opacity: 0.6;
     position: absolute;
     top: rem(36);
     z-index: 10;
 }
+
+/**
+ * [1]: to stack the calendar above the sticky header (z-index: 6), it should be at least 7
+ */
 
 .cmds-datepicker__calendars-view {
     background: $cmds-datepicker-calendar-background;
