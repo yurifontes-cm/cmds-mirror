@@ -74,6 +74,8 @@ const ViewportExample = ({controlState: exampleState}) => {
 
 const InteractiveExample = ({controlState: exampleState}) => {
     const [inputChangePicker, setInputChangePicker] = useState(undefined);
+    const [datepickerA, setDatepickerA] = useState({year: '2018', month: '11', day: '18'});
+    const [datepickerB, setDatepickerB] = useState({year: '2018', month: '11', day: '18'});
 
     const disabledDateProps = exampleState.hasDisabledDates
         ? {
@@ -91,7 +93,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
                 <Datepicker
                     isDateError={exampleState.isDateError}
-                    date={{year: '2018', month: '11', day: '18'}}
+                    date={datepickerA}
                     disableDates={disabledDateProps}
                     isDateBlank={true}
                     hideLabel={!exampleState.label}
@@ -103,7 +105,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     onClose={() => {
                         console.log('calendar closed');
                     }}
-                    onDateChange={(dateObj) => {}}
+                    onDateChange={(dateObj) => {
+                        console.log('onDateChange', dateObj);
+                        setDatepickerA(dateObj);
+                    }}
                     isClearable={exampleState.isClearable}
                     onInputChange={(value) => {
                         setInputChangePicker(value);
@@ -113,13 +118,16 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 {exampleState.isRanged ? (
                     <Datepicker
                         isDateError={exampleState.isDateError}
-                        date={{year: '2018', month: '11', day: '18'}}
+                        date={datepickerB}
                         disableDates={disabledDateProps}
                         isDateBlank={true}
                         hideLabel={!exampleState.label}
                         validateErrorMessage="Formatting error"
                         label="End Date"
-                        onDateChange={(dateObj) => {}}
+                        onDateChange={(dateObj) => {
+                            console.log('onDateChange', dateObj);
+                            setDatepickerB(dateObj);
+                        }}
                         isClearable={exampleState.isClearable}
                         onInputChange={(value) => {
                             setInputChangePicker(value);
