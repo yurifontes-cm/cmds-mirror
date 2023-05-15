@@ -2,6 +2,7 @@ import React, {useState, useRef} from 'react';
 import {Calendar} from '../src/Calendar';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {staticExamples} from './StaticExamples';
+import {CalendarPicker} from '../src/CalendarPicker';
 
 
 const controls = [
@@ -143,19 +144,22 @@ const InteractiveExample = ({controlState}) => {
             setSingleDate({day: 3, month: 2, year: 2022});
         }}>Set a date to Feb 3 2022</button>
             <button
-            type="button"
-            onClick={() => {
+                type="button"
+                onClick={() => {
             setSingleDate({day: undefined, month: undefined, year: undefined});
         }}>Clear single date</button>
         </div>
         <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gridGap: '16px'}}>
-        <button type="button" onClick={() => {
+        <button
+            type="button" onClick={() => {
             setStartDate({day: 8, month: 2, year: 2022});
         }}>Set range start to Feb 8 2022</button>
-        <button type="button" onClick={() => {
+        <button
+            type="button" onClick={() => {
             setEndDate({day: 15, month: 2, year: 2022});
         }}>Set range end to Feb 15 2022</button>
-        <button type="button" onClick={() => {
+        <button
+            type="button" onClick={() => {
             setStartDate({day: undefined, month: undefined, year: undefined});
             setEndDate({day: undefined, month: undefined, year: undefined});
         }}>Clear range</button>
@@ -214,7 +218,33 @@ const InteractiveExample = ({controlState}) => {
     </div>);
 }
 
+
+const CalendarPickerExample = ({controlState}) => {
+
+    const [theDate, setTheDate] = useState('2023-02-02');
+
+    return (
+        <div>
+            <div>
+                Valid selected date: {theDate}
+            </div>
+            <CalendarPicker
+                id="yep" date={theDate} onChange={
+                (newDate) => {
+setTheDate(newDate)
+}
+            } />
+        </div>
+    )
+}
+
 const examples = [
+    {
+        name: 'CalendarPicker',
+        category: 'Interactive',
+        component: CalendarPickerExample,
+        controlSetup,
+    },
     {
         name: 'Interactive',
         category: 'Interactive',

@@ -38,7 +38,7 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/min-max/-/min-max-1.0.0.tgz#19c3a3ea0e6c5960b9d8ac40efbd1c98a980556a"
   integrity sha512-LZKCfYj02gUrti/bqazg06nEFj0eTww01K4uvx2VXyM4iJLOYPklHbaeQn7ggxd1ZTFAYId+aHUlL6hD+0Xaww==
 
-"@cm-utils/react-click-outside@^3.0.1":
+"@cm-utils/react-click-outside@^3.0.1", "@cm-utils/react-click-outside@^3.0.2":
   version "3.0.2"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-click-outside/-/react-click-outside-3.0.2.tgz#6d0191b46cd5edc82e3c828cb7e1b0d8377e11d0"
   integrity sha512-gF1SnwF2BwONNUjdTMNBADDGDP3GGcNIXoXaxjARyUqEsyPBJiAQJzfKWoIX1sFIcZpBvVdxiK3NWyD97QThTg==
@@ -89,6 +89,11 @@
   dependencies:
     "@babel/runtime" "^7.12.5"
     "@types/testing-library__react-hooks" "^3.4.0"
+
+"@types/luxon@^3.3.0":
+  version "3.3.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@types/luxon/-/luxon-3.3.0.tgz#a61043a62c0a72696c73a0a305c544c96501e006"
+  integrity sha512-uKRI5QORDnrGFYgcdAVnHvEIvEZ8noTpP/Bg+HeUzZghwinDlIS87DEenV5r1YoOF9G4x600YsUXLWZ19rmTmg==
 
 "@types/prop-types@*":
   version "15.7.4"
@@ -165,6 +170,11 @@ loose-envify@^1.4.0:
   integrity sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==
   dependencies:
     js-tokens "^3.0.0 || ^4.0.0"
+
+luxon@^3.3.0:
+  version "3.3.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/luxon/-/luxon-3.3.0.tgz#d73ab5b5d2b49a461c47cedbc7e73309b4805b48"
+  integrity sha512-An0UCfG/rSiqtAIiBPO0Y9/zAnHUZxAMiCpTd5h2smgsj7GGmcenvrvww2cqNA8/4A5ZrD1gJpHN2mIHZQF+Mg==
 
 object-assign@^4.1.1:
   version "4.1.1"

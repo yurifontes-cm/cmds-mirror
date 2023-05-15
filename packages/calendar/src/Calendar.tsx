@@ -157,6 +157,7 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
             setCalendarDate(nextInitialCalendarDate);
 
             if (day !== undefined) {
+                // this updates the keyboard calendar date
                 setKeyboardCalendarDate({
                     year: year!,
                     month: month!,

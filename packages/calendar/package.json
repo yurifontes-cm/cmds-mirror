@@ -46,10 +46,13 @@
     "@cm-utils/get-days-in-month": "^1.0.0",
     "@cm-utils/is-date-within-range": "^1.0.0",
     "@cm-utils/min-max": "^1.0.0",
-    "@cmds/css-internal": "^6.1.0"
+    "@cm-utils/react-click-outside": "^3.0.2",
+    "@cmds/css-internal": "^6.1.0",
+    "luxon": "^3.3.0"
   },
   "devDependencies": {
     "@cmds/inline-dialog": "^1.0.0",
+    "@types/luxon": "^3.3.0",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
