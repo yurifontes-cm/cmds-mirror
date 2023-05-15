@@ -149,9 +149,13 @@ const useCalendarKeys = ({id, onKeyDown, setCalendarDate, onKeyboardUpdate, curr
         if (keyboardCalendarDate !== null) {
             const focusCalendar = document.querySelector(`.js-calendar-${id}`) as HTMLElement;
 
+            const {activeElement} = document;
+
             const focusableElement = focusCalendar.querySelector('.cmds-calendar__day-button.is-keyboard-active');
 
-            if (focusableElement) {
+            const containsSelectedDate = activeElement?.classList.contains('cmds-calendar__day-button');
+
+            if (focusableElement && containsSelectedDate) {
                 (focusableElement as HTMLElement).focus();
             }
 
