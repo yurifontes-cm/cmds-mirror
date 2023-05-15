@@ -2,10 +2,16 @@ import React, {useState, useEffect, useRef} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import classNames from 'classnames';
 import {Calendar} from './Calendar';
-
+import {SimpleDateObject} from './CalendarUtils';
 import {convertDateObjectToString, convertStringToDateObject} from './CalendarUtils';
 
 interface CalendarPickerProps {
+    /** Custom function to disable specific days */
+    disabledDatesBy?: (date: SimpleDateObject) => boolean;
+    /** A date object `{day, month, year}` of dates to disable before.  */
+    disabledDatesBefore?: SimpleDateObject;
+    /** A date object `{day, month, year}` of dates to disable after. */
+    disabledDatesAfter?: SimpleDateObject;
     numberOfMonths?: 'one' | 'two';
     isCalendarExternallyActive?: boolean;
     id: string;
@@ -18,7 +24,19 @@ interface CalendarPickerProps {
     onClosePicker?: () => void;
 }
 
-const CalendarPicker = ({isCalendarExternallyActive, qaOverride, id, date, onChange, onClosePicker = () => {}, onOpenPicker = () => {}, numberOfMonths = 'one'}: CalendarPickerProps) => {
+const CalendarPicker = ({
+    isCalendarExternallyActive,
+    qaOverride,
+    id,
+    date,
+    onChange,
+    onClosePicker = () => {},
+    onOpenPicker = () => {},
+    numberOfMonths = 'one',
+    disabledDatesBefore,
+    disabledDatesAfter,
+    disabledDatesBy,
+}: CalendarPickerProps) => {
 
     // takes a date string, returns a date string onChange
 
@@ -82,6 +100,9 @@ const CalendarPicker = ({isCalendarExternallyActive, qaOverride, id, date, onCha
                 id={`cmds-calendar-picker-calendar-${id}`}
                 numberOfMonths={numberOfMonths}
                 date={calendarDate}
+                disabledDatesBy={disabledDatesBy}
+                disabledDatesBefore={disabledDatesBefore}
+                disabledDatesAfter={disabledDatesAfter}
                 type="single-date"
                 onSelectDate={({day, month, year}) => {
                     setCalendarDate({day, month, year});
