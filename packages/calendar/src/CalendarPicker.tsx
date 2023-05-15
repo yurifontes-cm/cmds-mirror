@@ -6,6 +6,7 @@ import {Calendar} from './Calendar';
 import {convertDateObjectToString, convertStringToDateObject} from './CalendarUtils';
 
 interface CalendarPickerProps {
+    numberOfMonths?: 'one' | 'two';
     isCalendarExternallyActive?: boolean;
     id: string;
     qaOverride?: string;
@@ -17,7 +18,7 @@ interface CalendarPickerProps {
     onClosePicker?: () => void;
 }
 
-const CalendarPicker = ({isCalendarExternallyActive, qaOverride, id, date, onChange, onClosePicker = () => {}, onOpenPicker = () => {}}: CalendarPickerProps) => {
+const CalendarPicker = ({isCalendarExternallyActive, qaOverride, id, date, onChange, onClosePicker = () => {}, onOpenPicker = () => {}, numberOfMonths = 'one'}: CalendarPickerProps) => {
 
     // takes a date string, returns a date string onChange
 
@@ -79,7 +80,7 @@ const CalendarPicker = ({isCalendarExternallyActive, qaOverride, id, date, onCha
             {activeProperty ? <ReactClickOutside id={`click-calendarpicker-${id}`} callback={setPickerInactive}>
             <Calendar
                 id={`cmds-calendar-picker-calendar-${id}`}
-                numberOfMonths="one"
+                numberOfMonths={numberOfMonths}
                 date={calendarDate}
                 type="single-date"
                 onSelectDate={({day, month, year}) => {

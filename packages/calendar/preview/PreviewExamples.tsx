@@ -221,6 +221,8 @@ const InteractiveExample = ({controlState}) => {
 
 const CalendarPickerExample = ({controlState}) => {
 
+    const {numberOfMonths} = controlState;
+
     const [theDate, setTheDate] = useState('2023-02-02');
 
     return (
@@ -229,6 +231,7 @@ const CalendarPickerExample = ({controlState}) => {
                 Valid selected date: {theDate}
             </div>
             <CalendarPicker
+                numberOfMonths={numberOfMonths}
                 id="yep" date={theDate} onChange={
                 (newDate) => {
 setTheDate(newDate)

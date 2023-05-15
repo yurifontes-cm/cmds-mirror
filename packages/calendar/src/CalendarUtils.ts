@@ -239,7 +239,6 @@ export const createCalendarBase = ({weekNumbers = false, weekStart = 0}: Calenda
     return calendar;
 };
 
-
 export const toHumanMonth = (month: number) => month + 1;
 
 export const toJsMonth = (month: number) => month - 1;
