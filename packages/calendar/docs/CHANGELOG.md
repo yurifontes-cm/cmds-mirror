@@ -1,3 +1,6 @@
+#### 3.0.1 (15 May 2023)
+* Fix: Calendar will now no longer steal focus from an input when the date changes. 
+
 #### 3.0.0 (26 Sep 2022)
 * Remove: `version` property.
 
