@@ -2,6 +2,7 @@ import {minMax} from '@cm-utils/min-max';
 import {DateType} from './Calendar';
 import {getDateDifferential} from '@cm-utils/get-date-differential';
 import {getDaysInMonth} from '@cm-utils/get-days-in-month';
+import {DateTime} from 'luxon';
 
 export interface DateObject extends DateType {
     weekDay?: number;
@@ -349,4 +350,33 @@ export const generateCalendars = ({month, year}: YearMonth) => {
             daysInMonth: getDaysInMonth({year: monthAfterNextCalendarMonth.year, month: monthAfterNextCalendarMonth.month + 1}),
         },
     ]
+}
+
+export const padDate = (num: number): string => {
+    return `${num}`.padStart(2, '0');
+}
+
+export interface SimpleDateObject {
+    day: number;
+    month: number;
+    year: number;
+}
+
+export const convertStringToDateObject = (dateString: string): SimpleDateObject => {
+    // we are assuming ISO string here for the time being, the function is named as though it could be anything
+    const luxonObj = DateTime.fromISO(dateString).toObject();
+
+    // TODO: once we add validation, this won't be needed
+    const {day, month, year} = luxonObj as SimpleDateObject;
+
+    return {day, month, year};
+}
+
+export const convertDateObjectToString = (dateObject: SimpleDateObject): string => {
+
+    const {day, month, year} = dateObject;
+
+    const newISOString = `${year}-${padDate(month)}-${padDate(day)}`;
+
+    return newISOString;
 }

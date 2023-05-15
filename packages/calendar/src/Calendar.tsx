@@ -255,6 +255,9 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
         setKeyboardCalendarDate(update);
     }
 
+    // TODO: test implications of removal from div
+    //  tabIndex={0} onKeyDown={handleCalendarKeys}
+
     return (
         <div
             className={classNames({
@@ -262,7 +265,7 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
             [`cmds-calendar--months-${numberOfMonths}`]: true,
             [`qa-calendar-${id}`]: !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
-        })} tabIndex={0} onKeyDown={handleCalendarKeys}>
+        })}>
             <span className="cmds-g-visuallyhidden">
                 Press the tab key to enter the calendar grid. The arrow keys control the date. Enter/Space to accept a date.
             </span>

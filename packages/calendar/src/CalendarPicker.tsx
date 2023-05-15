@@ -2,13 +2,16 @@ import React, {useState, useEffect, useRef} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import classNames from 'classnames';
 import {Calendar} from './Calendar';
-import {DateTime} from 'luxon';
+
+import {convertDateObjectToString, convertStringToDateObject} from './CalendarUtils';
 
 interface CalendarPickerProps {
     isCalendarExternallyActive?: boolean;
     id: string;
     qaOverride?: string;
+    // we accept ISO string
     date: string;
+    // and we output ISO string
     onChange: (date: string) => void;
     onOpenPicker?: () => void;
     onClosePicker?: () => void;
@@ -27,33 +30,11 @@ const CalendarPicker = ({isCalendarExternallyActive, qaOverride, id, date, onCha
         year: 2023,
     });
 
-    const convertStringToDateObject = (dateString: string) => {
-        const luxonObj = DateTime.fromISO(dateString).toObject();
-
-        // once we add validation, this won't be needed
-        const {day, month, year} = luxonObj as {day: number; month: number; year: number};
-
-        setCalendarDate({day, month, year});
-    }
-
-    const padDate = (num: number): string => {
-        return `${num}`.padStart(2, '0');
-    }
-
-    // when the date changes on the picker itself, convert to an ISO string, then output
-    const convertDateObjectToString = (dateObject: {day: number; month: number; year: number}) => {
-
-        const {day, month, year} = dateObject;
-
-        const newISOString = `${year}-${padDate(month)}-${padDate(day)}`;
-
-        onChange(newISOString);
-
-    }
-
     useEffect(() => {
 
-        convertStringToDateObject(date);
+        const newDateObject = convertStringToDateObject(date);
+
+        setCalendarDate(newDateObject);
 
         // as date comes in and its valid, set calendarDate
     }, [date]);
@@ -68,6 +49,8 @@ const CalendarPicker = ({isCalendarExternallyActive, qaOverride, id, date, onCha
     const setPickerInactive = () => {
         // setCalendarPickerActive(false);
     }
+
+    // Datepicker has a 'clearable button'
 
     return (
         <div
@@ -102,7 +85,10 @@ const CalendarPicker = ({isCalendarExternallyActive, qaOverride, id, date, onCha
                 onSelectDate={({day, month, year}) => {
                     setCalendarDate({day, month, year});
 
-                    convertDateObjectToString({day, month, year});
+                    const newISOString = convertDateObjectToString({day, month, year});
+
+                    onChange(newISOString);
+
                 }}
         />
             </ReactClickOutside> : null}
