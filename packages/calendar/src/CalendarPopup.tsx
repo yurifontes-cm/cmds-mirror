@@ -13,6 +13,7 @@ interface CalendarPopupProps {
     children: React.ReactNode;
     onClose: (triggerKey: string) => void;
 }
+
 const CalendarPopup = ({children, onClose = () => {}}: CalendarPopupProps) => {
 
     const popupRef = useRef<HTMLDivElement>(null);

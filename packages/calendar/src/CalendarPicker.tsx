@@ -5,6 +5,8 @@ import {Calendar} from './Calendar';
 import {SimpleDateObject} from './CalendarUtils';
 import {convertDateObjectToString, convertStringToDateObject, getDefaultDate} from './CalendarUtils';
 import {CalendarPopup} from './CalendarPopup';
+import {Input} from '@solar/react-input';
+import './CalendarPicker.scss';
 
 interface CalendarPickerProps {
     /** Custom function to disable specific days */
@@ -74,7 +76,8 @@ const CalendarPicker = ({
     }
 
     const setPickerInactive = () => {
-        // setCalendarPickerActive(false);
+        setCalendarPickerActive(false);
+        onClosePicker();
     }
 
     const clearDate = () => {
@@ -87,35 +90,33 @@ const CalendarPicker = ({
         <div
             className={classNames({
                 'cmds-calendarpicker': true,
+                [`cmds-calendarpicker-${id}`]: true,
                 [`qa-calendarpicker-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>
 
-            <button
-                type="button"
-                style={{border: '1px solid #f0f', padding: '16px'}}
-                onClick={() => {
-                    setCalendarPickerActive(!isCalendarPickerActive);
-                }}>
-                    Show picker
-            </button>
+            <div className="cmds-calendarpicker__inner">
+                <Input
+                    id={`cmds-calendar-picker-input-${id}`}
+                    placeholder={dateDefaults.dateString || ''}
+                    ref={inputRef}
+                    type="text" autoCorrect="off"
+                    spellCheck="false"
+                    value={date}
+                    onFocus={() => {
+                        setCalendarPickerActive(true);
+                    }}
+                    onChange={(event) => {
+                        const {currentTarget} = event;
+                        const {value} = currentTarget;
 
-            <input
-                placeholder={dateDefaults.dateString || ''}
-                ref={inputRef}
-                type="text" autoCorrect="off"
-                spellCheck="false"
-                value={date}
-                onChange={(event) => {
-                    const {currentTarget} = event;
-                    const {value} = currentTarget;
+                        handleDateChange(value)
+                    }} />
+                 {/* <button type="button" id={`cmds-calendar-picker-clear-${id}`} onClick={clearDate}>Clear date</button> */}
 
-                    handleDateChange(value)
-                }} />
 
-            <button type="button" id={`cmds-calendar-picker-clear-${id}`} onClick={clearDate}>Clear date</button>
 
-            {activeProperty ? <ReactClickOutside id={`click-calendarpicker-${id}`} callback={setPickerInactive}>
+            {activeProperty ? <ReactClickOutside excludeSelectors={[`#cmds-calendar-picker-input-${id}`]} id={`click-calendarpicker-${id}`} callback={setPickerInactive}>
                 <CalendarPopup onClose={() => {}}>
                     <Calendar
                         id={`cmds-calendar-picker-calendar-${id}`}
@@ -136,6 +137,7 @@ const CalendarPicker = ({
                         }}
                 /></CalendarPopup>
             </ReactClickOutside> : null}
+            </div>
         </div>
     )
 }

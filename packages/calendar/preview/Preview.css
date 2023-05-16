@@ -2,6 +2,7 @@
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/inline-dialog/dist/component.css';
+@import '@solar/react-input/dist/style.css';
 
 @font-face {
     font-family: 'Graphik';

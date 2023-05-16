@@ -13,8 +13,9 @@
     box-shadow: 0 2px 4px 0 rgba(67, 77, 93, 0.2);
     color: $cmds-g-color-grey-900;
     font-size: rem($cmds-g-font-size);
+    min-width: px(255);
     position: absolute;
+    top: px(47);
     width: auto;
-    min-width: 255px;
     z-index: $cmds-g-layer-7;
 }

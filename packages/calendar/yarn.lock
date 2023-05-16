@@ -82,6 +82,18 @@
     "@cmds/css-internal" "^6.1.0"
     "@cmds/icon" "^12.5.0"
 
+"@solar/react-input@^1.0.0":
+  version "1.0.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-input/-/react-input-1.0.0.tgz#1082d4ced6be1e4b6dcda859c40016c92e1dc050"
+  integrity sha512-2AZXd31E78QIWKPD3NDmG6ueIC7E177f+szN+5vpKGkrWuVdW1OgEKgr2FUGEPp6n04hZ5EEKgkbXJetD7nl3w==
+  dependencies:
+    "@solar/react-preview-app" "0.0.14"
+
+"@solar/react-preview-app@0.0.14":
+  version "0.0.14"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-0.0.14.tgz#f46c2b3944587e8deedee4584fd838d18ba3df12"
+  integrity sha512-zaO0+WtfADyOAvqu11b0W1ua9JaDD9bStqaVA/sJn7WVAvrQJKndlh+abCyP/54uiViPpNS5d/q2dykIw1YWvA==
+
 "@testing-library/react-hooks@^3.4.1":
   version "3.7.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@testing-library/react-hooks/-/react-hooks-3.7.0.tgz#6d75c5255ef49bce39b6465bf6b49e2dac84919e"
