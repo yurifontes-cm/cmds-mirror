@@ -3,7 +3,8 @@ import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import classNames from 'classnames';
 import {Calendar} from './Calendar';
 import {SimpleDateObject} from './CalendarUtils';
-import {convertDateObjectToString, convertStringToDateObject} from './CalendarUtils';
+import {convertDateObjectToString, convertStringToDateObject, getDefaultDate} from './CalendarUtils';
+import {CalendarPopup} from './CalendarPopup';
 
 interface CalendarPickerProps {
     /** Custom function to disable specific days */
@@ -22,6 +23,8 @@ interface CalendarPickerProps {
     onChange: (date: string) => void;
     onOpenPicker?: () => void;
     onClosePicker?: () => void;
+    /** Shows the previous months days on the calendar */
+    isSiblingMonthsVisible?: boolean;
 }
 
 const CalendarPicker = ({
@@ -30,6 +33,7 @@ const CalendarPicker = ({
     id,
     date,
     onChange,
+    isSiblingMonthsVisible,
     onClosePicker = () => {},
     onOpenPicker = () => {},
     numberOfMonths = 'one',
@@ -37,6 +41,10 @@ const CalendarPicker = ({
     disabledDatesAfter,
     disabledDatesBy,
 }: CalendarPickerProps) => {
+
+    const inputRef = useRef<HTMLInputElement>(null);
+
+    const dateDefaults = getDefaultDate();
 
     // takes a date string, returns a date string onChange
 
@@ -69,6 +77,10 @@ const CalendarPicker = ({
         // setCalendarPickerActive(false);
     }
 
+    const clearDate = () => {
+        onChange('');
+    }
+
     // Datepicker has a 'clearable button'
 
     return (
@@ -80,6 +92,7 @@ const CalendarPicker = ({
             })}>
 
             <button
+                type="button"
                 style={{border: '1px solid #f0f', padding: '16px'}}
                 onClick={() => {
                     setCalendarPickerActive(!isCalendarPickerActive);
@@ -88,31 +101,40 @@ const CalendarPicker = ({
             </button>
 
             <input
-                type="text" autoCorrect="off" spellCheck="false" value={date} onChange={(event) => {
-                const {currentTarget} = event;
-                const {value} = currentTarget;
+                placeholder={dateDefaults.dateString || ''}
+                ref={inputRef}
+                type="text" autoCorrect="off"
+                spellCheck="false"
+                value={date}
+                onChange={(event) => {
+                    const {currentTarget} = event;
+                    const {value} = currentTarget;
 
-                handleDateChange(value)
-            }} />
+                    handleDateChange(value)
+                }} />
+
+            <button type="button" id={`cmds-calendar-picker-clear-${id}`} onClick={clearDate}>Clear date</button>
 
             {activeProperty ? <ReactClickOutside id={`click-calendarpicker-${id}`} callback={setPickerInactive}>
-            <Calendar
-                id={`cmds-calendar-picker-calendar-${id}`}
-                numberOfMonths={numberOfMonths}
-                date={calendarDate}
-                disabledDatesBy={disabledDatesBy}
-                disabledDatesBefore={disabledDatesBefore}
-                disabledDatesAfter={disabledDatesAfter}
-                type="single-date"
-                onSelectDate={({day, month, year}) => {
-                    setCalendarDate({day, month, year});
+                <CalendarPopup onClose={() => {}}>
+                    <Calendar
+                        id={`cmds-calendar-picker-calendar-${id}`}
+                        numberOfMonths={numberOfMonths}
+                        date={calendarDate}
+                        isSiblingMonthsVisible={isSiblingMonthsVisible}
+                        disabledDatesBy={disabledDatesBy}
+                        disabledDatesBefore={disabledDatesBefore}
+                        disabledDatesAfter={disabledDatesAfter}
+                        type="single-date"
+                        onSelectDate={({day, month, year}) => {
+                            setCalendarDate({day, month, year});
 
-                    const newISOString = convertDateObjectToString({day, month, year});
+                            const newISOString = convertDateObjectToString({day, month, year});
 
-                    onChange(newISOString);
+                            onChange(newISOString);
 
-                }}
-        />
+                        }}
+                /></CalendarPopup>
             </ReactClickOutside> : null}
         </div>
     )

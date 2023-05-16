@@ -379,3 +379,14 @@ export const convertDateObjectToString = (dateObject: SimpleDateObject): string 
 
     return newISOString;
 }
+
+export const getDefaultDate = () => {
+   const now = DateTime.now();
+
+    const {day, month, year} = now;
+
+    return {
+        dateObject: {day, month, year},
+        dateString: now.toISODate(),
+    };
+}

@@ -1,0 +1,20 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+:root {
+
+}
+
+.cmds-calendarpicker-popup {
+    animation: cmds-slightfade 0.4s forwards;
+    background-color: #fff;
+    border: 1px solid $cmds-g-color-grey-300;
+    border-radius: px(6);
+    box-shadow: 0 2px 4px 0 rgba(67, 77, 93, 0.2);
+    color: $cmds-g-color-grey-900;
+    font-size: rem($cmds-g-font-size);
+    position: absolute;
+    width: auto;
+    min-width: 255px;
+    z-index: $cmds-g-layer-7;
+}

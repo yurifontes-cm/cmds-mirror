@@ -223,14 +223,13 @@ const CalendarPickerExample = ({controlState}) => {
 
     const {numberOfMonths} = controlState;
 
-    const [theDate, setTheDate] = useState('2023-02-02');
+    const [theDate, setTheDate] = useState('2022-02-02');
 
     const disabledDate = {
         day: 3,
         month: 2,
         year: 2020,
     };
-
 
     return (
         <div>
@@ -247,13 +246,15 @@ const CalendarPickerExample = ({controlState}) => {
 
                           return false;
                 } : undefined}
+                isSiblingMonthsVisible={controlState.isSiblingMonthsVisible}
                 disabledDatesAfter={controlState.disabledAfter ? disabledDate : undefined}
                 disabledDatesBefore={controlState.disabledBefore ? disabledDate : undefined}
                 numberOfMonths={numberOfMonths}
-                id="yep" date={theDate} onChange={
-                (newDate) => {
-setTheDate(newDate)
-}
+                id="yep"
+                date={theDate}
+                onChange={(newDate) => {
+                    setTheDate(newDate)
+                }
             } />
         </div>
     )
