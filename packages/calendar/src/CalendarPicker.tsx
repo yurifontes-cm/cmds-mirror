@@ -22,6 +22,7 @@ interface CalendarPickerProps {
     label: string;
     hideLabel?: boolean;
     date: string;
+    shouldCloseOnCommit?: boolean;
     onChange: (date: string) => void;
     onOpenPicker?: () => void;
     onClosePicker?: () => void;
@@ -47,6 +48,7 @@ const CalendarPicker = ({
     onOpenPicker = () => {},
     onCommit = () => {},
     numberOfMonths = 'one',
+    shouldCloseOnCommit = true,
     disabledDatesBefore,
     disabledDatesAfter,
     disabledDatesBy,
@@ -160,6 +162,9 @@ const CalendarPicker = ({
 
                             onChange(newISOString);
                             onCommit();
+                            if (shouldCloseOnCommit) {
+                                setPickerInactive();
+                            }
 
                         }}
                 /></CalendarPopup>
