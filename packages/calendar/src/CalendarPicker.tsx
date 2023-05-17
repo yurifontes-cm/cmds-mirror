@@ -2,8 +2,9 @@ import React, {useState, useEffect, useRef} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import classNames from 'classnames';
 import {Calendar} from './Calendar';
+import {CloseIcon} from '@cmds/icon';
 import {SimpleDateObject} from './CalendarUtils';
-import {convertDateObjectToString, convertStringToDateObject, getDefaultDate} from './CalendarUtils';
+import {convertDateObjectToString, convertISOStringToDateObject, getDefaultDate} from './CalendarUtils';
 import {CalendarPopup} from './CalendarPopup';
 import {Input} from '@solar/react-input';
 import './CalendarPicker.scss';
@@ -43,7 +44,7 @@ const CalendarPicker = ({
     format = 'iso',
     label,
     hideLabel = false,
-    isSiblingMonthsVisible,
+    isSiblingMonthsVisible = true,
     onClosePicker = () => {},
     onOpenPicker = () => {},
     onCommit = () => {},
@@ -54,24 +55,32 @@ const CalendarPicker = ({
     disabledDatesBy,
 }: CalendarPickerProps) => {
 
+    const dateFormats = {
+        iso: {
+            placeholder: 'yyyy-mm-dd',
+            formatInput: convertISOStringToDateObject,
+        },
+    }
+
+    const dateSetting = dateFormats[format];
+
     const inputRef = useRef<HTMLInputElement>(null);
 
     const dateDefaults = getDefaultDate();
 
     // takes a date string, returns a date string onChange
-
     const [isCalendarPickerActive, setCalendarPickerActive] = useState(false);
 
     // should probably set to todays date by default
     const [calendarDate, setCalendarDate] = useState({
-        day: 2,
-        month: 2,
-        year: 2023,
+        day: dateDefaults.dateObject.day,
+        month: dateDefaults.dateObject.month,
+        year: dateDefaults.dateObject.year,
     });
 
     useEffect(() => {
 
-        const newDateObject = convertStringToDateObject(date);
+        const newDateObject = dateSetting.formatInput(date);
 
         setCalendarDate(newDateObject);
 
@@ -92,9 +101,8 @@ const CalendarPicker = ({
 
     const clearDate = () => {
         onChange('');
+        onCommit();
     }
-
-    // Datepicker has a 'clearable button'
 
     return (
         <div
@@ -105,6 +113,7 @@ const CalendarPicker = ({
                 [`qa-${qaOverride}`]: qaOverride,
             })}>
             <label
+                htmlFor={`cmds-calendar-picker-input-${id}`}
                 className={classNames({
                 'cmds-g-visuallyhidden': hideLabel,
                 'cmds-label': true,
@@ -115,7 +124,7 @@ const CalendarPicker = ({
             <div className="cmds-calendarpicker__inner">
                 <Input
                     id={`cmds-calendar-picker-input-${id}`}
-                    placeholder={dateDefaults.dateString || ''}
+                    placeholder={dateSetting.placeholder}
                     ref={inputRef}
                     onBlur={() => {
                         onCommit();
@@ -127,7 +136,7 @@ const CalendarPicker = ({
                         const {key} = event;
 
                         if (key === 'Enter') {
-                            setCalendarPickerActive(false);
+                            setPickerInactive();
                             onCommit();
                         }
                     }}
@@ -140,7 +149,21 @@ const CalendarPicker = ({
 
                         handleDateChange(value)
                     }} />
-                 {/* <button type="button" id={`cmds-calendar-picker-clear-${id}`} onClick={clearDate}>Clear date</button> */}
+                    <p id={`cmds-calendarpicker-${id}-screenreader-message`} className="cmds-g-visuallyhidden">
+                        Press the down arrow key to select a date.  Press enter to select a date. Press escape to cancel.
+                    </p>
+                    {date !== ''
+                    ? <div className="cmds-calendarpicker__clear">
+                        <button
+                            className="cmds-calendarpicker__clear-button"
+                            type="button" onClick={() => {
+                            clearDate();
+                        }}>
+                            <CloseIcon color="#717a8a" size="small" />
+                            <span className="cmds-g-visuallyhidden">Clear the currently selected date</span>
+                        </button>
+                    </div>
+                    : null}
 
 
 

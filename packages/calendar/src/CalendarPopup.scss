@@ -7,7 +7,7 @@
 
 .cmds-calendarpicker-popup {
     animation: cmds-slightfade 0.4s forwards;
-    background-color: #fff;
+    background-color: $cmds-g-color-blue-400;
     border: 1px solid $cmds-g-color-grey-300;
     border-radius: px(6);
     box-shadow: 0 2px 4px 0 rgba(67, 77, 93, 0.2);
