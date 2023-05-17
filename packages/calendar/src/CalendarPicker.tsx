@@ -32,7 +32,7 @@ interface CalendarPickerProps {
     onOpenPicker?: () => void;
     onClosePicker?: () => void;
     /** When a date is selected from the picker, the enter key is pressed, or the input is blurred */
-    onCommit?: () => void;
+    onCommit?: (date: string) => void;
     qaOverride?: string;
 }
 
@@ -105,7 +105,11 @@ const CalendarPicker = ({
 
     const clearDate = () => {
         onChange('');
-        onCommit();
+        onCommit('');
+    }
+
+    const handleCommit = () => {
+        
     }
 
     return (
@@ -130,9 +134,6 @@ const CalendarPicker = ({
                     id={`cmds-calendar-picker-input-${id}`}
                     placeholder={dateSetting.placeholder}
                     ref={inputRef}
-                    onBlur={() => {
-                        onCommit();
-                    }}
                     maxLength={maxLength}
                     type="text" autoCorrect="off"
                     spellCheck="false"
@@ -142,7 +143,7 @@ const CalendarPicker = ({
 
                         if (key === 'Enter') {
                             setPickerInactive();
-                            onCommit();
+                            onCommit(date);
                         }
                     }}
                     onFocus={() => {
@@ -181,7 +182,11 @@ const CalendarPicker = ({
 
 
 
-            {activeProperty ? <ReactClickOutside excludeSelectors={[`#cmds-calendar-picker-input-${id}`]} id={`click-calendarpicker-${id}`} callback={setPickerInactive}>
+            {activeProperty ? <ReactClickOutside
+                excludeSelectors={[`#cmds-calendar-picker-input-${id}`]} id={`click-calendarpicker-${id}`} callback={() => {
+                onCommit(date);
+                setPickerInactive();
+            }}>
                 <CalendarPopup onClose={() => {}}>
                     <Calendar
                         id={`cmds-calendar-picker-calendar-${id}`}
@@ -198,7 +203,7 @@ const CalendarPicker = ({
                             const newISOString = convertDateObjectToString({day, month, year});
 
                             onChange(newISOString);
-                            onCommit();
+                            onCommit(newISOString);
                             if (shouldCloseOnCommit) {
                                 setPickerInactive();
                             }

@@ -299,6 +299,12 @@ const CalendarPickerExample = ({controlState}) => {
 
     const [theDate, setTheDate] = useState('2022-02-02');
 
+    const [commitList, setCommitList] = useState([]);
+
+    const addToCommitList = (newDate: string) => {
+        setCommitList(commitList.concat([newDate]))
+    }
+
     const disabledDate = {
         day: 3,
         month: 2,
@@ -307,9 +313,6 @@ const CalendarPickerExample = ({controlState}) => {
 
     return (
         <div>
-            <div>
-                Valid selected date: {theDate}
-            </div>
             <CalendarPicker
                 hideLabel={!controlState.hasLabel}
                 disabledDatesBy={controlState.disabledCustom ? (dateObj) => {
@@ -321,6 +324,10 @@ const CalendarPickerExample = ({controlState}) => {
 
                           return false;
                 } : undefined}
+                onCommit={
+                    (newDate) => {
+                        addToCommitList(newDate)
+                    }}
                 isInvalid={controlState.hasError}
                 errorMessage={'Please use the format YYYY-MM-DD'}
                 disabledDatesAfter={controlState.disabledAfter ? disabledDate : undefined}
@@ -333,6 +340,16 @@ const CalendarPickerExample = ({controlState}) => {
                     setTheDate(newDate)
                 }
             } />
+            <div>
+                <h2>Commit log:</h2>
+
+                {commitList.length > 0 ? <ul>
+                    {commitList.map((item) => {
+                        return <li>{item}</li>
+                    })}
+                </ul> : <div>empty</div>}
+
+        </div>
         </div>
     )
 }
