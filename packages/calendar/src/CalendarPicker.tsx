@@ -5,7 +5,7 @@ import {Calendar} from './Calendar';
 import {CloseIcon} from '@cmds/icon';
 import {SimpleDateObject} from './CalendarUtils';
 import {FormHint} from '@cmds/form-hint';
-import {convertDateObjectToString, convertISOStringToDateObject, getDefaultDate} from './CalendarUtils';
+import {convertDateObjectToString, convertISOStringToDateObject, getDefaultDate, isISOStringValid} from './CalendarUtils';
 import {CalendarPopup} from './CalendarPopup';
 import {Input} from '@solar/react-input';
 import './CalendarPicker.scss';
@@ -29,6 +29,7 @@ interface CalendarPickerProps {
     date: string;
     shouldCloseOnCommit?: boolean;
     onChange: (date: string) => void;
+    onError?: () => void;
     onOpenPicker?: () => void;
     onClosePicker?: () => void;
     /** When a date is selected from the picker, the enter key is pressed, or the input is blurred */
@@ -51,6 +52,7 @@ const CalendarPicker = ({
     hideLabel = false,
     onClosePicker = () => {},
     onOpenPicker = () => {},
+    onError = () => {},
     onCommit = () => {},
     numberOfMonths = 'one',
     shouldCloseOnCommit = true,
@@ -63,6 +65,7 @@ const CalendarPicker = ({
         iso: {
             placeholder: 'yyyy-mm-dd',
             formatInput: convertISOStringToDateObject,
+            validFunction: isISOStringValid,
         },
     }
 
@@ -88,8 +91,17 @@ const CalendarPicker = ({
 
         setCalendarDate(newDateObject);
 
-        // as date comes in and its valid, set calendarDate
     }, [date]);
+
+
+    const handleCommit = (update: string) => {
+
+        if (update !== '' && !dateSetting.validFunction(update)) {
+            onError();
+            return;
+        }
+        onCommit(update);
+    }
 
     const activeProperty = isCalendarExternallyActive !== undefined ? isCalendarExternallyActive : isCalendarPickerActive;
 
@@ -105,11 +117,7 @@ const CalendarPicker = ({
 
     const clearDate = () => {
         onChange('');
-        onCommit('');
-    }
-
-    const handleCommit = () => {
-        
+        handleCommit('');
     }
 
     return (
@@ -143,7 +151,7 @@ const CalendarPicker = ({
 
                         if (key === 'Enter') {
                             setPickerInactive();
-                            onCommit(date);
+                            handleCommit(date);
                         }
                     }}
                     onFocus={() => {
@@ -184,7 +192,7 @@ const CalendarPicker = ({
 
             {activeProperty ? <ReactClickOutside
                 excludeSelectors={[`#cmds-calendar-picker-input-${id}`]} id={`click-calendarpicker-${id}`} callback={() => {
-                onCommit(date);
+                handleCommit(date);
                 setPickerInactive();
             }}>
                 <CalendarPopup onClose={() => {}}>
@@ -203,7 +211,7 @@ const CalendarPicker = ({
                             const newISOString = convertDateObjectToString({day, month, year});
 
                             onChange(newISOString);
-                            onCommit(newISOString);
+                            handleCommit(newISOString);
                             if (shouldCloseOnCommit) {
                                 setPickerInactive();
                             }

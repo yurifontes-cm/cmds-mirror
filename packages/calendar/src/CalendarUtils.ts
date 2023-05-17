@@ -390,3 +390,9 @@ export const getDefaultDate = () => {
         dateString: now.toISODate(),
     };
 }
+
+export const isISOStringValid = (dateString: string) => {
+     const luxonObj = DateTime.fromISO(dateString);
+
+     return luxonObj.isValid;
+}

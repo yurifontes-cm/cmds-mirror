@@ -222,21 +222,6 @@ const InteractiveExample = ({controlState}) => {
 
 const calendarPickerControls = [
     {
-        name: 'Selection type',
-        id: 'type',
-        type: 'union',
-        values: [
-            {
-                name: 'Single calendar',
-                id: 'single-date',
-            },
-            {
-                name: 'Range calendar',
-                id: 'multi-date',
-            },
-        ],
-    },
-    {
         name: 'Number of months',
         id: 'numberOfMonths',
         type: 'union',
@@ -305,6 +290,10 @@ const CalendarPickerExample = ({controlState}) => {
         setCommitList(commitList.concat([newDate]))
     }
 
+    const onError = () => {
+        setCommitList(commitList.concat(['Error recorded']));
+    }
+
     const disabledDate = {
         day: 3,
         month: 2,
@@ -314,6 +303,7 @@ const CalendarPickerExample = ({controlState}) => {
     return (
         <div>
             <CalendarPicker
+                onError={onError}
                 hideLabel={!controlState.hasLabel}
                 disabledDatesBy={controlState.disabledCustom ? (dateObj) => {
                     const {day, month, year} = dateObj;
