@@ -77,83 +77,6 @@ const controlSetup = {
 }
 
 
-const calendarPickerControls = [
-    {
-        name: 'Selection type',
-        id: 'type',
-        type: 'union',
-        values: [
-            {
-                name: 'Single calendar',
-                id: 'single-date',
-            },
-            {
-                name: 'Range calendar',
-                id: 'multi-date',
-            },
-        ],
-    },
-    {
-        name: 'Number of months',
-        id: 'numberOfMonths',
-        type: 'union',
-        values: [
-            {
-                name: 'One',
-                id: 'one',
-            },
-            {
-                name: 'Two',
-                id: 'two',
-            },
-        ],
-    },
-    {
-        name: 'Attributes',
-        id: 'attributes',
-        type: 'options',
-        values: [
-            {
-                name: 'Label',
-                id: 'hasLabel',
-            },
-            {
-                name: 'Disabled dates before 3 Feb 2020',
-                id: 'disabledBefore',
-            },
-            {
-                name: 'Disabled dates after 3 Feb 2020',
-                id: 'disabledAfter',
-            },
-            {
-                name: 'Disable 5th - 10th every month',
-                id: 'disabledCustom',
-            },
-            {
-                name: 'Show sibling months',
-                id: 'isSiblingMonthsVisible',
-            },
-            {
-                name: 'Within popup',
-                id: 'isWithinPopup',
-            },
-        ],
-    },
-];
-
-const calendarPickerControlSetup = {
-    controls: calendarPickerControls,
-    defaultState: {
-        type: 'single-date',
-        numberOfMonths: 'one',
-        disabledCustom: false,
-        isSiblingMonthsVisible: false,
-        isWithinPopup: false,
-        hasLabel: true,
-    },
-}
-
-
 const InteractiveExample = ({controlState}) => {
 
     const [isCalendarPopupOpen, setCalendarPopupOpen] = useState(true);
@@ -296,6 +219,80 @@ const InteractiveExample = ({controlState}) => {
 }
 
 
+
+const calendarPickerControls = [
+    {
+        name: 'Selection type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Single calendar',
+                id: 'single-date',
+            },
+            {
+                name: 'Range calendar',
+                id: 'multi-date',
+            },
+        ],
+    },
+    {
+        name: 'Number of months',
+        id: 'numberOfMonths',
+        type: 'union',
+        values: [
+            {
+                name: 'One',
+                id: 'one',
+            },
+            {
+                name: 'Two',
+                id: 'two',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Label',
+                id: 'hasLabel',
+            },
+            {
+                name: 'Disabled dates before 3 Feb 2020',
+                id: 'disabledBefore',
+            },
+            {
+                name: 'Disabled dates after 3 Feb 2020',
+                id: 'disabledAfter',
+            },
+            {
+                name: 'Disable 5th - 10th every month',
+                id: 'disabledCustom',
+            },
+            {
+                name: 'Error',
+                id: 'hasError',
+            },
+        ],
+    },
+];
+
+const calendarPickerControlSetup = {
+    controls: calendarPickerControls,
+    defaultState: {
+        type: 'single-date',
+        numberOfMonths: 'one',
+        disabledCustom: false,
+        isSiblingMonthsVisible: false,
+        hasError: false,
+        isWithinPopup: false,
+        hasLabel: true,
+    },
+}
+
 const CalendarPickerExample = ({controlState}) => {
 
     const {numberOfMonths} = controlState;
@@ -324,7 +321,8 @@ const CalendarPickerExample = ({controlState}) => {
 
                           return false;
                 } : undefined}
-                isSiblingMonthsVisible={controlState.isSiblingMonthsVisible}
+                isInvalid={controlState.hasError}
+                errorMessage={'Please use the format YYYY-MM-DD'}
                 disabledDatesAfter={controlState.disabledAfter ? disabledDate : undefined}
                 disabledDatesBefore={controlState.disabledBefore ? disabledDate : undefined}
                 numberOfMonths={numberOfMonths}

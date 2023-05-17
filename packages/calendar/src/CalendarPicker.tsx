@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import {Calendar} from './Calendar';
 import {CloseIcon} from '@cmds/icon';
 import {SimpleDateObject} from './CalendarUtils';
+import {FormHint} from '@cmds/form-hint';
 import {convertDateObjectToString, convertISOStringToDateObject, getDefaultDate} from './CalendarUtils';
 import {CalendarPopup} from './CalendarPopup';
 import {Input} from '@solar/react-input';
@@ -20,6 +21,9 @@ interface CalendarPickerProps {
     isCalendarExternallyActive?: boolean;
     id: string;
     format?: 'iso',
+    errorMessage?: string;
+    maxLength?: number;
+    isInvalid?: boolean;
     label: string;
     hideLabel?: boolean;
     date: string;
@@ -29,8 +33,6 @@ interface CalendarPickerProps {
     onClosePicker?: () => void;
     /** When a date is selected from the picker, the enter key is pressed, or the input is blurred */
     onCommit?: () => void;
-    /** Shows the previous months days on the calendar */
-    isSiblingMonthsVisible?: boolean;
     qaOverride?: string;
 }
 
@@ -40,11 +42,13 @@ const CalendarPicker = ({
     id,
     date,
     onChange,
+    isInvalid = false,
+    errorMessage = '',
     // format will be how we get parity with schedule campaigns
     format = 'iso',
     label,
+    maxLength = 10,
     hideLabel = false,
-    isSiblingMonthsVisible = true,
     onClosePicker = () => {},
     onOpenPicker = () => {},
     onCommit = () => {},
@@ -129,6 +133,7 @@ const CalendarPicker = ({
                     onBlur={() => {
                         onCommit();
                     }}
+                    maxLength={maxLength}
                     type="text" autoCorrect="off"
                     spellCheck="false"
                     value={date}
@@ -164,6 +169,15 @@ const CalendarPicker = ({
                         </button>
                     </div>
                     : null}
+                    <div>
+                    <FormHint
+                        block={true}
+                        description={''}
+                        errorMessage={errorMessage}
+                        id={`cmds-calendarpicker-${id}-hint`}
+                        isInvalid={isInvalid}
+                        />
+                    </div>
 
 
 
@@ -173,7 +187,7 @@ const CalendarPicker = ({
                         id={`cmds-calendar-picker-calendar-${id}`}
                         numberOfMonths={numberOfMonths}
                         date={calendarDate}
-                        isSiblingMonthsVisible={isSiblingMonthsVisible}
+                        isSiblingMonthsVisible={true}
                         disabledDatesBy={disabledDatesBy}
                         disabledDatesBefore={disabledDatesBefore}
                         disabledDatesAfter={disabledDatesAfter}
