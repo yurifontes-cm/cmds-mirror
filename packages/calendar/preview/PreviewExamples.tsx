@@ -345,7 +345,7 @@ const CalendarPickerExample = ({controlState}) => {
 
                 {commitList.length > 0 ? <ul>
                     {commitList.map((item) => {
-                        return <li style={{borderTop: '1px solid #ddd', borderLeft: '1px solid #ddd', borderBottom: '1px solid #ddd'}}>{item !== '' ? item : 'empty'}</li>
+                        return <li style={{padding: '8px', borderTop: '1px solid #ddd', borderLeft: '1px solid #ddd', borderBottom: '1px solid #ddd'}}>{item !== '' ? item : 'empty'}</li>
                     })}
                 </ul> : <div>empty</div>}
 
