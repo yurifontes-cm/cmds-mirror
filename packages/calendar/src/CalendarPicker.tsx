@@ -18,15 +18,18 @@ interface CalendarPickerProps {
     numberOfMonths?: 'one' | 'two';
     isCalendarExternallyActive?: boolean;
     id: string;
-    qaOverride?: string;
-    // we accept ISO string
+    format?: 'iso',
+    label: string;
+    hideLabel?: boolean;
     date: string;
-    // and we output ISO string
     onChange: (date: string) => void;
     onOpenPicker?: () => void;
     onClosePicker?: () => void;
+    /** When a date is selected from the picker, the enter key is pressed, or the input is blurred */
+    onCommit?: () => void;
     /** Shows the previous months days on the calendar */
     isSiblingMonthsVisible?: boolean;
+    qaOverride?: string;
 }
 
 const CalendarPicker = ({
@@ -35,9 +38,14 @@ const CalendarPicker = ({
     id,
     date,
     onChange,
+    // format will be how we get parity with schedule campaigns
+    format = 'iso',
+    label,
+    hideLabel = false,
     isSiblingMonthsVisible,
     onClosePicker = () => {},
     onOpenPicker = () => {},
+    onCommit = () => {},
     numberOfMonths = 'one',
     disabledDatesBefore,
     disabledDatesAfter,
@@ -94,15 +102,33 @@ const CalendarPicker = ({
                 [`qa-calendarpicker-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>
+            <label
+                className={classNames({
+                'cmds-g-visuallyhidden': hideLabel,
+                'cmds-label': true,
+            })}>
+                {label}
+            </label>
 
             <div className="cmds-calendarpicker__inner">
                 <Input
                     id={`cmds-calendar-picker-input-${id}`}
                     placeholder={dateDefaults.dateString || ''}
                     ref={inputRef}
+                    onBlur={() => {
+                        onCommit();
+                    }}
                     type="text" autoCorrect="off"
                     spellCheck="false"
                     value={date}
+                    onKeyDown={(event) => {
+                        const {key} = event;
+
+                        if (key === 'Enter') {
+                            setCalendarPickerActive(false);
+                            onCommit();
+                        }
+                    }}
                     onFocus={() => {
                         setCalendarPickerActive(true);
                     }}
@@ -133,6 +159,7 @@ const CalendarPicker = ({
                             const newISOString = convertDateObjectToString({day, month, year});
 
                             onChange(newISOString);
+                            onCommit();
 
                         }}
                 /></CalendarPopup>

@@ -1,8 +1,9 @@
 .cmds-calendarpicker {
     --solar-interface-input-focus-outer-ring-color: #63b1f9;
+    display: inline-block;
     position: relative;
 }
 
-.cmds-calendarpicker__input {
+.cmds-calendarpicker__inner {
     position: relative;
 }

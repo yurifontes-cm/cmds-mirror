@@ -77,6 +77,83 @@ const controlSetup = {
 }
 
 
+const calendarPickerControls = [
+    {
+        name: 'Selection type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Single calendar',
+                id: 'single-date',
+            },
+            {
+                name: 'Range calendar',
+                id: 'multi-date',
+            },
+        ],
+    },
+    {
+        name: 'Number of months',
+        id: 'numberOfMonths',
+        type: 'union',
+        values: [
+            {
+                name: 'One',
+                id: 'one',
+            },
+            {
+                name: 'Two',
+                id: 'two',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Label',
+                id: 'hasLabel',
+            },
+            {
+                name: 'Disabled dates before 3 Feb 2020',
+                id: 'disabledBefore',
+            },
+            {
+                name: 'Disabled dates after 3 Feb 2020',
+                id: 'disabledAfter',
+            },
+            {
+                name: 'Disable 5th - 10th every month',
+                id: 'disabledCustom',
+            },
+            {
+                name: 'Show sibling months',
+                id: 'isSiblingMonthsVisible',
+            },
+            {
+                name: 'Within popup',
+                id: 'isWithinPopup',
+            },
+        ],
+    },
+];
+
+const calendarPickerControlSetup = {
+    controls: calendarPickerControls,
+    defaultState: {
+        type: 'single-date',
+        numberOfMonths: 'one',
+        disabledCustom: false,
+        isSiblingMonthsVisible: false,
+        isWithinPopup: false,
+        hasLabel: true,
+    },
+}
+
+
 const InteractiveExample = ({controlState}) => {
 
     const [isCalendarPopupOpen, setCalendarPopupOpen] = useState(true);
@@ -237,6 +314,7 @@ const CalendarPickerExample = ({controlState}) => {
                 Valid selected date: {theDate}
             </div>
             <CalendarPicker
+                hideLabel={!controlState.hasLabel}
                 disabledDatesBy={controlState.disabledCustom ? (dateObj) => {
                     const {day, month, year} = dateObj;
 
@@ -250,6 +328,7 @@ const CalendarPickerExample = ({controlState}) => {
                 disabledDatesAfter={controlState.disabledAfter ? disabledDate : undefined}
                 disabledDatesBefore={controlState.disabledBefore ? disabledDate : undefined}
                 numberOfMonths={numberOfMonths}
+                label="I'm a calendar picker"
                 id="yep"
                 date={theDate}
                 onChange={(newDate) => {
@@ -265,7 +344,7 @@ const examples = [
         name: 'CalendarPicker',
         category: 'Interactive',
         component: CalendarPickerExample,
-        controlSetup,
+        controlSetup: calendarPickerControlSetup,
     },
     {
         name: 'Interactive',
