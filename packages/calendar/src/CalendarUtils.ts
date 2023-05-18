@@ -370,7 +370,7 @@ export const convertISOStringToDateObject = (dateString: string): SimpleDateObje
     return {day, month, year};
 }
 
-export const convertDateObjectToString = (dateObject: SimpleDateObject): string => {
+export const convertDateObjectToISOString = (dateObject: SimpleDateObject): string => {
 
     const {day, month, year} = dateObject;
 

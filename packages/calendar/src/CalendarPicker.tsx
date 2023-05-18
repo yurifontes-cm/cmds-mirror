@@ -5,7 +5,7 @@ import {Calendar} from './Calendar';
 import {CloseIcon} from '@cmds/icon';
 import {SimpleDateObject} from './CalendarUtils';
 import {FormHint} from '@cmds/form-hint';
-import {convertDateObjectToString, convertISOStringToDateObject, getDefaultDate, isISOStringValid, isDateDisabled} from './CalendarUtils';
+import {convertDateObjectToISOString, convertISOStringToDateObject, getDefaultDate, isISOStringValid, isDateDisabled} from './CalendarUtils';
 import {CalendarPopup} from './CalendarPopup';
 import {Input} from '@solar/react-input';
 import './CalendarPicker.scss';
@@ -66,6 +66,7 @@ const CalendarPicker = ({
             placeholder: 'yyyy-mm-dd',
             // format whatever input to a date object
             formatInput: convertISOStringToDateObject,
+            formatOutput: convertDateObjectToISOString,
             // determine if an input is valid
             validFunction: isISOStringValid,
         },
@@ -220,7 +221,7 @@ const CalendarPicker = ({
                             onSelectDate={({day, month, year}) => {
                                 setCalendarDate({day, month, year});
 
-                                const newISOString = convertDateObjectToString({day, month, year});
+                                const newISOString = dateSetting.formatOutput({day, month, year});
 
                                 onChange(newISOString);
                                 handleCommit(newISOString);
