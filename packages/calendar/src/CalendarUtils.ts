@@ -365,7 +365,6 @@ export const convertISOStringToDateObject = (dateString: string): SimpleDateObje
     // we are assuming ISO string here for the time being, the function is named as though it could be anything
     const luxonObj = DateTime.fromISO(dateString).toObject();
 
-    // TODO: once we add validation, this won't be needed
     const {day, month, year} = luxonObj as SimpleDateObject;
 
     return {day, month, year};
@@ -395,4 +394,36 @@ export const isISOStringValid = (dateString: string) => {
      const luxonObj = DateTime.fromISO(dateString);
 
      return luxonObj.isValid;
+}
+
+interface Comparisons {
+    disabledDatesBefore?: SimpleDateObject;
+    disabledDatesAfter?: SimpleDateObject
+    disabledDatesBy?: (dateObj: SimpleDateObject) => boolean;
+}
+export const isDateDisabled = (dateObject: SimpleDateObject, comparisons: Comparisons) => {
+
+    const {disabledDatesBefore, disabledDatesAfter, disabledDatesBy} = comparisons;
+
+    const luxonDateString = DateTime.fromObject(dateObject);
+
+    const luxonDisabledBeforeDate = disabledDatesBefore === undefined ? undefined : DateTime.fromObject(disabledDatesBefore);
+
+    const luxonDisabledAfterDate = disabledDatesAfter === undefined ? undefined : DateTime.fromObject(disabledDatesAfter);
+
+    // the date has been passed through and the string passed is before the disabled before date
+    if (luxonDisabledBeforeDate && (luxonDateString < luxonDisabledBeforeDate)) {
+        return true;
+    }
+
+    // the date has been passed through and the string passed is after the disabled after date
+    if (luxonDisabledAfterDate && (luxonDateString > luxonDisabledAfterDate)) {
+        return true;
+    }
+
+    if (disabledDatesBy) {
+        return disabledDatesBy(dateObject);
+    }
+
+    return false;
 }

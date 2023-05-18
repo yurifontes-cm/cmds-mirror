@@ -258,7 +258,7 @@ const calendarPickerControls = [
                 id: 'disabledCustom',
             },
             {
-                name: 'Error',
+                name: 'Show error',
                 id: 'hasError',
             },
         ],
@@ -290,8 +290,8 @@ const CalendarPickerExample = ({controlState}) => {
         setCommitList(commitList.concat([newDate]))
     }
 
-    const onError = () => {
-        setCommitList(commitList.concat(['Error recorded']));
+    const onError = (errorType: string) => {
+        setCommitList(commitList.concat([`Error: ${errorType}`]));
     }
 
     const disabledDate = {
@@ -334,8 +334,8 @@ const CalendarPickerExample = ({controlState}) => {
                 <h2>Commit log:</h2>
 
                 {commitList.length > 0 ? <ul>
-                    {commitList.map((item) => {
-                        return <li style={{padding: '8px', borderTop: '1px solid #ddd', borderLeft: '1px solid #ddd', borderBottom: '1px solid #ddd'}}>{item !== '' ? item : 'empty'}</li>
+                    {commitList.map((item, index) => {
+                        return <li key={index} style={{padding: '8px', borderTop: '1px solid #ddd', borderLeft: '1px solid #ddd', borderBottom: '1px solid #ddd'}}>{item !== '' ? item : 'empty'}</li>
                     })}
                 </ul> : <div>empty</div>}
 

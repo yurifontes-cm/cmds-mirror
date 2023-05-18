@@ -5,7 +5,7 @@ import {Calendar} from './Calendar';
 import {CloseIcon} from '@cmds/icon';
 import {SimpleDateObject} from './CalendarUtils';
 import {FormHint} from '@cmds/form-hint';
-import {convertDateObjectToString, convertISOStringToDateObject, getDefaultDate, isISOStringValid} from './CalendarUtils';
+import {convertDateObjectToString, convertISOStringToDateObject, getDefaultDate, isISOStringValid, isDateDisabled} from './CalendarUtils';
 import {CalendarPopup} from './CalendarPopup';
 import {Input} from '@solar/react-input';
 import './CalendarPicker.scss';
@@ -29,7 +29,7 @@ interface CalendarPickerProps {
     date: string;
     shouldCloseOnCommit?: boolean;
     onChange: (date: string) => void;
-    onError?: () => void;
+    onError?: (errorType: 'invalid' | 'disabled') => void;
     onOpenPicker?: () => void;
     onClosePicker?: () => void;
     /** When a date is selected from the picker, the enter key is pressed, or the input is blurred */
@@ -64,7 +64,9 @@ const CalendarPicker = ({
     const dateFormats = {
         iso: {
             placeholder: 'yyyy-mm-dd',
+            // format whatever input to a date object
             formatInput: convertISOStringToDateObject,
+            // determine if an input is valid
             validFunction: isISOStringValid,
         },
     }
@@ -96,8 +98,15 @@ const CalendarPicker = ({
 
     const handleCommit = (update: string) => {
 
+        // What should happen if they type in a disabled date? we might want an error to occur then
+
         if (update !== '' && !dateSetting.validFunction(update)) {
-            onError();
+            onError('invalid');
+            return;
+        }
+
+        if (update !== '' && isDateDisabled(dateSetting.formatInput(update), {disabledDatesBefore, disabledDatesAfter, disabledDatesBy})) {
+            onError('disabled');
             return;
         }
         onCommit(update);
@@ -179,12 +188,12 @@ const CalendarPicker = ({
                     </div>
                     : null}
                     <div>
-                    <FormHint
-                        block={true}
-                        description={''}
-                        errorMessage={errorMessage}
-                        id={`cmds-calendarpicker-${id}-hint`}
-                        isInvalid={isInvalid}
+                        <FormHint
+                            block={true}
+                            description={''}
+                            errorMessage={errorMessage}
+                            id={`cmds-calendarpicker-${id}-hint`}
+                            isInvalid={isInvalid}
                         />
                     </div>
 
