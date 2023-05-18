@@ -6,7 +6,7 @@ import './CalendarPopup.scss';
  * @param domNode HTML Element
  */
 export const getFocusableElements = (domNode: HTMLElement) => {
-    return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled]), [tabindex]:not([disabled]):not([tabindex="-1"]'));
+    return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([disabled]):not([tabindex="-1"]'));
 };
 
 interface CalendarPopupProps {
@@ -50,9 +50,9 @@ const CalendarPopup = ({children, onClose = () => {}}: CalendarPopupProps) => {
     useEffect(() => {
         window.addEventListener('keydown', keydownListener);
         return () => {
-          window.removeEventListener('keydown', keydownListener);
+            window.removeEventListener('keydown', keydownListener);
         };
-      }, [keydownListener]);
+    }, [keydownListener]);
 
     return (
         <div className="cmds-calendarpicker-popup" ref={popupRef}>

@@ -140,9 +140,9 @@ const CalendarPicker = ({
             <label
                 htmlFor={`cmds-calendar-picker-input-${id}`}
                 className={classNames({
-                'cmds-g-visuallyhidden': hideLabel,
-                'cmds-label': true,
-            })}>
+                    'cmds-g-visuallyhidden': hideLabel,
+                    'cmds-label': true,
+                })}>
                 {label}
             </label>
 
@@ -172,62 +172,65 @@ const CalendarPicker = ({
 
                         handleDateChange(value)
                     }} />
-                    <p id={`cmds-calendarpicker-${id}-screenreader-message`} className="cmds-g-visuallyhidden">
-                        Press the down arrow key to select a date.  Press enter to select a date. Press escape to cancel.
-                    </p>
-                    {date !== ''
+                <p id={`cmds-calendarpicker-${id}-screenreader-message`} className="cmds-g-visuallyhidden">
+                    Press the down arrow key to select a date.  Press enter to select a date. Press escape to cancel.
+                </p>
+                {date !== ''
                     ? <div className="cmds-calendarpicker__clear">
                         <button
                             className="cmds-calendarpicker__clear-button"
                             type="button" onClick={() => {
-                            clearDate();
-                        }}>
+                                clearDate();
+                            }}>
                             <CloseIcon color="#717a8a" size="small" />
                             <span className="cmds-g-visuallyhidden">Clear the currently selected date</span>
                         </button>
                     </div>
                     : null}
-                    <div>
-                        <FormHint
-                            block={true}
-                            description={''}
-                            errorMessage={errorMessage}
-                            id={`cmds-calendarpicker-${id}-hint`}
-                            isInvalid={isInvalid}
-                        />
-                    </div>
+                <div>
+                    <FormHint
+                        block={true}
+                        description={''}
+                        errorMessage={errorMessage}
+                        id={`cmds-calendarpicker-${id}-hint`}
+                        isInvalid={isInvalid}
+                    />
+                </div>
 
 
 
-            {activeProperty ? <ReactClickOutside
-                excludeSelectors={[`#cmds-calendar-picker-input-${id}`]} id={`click-calendarpicker-${id}`} callback={() => {
-                handleCommit(date);
-                setPickerInactive();
-            }}>
-                <CalendarPopup onClose={() => {}}>
-                    <Calendar
-                        id={`cmds-calendar-picker-calendar-${id}`}
-                        numberOfMonths={numberOfMonths}
-                        date={calendarDate}
-                        isSiblingMonthsVisible={true}
-                        disabledDatesBy={disabledDatesBy}
-                        disabledDatesBefore={disabledDatesBefore}
-                        disabledDatesAfter={disabledDatesAfter}
-                        type="single-date"
-                        onSelectDate={({day, month, year}) => {
-                            setCalendarDate({day, month, year});
+                {activeProperty ? <ReactClickOutside
+                    excludeSelectors={[`#cmds-calendar-picker-input-${id}`]} id={`click-calendarpicker-${id}`} callback={() => {
+                        handleCommit(date);
+                        setPickerInactive();
+                    }}>
+                    <CalendarPopup
+                        onClose={(key) => {
+                            setPickerInactive();
+                        }}>
+                        <Calendar
+                            id={`cmds-calendar-picker-calendar-${id}`}
+                            numberOfMonths={numberOfMonths}
+                            date={calendarDate}
+                            isSiblingMonthsVisible={true}
+                            disabledDatesBy={disabledDatesBy}
+                            disabledDatesBefore={disabledDatesBefore}
+                            disabledDatesAfter={disabledDatesAfter}
+                            type="single-date"
+                            onSelectDate={({day, month, year}) => {
+                                setCalendarDate({day, month, year});
 
-                            const newISOString = convertDateObjectToString({day, month, year});
+                                const newISOString = convertDateObjectToString({day, month, year});
 
-                            onChange(newISOString);
-                            handleCommit(newISOString);
-                            if (shouldCloseOnCommit) {
-                                setPickerInactive();
-                            }
+                                onChange(newISOString);
+                                handleCommit(newISOString);
+                                if (shouldCloseOnCommit) {
+                                    setPickerInactive();
+                                }
 
-                        }}
-                /></CalendarPopup>
-            </ReactClickOutside> : null}
+                            }}
+                        /></CalendarPopup>
+                </ReactClickOutside> : null}
             </div>
         </div>
     )
