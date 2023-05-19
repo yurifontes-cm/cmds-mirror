@@ -64,8 +64,9 @@ const CalendarPicker = ({
     const dateFormats = {
         iso: {
             placeholder: 'yyyy-mm-dd',
-            // format whatever input to a date object
+            // format whatever input we want to a date object
             formatInput: convertISOStringToDateObject,
+            // format output - a date object to whatever we want
             formatOutput: convertDateObjectToISOString,
             // determine if an input is valid
             validFunction: isISOStringValid,
@@ -99,13 +100,14 @@ const CalendarPicker = ({
 
     const handleCommit = (update: string) => {
 
-        // What should happen if they type in a disabled date? we might want an error to occur then
-
+        // two types of errors can occur with a committed change:
+        // 1. invalid - you've picked something like 33 of a month
         if (update !== '' && !dateSetting.validFunction(update)) {
             onError('invalid');
             return;
         }
 
+        // 2. you've selected a disabled date in the input (which we disable in the picker)
         if (update !== '' && isDateDisabled(dateSetting.formatInput(update), {disabledDatesBefore, disabledDatesAfter, disabledDatesBy})) {
             onError('disabled');
             return;
@@ -120,14 +122,28 @@ const CalendarPicker = ({
         onChange(newDate);
     }
 
+    const setPickerActive = () => {
+        setCalendarPickerActive(true);
+    }
+
     const setPickerInactive = () => {
         setCalendarPickerActive(false);
+        onClosePicker();
+    }
+
+    const setPickerInactiveAndFocus = () => {
+        setCalendarPickerActive(false);
+
+        if (inputRef && inputRef.current) {
+            inputRef.current.focus();
+        }
         onClosePicker();
     }
 
     const clearDate = () => {
         onChange('');
         handleCommit('');
+        setPickerInactiveAndFocus();
     }
 
     return (
@@ -159,13 +175,32 @@ const CalendarPicker = ({
                     onKeyDown={(event) => {
                         const {key} = event;
 
-                        if (key === 'Enter') {
-                            setPickerInactive();
+                        if (key === 'Enter' && date !== '') {
+                            setPickerInactiveAndFocus();
                             handleCommit(date);
                         }
+
+                        if (key === 'Enter' && date === '') {
+                            setPickerActive();
+                        }
+
+                        if (key === 'ArrowDown') {
+                            setPickerActive()
+                        }
+
+                        if (key === 'Escape' && document.activeElement!.isSameNode(inputRef.current)) {
+                            clearDate();
+                        }
+
+                        if (key === 'Tab' && event.shiftKey) {
+                            setPickerInactive();
+                        }
+                    }}
+                    onClick={() => {
+                        setPickerActive();
                     }}
                     onFocus={() => {
-                        setCalendarPickerActive(true);
+                        // setCalendarPickerActive(true);
                     }}
                     onChange={(event) => {
                         const {currentTarget} = event;
@@ -198,8 +233,6 @@ const CalendarPicker = ({
                     />
                 </div>
 
-
-
                 {activeProperty ? <ReactClickOutside
                     excludeSelectors={[`#cmds-calendar-picker-input-${id}`]} id={`click-calendarpicker-${id}`} callback={() => {
                         handleCommit(date);
@@ -207,7 +240,13 @@ const CalendarPicker = ({
                     }}>
                     <CalendarPopup
                         onClose={(key) => {
-                            setPickerInactive();
+                            if (key === 'Escape') {
+                                setPickerInactiveAndFocus();
+                            }
+                            if (key === 'Tab') {
+                                setPickerInactive();
+                            }
+
                         }}>
                         <Calendar
                             id={`cmds-calendar-picker-calendar-${id}`}
@@ -221,12 +260,12 @@ const CalendarPicker = ({
                             onSelectDate={({day, month, year}) => {
                                 setCalendarDate({day, month, year});
 
-                                const newISOString = dateSetting.formatOutput({day, month, year});
+                                const newOutputString = dateSetting.formatOutput({day, month, year});
 
-                                onChange(newISOString);
-                                handleCommit(newISOString);
+                                onChange(newOutputString);
+                                handleCommit(newOutputString);
                                 if (shouldCloseOnCommit) {
-                                    setPickerInactive();
+                                    setPickerInactiveAndFocus();
                                 }
 
                             }}
