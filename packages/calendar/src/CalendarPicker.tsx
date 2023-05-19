@@ -170,6 +170,7 @@ const CalendarPicker = ({
             <div className="cmds-calendarpicker__inner">
                 <Input
                     id={`cmds-calendar-picker-input-${id}`}
+                    className="cmds-calendar-picker__input"
                     placeholder={dateSetting.placeholder}
                     ref={inputRef}
                     maxLength={maxLength}
