@@ -190,7 +190,12 @@ const CalendarPicker = ({
                         }
 
                         if (key === 'ArrowDown') {
-                            setPickerActive()
+                            setPickerActive();
+                            const activeDate = document.querySelector('.cmds-calendar__day-button.is-keyboard-active');
+
+                            if (activeDate) {
+                                (activeDate as HTMLButtonElement).focus();
+                            }
                         }
 
                         if (key === 'Escape' && document.activeElement!.isSameNode(inputRef.current)) {
@@ -203,9 +208,6 @@ const CalendarPicker = ({
                     }}
                     onClick={() => {
                         setPickerActive();
-                    }}
-                    onFocus={() => {
-                        // setCalendarPickerActive(true);
                     }}
                     onChange={(event) => {
                         const {currentTarget} = event;
