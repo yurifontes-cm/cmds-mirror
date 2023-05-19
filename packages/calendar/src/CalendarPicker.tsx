@@ -196,6 +196,8 @@ const CalendarPicker = ({
                             if (activeDate) {
                                 (activeDate as HTMLButtonElement).focus();
                             }
+
+
                         }
 
                         if (key === 'Escape' && document.activeElement!.isSameNode(inputRef.current)) {
