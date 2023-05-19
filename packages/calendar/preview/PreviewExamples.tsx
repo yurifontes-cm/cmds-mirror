@@ -261,6 +261,10 @@ const calendarPickerControls = [
                 name: 'Show error',
                 id: 'hasError',
             },
+            {
+                name: 'Viewport test',
+                id: 'viewport',
+            },
         ],
     },
 ];
