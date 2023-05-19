@@ -156,7 +156,38 @@ const CalendarPicker = ({
         setPickerInactiveAndFocus();
     }
 
-    const getViewportOffset = () => {
+    const getVerticalDirection = ({hasSpaceTop, hasSpaceBottom}: {hasSpaceTop: boolean; hasSpaceBottom: boolean}) => {
+
+        // in all cases if there isn't space at the top, don't open top (including if theres no space bottom)
+        if (!hasSpaceTop) {
+            return 'bottom';
+        }
+
+        // in the one case where there is space top, and no space bottom open top
+        if (!hasSpaceBottom ) {
+            return 'top';
+        }
+
+        return 'bottom';
+    }
+
+    const getHorizontalDirection = ({hasSpaceLeft, hasSpaceRight}: {hasSpaceLeft: boolean; hasSpaceRight: boolean;}) => {
+
+        if (!hasSpaceRight && !hasSpaceLeft) {
+            // open from left, a future adaptation of this could be to open from middle
+            return 'left';
+        }
+
+        if (!hasSpaceRight) {
+            // open from right
+            return 'right';
+        }
+
+        // open from left
+        return 'left';
+    }
+
+    const getViewportDirections = () => {
 
         const popupElement = popupRef.current;
 
@@ -168,22 +199,28 @@ const CalendarPicker = ({
 
         const viewportData = getViewportData(popupRef.current, inputRef.current);
 
-        const {triggerLeft, viewportWidth, pixelsRequiredToOpenLeft, pixelsRequiredToOpenRight} = viewportData;
+        const {hasSpaceLeft, hasSpaceRight, hasSpaceBottom, hasSpaceTop} = viewportData;
 
-        return viewportData;
+        const vertical = getVerticalDirection({hasSpaceTop, hasSpaceBottom});
+
+        const horizontal = getHorizontalDirection({hasSpaceLeft, hasSpaceRight});
+
+        return {
+            vertical,
+            horizontal,
+        };
     }
 
     useEffect(() => {
 
-        const viewportOffset = getViewportOffset();
+        const viewportDirections = getViewportDirections();
 
-        console.log(viewportOffset);
+        if (viewportDirections) {
+            const {vertical, horizontal} = viewportDirections;
 
-        // const viewportDirection = getViewportDirection(popupRef.current, inputRef.current);
-
-        // if (viewportDirection) {
-        //     setPickerDirection(viewportDirection);
-        // }
+            setPickerHorizontalDirection(horizontal);
+            setPickerVerticalDirection(vertical);
+        }
 
     }, [activeProperty]);
 

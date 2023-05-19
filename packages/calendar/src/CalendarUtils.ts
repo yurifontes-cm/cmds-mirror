@@ -461,7 +461,19 @@ export const getViewportData = (popupElement: HTMLDivElement, triggerElement: HT
     // the available space needed to render in the right direction
     const pixelsRequiredToOpenRight = triggerLeft + popupWidth + buffers.right;
 
+    const hasSpaceRight = pixelsRequiredToOpenRight < viewportWidth;
+
+    const hasSpaceTop = pixelsRequiredToOpenTop > 0;
+
+    const hasSpaceLeft = pixelsRequiredToOpenLeft > 0;
+
+    const hasSpaceBottom = pixelsRequiredToOpenBottom <= viewportHeight;
+
     const viewportDetails = {
+        hasSpaceTop,
+        hasSpaceRight,
+        hasSpaceBottom,
+        hasSpaceLeft,
         triggerTop,
         triggerLeft,
         triggerHeight,
