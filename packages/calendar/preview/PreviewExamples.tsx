@@ -294,6 +294,8 @@ const CalendarPickerExample = ({controlState}) => {
         setCommitList(commitList.concat([`Error: ${errorType}`]));
     }
 
+    const [isDateValid, setIsDateValid] = useState();
+
     const disabledDate = {
         day: 3,
         month: 2,
@@ -303,7 +305,6 @@ const CalendarPickerExample = ({controlState}) => {
     return (
         <div>
             <CalendarPicker
-                onError={onError}
                 hideLabel={!controlState.hasLabel}
                 disabledDatesBy={controlState.disabledCustom ? (dateObj) => {
                     const {day, month, year} = dateObj;
@@ -315,8 +316,13 @@ const CalendarPickerExample = ({controlState}) => {
                           return false;
                 } : undefined}
                 onCommit={
-                    (newDate) => {
-                        addToCommitList(newDate)
+                    (newDate, validationMessage) => {
+                        if (validationMessage.isValid) {
+                            addToCommitList(newDate);
+                        } else {
+                            addToCommitList(`Error: ${validationMessage.message}`);
+                        }
+
                     }}
                 isInvalid={controlState.hasError}
                 errorMessage={'Please use the format YYYY-MM-DD'}

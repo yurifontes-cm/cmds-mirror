@@ -10,6 +10,11 @@ import {CalendarPopup} from './CalendarPopup';
 import {Input} from '@solar/react-input';
 import './CalendarPicker.scss';
 
+export interface ValidationMessage {
+    isValid: boolean;
+    message: 'success' | 'invalid' | 'disabled';
+}
+
 interface CalendarPickerProps {
     /** Custom function to disable specific days */
     disabledDatesBy?: (date: SimpleDateObject) => boolean;
@@ -29,11 +34,10 @@ interface CalendarPickerProps {
     date: string;
     shouldCloseOnCommit?: boolean;
     onChange: (date: string) => void;
-    onError?: (errorType: 'invalid' | 'disabled') => void;
     onOpenPicker?: () => void;
     onClosePicker?: () => void;
     /** When a date is selected from the picker, the enter key is pressed, or the input is blurred */
-    onCommit?: (date: string) => void;
+    onCommit?: (date: string, {isValid, message}: ValidationMessage) => void;
     qaOverride?: string;
 }
 
@@ -52,7 +56,6 @@ const CalendarPicker = ({
     hideLabel = false,
     onClosePicker = () => {},
     onOpenPicker = () => {},
-    onError = () => {},
     onCommit = () => {},
     numberOfMonths = 'one',
     shouldCloseOnCommit = true,
@@ -103,16 +106,16 @@ const CalendarPicker = ({
         // two types of errors can occur with a committed change:
         // 1. invalid - you've picked something like 33 of a month
         if (update !== '' && !dateSetting.validFunction(update)) {
-            onError('invalid');
+            onCommit(update, {isValid: false, message: 'invalid'});
             return;
         }
 
         // 2. you've selected a disabled date in the input (which we disable in the picker)
         if (update !== '' && isDateDisabled(dateSetting.formatInput(update), {disabledDatesBefore, disabledDatesAfter, disabledDatesBy})) {
-            onError('disabled');
+            onCommit(update, {isValid: false, message: 'disabled'});
             return;
         }
-        onCommit(update);
+        onCommit(update, {isValid: true, message: 'success'});
     }
 
     const activeProperty = isCalendarExternallyActive !== undefined ? isCalendarExternallyActive : isCalendarPickerActive;
@@ -124,6 +127,7 @@ const CalendarPicker = ({
 
     const setPickerActive = () => {
         setCalendarPickerActive(true);
+        onOpenPicker();
     }
 
     const setPickerInactive = () => {
