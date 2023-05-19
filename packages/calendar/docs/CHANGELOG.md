@@ -1,3 +1,6 @@
+#### 3.1.0 (19 May 2023)
+* Add: `<CalendarPicker>` to provide a version of the `<Calendar>` that comes with an input and popup.
+
 #### 3.0.1 (15 May 2023)
 * Fix: Calendar will now no longer steal focus from an input when the date changes. 
 
