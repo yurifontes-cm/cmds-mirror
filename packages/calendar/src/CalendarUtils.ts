@@ -427,3 +427,86 @@ export const isDateDisabled = (dateObject: SimpleDateObject, comparisons: Compar
 
     return false;
 }
+
+export const getViewportData = (popupElement: HTMLDivElement, triggerElement: HTMLDivElement, buffers = {top: 24, bottom: 48, left: 0, right: 0}) => {
+
+
+
+    const popupDimensions = popupElement.getBoundingClientRect();
+
+    const triggerDimensions = triggerElement.getBoundingClientRect();
+
+    const {
+        top: triggerTop,
+        left: triggerLeft,
+        right: triggerRight,
+        height: triggerHeight,
+    } = triggerDimensions;
+
+    const {height: popupHeight, width: popupWidth} = popupDimensions;
+
+    const viewportHeight = window.innerHeight;
+
+    const viewportWidth = window.innerWidth;
+
+    // the available space needed to render upward
+    const pixelsRequiredToOpenTop = triggerTop - popupHeight + buffers.top;
+
+    // available space needed to render downward
+    const pixelsRequiredToOpenBottom = triggerTop + popupHeight + buffers.bottom;
+
+    // the available space needed to render in the left direction
+    const pixelsRequiredToOpenLeft = triggerRight - popupWidth + buffers.left;
+
+    // the available space needed to render in the right direction
+    const pixelsRequiredToOpenRight = triggerLeft + popupWidth + buffers.right;
+
+    const viewportDetails = {
+        triggerTop,
+        triggerLeft,
+        triggerHeight,
+        popupWidth,
+        popupHeight,
+        pixelsRequiredToOpenTop,
+        pixelsRequiredToOpenBottom,
+        pixelsRequiredToOpenLeft,
+        pixelsRequiredToOpenRight,
+        viewportWidth,
+        viewportHeight,
+    };
+
+    return viewportDetails;
+};
+
+
+export const getViewportDirection = (popupElement: HTMLElement | null, triggerElement: HTMLElement | null, collisionBuffer = 48) => {
+
+    if (!popupElement || !triggerElement) {
+        return null;
+    }
+
+    const boundingClientRect = popupElement.getBoundingClientRect();
+
+    const pickerDimensions = triggerElement.getBoundingClientRect();
+
+    const {height} = boundingClientRect;
+
+    const {top: calendarPickerTop, width: calendarPickerWidth} = pickerDimensions;
+
+    const viewportBottom = window.innerHeight;
+
+    const availableSpaceTop = calendarPickerTop - height + collisionBuffer;
+
+    const availableSpaceBottom = (calendarPickerTop + height + collisionBuffer);
+
+    const isOutOfBoundsTop = availableSpaceTop < 0;
+
+    const isOutOfBoundsBottom = viewportBottom < availableSpaceBottom;
+
+    const shouldOpenBottom = (isOutOfBoundsTop && isOutOfBoundsBottom) || !isOutOfBoundsBottom;
+
+    const direction = shouldOpenBottom ? 'bottom' : 'top';
+
+    return direction;
+
+}

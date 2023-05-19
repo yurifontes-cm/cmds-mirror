@@ -24,8 +24,6 @@
     background: transparent;
     padding: 8px;
     transition: background 0.3s ease;
-    // height: 100%;
-
 }
 
 .cmds-calendarpicker__clear-button:hover {
@@ -35,4 +33,24 @@
 .cmds-calendarpicker__clear-button:focus-visible {
     outline: 0;
     box-shadow: inset 0 0 0 0 rgba(0, 0, 0, 0),0 0 0 2px #fff,0 0 0 4px $cmds-g-color-blue-400;
+}
+
+.cmds-calendarpicker.cmds-calendarpicker--viewport-top {
+    --cmds-calendarpicker-popup-top: auto;
+    --cmds-calendarpicker-popup-bottom: px(47);
+}
+
+.cmds-calendarpicker.cmds-calendarpicker--viewport-bottom {
+    --cmds-calendarpicker-popup-top: px(47);
+    --cmds-calendarpicker-popup-bottom: auto;
+}
+
+.cmds-calendarpicker.cmds-calendarpicker--viewport-left {
+    --cmds-calendarpicker-popup-left: auto;
+    --cmds-calendarpicker-popup-right: auto;
+}
+
+.cmds-calendarpicker.cmds-calendarpicker--viewport-right {
+    --cmds-calendarpicker-popup-left: auto;
+    --cmds-calendarpicker-popup-right: auto;
 }

@@ -5,7 +5,7 @@ import {Calendar} from './Calendar';
 import {CloseIcon} from '@cmds/icon';
 import {SimpleDateObject} from './CalendarUtils';
 import {FormHint} from '@cmds/form-hint';
-import {convertDateObjectToISOString, convertISOStringToDateObject, getDefaultDate, isISOStringValid, isDateDisabled} from './CalendarUtils';
+import {convertDateObjectToISOString, convertISOStringToDateObject, getDefaultDate, isISOStringValid, isDateDisabled, getViewportDirection, getViewportData} from './CalendarUtils';
 import {CalendarPopup} from './CalendarPopup';
 import {Input} from '@solar/react-input';
 import './CalendarPicker.scss';
@@ -80,10 +80,15 @@ const CalendarPicker = ({
 
     const inputRef = useRef<HTMLInputElement>(null);
 
+    const popupRef = useRef<HTMLDivElement>(null);
+
     const dateDefaults = getDefaultDate();
 
     // takes a date string, returns a date string onChange
     const [isCalendarPickerActive, setCalendarPickerActive] = useState(false);
+
+    const [pickerVerticalDirection, setPickerVerticalDirection] = useState('bottom');
+    const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
 
     // should probably set to todays date by default
     const [calendarDate, setCalendarDate] = useState({
@@ -126,6 +131,7 @@ const CalendarPicker = ({
     }
 
     const setPickerActive = () => {
+
         setCalendarPickerActive(true);
         onOpenPicker();
     }
@@ -150,11 +156,44 @@ const CalendarPicker = ({
         setPickerInactiveAndFocus();
     }
 
+    const getViewportOffset = () => {
+
+        const popupElement = popupRef.current;
+
+        const triggerElement = inputRef.current;
+
+        if (!popupElement || !triggerElement) {
+            return undefined;
+        }
+
+        const viewportData = getViewportData(popupRef.current, inputRef.current);
+
+        const {triggerLeft, viewportWidth, pixelsRequiredToOpenLeft, pixelsRequiredToOpenRight} = viewportData;
+
+        return viewportData;
+    }
+
+    useEffect(() => {
+
+        const viewportOffset = getViewportOffset();
+
+        console.log(viewportOffset);
+
+        // const viewportDirection = getViewportDirection(popupRef.current, inputRef.current);
+
+        // if (viewportDirection) {
+        //     setPickerDirection(viewportDirection);
+        // }
+
+    }, [activeProperty]);
+
     return (
         <div
             className={classNames({
                 'cmds-calendarpicker': true,
                 [`cmds-calendarpicker-${id}`]: true,
+                [`cmds-calendarpicker--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
+                [`cmds-calendarpicker--viewport-${pickerHorizontalDirection}`]: pickerHorizontalDirection,
                 [`qa-calendarpicker-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>
@@ -196,8 +235,6 @@ const CalendarPicker = ({
                             if (activeDate) {
                                 (activeDate as HTMLButtonElement).focus();
                             }
-
-
                         }
 
                         if (key === 'Escape' && document.activeElement!.isSameNode(inputRef.current)) {
@@ -248,6 +285,7 @@ const CalendarPicker = ({
                         setPickerInactive();
                     }}>
                     <CalendarPopup
+                        ref={popupRef}
                         onClose={(key) => {
                             if (key === 'Escape') {
                                 setPickerInactiveAndFocus();

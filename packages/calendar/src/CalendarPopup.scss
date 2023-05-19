@@ -2,7 +2,10 @@
 @import './ComponentVariables.scss';
 
 :root {
-
+    --cmds-calendarpicker-popup-top: px(47);
+    --cmds-calendarpicker-popup-bottom: auto;
+    --cmds-calendarpicker-popup-right: auto;
+    --cmds-calendarpicker-popup-left: auto;
 }
 
 .cmds-calendarpicker-popup {
@@ -10,12 +13,15 @@
     background-color: $cmds-g-color-blue-400;
     border: 1px solid $cmds-g-color-grey-300;
     border-radius: px(6);
+    bottom: var(--cmds-calendarpicker-popup-bottom);
     box-shadow: 0 2px 4px 0 rgba(67, 77, 93, 0.2);
     color: $cmds-g-color-grey-900;
     font-size: rem($cmds-g-font-size);
+    left: var(--cmds-calendarpicker-popup-left);
     min-width: px(255);
     position: absolute;
-    top: px(47);
+    right: var(--cmds-calendarpicker-popup-right);
+    top: var(--cmds-calendarpicker-popup-top);
     width: auto;
     z-index: $cmds-g-layer-7;
 }

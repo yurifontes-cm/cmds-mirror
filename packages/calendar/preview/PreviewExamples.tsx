@@ -3,7 +3,7 @@ import {Calendar} from '../src/Calendar';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {staticExamples} from './StaticExamples';
 import {CalendarPicker} from '../src/CalendarPicker';
-
+import classNames from 'classnames';
 
 const controls = [
     {
@@ -262,8 +262,12 @@ const calendarPickerControls = [
                 id: 'hasError',
             },
             {
-                name: 'Viewport test',
-                id: 'viewport',
+                name: 'Viewport vertical',
+                id: 'viewport-vertical',
+            },
+            {
+                name: 'Viewport horizontal',
+                id: 'viewport-horizontal',
             },
         ],
     },
@@ -279,6 +283,7 @@ const calendarPickerControlSetup = {
         hasError: false,
         isWithinPopup: false,
         hasLabel: true,
+        viewport: false,
     },
 }
 
@@ -294,10 +299,6 @@ const CalendarPickerExample = ({controlState}) => {
         setCommitList(commitList.concat([newDate]))
     }
 
-    const onError = (errorType: string) => {
-        setCommitList(commitList.concat([`Error: ${errorType}`]));
-    }
-
     const [isDateValid, setIsDateValid] = useState();
 
     const disabledDate = {
@@ -307,7 +308,11 @@ const CalendarPickerExample = ({controlState}) => {
     };
 
     return (
-        <div>
+        <div
+            className={classNames({
+            [`viewport-vertical`]: controlState[`viewport-vertical`],
+            [`viewport-horizontal`]: controlState[`viewport-horizontal`],
+        })}>
             <CalendarPicker
                 hideLabel={!controlState.hasLabel}
                 disabledDatesBy={controlState.disabledCustom ? (dateObj) => {

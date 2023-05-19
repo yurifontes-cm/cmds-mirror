@@ -1,4 +1,4 @@
-import React, {useEffect, useRef} from 'react';
+import React, {useEffect, useRef, forwardRef} from 'react';
 import './CalendarPopup.scss';
 
 /**
@@ -14,15 +14,15 @@ interface CalendarPopupProps {
     onClose: (triggerKey: string) => void;
 }
 
-const CalendarPopup = ({children, onClose = () => {}}: CalendarPopupProps) => {
+const CalendarPopup = forwardRef<HTMLDivElement, CalendarPopupProps>(({children, onClose = () => {}}: CalendarPopupProps, ref) => {
 
-    const popupRef = useRef<HTMLDivElement>(null);
+    const popupInnerRef = useRef<HTMLDivElement>(null);
 
     const keydownListener = (event: KeyboardEvent) => {
 
         const {key} = event;
 
-        const popup = popupRef.current;
+        const popup = popupInnerRef.current;
 
         if (!popup) {
             return;
@@ -33,7 +33,7 @@ const CalendarPopup = ({children, onClose = () => {}}: CalendarPopupProps) => {
             return;
         }
 
-        const focusableElements = getFocusableElements(popupRef.current);
+        const focusableElements = getFocusableElements(popupInnerRef.current);
 
         const {activeElement} = document;
 
@@ -55,10 +55,12 @@ const CalendarPopup = ({children, onClose = () => {}}: CalendarPopupProps) => {
     }, [keydownListener]);
 
     return (
-        <div className="cmds-calendarpicker-popup" ref={popupRef}>
-            {children}
+        <div className="cmds-calendarpicker-popup" ref={ref}>
+            <div className="cmds-calendarpicker-popup__inner" ref={popupInnerRef}>
+                {children}
+            </div>
         </div>
     )
-};
+});
 
 export {CalendarPopup};
