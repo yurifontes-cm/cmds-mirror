@@ -1,5 +1,8 @@
-#### 3.1.0 (19 May 2023)
+#### 4.0.0 (22 May 2023)
 * Add: `<CalendarPicker>` to provide a version of the `<Calendar>` that comes with an input and popup.
+* Add: viewport detection logic for all directions.
+* Change: Focus states to be more prominent.
+* Change: when down arrow is pressed, seek the first active date.
 
 #### 3.0.1 (15 May 2023)
 * Fix: Calendar will now no longer steal focus from an input when the date changes. 
