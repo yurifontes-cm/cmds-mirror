@@ -63,11 +63,11 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Disabled dates before 3 Feb 2020',
+                name: 'Disabled dates before 3 Feb 2023',
                 id: 'disabledBefore',
             },
             {
-                name: 'Disabled dates after 3 Feb 2020',
+                name: 'Disabled dates after 3 Feb 2023',
                 id: 'disabledAfter',
             },
             {
@@ -87,11 +87,11 @@ const controls = [
                 id: 'hasErrors',
             },
             {
-                name: 'Disabled dates before 3 Feb 2020',
+                name: 'Disabled dates before 3 Feb 2023',
                 id: 'disabledBefore',
             },
             {
-                name: 'Disabled dates after 3 Feb 2020',
+                name: 'Disabled dates after 3 Feb 2023',
                 id: 'disabledAfter',
             },
             {
@@ -119,6 +119,7 @@ const CalendarExamples = () => {
         disabledCustom: false,
         isWithinPopup: false,
         viewCategory: 'base-calendar',
+        hasErrors: false,
     });
 
     useEffect(() => {
@@ -181,28 +182,27 @@ const CalendarExamples = () => {
     const [singleDate, setSingleDate] = useState({
         day: 2,
         month: 2,
-        year: 2020,
+        year: 2023,
     });
 
     const disabledDate = {
         day: 3,
         month: 2,
-        year: 2020,
+        year: 2023,
     };
 
     const [singleCalendarDate, setSingleCalendarDate] = useState('2023-05-05');
 
     const [isValid, setIsValid] = useState(true);
-
-    const errorMessages = {
-        invalid: 'The date you picked is not valid',
-        disabled: 'The date you picked is disabled',
-    }
-
     const [errorMessage, setErrorMessage] = useState('');
 
     const getPickerValidation = (newDate, details) => {
         const {message, isValid: isValidDate} = details;
+
+        const errorMessages = {
+            invalid: 'The date you picked is not valid',
+            disabled: 'The date you picked is disabled',
+        }
 
         setIsValid(isValidDate);
         if (isValidDate) {
@@ -270,7 +270,7 @@ const CalendarExamples = () => {
     };
 
     const calendarCodeOutput = `
-        <Calendar
+        <CalendarPicker
             id="example"
             numberOfMonths="${exampleState.numberOfMonths}"${
         exampleState.type === 'single-date'
@@ -278,7 +278,7 @@ const CalendarExamples = () => {
             date={{
                 day: 2,
                 month: 2,
-                year: 2020,
+                year: 2023,
             }}
             type="single-date"
             onSelectDate={({day, month, year}) => {
@@ -304,7 +304,7 @@ const CalendarExamples = () => {
             disabledDatesAfter={{
                 day: 3,
                 month: 2,
-                year: 2020,
+                year: 2023,
             }}`
             : ''
     }${
@@ -313,7 +313,7 @@ const CalendarExamples = () => {
             disabledDatesBefore={{
                 day: 3,
                 month: 2,
-                year: 2020,
+                year: 2023,
             }}`
             : ''
     }${
@@ -415,7 +415,7 @@ const CalendarExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
-import React, {useState} from 'react';
+import React, {useState} from 'react';${exampleState.viewCategory === 'base-calendar' ? `
 import {Calendar} from '@cmds/calendar';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {CalendarIcon} from '@cmds/icon';
@@ -425,7 +425,7 @@ const Example = () => {
     const [singleDate, setSingleDate] = useState({
         day: 2,
         month: 2,
-        year: 2020,
+        year: 2023,
     });` : ``}
     ${exampleState.type === 'multi-date' ? `const [startDate, setStartDate] = useState({
         day: undefined,
@@ -461,7 +461,82 @@ const Example = () => {
     );
 }
 
-export {Example};`}
+export {Example};` : `
+import {CalendarPicker} from '@cmds/calendar;
+
+const Example = () => {
+
+    const [singleCalendarDate, setSingleCalendarDate] = useState('2023-05-05');${exampleState.hasErrors ? `
+    
+    const [isValid, setIsValid] = useState(true);
+    const [errorMessage, setErrorMessage] = useState('');
+
+    const getPickerValidation = (newDate, details) => {
+        const {message, isValid: isValidDate} = details;
+
+        const errorMessages = {
+            invalid: 'The date you picked is not valid',
+            disabled: 'The date you picked is disabled',
+        }
+
+        setIsValid(isValidDate);
+        if (isValidDate) {
+            fetch('something');
+            return;
+        }
+
+        setErrorMessage(errorMessages[message]);
+    }` : ``}
+
+    return (
+        <CalendarPicker
+            date={singleCalendarDate}
+            onChange={(newDate) => {
+                setSingleCalendarDate(newDate);
+            }}
+            onCommit={(newDate, {isValid, message}) => {
+                // for specific triggers to fetch calls etc${exampleState.hasErrors ? `
+                getPickerValidation(newDate, details);`: ``}
+            }}${exampleState.hasErrors ? `
+            isInvalid={!isValid}
+            errorMessage={errorMessage}` : ``}
+            id="calendarpicker-example"
+            numberOfMonths="${exampleState.numberOfMonths}"${
+        exampleState.disabledAfter
+            ? `
+            disabledDatesAfter={{
+                day: 3,
+                month: 2,
+                year: 2023,
+            }}`
+            : ''
+    }${
+        exampleState.disabledBefore
+            ? `
+            disabledDatesBefore={{
+                day: 3,
+                month: 2,
+                year: 2023,
+            }}`
+            : ''
+    }${
+        exampleState.disabledCustom
+            ? `
+            disabledDatesBy={({day, month, year}) => {
+                const {day, month, year} = dateObj;
+
+                if (day > 5 && day < 10) {
+                    return true;
+                }
+
+                return false;
+            }}`
+        : ''
+}
+        />
+    );
+}
+`}`}
             />
         </div>
     );
