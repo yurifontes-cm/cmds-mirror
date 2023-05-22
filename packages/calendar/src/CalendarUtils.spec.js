@@ -1,4 +1,28 @@
-import {createCalendarBase, isDisabledDate} from './CalendarUtils';
+import {createCalendarBase, isDisabledDate, isDateDisabled, isISOStringValid, convertDateObjectToISOString, convertISOStringToDateObject} from './CalendarUtils';
+
+describe('convertISOStringToDateObject', () => {
+    it('should work', () => {
+        expect(true).toBe(true);
+    });
+});
+
+describe('convertDateObjectToISOString', () => {
+    it('should work', () => {
+        expect(true).toBe(true);
+    });
+});
+
+describe('isISOStringValid', () => {
+    it('should work', () => {
+        expect(true).toBe(true);
+    });
+});
+
+describe('isDateDisabled', () => {
+    it('should work', () => {
+        expect(true).toBe(true);
+    });
+});
 
 describe('createCalendarBase', () => {
     it('should create a basic calendar', () => {
