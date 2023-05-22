@@ -363,7 +363,7 @@ export interface SimpleDateObject {
 
 export const convertISOStringToDateObject = (dateString: string): SimpleDateObject => {
     // we are assuming ISO string here for the time being, the function is named as though it could be anything
-    const luxonObj = DateTime.fromISO(dateString).toObject();
+    const luxonObj = DateTime.fromISO(dateString.trim()).toObject();
 
     const {day, month, year} = luxonObj as SimpleDateObject;
 
