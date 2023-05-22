@@ -22,22 +22,37 @@ interface CalendarPickerProps {
     disabledDatesBefore?: SimpleDateObject;
     /** A date object `{day, month, year}` of dates to disable after. */
     disabledDatesAfter?: SimpleDateObject;
+    /** Allows showing more than one month, defaults to one. */
     numberOfMonths?: 'one' | 'two';
+    /** Allows for setting the picker active externally */
     isCalendarExternallyActive?: boolean;
+    /** A unique identifier for the component. Adds a qa hook. */
     id: string;
+    /** Allows for setting different formats */
     format?: 'iso',
+    /** Sets the error message, dependant on `isInvalid`. */
     errorMessage?: string;
+    /** Specifies the maximum number of characters allowed in the Input. */
     maxLength?: number;
+    /** Signals that the component is in an invalid state. */
     isInvalid?: boolean;
+    /** Provides a label for the component. Hide with hideLabel. */
     label: string;
+    /** Visually hides the label. */
     hideLabel?: boolean;
+    /** Date string pased to the component, format YYYY-MM-DD */
     date: string;
+    /** Specifies whether the picker should close when you make a selection, defaults to true */
     shouldCloseOnCommit?: boolean;
+    /** A function that is called when a date change in the component is detected. */
     onChange: (date: string) => void;
+    /** A function that is called the picker should open - to be used with `isExternallyActive`. */
     onOpenPicker?: () => void;
+    /** A function that is called the picker should close - to be used with `isExternallyActive`. */
     onClosePicker?: () => void;
-    /** When a date is selected from the picker, the enter key is pressed, or the input is blurred */
+    /** A function that is called whenever a date commitment event has happend - such as the enter key or a selection in the picker */
     onCommit?: (date: string, {isValid, message}: ValidationMessage) => void;
+    /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride?: string;
 }
 
@@ -49,7 +64,6 @@ const CalendarPicker = ({
     onChange,
     isInvalid = false,
     errorMessage = '',
-    // format will be how we get parity with schedule campaigns
     format = 'iso',
     label,
     maxLength = 10,
@@ -66,6 +80,7 @@ const CalendarPicker = ({
 
     const dateFormats = {
         iso: {
+            // placeholder for format
             placeholder: 'yyyy-mm-dd',
             // format whatever input we want to a date object
             formatInput: convertISOStringToDateObject,
@@ -84,13 +99,11 @@ const CalendarPicker = ({
 
     const dateDefaults = getDefaultDate();
 
-    // takes a date string, returns a date string onChange
     const [isCalendarPickerActive, setCalendarPickerActive] = useState(false);
 
     const [pickerVerticalDirection, setPickerVerticalDirection] = useState('bottom');
     const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
 
-    // should probably set to todays date by default
     const [calendarDate, setCalendarDate] = useState({
         day: dateDefaults.dateObject.day,
         month: dateDefaults.dateObject.month,
@@ -108,7 +121,7 @@ const CalendarPicker = ({
 
     const handleCommit = (update: string) => {
 
-        // two types of errors can occur with a committed change:
+        // Two types of errors can occur with a committed change:
         // 1. invalid - you've picked something like 33 of a month
         if (update !== '' && !dateSetting.validFunction(update)) {
             onCommit(update, {isValid: false, message: 'invalid'});
