@@ -297,7 +297,7 @@ const CalendarPicker = ({
                 {date !== ''
                     ? <div className="cmds-calendarpicker__clear">
                         <button
-                            className="cmds-calendarpicker__clear-button"
+                            className="cmds-calendarpicker__clear-button qa-cmds-calendar-clear-button"
                             type="button" onClick={() => {
                                 clearDate();
                             }}>

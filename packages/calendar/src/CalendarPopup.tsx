@@ -55,7 +55,7 @@ const CalendarPopup = forwardRef<HTMLDivElement, CalendarPopupProps>(({children,
     }, [keydownListener]);
 
     return (
-        <div className="cmds-calendarpicker-popup" ref={ref}>
+        <div className="cmds-calendarpicker-popup qa-cmds-calendarpicker-popup" ref={ref}>
             <div className="cmds-calendarpicker-popup__inner" ref={popupInnerRef}>
                 {children}
             </div>
