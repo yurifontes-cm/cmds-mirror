@@ -11,6 +11,21 @@ import {InlineDialog} from '@cmds/inline-dialog';
  */
 const controls = [
     {
+        name: 'Examples',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Base calendar',
+                id: 'base-calendar',
+            },
+            {
+                name: 'Calendarpicker',
+                id: 'calendarpicker',
+            },
+        ],
+    },
+    {
         name: 'Selection type',
         id: 'type',
         type: 'union',
@@ -81,6 +96,7 @@ const CalendarExamples = () => {
         numberOfMonths: 'one',
         disabledCustom: false,
         isWithinPopup: false,
+        viewCategory: 'base-calendar',
     });
 
     useEffect(() => {
@@ -253,6 +269,8 @@ const CalendarExamples = () => {
                         minWidth={370}
                         componentSlot={
                             <div>
+                                {exampleState.viewCategory === 'base-calendar'
+                                ? <React.Fragment>
                                 {exampleState.isWithinPopup ? (
                                     <InlineDialog
                                         onClose={() => {
@@ -304,6 +322,7 @@ const CalendarExamples = () => {
                                 ) : (
                                     <Calendar {...calendarProps} />
                                 )}
+                                </React.Fragment> : null}
                             </div>
                         }
                     />

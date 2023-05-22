@@ -1271,17 +1271,22 @@
   dependencies:
     "@cmds/css-internal" "^6.5.0"
 
-"@cmds/calendar@^3.0.1":
-  version "3.0.1"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/calendar/-/calendar-3.0.1.tgz#43149b090dad31b85cbf283fd51ad9b6047045eb"
-  integrity sha512-Df+Kl/m+6rFYDlnjZXBH/c9BCiO8viu5S5ojMvXEZ+AT3K7eYYV3ybJ89OjLYwz7vhQJkfMxJKiPUVyDjKrTNg==
+"@cmds/calendar@^3.0.2-0":
+  version "3.0.2-0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/calendar/-/calendar-3.0.2-0.tgz#6ba7e1c59ed940196bed33d00fef0c22215fc44e"
+  integrity sha512-79ySmyAN8N6QMUEPfFsdLTJsxBhfmCFnbVBOV6QOG14EYLWR6NCrT1YK6mUJtFxc+lX+wIfOx6g32+MUkbEKkw==
   dependencies:
     "@cm-utils/dom-focus" "^1.0.0"
     "@cm-utils/get-date-differential" "^1.0.0"
     "@cm-utils/get-days-in-month" "^1.0.0"
     "@cm-utils/is-date-within-range" "^1.0.0"
     "@cm-utils/min-max" "^1.0.0"
+    "@cm-utils/react-click-outside" "^3.0.2"
     "@cmds/css-internal" "^6.1.0"
+    "@cmds/form-hint" "^4.0.2"
+    "@cmds/icon" "^12.7.1"
+    "@solar/react-input" "^1.0.0"
+    luxon "^3.3.0"
 
 "@cmds/card-layout@^0.3.0":
   version "0.3.1"
@@ -7911,6 +7916,11 @@ lru-cache@^6.0.0:
   integrity sha512-Jo6dJ04CmSjuznwJSS3pUeWmd/H0ffTlkXXgwZi+eq1UCmqQwCh+eLsYOYCwY991i2Fah4h1BEMCx4qThGbsiA==
   dependencies:
     yallist "^4.0.0"
+
+luxon@^3.3.0:
+  version "3.3.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/luxon/-/luxon-3.3.0.tgz#d73ab5b5d2b49a461c47cedbc7e73309b4805b48"
+  integrity sha512-An0UCfG/rSiqtAIiBPO0Y9/zAnHUZxAMiCpTd5h2smgsj7GGmcenvrvww2cqNA8/4A5ZrD1gJpHN2mIHZQF+Mg==
 
 lz-string@^1.4.4:
   version "1.4.4"
