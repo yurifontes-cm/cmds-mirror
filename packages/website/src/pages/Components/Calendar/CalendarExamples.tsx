@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {Calendar} from '@cmds/calendar';
+import {Calendar, CalendarPicker} from '@cmds/calendar';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -28,6 +28,7 @@ const controls = [
     {
         name: 'Selection type',
         id: 'type',
+        viewCategories: ['base-calendar'],
         type: 'union',
         values: [
             {
@@ -58,6 +59,7 @@ const controls = [
     {
         name: 'Attributes',
         id: 'attributes',
+        viewCategories: ['base-calendar'],
         type: 'options',
         values: [
             {
@@ -72,9 +74,29 @@ const controls = [
                 name: 'Disable 5th - 10th every month',
                 id: 'disabledCustom',
             },
+        ],
+    },
+    {
+        name: 'Options',
+        id: 'options',
+        viewCategories: ['calendarpicker'],
+        type: 'options',
+        values: [
             {
-                name: 'Within popup',
-                id: 'isWithinPopup',
+                name: 'Show errors',
+                id: 'hasErrors',
+            },
+            {
+                name: 'Disabled dates before 3 Feb 2020',
+                id: 'disabledBefore',
+            },
+            {
+                name: 'Disabled dates after 3 Feb 2020',
+                id: 'disabledAfter',
+            },
+            {
+                name: 'Disable 5th - 10th every month',
+                id: 'disabledCustom',
             },
         ],
     },
@@ -167,6 +189,56 @@ const CalendarExamples = () => {
         month: 2,
         year: 2020,
     };
+
+    const [singleCalendarDate, setSingleCalendarDate] = useState('2023-05-05');
+
+    const [isValid, setIsValid] = useState(true);
+
+    const errorMessages = {
+        invalid: 'The date you picked is not valid',
+        disabled: 'The date you picked is disabled',
+    }
+
+    const [errorMessage, setErrorMessage] = useState('');
+
+    const getPickerValidation = (newDate, details) => {
+        const {message, isValid: isValidDate} = details;
+
+        setIsValid(isValidDate);
+        if (isValidDate) {
+            return;
+        }
+
+        setErrorMessage(errorMessages[message]);
+    }
+
+    const calendarPickerProps = {
+        date: singleCalendarDate,
+        isInvalid: !isValid,
+        errorMessage,
+        disabledDatesAfter: exampleState.disabledAfter ? disabledDate : undefined,
+        disabledDatesBefore: exampleState.disabledBefore ? disabledDate : undefined,
+        numberOfMonths: exampleState.numberOfMonths,
+        id: 'calendarpicker-example',
+        label: 'Select a date',
+        onCommit: (newDate, details) => {
+            getPickerValidation(newDate, details);
+        },
+        onChange: (newDate) => {
+            setSingleCalendarDate(newDate);
+        },
+        disabledDatesBy: exampleState.disabledCustom
+            ? (dateObj) => {
+                  const {day, month, year} = dateObj;
+
+                  if (day > 5 && day < 10) {
+                      return true;
+                  }
+
+                  return false;
+              }
+            : () => false,
+    }
 
     const calendarProps = {
         date: singleDate,
@@ -322,7 +394,7 @@ const CalendarExamples = () => {
                                 ) : (
                                     <Calendar {...calendarProps} />
                                 )}
-                                </React.Fragment> : null}
+                                </React.Fragment> : <CalendarPicker {...calendarPickerProps} />}
                             </div>
                         }
                     />
