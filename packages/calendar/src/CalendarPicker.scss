@@ -16,8 +16,8 @@
     bottom: 0;
     font-size: 0;
     position: absolute;
-    right: 4px;
-    top: 4px;
+    right: px(4);
+    top: px(4);
 }
 
 .cmds-calendarpicker__clear-button {
@@ -27,7 +27,7 @@
 }
 
 .cmds-calendarpicker__clear-button:hover {
-    background: #e9ebef;
+    background: $cmds-g-color-bg-medium;
 }
 
 .cmds-calendarpicker__clear-button:focus-visible {
@@ -52,5 +52,5 @@
 
 .cmds-calendarpicker.cmds-calendarpicker--viewport-right {
     --cmds-calendarpicker-popup-left: auto;
-    --cmds-calendarpicker-popup-right: 0px;
+    --cmds-calendarpicker-popup-right: px(0);
 }
