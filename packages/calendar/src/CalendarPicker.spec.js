@@ -6,7 +6,7 @@ import {CalendarPicker} from './index';
 import {act} from 'react-dom/test-utils';
 import userEvent from '@testing-library/user-event';
 
-describe('Calendar', () => {
+describe('CalendarPicker', () => {
     it('should render a specific date', () => {
 
             const {container} = render(
