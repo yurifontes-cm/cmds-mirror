@@ -98,6 +98,12 @@ describe('convertDateObjectToISOString', () => {
 
 describe('isISOStringValid', () => {
 
+    it('should return false for an incomplete string', () => {
+        expect(isISOStringValid('2023')).toBe(false);
+        expect(isISOStringValid('2023-01')).toBe(false);
+        expect(isISOStringValid('20')).toBe(false);
+    })
+
     it('should return false for undefined or empty string', () => {
         expect(isISOStringValid('')).toBe(false);
         expect(isISOStringValid(undefined)).toBe(false);

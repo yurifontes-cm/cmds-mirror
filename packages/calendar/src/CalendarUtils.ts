@@ -391,6 +391,11 @@ export const getDefaultDate = () => {
 }
 
 export const isISOStringValid = (dateString: string) => {
+
+    if (dateString === undefined || dateString.length !== 10) {
+        return false;
+    }
+
      const luxonObj = DateTime.fromISO(dateString);
 
      return luxonObj.isValid;
