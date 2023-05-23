@@ -12,7 +12,8 @@ import './CalendarPicker.scss';
 
 export interface ValidationMessage {
     isValid: boolean;
-    message: 'success' | 'invalid' | 'disabled' | 'empty';
+    // equivalent to error is not success
+    response: 'success' | 'invalid' | 'disabled' | 'empty';
 }
 
 interface CalendarPickerProps {
@@ -45,13 +46,13 @@ interface CalendarPickerProps {
     /** Specifies whether the picker should close when you make a selection, defaults to true */
     shouldCloseOnCommit?: boolean;
     /** A function that is called when a date change in the component is detected. */
-    onChange: (date: string, {isValid, message}: ValidationMessage) => void;
+    onChange: (date: string, {isValid, response}: ValidationMessage) => void;
     /** A function that is called the picker should open - to be used with `isExternallyActive`. */
     onOpenPicker?: () => void;
     /** A function that is called the picker should close - to be used with `isExternallyActive`. */
     onClosePicker?: () => void;
     /** A function that is called whenever a date commitment event has happend - such as the enter key or a selection in the picker */
-    onCommit?: (date: string, {isValid, message}: ValidationMessage) => void;
+    onCommit?: (date: string, {isValid, response}: ValidationMessage) => void;
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride?: string;
 }
@@ -124,18 +125,18 @@ const CalendarPicker = ({
     const getValidity = (update: string): ValidationMessage => {
 
         if (update === '') {
-            return {isValid: false, message: 'empty'};
+            return {isValid: false, response: 'empty'};
         }
 
         if (update !== '' && !dateSetting.validFunction(update)) {
-            return {isValid: false, message: 'invalid'};
+            return {isValid: false, response: 'invalid'};
         }
 
         if (update !== '' && isDateDisabled(dateSetting.formatInput(update), {disabledDatesBefore, disabledDatesAfter, disabledDatesBy})) {
-            return {isValid: false, message: 'disabled'};
+            return {isValid: false, response: 'disabled'};
         }
 
-        return {isValid: true, message: 'success'};
+        return {isValid: true, response: 'success'};
     }
 
 
