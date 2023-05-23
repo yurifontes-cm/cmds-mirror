@@ -12,7 +12,7 @@ import './CalendarPicker.scss';
 
 export interface ValidationMessage {
     isValid: boolean;
-    message: 'success' | 'invalid' | 'disabled';
+    message: 'success' | 'invalid' | 'disabled' | 'empty';
 }
 
 interface CalendarPickerProps {
@@ -45,7 +45,7 @@ interface CalendarPickerProps {
     /** Specifies whether the picker should close when you make a selection, defaults to true */
     shouldCloseOnCommit?: boolean;
     /** A function that is called when a date change in the component is detected. */
-    onChange: (date: string) => void;
+    onChange: (date: string, {isValid, message}: ValidationMessage) => void;
     /** A function that is called the picker should open - to be used with `isExternallyActive`. */
     onOpenPicker?: () => void;
     /** A function that is called the picker should close - to be used with `isExternallyActive`. */
@@ -110,6 +110,9 @@ const CalendarPicker = ({
         year: dateDefaults.dateObject.year,
     });
 
+    // what happens if `date` is passed in invalid on load?
+    // i suspect there's a scenario here that a date passed in being invalid wouldn't be properly
+    // validated and checked
     useEffect(() => {
 
         const newDateObject = dateSetting.formatInput(date);
@@ -118,29 +121,40 @@ const CalendarPicker = ({
 
     }, [date]);
 
+    const getValidity = (update: string): ValidationMessage => {
+
+        if (update === '') {
+            return {isValid: false, message: 'empty'};
+        }
+
+        if (update !== '' && !dateSetting.validFunction(update)) {
+            return {isValid: false, message: 'invalid'};
+        }
+
+        if (update !== '' && isDateDisabled(dateSetting.formatInput(update), {disabledDatesBefore, disabledDatesAfter, disabledDatesBy})) {
+            return {isValid: false, message: 'disabled'};
+        }
+
+        return {isValid: true, message: 'success'};
+    }
+
 
     const handleCommit = (update: string) => {
 
-        // Two types of errors can occur with a committed change:
-        // 1. invalid - you've picked something like 33 of a month
-        if (update !== '' && !dateSetting.validFunction(update)) {
-            onCommit(update, {isValid: false, message: 'invalid'});
-            return;
-        }
+        const validity = getValidity(update);
 
-        // 2. you've selected a disabled date in the input (which we disable in the picker)
-        if (update !== '' && isDateDisabled(dateSetting.formatInput(update), {disabledDatesBefore, disabledDatesAfter, disabledDatesBy})) {
-            onCommit(update, {isValid: false, message: 'disabled'});
-            return;
-        }
-        onCommit(update, {isValid: true, message: 'success'});
+        onCommit(update, validity);
     }
 
     const activeProperty = isCalendarExternallyActive !== undefined ? isCalendarExternallyActive : isCalendarPickerActive;
 
     // centralized handle date change transformation from the input and the calendar
     const handleDateChange = (newDate: string) => {
-        onChange(newDate);
+
+        const validity = getValidity(newDate);
+
+        // check if the date is valid
+        onChange(newDate, validity);
     }
 
     const setPickerActive = () => {
@@ -164,7 +178,7 @@ const CalendarPicker = ({
     }
 
     const clearDate = () => {
-        onChange('');
+        handleDateChange('');
         handleCommit('');
         setPickerInactiveAndFocus();
     }
