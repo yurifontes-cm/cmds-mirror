@@ -61,8 +61,13 @@
     white-space: nowrap;
 }
 
+.cmds-tag__label:focus-within {
+    box-shadow: $cmds-g-color-white 0 0 0 2px, $cmds-g-color-blue-400 0 0 0 4px;
+}
+
 .cmds-tag.is-dismissible .cmds-tag__label:focus-within {
     background: $cmds-tag-delete-button-focus-background-color;
+    box-shadow: $cmds-g-color-white 0 0 0 2px, $cmds-g-color-blue-400 0 0 0 4px;
     color: $cmds-tag-text-color;
     outline: 0;
 }
@@ -98,6 +103,10 @@
     background: $cmds-tag-delete-button-focus-background-color;
     color: $cmds-tag-text-color;
     outline: 0;
+}
+
+.cmds-tag__remove-button:focus-visible {
+    box-shadow: $cmds-g-color-white 0 0 0 2px, $cmds-g-color-blue-400 0 0 0 4px;
 }
 
 .cmds-tag__add-button {

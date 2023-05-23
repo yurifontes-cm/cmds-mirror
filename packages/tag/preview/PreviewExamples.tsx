@@ -1,7 +1,7 @@
 import React, {Component, useState} from 'react';
 import {Tag} from '../src/Tag';
 import {TagGroup, TagAddButton} from '../src/index';
-import {Link} from 'react-router-dom';
+import {HashRouter as Router, NavLink} from 'react-router-dom';
 import {staticExamples} from './StaticExamples';
 
 
@@ -50,7 +50,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 }}>
                 {exampleState.hasRouter ? (
                     <React.Fragment>
-                        <Link to="/">Newsletters</Link>
+                    <Router>
+                        {/*<Link to="/">Newsletters</Link>*/}
+                        <NavLink to="/">Newsletters</NavLink>
+                    </Router>
                     </React.Fragment>
                 ) : (
                     'Newsletters'
