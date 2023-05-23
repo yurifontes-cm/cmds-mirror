@@ -373,7 +373,7 @@ const CalendarPicker = ({
 
                                 const newOutputString = dateSetting.formatOutput({day, month, year});
 
-                                onChange(newOutputString);
+                                handleDateChange(newOutputString);
                                 handleCommit(newOutputString);
                                 if (shouldCloseOnCommit) {
                                     setPickerInactiveAndFocus();
