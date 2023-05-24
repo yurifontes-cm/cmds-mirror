@@ -6,14 +6,7 @@
     display: flex;
     flex-wrap: wrap;
     font-size: rem($cmds-tag-font-size);
-    margin-left: calc(-1 * rem($cmds-tag-grid-spacing));
-    margin-top: calc(-1 * rem($cmds-tag-grid-spacing));
-    padding-top: rem($cmds-tag-grid-spacing);
-}
-
-.cmds-tag-group > * {
-    margin-left: rem($cmds-tag-grid-spacing);
-    margin-top: rem($cmds-tag-grid-spacing);
+    gap: rem($cmds-tag-grid-spacing);
 }
 
 .cmds-tag {
@@ -58,7 +51,7 @@
     overflow: hidden;
     padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
     text-overflow: ellipsis;
-    transition: background $cmds-g-transition-instant linear;
+    transition: background $cmds-g-transition-instant linear, box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
     white-space: nowrap;
 }
 
@@ -93,7 +86,7 @@
     color: currentColor;
     display: flex;
     padding: rem(7) rem(6); // [1]
-    transition: background $cmds-g-transition-instant linear;
+    transition: background $cmds-g-transition-instant linear, box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
 .cmds-tag__remove-button:hover {
