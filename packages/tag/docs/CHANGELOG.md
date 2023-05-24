@@ -1,3 +1,7 @@
+#### 1.0.0 (25 May 2023)
+* Add: Focus ring to tag label and close button.
+* Remove: Spacing around `TagGroup`.
+
 #### 0.3.0 (26 Sep 2022)
 * Remove: `version` property.
 

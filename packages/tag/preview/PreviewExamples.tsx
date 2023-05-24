@@ -51,7 +51,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 {exampleState.hasRouter ? (
                     <React.Fragment>
                     <Router>
-                        {/*<Link to="/">Newsletters</Link>*/}
+                        {/* the use of NavLink is literally just so the example works! */}
                         <NavLink to="/">Newsletters</NavLink>
                     </Router>
                     </React.Fragment>
