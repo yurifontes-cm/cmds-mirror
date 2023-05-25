@@ -77,7 +77,7 @@ const variables = [
 		displayProperty: 'transition',
 	},
 	{
-		id: '$cmds-tag-button-hover-background-color',
+		id: '$cmds-tag-hover-background-color',
 		value: '#e4e4e5',
 		category: categories.color,
 		displayProperty: 'background',

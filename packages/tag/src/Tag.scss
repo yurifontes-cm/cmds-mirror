@@ -1,17 +1,42 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-tag-group-gap: rem($cmds-tag-grid-spacing);
+    --cmds-interface-tag-background-color: $cmds-g-color-light-grey;
+    --cmds-interface-tag-border-radius: rem($cmds-tag-border-radius);
+    --cmds-interface-tag-font-size: rem($cmds-tag-font-size);
+    --cmds-interface-tag-text-color: $cmds-tag-text-color;
+    --cmds-interface-tag-line-height: 1;
+    --cmds-interface-tag-label-height: rem($cmds-tag-height);
+    --cmds-interface-tag-label-padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
+    --cmds-interface-tag-label-transition: $cmds-tag-label-transition;
+    --cmds-interface-tag-remove-button-padding: rem(7) rem(6);
+    --cmds-interface-tag-remove-button-transition: $cmds-tag-delete-button-transition;
+    --cmds-interface-tag-add-button-background-color: $cmds-g-color-light-grey;
+    --cmds-interface-tag-add-button-text-color: $cmds-tag-add-button-text-color;
+    --cmds-interface-tag-add-button-padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
+    --cmds-interface-tag-add-button-padding-small: rem($cmds-tag-label-padding-vertical) rem(6);
+    --cmds-interface-tag-add-button-icon-size: rem(12);
+    --cmds-interface-tag-add-button-line-height: 1;
+    --cmds-interface-tag-add-button-inner-gap: rem($cmds-g-space-micro);
+    --cmds-interface-tag-add-button-transition: $cmds-tag-add-button-transition;
+    --cmds-interface-tag-hover-background-color: $cmds-tag-hover-background-color;
+    --cmds-interface-tag-focus-background-color: $cmds-tag-focus-background-color;
+    --cmds-interface-tag-focus-box-shadow: $cmds-tag-focus-box-shadow;
+}
+
 .cmds-tag-group {
     align-items: center;
     display: flex;
     flex-wrap: wrap;
-    gap: rem($cmds-tag-grid-spacing);
+    gap: var(--cmds-interface-tag-group-gap);
 }
 
 .cmds-tag {
     display: flex;
-    font-size: rem($cmds-tag-font-size);
-    line-height: 1;
+    font-size: var(--cmds-interface-tag-font-size);
+    line-height: var(--cmds-interface-tag-line-height);
 }
 
 .cmds-tag:hover .cmds-tag__remove-button:not([disabled]) {
@@ -37,40 +62,40 @@
 
 .cmds-tag__inner {
     align-items: center;
-    background-color: $cmds-g-color-light-grey;
-    border-radius: rem($cmds-tag-border-radius);
-    color: $cmds-tag-text-color;
+    background-color: var(--cmds-interface-tag-background-color);
+    border-radius: var(--cmds-interface-tag-border-radius);
+    color: var(--cmds-interface-tag-text-color);
     display: flex;
 }
 
 .cmds-tag__label {
-    border-radius: rem($cmds-tag-border-radius);
+    border-radius: var(--cmds-interface-tag-border-radius);
     color: currentColor;
-    height: rem($cmds-tag-height);
+    height: var(--cmds-interface-tag-label-height);
     overflow: hidden;
-    padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
+    padding: var(--cmds-interface-tag-label-padding);
     text-overflow: ellipsis;
-    transition: $cmds-tag-label-transition;
+    transition: var(--cmds-interface-tag-label-transition);
     white-space: nowrap;
 }
 
 .cmds-tag__label:focus-within {
-    box-shadow: $cmds-tag-focus-box-shadow;
+    box-shadow: var(--cmds-interface-tag-focus-box-shadow);
 }
 
 .cmds-tag.is-dismissible .cmds-tag__label:focus-within {
-    background: $cmds-tag-focus-background-color;
-    box-shadow: $cmds-tag-focus-box-shadow;
-    color: $cmds-tag-text-color;
+    background: var(--cmds-interface-tag-focus-background-color);
+    box-shadow: var(--cmds-interface-tag-focus-box-shadow);
+    color: var(--cmds-interface-tag-text-color);
     outline: 0;
 }
 
 .cmds-tag.is-hoverable .cmds-tag__label:hover {
-    background: $cmds-tag-button-hover-background-color;
+    background: var(--cmds-interface-tag-hover-background-color);
 }
 
 .cmds-tag.is-hoverable .cmds-tag__label:focus-within {
-    background: $cmds-tag-focus-background-color;
+    background: var(--cmds-interface-tag-focus-background-color);
 }
 
 .cmds-tag.is-dismissible .cmds-tag__label {
@@ -83,47 +108,47 @@
  */
 .cmds-tag__remove-button {
     align-items: center;
-    border-radius: rem($cmds-tag-border-radius);
+    border-radius: var(--cmds-interface-tag-border-radius);
     border-bottom-left-radius: 0;
     border-top-left-radius: 0;
     color: currentColor;
     display: flex;
-    padding: rem(7) rem(6); // [1]
-    transition: $cmds-tag-delete-button-transition;
+    padding: var(--cmds-interface-tag-remove-button-padding); // [1]
+    transition: var(--cmds-interface-tag-remove-button-transition);
 }
 
 .cmds-tag__remove-button:hover {
-    background: $cmds-tag-button-hover-background-color;
+    background: var(--cmds-interface-tag-hover-background-color);
 }
 
 .cmds-tag__remove-button:focus {
-    background: $cmds-tag-focus-background-color;
-    color: $cmds-tag-text-color;
+    background: var(--cmds-interface-tag-focus-background-color);
+    color: var(--cmds-interface-tag-text-color);
     outline: 0;
 }
 
 .cmds-tag__remove-button:focus-visible {
-    box-shadow: $cmds-tag-focus-box-shadow;
+    box-shadow: var(--cmds-interface-tag-focus-box-shadow);
 }
 
 .cmds-tag-add-button {
     align-items: center;
-    background-color: $cmds-g-color-light-grey;
-    border-radius: rem($cmds-tag-border-radius);
-    color: $cmds-tag-add-button-text-color;
+    background-color: var(--cmds-interface-tag-add-button-background-color);
+    border-radius: var(--cmds-interface-tag-border-radius);
+    color: var(--cmds-interface-tag-add-button-text-color);
     display: flex;
-    font-size: rem($cmds-tag-font-size);
-    line-height: 1;
-    padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
-    transition: $cmds-tag-add-button-transition;
+    font-size: var(--cmds-interface-tag-font-size);
+    line-height: var(--cmds-interface-tag-add-button-line-height);
+    padding: var(--cmds-interface-tag-add-button-padding);
+    transition: var(--cmds-interface-tag-add-button-transition);
 }
 
 .cmds-tag-add-button.cmds-tag-add-button--small-spacing {
-    padding: rem($cmds-tag-label-padding-vertical) rem(6);
+    padding: var(--cmds-interface-tag-add-button-padding-small);
 }
 
 .cmds-tag-add-button:focus-visible {
-    box-shadow: $cmds-tag-focus-box-shadow;
+    box-shadow: var(--cmds-interface-tag-focus-box-shadow);
     outline: 0;
 }
 
@@ -134,10 +159,10 @@
 .cmds-tag-add-button__inner {
     align-items: center;
     display: flex;
-    gap: rem($cmds-g-space-micro);
+    gap: var(--cmds-interface-tag-add-button-inner-gap);
 }
 
 .cmds-tag-add-button__icon {
-    --cmds-interface-icon-size-small: rem(12);
+    --cmds-interface-icon-size-small: var(--cmds-interface-tag-add-button-icon-size);
     display: flex;
 }
