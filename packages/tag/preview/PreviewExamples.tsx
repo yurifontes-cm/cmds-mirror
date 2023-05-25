@@ -19,9 +19,32 @@ const controls = [
                 name: 'Dismissible',
                 id: 'dismissible',
             },
+        ],
+    },
+    {
+        name: 'Label type',
+        id: 'labelType',
+        type: 'union',
+        values: [
             {
-                name: 'Linkable tag',
-                id: 'hasRouter',
+                name: 'Not linked',
+                id: 'none',
+            },
+            {
+                name: 'Link with router',
+                id: 'router',
+            },
+            {
+                name: 'Button element',
+                id: 'button',
+            },
+            {
+                name: 'Anchor',
+                id: 'anchor',
+            },
+            {
+                name: 'Span element test',
+                id: 'span-test',
             },
         ],
     },
@@ -33,11 +56,31 @@ const controlSetup = {
     defaultState: {
         disabled: false,
         dismissible: false,
-        hasRouter: false,
+        labelType: 'router',
     },
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
+    const getLabelInner = {
+        'none':
+            'Newsletters',
+        'router':
+            <Router>
+                {/* the use of NavLink is literally just so the example works! */}
+                <NavLink to="/">Newsletters</NavLink>
+            </Router>,
+        'button':
+            <button onClick={() => console.log('clicked button')}>
+                Newsletter button
+            </button>,
+        'anchor':
+            <a href="#">
+                Link link
+            </a>,
+        'span-test':
+            <span>Newsletters</span>,
+    }
+
     return (
         <div style={{width: '100%'}}>
             <Tag
@@ -48,16 +91,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 onDismiss={() => {
                     console.log('dismissed!');
                 }}>
-                {exampleState.hasRouter ? (
-                    <React.Fragment>
-                    <Router>
-                        {/* the use of NavLink is literally just so the example works! */}
-                        <NavLink to="/">Newsletters</NavLink>
-                    </Router>
-                    </React.Fragment>
-                ) : (
-                    'Newsletters'
-                )}
+                {getLabelInner[exampleState.labelType]}
             </Tag>
         </div>
     )

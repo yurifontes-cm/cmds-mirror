@@ -8,12 +8,16 @@
 --cmds-tag-grid-spacing: 6;
 --cmds-tag-label-padding-vertical: 5;
 --cmds-tag-label-padding-horizontal: $cmds-g-space-tiny;
+--cmds-tag-label-transition: background $cmds-g-transition-instant linear, box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 --cmds-tag-border-radius: $cmds-g-border-radius-small;
 --cmds-tag-font-size: $cmds-g-font-size--x-small;
 --cmds-tag-text-color: $cmds-g-color-text-primary;
 --cmds-tag-delete-button-hover-text-color: $cmds-g-color-dark-grey;
+--cmds-tag-delete-button-transition: background $cmds-g-transition-instant linear, box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 --cmds-tag-button-hover-background-color: #e4e4e5;
---cmds-tag-delete-button-focus-background-color: $cmds-g-color-blue-100;
+--cmds-tag-focus-background-color: $cmds-g-color-blue-100;
+--cmds-tag-focus-box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
 --cmds-tag-add-button-text-color: $cmds-g-color-blue-500;
+--cmds-tag-add-button-transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 
 }

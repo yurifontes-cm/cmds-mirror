@@ -31,7 +31,9 @@ const TagGroupExample = () => (<div>
         <Tag id="newsletter" ariaLabel="Newsletter">Newsletter</Tag>
         <Tag id="2020" ariaLabel="2020">2020</Tag>
         <Tag id="dango-fan-club" ariaLabel="Dango fan club">Dango fan club</Tag>
-        <TagAddButton id="add-tag" onClick={() => {}}>+ Add tag</TagAddButton>
+        <TagAddButton id="add-tag" onClick={() => {}}>Add tag</TagAddButton>
+        <TagAddButton id="add-tag" onClick={() => {}} />
+        <TagAddButton id="add-tag" onClick={() => {}}>5</TagAddButton>
     </TagGroup>
 </div>);
 
@@ -42,7 +44,7 @@ const TagGroupHasReveal = () => (<div>
         <Tag id="newsletter" ariaLabel="Newsletter">Newsletter</Tag>
         <Tag id="2020" ariaLabel="2020"><button>2020</button></Tag>
         <Tag id="dango-fan-club" ariaLabel="Dango fan club">Dango fan club</Tag>
-        <TagAddButton hasReveal={true} id="add-tag" onClick={() => {}}>+ Add tag</TagAddButton>
+        <TagAddButton hasReveal={true} id="add-tag" onClick={() => {}}>Add tag</TagAddButton>
     </TagGroup>
     </div>
 </div>);
