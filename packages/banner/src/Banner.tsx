@@ -5,7 +5,7 @@ import {CautionIcon, CloseCircleIcon, CloseIcon, InfoIcon, TickIcon} from '@cmds
 import {IconButton} from '@cmds/button';
 import './Banner.scss';
 
-type BannerAppearance = 'error' | 'info' | 'caution' | 'success';
+export type BannerAppearance = 'error' | 'info' | 'caution' | 'success';
 
 export interface Props {
     appearance: BannerAppearance;
@@ -121,4 +121,4 @@ class Banner extends PureComponent<Props, {}> {
     }
 }
 
-export {Banner, BannerAppearance};
+export {Banner};
