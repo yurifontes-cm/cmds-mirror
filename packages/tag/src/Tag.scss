@@ -15,7 +15,8 @@
     --cmds-interface-tag-remove-button-transition: $cmds-tag-delete-button-transition;
     --cmds-interface-tag-add-button-background-color: $cmds-g-color-light-grey;
     --cmds-interface-tag-add-button-text-color: $cmds-tag-add-button-text-color;
-    --cmds-interface-tag-add-button-padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
+    --cmds-interface-tag-add-button-padding: rem($cmds-tag-label-padding-vertical)
+        rem($cmds-tag-label-padding-horizontal);
     --cmds-interface-tag-add-button-padding-small: rem($cmds-tag-label-padding-vertical) rem(6);
     --cmds-interface-tag-add-button-icon-size: rem(12);
     --cmds-interface-tag-add-button-line-height: 1;
