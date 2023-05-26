@@ -1,3 +1,3 @@
-import {Banner} from './Banner';
+import {Banner, BannerAppearance} from './Banner';
 
-export {Banner};
+export {Banner, BannerAppearance};
