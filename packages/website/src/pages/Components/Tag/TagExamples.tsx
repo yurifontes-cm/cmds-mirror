@@ -28,8 +28,9 @@ const controls = [
     },
     {
         name: 'TagAddButton type',
+        viewCategories: ['tag-group'],
         id: 'tagAdd',
-        type: 'options',
+        type: 'union',
         values: [
             {
                 name: '“Add tag” text',
@@ -58,6 +59,13 @@ const controls = [
                 name: 'Linkable tag',
                 id: 'hasRouter',
             },
+            {
+                name: 'Show TagAddButton on hover',
+                id: 'showTagAddOnHover',
+                hideOption: (exampleState: any) => {
+                    return exampleState.viewCategory === 'tag';
+                }
+            },
         ],
     },
 ];
@@ -79,6 +87,7 @@ const TagExamples = () => {
         disabled: false,
         dismissible: false,
         hasRouter: false,
+        showTagAddOnHover: false,
     });
 
     useEffect(() => {
@@ -147,14 +156,102 @@ const TagExamples = () => {
         'plus-number': <TagAddButton id="example-add-tag" onClick={() => {}}>6</TagAddButton>
     }
 
-    const showTagGroup = (
-        <TagGroup>
-            <Tag id="newsletter" ariaLabel="Newsletter">{exampleState.hasRouter ? <button>Newsletter</button> : 'Newsletter'}</Tag>
-            <Tag id="2020" ariaLabel="2020">{exampleState.hasRouter ? <button>2020</button> : '2020'}</Tag>
-            <Tag id="dango-fan-club" ariaLabel="Dango fan club">{exampleState.hasRouter ? <button>Dango fan club</button> : 'Dango fan club'}</Tag>
-            {getTagAddButton[exampleState.tagAdd]}
-        </TagGroup>
-    );
+    const showTagGroup = (showButtonOnHover: boolean) => {
+        return showButtonOnHover ? (
+            <div className="cmds-g-reveal">
+                <TagGroup>
+                    <Tag isDismissible={exampleState.dismissible} id="newsletter" ariaLabel="Newsletter">{exampleState.hasRouter ? <button>Newsletter</button> : 'Newsletter'}</Tag>
+                    <Tag isDismissible={exampleState.dismissible} id="2020" ariaLabel="2020">{exampleState.hasRouter ? <button>2020</button> : '2020'}</Tag>
+                    <Tag isDismissible={exampleState.dismissible} id="dango-fan-club" ariaLabel="Dango fan club">{exampleState.hasRouter ? <button>Dango fan club</button> : 'Dango fan club'}</Tag>
+                    <div className="cmds-g-reveal__target">{getTagAddButton[exampleState.tagAdd]}</div>
+                </TagGroup>
+            </div>
+        ) : (
+            <TagGroup>
+                <Tag isDismissible={exampleState.dismissible} id="newsletter" ariaLabel="Newsletter">{exampleState.hasRouter ? <button>Newsletter</button> : 'Newsletter'}</Tag>
+                <Tag isDismissible={exampleState.dismissible} id="2020" ariaLabel="2020">{exampleState.hasRouter ? <button>2020</button> : '2020'}</Tag>
+                <Tag isDismissible={exampleState.dismissible} id="dango-fan-club" ariaLabel="Dango fan club">{exampleState.hasRouter ? <button>Dango fan club</button> : 'Dango fan club'}</Tag>
+                {getTagAddButton[exampleState.tagAdd]}
+            </TagGroup>
+        );
+    };
+
+    const getTagAddButtonCode = {
+        'add-tag': `<TagAddButton id="example-add-tag" onClick={() => {}}>Add tag</TagAddButton>`,
+        'empty': `<TagAddButton id="example-add-tag" onClick={() => {}} />`,
+        'plus-number': `<TagAddButton id="example-add-tag" onClick={() => {}}>6</TagAddButton>`
+    };
+
+    const showTagGroupHoverCode = `<div className="cmds-g-reveal">
+            <TagGroup>
+                <Tag id="newsletter" ariaLabel="Newsletter">${
+                    exampleState.hasRouter
+                        ? `
+                    <button>Newsletter</button>
+                `
+                        : `Newsletter`}${
+                    exampleState.isDismissible ? `isDismissible={true} onDismiss={() => console.log('Tag removed')}` : ''}</Tag>
+                <Tag id="2020" ariaLabel="2020">${
+                    exampleState.hasRouter
+                        ? `
+                    <button>2020</button>
+                `
+                        : `2020`}${
+                    exampleState.isDismissible ? `isDismissible={true} onDismiss={() => console.log('Tag removed')}` : ''}</Tag>
+                <Tag id="dango-fan-club" ariaLabel="Dango fan club">${
+                    exampleState.hasRouter
+                        ? `
+                    <button>Dango fan club</button>
+                `
+                        : `Dango fan club`}${
+                    exampleState.isDismissible ? `isDismissible={true} onDismiss={() => console.log('Tag removed')}` : ''}</Tag>
+                <div className="cmds-g-reveal__target">
+                    ${getTagAddButtonCode[exampleState.tagAdd]}
+                </div>
+            </TagGroup>
+        </div>`;
+
+    const showTagGroupCode = `<TagGroup>
+            <Tag id="newsletter" ariaLabel="Newsletter">${
+                exampleState.hasRouter
+                    ? `
+                <button>Newsletter</button>
+            `
+                    : `Newsletter`}${
+                exampleState.isDismissible ? `isDismissible={true} onDismiss={() => console.log('Tag removed')}` : ''}</Tag>
+            <Tag id="2020" ariaLabel="2020">${
+                exampleState.hasRouter
+                    ? `
+                <button>2020</button>
+            `
+                    : `2020`}${
+                exampleState.isDismissible ? `isDismissible={true} onDismiss={() => console.log('Tag removed')}` : ''}</Tag>
+            <Tag id="dango-fan-club" ariaLabel="Dango fan club">${
+                exampleState.hasRouter
+                    ? `
+                <button>Dango fan club</button>
+            `
+                    : `Dango fan club`}${
+                exampleState.isDismissible ? `isDismissible={true} onDismiss={() => console.log('Tag removed')}` : ''}</Tag>
+            ${getTagAddButtonCode[exampleState.tagAdd]}
+        </TagGroup>`;
+
+    const getExampleCode = {
+        'tag': `<Tag
+            ariaLabel="Newsletters"
+            id="newsletter"${
+                    exampleState.dismissible
+                        ? `
+            isDismissible={true}
+            onDismiss={() => {
+                console.log('Tag removed');
+            }}`
+                        : ``
+                }>
+            ${exampleState.hasRouter ? `<Link to="/">Newsletters</Link> // can also be a button element` : `Newsletters`}
+        </Tag>`,
+        'tag-group': `${exampleState.showTagAddOnHover ? showTagGroupHoverCode : showTagGroupCode}`,
+    };
 
     return (
         <div>
@@ -163,7 +260,7 @@ const TagExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <div style={{width: '100%'}}>
-                                {exampleState.viewCategory === 'tag' ? showTag : showTagGroup}
+                                {exampleState.viewCategory === 'tag' ? showTag : showTagGroup(exampleState.showTagAddOnHover)}
                             </div>
                         }
                     />
@@ -184,23 +281,11 @@ const TagExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`
 import React, {useState} from 'react';
-import {Tag} from '@cmds/tag';
+import {Tag${exampleState.viewCategory === 'tag-group' ? `, TagGroup, TagAddButton` : ''}} from '@cmds/tag';
 
 const Example = () => {
     return (
-        <Tag
-            ariaLabel="Newsletters"
-            id="newsletter"${
-                    exampleState.dismissible
-                        ? `
-            isDismissible={true}
-            onDismiss={() => {
-                console.log('dismissed!');
-            }}`
-                        : ``
-                }>
-            ${exampleState.hasRouter ? `<Link to="/">Newsletters</Link> // can also be a button element` : `Newsletters`}
-        </Tag>
+        ${getExampleCode[exampleState.viewCategory]}
     );
 }
 

@@ -23,6 +23,11 @@
   ],
   "cmds:status": "stable",
   "category": "structure",
+  "keywords": [
+    "tag",
+    "category",
+    "labels"
+  ],
   "cmds:component": "tag",
   "cmds:menuname": "Tag",
   "cmds:shortdesc": "A component that allows us to categorize pieces of content.",

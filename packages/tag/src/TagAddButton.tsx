@@ -26,7 +26,7 @@ interface TagAddButtonProps {
 }
 
 const TagAddButton = React.forwardRef<HTMLButtonElement, TagAddButtonProps>(
-    ({children, id, qaOverride, onClick, ...props}, ref) => {
+    ({children, id, qaOverride, onClick, ...props}: TagAddButtonProps, ref) => {
         return (
             <button
                 {...props}
