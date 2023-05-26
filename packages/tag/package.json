@@ -28,7 +28,6 @@
   "cmds:shortdesc": "A component that allows us to categorize pieces of content.",
   "cmds:imports": "Tag, TagGroup, TagAddButton",
   "cmds:childcomponents": [
-    "tag",
     "tag-group",
     "tag-add-button"
   ],
