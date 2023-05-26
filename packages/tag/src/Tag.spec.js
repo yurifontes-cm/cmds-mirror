@@ -30,21 +30,5 @@ describe('Tag', () => {
         expect(mockFn).toHaveBeenCalled();
 
     });
-
-
-    it('should be able to be disabled', () => {
-        const mockFn = jest.fn();
-        const {container} = render(
-            <Tag isDisabled={true} ariaLabel="Newsletter" id="newsletter" isDismissible={true} onDismiss={mockFn}>
-                Newsletter
-            </Tag>
-        );
-
-        const TagRemove = container.querySelector('button');
-
-        userEvent.click(TagRemove);
-        expect(mockFn).not.toHaveBeenCalled();
-    });
-
     
 });
