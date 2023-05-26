@@ -7,35 +7,6 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/dom-click-outside/-/dom-click-outside-2.2.0.tgz#e87ad0c702672fd74a8ffe0c33d9465a384cf5a7"
   integrity sha512-Rih1NzZ7hLYVL7ZKDVzCZlL4zFMhSeI9TkIKmwJnDQHOJulxljTexJr1y1jhwPrA8oV/EveWWDdPSWpGWa0w1A==
 
-"@cm-utils/string-replace@^3.2.0":
-  version "3.2.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
-  integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
-
-"@cmds/css-internal@^6.1.0":
-  version "6.4.1"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.4.1.tgz#eba5c9ef46009683ccf09300b635874dd0ea732d"
-  integrity sha512-NxC7Hue94oLgCTuywV07gMKldUAM6J+gPs35ldyTacJhSV8gCeNZF2jfiWW/FnZa5B7zKFx+q+Scj2sBAvRO2A==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    esm "^3.2.25"
-
-"@cmds/css-internal@^7.0.0":
-  version "7.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-7.0.0.tgz#a6d8f169a6db2d664c4fedc2d11fcc1674460882"
-  integrity sha512-ZimLZr5D0r7IPyVGILw3ajknK6OV897enyLSPaDrAIXMnTvBl9t2hFLvCta6jI3f32zvrtuThmm7FaIRzLfNQA==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    esm "^3.2.25"
-
-"@cmds/icon@^12.5.0":
-  version "12.5.2"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.5.2.tgz#2b2a5c75391add874d3b598cf1e9f23817002a0d"
-  integrity sha512-Z5ox7ilRA5oYEN9fNTEjAMACTFArvzFxsMtC1iYZJ6W/Pzu0qaSTcRe4aQUiybT3xngZh/Ou8Zezk/vAv0jxnQ==
-  dependencies:
-    "@cmds/css-internal" "^6.1.0"
-    prop-types "^15.7.2"
-
 "@cmds/overflow-menu@^8.2.1":
   version "8.3.9"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-8.3.9.tgz#009ae9fccac20de3f2bd3dd7a3a29a52b119fb79"
@@ -493,11 +464,6 @@ es7-object-polyfill@^1.0.1:
     browserify "^16.2.3"
     reflect.ownkeys "^0.2.0"
 
-esm@^3.2.25:
-  version "3.2.25"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/esm/-/esm-3.2.25.tgz#342c18c29d56157688ba5ce31f8431fbb795cc10"
-  integrity sha512-U1suiZ2oDVWv4zPO56S0NcR5QriEahGtdN2OR6FiOG4WJvcjBVFB0qI4+eKoWFH483PKGuLuu6V8Z4T5g63UVA==
-
 events@^2.0.0:
   version "2.1.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/events/-/events-2.1.0.tgz#2a9a1e18e6106e0e812aa9ebd4a819b3c29c0ba5"
@@ -852,7 +818,7 @@ process@~0.11.0:
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/process/-/process-0.11.10.tgz#7332300e840161bda3e69a1d1d91a7d4bc16f182"
   integrity sha1-czIwDoQBYb2j5podHZGn1LwW8YI=
 
-prop-types@^15.6.1, prop-types@^15.7.2:
+prop-types@^15.6.1:
   version "15.8.1"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/prop-types/-/prop-types-15.8.1.tgz#67d87bf1a694f48435cf332c24af10214a3140b5"
   integrity sha512-oj87CgZICdulUohogVAR7AjlC0327U4el4L6eAvOqCeudMDVU0NThNaV+b9Df4dXgSP1gXMTnPdhfe/2qDH5cg==

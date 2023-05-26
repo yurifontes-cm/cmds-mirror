@@ -51,22 +51,6 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
-"@cmds/css-internal@^7.0.0":
-  version "7.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-7.0.0.tgz#a6d8f169a6db2d664c4fedc2d11fcc1674460882"
-  integrity sha512-ZimLZr5D0r7IPyVGILw3ajknK6OV897enyLSPaDrAIXMnTvBl9t2hFLvCta6jI3f32zvrtuThmm7FaIRzLfNQA==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    esm "^3.2.25"
-
-"@cmds/icon@^12.5.0":
-  version "12.5.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.5.0.tgz#f007eb9923536c8f97f86ecb81d9a009bcefc5b5"
-  integrity sha512-9JIyssVl3Tt/5yunZmc6OJB2c/VqyJZ2pJeq0txaaiy/DKXIWxOC7vB0fh1p4au/L2FcfsJPPMiXuUAjpXXjrg==
-  dependencies:
-    "@cmds/css-internal" "^6.1.0"
-    prop-types "^15.7.2"
-
 "@cmds/lozenge@^3.4.4":
   version "3.4.4"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/lozenge/-/lozenge-3.4.4.tgz#8be366670896743df1efb961f4aea11699cc5b5c"
