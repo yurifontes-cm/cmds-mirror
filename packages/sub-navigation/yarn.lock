@@ -22,6 +22,22 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
+"@cmds/css-internal@^6.1.0":
+  version "6.5.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.5.0.tgz#cab7cecba9fdec8846396d487d2da6965df3e7d5"
+  integrity sha512-PoFCMf29OkV9OzKu9VmbaJPegDjFiX/auNsyUt0vRNBYZAxrz8Qq1kPLtMmAQbLzzp4ya5JSQqCiR74VKsHGVg==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    esm "^3.2.25"
+
+"@cmds/icon@^12.5.7":
+  version "12.5.7"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.5.7.tgz#f919c1db485780bc4ff7373eaf64f8588fe990dc"
+  integrity sha512-M6NzIGb8GlnRMMkKRSp8zywK/cgRrx1vIFNVRsMH58O4+L+j5+Zds9g+7puOYYNiqMDifSQ2Z8thpQ8iEEv/Zw==
+  dependencies:
+    "@cmds/css-internal" "^6.1.0"
+    prop-types "^15.7.2"
+
 "@types/history@^4.7.11":
   version "4.7.11"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@types/history/-/history-4.7.11.tgz#56588b17ae8f50c53983a524fc3cc47437969d64"
@@ -162,7 +178,7 @@ path-to-regexp@^1.7.0:
   dependencies:
     isarray "0.0.1"
 
-prop-types@^15.6.2:
+prop-types@^15.6.2, prop-types@^15.7.2:
   version "15.8.1"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/prop-types/-/prop-types-15.8.1.tgz#67d87bf1a694f48435cf332c24af10214a3140b5"
   integrity sha512-oj87CgZICdulUohogVAR7AjlC0327U4el4L6eAvOqCeudMDVU0NThNaV+b9Df4dXgSP1gXMTnPdhfe/2qDH5cg==

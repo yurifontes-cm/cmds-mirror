@@ -7,6 +7,21 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
   integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
 
+"@cmds/close-button@^1.0.1":
+  version "1.0.1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/close-button/-/close-button-1.0.1.tgz#a72fc15fa8308c68aad399b4201c2a025c7ed850"
+  integrity sha512-SmRz2fyqUZb/DoVUTIt+LdH4/eOrqFX1CtmDHZSFLQoo7EKBYE5w36PZT11a2TrRUrGlHnbkcRlBdAKDfuMwjQ==
+  dependencies:
+    "@cmds/css-internal" "^5.3.0"
+
+"@cmds/css-internal@^5.3.0":
+  version "5.6.1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-5.6.1.tgz#d12c13a8773ecc292ad35698fa5b1aaeec9d803f"
+  integrity sha512-zLznL/UhUvvvU2hboK8PURRsXHNN78oEoen7cjC8qLw1nLzXdd6zrdjbk1ThgkHPKT2lfhYZowrxpDwxoyg6AA==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    esm "^3.2.25"
+
 "@cmds/css-internal@^6.1.0":
   version "6.4.1"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.4.1.tgz#eba5c9ef46009683ccf09300b635874dd0ea732d"

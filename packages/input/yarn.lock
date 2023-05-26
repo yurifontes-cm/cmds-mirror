@@ -15,6 +15,11 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
+"@cmds/form-hint@^4.0.0":
+  version "4.0.1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/form-hint/-/form-hint-4.0.1.tgz#b6b8665f70b495f6ef338f24ad5515792d3713c1"
+  integrity sha512-b4PjfkrdYZ6JSJKLToh/Tr/E8KnJhrl0o5dNJiVQLqJFG2j07ZNQof/lCI955/NQyaQTxlvned4K7Dd947c+eQ==
+
 "@solar/react-input@^1.0.0":
   version "1.0.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-input/-/react-input-1.0.0.tgz#1082d4ced6be1e4b6dcda859c40016c92e1dc050"
