@@ -48,10 +48,23 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/round/-/round-0.0.2.tgz#988263db9a02c592b7f4b81476d415bfea9e7a6a"
   integrity sha512-Ir+24GgI+pPARH2lfkFflMSzope7OPSFVhnY/uFbgxMOBWEbYOBB0yQU+1oxs2heglZv2WXbHANmTfBV/oKZbQ==
 
+"@cm-utils/string-replace@^3.2.0":
+  version "3.2.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
+  integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
+
 "@cm-utils/use-event-callback@^0.0.2":
   version "0.0.2"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/use-event-callback/-/use-event-callback-0.0.2.tgz#5428d56081a1b421033ba614e009148c064eb5a7"
   integrity sha512-aoEStLnuBgdz0Z/WKYSE8QVL7fcvrawgdNF7l/FojODqilB3bSml4Ijwhb3Xd5bg5yMgI43wG4lx88DPdi29MQ==
+
+"@cmds/css-internal@^7.1.0":
+  version "7.1.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-7.1.0.tgz#cd96ed4c92245f03cfdcb3b3e02cbf960c41fc32"
+  integrity sha512-7laRfk5Brj3Tq3kf7JhIXYIG4aX4NStRhG66x8Zh5dbHPzegy6OkcNZMzWeO9JdQN+6TA6y9zNBwIqrG4DQ/VQ==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    esm "^3.2.25"
 
 cross-env@^7.0.2:
   version "7.0.3"
@@ -68,6 +81,11 @@ cross-spawn@^7.0.1:
     path-key "^3.1.0"
     shebang-command "^2.0.0"
     which "^2.0.1"
+
+esm@^3.2.25:
+  version "3.2.25"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/esm/-/esm-3.2.25.tgz#342c18c29d56157688ba5ce31f8431fbb795cc10"
+  integrity sha512-U1suiZ2oDVWv4zPO56S0NcR5QriEahGtdN2OR6FiOG4WJvcjBVFB0qI4+eKoWFH483PKGuLuu6V8Z4T5g63UVA==
 
 isexe@^2.0.0:
   version "2.0.0"

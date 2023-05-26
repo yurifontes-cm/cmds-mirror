@@ -34,6 +34,13 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
+"@cmds/close-button@^1.0.1":
+  version "1.0.9"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/close-button/-/close-button-1.0.9.tgz#9b293415762f053a20a14610cba252f092ff53ee"
+  integrity sha512-3OnJlhwczQLZin2sOzEBGvL/xSA9zMbAIxVU4kI//WXygZCcNw2z8CuivIG3PrAYfa9y0ohGZTCMAWOEngCvvw==
+  dependencies:
+    "@cmds/css-internal" "^6.1.0"
+
 "@cmds/css-internal@^6.1.0":
   version "6.4.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.4.0.tgz#13fb96d2dc6af7433bd1713014cc7883737dd2bf"

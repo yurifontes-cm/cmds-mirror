@@ -15,6 +15,11 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
+"@cmds/form-hint@^4.0.0":
+  version "4.0.2"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/form-hint/-/form-hint-4.0.2.tgz#1196f0946270d975c997f5e76969e8c16e9377aa"
+  integrity sha512-8+ObX69uMeiSsf73HMZFDOqiA0kZX0oDer6sxWvwtQb93aZ0+RbfVvTJEgfzX+zAvJAZs26k7cHNII/LnqQ9Dg==
+
 "@cmds/icon@^10.0.0":
   version "10.0.2"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-10.0.2.tgz#96c37830b56f11dace8c802940be9e997df6a9a4"

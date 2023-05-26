@@ -5,10 +5,8 @@ import {CautionIcon, CloseCircleIcon, CloseIcon, InfoIcon, TickIcon} from '@cmds
 import {IconButton} from '@cmds/button';
 import './Banner.scss';
 
-export type BannerAppearance = 'error' | 'info' | 'caution' | 'success';
-
 export interface Props {
-    appearance: BannerAppearance;
+    appearance: 'error' | 'info' | 'caution' | 'success';
     children?: React.ReactNode | React.ReactNode[];
     hasIcon?: boolean;
     heading?: string;
