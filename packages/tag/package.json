@@ -21,7 +21,7 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "experimental",
+  "cmds:status": "stable",
   "category": "structure",
   "cmds:component": "tag",
   "cmds:menuname": "Tag",

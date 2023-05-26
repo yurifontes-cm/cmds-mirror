@@ -5,21 +5,51 @@ import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 import {Link} from 'react-router-dom';
-import {Tag} from '@cmds/tag';
+import {Tag, TagGroup, TagAddButton} from '@cmds/tag';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
 const controls = [
     {
+        name: 'Composition',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Individual tag',
+                id: 'tag',
+            },
+            {
+                name: 'TagGroup with TagAddButton',
+                id: 'tag-group',
+            },
+        ],
+    },
+    {
+        name: 'TagAddButton type',
+        id: 'tagAdd',
+        type: 'options',
+        values: [
+            {
+                name: '“Add tag” text',
+                id: 'add-tag',
+            },
+            {
+                name: 'Plus icon only',
+                id: 'empty',
+            },
+            {
+                name: 'Plus icon with number',
+                id: 'plus-number',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
         values: [
-            {
-                name: 'Disabled',
-                id: 'disabled',
-            },
             {
                 name: 'Dismissible',
                 id: 'dismissible',
@@ -44,6 +74,8 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const TagExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
+        viewCategory: 'tag',
+        tagAdd: 'add-tag',
         disabled: false,
         dismissible: false,
         hasRouter: false,
@@ -91,6 +123,39 @@ const TagExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
+    const showTag = (
+        <Tag
+            ariaLabel="Newsletters"
+            id="newsletter"
+            isDismissible={exampleState.dismissible}
+            onDismiss={() => {
+                console.log('dismissed!');
+            }}>
+            {exampleState.hasRouter ? (
+                <React.Fragment>
+                    <Link to="/">Newsletters</Link>
+                </React.Fragment>
+            ) : (
+                'Newsletters'
+            )}
+        </Tag>
+    );
+
+    const getTagAddButton = {
+        'add-tag': <TagAddButton id="example-add-tag" onClick={() => {}}>Add tag</TagAddButton>,
+        'empty': <TagAddButton id="example-add-tag" onClick={() => {}} />,
+        'plus-number': <TagAddButton id="example-add-tag" onClick={() => {}}>6</TagAddButton>
+    }
+
+    const showTagGroup = (
+        <TagGroup>
+            <Tag id="newsletter" ariaLabel="Newsletter">{exampleState.hasRouter ? <button>Newsletter</button> : 'Newsletter'}</Tag>
+            <Tag id="2020" ariaLabel="2020">{exampleState.hasRouter ? <button>2020</button> : '2020'}</Tag>
+            <Tag id="dango-fan-club" ariaLabel="Dango fan club">{exampleState.hasRouter ? <button>Dango fan club</button> : 'Dango fan club'}</Tag>
+            {getTagAddButton[exampleState.tagAdd]}
+        </TagGroup>
+    );
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -98,22 +163,7 @@ const TagExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <div style={{width: '100%'}}>
-                                <Tag
-                                    ariaLabel="Newsletters"
-                                    id="newsletter"
-                                    isDisabled={exampleState.disabled}
-                                    isDismissible={exampleState.dismissible}
-                                    onDismiss={() => {
-                                        console.log('dismissed!');
-                                    }}>
-                                    {exampleState.hasRouter ? (
-                                        <React.Fragment>
-                                            <Link to="/">Newsletters</Link>
-                                        </React.Fragment>
-                                    ) : (
-                                        'Newsletters'
-                                    )}
-                                </Tag>
+                                {exampleState.viewCategory === 'tag' ? showTag : showTagGroup}
                             </div>
                         }
                     />
@@ -141,11 +191,6 @@ const Example = () => {
         <Tag
             ariaLabel="Newsletters"
             id="newsletter"${
-                exampleState.disabled
-                    ? `
-            isDisabled={true}`
-                    : ``
-            }${
                     exampleState.dismissible
                         ? `
             isDismissible={true}
@@ -154,7 +199,7 @@ const Example = () => {
             }}`
                         : ``
                 }>
-            ${exampleState.hasRouter ? `<Link to="/">Newsletters</Link>` : `Newsletters`}
+            ${exampleState.hasRouter ? `<Link to="/">Newsletters</Link> // can also be a button element` : `Newsletters`}
         </Tag>
     );
 }

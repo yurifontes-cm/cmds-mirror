@@ -3,21 +3,34 @@ import classNames from 'classnames';
 import {TagAddIcon} from './TagAddIcon';
 
 interface TagAddButtonProps {
+    /**
+     * Contents of the TagAddButton. Will be displayed alongside a plus icon. If undefined, will show plus icon only.
+     */
     children?: React.ReactNode;
-    disabled?: boolean;
+    /**
+     * Callback function to trigger on a click event.
+     */
     onClick: () => void;
+    /**
+     * A unique identifier for the component.
+     */
     id: string;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
     qaOverride?: string;
+    /**
+     * Allows the usage of React refs.
+     */
     ref?: string;
 }
 
 const TagAddButton = React.forwardRef<HTMLButtonElement, TagAddButtonProps>(
-    ({children, id, disabled, qaOverride, onClick, ...props}, ref) => {
+    ({children, id, qaOverride, onClick, ...props}, ref) => {
         return (
             <button
                 {...props}
                 ref={ref}
-                disabled={disabled}
                 type="button"
                 onClick={onClick}
                 className={classNames({

@@ -12,10 +12,6 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Disabled',
-                id: 'disabled',
-            },
-            {
                 name: 'Dismissible',
                 id: 'dismissible',
             },
@@ -54,7 +50,6 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
-        disabled: false,
         dismissible: false,
         labelType: 'router',
     },
@@ -86,7 +81,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
             <Tag
                 ariaLabel="Newsletters"
                 id="newsletter"
-                isDisabled={exampleState.disabled}
                 isDismissible={exampleState.dismissible}
                 onDismiss={() => {
                     console.log('dismissed!');

@@ -25,16 +25,12 @@ interface TagProps {
      */
     onDismiss?: () => void;
     /**
-     * Disabled will prevent the dismiss button from being clicked on.
-     */
-    isDisabled?: boolean;
-    /**
      * Ability to override the generated qa hook.
      */
     qaOverride?: string;
 }
 
-const Tag = ({children, id, isDismissible, isDisabled, onDismiss = () => {}, ariaLabel, qaOverride}: TagProps) => {
+const Tag = ({children, id, isDismissible, onDismiss = () => {}, ariaLabel, qaOverride}: TagProps) => {
 
     const hasChildren = Boolean((children as React.ReactElement).props);
 
@@ -42,7 +38,7 @@ const Tag = ({children, id, isDismissible, isDisabled, onDismiss = () => {}, ari
         <div
             className={classNames({
                 'cmds-tag': true,
-                'is-hoverable': hasChildren && !isDisabled,
+                'is-hoverable': hasChildren,
                 'is-dismissible': isDismissible,
                 [`qa-tag-${id}`]: !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
@@ -54,7 +50,6 @@ const Tag = ({children, id, isDismissible, isDisabled, onDismiss = () => {}, ari
                         aria-label={`Remove ${ariaLabel} tag`}
                         className="cmds-tag__remove-button"
                         id={`cmds-tag-${id}`}
-                        disabled={isDisabled}
                         onClick={onDismiss}
                         type="button">
                         <CloseIcon size="tiny" />
