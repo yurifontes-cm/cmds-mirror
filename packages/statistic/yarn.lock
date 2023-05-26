@@ -2,20 +2,6 @@
 # yarn lockfile v1
 
 
-"@babel/runtime@^7.12.5":
-  version "7.20.7"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@babel/runtime/-/runtime-7.20.7.tgz#fcb41a5a70550e04a7b708037c7c32f7f356d8fd"
-  integrity sha512-UF0tvkUtxwAgZ5W/KrkHf0Rn0fdnLDU9ScxBrEVNUprE/MzirjK4MJUX1/BVDv00Sv8cljtukVK1aky++X1SjQ==
-  dependencies:
-    regenerator-runtime "^0.13.11"
-
-"@cm-utils/react-click-outside@^3.0.2":
-  version "3.0.2"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-click-outside/-/react-click-outside-3.0.2.tgz#6d0191b46cd5edc82e3c828cb7e1b0d8377e11d0"
-  integrity sha512-gF1SnwF2BwONNUjdTMNBADDGDP3GGcNIXoXaxjARyUqEsyPBJiAQJzfKWoIX1sFIcZpBvVdxiK3NWyD97QThTg==
-  dependencies:
-    "@testing-library/react-hooks" "^3.4.1"
-
 "@cm-utils/string-replace@^3.2.0":
   version "3.2.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
@@ -28,56 +14,6 @@
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
-
-"@cmds/tooltip@^11.0.0":
-  version "11.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tooltip/-/tooltip-11.0.0.tgz#519c55735b8e5e246f331c1282a3b5178d2226ff"
-  integrity sha512-WkmWRvsEu4azXOvVba0UZfURHS+Zkh1x3m0WDKkfYV9syHiHeefDSP4jZTv8SJWAyLd2633lir8nODIqV2RC5g==
-  dependencies:
-    "@cm-utils/react-click-outside" "^3.0.2"
-    "@cmds/css-internal" "^6.1.0"
-    prop-types "^15.7.2"
-
-"@testing-library/react-hooks@^3.4.1":
-  version "3.7.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@testing-library/react-hooks/-/react-hooks-3.7.0.tgz#6d75c5255ef49bce39b6465bf6b49e2dac84919e"
-  integrity sha512-TwfbY6BWtWIHitjT05sbllyLIProcysC0dF0q1bbDa7OHLC6A6rJOYJwZ13hzfz3O4RtOuInmprBozJRyyo7/g==
-  dependencies:
-    "@babel/runtime" "^7.12.5"
-    "@types/testing-library__react-hooks" "^3.4.0"
-
-"@types/prop-types@*":
-  version "15.7.5"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@types/prop-types/-/prop-types-15.7.5.tgz#5f19d2b85a98e9558036f6a3cacc8819420f05cf"
-  integrity sha512-JCB8C6SnDoQf0cNycqd/35A7MjcnK+ZTqE7judS6o7utxUCg6imJg3QK2qzHKszlTjcj2cn+NwMB2i96ubpj7w==
-
-"@types/react-test-renderer@*":
-  version "18.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@types/react-test-renderer/-/react-test-renderer-18.0.0.tgz#7b7f69ca98821ea5501b21ba24ea7b6139da2243"
-  integrity sha512-C7/5FBJ3g3sqUahguGi03O79b8afNeSD6T8/GU50oQrJCU0bVCCGQHaGKUbg2Ce8VQEEqTw8/HiS6lXHHdgkdQ==
-  dependencies:
-    "@types/react" "*"
-
-"@types/react@*":
-  version "18.0.26"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@types/react/-/react-18.0.26.tgz#8ad59fc01fef8eaf5c74f4ea392621749f0b7917"
-  integrity sha512-hCR3PJQsAIXyxhTNSiDFY//LhnMZWpNNr5etoCqx/iUfGc5gXWtQR2Phl908jVR6uPXacojQWTg4qRpkxTuGug==
-  dependencies:
-    "@types/prop-types" "*"
-    "@types/scheduler" "*"
-    csstype "^3.0.2"
-
-"@types/scheduler@*":
-  version "0.16.2"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@types/scheduler/-/scheduler-0.16.2.tgz#1a62f89525723dde24ba1b01b092bf5df8ad4d39"
-  integrity sha512-hppQEBDmlwhFAXKJX2KnWLYu5yMfi91yazPb2l+lbJiwW+wdo1gNeRA+3RgNSO39WYX2euey41KEwnqesU2Jew==
-
-"@types/testing-library__react-hooks@^3.4.0":
-  version "3.4.1"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@types/testing-library__react-hooks/-/testing-library__react-hooks-3.4.1.tgz#b8d7311c6c1f7db3103e94095fe901f8fef6e433"
-  integrity sha512-G4JdzEcq61fUyV6wVW9ebHWEiLK2iQvaBuCHHn9eMSbZzVh4Z4wHnUGIvQOYCCYeu5DnUtFyNYuAAgbSaO/43Q==
-  dependencies:
-    "@types/react-test-renderer" "*"
 
 cross-env@^7.0.2:
   version "7.0.3"
@@ -94,11 +30,6 @@ cross-spawn@^7.0.1:
     path-key "^3.1.0"
     shebang-command "^2.0.0"
     which "^2.0.1"
-
-csstype@^3.0.2:
-  version "3.1.1"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/csstype/-/csstype-3.1.1.tgz#841b532c45c758ee546a11d5bd7b7b473c8c30b9"
-  integrity sha512-DJR/VvkAvSZW9bTouZue2sSxDwdTN92uHjqeKVm+0dAqdfNykRzQ95tay8aXMBAAPpUiq4Qcug2L7neoRh2Egw==
 
 esm@^3.2.25:
   version "3.2.25"
@@ -145,11 +76,6 @@ react-is@^16.13.1:
   version "16.13.1"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/react-is/-/react-is-16.13.1.tgz#789729a4dc36de2999dc156dd6c1d9c18cea56a4"
   integrity sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==
-
-regenerator-runtime@^0.13.11:
-  version "0.13.11"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/regenerator-runtime/-/regenerator-runtime-0.13.11.tgz#f6dca3e7ceec20590d07ada785636a90cdca17f9"
-  integrity sha512-kY1AZVr2Ra+t+piVaJ4gxaFaReZVH40AKNo7UCX6W+dEwBo/2oZJzqfuN1qLq1oL45o56cPaTXELwrTh8Fpggg==
 
 shebang-command@^2.0.0:
   version "2.0.0"

@@ -7,14 +7,6 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
   integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
 
-"@cmds/css-internal@^6.1.0":
-  version "6.4.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.4.0.tgz#13fb96d2dc6af7433bd1713014cc7883737dd2bf"
-  integrity sha512-X+l4yf8cyIdNpi9dF5REP/zioTx6LgBMMSd/t1yQ5ZMNLaGuz5M82Vb+cbyAx2/EpotmxzEBJJl68UU+TL3neQ==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    esm "^3.2.25"
-
 "@cmds/css-internal@^6.5.0":
   version "6.5.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.5.0.tgz#cab7cecba9fdec8846396d487d2da6965df3e7d5"
@@ -22,19 +14,6 @@
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
-
-"@cmds/icon@^12.4.0":
-  version "12.5.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.5.0.tgz#f007eb9923536c8f97f86ecb81d9a009bcefc5b5"
-  integrity sha512-9JIyssVl3Tt/5yunZmc6OJB2c/VqyJZ2pJeq0txaaiy/DKXIWxOC7vB0fh1p4au/L2FcfsJPPMiXuUAjpXXjrg==
-  dependencies:
-    "@cmds/css-internal" "^6.1.0"
-    prop-types "^15.7.2"
-
-"@cmds/spinner@^5.2.0":
-  version "5.2.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/spinner/-/spinner-5.2.0.tgz#3ecbe8a3ef7f97429c7951de4c950745ee27a21b"
-  integrity sha512-RS1qQmNIqLrSC2wZht3gvnp+bAnuK1vrTFPaHQx1dRjfimZ58NYo5oW9pypBxxeh8niHg98S9YXGbA5oC+mE3Q==
 
 "@solar/react-button@^1.0.1":
   version "1.0.1"
