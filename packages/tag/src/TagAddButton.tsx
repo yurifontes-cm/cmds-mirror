@@ -7,14 +7,12 @@ interface TagAddButtonProps {
     disabled?: boolean;
     onClick: () => void;
     id: string;
-    className?: string;
-    hasReveal?: boolean;
     qaOverride?: string;
     ref?: string;
 }
 
 const TagAddButton = React.forwardRef<HTMLButtonElement, TagAddButtonProps>(
-    ({children, id, disabled, hasReveal, className, qaOverride, onClick, ...props}, ref) => {
+    ({children, id, disabled, qaOverride, onClick, ...props}, ref) => {
         return (
             <button
                 {...props}
@@ -25,7 +23,6 @@ const TagAddButton = React.forwardRef<HTMLButtonElement, TagAddButtonProps>(
                 className={classNames({
                     'cmds-tag-add-button': true,
                     'cmds-tag-add-button--small-spacing': !children,
-                    'cmds-g-reveal__target': hasReveal,
                     [`qa-tag-add-${id}`]: !qaOverride,
                     [`qa-${qaOverride}`]: qaOverride,
                 })}>
