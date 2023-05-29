@@ -30,6 +30,10 @@ const controls = [
                 name: 'Alternate hue orientation',
                 id: 'hasVerticalSlider',
             },
+            {
+                name: 'custom button',
+                id: 'hasCustomButton',
+            },
         ],
     },
 ];
@@ -79,7 +83,7 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
     const [isPickerActive, setPickerActive] = useState(true);
     const [outputColor, setOutputColor] = useState('#cc0000');
 
-    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider} = exampleState;
+    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton} = exampleState;
 
     const updateColorWithRGB = (rgbString) => {
 
@@ -120,7 +124,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
     const [isPickerActive, setPickerActive] = useState(true);
     const [outputColor, setOutputColor] = useState('#cc0000');
 
-    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider} = exampleState;
+    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton} = exampleState;
 
     const updateColorWithRGB = (rgbString) => {
 
@@ -137,6 +141,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
 
         <div>
             <SwatchPicker
+                buttonSlot={hasCustomButton ? <button>Hi</button> : undefined}
                 label="Favorite color"
                 hideLabel={!exampleState.label}
                 id="example"

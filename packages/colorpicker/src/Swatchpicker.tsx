@@ -17,6 +17,8 @@ export interface SwatchPickerProps {
      * Slot to add custom content before the color map popup.
      */
     beforeMapSlot?: React.ReactNode;
+
+    buttonSlot?: React.ReactNode;
     /**
      * Sets a default color for the Colorpicker.
      */
@@ -59,7 +61,7 @@ export interface SwatchPickerProps {
     qaOverride?: string;
 }
 
-const SwatchPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
+const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
 
     const triggerButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -130,6 +132,8 @@ const SwatchPicker = ({id, label, hideLabel = false, color, onChange, onOpenPick
 
     const activeProperty = isColorpickerExternallyActive !== undefined ? isColorpickerExternallyActive : isColorpickerActive;
 
+    const buttonSlotProps = buttonSlot && (buttonSlot as React.ReactElement).props;
+
     return (
         <div
             className={classNames({
@@ -149,7 +153,21 @@ const SwatchPicker = ({id, label, hideLabel = false, color, onChange, onOpenPick
             </label>
             <div
                 className="cmds-colorpicker__inner">
-                    <ColorSwatch onKeyDown={handleKeys} ref={triggerButtonRef} id={`cmds-colorpicker-swatch-${id}`} color={color} onClick={activatePicker} />
+                    {buttonSlot
+                    ? <React.Fragment>
+                        {React.cloneElement(buttonSlot as React.ReactElement, {
+                            ...(buttonSlotProps || {}),
+                            onClick: activatePicker,
+                            id:`cmds-colorpicker-swatch-${id}`,
+                            type: 'button',
+                            ref: triggerButtonRef,
+                            style: {
+                                '--cmds-button-slot-color': color,
+                            },
+                        })}
+                    </React.Fragment>
+                    : <ColorSwatch onKeyDown={handleKeys} ref={triggerButtonRef} id={`cmds-colorpicker-swatch-${id}`} color={color} onClick={activatePicker} />}
+
 
                 {activeProperty
                 ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
