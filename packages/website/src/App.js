@@ -71,7 +71,6 @@ import '@cmds/modal/dist/component.css';
 import '@cmds/typeahead/dist/component.css';
 import '@cmds/overflow-menu/dist/component.css';
 import '@cmds/tag/dist/component.css';
-import '@cmds/tag/dist/DocumentedVariables.scss';
 import '@cmds/drinks-menu/dist/component.css';
 import '@cmds/snackbar/dist/component.css';
 import '@cmds/avatar/dist/component.css';

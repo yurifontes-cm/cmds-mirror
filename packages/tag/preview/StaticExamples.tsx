@@ -7,13 +7,6 @@ const BasicTag = () => (<div>
     <Tag id="newsletter" ariaLabel="Newsletter">Newsletter</Tag>
 </div>);
 
-const DisabledTag = () => (<div>
-    <Tag
-        id="newsletter" ariaLabel="Newsletter" isDismissible={true} onDismiss={() => {
-        console.log('dismissed!');
-    }} isDisabled={true}>Newsletter</Tag>
-</div>);
-
 const RouterTag = () => (<div>
      <Tag id="newsletter" ariaLabel="Newsletter" isDismissible={true} onDismiss={() => {}}>
          <Link to="/newsletter">Newsletter</Link></Tag>
@@ -31,7 +24,9 @@ const TagGroupExample = () => (<div>
         <Tag id="newsletter" ariaLabel="Newsletter">Newsletter</Tag>
         <Tag id="2020" ariaLabel="2020">2020</Tag>
         <Tag id="dango-fan-club" ariaLabel="Dango fan club">Dango fan club</Tag>
-        <TagAddButton id="add-tag" onClick={() => {}}>+ Add tag</TagAddButton>
+        <TagAddButton id="add-tag" onClick={() => {}}>Add tag</TagAddButton>
+        <TagAddButton id="add-tag" onClick={() => {}} />
+        <TagAddButton ariaLabel="5 more tags, Add tag" id="add-tag" onClick={() => {}}>5</TagAddButton>
     </TagGroup>
 </div>);
 
@@ -42,7 +37,7 @@ const TagGroupHasReveal = () => (<div>
         <Tag id="newsletter" ariaLabel="Newsletter">Newsletter</Tag>
         <Tag id="2020" ariaLabel="2020"><button>2020</button></Tag>
         <Tag id="dango-fan-club" ariaLabel="Dango fan club">Dango fan club</Tag>
-        <TagAddButton hasReveal={true} id="add-tag" onClick={() => {}}>+ Add tag</TagAddButton>
+        <div className="cmds-g-reveal__target"><TagAddButton id="add-tag" onClick={() => {}}>Add tag</TagAddButton></div>
     </TagGroup>
     </div>
 </div>);
@@ -52,11 +47,6 @@ export const staticExamples = [
         name: 'Basic',
         category: 'Tag',
         component: BasicTag,
-    },
-    {
-        name: 'Disabled',
-        category: 'Tag',
-        component: DisabledTag,
     },
     {
         name: 'Dismissable',

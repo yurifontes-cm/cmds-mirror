@@ -1,3 +1,11 @@
+#### 1.0.0 (26 May 2023)
+* Add: Focus ring to tag label and close button.
+* Change: Replace plus icon with SVG icon.
+* Remove: Spacing around `TagGroup`.
+* Remove: `isDisabled` property.
+* Remove: `hasReveal` property from `<TagAddButton>`.
+* Remove: `disabled` property from `<TagAddButton>`.
+
 #### 0.3.0 (26 Sep 2022)
 * Remove: `version` property.
 

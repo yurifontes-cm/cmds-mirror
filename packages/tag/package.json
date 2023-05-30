@@ -1,6 +1,6 @@
 {
   "name": "@cmds/tag",
-  "version": "0.3.0",
+  "version": "0.3.1-9",
   "description": "A component that allows us to categorize pieces of content.",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -21,11 +21,21 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "experimental",
+  "cmds:status": "stable",
   "category": "structure",
+  "keywords": [
+    "tag",
+    "category",
+    "labels"
+  ],
   "cmds:component": "tag",
   "cmds:menuname": "Tag",
   "cmds:shortdesc": "A component that allows us to categorize pieces of content.",
+  "cmds:imports": "Tag, TagGroup, TagAddButton",
+  "cmds:childcomponents": [
+    "tag-group",
+    "tag-add-button"
+  ],
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
