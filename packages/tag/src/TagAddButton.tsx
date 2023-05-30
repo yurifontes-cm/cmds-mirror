@@ -30,6 +30,7 @@ const TagAddButton = React.forwardRef<HTMLButtonElement, TagAddButtonProps>(
         return (
             <button
                 {...props}
+                aria-label="Add tag"
                 ref={ref}
                 type="button"
                 onClick={onClick}
