@@ -26,7 +26,7 @@ const TagGroupExample = () => (<div>
         <Tag id="dango-fan-club" ariaLabel="Dango fan club">Dango fan club</Tag>
         <TagAddButton id="add-tag" onClick={() => {}}>Add tag</TagAddButton>
         <TagAddButton id="add-tag" onClick={() => {}} />
-        <TagAddButton id="add-tag" onClick={() => {}}>5</TagAddButton>
+        <TagAddButton ariaLabel="5 more tags, Add tag" id="add-tag" onClick={() => {}}>5</TagAddButton>
     </TagGroup>
 </div>);
 

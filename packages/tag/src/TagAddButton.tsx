@@ -4,6 +4,10 @@ import {TagAddIcon} from './TagAddIcon';
 
 interface TagAddButtonProps {
     /**
+     * Allows us to associate a screenreader-friendly label to the button.
+     */
+    ariaLabel?: string;
+    /**
      * Contents of the TagAddButton. Will be displayed alongside a plus icon. If undefined, will show plus icon only.
      */
     children?: React.ReactNode;
@@ -26,11 +30,11 @@ interface TagAddButtonProps {
 }
 
 const TagAddButton = React.forwardRef<HTMLButtonElement, TagAddButtonProps>(
-    ({children, id, qaOverride, onClick, ...props}: TagAddButtonProps, ref) => {
+    ({ariaLabel, children, id, qaOverride, onClick, ...props}: TagAddButtonProps, ref) => {
         return (
             <button
                 {...props}
-                aria-label="Add tag"
+                aria-label={ariaLabel ?? 'Add tag'}
                 ref={ref}
                 type="button"
                 onClick={onClick}
