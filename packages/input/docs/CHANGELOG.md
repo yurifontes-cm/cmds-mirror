@@ -1,3 +1,6 @@
+#### 17.0.2 (31 May 2023)
+* Fix: Increase hit area of clear button in `SearchInput`.
+
 #### 17.0.1 (21 Apr 2023)
 * Fix: Hide empty `div` below Input when there is nothing to display.
 
