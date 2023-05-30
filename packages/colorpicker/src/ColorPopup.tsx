@@ -8,13 +8,13 @@ interface ColorPopupProps {
 }
 const ColorPopup = forwardRef<HTMLDivElement, ColorPopupProps>(({children, onClose = () => {}}: ColorPopupProps, ref) => {
 
-    const popupRef = useRef<HTMLDivElement>(null);
+    const popupKeyRef = useRef<HTMLDivElement>(null);
 
     const keydownListener = (event: KeyboardEvent) => {
 
         const {key} = event;
 
-        const popup = popupRef.current;
+        const popup = popupKeyRef.current;
 
         if (!popup) {
             return;
@@ -25,7 +25,7 @@ const ColorPopup = forwardRef<HTMLDivElement, ColorPopupProps>(({children, onClo
             return;
         }
 
-        const focusableElements = getFocusableElements(popupRef.current);
+        const focusableElements = getFocusableElements(popupKeyRef.current);
 
         const {activeElement} = document;
 
@@ -48,8 +48,8 @@ const ColorPopup = forwardRef<HTMLDivElement, ColorPopupProps>(({children, onClo
       }, [keydownListener]);
 
     return (
-        <div className="cmds-colorpicker-popup" ref={ref}>
-            <div className="cmds-colorpicker-popup__inner" ref={popupRef}>
+        <div className="cmds-colorpicker-popup" ref={popupKeyRef}>
+            <div className="cmds-colorpicker-popup__inner" ref={ref}>
                 {children}
             </div>
         </div>
