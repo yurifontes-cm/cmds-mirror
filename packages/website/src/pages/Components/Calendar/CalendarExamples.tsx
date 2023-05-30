@@ -197,7 +197,9 @@ const CalendarExamples = () => {
     const [errorMessage, setErrorMessage] = useState('');
 
     const getPickerValidation = (newDate, details) => {
-        const {message, isValid: isValidDate} = details;
+        const {response, isValid: isValidDate} = details;
+
+        console.log(details);
 
         const errorMessages = {
             invalid: 'The date you picked is not valid',
@@ -209,8 +211,11 @@ const CalendarExamples = () => {
             return;
         }
 
-        setErrorMessage(errorMessages[message]);
+        const errorMsg = errorMessages[response];
+
+        setErrorMessage(errorMsg);
     }
+
 
     const calendarPickerProps = {
         date: singleCalendarDate,
@@ -224,8 +229,9 @@ const CalendarExamples = () => {
         onCommit: (newDate, details) => {
             getPickerValidation(newDate, details);
         },
-        onChange: (newDate) => {
+        onChange: (newDate, details) => {
             setSingleCalendarDate(newDate);
+            getPickerValidation(newDate, details);
         },
         disabledDatesBy: exampleState.disabledCustom
             ? (dateObj) => {
