@@ -19,3 +19,11 @@
     font-weight: 600;
     src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
 }
+
+.viewport-vertical {
+    padding-top: 400px;
+}
+
+.viewport-horizontal {
+    padding-left: 600px;
+}
