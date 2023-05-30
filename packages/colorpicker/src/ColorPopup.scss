@@ -6,9 +6,14 @@
     --cmds-interface-colorpicker-popup-background: $cmds-g-color-white;
     --cmds-interface-colorpicker-popup-border: 1px solid $cmds-colorpicker-border-color;
     --cmds-interface-colorpicker-popup-spacing: px($cmds-g-space-small);
+    --cmds-interface-colorpicker-popup-trigger-gap: px(8);
 }
 
 .cmds-colorpicker-popup {
+    position: relative;
+}
+
+.cmds-colorpicker-popup__inner {
     background-color: var(--cmds-interface-colorpicker-popup-background);
     border: var(--cmds-interface-colorpicker-popup-border);
     border-radius: $cmds-colorpicker-border-radius;
@@ -17,16 +22,16 @@
     // spacing inside the colorpicker popup
     padding: var(--cmds-interface-colorpicker-popup-spacing);
     position: absolute;
-    top: px(55);
+    top: var(--cmds-interface-colorpicker-popup-trigger-gap);
     // the actual width of the box
     width: var(--cmds-interface-colorpicker-popup-width);
     z-index: $cmds-colorpicker-zindex-layer;
 }
 
 .cmds-colorpicker.cmds-colorpicker--swatchpicker .cmds-colorpicker-popup {
-    top: px(40);
+    --cmds-interface-colorpicker-popup-trigger-gap: px(6);
 }
 
-.cmds-colorpicker-popup > * + * {
+.cmds-colorpicker-popup__inner > * + * {
     margin-top: px(8);
 }

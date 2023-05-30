@@ -29,6 +29,7 @@ const ColorSwatch = forwardRef<HTMLButtonElement, ColorSwatchProps>(({id, color,
             id={id}
             onKeyDown={onKeyDown}
             type="button" className={classNames({
+            [`qa-cmds-colorpicker-trigger-${id}`]: true,
             'cmds-colorpicker-swatch': true,
             'cmds-colorpicker-swatch--has-focus-ring': isFocusable,
         })} tabIndex={isFocusable ? undefined : -1} style={{background: normalizedColor}} onClick={onClick}>

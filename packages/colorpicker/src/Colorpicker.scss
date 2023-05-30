@@ -9,3 +9,12 @@
 .cmds-colorpicker__inner {
     position: relative;
 }
+
+.cmds-colorpicker__custom-trigger {
+    transition: box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+.cmds-colorpicker__custom-trigger:focus {
+    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+    outline: 0;
+}

@@ -165,13 +165,19 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
                                 ...(buttonSlotProps.style || {}),
                                 '--cmds-button-slot-color': color,
                             },
+                            className: classNames(
+                                {
+                                    [`qa-cmds-colorpicker-custom-trigger-${id}`]: true,
+                                    'is-active': isColorpickerActive,
+                                    'cmds-colorpicker__custom-trigger': !buttonSlotProps.className,
+                                    [`${buttonSlotProps.className}`]: buttonSlotProps.className,
+                                },
+                            ),
                         })}
                     </React.Fragment>
                     : <ColorSwatch onKeyDown={handleKeys} ref={triggerButtonRef} id={`cmds-colorpicker-swatch-${id}`} color={color} onClick={activatePicker} />}
-
-
                 {activeProperty
-                ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
+                 ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
                     <ColorPopup
                         onClose={(triggerKey) => {
                         setColorpickerActive(false);
