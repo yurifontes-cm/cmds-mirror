@@ -29,6 +29,18 @@ const controls = [
         ],
     },
     {
+        name: 'Swatchpicker',
+        id: 'swatchpicker',
+        type: 'options',
+        viewCategories: ['swatchpicker'],
+        values: [
+            {
+                name: 'Custom button',
+                id: 'hasCustomButton',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -70,6 +82,7 @@ const ColorpickerExamples = () => {
         isManual: false,
         viewCategory: 'colorpicker',
         isHueVertical: false,
+        hasCustomButton: false,
     });
 
     useEffect(() => {
@@ -165,6 +178,11 @@ const ColorpickerExamples = () => {
                                 />
                             </div> : <div>
                                 <SwatchPicker
+                                    buttonSlot={exampleState.hasCustomButton ? <button
+                                        style={{
+                                        backgroundColor: '#2a2e35',
+                                        color: 'red',
+                                    }}>A</button> : undefined}
                                     label="Favorite color"
                                     hueSliderOrientation={exampleState.isHueVertical ? 'vertical' : 'horizontal'}
                                     hideLabel={!exampleState.label}
