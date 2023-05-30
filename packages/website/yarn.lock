@@ -1687,10 +1687,10 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/tag@^0.3.1-7":
-  version "0.3.1-7"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tag/-/tag-0.3.1-7.tgz#930278aa9b6f6c497ea827948bb3a9c403315441"
-  integrity sha512-tKE9UhuNe/wMbSQj34eqL+T5bbhpf/1OQeIQirfsQpZ8fwB29hqn2+TMPjwtP0cp7loKh04ruqcjNM6DFUoV2A==
+"@cmds/tag@^1.0.0":
+  version "1.0.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tag/-/tag-1.0.0.tgz#2ba4f916d4bd14ccd3d4055adc049135f55cfdd8"
+  integrity sha512-u0BIpdoc41cdC5l3LOlBB1bFpOeBH2gz/QHDQlgWCOX5gthI0aKw9AQtzI02nEeSMcm617KK/n1aWsgKzeJ7Eg==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
