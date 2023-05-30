@@ -187,13 +187,13 @@ export const getViewportDirection = (popupElement: HTMLElement | null, triggerEl
 
   const {height} = boundingClientRect;
 
-  const {top: calendarPickerTop, width: calendarPickerWidth} = pickerDimensions;
+  const {top: colorPickerTop} = pickerDimensions;
 
   const viewportBottom = window.innerHeight;
 
-  const availableSpaceTop = calendarPickerTop - height + collisionBuffer;
+  const availableSpaceTop = colorPickerTop - height + collisionBuffer;
 
-  const availableSpaceBottom = (calendarPickerTop + height + collisionBuffer);
+  const availableSpaceBottom = (colorPickerTop + height + collisionBuffer);
 
   const isOutOfBoundsTop = availableSpaceTop < 0;
 
