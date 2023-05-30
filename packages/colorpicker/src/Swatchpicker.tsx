@@ -138,7 +138,6 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
 
     const buttonSlotProps = buttonSlot && (buttonSlot as React.ReactElement).props;
 
-
     const getVerticalDirection = ({hasSpaceTop, hasSpaceBottom}: {hasSpaceTop: boolean; hasSpaceBottom: boolean}) => {
 
         // in all cases if there isn't space at the top, don't open top (including if theres no space bottom)
@@ -254,6 +253,7 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
                 {activeProperty
                  ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
                     <ColorPopup
+                        ref={popupRef}
                         onClose={(triggerKey) => {
                         setColorpickerActive(false);
                         onClosePicker();
