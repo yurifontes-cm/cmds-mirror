@@ -1,3 +1,5 @@
+#### 6.2.0 (30 May 2023)
+* Add: Viewport detection to `<SwatchPicker />` and `<ColorPicker />`.
 
 #### 6.1.0 (29 May 2023)
 * Add: `buttonSlot` to `<SwatchPicker />` to cover the email builder toolbar use case.
