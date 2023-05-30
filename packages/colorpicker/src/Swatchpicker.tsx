@@ -162,6 +162,7 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
                             type: 'button',
                             ref: triggerButtonRef,
                             style: {
+                                ...(buttonSlotProps.style || {}),
                                 '--cmds-button-slot-color': color,
                             },
                         })}

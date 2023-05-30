@@ -141,7 +141,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
 
         <div>
             <SwatchPicker
-                buttonSlot={hasCustomButton ? <button>Hi</button> : undefined}
+                buttonSlot={hasCustomButton ? <button style={{background: '#111', color: '#fff'}}>Hi</button> : undefined}
                 label="Favorite color"
                 hideLabel={!exampleState.label}
                 id="example"
