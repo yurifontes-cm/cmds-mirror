@@ -435,8 +435,6 @@ export const isDateDisabled = (dateObject: SimpleDateObject, comparisons: Compar
 
 export const getViewportData = (popupElement: HTMLDivElement, triggerElement: HTMLDivElement, buffers = {top: 24, bottom: 48, left: 0, right: 0}) => {
 
-
-
     const popupDimensions = popupElement.getBoundingClientRect();
 
     const triggerDimensions = triggerElement.getBoundingClientRect();

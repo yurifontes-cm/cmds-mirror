@@ -6,6 +6,7 @@ import {ColorPanel} from './ColorPanel';
 import {SwatchInput} from './SwatchInput';
 import {normalizeColorInput} from './colorHelpers';
 import './Colorpicker.scss';
+import {getViewportData} from './colorHelpers';
 
 export interface ColorPickerProps {
     /*
@@ -61,10 +62,12 @@ export interface ColorPickerProps {
 const ColorPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: ColorPickerProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
+    const popupRef = useRef<HTMLDivElement>(null);
 
     const [isColorpickerActive, setColorpickerActive] = useState(false);
-
     const [lastValidColor, setLastValidColor] = useState('#000000');
+    const [pickerVerticalDirection, setPickerVerticalDirection] = useState('bottom');
+    const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
 
     const isColorValid = (colorString: string) => {
         return colorString.startsWith('#') && colorString.length === 7;
@@ -122,11 +125,82 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicke
 
     const activeProperty = isColorpickerExternallyActive !== undefined ? isColorpickerExternallyActive : isColorpickerActive;
 
+
+    const getVerticalDirection = ({hasSpaceTop, hasSpaceBottom}: {hasSpaceTop: boolean; hasSpaceBottom: boolean}) => {
+
+        // in all cases if there isn't space at the top, don't open top (including if theres no space bottom)
+        if (!hasSpaceTop) {
+            return 'bottom';
+        }
+
+        // in the one case where there is space top, and no space bottom open top
+        if (!hasSpaceBottom ) {
+            return 'top';
+        }
+
+        return 'bottom';
+    }
+
+    const getHorizontalDirection = ({hasSpaceLeft, hasSpaceRight}: {hasSpaceLeft: boolean; hasSpaceRight: boolean;}) => {
+
+        if (!hasSpaceRight && !hasSpaceLeft) {
+            // open from left, a future adaptation of this could be to open from middle
+            return 'left';
+        }
+
+        if (!hasSpaceRight) {
+            // open from right
+            return 'right';
+        }
+
+        // open from left
+        return 'left';
+    }
+
+    const getViewportDirections = () => {
+
+        const popupElement = popupRef.current;
+
+        const triggerElement = inputRef.current;
+
+        if (!popupElement || !triggerElement) {
+            return undefined;
+        }
+
+        const viewportData = getViewportData(popupRef.current, inputRef.current);
+
+        const {hasSpaceLeft, hasSpaceRight, hasSpaceBottom, hasSpaceTop} = viewportData;
+
+        const vertical = getVerticalDirection({hasSpaceTop, hasSpaceBottom});
+
+        const horizontal = getHorizontalDirection({hasSpaceLeft, hasSpaceRight});
+
+        return {
+            vertical,
+            horizontal,
+        };
+    }
+
+    useEffect(() => {
+
+        const viewportDirections = getViewportDirections();
+
+        if (viewportDirections) {
+            const {vertical, horizontal} = viewportDirections;
+
+            setPickerHorizontalDirection(horizontal);
+            setPickerVerticalDirection(vertical);
+        }
+
+    }, [activeProperty]);
+
     return (
         <div
             className={classNames({
             'cmds-colorpicker': true,
             [`qa-colorpicker-${id}`]: id && !qaOverride,
+            [`cmds-colorpicker--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
+            [`cmds-colorpicker--viewport-${pickerHorizontalDirection}`]: pickerHorizontalDirection,
             [`cmds-colorpicker--hue-orientation-${hueSliderOrientation}`]: true,
             [`qa-${qaOverride}`]: qaOverride,
         })}>
@@ -145,6 +219,7 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicke
                 {activeProperty
                 ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
                     <ColorPopup
+                        ref={popupRef}
                         onClose={(triggerKey) => {
                             setColorpickerActive(false);
                             onClosePicker();
