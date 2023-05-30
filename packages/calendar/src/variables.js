@@ -41,6 +41,11 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
+		id: '$cmds-calendar-day-button-focus-shadow',
+		value: 'inset 0 0 0 0 rgba(0, 0, 0, 0), 0 0 0 2px #fff, 0 0 0 4px $cmds-g-color-blue-400',
+		category: categories.shadow,
+	},
+	{
 		'id': '$cmds-calendar-day-button-border-radius',
 		'value': '4',
 		category: categories.border,

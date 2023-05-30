@@ -4,7 +4,6 @@
 .cmds-calendar {
     background: $cmds-calendar-background;
     border-radius: rem($cmds-calendar-border-radius);
-    // outline: 0;
     overflow: hidden;
     pointer-events: none;
     position: relative;
@@ -43,7 +42,7 @@
         opacity: 1;
     }
     &:focus {
-        border: 1px solid $cmds-calendar-day-button-hover-border-color;
+        box-shadow: $cmds-calendar-day-button-focus-shadow;
         outline: 0;
     }
     &:active {
@@ -140,6 +139,7 @@
     &:focus {
         background: $cmds-calendar-day-button-selected-background-color;
         border-radius: rem($cmds-calendar-day-button-border-radius);
+        box-shadow: $cmds-calendar-day-button-focus-shadow;
         color: $cmds-calendar-day-button-color;
         outline: none;
         pointer-events: initial;

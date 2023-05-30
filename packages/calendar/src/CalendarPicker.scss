@@ -1,0 +1,60 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+.cmds-calendarpicker {
+    --solar-interface-input-focus-outer-ring-color: $cmds-g-color-blue-400;
+    --solar-interface-input-padding: 0 px(40) 0 px($cmds-g-space-small);
+    position: relative;
+}
+
+.cmds-calendar-picker__input {
+    min-height: px($cmds-g-form-min-height);
+}
+
+.cmds-calendarpicker__inner {
+    position: relative;
+}
+
+.cmds-calendarpicker__clear {
+    bottom: 0;
+    font-size: 0;
+    position: absolute;
+    right: px(8);
+    top: px(8);
+}
+
+.cmds-calendarpicker__clear-button {
+    background: transparent;
+    border-radius: px(2);
+    padding: px(8);
+    transition: background 0.3s ease;
+}
+
+.cmds-calendarpicker__clear-button:hover {
+    background: $cmds-g-color-bg-medium;
+}
+
+.cmds-calendarpicker__clear-button:focus-visible {
+    box-shadow: $cmds-calendar-day-button-focus-shadow;
+    outline: 0;
+}
+
+.cmds-calendarpicker.cmds-calendarpicker--viewport-top {
+    --cmds-calendarpicker-popup-top: auto;
+    --cmds-calendarpicker-popup-bottom: px(47);
+}
+
+.cmds-calendarpicker.cmds-calendarpicker--viewport-bottom {
+    --cmds-calendarpicker-popup-top: px(47);
+    --cmds-calendarpicker-popup-bottom: auto;
+}
+
+.cmds-calendarpicker.cmds-calendarpicker--viewport-left {
+    --cmds-calendarpicker-popup-left: auto;
+    --cmds-calendarpicker-popup-right: auto;
+}
+
+.cmds-calendarpicker.cmds-calendarpicker--viewport-right {
+    --cmds-calendarpicker-popup-left: auto;
+    --cmds-calendarpicker-popup-right: px(0);
+}

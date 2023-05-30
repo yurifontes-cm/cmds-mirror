@@ -112,6 +112,8 @@ const CalendarGrid = ({
 
                             const isKeyboardSelected = isKeyboardSelectedDate(date, keyboardSelected);
 
+                            const shouldKeyboardSelectFirstDay = selectedDay === undefined && keyboardSelected === null && isVisibleFirstDate;
+
                             const isDisabled = disabledDatesBy(date) || isDisabledDate(date, disabledDatesBefore, disabledDatesAfter);
 
                             return (siblingMonth ? (
@@ -163,7 +165,7 @@ const CalendarGrid = ({
                                             {
                                                 'cmds-calendar__day-button': true,
                                                 'is-first-visible-day': isVisibleFirstDate,
-                                                'is-keyboard-active': isKeyboardSelected && !isDisabled,
+                                                'is-keyboard-active': (isKeyboardSelected || shouldKeyboardSelectFirstDay) && !isDisabled,
                                                 [`js-cmds-calendar-month-${toHumanMonth(month)}`]: true,
                                                 [`js-cmds-calendar-day-${day}`]: true,
                                                 'is-within-date-range': isWithinRange && !isDisabled,

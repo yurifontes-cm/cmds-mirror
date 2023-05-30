@@ -2,7 +2,8 @@ import React, {useState, useRef} from 'react';
 import {Calendar} from '../src/Calendar';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {staticExamples} from './StaticExamples';
-
+import {CalendarPicker} from '../src/CalendarPicker';
+import classNames from 'classnames';
 
 const controls = [
     {
@@ -143,19 +144,22 @@ const InteractiveExample = ({controlState}) => {
             setSingleDate({day: 3, month: 2, year: 2022});
         }}>Set a date to Feb 3 2022</button>
             <button
-            type="button"
-            onClick={() => {
+                type="button"
+                onClick={() => {
             setSingleDate({day: undefined, month: undefined, year: undefined});
         }}>Clear single date</button>
         </div>
         <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gridGap: '16px'}}>
-        <button type="button" onClick={() => {
+        <button
+            type="button" onClick={() => {
             setStartDate({day: 8, month: 2, year: 2022});
         }}>Set range start to Feb 8 2022</button>
-        <button type="button" onClick={() => {
+        <button
+            type="button" onClick={() => {
             setEndDate({day: 15, month: 2, year: 2022});
         }}>Set range end to Feb 15 2022</button>
-        <button type="button" onClick={() => {
+        <button
+            type="button" onClick={() => {
             setStartDate({day: undefined, month: undefined, year: undefined});
             setEndDate({day: undefined, month: undefined, year: undefined});
         }}>Clear range</button>
@@ -214,7 +218,154 @@ const InteractiveExample = ({controlState}) => {
     </div>);
 }
 
+
+
+const calendarPickerControls = [
+    {
+        name: 'Number of months',
+        id: 'numberOfMonths',
+        type: 'union',
+        values: [
+            {
+                name: 'One',
+                id: 'one',
+            },
+            {
+                name: 'Two',
+                id: 'two',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Label',
+                id: 'hasLabel',
+            },
+            {
+                name: 'Disabled dates before 3 Feb 2020',
+                id: 'disabledBefore',
+            },
+            {
+                name: 'Disabled dates after 3 Feb 2020',
+                id: 'disabledAfter',
+            },
+            {
+                name: 'Disable 5th - 10th every month',
+                id: 'disabledCustom',
+            },
+            {
+                name: 'Show error',
+                id: 'hasError',
+            },
+            {
+                name: 'Viewport vertical',
+                id: 'viewport-vertical',
+            },
+            {
+                name: 'Viewport horizontal',
+                id: 'viewport-horizontal',
+            },
+        ],
+    },
+];
+
+const calendarPickerControlSetup = {
+    controls: calendarPickerControls,
+    defaultState: {
+        type: 'single-date',
+        numberOfMonths: 'one',
+        disabledCustom: false,
+        isSiblingMonthsVisible: false,
+        hasError: false,
+        isWithinPopup: false,
+        hasLabel: true,
+        viewport: false,
+    },
+}
+
+const CalendarPickerExample = ({controlState}) => {
+
+    const {numberOfMonths} = controlState;
+
+    const [theDate, setTheDate] = useState('2022-02-02');
+
+    const [commitList, setCommitList] = useState([]);
+
+    const addToCommitList = (newDate: string) => {
+        setCommitList(commitList.concat([newDate]))
+    }
+
+    const [isDateValid, setIsDateValid] = useState();
+
+    const disabledDate = {
+        day: 3,
+        month: 2,
+        year: 2020,
+    };
+
+    return (
+        <div
+            className={classNames({
+            [`viewport-vertical`]: controlState[`viewport-vertical`],
+            [`viewport-horizontal`]: controlState[`viewport-horizontal`],
+        })}>
+            <CalendarPicker
+                hideLabel={!controlState.hasLabel}
+                disabledDatesBy={controlState.disabledCustom ? (dateObj) => {
+                    const {day, month, year} = dateObj;
+
+                          if (day > 5 && day < 10) {
+                              return true;
+                          }
+
+                          return false;
+                } : undefined}
+                onCommit={
+                    (newDate, validationMessage) => {
+                        if (validationMessage.isValid) {
+                            addToCommitList(newDate);
+                        } else {
+                            addToCommitList(`Error: ${validationMessage.message}`);
+                        }
+
+                    }}
+                isInvalid={controlState.hasError}
+                errorMessage={'Please use the format YYYY-MM-DD'}
+                disabledDatesAfter={controlState.disabledAfter ? disabledDate : undefined}
+                disabledDatesBefore={controlState.disabledBefore ? disabledDate : undefined}
+                numberOfMonths={numberOfMonths}
+                label="I'm a calendar picker"
+                id="yep"
+                date={theDate}
+                onChange={(newDate) => {
+                    setTheDate(newDate)
+                }
+            } />
+            <div>
+                <h2>Commit log:</h2>
+
+                {commitList.length > 0 ? <ul>
+                    {commitList.map((item, index) => {
+                        return <li key={index} style={{padding: '8px', borderTop: '1px solid #ddd', borderLeft: '1px solid #ddd', borderBottom: '1px solid #ddd'}}>{item !== '' ? item : 'empty'}</li>
+                    })}
+                </ul> : <div>empty</div>}
+
+        </div>
+        </div>
+    )
+}
+
 const examples = [
+    {
+        name: 'CalendarPicker',
+        category: 'Interactive',
+        component: CalendarPickerExample,
+        controlSetup: calendarPickerControlSetup,
+    },
     {
         name: 'Interactive',
         category: 'Interactive',

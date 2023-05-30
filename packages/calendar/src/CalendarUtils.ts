@@ -2,6 +2,7 @@ import {minMax} from '@cm-utils/min-max';
 import {DateType} from './Calendar';
 import {getDateDifferential} from '@cm-utils/get-date-differential';
 import {getDaysInMonth} from '@cm-utils/get-days-in-month';
+import {DateTime} from 'luxon';
 
 export interface DateObject extends DateType {
     weekDay?: number;
@@ -238,7 +239,6 @@ export const createCalendarBase = ({weekNumbers = false, weekStart = 0}: Calenda
     return calendar;
 };
 
-
 export const toHumanMonth = (month: number) => month + 1;
 
 export const toJsMonth = (month: number) => month - 1;
@@ -349,4 +349,181 @@ export const generateCalendars = ({month, year}: YearMonth) => {
             daysInMonth: getDaysInMonth({year: monthAfterNextCalendarMonth.year, month: monthAfterNextCalendarMonth.month + 1}),
         },
     ]
+}
+
+export const padDate = (num: number): string => {
+    return `${num}`.padStart(2, '0');
+}
+
+export interface SimpleDateObject {
+    day: number;
+    month: number;
+    year: number;
+}
+
+export const convertISOStringToDateObject = (dateString: string): SimpleDateObject => {
+    // we are assuming ISO string here for the time being, the function is named as though it could be anything
+    const luxonObj = DateTime.fromISO(dateString.trim()).toObject();
+
+    const {day, month, year} = luxonObj as SimpleDateObject;
+
+    return {day, month, year};
+}
+
+export const convertDateObjectToISOString = (dateObject: SimpleDateObject): string => {
+
+    const {day, month, year} = dateObject;
+
+    const newISOString = `${year}-${padDate(month)}-${padDate(day)}`;
+
+    return newISOString;
+}
+
+export const getDefaultDate = () => {
+   const now = DateTime.now();
+
+    const {day, month, year} = now;
+
+    return {
+        dateObject: {day, month, year},
+        dateString: now.toISODate(),
+    };
+}
+
+export const isISOStringValid = (dateString: string) => {
+
+    if (dateString === undefined || dateString.length !== 10) {
+        return false;
+    }
+
+     const luxonObj = DateTime.fromISO(dateString);
+
+     return luxonObj.isValid;
+}
+
+interface Comparisons {
+    disabledDatesBefore?: SimpleDateObject;
+    disabledDatesAfter?: SimpleDateObject
+    disabledDatesBy?: (dateObj: SimpleDateObject) => boolean;
+}
+export const isDateDisabled = (dateObject: SimpleDateObject, comparisons: Comparisons) => {
+
+    const {disabledDatesBefore, disabledDatesAfter, disabledDatesBy} = comparisons;
+
+    const luxonDateString = DateTime.fromObject(dateObject);
+
+    const luxonDisabledBeforeDate = disabledDatesBefore === undefined ? undefined : DateTime.fromObject(disabledDatesBefore);
+
+    const luxonDisabledAfterDate = disabledDatesAfter === undefined ? undefined : DateTime.fromObject(disabledDatesAfter);
+
+    // the date has been passed through and the string passed is before the disabled before date
+    if (luxonDisabledBeforeDate && (luxonDateString < luxonDisabledBeforeDate)) {
+        return true;
+    }
+
+    // the date has been passed through and the string passed is after the disabled after date
+    if (luxonDisabledAfterDate && (luxonDateString > luxonDisabledAfterDate)) {
+        return true;
+    }
+
+    if (disabledDatesBy) {
+        return disabledDatesBy(dateObject);
+    }
+
+    return false;
+}
+
+export const getViewportData = (popupElement: HTMLDivElement, triggerElement: HTMLDivElement, buffers = {top: 24, bottom: 48, left: 0, right: 0}) => {
+
+
+
+    const popupDimensions = popupElement.getBoundingClientRect();
+
+    const triggerDimensions = triggerElement.getBoundingClientRect();
+
+    const {
+        top: triggerTop,
+        left: triggerLeft,
+        right: triggerRight,
+        height: triggerHeight,
+    } = triggerDimensions;
+
+    const {height: popupHeight, width: popupWidth} = popupDimensions;
+
+    const viewportHeight = window.innerHeight;
+
+    const viewportWidth = window.innerWidth;
+
+    // the available space needed to render upward
+    const pixelsRequiredToOpenTop = triggerTop - popupHeight + buffers.top;
+
+    // available space needed to render downward
+    const pixelsRequiredToOpenBottom = triggerTop + popupHeight + buffers.bottom;
+
+    // the available space needed to render in the left direction
+    const pixelsRequiredToOpenLeft = triggerRight - popupWidth + buffers.left;
+
+    // the available space needed to render in the right direction
+    const pixelsRequiredToOpenRight = triggerLeft + popupWidth + buffers.right;
+
+    const hasSpaceRight = pixelsRequiredToOpenRight < viewportWidth;
+
+    const hasSpaceTop = pixelsRequiredToOpenTop > 0;
+
+    const hasSpaceLeft = pixelsRequiredToOpenLeft > 0;
+
+    const hasSpaceBottom = pixelsRequiredToOpenBottom <= viewportHeight;
+
+    const viewportDetails = {
+        hasSpaceTop,
+        hasSpaceRight,
+        hasSpaceBottom,
+        hasSpaceLeft,
+        triggerTop,
+        triggerLeft,
+        triggerHeight,
+        popupWidth,
+        popupHeight,
+        pixelsRequiredToOpenTop,
+        pixelsRequiredToOpenBottom,
+        pixelsRequiredToOpenLeft,
+        pixelsRequiredToOpenRight,
+        viewportWidth,
+        viewportHeight,
+    };
+
+    return viewportDetails;
+};
+
+
+export const getViewportDirection = (popupElement: HTMLElement | null, triggerElement: HTMLElement | null, collisionBuffer = 48) => {
+
+    if (!popupElement || !triggerElement) {
+        return null;
+    }
+
+    const boundingClientRect = popupElement.getBoundingClientRect();
+
+    const pickerDimensions = triggerElement.getBoundingClientRect();
+
+    const {height} = boundingClientRect;
+
+    const {top: calendarPickerTop, width: calendarPickerWidth} = pickerDimensions;
+
+    const viewportBottom = window.innerHeight;
+
+    const availableSpaceTop = calendarPickerTop - height + collisionBuffer;
+
+    const availableSpaceBottom = (calendarPickerTop + height + collisionBuffer);
+
+    const isOutOfBoundsTop = availableSpaceTop < 0;
+
+    const isOutOfBoundsBottom = viewportBottom < availableSpaceBottom;
+
+    const shouldOpenBottom = (isOutOfBoundsTop && isOutOfBoundsBottom) || !isOutOfBoundsBottom;
+
+    const direction = shouldOpenBottom ? 'bottom' : 'top';
+
+    return direction;
+
 }

@@ -88,31 +88,34 @@ const useCalendarKeys = ({id, onKeyDown, setCalendarDate, onKeyboardUpdate, curr
                 year: previousCalendarMonth.year,
                 day: previousCalendarDay,
             });
-            // set the keyboard to the last day
             return;
         }
 
         if (updateCandidate > daysInMonth) {
-
             const nextCalendarMonth = getNextCalendarMonth(calendarDate);
 
             setCalendarDate(nextCalendarMonth);
 
-            updateKeyboardDate({
+            const keyboardDate = {
                 month: nextCalendarMonth.month,
                 year: nextCalendarMonth.year,
                 day: 1,
-            });
+            }
+
+            updateKeyboardDate(keyboardDate);
             return;
         }
 
         if (updateCandidate > 0 && updateCandidate <= daysInMonth) {
 
-            updateKeyboardDate({
+            const keyboardDate = {
                 month: navigateMonth,
                 year: navigateYear,
                 day: updateCandidate,
-            });
+            }
+
+            updateKeyboardDate(keyboardDate);
+            return;
         }
 
     }
@@ -153,9 +156,11 @@ const useCalendarKeys = ({id, onKeyDown, setCalendarDate, onKeyboardUpdate, curr
 
             const focusableElement = focusCalendar.querySelector('.cmds-calendar__day-button.is-keyboard-active');
 
-            const containsSelectedDate = activeElement?.classList.contains('cmds-calendar__day-button');
+            const inputElement = document.querySelector(`.cmds-calendar-picker__input`);
 
-            if (focusableElement && containsSelectedDate) {
+            const isInputElement = activeElement!.isSameNode(inputElement);
+
+            if (focusableElement && !isInputElement) {
                 (focusableElement as HTMLElement).focus();
             }
 
