@@ -269,6 +269,10 @@ const calendarPickerControls = [
                 name: 'Viewport horizontal',
                 id: 'viewport-horizontal',
             },
+            {
+                name: 'Competing calendar test',
+                id: 'hasCompetingCalendar',
+            }
         ],
     },
 ];
@@ -284,6 +288,7 @@ const calendarPickerControlSetup = {
         isWithinPopup: false,
         hasLabel: true,
         viewport: false,
+        hasCompetingCalendar: false,
     },
 }
 
@@ -307,12 +312,28 @@ const CalendarPickerExample = ({controlState}) => {
         year: 2020,
     };
 
+    const [singleDate, setSingleDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    });
+
     return (
         <div
             className={classNames({
             [`viewport-vertical`]: controlState[`viewport-vertical`],
             [`viewport-horizontal`]: controlState[`viewport-horizontal`],
         })}>
+            {controlState.hasCompetingCalendar ? <div><h2>Competing calendar</h2>
+            <Calendar
+                id="bob"
+                onSelectEndDate={(() => {})}
+                onSelectStartDate={() => {}}
+                date={singleDate}
+                onSelectDate={(dateObj) => {
+                    setSingleDate(dateObj);
+                }}
+            /></div> : null}
             <CalendarPicker
                 hideLabel={!controlState.hasLabel}
                 disabledDatesBy={controlState.disabledCustom ? (dateObj) => {
