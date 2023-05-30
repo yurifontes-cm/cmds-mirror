@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React, {useState, useEffect, useLayoutEffect, useRef} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import classNames from 'classnames';
 import {ColorPopup} from './ColorPopup';
@@ -193,7 +193,7 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
         };
     }
 
-    useEffect(() => {
+    useLayoutEffect(() => {
 
         const viewportDirections = getViewportDirections();
 
