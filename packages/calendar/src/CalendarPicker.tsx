@@ -253,6 +253,7 @@ const CalendarPicker = ({
         <div
             className={classNames({
                 'cmds-calendarpicker': true,
+                [`js-calendarpicker-${id}`]: true,
                 [`cmds-calendarpicker-${id}`]: true,
                 [`cmds-calendarpicker--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
                 [`cmds-calendarpicker--viewport-${pickerHorizontalDirection}`]: pickerHorizontalDirection,
@@ -292,7 +293,8 @@ const CalendarPicker = ({
 
                         if (key === 'ArrowDown' || key === 'ArrowUp') {
                             event.preventDefault();
-                            const activeDate = document.querySelector('.cmds-calendar__day-button.is-keyboard-active');
+                            const currentCalendar = document.querySelector(`.js-calendarpicker-${id}`) as HTMLElement;
+                            const activeDate = currentCalendar.querySelector(`.cmds-calendar__day-button.is-keyboard-active`);
 
                             if (activeDate) {
                                 (activeDate as HTMLButtonElement).focus();

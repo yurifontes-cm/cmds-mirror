@@ -1,3 +1,6 @@
+#### 4.0.1 (30 May 2023)
+* Fix: `<CalendarPicker>` keyboard selection is now more specific and will handle if more than one `<Calendar />` is present on the page.
+
 #### 4.0.0 (22 May 2023)
 * Add: `<CalendarPicker>` to provide a version of the `<Calendar>` that comes with an input and popup.
 * Add: viewport detection logic for all directions.
