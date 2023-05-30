@@ -1,4 +1,7 @@
 
+#### 6.1.0 (29 May 2023)
+* Add: `buttonSlot` to `<SwatchPicker />` to cover the email builder toolbar use case.
+
 #### 6.0.0 (8 May 2023)
 * Add: `<SwatchPicker />` child component, this uses the same interface as `<ColorPicker />` but is launched from a swatch button and contains the input inside of the colorpicker popup.
 * Add: Touch and Keyboard support to the picker interface.

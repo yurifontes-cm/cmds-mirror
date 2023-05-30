@@ -48,8 +48,10 @@ const ColorPopup = ({children, onClose = () => {}}: ColorPopupProps) => {
       }, [keydownListener]);
 
     return (
-        <div className="cmds-colorpicker-popup" ref={popupRef}>
-            {children}
+        <div className="cmds-colorpicker-popup">
+            <div className="cmds-colorpicker-popup__inner" ref={popupRef}>
+                {children}
+            </div>
         </div>
     )
 };

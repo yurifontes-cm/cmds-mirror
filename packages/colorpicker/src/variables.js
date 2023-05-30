@@ -35,6 +35,12 @@ const variables = [
 		displayProperty: 'box-shadow',
 	},
 	{
+		id: '$cmds-colorpicker-focus-shadow',
+		value: '0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
+		category: categories.shadow,
+		displayProperty: 'box-shadow',
+	},
+	{
 		'id': '$cmds-colorpicker-zindex-layer',
 		'value': '10',
 		category: categories.layer,

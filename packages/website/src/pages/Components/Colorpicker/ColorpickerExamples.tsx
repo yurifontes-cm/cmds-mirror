@@ -29,6 +29,18 @@ const controls = [
         ],
     },
     {
+        name: 'Swatchpicker',
+        id: 'swatchpicker',
+        type: 'options',
+        viewCategories: ['swatchpicker'],
+        values: [
+            {
+                name: 'Custom button',
+                id: 'hasCustomButton',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -70,6 +82,7 @@ const ColorpickerExamples = () => {
         isManual: false,
         viewCategory: 'colorpicker',
         isHueVertical: false,
+        hasCustomButton: false,
     });
 
     useEffect(() => {
@@ -165,6 +178,14 @@ const ColorpickerExamples = () => {
                                 />
                             </div> : <div>
                                 <SwatchPicker
+                                    buttonSlot={exampleState.hasCustomButton ? <button
+                                        style={{
+                                        backgroundColor: '#2a2e35',
+                                        padding: '8px',
+                                        fontSize: '14px',
+                                        borderRadius: '3px',
+                                        color: '#fff',
+                                    }}>Aa</button> : undefined}
                                     label="Favorite color"
                                     hueSliderOrientation={exampleState.isHueVertical ? 'vertical' : 'horizontal'}
                                     hideLabel={!exampleState.label}
@@ -252,7 +273,15 @@ const Example = () => {
                     ? `
             hueSliderOrientation="vertical"`
                     : ``
-            }
+            }${exampleState.hasCustomButton && exampleState.viewCategory === 'swatchpicker' ? `
+            buttonSlot={<button
+                style={{
+                backgroundColor: '#2a2e35',
+                padding: '8px',
+                fontSize: '14px',
+                borderRadius: '3px',
+                color: '#fff',
+            }}>Aa</button>}`: ``}
             color={color} ${exampleState.hasBeforeMapSlot ? `
             beforeMapSlot={<div style={{paddingBottom: '4px'}}>
                 <h3 style={{fontSize: '10px', fontWeight: '500', textTransform: 'uppercase', marginBottom: '4px'}}>Recent colors</h3>
