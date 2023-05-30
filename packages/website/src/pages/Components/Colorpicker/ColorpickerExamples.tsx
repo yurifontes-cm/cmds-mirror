@@ -181,8 +181,11 @@ const ColorpickerExamples = () => {
                                     buttonSlot={exampleState.hasCustomButton ? <button
                                         style={{
                                         backgroundColor: '#2a2e35',
-                                        color: 'red',
-                                    }}>A</button> : undefined}
+                                        padding: '8px',
+                                        fontSize: '14px',
+                                        borderRadius: '3px',
+                                        color: '#fff',
+                                    }}>Aa</button> : undefined}
                                     label="Favorite color"
                                     hueSliderOrientation={exampleState.isHueVertical ? 'vertical' : 'horizontal'}
                                     hideLabel={!exampleState.label}
