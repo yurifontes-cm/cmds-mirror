@@ -21,6 +21,7 @@ $cmds-sub-navigation-general-breakpoint-large: 768;
 .l-sidebar {
     width: 100%;
     padding-bottom: rem($cmds-g-space-small);
+    padding-left: rem($cmds-g-space-micro);
 }
 
 .l-content {
