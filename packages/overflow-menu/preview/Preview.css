@@ -64,3 +64,11 @@
     border-color: transparent;
     color: white;
 }
+
+.viewport-vertical {
+    padding-top: 400px;
+}
+
+.viewport-horizontal {
+    padding-left: 600px;
+}

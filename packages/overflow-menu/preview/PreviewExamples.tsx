@@ -3,15 +3,20 @@ import {OverflowMenu, OverflowMenuItem} from '../src';
 import {OverflowMenuNew} from '../src/OverflowMenuNew';
 import {SearchIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
+import classNames from 'classnames';
 
 const InteractiveExample = ({controlState: exampleState}) => {
     const showMenu = (
         <OverflowMenuNew
-            onOpen={() => {console.log('i opened')}}
-            onClose={() => {console.log('i closed')}}
+            onOpen={() => {
+console.log('i opened')
+}}
+            onClose={() => {
+console.log('i closed')
+}}
             id="example-overflow-menu"
             {...{
-                // isActive: exampleState.isActive,
+                isActive: exampleState.isActive,
                 position: exampleState.position,
                 minWidth: exampleState.minWidth !== 'default' ? exampleState.minWidth : undefined,
                 offsetHorizontal: exampleState.offsetHorizontal,
@@ -59,11 +64,17 @@ const InteractiveExample = ({controlState: exampleState}) => {
     );
 
     return (
-        <div style={{display: 'flex', justifyContent: 'center', backgroundColor: 'pink'}}>
-            {exampleState.hasContainingElementWidth ?
-                <div style={{width: '25px'}}>
+       <div
+           className={classNames({
+            [`viewport-vertical`]: exampleState[`viewport-vertical`],
+            [`viewport-horizontal`]: exampleState[`viewport-horizontal`],
+        })}>
+        <div style={{backgroundColor: 'pink'}}>
+            {exampleState.hasContainingElementWidth
+                ? <div style={{width: '25px'}}>
                     {showMenu}
                 </div> : showMenu}
+        </div>
         </div>
     )
 }
@@ -183,8 +194,16 @@ const controls = [
                 name: 'Wrapper squash test',
                 id: 'hasContainingElementWidth',
             },
-        ]
-    }
+            {
+                name: 'Viewport vertical',
+                id: 'viewport-vertical',
+            },
+            {
+                name: 'Viewport horizontal',
+                id: 'viewport-horizontal',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -196,7 +215,9 @@ const controlSetup = {
         minWidth: 'default',
         offsetHorizontal: 0,
         offsetVertical: 0,
-    }
+        'viewport-vertical': false,
+        'viewport-horizontal': false,
+    },
 }
 
 const examples = [

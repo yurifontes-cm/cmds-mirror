@@ -66,3 +66,156 @@ export const getMenuCollisionStyles = (collisions: Collisions) => {
           }
         : {};
 };
+
+export const SEEK_KEYS = [
+    'a',
+    'b',
+    'c',
+    'd',
+    'e',
+    'f',
+    'g',
+    'h',
+    'i',
+    'j',
+    'k',
+    'l',
+    'm',
+    'n',
+    'o',
+    'p',
+    'q',
+    'r',
+    's',
+    't',
+    'u',
+    'v',
+    'w',
+    'x',
+    'y',
+    'z',
+];
+
+
+export const getViewportData = (popupElement: HTMLElement, triggerElement: HTMLElement, buffers = {top: 24, bottom: 48, left: 0, right: 0}) => {
+
+    const popupDimensions = popupElement.getBoundingClientRect();
+
+    const triggerDimensions = triggerElement.getBoundingClientRect();
+
+    const {
+        top: triggerTop,
+        left: triggerLeft,
+        right: triggerRight,
+        height: triggerHeight,
+    } = triggerDimensions;
+
+    const {height: popupHeight, width: popupWidth} = popupDimensions;
+
+    const viewportHeight = window.innerHeight;
+
+    const viewportWidth = window.innerWidth;
+
+    // the available space needed to render upward
+    const pixelsRequiredToOpenTop = triggerTop - popupHeight + buffers.top;
+
+    // available space needed to render downward
+    const pixelsRequiredToOpenBottom = triggerTop + popupHeight + buffers.bottom;
+
+    // the available space needed to render in the left direction
+    const pixelsRequiredToOpenLeft = triggerRight - popupWidth + buffers.left;
+
+    // the available space needed to render in the right direction
+    const pixelsRequiredToOpenRight = triggerLeft + popupWidth + buffers.right;
+
+    const hasSpaceRight = pixelsRequiredToOpenRight < viewportWidth;
+
+    const hasSpaceTop = pixelsRequiredToOpenTop > 0;
+
+    const hasSpaceLeft = pixelsRequiredToOpenLeft > 0;
+
+    const hasSpaceBottom = pixelsRequiredToOpenBottom <= viewportHeight;
+
+    const viewportDetails = {
+        hasSpaceTop,
+        hasSpaceRight,
+        hasSpaceBottom,
+        hasSpaceLeft,
+        triggerTop,
+        triggerLeft,
+        triggerHeight,
+        popupWidth,
+        popupHeight,
+        pixelsRequiredToOpenTop,
+        pixelsRequiredToOpenBottom,
+        pixelsRequiredToOpenLeft,
+        pixelsRequiredToOpenRight,
+        viewportWidth,
+        viewportHeight,
+    };
+
+    return viewportDetails;
+  };
+
+  export const getViewportDirection = (popupElement: HTMLElement | null, triggerElement: HTMLElement | null, collisionBuffer = 48) => {
+
+    if (!popupElement || !triggerElement) {
+        return null;
+    }
+
+    const boundingClientRect = popupElement.getBoundingClientRect();
+
+    const pickerDimensions = triggerElement.getBoundingClientRect();
+
+    const {height} = boundingClientRect;
+
+    const {top: colorPickerTop} = pickerDimensions;
+
+    const viewportBottom = window.innerHeight;
+
+    const availableSpaceTop = colorPickerTop - height + collisionBuffer;
+
+    const availableSpaceBottom = (colorPickerTop + height + collisionBuffer);
+
+    const isOutOfBoundsTop = availableSpaceTop < 0;
+
+    const isOutOfBoundsBottom = viewportBottom < availableSpaceBottom;
+
+    const shouldOpenBottom = (isOutOfBoundsTop && isOutOfBoundsBottom) || !isOutOfBoundsBottom;
+
+    const direction = shouldOpenBottom ? 'bottom' : 'top';
+
+    return direction;
+
+  }
+
+export const getVerticalDirection = ({hasSpaceTop, hasSpaceBottom}: {hasSpaceTop: boolean; hasSpaceBottom: boolean}) => {
+
+    // in all cases if there isn't space at the top, don't open top (including if theres no space bottom)
+    if (!hasSpaceTop) {
+        return 'bottom';
+    }
+
+    // in the one case where there is space top, and no space bottom open top
+    if (!hasSpaceBottom) {
+        return 'top';
+    }
+
+    return 'bottom';
+}
+
+export const getHorizontalDirection = ({hasSpaceLeft, hasSpaceRight}: {hasSpaceLeft: boolean; hasSpaceRight: boolean;}) => {
+
+    if (!hasSpaceRight && !hasSpaceLeft) {
+        // open from left, a future adaptation of this could be to open from middle
+        return 'left';
+    }
+
+    if (!hasSpaceRight) {
+        // open from right
+        return 'right';
+    }
+
+    // open from left
+    return 'left';
+}

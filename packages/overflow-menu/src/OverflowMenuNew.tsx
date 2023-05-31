@@ -1,11 +1,10 @@
 import React, {useRef, useState, useEffect, useLayoutEffect} from 'react';
-import {domClickOutside} from '@cm-utils/dom-click-outside';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {OverflowMenuItem, OverflowMenuItemProps} from './OverflowMenuItem';
 import {OverflowIcon} from '@cmds/icon';
 import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
 import {useStateWithCallback} from './useStateWithCallback';
-import {generateOffsetStyles, getMenuCollisionStyles} from './overflowUtils';
+import {generateOffsetStyles, getMenuCollisionStyles, SEEK_KEYS, getViewportData, getViewportDirection, getVerticalDirection, getHorizontalDirection} from './overflowUtils';
 import classNames from 'classnames';
 
 import {
@@ -70,6 +69,8 @@ const OverflowMenuNew = ({
 
     // states
     const [isPopupActive, setPopupActive] = useStateWithCallback(false);
+    const [pickerVerticalDirection, setPickerVerticalDirection] = useState('bottom');
+    const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
 
     const [collisions, setCollisions] = useState({
         bottom: false,
@@ -81,17 +82,6 @@ const OverflowMenuNew = ({
     const setPopupInActive = () => {
         setPopupActive(false);
     }
-
-    // const clickOutside = (e: MouseEvent): void => {
-    //     const prependedId = prependId(id);
-
-    //     if (isPopupActive) {
-    //         domClickOutside(
-    //             id ? [`#${prependedId}`] : ['.cmds-overflow-menu__inner', '.cmds-overflow-menu'],
-    //             setPopupInActive
-    //         )(e);
-    //     }
-    // };
 
     const activeProperty = isActive || isPopupActive;
 
@@ -230,10 +220,45 @@ const OverflowMenuNew = ({
     };
 
     // effects
-    useLayoutEffect(() => {
-        // do the same switches as we do in colorpicker/calendarpicker.
 
-    }, [isPopupActive]);
+    const getViewportDirections = () => {
+
+        const popupElement = popupRef.current;
+
+        const triggerElement = triggerRef.current;
+
+        if (!popupElement || !triggerElement) {
+            return undefined;
+        }
+
+        const viewportData = getViewportData(popupElement, triggerElement);
+
+        const {hasSpaceLeft, hasSpaceRight, hasSpaceBottom, hasSpaceTop} = viewportData;
+
+        const vertical = getVerticalDirection({hasSpaceTop, hasSpaceBottom});
+
+        const horizontal = getHorizontalDirection({hasSpaceLeft, hasSpaceRight});
+
+        return {
+            vertical,
+            horizontal,
+        };
+    }
+
+    useLayoutEffect(() => {
+
+        const viewportDirections = getViewportDirections();
+
+        console.log('active property changed');
+
+        if (viewportDirections) {
+            const {vertical, horizontal} = viewportDirections;
+
+            setPickerHorizontalDirection(horizontal);
+            setPickerVerticalDirection(vertical);
+        }
+
+    }, [activeProperty]);
 
     const prependedId = prependId(id);
 
@@ -243,6 +268,8 @@ const OverflowMenuNew = ({
         'cmds-overflow-menu': true,
         [`cmds-overflow-menu--${position}`]: position,
         [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,
+        [`cmds-overflow-menu--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
+        [`cmds-overflow-menu--viewport-${pickerHorizontalDirection}`]: pickerHorizontalDirection,
         [`qa-${qaOverride}`]: qaOverride,
     });
 
@@ -326,69 +353,42 @@ const OverflowMenuNew = ({
                     id={`click-overflow-menu-${id}`} callback={() => {
                     setPopupActive(false)
                     }}>
-                <GlobalHotKeys
-                    handlers={{CLOSE: closeMenu(true), CLOSE_NO_FOCUS: () => {
-                    setPopupActive(false)
-                    }}}
-                    keyMap={{CLOSE: ['esc', 'Escape'], CLOSE_NO_FOCUS: ['Tab', 'Shift+Tab']}}>
-                    <HotKeys
-                        handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}}
-                        keyMap={{
-                            CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
-                            DOWN: ['ArrowDown'],
-                            SPACE: ['Space'],
-                            SELECT: ['Enter'],
-                            UP: ['ArrowUp'],
-                            LAST: ['End'],
-                            FIRST: ['Home'],
-                            SEEK: [
-                                'a',
-                                'b',
-                                'c',
-                                'd',
-                                'e',
-                                'f',
-                                'g',
-                                'h',
-                                'i',
-                                'j',
-                                'k',
-                                'l',
-                                'm',
-                                'n',
-                                'o',
-                                'p',
-                                'q',
-                                'r',
-                                's',
-                                't',
-                                'u',
-                                'v',
-                                'w',
-                                'x',
-                                'y',
-                                'z',
-                            ],
-                        }}>
-                        <div
-                            ref={popupRef}
-                            className="cmds-overflow-menu__inner"
-                            style={{
-                                ...overflowMenuOffsetStyle,
-                                ...getMenuCollisionStyles(collisions),
+                    <GlobalHotKeys
+                        handlers={{CLOSE: closeMenu(true), CLOSE_NO_FOCUS: () => {
+                        setPopupActive(false)
+                        }}}
+                        keyMap={{CLOSE: ['esc', 'Escape'], CLOSE_NO_FOCUS: ['Tab', 'Shift+Tab']}}>
+                        <HotKeys
+                            handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}}
+                            keyMap={{
+                                CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
+                                DOWN: ['ArrowDown'],
+                                SPACE: ['Space'],
+                                SELECT: ['Enter'],
+                                UP: ['ArrowUp'],
+                                LAST: ['End'],
+                                FIRST: ['Home'],
+                                SEEK: SEEK_KEYS,
                             }}>
-                            <ul aria-labelledby={prependedId} className="cmds-overflow-menu__box" role="menu" style={overflowMenuStyle}>
-                                {React.Children.toArray(children).map((overflowItem: any, index: number) => {
-                                    return (
-                                        <li key={`${id}-${index}`} className={classNames({'cmds-overflow-menu__item': true})} role="none">{React.cloneElement(overflowItem, {
-                                        onClose: closeMenu(shouldFocusTriggerOnMenuItemSelect),
-                                        parentId: prependId(id),
-                                    })}</li>);
-                                })}
-                            </ul>
-                        </div>
-                    </HotKeys>
-                </GlobalHotKeys>
+                            <div
+                                ref={popupRef}
+                                className="cmds-overflow-menu__inner"
+                                style={{
+                                    ...overflowMenuOffsetStyle,
+                                    ...getMenuCollisionStyles(collisions),
+                                }}>
+                                <ul aria-labelledby={prependedId} className="cmds-overflow-menu__box" role="menu" style={overflowMenuStyle}>
+                                    {React.Children.toArray(children).map((overflowItem: any, index: number) => {
+                                        return (
+                                            <li key={`${id}-${index}`} className={classNames({'cmds-overflow-menu__item': true})} role="none">{React.cloneElement(overflowItem, {
+                                            onClose: closeMenu(shouldFocusTriggerOnMenuItemSelect),
+                                            parentId: prependId(id),
+                                        })}</li>);
+                                    })}
+                                </ul>
+                            </div>
+                        </HotKeys>
+                    </GlobalHotKeys>
                 </ReactClickOutside>
             )}
         </div>
