@@ -6,7 +6,10 @@
     --cmds-interface-colorpicker-popup-background: $cmds-g-color-white;
     --cmds-interface-colorpicker-popup-border: 1px solid $cmds-colorpicker-border-color;
     --cmds-interface-colorpicker-popup-spacing: px($cmds-g-space-small);
-    --cmds-interface-colorpicker-popup-trigger-gap: px(8);
+    --cmds-interface-colorpicker-popup-top: px(8);
+    --cmds-interface-colorpicker-popup-bottom: auto;
+    --cmds-interface-colorpicker-popup-right: auto;
+    --cmds-interface-colorpicker-popup-left: px(0);
 }
 
 .cmds-colorpicker-popup {
@@ -17,19 +20,17 @@
     background-color: var(--cmds-interface-colorpicker-popup-background);
     border: var(--cmds-interface-colorpicker-popup-border);
     border-radius: $cmds-colorpicker-border-radius;
+    bottom: var(--cmds-interface-colorpicker-popup-bottom);
     box-shadow: $cmds-colorpicker-shadow;
-    left: 0;
+    left: var(--cmds-interface-colorpicker-popup-left);
     // spacing inside the colorpicker popup
     padding: var(--cmds-interface-colorpicker-popup-spacing);
     position: absolute;
-    top: var(--cmds-interface-colorpicker-popup-trigger-gap);
+    right: var(--cmds-interface-colorpicker-popup-right);
+    top: var(--cmds-interface-colorpicker-popup-top);
     // the actual width of the box
     width: var(--cmds-interface-colorpicker-popup-width);
     z-index: $cmds-colorpicker-zindex-layer;
-}
-
-.cmds-colorpicker.cmds-colorpicker--swatchpicker .cmds-colorpicker-popup {
-    --cmds-interface-colorpicker-popup-trigger-gap: px(6);
 }
 
 .cmds-colorpicker-popup__inner > * + * {

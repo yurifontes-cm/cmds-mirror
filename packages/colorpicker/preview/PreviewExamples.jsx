@@ -3,6 +3,7 @@ import {ColorPicker} from '../src/Colorpicker';
 import {SwatchPicker} from '../src/Swatchpicker';
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
 import {rgbToHex} from '@cm-utils/rgb-to-hex';
+import classNames from 'classnames';
 
 const controls = [
     {
@@ -33,6 +34,14 @@ const controls = [
             {
                 name: 'custom button',
                 id: 'hasCustomButton',
+            },
+            {
+                name: 'Viewport vertical',
+                id: 'viewport-vertical',
+            },
+            {
+                name: 'Viewport horizontal',
+                id: 'viewport-horizontal',
             },
         ],
     },
@@ -75,6 +84,8 @@ const controlSetup = {
         isManual: false,
         hasVerticalSlider: false,
         variant: 'input',
+        'viewport-vertical': false,
+        'viewport-horizontal': false,
     },
 }
 
@@ -96,7 +107,11 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
 
     // we had on input click and onClose hooks before to ensure that manual could work
 
-    return (<div>
+    return (<div
+        className={classNames({
+        [`viewport-vertical`]: exampleState[`viewport-vertical`],
+        [`viewport-horizontal`]: exampleState[`viewport-horizontal`],
+    })}>
 
         <div>
             <ColorPicker
@@ -137,7 +152,11 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
 
 
 
-    return (<div>
+    return (<div
+        className={classNames({
+        [`viewport-vertical`]: exampleState[`viewport-vertical`],
+        [`viewport-horizontal`]: exampleState[`viewport-horizontal`],
+    })}>
 
         <div>
             <SwatchPicker

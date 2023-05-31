@@ -1,11 +1,11 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React, {useState, useEffect, useLayoutEffect, useRef} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import classNames from 'classnames';
 import {ColorPopup} from './ColorPopup';
 import {ColorPanel} from './ColorPanel';
 import {ColorSwatch} from './ColorSwatch';
 import {ColorInput} from './ColorInput';
-import {normalizeColorInput} from './colorHelpers';
+import {normalizeColorInput, getViewportData} from './colorHelpers';
 import './Colorpicker.scss';
 
 export interface SwatchPickerProps {
@@ -17,7 +17,9 @@ export interface SwatchPickerProps {
      * Slot to add custom content before the color map popup.
      */
     beforeMapSlot?: React.ReactNode;
-
+    /*
+     * Slot to add custom button to the Swatch picker.
+     */
     buttonSlot?: React.ReactNode;
     /**
      * Sets a default color for the Colorpicker.
@@ -65,9 +67,13 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
 
     const triggerButtonRef = useRef<HTMLButtonElement>(null);
 
+    const popupRef = useRef<HTMLDivElement>(null);
+
     const [isColorpickerActive, setColorpickerActive] = useState(false);
 
     const [lastValidColor, setLastValidColor] = useState('#000000');
+    const [pickerVerticalDirection, setPickerVerticalDirection] = useState('bottom');
+    const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
 
     const isColorValid = (colorString: string) => {
         return colorString.startsWith('#') && colorString.length === 7;
@@ -134,11 +140,81 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
 
     const buttonSlotProps = buttonSlot && (buttonSlot as React.ReactElement).props;
 
+    const getVerticalDirection = ({hasSpaceTop, hasSpaceBottom}: {hasSpaceTop: boolean; hasSpaceBottom: boolean}) => {
+
+        // in all cases if there isn't space at the top, don't open top (including if theres no space bottom)
+        if (!hasSpaceTop) {
+            return 'bottom';
+        }
+
+        // in the one case where there is space top, and no space bottom open top
+        if (!hasSpaceBottom) {
+            return 'top';
+        }
+
+        return 'bottom';
+    }
+
+    const getHorizontalDirection = ({hasSpaceLeft, hasSpaceRight}: {hasSpaceLeft: boolean; hasSpaceRight: boolean;}) => {
+
+        if (!hasSpaceRight && !hasSpaceLeft) {
+            // open from left, a future adaptation of this could be to open from middle
+            return 'left';
+        }
+
+        if (!hasSpaceRight) {
+            // open from right
+            return 'right';
+        }
+
+        // open from left
+        return 'left';
+    }
+
+    const getViewportDirections = () => {
+
+        const popupElement = popupRef.current;
+
+        const triggerElement = triggerButtonRef.current;
+
+        if (!popupElement || !triggerElement) {
+            return undefined;
+        }
+
+        const viewportData = getViewportData(popupRef.current, triggerButtonRef.current);
+
+        const {hasSpaceLeft, hasSpaceRight, hasSpaceBottom, hasSpaceTop} = viewportData;
+
+        const vertical = getVerticalDirection({hasSpaceTop, hasSpaceBottom});
+
+        const horizontal = getHorizontalDirection({hasSpaceLeft, hasSpaceRight});
+
+        return {
+            vertical,
+            horizontal,
+        };
+    }
+
+    useLayoutEffect(() => {
+
+        const viewportDirections = getViewportDirections();
+
+        if (viewportDirections) {
+            const {vertical, horizontal} = viewportDirections;
+
+            setPickerHorizontalDirection(horizontal);
+            setPickerVerticalDirection(vertical);
+        }
+
+    }, [activeProperty]);
+
     return (
         <div
             className={classNames({
             'cmds-colorpicker': true,
             'cmds-colorpicker--swatchpicker': true,
+            [`cmds-colorpicker--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
+            [`cmds-colorpicker--viewport-${pickerHorizontalDirection}`]: pickerHorizontalDirection,
             [`qa-colorpicker-${id}`]: id && !qaOverride,
             [`cmds-colorpicker--hue-orientation-${hueSliderOrientation}`]: true,
             [`qa-${qaOverride}`]: qaOverride,
@@ -179,6 +255,7 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
                 {activeProperty
                  ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
                     <ColorPopup
+                        ref={popupRef}
                         onClose={(triggerKey) => {
                         setColorpickerActive(false);
                         onClosePicker();
