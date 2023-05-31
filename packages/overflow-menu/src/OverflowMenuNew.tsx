@@ -331,7 +331,7 @@ const OverflowMenuNew = ({
                     </span>
                 </button>
             )}
-            {isActive && (
+            {activeProperty && (
                 <GlobalHotKeys
                     handlers={{CLOSE: closeMenu(true), CLOSE_NO_FOCUS: () => {
                     setPopupActive(false)

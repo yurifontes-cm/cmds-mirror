@@ -1,11 +1,12 @@
 import React, {Component, useState} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '../src';
+import {OverflowMenuNew} from '../src/OverflowMenuNew';
 import {SearchIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
 
 const InteractiveExample = ({controlState: exampleState}) => {
     const showMenu = (
-        <OverflowMenu
+        <OverflowMenuNew
             onOpen={() => {console.log('i opened')}}
             onClose={() => {console.log('i closed')}}
             id="example-overflow-menu"
@@ -54,7 +55,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     </OverflowMenuItem>
                 </React.Fragment>
             )}
-        </OverflowMenu>
+        </OverflowMenuNew>
     );
 
     return (
