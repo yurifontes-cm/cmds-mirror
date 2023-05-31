@@ -1766,10 +1766,10 @@
     "@solar/react-select" "^0.0.25"
     prop-types "^15.7.2"
 
-"@cmds/tag@^1.0.0":
-  version "1.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tag/-/tag-1.0.0.tgz#2ba4f916d4bd14ccd3d4055adc049135f55cfdd8"
-  integrity sha512-u0BIpdoc41cdC5l3LOlBB1bFpOeBH2gz/QHDQlgWCOX5gthI0aKw9AQtzI02nEeSMcm617KK/n1aWsgKzeJ7Eg==
+"@cmds/tag@^1.1.0":
+  version "1.1.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tag/-/tag-1.1.0.tgz#c5fcb9066682ffa71579849035291d7725c0e76e"
+  integrity sha512-K2F08WUjbFNmXz/Idh/PtjM4eteoXQXh24RB8cQN7vOXJOyR9ZTpqEsOcitjL7h3Wd4Uctj+BKvLb8ZY8SgNUQ==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
