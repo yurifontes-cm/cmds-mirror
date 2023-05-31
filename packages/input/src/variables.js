@@ -53,6 +53,18 @@ const variables = [
         displayProperty: 'padding',
     },
     {
+        id: '$cmds-search-input-icon-button-padding',
+        value: '7',
+        category: categories.spacing,
+        displayProperty: 'padding',
+    },
+    {
+        id: '$cmds-search-input-icon-button-position-offset',
+        value: '6',
+        category: categories.spacing,
+        displayProperty: 'padding',
+    },
+    {
         id: '$cmds-input-connect-right-font-size',
         value: '$cmds-g-form-font-size',
         category: categories.type,
@@ -105,6 +117,18 @@ const variables = [
         value: '20',
         category: categories.spacing,
         displayProperty: 'padding',
+    },
+    {
+        id: '$cmds-search-input-hover-icon-button-background-color',
+        value: '$cmds-g-color-grey-200',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        'id': '$cmds-search-input-icon-button-transition',
+        'value': 'background-color $cmds-g-transition-instant $cmds-g-transition-ease, box-shadow $cmds-g-transition-instant $cmds-g-transition-ease',
+        category: categories.motion,
+        displayProperty: 'transition',
     },
 ];
 

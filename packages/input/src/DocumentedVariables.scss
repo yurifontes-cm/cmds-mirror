@@ -10,6 +10,8 @@
 --cmds-input-icon-color: $cmds-g-color-grey-700;
 --cmds-input-icon-zindex-layer: $cmds-g-layer-2;
 --cmds-input-icon-position-offset: $cmds-g-space-small;
+--cmds-search-input-icon-button-padding: 7;
+--cmds-search-input-icon-button-position-offset: 6;
 --cmds-input-connect-right-font-size: $cmds-g-form-font-size;
 --cmds-input-connect-right-focus-zindex-layer: $cmds-g-layer-1;
 --cmds-input-connect-right-spacing: $cmds-g-form-connect-right-spacing;
@@ -19,5 +21,7 @@
 --cmds-input-below-actions-left-spacing: 20;
 --cmds-input-below-actions-top-spacing: 4;
 --cmds-input-counter-left-spacing: 20;
+--cmds-search-input-hover-icon-button-background-color: $cmds-g-color-grey-200;
+--cmds-search-input-icon-button-transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease, box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 
 }

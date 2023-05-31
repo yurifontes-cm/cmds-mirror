@@ -37,7 +37,7 @@
     padding-right: rem($cmds-input-icon-position-right-spacing);
 }
 
-.cmds-search-input__icon {
+.cmds-search-input-icon {
     color: $cmds-input-icon-color;
     left: auto;
     line-height: 0; // [1]
@@ -48,7 +48,21 @@
     z-index: $cmds-input-icon-zindex-layer; // [2]
 }
 
-.cmds-search-input__icon svg {
+.cmds-search-input-icon.cmds-search-input-icon--is-button {
+    right: rem($cmds-search-input-icon-button-position-offset);
+}
+
+.cmds-search-input-icon .cmds-icon-button {
+    --solar-interface-button-transition: $cmds-search-input-icon-button-transition;
+    --solar-interface-button-padding: rem($cmds-search-input-icon-button-padding);
+    --solar-interface-button-hover-background: $cmds-search-input-hover-icon-button-background-color;
+}
+
+.cmds-search-input-icon:focus-within {
+    --solar-interface-button-focus-background: $cmds-search-input-hover-icon-button-background-color;
+}
+
+.cmds-search-input-icon svg {
     display: block; // [3]
     pointer-events: none;
 }

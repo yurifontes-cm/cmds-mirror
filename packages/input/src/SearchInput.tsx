@@ -120,7 +120,11 @@ const SearchInput = forwardRef<HTMLInputElement, Props>(({
                         value={value}
                         ref={ref}
                     />
-                    <div className="cmds-search-input__icon">
+                    <div
+                        className={classNames({
+                            'cmds-search-input-icon': true,
+                            'cmds-search-input-icon--is-button': value,
+                        })}>
                         {value ? (
                             <IconButton
                                 appearance="none"
@@ -133,7 +137,7 @@ const SearchInput = forwardRef<HTMLInputElement, Props>(({
                                 id={`clear-search-${id}`}
                                 iconTitle="Clear search term"
                             >
-                                <CloseIcon size="16" />
+                                <CloseIcon isExactSize={true} size="16" />
                             </IconButton>
                         ) : (
                             <SearchIcon size="16" />
