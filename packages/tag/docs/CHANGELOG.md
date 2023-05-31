@@ -1,3 +1,6 @@
+#### 1.1.0 (31 May 2023)
+* Change: Make `onClick` property optional for `<TagAddButton>`.
+
 #### 1.0.0 (26 May 2023)
 * Add: Focus ring to tag label and close button.
 * Change: Replace plus icon with SVG icon.

@@ -14,7 +14,7 @@ interface TagAddButtonProps {
     /**
      * Callback function to trigger on a click event.
      */
-    onClick: () => void;
+    onClick?: () => void;
     /**
      * A unique identifier for the component.
      */
