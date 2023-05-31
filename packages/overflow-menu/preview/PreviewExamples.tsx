@@ -11,7 +11,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             onClose={() => {console.log('i closed')}}
             id="example-overflow-menu"
             {...{
-                isActive: exampleState.isActive,
+                // isActive: exampleState.isActive,
                 position: exampleState.position,
                 minWidth: exampleState.minWidth !== 'default' ? exampleState.minWidth : undefined,
                 offsetHorizontal: exampleState.offsetHorizontal,

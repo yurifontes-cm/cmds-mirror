@@ -93,6 +93,8 @@ const OverflowMenuNew = ({
     //     }
     // };
 
+    const activeProperty = isActive || isPopupActive;
+
     const closeWithFocus = () => {
         setPopupInActive();
         const triggerButton = triggerRef.current;
@@ -108,8 +110,6 @@ const OverflowMenuNew = ({
     }
 
     const toggleMenu = (): void => {
-
-        const activeProperty = isActive || isPopupActive;
 
         if (activeProperty) {
             setPopupActive(false);
@@ -229,12 +229,6 @@ const OverflowMenuNew = ({
         setPopupActive(false);
     };
 
-
-
-
-
-
-
     // effects
     useLayoutEffect(() => {
         // do the same switches as we do in colorpicker/calendarpicker.
@@ -252,10 +246,7 @@ const OverflowMenuNew = ({
         [`qa-${qaOverride}`]: qaOverride,
     });
 
-    const activeProperty = isActive || isPopupActive;
-
-    const handlers = !activeProperty
-    ? {
+    const handlers = {
           CLOSE: closeMenu(true),
           DOWN: downMenu,
           UP: upMenu,
@@ -264,8 +255,7 @@ const OverflowMenuNew = ({
           SEEK: seekItem,
           SPACE: preventScroll,
           SELECT: onSelect,
-      }
-    : {};
+      };
 
     const overflowMenuOffsetStyle = generateOffsetStyles({offsetHorizontal, offsetVertical, position, collisions});
 
@@ -292,7 +282,7 @@ const OverflowMenuNew = ({
         className: classNames(
             {
                 [`qa-button-${triggerId}`]: true,
-                'is-active': isActive,
+                'is-active': activeProperty,
             },
             'cmds-overflow-menu__trigger js-overflow-menu-trigger cmds-button cmds-button--none cmds-button--icon-only'
         ),
@@ -332,6 +322,10 @@ const OverflowMenuNew = ({
                 </button>
             )}
             {activeProperty && (
+                <ReactClickOutside
+                    id={`click-overflow-menu-${id}`} callback={() => {
+                    setPopupActive(false)
+                    }}>
                 <GlobalHotKeys
                     handlers={{CLOSE: closeMenu(true), CLOSE_NO_FOCUS: () => {
                     setPopupActive(false)
@@ -395,6 +389,7 @@ const OverflowMenuNew = ({
                         </div>
                     </HotKeys>
                 </GlobalHotKeys>
+                </ReactClickOutside>
             )}
         </div>
     );
