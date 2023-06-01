@@ -6,6 +6,7 @@ import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
 import {useStateWithCallback} from './useStateWithCallback';
 import {SEEK_KEYS, getViewportDirections} from './overflowUtils';
 import classNames from 'classnames';
+import { OverflowMenuPopup } from './OverflowMenuPopup';
 import './OverflowMenuNew.scss';
 
 import {
@@ -287,10 +288,10 @@ const OverflowMenuNew = ({
         id: triggerId,
     };
 
-    const overflowMenuStyle = minWidth ? {minWidth} : {};
+    const overflowMenuStyle = minWidth ? {'--cmds-interface-popup-width': minWidth} : {};
 
     return (
-        <div className={classList} id={prependedId}>
+        <div className={classList} id={prependedId} style={overflowMenuStyle as React.CSSProperties}>
             {buttonSlot ? (
                 <React.Fragment>
                     {React.cloneElement(buttonSlot, {
@@ -341,19 +342,17 @@ const OverflowMenuNew = ({
                                 FIRST: ['Home'],
                                 SEEK: SEEK_KEYS,
                             }}>
-                            <div
-                                ref={popupRef}
-                                className="cmds-overflow-menu__inner">
-                                <ul aria-labelledby={prependedId} className="cmds-overflow-menu__box" role="menu" style={overflowMenuStyle}>
-                                    {React.Children.toArray(children).map((overflowItem: any, index: number) => {
-                                        return (
-                                            <li key={`${id}-${index}`} className={classNames({'cmds-overflow-menu__item': true})} role="none">{React.cloneElement(overflowItem, {
-                                            onClose: closeMenu(shouldFocusTriggerOnMenuItemSelect),
-                                            parentId: prependId(id),
-                                        })}</li>);
-                                    })}
+                            <OverflowMenuPopup ref={popupRef}>
+                                <ul aria-labelledby={prependedId} role="menu">
+                                        {React.Children.toArray(children).map((overflowItem: any, index: number) => {
+                                            return (
+                                                <li key={`${id}-${index}`} className={classNames({'cmds-overflow-menu__item': true})} role="none">{React.cloneElement(overflowItem, {
+                                                onClose: closeMenu(shouldFocusTriggerOnMenuItemSelect),
+                                                parentId: prependId(id),
+                                            })}</li>);
+                                        })}
                                 </ul>
-                            </div>
+                            </OverflowMenuPopup>
                         </HotKeys>
                     </GlobalHotKeys>
                 </ReactClickOutside>

@@ -32,24 +32,6 @@
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
-.cmds-overflow-menu__inner {
-    padding-top: rem($cmds-g-space-tiny);
-    position: absolute;
-    z-index: $cmds-overflow-menu-inner-zindex-layer;
-}
-
-.cmds-overflow-menu__box {
-    animation: $cmds-g-animation-slight-fade;
-    background-color: $cmds-overflow-menu-box-background-color;
-    border: 1px solid $cmds-overflow-menu-box-border-color;
-    border-radius: rem($cmds-overflow-menu-box-border-radius);
-    box-shadow: $cmds-overflow-menu-box-shadow;
-    color: $cmds-overflow-menu-box-text-color;
-    font-size: rem($cmds-overflow-menu-box-font-size);
-    min-width: rem($cmds-overflow-menu-box-min-width);
-    padding: rem($cmds-overflow-menu-box-vertical-spacing) 0;
-}
-
 /**
  * Position of the Overflow menu.
  */
