@@ -329,6 +329,7 @@ const OverflowMenu= ({
             )}
             {activeProperty && (
                 <ReactClickOutside
+                    excludeSelectors={['.js-overflow-menu-trigger']}
                     id={`click-overflow-menu-${id}`} callback={() => {
                     onClose();
                     setPopupActive(false);
