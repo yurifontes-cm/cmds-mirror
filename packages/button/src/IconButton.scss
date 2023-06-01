@@ -11,6 +11,7 @@
     --cmds-interface-icon-button-font-size: medium;
 
     /** None */
+    --cmds-interface-icon-button-none-padding: 0;
     --cmds-interface-icon-button-none-icon-color: $cmds-button-none-color;
     --cmds-interface-icon-button-none-hover-icon-color: $cmds-button-none-hover-color;
 
@@ -85,6 +86,14 @@
     padding: 0;
     position: absolute;
     width: 1px;
+}
+
+/**
+ * None
+ */
+
+.cmds-icon-button.cmds-icon-button--none {
+    --solar-interface-button-padding: var(--cmds-interface-icon-button-none-padding);
 }
 
 /**
