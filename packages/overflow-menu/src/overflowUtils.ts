@@ -169,5 +169,9 @@ export const getViewportDirections = (popupElement: HTMLElement | null, triggerE
     return {
         vertical,
         horizontal,
+        hasSpaceBottom,
+        hasSpaceLeft,
+        hasSpaceRight,
+        hasSpaceTop,
     };
 }

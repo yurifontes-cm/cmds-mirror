@@ -20,15 +20,7 @@ import {
 
 import './OverflowMenu.scss';
 
-export type Position =
-    | 'bottom-center'
-    | 'bottom-left'
-    | 'bottom-right'
-    | 'left-middle'
-    | 'right-middle'
-    | 'top-center'
-    | 'top-left'
-    | 'top-right';
+export type Position = 'left' | 'right';
 
 export interface OverflowMenuProps {
     children: React.ReactElement<OverflowMenuItemProps>[] | React.ReactNode;
@@ -57,7 +49,7 @@ const OverflowMenuNew = ({
     minWidth,
     onOpen = () => {},
     onClose = () => {},
-    position = 'bottom-left',
+    position = 'left',
     qaOverride,
     shouldFocusTriggerOnMenuItemSelect = true,
 }: OverflowMenuProps) => {
@@ -70,6 +62,12 @@ const OverflowMenuNew = ({
     const [isPopupActive, setPopupActive] = useStateWithCallback(false);
     const [pickerVerticalDirection, setPickerVerticalDirection] = useState('bottom');
     const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
+    const [availableSpace, setAvailableSpace] = useState({
+        hasSpaceTop: true,
+        hasSpaceBottom: true,
+        hasSpaceLeft: true,
+        hasSpaceRight: true,
+    })
 
     const activeProperty = isActive || isPopupActive;
 
@@ -228,7 +226,6 @@ const OverflowMenuNew = ({
     };
 
     // effects
-
     useLayoutEffect(() => {
 
         const popupElement = popupRef.current;
@@ -238,10 +235,12 @@ const OverflowMenuNew = ({
         const viewportDirections = getViewportDirections(popupElement, triggerElement);
 
         if (viewportDirections) {
-            const {vertical, horizontal} = viewportDirections;
+            const {vertical, horizontal, hasSpaceBottom, hasSpaceLeft, hasSpaceRight, hasSpaceTop} = viewportDirections;
 
             setPickerHorizontalDirection(horizontal);
             setPickerVerticalDirection(vertical);
+
+            setAvailableSpace({hasSpaceBottom, hasSpaceLeft, hasSpaceRight, hasSpaceTop});
         }
 
     }, [activeProperty]);
@@ -250,13 +249,19 @@ const OverflowMenuNew = ({
 
     const triggerId = `trigger-${prependedId}`;
 
+    const {hasSpaceLeft, hasSpaceBottom, hasSpaceRight, hasSpaceTop} = availableSpace;
+
     const classList = classNames({
         'cmds-overflow-menu': true,
-        [`cmds-overflow-menu--${position}`]: position,
-        [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,
+        [`cmds-overflow-menu--default-position-${position}`]: position,
+        [`cmds-overflow-menu--available-space-top`]: hasSpaceTop,
+        [`cmds-overflow-menu--available-space-bottom`]: hasSpaceBottom,
+        [`cmds-overflow-menu--available-space-right`]: hasSpaceRight,
+        [`cmds-overflow-menu--available-space-left`]: hasSpaceLeft,
         [`cmds-overflow-menu--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
         [`cmds-overflow-menu--viewport-${pickerHorizontalDirection}`]: pickerHorizontalDirection,
         [`qa-${qaOverride}`]: qaOverride,
+        [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,
     });
 
     const handlers = {
