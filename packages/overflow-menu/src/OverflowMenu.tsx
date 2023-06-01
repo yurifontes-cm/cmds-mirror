@@ -65,10 +65,6 @@ export interface OverflowMenuProps {
      */
     position: Position;
     /**
-     * Signals if we should focus on the trigger after clicking menu item. By default true based on W3C guidelines
-     */
-    shouldFocusTriggerOnMenuItemSelect?: boolean;
-    /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
@@ -88,7 +84,6 @@ const OverflowMenu= ({
     onClose = () => {},
     position = 'left',
     qaOverride,
-    shouldFocusTriggerOnMenuItemSelect = true,
 }: OverflowMenuProps) => {
 
     // refs
@@ -394,7 +389,7 @@ const OverflowMenu= ({
                                         return (
                                             <li key={`${id}-${index}`} className={classNames({'cmds-overflow-menu__item': true})} role="none">
                                                 {React.cloneElement(overflowItem, {
-                                                    onClose: closeMenu(shouldFocusTriggerOnMenuItemSelect),
+                                                    onClose: closeMenu(false),
                                                     parentId: prependId(id),
                                                 })}
                                             </li>);
