@@ -8,9 +8,8 @@ interface OverflowMenuPopupProps {
 const OverflowMenuPopup = forwardRef<HTMLDivElement, OverflowMenuPopupProps>(({children}: OverflowMenuPopupProps, ref) => {
     return (
         <div
-            ref={ref}
             className="cmds-overflow-menu-popup">
-                <div className="cmds-overflow-menu-popup__box">
+                <div className="cmds-overflow-menu-popup__box" ref={ref}>
                 {children}
             </div>
         </div>

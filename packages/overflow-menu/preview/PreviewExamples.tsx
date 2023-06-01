@@ -5,6 +5,99 @@ import {SearchIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
 import classNames from 'classnames';
 
+const Items = (exampleState) => {
+    return (
+        <React.Fragment>
+            <OverflowMenuItem id="example-item-1" onClick={() => console.log('Duplicate')}>
+                Duplicate
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-2"
+                hasDivider={exampleState.hasDivider}
+                onClick={() => console.log('Rename')}
+                isDisabled={exampleState.hasDisabledAction}>
+                Rename
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-3"
+                isDestructiveAction={true}
+                onClick={() => console.log('Delete!')}>
+                Delete
+            </OverflowMenuItem>
+        </React.Fragment>
+    )
+}
+
+const BigItems = (exampleState) => {
+    return (
+        <React.Fragment>
+            <OverflowMenuItem id="example-item-1" onClick={() => console.log('Duplicate')}>
+                Duplicate
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-2"
+                hasDivider={exampleState.hasDivider}
+                onClick={() => console.log('Rename')}
+                isDisabled={exampleState.hasDisabledAction}>
+                Rename
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-3"
+                isDestructiveAction={true}
+                onClick={() => console.log('Delete!')}>
+                Delete
+            </OverflowMenuItem>
+            <OverflowMenuItem id="example-item-4" onClick={() => console.log('Duplicate')}>
+                Duplicate
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-5"
+                hasDivider={exampleState.hasDivider}
+                onClick={() => console.log('Rename')}
+                isDisabled={exampleState.hasDisabledAction}>
+                Rename
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-6"
+                isDestructiveAction={true}
+                onClick={() => console.log('Delete!')}>
+                Delete
+            </OverflowMenuItem>
+            <OverflowMenuItem id="example-item-7" onClick={() => console.log('Duplicate')}>
+                Duplicate
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-8"
+                hasDivider={exampleState.hasDivider}
+                onClick={() => console.log('Rename')}
+                isDisabled={exampleState.hasDisabledAction}>
+                Rename
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-9"
+                isDestructiveAction={true}
+                onClick={() => console.log('Delete!')}>
+                Delete
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-10"
+                hasDivider={exampleState.hasDivider}
+                onClick={() => console.log('Rename')}
+                isDisabled={exampleState.hasDisabledAction}>
+                Rename
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-11"
+                hasDivider={exampleState.hasDivider}
+                onClick={() => console.log('Rename')}
+                isDisabled={exampleState.hasDisabledAction}>
+                Rename
+            </OverflowMenuItem>
+        </React.Fragment>
+    )
+}
+
+
 const InteractiveExample = ({controlState: exampleState}) => {
     const showMenu = (
         <OverflowMenuNew
@@ -19,8 +112,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 isActive: exampleState.isActive,
                 position: exampleState.position,
                 minWidth: exampleState.minWidth !== 'default' ? exampleState.minWidth : undefined,
-                offsetHorizontal: exampleState.offsetHorizontal,
-                offsetVertical: exampleState.offsetVertical,
             }} buttonSlot={exampleState.hasCustomTrigger ? <button><span style={{display: 'flex', gap: '8px'}}>Search <SearchIcon size="16" /></span></button> : undefined}>
             {exampleState.isLinkNewWindow ? (
                 <React.Fragment>
@@ -40,22 +131,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 </React.Fragment>
             ) : (
                 <React.Fragment>
-                    <OverflowMenuItem id="example-item-1" onClick={() => console.log('Duplicate')}>
-                        Duplicate
-                    </OverflowMenuItem>
-                    <OverflowMenuItem
-                        id="example-item-2"
-                        hasDivider={exampleState.hasDivider}
-                        onClick={() => console.log('Rename')}
-                        isDisabled={exampleState.hasDisabledAction}>
-                        Rename
-                    </OverflowMenuItem>
-                    <OverflowMenuItem
-                        id="example-item-3"
-                        isDestructiveAction={true}
-                        onClick={() => console.log('Delete!')}>
-                        Delete
-                    </OverflowMenuItem>
+                    {exampleState.hasBigList ? <BigItems exampleState={exampleState} /> : <Items exampleState={exampleState} />}
                 </React.Fragment>
             )}
         </OverflowMenuNew>
@@ -81,7 +157,7 @@ const controls = [
     {
         name: 'Menu position',
         id: 'position',
-        type: 'union',
+        type: 'select',
         values: [
             {
                 name: 'Bottom center',
@@ -137,16 +213,6 @@ const controls = [
         ],
     },
     {
-        name: 'Offset horizontal',
-        id: 'offsetHorizontal',
-        type: 'input',
-    },
-    {
-        name: 'Offset vertical',
-        id: 'offsetVertical',
-        type: 'input',
-    },
-    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -176,6 +242,10 @@ const controls = [
             {
                 name: 'Destructive action',
                 id: 'hasDestructiveAction',
+            },
+            {
+                name: 'Big list',
+                id: 'hasBigList',
             },
         ],
     },

@@ -32,6 +32,28 @@
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
+
+.cmds-overflow-menu.cmds-overflow-menu--viewport-top {
+    --cmds-interface-overflow-menu-popup-top: auto;
+    --cmds-interface-overflow-menu-popup-bottom: px(56);
+}
+
+.cmds-overflow-menu.cmds-overflow-menu--viewport-bottom {
+    --cmds-interface-overflow-menu-popup-top: px(8);
+    --cmds-interface-overflow-menu-popup-bottom: auto;
+}
+
+.cmds-overflow-menu.cmds-overflow-menu--viewport-left {
+    --cmds-interface-overflow-menu-popup-left: px(0);
+    --cmds-interface-overflow-menu-popup-right: auto;
+}
+
+.cmds-overflow-menu.cmds-overflow-menu--viewport-right {
+    --cmds-interface-overflow-menu-popup-left: auto;
+    --cmds-interface-overflow-menu-popup-right: px(0);
+}
+
+
 /**
  * Position of the Overflow menu.
  */

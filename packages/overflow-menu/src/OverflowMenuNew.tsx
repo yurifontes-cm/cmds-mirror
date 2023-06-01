@@ -1,12 +1,13 @@
 import React, {useRef, useState, useEffect, useLayoutEffect, KeyboardEvent} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {OverflowMenuItem, OverflowMenuItemProps} from './OverflowMenuItem';
+import {OverflowMenuItemProps} from './OverflowMenuItem';
 import {OverflowIcon} from '@cmds/icon';
+import {OverflowMenuPopup} from './OverflowMenuPopup';
 import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
 import {useStateWithCallback} from './useStateWithCallback';
 import {SEEK_KEYS, getViewportDirections} from './overflowUtils';
 import classNames from 'classnames';
-import { OverflowMenuPopup } from './OverflowMenuPopup';
+
 import './OverflowMenuNew.scss';
 
 import {
