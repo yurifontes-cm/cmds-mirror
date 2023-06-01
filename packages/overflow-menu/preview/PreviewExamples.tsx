@@ -1,6 +1,5 @@
 import React, {Component, useState} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '../src';
-import {OverflowMenuNew} from '../src/OverflowMenuNew';
 import {SearchIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
 import classNames from 'classnames';
@@ -100,7 +99,7 @@ const BigItems = (exampleState) => {
 
 const InteractiveExample = ({controlState: exampleState}) => {
     const showMenu = (
-        <OverflowMenuNew
+        <OverflowMenu
             onOpen={() => {
                 console.log('i opened')
             }}
@@ -134,7 +133,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     {exampleState.hasBigList ? <BigItems exampleState={exampleState} /> : <Items exampleState={exampleState} />}
                 </React.Fragment>
             )}
-        </OverflowMenuNew>
+        </OverflowMenu>
     );
 
     return (

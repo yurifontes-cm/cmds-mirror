@@ -1,10 +1,14 @@
-import React, {PureComponent, useEffect, useState, useRef} from 'react';
-import {domClickOutside} from '@cm-utils/dom-click-outside';
-import {OverflowMenuItem, OverflowMenuItemProps} from './OverflowMenuItem';
-import './OverflowMenu.scss';
+import React, {useRef, useState, useEffect, useLayoutEffect, KeyboardEvent} from 'react';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
+import {OverflowMenuItemProps} from './OverflowMenuItem';
 import {OverflowIcon} from '@cmds/icon';
+import {OverflowMenuPopup} from './OverflowMenuPopup';
 import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
+import {useStateWithCallback} from './useStateWithCallback';
+import {SEEK_KEYS, getViewportDirections} from './overflowUtils';
+import classNames from 'classnames';
 
+import './OverflowMenu.scss';
 
 import {
     focusFirstElement,
@@ -14,94 +18,15 @@ import {
     focusFirstLetterElement,
 } from './focusUtils';
 
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import './OverflowMenu.scss';
 
-type Position =
-    | 'bottom-center'
-    | 'bottom-left'
-    | 'bottom-right'
-    | 'left-middle'
-    | 'right-middle'
-    | 'top-center'
-    | 'top-left'
-    | 'top-right';
+export type Position = 'left' | 'right';
 
-const prependId = (str: string) => `overflow-menu-${str}`;
-
-interface OffsetStyle {
-    offsetHorizontal?: number;
-    offsetVertical?: number;
-    position: Position;
-    collisions?: Collisions;
-}
-
-interface Collisions {
-    bottom: boolean;
-    top: boolean;
-}
-
-interface DirectionDictionary {
-    [key: string]: object;
-}
-
-const generateOffsetStyles = ({offsetHorizontal, offsetVertical, position}: OffsetStyle) => {
-    if (!offsetHorizontal && !offsetVertical) {
-        return {};
-    }
-
-    const getPositionDirection = () => {
-        const directions: DirectionDictionary = {
-            'top-left': {right: [`${offsetHorizontal}px`], marginBottom: [`${offsetVertical}px`]},
-            'bottom-left': {right: [`${offsetHorizontal}px`], marginTop: [`${offsetVertical}px`]},
-            'bottom-right': {left: [`${offsetHorizontal}px`], marginTop: [`${offsetVertical}px`]},
-            'top-right': {left: [`${offsetHorizontal}px`], marginBottom: [`${offsetVertical}px`]},
-            'bottom-center': {marginTop: [`${offsetVertical}px`], marginLeft: [`${offsetHorizontal}px`]},
-            'top-center': {marginBottom: [`${offsetVertical}px`], marginLeft: [`${offsetHorizontal}px`]},
-        };
-
-        return directions[position] || {};
-    };
-
-    const offsetStyleMap = getPositionDirection();
-
-    const offsetStyles = {
-        ...offsetStyleMap,
-    };
-
-    return Object.keys(offsetStyles).length > 0 ? offsetStyles : {};
-};
-
-// we may want  to export this from something like css internal
-enum SpazingSizes {
-    Auto = 'auto',
-    None = '0px',
-    Tiny = '8px',
-    Small = '16px',
-    Base = '24px',
-    Large = '48px',
-    XLarge = '64px',
-    XXLarge = '96px',
-}
-
-const getMenuCollisionStyles = (collisions: Collisions) => {
-    const {bottom, top} = collisions;
-
-    return bottom
-        ? {
-              bottom: SpazingSizes.Large,
-              top: SpazingSizes.Auto,
-          }
-        : {};
-};
-
-interface Props {
+export interface OverflowMenuProps {
     children: React.ReactElement<OverflowMenuItemProps>[] | React.ReactNode;
     id: string;
     isActive?: boolean;
     menuTitle?: string;
-    offsetHorizontal?: number;
-    offsetVertical?: number;
     onOpen?: () => void;
     onClose?: () => void;
     position: Position;
@@ -112,454 +37,309 @@ interface Props {
     shouldFocusTriggerOnMenuItemSelect?: boolean;
 }
 
-type State = {
-    isActive: boolean;
-    collisions: Collisions;
-};
+const prependId = (str: string) => `overflow-menu-${str}`;
 
-class OverflowMenu extends PureComponent<Props, State> {
-    overflowMenu: any;
-    trigger: any;
-    static propTypes = {
-        /**
-         * Allows a custom button to be used for the menu.
-         */
-        buttonSlot: PropTypes.node,
-        /**
-         * Contents of the Overflow menu. Must be the `OverflowMenuItem` component.
-         */
-        children: PropTypes.node.isRequired,
-        /**
-         * A unique identifier for the component. Important to be unique so that only one menu can be open at a time on a single page.
-         */
-        id: PropTypes.string.isRequired,
-        /**
-         * Signals if the component is active and the menu is open. Note: The isActive prop can be controlled programattically, this is not recommended, and will disable the keyboard management.
-         */
-        isActive: PropTypes.bool,
-        /**
-         * Signals if the component is disabled.
-         */
-        isDisabled: PropTypes.bool,
-        /**
-         * Description of the menu for accessibility `aria-label` (e.g., Georgie’s campaign, Chris’s list, Ryan’s subscribers). The SR (screenreader) will output “Additional actions for Georgie’s campaign”.
-         */
-        menuTitle: PropTypes.string,
-        /**
-         * Sets the minimum width of the OverflowMenu, which is `255px` by default.
-         */
-        minWidth: PropTypes.string,
-        /**
-         * Applies a horizontal offset (in pixels) for the open menu. Will apply relative to the menu trigger.
-         */
-        offsetHorizontal: PropTypes.number,
-        /**
-         * Applies a vertical offset (in pixels) for the open menu. Will apply relative to the menu trigger.
-         */
-        offsetVertical: PropTypes.number,
-        /**
-         * Callback for when the OverflowMenu opens.
-         */
-        onOpen: PropTypes.func,
-        /**
-         * Callback for when the OverflowMenu closes.
-         */
-        onClose: PropTypes.func,
-        /**
-         * Specifies the position of the overflow menu relative to the menu trigger.
-         */
-        position: PropTypes.oneOf([
-            'bottom-center',
-            'bottom-left',
-            'bottom-right',
-            'left-middle',
-            'right-middle',
-            'top-center',
-            'top-left',
-            'top-right',
-        ]),
-        /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
-         */
-        qaOverride: PropTypes.string,
-        /**
-         * Signals if we should focus on the trigger after clicking menu item. By default true based on W3C guidelines
-         */
-        shouldFocusTriggerOnMenuItemSelect: PropTypes.bool,
-    };
+const OverflowMenu= ({
+    buttonSlot,
+    children,
+    id,
+    isActive,
+    isDisabled,
+    menuTitle,
+    minWidth,
+    onOpen = () => {},
+    onClose = () => {},
+    position = 'left',
+    qaOverride,
+    shouldFocusTriggerOnMenuItemSelect = true,
+}: OverflowMenuProps) => {
 
-    isComponentMounted = false;
+    // refs
+    const triggerRef = useRef(null);
+    const popupRef = useRef(null);
 
-    constructor(props: Props) {
-        super(props);
-        this.state = {
-            isActive: false,
-            collisions: {
-                bottom: false,
-                top: false,
-            },
-        };
+    // states
+    const [isPopupActive, setPopupActive] = useStateWithCallback(false);
+    const [pickerVerticalDirection, setPickerVerticalDirection] = useState('bottom');
+    const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
+    const [availableSpace, setAvailableSpace] = useState({
+        hasSpaceTop: true,
+        hasSpaceBottom: true,
+        hasSpaceLeft: true,
+        hasSpaceRight: true,
+    })
 
-        this.overflowMenu = React.createRef();
-        this.trigger = React.createRef();
-    }
+    const activeProperty = isActive || isPopupActive;
 
-    componentDidUpdate(prevProps: Props, prevState: State) {
-        this.isComponentMounted = true;
-
-        const {isActive: prevActive} = prevState;
-        const {isActive} = this.state;
-        const {overflowMenu, trigger} = this;
-        const {offsetHorizontal} = this.props;
-
-        // when menu switches between closed and open, focus first focusable element
-        // when the menu switches, check if there is available space and report it
-        if (isActive === true && prevActive === false) {
-            const {current: menu} = overflowMenu;
-            const {current: sourceButton} = trigger;
-
-            const dimensions = menu.getBoundingClientRect();
-
-            const triggerDimensions = sourceButton.getBoundingClientRect();
-
-            const {top} = triggerDimensions;
-
-            const {left, width, height} = dimensions;
-
-            const COLLISION_BUFFER = 48;
-
-            const offsetBuffer = offsetHorizontal || 0;
-
-            const bufferedHeight = COLLISION_BUFFER + height + offsetBuffer;
-
-            const collisions = {
-                top: top - bufferedHeight < 0,
-                bottom: window.innerHeight < top + bufferedHeight,
-            };
-
-            this.setCollisionSpace(collisions);
-        }
-    }
-
-    componentWillUnmount() {
-        this.isComponentMounted = false;
-    }
-
-    setCollisionSpace = (collisions: Collisions) => {
-        this.setState((currentState) => {
-            return {
-                ...currentState,
-                collisions,
-            };
-        });
-    };
-
-    clickOutside = (e: MouseEvent): void => {
-        const {id} = this.props;
-        const {isActive} = this.state;
-
-        const prependedId = prependId(id);
-
-        if (isActive) {
-            domClickOutside(
-                id ? [`#${prependedId}`] : ['.cmds-overflow-menu__inner', '.cmds-overflow-menu'],
-                this.closeWithoutFocus
-            )(e);
-        }
-    };
-
-    closeWithoutFocus = () => {
-        const {onClose = () => {}} = this.props;
-
+    // functions
+    const setPopupInActive = () => {
         onClose();
+        setPopupActive(false);
+    }
 
-        if (this.isComponentMounted) {
-            this.setState(() => {
-                return {
-                    isActive: false,
-                };
-            });
+    const closeWithFocus = () => {
+        setPopupInActive();
+        const triggerButton = triggerRef.current;
+
+        if (triggerButton) {
+            (triggerButton as HTMLButtonElement).focus();
+        }
+    }
+
+    const openMenu = (): void => {
+        onOpen();
+        setPopupActive(true);
+    }
+
+    const toggleMenu = (): void => {
+
+        if (activeProperty) {
+            setPopupActive(false);
+        } else {
+            openMenu();
         }
     };
 
-    closeMenu = (shouldFocusTriggerOnMenuItemSelect: Boolean) => (): void => {
-
-        const {onClose = () => {}} = this.props;
-
+    const closeMenu = (shouldFocus: Boolean) => (): void => {
         onClose();
-
-        if (!shouldFocusTriggerOnMenuItemSelect) {
-            this.closeWithoutFocus();
+        if (!shouldFocus) {
+            setPopupInActive();
             return;
         }
 
-        this.setState(
-            () => {
-                return {
-                    isActive: false,
-                };
-            },
-            () => {
-                const {trigger} = this;
-                const {current: sourceButton} = trigger;
-
-                sourceButton.focus();
-                document.removeEventListener('click', this.clickOutside);
-            }
-        );
+        closeWithFocus();
     };
 
-    // SPACEBAR ON THE LEFT ONE
-    // CLICK ON THE RIGHT ONE
-    // FOCUS IS STILL ON THE LEFT ONE
-    // HITTING DOWN NOW OPENS BOTH
-
-    openMenu = (): void => {
-
-        const {onOpen = () => {}} = this.props;
-
-        onOpen();
-
-        this.setState(
-            () => {
-                return {
-                    isActive: true,
-                };
-            },
-            () => {
-                document.addEventListener('click', this.clickOutside);
-            }
-        );
-    };
-
-    openMenuFocusLast = (event: KeyboardEvent): void => {
+    const openMenuFocusLast = (event: KeyboardEvent): void => {
         event!.preventDefault();
-        document.addEventListener('click', this.clickOutside);
 
-        this.setState(
-            () => {
-                return {
-                    isActive: true,
-                };
-            },
-            () => {
-                const menu = this.overflowMenu.current;
+        setPopupActive(() => {
+            return true;
+        }, () => {
+            const menu = popupRef.current;
 
+            if (menu) {
                 focusLastElement(menu);
             }
-        );
+        });
     };
 
-    openMenuKeys = (event: KeyboardEvent): void => {
+    const openMenuKeys = (event: KeyboardEvent): void => {
         event!.preventDefault();
-        const {onOpen = () => {}} = this.props;
 
         onOpen();
-        document.addEventListener('click', this.clickOutside);
 
-        this.setState(
-            () => {
-                return {
-                    isActive: true,
-                };
-            },
-            () => {
-                const menu = this.overflowMenu.current;
+        setPopupActive(() => {
+            return true;
+        }, () => {
+            const menu = popupRef.current;
 
+            if (menu) {
                 focusFirstElement(menu);
             }
-        );
+        });
     };
 
-    toggleMenu = (): void => {
-        const isActive = this.props.isActive || this.state.isActive;
+    const handleButtonKeyUp = (event: KeyboardEvent) => {
+        event.preventDefault();
+    }
 
-        if (isActive) {
-            this.closeWithoutFocus();
-        } else {
-            this.openMenu();
+    const handleButtonKeyDown = (event: KeyboardEvent) => {
+        if (['Enter', 'ArrowDown', ' ', 'Spacebar'].includes(event.key)) {
+            event.preventDefault();
+            openMenuKeys(event);
         }
-    };
+        if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            openMenuFocusLast(event);
+        }
+    }
 
     /**
      * Moves focus to the next menu item with a label that starts with the typed character if such an menu item exists.
      * Otherwise, focus does not move.
      */
-    seekItem = (event: KeyboardEvent) => {
-        const menu = this.overflowMenu.current;
+    const seekItem = (event: KeyboardEvent) => {
         const {key} = event;
 
-        focusFirstLetterElement(menu, key);
+        const menu = popupRef.current;
+
+        if (menu) {
+            focusFirstLetterElement(menu, key);
+        }
     };
 
     /**
      * Moves focus to the first menu item.
      */
-    toFirstItem = () => {
-        const menu = this.overflowMenu.current;
+    const toFirstItem = () => {
+        const menu = popupRef.current;
 
-        focusFirstElement(menu);
+        if (menu) {
+            focusFirstElement(menu);
+        }
     };
 
-    /**
+     /**
      * 	Moves focus to the last menu item.
      */
-    toLastItem = () => {
-        const menu = this.overflowMenu.current;
+     const toLastItem = () => {
+        const menu = popupRef.current;
 
-        focusLastElement(menu);
+        if (menu) {
+            focusLastElement(menu);
+        }
     };
 
     /**
      * Moves focus to the next menu item.
      * If focus is on the last menu item, moves focus to the first menu item.
      */
-    downMenu = (event?: KeyboardEvent) => {
+    const downMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
-        const menu = this.overflowMenu.current;
+        const menu = popupRef.current;
 
-        focusNextElementInList(menu);
+        if (menu) {
+            focusNextElementInList(menu);
+        }
     };
 
-    preventScroll = (event?: KeyboardEvent) => {
+    const preventScroll = (event?: KeyboardEvent) => {
         event!.preventDefault();
     };
 
     /**
-     * Moves focus to the previous menu item.
-     * If focus is on the first menu item, moves focus to the last menu item.
-     */
-    upMenu = (event?: KeyboardEvent) => {
+    * Moves focus to the previous menu item.
+    * If focus is on the first menu item, moves focus to the last menu item.
+    */
+    const upMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
-        const menu = this.overflowMenu.current;
+        const menu = popupRef.current;
 
-        focusPreviousElementInList(menu);
+        if (menu) {
+            focusPreviousElementInList(menu);
+        }
     };
 
-    onSelect = (event?: KeyboardEvent) => {
+   const onSelect = () => {
         // don't prevent default, but close menu
-        this.setState(() => {
-            return {
-                isActive: false,
-            };
-        });
+        setPopupActive(false);
     };
 
-    static defaultProps = {
-        position: 'bottom-left',
+    // effects
+    useLayoutEffect(() => {
+
+        const popupElement = popupRef.current;
+
+        const triggerElement = triggerRef.current;
+
+        const viewportDirections = getViewportDirections(popupElement, triggerElement);
+
+        if (viewportDirections) {
+            const {vertical, horizontal, hasSpaceBottom, hasSpaceLeft, hasSpaceRight, hasSpaceTop} = viewportDirections;
+
+            setPickerHorizontalDirection(horizontal);
+            setPickerVerticalDirection(vertical);
+
+            setAvailableSpace({hasSpaceBottom, hasSpaceLeft, hasSpaceRight, hasSpaceTop});
+        }
+
+    }, [activeProperty]);
+
+    const prependedId = prependId(id);
+
+    const triggerId = `trigger-${prependedId}`;
+
+    const {hasSpaceLeft, hasSpaceBottom, hasSpaceRight, hasSpaceTop} = availableSpace;
+
+    const classList = classNames({
+        'cmds-overflow-menu': true,
+        [`cmds-overflow-menu--default-position-${position}`]: position,
+        [`cmds-overflow-menu--available-space-top`]: hasSpaceTop,
+        [`cmds-overflow-menu--available-space-bottom`]: hasSpaceBottom,
+        [`cmds-overflow-menu--available-space-right`]: hasSpaceRight,
+        [`cmds-overflow-menu--available-space-left`]: hasSpaceLeft,
+        [`cmds-overflow-menu--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
+        [`cmds-overflow-menu--viewport-${pickerHorizontalDirection}`]: pickerHorizontalDirection,
+        [`qa-${qaOverride}`]: qaOverride,
+        [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,
+    });
+
+    const handlers = {
+          CLOSE: closeMenu(true),
+          DOWN: downMenu,
+          UP: upMenu,
+          FIRST: toFirstItem,
+          LAST: toLastItem,
+          SEEK: seekItem,
+          SPACE: preventScroll,
+          SELECT: onSelect,
+      };
+
+    const buttonProps = {
+        ref: triggerRef,
+        disabled: isDisabled ? true : undefined,
+        'aria-haspopup': true,
+        'aria-controls': prependedId,
+        'aria-expanded': isActive,
+        onKeyUp: handleButtonKeyUp,
+        onKeyDown: handleButtonKeyDown,
+        onClick: toggleMenu,
+        className: classNames(
+            {
+                [`qa-button-${triggerId}`]: true,
+                'is-active': activeProperty,
+            },
+            'cmds-overflow-menu__trigger js-overflow-menu-trigger cmds-button cmds-button--none cmds-button--icon-only'
+        ),
+        id: triggerId,
     };
 
-    render() {
-        const {
-            buttonSlot,
-            isDisabled,
-            children,
-            id,
-            isActive: propActive,
-            menuTitle,
-            minWidth,
-            offsetHorizontal,
-            offsetVertical,
-            position,
-            qaOverride,
-            shouldFocusTriggerOnMenuItemSelect = true,
-        } = this.props;
-        const {collisions} = this.state;
-        const isActive = propActive || this.state.isActive;
-        const prependedId = prependId(id);
+    const overflowMenuStyle = minWidth ? {'--cmds-interface-popup-width': minWidth} : {};
 
-        const triggerId = `trigger-${prependedId}`;
-
-        const classList = classNames({
-            'cmds-overflow-menu': true,
-            [`cmds-overflow-menu--${position}`]: position,
-            [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,
-            [`qa-${qaOverride}`]: qaOverride,
-        });
-
-        const handlers = !propActive
-            ? {
-                  CLOSE: this.closeMenu(true),
-                  DOWN: this.downMenu,
-                  UP: this.upMenu,
-                  FIRST: this.toFirstItem,
-                  LAST: this.toLastItem,
-                  SEEK: this.seekItem,
-                  SPACE: this.preventScroll,
-                  SELECT: this.onSelect,
-              }
-            : {};
-
-        const overflowMenuOffsetStyle = generateOffsetStyles({offsetHorizontal, offsetVertical, position, collisions});
-
-        const buttonProps = {
-            ref: this.trigger,
-            disabled: isDisabled ? true : undefined,
-            'aria-haspopup': true,
-            'aria-controls': prependedId,
-            'aria-expanded': isActive,
-            onKeyUp: (event: React.KeyboardEvent<HTMLButtonElement>) => {
-                event.preventDefault();
-            },
-            onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => {
-                if (['Enter', 'ArrowDown', ' ', 'Spacebar'].includes(event.key)) {
-                    event.preventDefault();
-                    this.openMenuKeys(event as any);
-                }
-                if (event.key === 'ArrowUp') {
-                    event.preventDefault();
-                    this.openMenuFocusLast(event as any);
-                }
-            },
-            onClick: this.toggleMenu,
-            className: classNames(
-                {
-                    [`qa-button-${triggerId}`]: true,
-                    'is-active': isActive,
-                },
-                'cmds-overflow-menu__trigger js-overflow-menu-trigger cmds-button cmds-button--none cmds-button--icon-only'
-            ),
-            id: triggerId,
-        };
-
-        const overflowMenuStyle = minWidth ? {minWidth} : {};
-
-        return (
-            <div className={classList} id={prependedId}>
-                {buttonSlot ? (
-                    <React.Fragment>
-                        {React.cloneElement(buttonSlot, {
-                            ...buttonProps,
-                            type: 'button',
-                            className: classNames(
-                                {
-                                    [`qa-button-${triggerId}`]: true,
-                                    'is-active': isActive,
-                                    'cmds-overflow-menu__trigger': !buttonSlot.props.className,
-                                    [`${buttonSlot.props.className}`]: buttonSlot.props.className,
-                                },
-                                `js-overflow-menu-trigger cmds-button cmds-button--none cmds-button--icon-only`
-                            ),
-                        })}
-                    </React.Fragment>
-                ) : (
-                    <button {...buttonProps} type="button">
-                        <span className="cmds-button__inner">
-                            <span className="cmds-button__svg-title">
-                                Additional actions {menuTitle && `for ${menuTitle}`}
-                            </span>
-                            <span className="cmds-button__text-wrapper">
-                                <OverflowIcon isExactSize={true} size="16" />
-                            </span>
+    return (
+        <div className={classList} id={prependedId} style={overflowMenuStyle as React.CSSProperties}>
+            {buttonSlot ? (
+                <React.Fragment>
+                    {React.cloneElement(buttonSlot, {
+                        ...buttonProps,
+                        type: 'button',
+                        className: classNames(
+                            {
+                                [`qa-button-${triggerId}`]: true,
+                                'is-active': isActive,
+                                'cmds-overflow-menu__trigger': !buttonSlot.props.className,
+                                [`${buttonSlot.props.className}`]: buttonSlot.props.className,
+                            },
+                            `js-overflow-menu-trigger cmds-button cmds-button--none cmds-button--icon-only`
+                        ),
+                    })}
+                </React.Fragment>
+            ) : (
+                <button {...buttonProps} type="button">
+                    <span className="cmds-button__inner">
+                        <span className="cmds-button__svg-title">
+                            Additional actions {menuTitle && `for ${menuTitle}`}
                         </span>
-                    </button>
-                )}
-                {isActive && (
+                        <span className="cmds-button__text-wrapper">
+                            <OverflowIcon isExactSize={true} size="16" />
+                        </span>
+                    </span>
+                </button>
+            )}
+            {activeProperty && (
+                <ReactClickOutside
+                    id={`click-overflow-menu-${id}`} callback={() => {
+                    onClose();
+                    setPopupActive(false);
+                    }}>
                     <GlobalHotKeys
-                        handlers={{CLOSE: this.closeMenu(true), CLOSE_NO_FOCUS: this.closeWithoutFocus}}
+                        handlers={{CLOSE: closeMenu(true), CLOSE_NO_FOCUS: () => {
+                        setPopupActive(false)
+                        }}}
                         keyMap={{CLOSE: ['esc', 'Escape'], CLOSE_NO_FOCUS: ['Tab', 'Shift+Tab']}}>
                         <HotKeys
-                            handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}}
+                            handlers={handlers as {[key: string]: (event?: any) => void}}
                             keyMap={{
                                 CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
                                 DOWN: ['ArrowDown'],
@@ -568,58 +348,28 @@ class OverflowMenu extends PureComponent<Props, State> {
                                 UP: ['ArrowUp'],
                                 LAST: ['End'],
                                 FIRST: ['Home'],
-                                SEEK: [
-                                    'a',
-                                    'b',
-                                    'c',
-                                    'd',
-                                    'e',
-                                    'f',
-                                    'g',
-                                    'h',
-                                    'i',
-                                    'j',
-                                    'k',
-                                    'l',
-                                    'm',
-                                    'n',
-                                    'o',
-                                    'p',
-                                    'q',
-                                    'r',
-                                    's',
-                                    't',
-                                    'u',
-                                    'v',
-                                    'w',
-                                    'x',
-                                    'y',
-                                    'z',
-                                ],
+                                SEEK: SEEK_KEYS,
                             }}>
-                            <div
-                                ref={this.overflowMenu}
-                                className="cmds-overflow-menu__inner"
-                                style={{
-                                    ...overflowMenuOffsetStyle,
-                                    ...getMenuCollisionStyles(collisions),
-                                }}>
-                                <ul aria-labelledby={prependedId} className="cmds-overflow-menu__box" role="menu" style={overflowMenuStyle}>
+                            <OverflowMenuPopup ref={popupRef}>
+                                <ul aria-labelledby={prependedId} role="menu">
                                     {React.Children.toArray(children).map((overflowItem: any, index: number) => {
                                         return (
-                                            <li key={`${id}-${index}`} className={classNames({'cmds-overflow-menu__item': true})} role="none">{React.cloneElement(overflowItem, {
-                                            onClose: this.closeMenu(shouldFocusTriggerOnMenuItemSelect),
-                                            parentId: prependId(id),
-                                        })}</li>);
+                                            <li key={`${id}-${index}`} className={classNames({'cmds-overflow-menu__item': true})} role="none">
+                                                {React.cloneElement(overflowItem, {
+                                                    onClose: closeMenu(shouldFocusTriggerOnMenuItemSelect),
+                                                    parentId: prependId(id),
+                                                })}
+                                            </li>);
                                     })}
                                 </ul>
-                            </div>
+                            </OverflowMenuPopup>
                         </HotKeys>
                     </GlobalHotKeys>
-                )}
-            </div>
-        );
-    }
+                </ReactClickOutside>
+            )}
+        </div>
+    );
+
 }
 
 export {OverflowMenu};

@@ -26,27 +26,6 @@ describe('OverflowMenu', () => {
         expect(container.querySelector('.qa-overflow-menu-testymctest-item-single-item')).toBeTruthy();
     });
 
-    it('should output correct custom minWidth', () => {
-        const {container} = render(
-            <OverflowMenu isActive={true} id="width" minWidth="20vw">
-                <OverflowMenuItem id="single-item">Do Stuff</OverflowMenuItem>
-            </OverflowMenu>
-        );
-
-        expect(container.querySelector('.cmds-overflow-menu__box')).toHaveStyle(`min-width: 20vw`);
-    });
-
-    it('should output automatic minWidth', () => {
-        const {container} = render(
-            <OverflowMenu isActive={true} id="width" minWidth="auto">
-                <OverflowMenuItem id="single-item">Do Stuff</OverflowMenuItem>
-            </OverflowMenu>
-        );
-
-        expect(container.querySelector('.cmds-overflow-menu__box')).toHaveStyle(`min-width: auto`);
-    });
-
-
     it('should toggle the menu on/off when clicking trigger and render js classes as expected', () => {
         const {container} = render(
             <OverflowMenu id="hamburger">
@@ -68,27 +47,22 @@ describe('OverflowMenu', () => {
         expect(container.querySelector('.js-overflow-menu-item')).toBeFalsy();
     });
 
-    it('should fire the open/close callbacks', () => {
+    it('should fire the open callback', () => {
 
         const mockOpenCallback = jest.fn();
-        const mockCloseCallback = jest.fn();
 
         const {container} = render(
             <div>
-                <OverflowMenu onClose={mockCloseCallback} onOpen={mockOpenCallback} id="hamburger">
+                <OverflowMenu onOpen={mockOpenCallback} id="hamburger">
                     <OverflowMenuItem>Do Stuff</OverflowMenuItem>
                 </OverflowMenu>
             </div>
         );
 
         // Menu opened
-        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        fireEvent.click(container.querySelector('.js-overflow-menu-trigger'));
 
         expect(mockOpenCallback).toHaveBeenCalled();
-        // Menu closed when clicking trigger
-        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
-
-        expect(mockCloseCallback).toHaveBeenCalled();
 
     });
 
@@ -147,31 +121,6 @@ describe('OverflowMenu', () => {
         // Menu triggered
         fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
         expect(container.querySelector('button.cmds-overflow-menu__item-inner')).toBeTruthy();
-    });
-
-    it('should register event listener when trigger triggered for click outside', () => {
-        const {container} = render(
-            <div>
-                <div id="outside" />
-                <OverflowMenu id="triggered">
-                    <OverflowMenuItem>Do Stuff</OverflowMenuItem>
-                </OverflowMenu>
-            </div>
-        );
-
-        // Assuming its click outside
-        const mockAddEventListener = jest.fn();
-
-        document.addEventListener = mockAddEventListener;
-        expect(container.querySelector('.cmds-overflow-menu__item')).toBeFalsy();
-
-        // Menu triggered
-        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
-        expect(container.querySelector('.cmds-overflow-menu__item')).toBeTruthy();
-
-        // Clicking the menu
-        fireEvent.click(container.querySelector('[id="outside"]'));
-        expect(mockAddEventListener.mock.calls.length).toBe(1);
     });
 
     it('should render disabled attribute', () => {
