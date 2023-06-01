@@ -1,0 +1,99 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+.cmds-overflow-menu {
+    display: inline-block;
+    position: relative;
+}
+
+.cmds-overflow-menu__trigger {
+    border: 1px solid transparent;
+    border-radius: rem($cmds-overflow-menu-border-radius);
+    color: $cmds-overflow-menu-trigger-color;
+    padding: $cmds-overflow-menu-icon-padding;
+
+    &.is-active,
+    &.is-active:hover,
+    &.is-active:focus {
+        background-color: $cmds-overflow-menu-active-background-color;
+        border-color: transparent;
+    }
+}
+
+.cmds-overflow-menu__trigger:hover,
+.cmds-overflow-menu__trigger:focus {
+    border-color: $cmds-overflow-menu-trigger-hover-focus-border-color;
+    outline: 0;
+}
+
+.cmds-overflow-menu__trigger:focus {
+    box-shadow: inset 0 0 0 0 rgb(0 0 0 / 0%), 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+    transition: background-color 0.1s $cmds-g-transition-ease-in,
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+}
+
+.cmds-overflow-menu__inner {
+    padding-top: rem($cmds-g-space-tiny);
+    position: absolute;
+    z-index: $cmds-overflow-menu-inner-zindex-layer;
+}
+
+.cmds-overflow-menu__box {
+    animation: $cmds-g-animation-slight-fade;
+    background-color: $cmds-overflow-menu-box-background-color;
+    border: 1px solid $cmds-overflow-menu-box-border-color;
+    border-radius: rem($cmds-overflow-menu-box-border-radius);
+    box-shadow: $cmds-overflow-menu-box-shadow;
+    color: $cmds-overflow-menu-box-text-color;
+    font-size: rem($cmds-overflow-menu-box-font-size);
+    min-width: rem($cmds-overflow-menu-box-min-width);
+    padding: rem($cmds-overflow-menu-box-vertical-spacing) 0;
+}
+
+/**
+ * Position of the Overflow menu.
+ */
+
+// .cmds-overflow-menu--bottom-center .cmds-overflow-menu__inner {
+//     left: 50%;
+//     transform: translateX(-50%);
+// }
+
+// .cmds-overflow-menu--top-center .cmds-overflow-menu__inner {
+//     left: 50%;
+//     transform: translateX(-50%);
+// }
+
+// .cmds-overflow-menu--bottom-right .cmds-overflow-menu__inner,
+// .cmds-overflow-menu--top-right .cmds-overflow-menu__inner {
+//     left: 0;
+//     right: auto;
+// }
+
+// .cmds-overflow-menu--top-left .cmds-overflow-menu__inner,
+// .cmds-overflow-menu--bottom-left .cmds-overflow-menu__inner {
+//     left: auto;
+//     right: 0;
+// }
+
+// .cmds-overflow-menu--right-middle .cmds-overflow-menu__inner {
+//     left: 100%;
+//     margin-left: rem($cmds-g-space-tiny);
+//     top: 50%;
+//     transform: translateY(-50%);
+// }
+
+// .cmds-overflow-menu--left-middle .cmds-overflow-menu__inner {
+//     margin-right: rem($cmds-g-space-tiny);
+//     right: 100%;
+//     top: 50%;
+//     transform: translateY(-50%);
+// }
+
+// .cmds-overflow-menu[class*='bottom-'] .cmds-overflow-menu__inner {
+//     top: 100%;
+// }
+
+// .cmds-overflow-menu[class*='top-'] .cmds-overflow-menu__inner {
+//     bottom: calc(100% + rem($cmds-g-space-tiny));
+// }

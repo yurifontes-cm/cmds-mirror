@@ -9,11 +9,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const showMenu = (
         <OverflowMenuNew
             onOpen={() => {
-console.log('i opened')
-}}
+                console.log('i opened')
+            }}
             onClose={() => {
-console.log('i closed')
-}}
+                console.log('i closed')
+            }}
             id="example-overflow-menu"
             {...{
                 isActive: exampleState.isActive,
@@ -21,7 +21,7 @@ console.log('i closed')
                 minWidth: exampleState.minWidth !== 'default' ? exampleState.minWidth : undefined,
                 offsetHorizontal: exampleState.offsetHorizontal,
                 offsetVertical: exampleState.offsetVertical,
-            }} buttonSlot={exampleState.hasCustomTrigger ? <button><SearchIcon /></button> : undefined}>
+            }} buttonSlot={exampleState.hasCustomTrigger ? <button><span style={{display: 'flex', gap: '8px'}}>Search <SearchIcon size="16" /></span></button> : undefined}>
             {exampleState.isLinkNewWindow ? (
                 <React.Fragment>
                     <OverflowMenuItem
@@ -32,7 +32,6 @@ console.log('i closed')
                         Campaign Monitor
                     </OverflowMenuItem>
                     <OverflowMenuItem
-                        hasDestructiveAction={exampleState.hasDestructiveAction}
                         id="example-item-2"
                         href="https://cmds.campmon.com/"
                         isLinkNewWindow={true}>
@@ -52,7 +51,6 @@ console.log('i closed')
                         Rename
                     </OverflowMenuItem>
                     <OverflowMenuItem
-                        hasDestructiveAction={exampleState.hasDestructiveAction}
                         id="example-item-3"
                         isDestructiveAction={true}
                         onClick={() => console.log('Delete!')}>

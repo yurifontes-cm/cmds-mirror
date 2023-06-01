@@ -1,11 +1,12 @@
-import React, {useRef, useState, useEffect, useLayoutEffect} from 'react';
+import React, {useRef, useState, useEffect, useLayoutEffect, KeyboardEvent} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {OverflowMenuItem, OverflowMenuItemProps} from './OverflowMenuItem';
 import {OverflowIcon} from '@cmds/icon';
 import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
 import {useStateWithCallback} from './useStateWithCallback';
-import {generateOffsetStyles, getMenuCollisionStyles, SEEK_KEYS, getViewportData, getViewportDirection, getVerticalDirection, getHorizontalDirection} from './overflowUtils';
+import {getMenuCollisionStyles, SEEK_KEYS, getViewportData, getVerticalDirection, getHorizontalDirection} from './overflowUtils';
 import classNames from 'classnames';
+import './OverflowMenuNew.scss';
 
 import {
     focusFirstElement,
@@ -32,8 +33,6 @@ export interface OverflowMenuProps {
     id: string;
     isActive?: boolean;
     menuTitle?: string;
-    offsetHorizontal?: number;
-    offsetVertical?: number;
     onOpen?: () => void;
     onClose?: () => void;
     position: Position;
@@ -54,8 +53,6 @@ const OverflowMenuNew = ({
     isDisabled,
     menuTitle,
     minWidth,
-    offsetHorizontal,
-    offsetVertical,
     onOpen = () => {},
     onClose = () => {},
     position = 'bottom-left',
@@ -148,6 +145,21 @@ const OverflowMenuNew = ({
         });
     };
 
+    const handleButtonKeyUp = (event: KeyboardEvent) => {
+        event.preventDefault();
+    }
+
+    const handleButtonKeyDown = (event: KeyboardEvent) => {
+        if (['Enter', 'ArrowDown', ' ', 'Spacebar'].includes(event.key)) {
+            event.preventDefault();
+            openMenuKeys(event);
+        }
+        if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            openMenuFocusLast(event);
+        }
+    }
+
     /**
      * Moves focus to the next menu item with a label that starts with the typed character if such an menu item exists.
      * Otherwise, focus does not move.
@@ -201,11 +213,11 @@ const OverflowMenuNew = ({
         event!.preventDefault();
     };
 
-     /**
-     * Moves focus to the previous menu item.
-     * If focus is on the first menu item, moves focus to the last menu item.
-     */
-     const upMenu = (event?: KeyboardEvent) => {
+    /**
+    * Moves focus to the previous menu item.
+    * If focus is on the first menu item, moves focus to the last menu item.
+    */
+    const upMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
         const menu = popupRef.current;
 
@@ -214,7 +226,7 @@ const OverflowMenuNew = ({
         }
     };
 
-   const onSelect = (event?: KeyboardEvent) => {
+   const onSelect = () => {
         // don't prevent default, but close menu
         setPopupActive(false);
     };
@@ -249,8 +261,6 @@ const OverflowMenuNew = ({
 
         const viewportDirections = getViewportDirections();
 
-        console.log('active property changed');
-
         if (viewportDirections) {
             const {vertical, horizontal} = viewportDirections;
 
@@ -284,27 +294,14 @@ const OverflowMenuNew = ({
           SELECT: onSelect,
       };
 
-    const overflowMenuOffsetStyle = generateOffsetStyles({offsetHorizontal, offsetVertical, position, collisions});
-
     const buttonProps = {
         ref: triggerRef,
         disabled: isDisabled ? true : undefined,
         'aria-haspopup': true,
         'aria-controls': prependedId,
         'aria-expanded': isActive,
-        onKeyUp: (event: React.KeyboardEvent<HTMLButtonElement>) => {
-            event.preventDefault();
-        },
-        onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => {
-            if (['Enter', 'ArrowDown', ' ', 'Spacebar'].includes(event.key)) {
-                event.preventDefault();
-                openMenuKeys(event as any);
-            }
-            if (event.key === 'ArrowUp') {
-                event.preventDefault();
-                openMenuFocusLast(event as any);
-            }
-        },
+        onKeyUp: handleButtonKeyUp,
+        onKeyDown: handleButtonKeyDown,
         onClick: toggleMenu,
         className: classNames(
             {
@@ -359,7 +356,7 @@ const OverflowMenuNew = ({
                         }}}
                         keyMap={{CLOSE: ['esc', 'Escape'], CLOSE_NO_FOCUS: ['Tab', 'Shift+Tab']}}>
                         <HotKeys
-                            handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}}
+                            handlers={handlers as {[key: string]: (event?: any) => void}}
                             keyMap={{
                                 CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
                                 DOWN: ['ArrowDown'],
@@ -374,7 +371,6 @@ const OverflowMenuNew = ({
                                 ref={popupRef}
                                 className="cmds-overflow-menu__inner"
                                 style={{
-                                    ...overflowMenuOffsetStyle,
                                     ...getMenuCollisionStyles(collisions),
                                 }}>
                                 <ul aria-labelledby={prependedId} className="cmds-overflow-menu__box" role="menu" style={overflowMenuStyle}>
