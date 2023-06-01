@@ -102,6 +102,10 @@ const customProps = [
         description: 'Access to change the weight of the focus ring for IconButton',
     },
     {
+        name: '--cmds-interface-icon-button-none-padding',
+        description: 'Access to change the padding for IconButton appearance none',
+    },
+    {
         name: '--cmds-interface-icon-button-none-icon-color',
         description: 'Access to change the color of the icon for IconButton appearance none',
     },

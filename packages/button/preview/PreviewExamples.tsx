@@ -426,7 +426,8 @@ const interactiveExample = ({controlState}) => {
     ) : (
         <div
             className={classNames({
-                'c-branded': controlState.hasCustomProps,
+                'c-branded': controlState.hasCustomProps && controlState.viewCategory === 'button',
+                'c-custom-icon-button': controlState.hasCustomProps && controlState.viewCategory === 'iconButton',
                 'c-responsive': controlState.isResponsive,
             })}>
             {showButton[controlState.viewCategory]}

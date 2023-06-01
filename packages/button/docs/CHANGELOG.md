@@ -1,3 +1,6 @@
+#### 22.1.0 (1 Jun 2023)
+* Add: New custom property to IconButton to adjust padding in `none` appearance.
+
 #### 22.0.1 (20 Jan 2023)
 * Remove: `aria-live="polite"` as it is not required for a button UI, and gave screen reader users a poor experience.
 
