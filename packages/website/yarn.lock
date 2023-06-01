@@ -1573,12 +1573,13 @@
     prop-types "^15.7.2"
     react-focus-lock "1.17.0"
 
-"@cmds/overflow-menu@^9.2.1":
-  version "9.2.1"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-9.2.1.tgz#7714a73e8c6e3ab2038088da06d280f5c8ef2412"
-  integrity sha512-/TVNE90sSO/B0yV/ZoEKcrd80LMyxiAt7w3DiotL9ymAK2HD5hw/gYUXvGgtOHVC5t5Z64EF4e/QP+M8PBiPiw==
+"@cmds/overflow-menu@^9.2.2-0":
+  version "9.2.2-0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-9.2.2-0.tgz#f28edf19f1de61be725f0734abea8318579d0c1b"
+  integrity sha512-YpQKkr1OYC64PP75N4Fdb7dl1PhIDq0vuorBQy0aTL6mvKUKQ+MjyOSvO23jrmIlsMApAUcZFH8sstmYr8vuWg==
   dependencies:
     "@cm-utils/dom-click-outside" "^2.2.0"
+    "@cm-utils/react-click-outside" "^3.0.2"
     es7-object-polyfill "^1.0.1"
     react-hotkeys "^2.0.0"
 

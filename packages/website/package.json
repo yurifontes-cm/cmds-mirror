@@ -61,7 +61,7 @@
     "@cmds/lozenge": "^4.0.0",
     "@cmds/meter": "^0.3.6",
     "@cmds/modal": "^16.2.1",
-    "@cmds/overflow-menu": "^9.2.1",
+    "@cmds/overflow-menu": "^9.2.2-0",
     "@cmds/progress": "^6.0.0",
     "@cmds/radio": "^7.0.0",
     "@cmds/select": "^15.0.1",

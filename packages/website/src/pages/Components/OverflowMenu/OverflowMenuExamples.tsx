@@ -21,32 +21,12 @@ const controls = [
         type: 'select',
         values: [
             {
-                name: 'Bottom center',
-                id: 'bottom-center',
+                name: 'Left (default)',
+                id: 'left',
             },
             {
-                name: 'Bottom left (default)',
-                id: 'bottom-left',
-            },
-            {
-                name: 'Bottom right',
-                id: 'bottom-right',
-            },
-            {
-                name: 'Middle left',
-                id: 'right-middle',
-            },
-            {
-                name: 'Middle right',
-                id: 'left-middle',
-            },
-            {
-                name: 'Top center',
-                id: 'top-center',
-            },
-            {
-                name: 'Top right',
-                id: 'top-right',
+                name: 'Right',
+                id: 'right',
             },
         ],
     },
@@ -377,7 +357,7 @@ const OverflowMenuExamples = () => {
                                 buttonSlot={
                                     exampleState.hasCustomTrigger ? (
                                         <button>
-                                            <SearchIcon />
+                                            <SearchIcon size="16" isExactSize={true} />
                                         </button>
                                     ) : (
                                         undefined

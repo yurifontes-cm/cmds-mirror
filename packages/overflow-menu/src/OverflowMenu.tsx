@@ -295,7 +295,7 @@ const OverflowMenu= ({
         id: triggerId,
     };
 
-    const overflowMenuStyle = minWidth ? {'--cmds-interface-popup-width': minWidth} : {};
+    const overflowMenuStyle = minWidth ? {'--cmds-interface-overflow-menu-popup-width': minWidth} : {};
 
     return (
         <div className={classList} id={prependedId} style={overflowMenuStyle as React.CSSProperties}>
