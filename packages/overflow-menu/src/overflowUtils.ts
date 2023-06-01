@@ -1,44 +1,4 @@
 
-import {Position} from './OverflowMenuNew';
-
-interface OffsetStyle {
-    offsetHorizontal?: number;
-    offsetVertical?: number;
-    position: Position;
-    collisions?: Collisions;
-}
-
-interface Collisions {
-    bottom: boolean;
-    top: boolean;
-}
-
-interface DirectionDictionary {
-    [key: string]: object;
-}
-
-// we may want  to export this from something like css internal
-enum SpazingSizes {
-    Auto = 'auto',
-    None = '0px',
-    Tiny = '8px',
-    Small = '16px',
-    Base = '24px',
-    Large = '48px',
-    XLarge = '64px',
-    XXLarge = '96px',
-}
-
-export const getMenuCollisionStyles = (collisions: Collisions) => {
-    const {bottom, top} = collisions;
-
-    return bottom
-        ? {
-              bottom: SpazingSizes.Large,
-              top: SpazingSizes.Auto,
-          }
-        : {};
-};
 
 export const SEEK_KEYS = [
     'a',
@@ -68,7 +28,6 @@ export const SEEK_KEYS = [
     'y',
     'z',
 ];
-
 
 export const getViewportData = (popupElement: HTMLElement, triggerElement: HTMLElement, buffers = {top: 24, bottom: 48, left: 0, right: 0}) => {
 
@@ -191,4 +150,24 @@ export const getHorizontalDirection = ({hasSpaceLeft, hasSpaceRight}: {hasSpaceL
 
     // open from left
     return 'left';
+}
+
+export const getViewportDirections = (popupElement: HTMLElement | null, triggerElement: HTMLElement | null) => {
+
+    if (!popupElement || !triggerElement) {
+        return undefined;
+    }
+
+    const viewportData = getViewportData(popupElement, triggerElement);
+
+    const {hasSpaceLeft, hasSpaceRight, hasSpaceBottom, hasSpaceTop} = viewportData;
+
+    const vertical = getVerticalDirection({hasSpaceTop, hasSpaceBottom});
+
+    const horizontal = getHorizontalDirection({hasSpaceLeft, hasSpaceRight});
+
+    return {
+        vertical,
+        horizontal,
+    };
 }

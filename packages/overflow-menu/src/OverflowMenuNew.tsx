@@ -4,7 +4,7 @@ import {OverflowMenuItem, OverflowMenuItemProps} from './OverflowMenuItem';
 import {OverflowIcon} from '@cmds/icon';
 import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
 import {useStateWithCallback} from './useStateWithCallback';
-import {getMenuCollisionStyles, SEEK_KEYS, getViewportData, getVerticalDirection, getHorizontalDirection} from './overflowUtils';
+import {SEEK_KEYS, getViewportDirections} from './overflowUtils';
 import classNames from 'classnames';
 import './OverflowMenuNew.scss';
 
@@ -69,18 +69,12 @@ const OverflowMenuNew = ({
     const [pickerVerticalDirection, setPickerVerticalDirection] = useState('bottom');
     const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
 
-    const [collisions, setCollisions] = useState({
-        bottom: false,
-        top: false,
-    });
+    const activeProperty = isActive || isPopupActive;
 
     // functions
-
     const setPopupInActive = () => {
         setPopupActive(false);
     }
-
-    const activeProperty = isActive || isPopupActive;
 
     const closeWithFocus = () => {
         setPopupInActive();
@@ -233,33 +227,13 @@ const OverflowMenuNew = ({
 
     // effects
 
-    const getViewportDirections = () => {
+    useLayoutEffect(() => {
 
         const popupElement = popupRef.current;
 
         const triggerElement = triggerRef.current;
 
-        if (!popupElement || !triggerElement) {
-            return undefined;
-        }
-
-        const viewportData = getViewportData(popupElement, triggerElement);
-
-        const {hasSpaceLeft, hasSpaceRight, hasSpaceBottom, hasSpaceTop} = viewportData;
-
-        const vertical = getVerticalDirection({hasSpaceTop, hasSpaceBottom});
-
-        const horizontal = getHorizontalDirection({hasSpaceLeft, hasSpaceRight});
-
-        return {
-            vertical,
-            horizontal,
-        };
-    }
-
-    useLayoutEffect(() => {
-
-        const viewportDirections = getViewportDirections();
+        const viewportDirections = getViewportDirections(popupElement, triggerElement);
 
         if (viewportDirections) {
             const {vertical, horizontal} = viewportDirections;
@@ -369,10 +343,7 @@ const OverflowMenuNew = ({
                             }}>
                             <div
                                 ref={popupRef}
-                                className="cmds-overflow-menu__inner"
-                                style={{
-                                    ...getMenuCollisionStyles(collisions),
-                                }}>
+                                className="cmds-overflow-menu__inner">
                                 <ul aria-labelledby={prependedId} className="cmds-overflow-menu__box" role="menu" style={overflowMenuStyle}>
                                     {React.Children.toArray(children).map((overflowItem: any, index: number) => {
                                         return (
