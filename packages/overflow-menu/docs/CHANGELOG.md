@@ -3,6 +3,7 @@
 * Add: viewport detection to left and right.
 * Change: position to only have 'left' and 'right.'
 * Change: rebuild as functional component.
+* Remove: `shouldFocusTriggerOnMenuItemSelect` as this case was only ever hit in one scenario where it wasn't useful.
 
 #### 9.2.1 (20 April 2023)
 * Fix: Update Icon package to fix icon shrinking when there is not enough available space.
