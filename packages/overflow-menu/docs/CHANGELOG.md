@@ -1,3 +1,9 @@
+#### 10.0.0 (1 Jun 2023)
+* Remove: horizontal and vertical offset.
+* Add: viewport detection to left and right.
+* Change: position to only have 'left' and 'right.'
+* Change: rebuild as functional component.
+
 #### 9.2.1 (20 April 2023)
 * Fix: Update Icon package to fix icon shrinking when there is not enough available space.
 

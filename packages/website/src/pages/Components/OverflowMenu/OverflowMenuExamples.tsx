@@ -1,13 +1,11 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
-import {Button} from '@cmds/button';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
-import {CloseIcon, DownloadIcon, StarIcon, SearchIcon} from '@cmds/icon';
+import {SearchIcon} from '@cmds/icon';
 import {TooltipPopover} from '@cmds/tooltip';
 import './OverflowMenuPreview.scss';
 
@@ -21,32 +19,12 @@ const controls = [
         type: 'select',
         values: [
             {
-                name: 'Bottom center',
-                id: 'bottom-center',
+                name: 'Left (default)',
+                id: 'left',
             },
             {
-                name: 'Bottom left (default)',
-                id: 'bottom-left',
-            },
-            {
-                name: 'Bottom right',
-                id: 'bottom-right',
-            },
-            {
-                name: 'Middle left',
-                id: 'right-middle',
-            },
-            {
-                name: 'Middle right',
-                id: 'left-middle',
-            },
-            {
-                name: 'Top center',
-                id: 'top-center',
-            },
-            {
-                name: 'Top right',
-                id: 'top-right',
+                name: 'Right',
+                id: 'right',
             },
         ],
     },
@@ -147,7 +125,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const OverflowMenuExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        position: 'bottom-left',
+        position: 'left',
         isActive: false,
         hasCustomTrigger: false,
         minWidth: 'default',
@@ -377,7 +355,7 @@ const OverflowMenuExamples = () => {
                                 buttonSlot={
                                     exampleState.hasCustomTrigger ? (
                                         <button>
-                                            <SearchIcon />
+                                            <SearchIcon size="16" isExactSize={true} />
                                         </button>
                                     ) : (
                                         undefined

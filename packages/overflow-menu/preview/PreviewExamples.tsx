@@ -2,20 +2,116 @@ import React, {Component, useState} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '../src';
 import {SearchIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
+import classNames from 'classnames';
+
+const Items = (exampleState) => {
+    return (
+        <React.Fragment>
+            <OverflowMenuItem id="example-item-1" onClick={() => console.log('Duplicate')}>
+                Duplicate
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-2"
+                hasDivider={exampleState.hasDivider}
+                onClick={() => console.log('Rename')}
+                isDisabled={exampleState.hasDisabledAction}>
+                Rename
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-3"
+                isDestructiveAction={true}
+                onClick={() => console.log('Delete!')}>
+                Delete
+            </OverflowMenuItem>
+        </React.Fragment>
+    )
+}
+
+const BigItems = (exampleState) => {
+    return (
+        <React.Fragment>
+            <OverflowMenuItem id="example-item-1" onClick={() => console.log('Duplicate')}>
+                Duplicate
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-2"
+                hasDivider={exampleState.hasDivider}
+                onClick={() => console.log('Rename')}
+                isDisabled={exampleState.hasDisabledAction}>
+                Rename
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-3"
+                isDestructiveAction={true}
+                onClick={() => console.log('Delete!')}>
+                Delete
+            </OverflowMenuItem>
+            <OverflowMenuItem id="example-item-4" onClick={() => console.log('Duplicate')}>
+                Duplicate
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-5"
+                hasDivider={exampleState.hasDivider}
+                onClick={() => console.log('Rename')}
+                isDisabled={exampleState.hasDisabledAction}>
+                Rename
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-6"
+                isDestructiveAction={true}
+                onClick={() => console.log('Delete!')}>
+                Delete
+            </OverflowMenuItem>
+            <OverflowMenuItem id="example-item-7" onClick={() => console.log('Duplicate')}>
+                Duplicate
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-8"
+                hasDivider={exampleState.hasDivider}
+                onClick={() => console.log('Rename')}
+                isDisabled={exampleState.hasDisabledAction}>
+                Rename
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-9"
+                isDestructiveAction={true}
+                onClick={() => console.log('Delete!')}>
+                Delete
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-10"
+                hasDivider={exampleState.hasDivider}
+                onClick={() => console.log('Rename')}
+                isDisabled={exampleState.hasDisabledAction}>
+                Rename
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-11"
+                hasDivider={exampleState.hasDivider}
+                onClick={() => console.log('Rename')}
+                isDisabled={exampleState.hasDisabledAction}>
+                Rename
+            </OverflowMenuItem>
+        </React.Fragment>
+    )
+}
+
 
 const InteractiveExample = ({controlState: exampleState}) => {
     const showMenu = (
         <OverflowMenu
-            onOpen={() => {console.log('i opened')}}
-            onClose={() => {console.log('i closed')}}
+            onOpen={() => {
+                console.log('i opened')
+            }}
+            onClose={() => {
+                console.log('i closed')
+            }}
             id="example-overflow-menu"
             {...{
                 isActive: exampleState.isActive,
                 position: exampleState.position,
                 minWidth: exampleState.minWidth !== 'default' ? exampleState.minWidth : undefined,
-                offsetHorizontal: exampleState.offsetHorizontal,
-                offsetVertical: exampleState.offsetVertical,
-            }} buttonSlot={exampleState.hasCustomTrigger ? <button><SearchIcon /></button> : undefined}>
+            }} buttonSlot={exampleState.hasCustomTrigger ? <button><span style={{display: 'flex', gap: '8px'}}>Search <SearchIcon isExactSize={true} size="16" /></span></button> : undefined}>
             {exampleState.isLinkNewWindow ? (
                 <React.Fragment>
                     <OverflowMenuItem
@@ -26,7 +122,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         Campaign Monitor
                     </OverflowMenuItem>
                     <OverflowMenuItem
-                        hasDestructiveAction={exampleState.hasDestructiveAction}
                         id="example-item-2"
                         href="https://cmds.campmon.com/"
                         isLinkNewWindow={true}>
@@ -35,34 +130,24 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 </React.Fragment>
             ) : (
                 <React.Fragment>
-                    <OverflowMenuItem id="example-item-1" onClick={() => console.log('Duplicate')}>
-                        Duplicate
-                    </OverflowMenuItem>
-                    <OverflowMenuItem
-                        id="example-item-2"
-                        hasDivider={exampleState.hasDivider}
-                        onClick={() => console.log('Rename')}
-                        isDisabled={exampleState.hasDisabledAction}>
-                        Rename
-                    </OverflowMenuItem>
-                    <OverflowMenuItem
-                        hasDestructiveAction={exampleState.hasDestructiveAction}
-                        id="example-item-3"
-                        isDestructiveAction={true}
-                        onClick={() => console.log('Delete!')}>
-                        Delete
-                    </OverflowMenuItem>
+                    {exampleState.hasBigList ? <BigItems exampleState={exampleState} /> : <Items exampleState={exampleState} />}
                 </React.Fragment>
             )}
         </OverflowMenu>
     );
 
     return (
-        <div style={{display: 'flex', justifyContent: 'center', backgroundColor: 'pink'}}>
-            {exampleState.hasContainingElementWidth ?
-                <div style={{width: '25px'}}>
+       <div
+           className={classNames({
+            [`viewport-vertical`]: exampleState[`viewport-vertical`],
+            [`viewport-horizontal`]: exampleState[`viewport-horizontal`],
+        })}>
+        <div style={{backgroundColor: 'pink'}}>
+            {exampleState.hasContainingElementWidth
+                ? <div style={{width: '25px'}}>
                     {showMenu}
                 </div> : showMenu}
+        </div>
         </div>
     )
 }
@@ -71,35 +156,15 @@ const controls = [
     {
         name: 'Menu position',
         id: 'position',
-        type: 'union',
+        type: 'select',
         values: [
             {
-                name: 'Bottom center',
-                id: 'bottom-center',
+                name: 'Left (default)',
+                id: 'left',
             },
             {
-                name: 'Bottom left (default)',
-                id: 'bottom-left',
-            },
-            {
-                name: 'Bottom right',
-                id: 'bottom-right',
-            },
-            {
-                name: 'Middle left',
-                id: 'right-middle',
-            },
-            {
-                name: 'Middle right',
-                id: 'left-middle',
-            },
-            {
-                name: 'Top center',
-                id: 'top-center',
-            },
-            {
-                name: 'Top right',
-                id: 'top-right',
+                name: 'Right',
+                id: 'right',
             },
         ],
     },
@@ -125,16 +190,6 @@ const controls = [
                 id: 'auto',
             },
         ],
-    },
-    {
-        name: 'Offset horizontal',
-        id: 'offsetHorizontal',
-        type: 'input',
-    },
-    {
-        name: 'Offset vertical',
-        id: 'offsetVertical',
-        type: 'input',
     },
     {
         name: 'Attributes',
@@ -167,6 +222,10 @@ const controls = [
                 name: 'Destructive action',
                 id: 'hasDestructiveAction',
             },
+            {
+                name: 'Big list',
+                id: 'hasBigList',
+            },
         ],
     },
     {
@@ -182,8 +241,16 @@ const controls = [
                 name: 'Wrapper squash test',
                 id: 'hasContainingElementWidth',
             },
-        ]
-    }
+            {
+                name: 'Viewport vertical',
+                id: 'viewport-vertical',
+            },
+            {
+                name: 'Viewport horizontal',
+                id: 'viewport-horizontal',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -195,7 +262,9 @@ const controlSetup = {
         minWidth: 'default',
         offsetHorizontal: 0,
         offsetVertical: 0,
-    }
+        'viewport-vertical': false,
+        'viewport-horizontal': false,
+    },
 }
 
 const examples = [
