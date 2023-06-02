@@ -105,6 +105,12 @@ const FileInput = forwardRef<HTMLInputElement, FileInputProps & React.HTMLProps<
     ...props
 }: FileInputProps & React.HTMLProps<HTMLInputElement>, ref) => {
 
+    const showDescription = (
+        <span>
+            <span className="cmds-g-visuallyhidden">Browse your device for files.</span>{' '}{description}
+        </span>
+    );
+
     return (
         <div
             className={classNames({
@@ -141,7 +147,7 @@ const FileInput = forwardRef<HTMLInputElement, FileInputProps & React.HTMLProps<
             {Boolean(description || isInvalid) && (
                 <FormHint
                     block={true}
-                    description={description}
+                    description={showDescription}
                     errorMessage={errorMessage}
                     id={id}
                     isInvalid={isInvalid}

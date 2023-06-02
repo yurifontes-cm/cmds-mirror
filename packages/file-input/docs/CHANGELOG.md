@@ -1,3 +1,6 @@
+#### 2.0.2 (1 Jun 2023)
+* Fix: Add explicit screen reader helper text in description.
+
 #### 2.0.1 (28 Feb 2023)
 * Fix: Colour of outer focus ring.
 
