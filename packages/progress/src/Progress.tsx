@@ -36,18 +36,13 @@ interface Props {
     /** Adds the value of the current increment. */
     stepNow?: number;
     /** Allows setting theme for trackColor, backgroundColor, stroke width, and border-radius. */
-    theme?: ProgressTheme;
+    theme?: Partial<ProgressTheme>;
+    /** Specifies the type of usage of the component. */
+    type?: 'loading' | 'steps';
     /** Custom qa hook */
     qaOverride?: string;
 }
 
-/**
- * ## Accessibility
- *
- * The progress bar will contain ARIA attributes to indicate the application is making progress toward completing the requested action.
- *
- * If the text is provided, the screenreader will announce the updates of the text.
- */
 const Progress = ({
     actionSlot,
     appearance = 'line',
@@ -62,11 +57,11 @@ const Progress = ({
     speed = 'base',
     stepMax = 100,
     stepNow,
-    theme,
-    ...props
+    theme = {},
+    type = 'steps',
 }: Props) => {
-    const reversePercent = (percent: number): number => {
-        return 100 - percent;
+    const reversePercent = (percentValue: number): number => {
+        return 100 - percentValue;
     };
 
     const pulseColor: {[color: string]: {light: string; dark: string}} = {
@@ -117,8 +112,10 @@ const Progress = ({
         ...customThemeStroke,
     };
 
+    const isLoadingType = type === 'loading';
+
     return (
-        <div {...props} className={classList}>
+        <div className={classList}>
             {descriptionSlot && appearance !== 'line-top' && (
                 <div aria-live="polite" className="cmds-progress__heading">
                     {descriptionSlot}
@@ -126,15 +123,15 @@ const Progress = ({
             )}
             <div
                 aria-label={ariaLabel}
-                aria-valuemax={stepMax}
-                aria-valuemin={0}
-                aria-valuenow={stepNow || percent}
+                aria-valuemax={isLoadingType ? stepMax : undefined}
+                aria-valuemin={isLoadingType ? 0 : undefined}
+                aria-valuenow={isLoadingType ? (stepNow || percent) : undefined}
                 className={classNames({
                     'cmds-progress__bar': true,
                     [`qa-progress-bar-${id}`]: !qaOverride,
                     [`qa-${qaOverride}`]: qaOverride,
                 })}
-                role="progressbar">
+                role={isLoadingType ? 'progressbar' : 'presentation'}>
                 {showPulsingBar ? (
                     <PulsingBar
                         progressStyle={progressStyle}

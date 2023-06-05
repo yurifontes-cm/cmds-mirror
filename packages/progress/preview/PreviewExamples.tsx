@@ -41,14 +41,27 @@ const InteractiveExample = ({controlState: exampleState}) => {
         updateStep(progress);
     };
 
-    const getDescription = `You have completed ${currentStep} of ${totalStep} actions`;
+    const getPercentageProgress = (currentStep / totalStep * 100).toFixed() + '%';
 
-    const getPercentSlot = `${currentStep}/${totalStep}`;
+    const getDescription = {
+        'loading': 'Importing subscribers to My Soft Machine',
+        'steps': `You have completed ${currentStep} of ${totalStep} actions`,
+    }
+
+    const getLabel = {
+        'loading': 'Importing subscribers',
+        'steps': 'Steps completed',
+    }
+
+    const getPercentSlot = {
+        'loading': getPercentageProgress,
+        'steps': `${currentStep}/${totalStep}`,
+    }
 
     return (
         <React.Fragment>
             <Progress
-                ariaLabel="Example progress"
+                ariaLabel={getLabel[exampleState.type]}
                 actionSlot={
                     exampleState.hasActionSlot && (
                         <Button id="cancel" appearance="link-secondary">
@@ -56,14 +69,15 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         </Button>
                     )
                 }
-                descriptionSlot={exampleState.hasDescriptionSlot && getDescription}
-                percentSlot={exampleState.hasPercentSlot && getPercentSlot}
+                descriptionSlot={exampleState.hasDescriptionSlot && getDescription[exampleState.type]}
+                percentSlot={exampleState.hasPercentSlot && getPercentSlot[exampleState.type]}
                 percent={progPercent}
                 theme={theme}
                 stepMax={totalStep}
                 stepNow={currentStep}
                 {...{
                     color: exampleState.color,
+                    type: exampleState.type,
                     appearance: exampleState.appearance,
                     speed: exampleState.speed,
                     isPulsing: exampleState.isPulsing,
@@ -92,6 +106,21 @@ const controls = [
             {
                 name: 'Line top (appears top of page)',
                 id: 'line-top',
+            },
+        ],
+    },
+    {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Loading',
+                id: 'loading',
+            },
+            {
+                name: 'Steps',
+                id: 'steps',
             },
         ],
     },
@@ -167,6 +196,7 @@ const controlSetup = {
     defaultState: {
         hasCustomTheme: false,
         color: 'green',
+        type: 'steps',
         speed: 'base',
         appearance: 'line',
         hasDescriptionSlot: true,
