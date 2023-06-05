@@ -62,7 +62,7 @@
     "@cmds/meter": "^0.3.6",
     "@cmds/modal": "^16.2.1",
     "@cmds/overflow-menu": "^10.0.0",
-    "@cmds/progress": "6.0.2-0",
+    "@cmds/progress": "^7.0.0",
     "@cmds/radio": "^7.0.0",
     "@cmds/select": "^15.0.1",
     "@cmds/skeleton-loader": "^3.2.5",

@@ -155,12 +155,17 @@ const ProgressExamples = () => {
           }
         : undefined;
 
-    const getDescription = {
+    const showDescription = {
+        'loading': 'Importing subscribers to My Soft Machine',
+        'steps': 'You have completed 3 of 6 actions',
+    }
+
+    const getDescriptionCode = {
         'loading': `"Importing subscribers to My Soft Machine"`,
         'steps': '{`You have completed ${completedActions} of ${totalActions} actions`}',
     }
 
-    const getLabel = {
+    const getLabelCode = {
         'loading': 'Importing subscribers',
         'steps': 'Steps completed',
     }
@@ -185,8 +190,8 @@ const ProgressExamples = () => {
                                         </Button>
                                     )
                                 }
-                                descriptionSlot={exampleState.hasDescriptionSlot && `You have completed 3 of 6 actions`}
-                                percentSlot={exampleState.hasPercentSlot && `3/6`}
+                                descriptionSlot={exampleState.hasDescriptionSlot && showDescription[exampleState.type]}
+                                percentSlot={exampleState.hasPercentSlot && getPercentSlot[exampleState.type]}
                                 percent={50}
                                 {...{
                                     color: exampleState.color,
@@ -230,7 +235,7 @@ const Example = () => {${exampleState.type === 'steps' ? `
 
     return (
         <Progress
-            ariaLabel="${getLabel[exampleState.type]}"${exampleState.hasCustomTheme
+            ariaLabel="${getLabelCode[exampleState.type]}"${exampleState.hasCustomTheme
                 ? `
             theme={theme}`
                 : ``
@@ -253,7 +258,7 @@ const Example = () => {${exampleState.type === 'steps' ? `
                     ? `
             ${
                 exampleState.hasDescriptionSlot
-                    ? `descriptionSlot=${getDescription[exampleState.type]}`
+                    ? `descriptionSlot=${getDescriptionCode[exampleState.type]}`
                     : ``
             }`
                     : ''
