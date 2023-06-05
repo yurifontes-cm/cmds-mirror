@@ -28,6 +28,21 @@ const controls = [
         ],
     },
     {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Loading',
+                id: 'loading',
+            },
+            {
+                name: 'Steps',
+                id: 'steps',
+            },
+        ],
+    },
+    {
         name: 'Color',
         id: 'color',
         type: 'union',
@@ -80,6 +95,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 const ProgressExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         color: 'green',
+        type: 'steps',
         appearance: 'line',
         hasDescriptionSlot: true,
         hasPercentSlot: true,
@@ -139,6 +155,21 @@ const ProgressExamples = () => {
           }
         : undefined;
 
+    const getDescription = {
+        'loading': `"Importing subscribers to My Soft Machine"`,
+        'steps': '{`You have completed ${completedActions} of ${totalActions} actions`}',
+    }
+
+    const getLabel = {
+        'loading': 'Importing subscribers',
+        'steps': 'Steps completed',
+    }
+
+    const getPercentSlot = {
+        'loading': '50%',
+        'steps': '3/6',
+    }
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -159,6 +190,7 @@ const ProgressExamples = () => {
                                 percent={50}
                                 {...{
                                     color: exampleState.color,
+                                    type: exampleState.type,
                                     appearance: exampleState.appearance,
                                     theme,
                                 }}
@@ -186,10 +218,10 @@ import React, {useState} from 'react';
 import {Progress} from '@cmds/progress';
 import {Button} from '@cmds/button';
 
-const Example = () => {
+const Example = () => {${exampleState.type === 'steps' ? `
 
     const completedActions = 3;
-    const totalActions = 6;${
+    const totalActions = 6;` : ''}${
         exampleState.hasCustomTheme
             ? `
     const theme = ${JSON.stringify(theme, null, '\t')};`
@@ -197,15 +229,23 @@ const Example = () => {
     }
 
     return (
-        <Progress${
-            exampleState.hasCustomTheme
+        <Progress
+            ariaLabel="${getLabel[exampleState.type]}"${exampleState.hasCustomTheme
                 ? `
             theme={theme}`
+                : ``
+        }${exampleState.color
+                ? `
+            color="${exampleState.color}"`
+                : ``
+        }${exampleState.type
+                ? `
+            type="${exampleState.type}"`
                 : ``
         }${
                     exampleState.hasPercentSlot
                         ? `
-            percentSlot="3/6"`
+            percentSlot="${getPercentSlot[exampleState.type]}"`
                         : ``
                 }
             percent={50} // display of the bar${
@@ -213,7 +253,7 @@ const Example = () => {
                     ? `
             ${
                 exampleState.hasDescriptionSlot
-                    ? 'descriptionSlot={`You have completed ${completedActions} of ${totalActions} actions`}'
+                    ? `descriptionSlot=${getDescription[exampleState.type]}`
                     : ``
             }`
                     : ''

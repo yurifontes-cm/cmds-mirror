@@ -1,3 +1,8 @@
+#### 7.0.0 (5 Jun 2023)
+* Change: Update component to be function-based.
+* Remove: `children` property.
+* Add: `type` property to determine if Progress is used to visually indicate `steps` in a flow or `loading` of a process.
+
 #### 6.0.0 (26 Sep 2022)
 * Remove: `version` property.
 

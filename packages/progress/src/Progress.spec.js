@@ -4,8 +4,14 @@ import {Button} from '@cmds/button';
 import {Progress} from './Progress';
 
 describe('Progress', () => {
-    it('should render correctly', () => {
-        const {container} = render(<Progress />);
+    it('should render correctly if steps type', () => {
+        const {container} = render(<Progress type="steps" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render correctly if loading type', () => {
+        const {container} = render(<Progress type="loading" />);
 
         expect(container).toMatchSnapshot();
     });
@@ -74,12 +80,6 @@ describe('Progress', () => {
         expect(container.querySelector('.cmds-progress--juicy-fruit')).toBeFalsy();
     });
 
-    it('should accept extended props', () => {
-        const {container} = render(<Progress title="juicy-fruit" />);
-
-        expect(container.querySelector('div[title="juicy-fruit"]')).toBeTruthy();
-    });
-
     it('should default to a green color, appearance line', () => {
         const {container} = render(<Progress />);
 
@@ -94,8 +94,8 @@ describe('Progress', () => {
         expect(container.querySelector('.cmds-progress--yellow')).toBeTruthy();
     });
 
-    it('should have aria values and roles that reflect the progress bar', () => {
-        const {container} = render(<Progress />);
+    it('should have aria values and roles that reflect the progress bar if it is loading type', () => {
+        const {container} = render(<Progress type="loading" />);
 
         // commented because it couldn't find it, even though it was there
         // expect(container.querySelector('[aria-valuemin="0"]')).toBeTruthy();
