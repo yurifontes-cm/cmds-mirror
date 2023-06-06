@@ -26,7 +26,7 @@ const CHANGE_TEXT: ChangeDictionary = {
 // e.g. A `value` of {4.99} will display “5.0”.
 const formatValue = (num: number) => (Math.abs(num)).toFixed(1);
 
-type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle' | 'right-middle' | 'top-center' | 'top-left' | 'top-right';
+export type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle' | 'right-middle' | 'top-center' | 'top-left' | 'top-right';
 
 interface Props {
     /**
