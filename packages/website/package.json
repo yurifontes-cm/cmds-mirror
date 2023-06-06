@@ -14,7 +14,7 @@
   },
   "publishConfig": {
     "access": "public",
-    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
   },
   "author": "Chris Wright <chrisw@campaignmonitor.com>",
   "private": false,

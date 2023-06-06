@@ -45,7 +45,7 @@
   ],
   "publishConfig": {
     "access": "public",
-    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
   },
   "private": false,
   "license": "ISC",
