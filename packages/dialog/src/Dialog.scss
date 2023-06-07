@@ -1,8 +1,12 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-dialog-overlay-background-color: $cmds-dialog-overlay-background-color;
+}
+
 .cmds-dialog {
-    background-color: $cmds-dialog-overlay-background-color;
+    background-color: var(--cmds-interface-dialog-overlay-background-color);
     bottom: 0;
     box-sizing: border-box;
     left: 0;

@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import classNames from 'classnames';
 import {Dialog} from '../src';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
@@ -89,6 +90,10 @@ const controls = [
             {
                 name: 'Custom max height',
                 id: 'hasCustomMaxHeight',
+            },
+            {
+                name: 'Custom overlay color',
+                id: 'hasCustomOverlayColor',
             },
             {
                 name: 'Content scrollable',
@@ -303,82 +308,86 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 Open dialog example
             </Button>
             {isDialogActive && (
-                <DialogForm onClose={() => setDialogActive(false)} isForm={exampleState.isFormSubmit}>
-                    <Dialog
-                        maxHeight={exampleState.hasCustomMaxHeight ? 'min(80vh, 300px)' : undefined}
-                        id="example-dialog"
-                        ariaLabel="CMDS example Dialog"
-                        headingSlot={
-                            <h1 className="cmds-typography-subtitle">
-                                {exampleState.isContentScrollable ? 'Delete list?' : 'Export list'}
-                            </h1>
-                        }
-                        contentSlot={
-                            exampleState.isContentScrollable
-                                ? showContentScrollableExample()
-                                : showContentNotScrollableExample(exampleState.isScrollable)
-                        }
-                        width="666px"
-                        onClose={() => setDialogActive(false)}
-                        actionSlot={
-                            exampleState.footer === 'hasActions'
-                                ? [
-                                      {
-                                          appearance: 'flat-primary',
-                                          text: exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers',
-                                          onClick: () => {
-                                              setDialogActive(false);
+                <div className={classNames({
+                    'c-custom-overlay': exampleState.hasCustomOverlayColor,
+                })}>
+                    <DialogForm onClose={() => setDialogActive(false)} isForm={exampleState.isFormSubmit}>
+                        <Dialog
+                            maxHeight={exampleState.hasCustomMaxHeight ? 'min(80vh, 300px)' : undefined}
+                            id="example-dialog"
+                            ariaLabel="CMDS example Dialog"
+                            headingSlot={
+                                <h1 className="cmds-typography-subtitle">
+                                    {exampleState.isContentScrollable ? 'Delete list?' : 'Export list'}
+                                </h1>
+                            }
+                            contentSlot={
+                                exampleState.isContentScrollable
+                                    ? showContentScrollableExample()
+                                    : showContentNotScrollableExample(exampleState.isScrollable)
+                            }
+                            width="666px"
+                            onClose={() => setDialogActive(false)}
+                            actionSlot={
+                                exampleState.footer === 'hasActions'
+                                    ? [
+                                          {
+                                              appearance: 'flat-primary',
+                                              text: exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers',
+                                              onClick: () => {
+                                                  setDialogActive(false);
+                                              },
+                                              type: 'submit',
                                           },
-                                          type: 'submit',
-                                      },
-                                      {
-                                          appearance: 'link',
-                                          text: exampleState.isContentScrollable ? 'No, cancel' : 'Cancel',
-                                          onClick: () => {
-                                              setDialogActive(false);
+                                          {
+                                              appearance: 'link',
+                                              text: exampleState.isContentScrollable ? 'No, cancel' : 'Cancel',
+                                              onClick: () => {
+                                                  setDialogActive(false);
+                                              },
                                           },
-                                      },
-                                  ]
-                                : undefined
-                        }
-                        footerSlot={
-                            exampleState.footer === 'hasFooterSlot' ? (
-                                <Spacing vertical="base" horizontal="base">
-                                    <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
-                                        <div className="cmds-g-layout-grouping">
-                                            <Button
-                                                onClick={() => {
-                                                    setDialogActive(false);
-                                                }}
-                                                type="submit">
-                                                {exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
-                                            </Button>
-                                            <Button
-                                                appearance="link-secondary"
-                                                onClick={() => {
-                                                    setDialogActive(false);
-                                                }}>
-                                                Cancel
-                                            </Button>
+                                      ]
+                                    : undefined
+                            }
+                            footerSlot={
+                                exampleState.footer === 'hasFooterSlot' ? (
+                                    <Spacing vertical="base" horizontal="base">
+                                        <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                                            <div className="cmds-g-layout-grouping">
+                                                <Button
+                                                    onClick={() => {
+                                                        setDialogActive(false);
+                                                    }}
+                                                    type="submit">
+                                                    {exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
+                                                </Button>
+                                                <Button
+                                                    appearance="link-secondary"
+                                                    onClick={() => {
+                                                        setDialogActive(false);
+                                                    }}>
+                                                    Cancel
+                                                </Button>
+                                            </div>
+                                            <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
                                         </div>
-                                        <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
-                                    </div>
-                                </Spacing>
-                            ) : (
-                                undefined
-                            )
-                        }
-                        {...{
-                            appearance: exampleState.appearance,
-                            hasCloseButton: exampleState.hasCloseButton,
-                            hasDividers: exampleState.hasDividers,
-                            isContentScrollable: exampleState.isContentScrollable,
-                            isDismissibleOutside: exampleState.isDismissibleOutside,
-                            isFullScreenHeight: exampleState.isFullScreenHeight,
-                            isScrollable: exampleState.isScrollable,
-                        }}
-                    />
-                </DialogForm>
+                                    </Spacing>
+                                ) : (
+                                    undefined
+                                )
+                            }
+                            {...{
+                                appearance: exampleState.appearance,
+                                hasCloseButton: exampleState.hasCloseButton,
+                                hasDividers: exampleState.hasDividers,
+                                isContentScrollable: exampleState.isContentScrollable,
+                                isDismissibleOutside: exampleState.isDismissibleOutside,
+                                isFullScreenHeight: exampleState.isFullScreenHeight,
+                                isScrollable: exampleState.isScrollable,
+                            }}
+                        />
+                    </DialogForm>
+                </div>
             )}
         </div>
     );

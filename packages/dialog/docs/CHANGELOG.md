@@ -1,3 +1,6 @@
+#### 7.1.0 (7 Jun 2023)
+* Add: Custom property for dialog overlay background color.
+
 #### 7.0.0 (26 Sep 2022)
 * Remove: `version` property.
 
