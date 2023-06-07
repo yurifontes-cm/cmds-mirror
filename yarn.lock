@@ -1499,10 +1499,10 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/dialog@^7.0.0":
-  version "7.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-7.0.0.tgz#82105a572d2d46298e6ee5ede3b2c82c850c9451"
-  integrity sha512-3Gx2iVbip0Pm6pR6UPfL7qfSOAQWxVCtFiPrzFi0a+yTOg2NZhpkVurzC2DI7YOiQrjllq8ljGPAH0RwsLOMBg==
+"@cmds/dialog@^7.1.0":
+  version "7.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-7.1.0.tgz#48f359f4f84da79b203327c642199a9ba01e719c"
+  integrity sha512-n1FE7xXO/dMb3xUASnhXtS/TF4MA2jsaoHRSZPDTllrGsVWc+ThuDMRP9CrssXYd65+UYkwC2FBjuBfuVjYlDw==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
