@@ -1,4 +1,4 @@
-FROM node:lts-alpine3.13
+FROM node:lts-alpine3.17
 
 ENV TEAMCITY_VERSION 2017.1.1
 ENV NPM_CONFIG_LOGLEVEL warn
