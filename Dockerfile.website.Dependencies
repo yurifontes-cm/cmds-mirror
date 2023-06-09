@@ -5,11 +5,8 @@ ENV NPM_CONFIG_LOGLEVEL warn
 
 COPY github_creds.pem /tmp/
 RUN yarn global add lerna@2.9.0
-RUN apk add --update bash \
-    && apk add openssh \
-    && apk add git \
-    && rm -rf /var/cache/apk/* \
-    && mkdir -p ~/.ssh \
+
+RUN mkdir -p ~/.ssh \
     && ssh-keyscan git.campmon.com >> ~/.ssh/known_hosts \
     && git config --global user.email "noc@campaignmonitor.com"
 
