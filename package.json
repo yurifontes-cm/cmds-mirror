@@ -211,7 +211,6 @@
     "rimraf": "^3.0.2",
     "shelljs": "^0.8.4",
     "style-loader": "^1.2.1",
-    "styled-components": "^5.1.1",
     "stylelint": "^13.6.1",
     "stylelint-config-cm": "^1.0.4",
     "stylelint-config-prettier": "^8.0.2",
