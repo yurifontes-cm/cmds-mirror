@@ -490,8 +490,8 @@ const links = [
                         ? "import React, {useEffect, useRef} from 'react';"
                         : "import React from 'react';"
                 }
-import {BrowserRouter as Router, Route, useParams} from 'react-router-dom';
-import {SubNavigation, SubNavigationGroup, SubNavigationItem} from '@cmds/sub-navigation';
+import {BrowserRouter as Router, Route, useParams} from 'react-router-dom'; // must be react-router-dom@5.2.0
+import {SubNavigationProvider, SubNavigation, SubNavigationGroup, SubNavigationItem} from '@cmds/sub-navigation';
 ${exampleLinkGeneration}
 ${exampleState.viewCategory === 'scroll' ? scrollSetupExample : ''}
 
