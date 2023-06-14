@@ -333,7 +333,7 @@ const CalendarPicker = ({
                         </button>
                     </div>
                     : null}
-                <div>
+                {Boolean(errorMessage && isInvalid) && (
                     <FormHint
                         block={true}
                         description={''}
@@ -341,8 +341,7 @@ const CalendarPicker = ({
                         id={`cmds-calendarpicker-${id}-hint`}
                         isInvalid={isInvalid}
                     />
-                </div>
-
+                )}
                 {activeProperty ? <ReactClickOutside
                     excludeSelectors={[`#cmds-calendar-picker-input-${id}`]} id={`click-calendarpicker-${id}`} callback={() => {
                         handleCommit(date);

@@ -1,3 +1,7 @@
+#### 4.0.2 (14 Jun 2023)
+* Fix: Input border color to match other form components.
+* Fix: Only show FormHint when there is an error message to display.
+
 #### 4.0.1 (30 May 2023)
 * Fix: `<CalendarPicker>` keyboard selection is now more specific and will handle if more than one `<Calendar />` is present on the page.
 
