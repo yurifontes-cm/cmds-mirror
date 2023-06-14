@@ -1271,10 +1271,10 @@
   dependencies:
     "@cmds/css-internal" "^6.5.0"
 
-"@cmds/calendar@^4.0.1":
-  version "4.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/calendar/-/calendar-4.0.1.tgz#529d221c65f0a15ea7659d065977dee9c29d9461"
-  integrity sha512-GbT/V6G0S1Fd5YA1cC8ybt7Qe5io0XZxwX2IcHzw0JE86I9zNpaNHeKsWWp+oi9PBtc3dhj+BFJuoWf1Z/m4VA==
+"@cmds/calendar@^4.0.2":
+  version "4.0.2"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/calendar/-/calendar-4.0.2.tgz#a3eaa0863a8f9a20c03a7f2d50e034ed01ac25c0"
+  integrity sha512-thyBQ4gFyZNgxjPFuLt37WamrZLJpraNAh36tkaacnyvk1kjS/4/S/TVVQPDTXHoH99btTynTl+U75dz9iEZFQ==
   dependencies:
     "@cm-utils/dom-focus" "^1.0.0"
     "@cm-utils/get-date-differential" "^1.0.0"
