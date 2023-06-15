@@ -1,3 +1,6 @@
+#### 7.0.1 (15 Jun 2023)
+* Fix: Radio box now scales correctly with text size.
+
 #### 7.0.0 (16 Dec 2022)
 * Change: Externalise `@solar/radio` dependency.
 * Fix: Adjust top spacing for 20px size.
