@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 .cmds-select {
-    --solar-interface-select-height: 46px;
+    --solar-interface-select-height: rem(46);
     --solar-interface-select-padding: 12px 40px 12px 16px;
     --solar-interface-select-focus-border-color: #d2d7df;
     --solar-interface-select-border-color: #d2d7df;

@@ -1,3 +1,6 @@
+#### 15.0.2 (16 Jun 2023)
+* Fix: Select when text is zoomed will now scale appropriately.
+
 #### 15.0.1 (28 Dec 2022)
 * Change: Fix select border colour to be `#d2d7df`.
 
