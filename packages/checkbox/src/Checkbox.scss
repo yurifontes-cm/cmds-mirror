@@ -26,6 +26,11 @@
     --solar-interface-checkbox-checked-focus-box-outer-ring-color: $cmds-g-color-blue-400;
     --solar-interface-checkbox-sibling-margin: rem($cmds-g-space-small) 0 0 0;
     --solar-interface-checkbox-label-font-size: var(--cmds-interface-checkbox-label-font-size);
+    --solar-interface-checkbox-box-width: rem(16);
+    --solar-interface-checkbox-box-height: rem(16);
+    --solar-interface-checkbox-tick-long-tail-length: rem(10);
+    --solar-interface-checkbox-tick-short-tail-length: rem(6);
+    --solar-interface-checkbox-tick-top: rem(2);
 }
 
 /**
@@ -40,9 +45,9 @@
     --solar-interface-checkbox-box-border-weight: 2px;
     --solar-interface-checkbox-box-top: 0;
     --solar-interface-checkbox-hover-box-border-weight: 2px;
-    --solar-interface-checkbox-tick-long-tail-length: 11px;
-    --solar-interface-checkbox-tick-short-tail-length: 6px;
-    --solar-interface-checkbox-tick-top: 4px;
+    --solar-interface-checkbox-tick-long-tail-length: rem(11);
+    --solar-interface-checkbox-tick-short-tail-length: rem(6);
+    --solar-interface-checkbox-tick-top: rem(4);
 }
 
 .cmds-checkbox + .cmds-checkbox {

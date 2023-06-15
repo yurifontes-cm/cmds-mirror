@@ -1,3 +1,6 @@
+#### 12.0.1 (15 Jun 2023)
+* Fix: How checkbox box and tick respond to increased browser font size.
+
 #### 12.0.0 (16 Dec 2022)
 * Change: Externalise `@solar/react-checkbox` dependency.
 * Fix: Adjust top spacing for 20px size.
