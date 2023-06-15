@@ -1,3 +1,6 @@
+#### 4.0.3 (15 Jun 2023)
+* Fix: text zoom on calendar
+
 #### 4.0.2 (14 Jun 2023)
 * Fix: Input border color to match other form components.
 * Fix: Only show FormHint when there is an error message to display.
