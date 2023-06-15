@@ -1,3 +1,6 @@
+#### 3.0.1 (15 Jun 2023)
+* Fix: issue with text zoom breaking datepicker calendar.
+
 #### 3.0.0 (26 Sep 2022)
 * Remove: `version` property.
 
