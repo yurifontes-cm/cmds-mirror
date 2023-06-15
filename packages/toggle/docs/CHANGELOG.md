@@ -1,3 +1,6 @@
+#### 9.0.2 (15 Jun 2023)
+* Fix: Improve how the toggle handles an increased browser text zoom.
+
 #### 9.0.1 (6 Jan 2023)
 * Fix: Improve screen reader experience by removing redundant `aria-label` as label is always visible to a screen reader.
 

@@ -6,7 +6,7 @@
  */
 
 .cmds-toggle {
-    --solar-interface-toggle-font-size: 16px;
+    --solar-interface-toggle-font-size: 1rem;
 
     --solar-interface-toggle-track-background-color: $cmds-toggle-background-color;
     --solar-interface-toggle-height: rem($cmds-toggle-height);
@@ -17,7 +17,7 @@
     --solar-interface-toggle-thumb-background-color: $cmds-toggle-nib-background-color;
     --solar-interface-toggle-thumb-size: rem($cmds-toggle-nib-size);
     --solar-interface-toggle-thumb-box-shadow: $cmds-toggle-nib-shadow;
-    --solar-interface-toggle-thumb-transform: translateX(-9px);
+    --solar-interface-toggle-thumb-transform: translateX(-0.5625rem);
 
     --solar-interface-toggle-hover-track-background-color: $cmds-toggle-hover-background-color;
     --solar-interface-toggle-hover-thumb-box-shadow: $cmds-toggle-nib-shadow;
@@ -26,7 +26,7 @@
 
     --solar-interface-toggle-checked-track-background-color: $cmds-toggle-checked-background-color;
     --solar-interface-toggle-checked-thumb-box-shadow: $cmds-toggle-nib-shadow;
-    --solar-interface-toggle-checked-thumb-transform: translateX(10px);
+    --solar-interface-toggle-checked-thumb-transform: translateX(0.625rem);
 
     --solar-interface-toggle-checked-hover-track-background-color: $cmds-toggle-checked-hover-background-color;
     --solar-interface-toggle-checked-hover-thumb-box-shadow: $cmds-toggle-nib-shadow;
