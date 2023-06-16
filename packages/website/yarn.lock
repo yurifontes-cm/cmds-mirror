@@ -1553,10 +1553,10 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/input/-/input-17.0.2.tgz#0a0bb9c4f9f9707a78f6c36326ea8f4944ce976d"
   integrity sha512-yU4gK3Uoe0Dq/R65PPpbe95gWSkoRLyaHjiFwUQnoOr0cd3RwN45sam+kXLlLa1yeCvQsBZ8v7SVTOWRGsfRSA==
 
-"@cmds/lozenge@^4.0.0":
-  version "4.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/lozenge/-/lozenge-4.0.0.tgz#b981e44da1d70fe146a3ae943971608e65f7ef11"
-  integrity sha512-BsrclCurB8HsaN861FL/Qa5jIXwfC/yGSYXr/kN4FGcHE56N2bHyP4luu35EaBIVtFuCr0/C6uLy8CAH/dT+7g==
+"@cmds/lozenge@^4.0.1":
+  version "4.0.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/lozenge/-/lozenge-4.0.1.tgz#944823d62f2963ea2596c2b1f8b07505da9c8456"
+  integrity sha512-z8Au5xcWDDRUmPWK4lWJDEJKenK24YUy2Gks/je28J9Fim5ufnzwnuWVLeJYNGjY1r7m7nXeOkEW1Ws1Gk4fUA==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
