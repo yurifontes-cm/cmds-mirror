@@ -48,34 +48,34 @@ const compositionContent = {
     },
     'single-item-50': {
         children: `<SkeletonLoaderRow>
-            <SkeletonLoaderItem width="50%" />
-        </SkeletonLoaderRow>`,
+                <SkeletonLoaderItem width="50%" />
+            </SkeletonLoaderRow>`,
     },
     'row-multiple': {
         children: `<SkeletonLoaderRow>
-            <SkeletonLoaderItem width="25%" />
-            <SkeletonLoaderItem width="25%" />
-            <SkeletonLoaderItem width="25%" />
-            <SkeletonLoaderItem width="25%" />
-        </SkeletonLoaderRow>`,
+                <SkeletonLoaderItem width="25%" />
+                <SkeletonLoaderItem width="25%" />
+                <SkeletonLoaderItem width="25%" />
+                <SkeletonLoaderItem width="25%" />
+            </SkeletonLoaderRow>`,
     },
     'full-composition': {
         children: `<SkeletonLoaderRow>
-            <SkeletonLoaderItem width="50%" />
-            <SkeletonLoaderItem width="20%" />
-        </SkeletonLoaderRow>
-        <SkeletonLoaderRow>
-            <SkeletonLoaderItem width="25%" />
-            <SkeletonLoaderItem width="25%" />
-            <SkeletonLoaderItem width="25%" />
-            <SkeletonLoaderItem width="25%" />
-        </SkeletonLoaderRow>
-        <SkeletonLoaderRow>
-            <SkeletonLoaderItem width="30%" />
-            <SkeletonLoaderItem width="30%" />
-            <SkeletonLoaderItem width="20%" />
-            <SkeletonLoaderItem width="20%" />
-        </SkeletonLoaderRow>`,
+                <SkeletonLoaderItem width="50%" />
+                <SkeletonLoaderItem width="20%" />
+            </SkeletonLoaderRow>
+            <SkeletonLoaderRow>
+                <SkeletonLoaderItem width="25%" />
+                <SkeletonLoaderItem width="25%" />
+                <SkeletonLoaderItem width="25%" />
+                <SkeletonLoaderItem width="25%" />
+            </SkeletonLoaderRow>
+            <SkeletonLoaderRow>
+                <SkeletonLoaderItem width="30%" />
+                <SkeletonLoaderItem width="30%" />
+                <SkeletonLoaderItem width="20%" />
+                <SkeletonLoaderItem width="20%" />
+            </SkeletonLoaderRow>`,
     },
 };
 
@@ -193,7 +193,7 @@ const SkeletonLoaderExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
-import React, {useState} from 'react';
+import React from 'react';
 import {SkeletonLoader, SkeletonLoaderRow, SkeletonLoaderItem} from '@cmds/skeleton-loader';
 
 const Example = () => {
