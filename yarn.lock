@@ -1716,10 +1716,10 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/spinner@^5.2.0":
-  version "5.2.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/spinner/-/spinner-5.2.0.tgz#3ecbe8a3ef7f97429c7951de4c950745ee27a21b"
-  integrity sha512-RS1qQmNIqLrSC2wZht3gvnp+bAnuK1vrTFPaHQx1dRjfimZ58NYo5oW9pypBxxeh8niHg98S9YXGbA5oC+mE3Q==
+"@cmds/spinner@^5.2.1":
+  version "5.2.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/spinner/-/spinner-5.2.1.tgz#6516d1da5454dd133eb338b1090ebd575b84c8f2"
+  integrity sha512-3D9J7vFfyY+neFaRzQpRGz6hUGBrIbB8lIHmji2MtP8G9dmQh9sGuXy0C9efmc3S1Hi3huqLetPorYs5ZWj33Q==
 
 "@cmds/statistic@^7.0.3":
   version "7.0.3"

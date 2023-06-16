@@ -169,7 +169,7 @@
   "devDependencies": {
     "@cm-tools/package-audit": "^1.0.0",
     "@cm-tools/scaffold": "^2.0.0",
-    "@cmds/spinner": "^5.2.0",
+    "@cmds/spinner": "^5.2.1",
     "@cmds/tooltip": "^11.0.0",
     "@testing-library/user-event": "^13.0.16",
     "@types/classnames": "^2.2.10",
