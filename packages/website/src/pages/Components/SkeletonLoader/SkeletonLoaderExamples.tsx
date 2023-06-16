@@ -60,8 +60,10 @@ const compositionContent = {
         </SkeletonLoaderRow>`,
     },
     'full-composition': {
-        children: `<SkeletonLoaderItem width="50%" />
-        <SkeletonLoaderItem width="20%" />
+        children: `<SkeletonLoaderRow>
+            <SkeletonLoaderItem width="50%" />
+            <SkeletonLoaderItem width="20%" />
+        </SkeletonLoaderRow>
         <SkeletonLoaderRow>
             <SkeletonLoaderItem width="25%" />
             <SkeletonLoaderItem width="25%" />
@@ -152,8 +154,10 @@ const SkeletonLoaderExamples = () => {
                                     )}
                                     {exampleState.composition === 'full-composition' && (
                                         <React.Fragment>
-                                            <SkeletonLoaderItem width="50%" />
-                                            <SkeletonLoaderItem width="20%" />
+                                            <SkeletonLoaderRow>
+                                                <SkeletonLoaderItem width="50%" />
+                                                <SkeletonLoaderItem width="20%" />
+                                            </SkeletonLoaderRow>
                                             <SkeletonLoaderRow>
                                                 <SkeletonLoaderItem width="25%" />
                                                 <SkeletonLoaderItem width="25%" />
