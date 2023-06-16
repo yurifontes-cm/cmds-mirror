@@ -1,4 +1,4 @@
-import React, {PureComponent} from 'react';
+import React from 'react';
 import './SkeletonLoader.scss';
 
 const I18N = {
@@ -7,24 +7,20 @@ const I18N = {
     },
 };
 
-interface Props {
+interface SkeletonLoaderProps {
     /**
      * Contents of the Skeleton loader. Must be `SkeletonLoaderItem` or `SkeletonLoaderRow`.
      */
     children: React.ReactNode | React.ReactNode[];
 }
 
-class SkeletonLoader extends PureComponent<Props> {
-    render() {
-        const {children} = this.props;
-
-        return (
-            <div className="cmds-skeleton-loader">
-                <p className="cmds-g-visuallyhidden">{I18N.EN_US.LOADING_TEXT}</p>
-                <div aria-hidden="true">{children}</div>
-            </div>
-        );
-    }
+const SkeletonLoader = ({children}: SkeletonLoaderProps) => {
+    return (
+        <div className="cmds-skeleton-loader">
+            <p className="cmds-g-visuallyhidden">{I18N.EN_US.LOADING_TEXT}</p>
+            <div aria-hidden="true">{children}</div>
+        </div>
+    );
 }
 
 export {SkeletonLoader};

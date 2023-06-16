@@ -1,22 +1,18 @@
-import React, {PureComponent} from 'react';
+import React from 'react';
 
-interface Props {
+interface SkeletonLoaderItemProps {
     /** A width for the component. */
     width?: string;
 }
 
-class SkeletonLoaderItem extends PureComponent<Props> {
-    render() {
-        const {width} = this.props;
+const SkeletonLoaderItem = ({width}: SkeletonLoaderItemProps) => {
+    const itemWidth = {
+        width: `${width}`,
+    };
 
-        const itemWidth = {
-            width: `${width}`,
-        };
-
-        return (
-            <div className="cmds-skeleton-loader__row-item" style={itemWidth} />
-        );
-    }
+    return (
+        <div className="cmds-skeleton-loader__row-item" style={itemWidth} />
+    );
 }
 
 export {SkeletonLoaderItem};

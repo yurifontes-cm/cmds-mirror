@@ -1,4 +1,9 @@
-#### 3.2.5 (20 Jan 2022)
+#### 4.0.0 (15 Jun 2023)
+* Change: Update component to be function based.
+* Change: Remove bottom margin from `SkeletonLoaderRowItem` and apply spacing between sibling `SkeletonLoaderRow`s.
+* Remove: CSS from old versions.
+
+#### 3.2.5 (20 Jan 2023)
 * Remove: `aria-live="polite"` and `role="status"` on SkeletonLoader due to over announcing and being interruptive for screen readers
 
 #### 3.2.0 (8 Jul 2020)

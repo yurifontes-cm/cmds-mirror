@@ -40,6 +40,12 @@ const variables = [
 		category: categories.spacing,
 		displayProperty: 'padding',
 	},
+	{
+		'id': '$cmds-skeleton-loader-row-spacing',
+		'value': '$cmds-g-space-tiny',
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
 ];
 
 module.exports = variables;

@@ -3,12 +3,20 @@
 
 // did not include legacy skeleton loader in variables
 
+:root {
+    --cmds-interface-skeleton-loader-row-spacing: rem($cmds-skeleton-loader-row-spacing);
+}
+
 .cmds-skeleton-loader__row {
     display: flex;
 }
 
 .cmds-skeleton-loader__row > * + * {
     margin-left: rem($cmds-skeleton-loader-row-left-spacing);
+}
+
+.cmds-skeleton-loader__row + .cmds-skeleton-loader__row {
+    margin-top: var(--cmds-interface-skeleton-loader-row-spacing);
 }
 
 .cmds-skeleton-loader__row-item::after {
@@ -19,7 +27,6 @@
     content: '';
     display: flex;
     height: rem($cmds-skeleton-loader-row-item-height); // 12px – needs to be phased out
-    margin-bottom: rem($cmds-skeleton-loader-row-item-spacing-below);
 }
 
 @keyframes shimmer {
@@ -29,74 +36,5 @@
 
     100% {
         background-position: -100% 0;
-    }
-}
-
-/**
- * ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️
- *
- * END New Skeleton loader classes
- *
- * Anything below here is related to the old Skeleton loader,
- * and can all be safely deleted once the old version is phased out.
- *
- * ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️
- */
-
-.cmds-skeleton-loader__section:not(:last-child) {
-    border-bottom: 1px solid $cmds-g-color-grey-200;
-    margin-bottom: rem($cmds-g-spacing-5x-large); // 72px – needs to be phased out
-    padding-bottom: rem($cmds-g-spacing-5x-large); // 72px – needs to be phased out
-}
-
-/**
- * This selector is chained so that it overrides the :not in the above selector.
- */
-
-.cmds-skeleton-loader__section.cmds-skeleton-loader__section--no-divider {
-    border-bottom: 0;
-    margin-bottom: 0;
-}
-
-.cmds-skeleton-loader__block:not(:last-child) {
-    margin-bottom: rem($cmds-g-spacing-x-large); // 32px – needs to be phased out
-}
-
-.cmds-skeleton-loader__item {
-    animation: shimmer 1s forwards infinite linear;
-    background-color: $cmds-g-color-grey-200;
-    background-image: linear-gradient(
-        to right,
-        $cmds-g-color-grey-100 0%,
-        $cmds-g-color-grey-200 20%,
-        $cmds-g-color-grey-100 40%,
-        $cmds-g-color-grey-100 100%
-    );
-    background-size: 300% 100%;
-    display: flex;
-    height: rem($cmds-g-spacing-small); // 12px – needs to be phased out
-    margin-bottom: rem($cmds-g-space-tiny);
-
-    &:last-child {
-        margin-bottom: 0;
-    }
-}
-
-/**
- * 1. Uses the root background colour.
- * 2. Take up the remaining width.
- */
-
-.cmds-skeleton-loader__item-mask {
-    background-color: $cmds-g-color-white; // [1]
-    flex-grow: 1; // [2]
-}
-
-.cmds-skeleton-loader__item--multi-masks .cmds-skeleton-loader__item-mask {
-    flex-grow: 0;
-    width: rem($cmds-g-space-small);
-
-    &:last-child {
-        margin-right: 0;
     }
 }

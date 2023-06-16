@@ -1,20 +1,16 @@
-import React, {PureComponent} from 'react';
+import React from 'react';
 
-interface Props {
+interface SkeletonLoaderRowProps {
     /** Contents of the Skeleton loader. Must be `SkeletonLoaderItem`. */
     children: React.ReactNode | React.ReactNode[];
 }
 
-class SkeletonLoaderRow extends PureComponent<Props> {
-    render() {
-        const {children} = this.props;
-
-        return (
-            <div className="cmds-skeleton-loader__row">
-                {children}
-            </div>
-        );
-    }
+const SkeletonLoaderRow = ({children}: SkeletonLoaderRowProps) => {
+    return (
+        <div className="cmds-skeleton-loader__row">
+            {children}
+        </div>
+    );
 }
 
 export {SkeletonLoaderRow};

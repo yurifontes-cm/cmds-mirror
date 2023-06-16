@@ -1,10 +1,9 @@
 
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
-@import '@cmds/spinner/dist/component.css';
-@import '@cmds/tooltip/dist/component.css';
-@import '@cmds/divider/dist/component.css';
-@import '@cmds/status-badge/dist/component.css';
+@import '@cmds/button/dist/component.css';
+@import '@cmds/input/dist/component.css';
+@import '@solar/react-input/dist/style.css';
 
 @font-face {
     font-family: 'Graphik';
@@ -21,10 +20,110 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }
 
 
 .preview__stage {
     background: peachpuff;
+}
+
+.l-component-control-layout > div:first-child {
+    border: 0 !important;
+}
+
+.c-preview-skeleton-loader-recreate {
+    --cmds-interface-skeleton-loader-row-spacing: 32px !important;
+}
+
+/** cmds classes for old shit only, comment out as needed **/
+
+.cmds-skeleton-loader__section:not(:last-child) {
+    border-bottom: 1px solid #e9ebef;
+    margin-bottom: 72px;
+    padding-bottom: 72px;
+}
+
+.cmds-skeleton-loader__section.cmds-skeleton-loader__section--no-divider {
+    border-bottom: 0;
+    margin-bottom: 0;
+}
+
+.cmds-skeleton-loader__block:not(:last-child) {
+    margin-bottom: 32px;
+}
+
+.cmds-skeleton-loader__item {
+    animation: shimmer 1s forwards infinite linear;
+    background-color: #e9ebef;
+    background-image: linear-gradient(
+        to right,
+        #f5f6f8 0%,
+        #e9ebef 20%,
+        #f5f6f8 40%,
+        #f5f6f8 100%
+    );
+    background-size: 300% 100%;
+    display: flex;
+    height: 12px; // 12px – needs to be phased out
+    margin-bottom: 8px;
+}
+
+.cmds-skeleton-loader__item:last-child {
+    margin-bottom: 0;
+}
+
+.cmds-skeleton-loader__item-mask {
+    background-color: #fff;
+    flex-grow: 1;
+}
+
+.cmds-skeleton-loader__item.multi-masks .cmds-skeleton-loader__item-mask {
+    flex-grow: 0;
+    width: 16px;
+}
+
+.cmds-skeleton-loader__item.multi-masks .cmds-skeleton-loader__item-mask:last-child {
+    margin-right: 0;
+}
+
+/** copied from createsend **/
+
+.c-skeleton-loader-container {
+    margin-top: 5px;
+}
+
+.c-skeleton-loader-title {
+    margin-bottom: 31px;
+}
+
+.c-skeleton-loader-title__inner {
+    width: 220px;
+}
+
+.c-skeleton-loader-box {
+    align-items: center;
+    border: 1px solid lightgrey;
+    border-radius: 3px;
+    padding: 16px;
+}
+
+.c-skeleton-loader-card-type {
+    border: 1px solid lightgrey;
+    border-radius: 3px;
+    flex: 0 0 38px;
+    padding: 8px;
+}
+
+.c-skeleton-loader-card-type__inner {
+    width: 38px;
+}
+
+.c-skeleton-loader-content {
+    flex: 0 0 25%;
+    margin-bottom: 0;
+}
+
+.c-skeleton-loader-content__card-details {
+    margin-left: 40px;
 }
