@@ -7,7 +7,7 @@ interface SkeletonLoaderItemProps {
 
 const SkeletonLoaderItem = ({width}: SkeletonLoaderItemProps) => {
     const itemWidth = {
-        width: `${width}`,
+        width,
     };
 
     return (
