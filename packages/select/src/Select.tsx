@@ -1,176 +1,146 @@
-import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
+import React, {forwardRef} from 'react';
 import classNames from 'classnames';
 import {Select as SolarSelect} from '@solar/react-select';
-import './Select.scss';
 import {FormHint} from '@cmds/form-hint';
+import './Select.scss';
 
-interface Props {
+interface SelectProps {
+    /**
+     * Allows you to add a component or element that appears to the right of the Select.
+     */
     connectRight?: React.ReactNode | React.ReactNode[];
+    /**
+     * Allows you to add descriptive text below the Select.
+     */
     description?: string;
+    /**
+     * Specifies the default selected value of the component.
+     */
     defaultValue?: string;
+    /**
+     * Signals that the component is disabled.
+     */
     disabled: boolean;
+    /**
+     * Sets the error message, dependant on `isInvalid`.
+     */
     errorMessage?: string;
+    /**
+     * Signals if the placeholder is present or disabled.
+     */
     hasPlaceholder: boolean;
+    /**
+     * Visually hides the label.
+     */
     hideLabel: boolean;
+    /**
+     * A unique identifier for the component.
+     */
     id: string;
+    /**
+     * Signals that the input is in an invalid state.
+     */
     isInvalid?: boolean;
+    /**
+     * Provides a label for the component. Hide with `hideLabel`.
+     */
     label: string;
+    /**
+     * Sets the component to require user input for successful form submission.
+     */
     required?: boolean;
+    /**
+     * Allows you to set the placeholder text.
+     */
     placeholderText: string;
+    /**
+     * Specifies the value of the Select.
+     */
     value?: string;
+    /**
+     * Contents of the Select. Must be `option` elements.
+     */
     children: React.ReactNode | React.ReactNode[];
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
     qaOverride?: string;
 }
 
-class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
-    static propTypes = {
-        /**
-         * Contents of the Select. Must be `option` elements.
-         */
-        children: PropTypes.node,
-        /**
-         * Allows you to add a component or element that appears to the right of the Select.
-         */
-        connectRight: PropTypes.node,
-        /**
-         * Specifies the default selected value of the component.
-         */
-        defaultValue: PropTypes.string,
-        /**
-         * Allows you to add descriptive text below the Select.
-         */
-        description: PropTypes.string,
-        /**
-         * Signals that the component is disabled.
-         */
-        disabled: PropTypes.bool,
-        /**
-         * Sets the error message, dependant on `isInvalid`.
-         */
-        errorMessage: PropTypes.string,
-        /**
-         * Signals if the placeholder is present or disabled.
-         */
-        hasPlaceholder: PropTypes.bool,
-        /**
-         * Visually hides the label.
-         */
-        hideLabel: PropTypes.bool,
-        /**
-         * A unique identifier for the component.
-         */
-        id: PropTypes.string.isRequired,
-        /**
-         * Signals that the input is in an invalid state.
-         */
-        isInvalid: PropTypes.bool,
-        /**
-         * Provides a label for the component. Hide with `hideLabel`.
-         */
-        label: PropTypes.string.isRequired,
-        /**
-         * Allows you to set the placeholder text.
-         */
-        placeholderText: PropTypes.string,
-        /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
-         */
-        qaOverride: PropTypes.string,
-        /**
-         * Sets the component to require user input for successful form submission.
-         */
-        required: PropTypes.string,
-        /**
-         * Specifies the value of the Select.
-         */
-        value: PropTypes.string,
-    };
-
-    static defaultProps = {
-        disabled: false,
-        hasPlaceholder: true,
-        hideLabel: false,
-        placeholderText: 'Select...',
-    };
-
-    render() {
-        const {
-            connectRight,
-            hasPlaceholder,
-            placeholderText,
-            errorMessage,
-            description,
-            isInvalid,
-            hideLabel,
-            label,
-            id,
-            children,
-            disabled,
-            required,
-            qaOverride,
-            ref,
-            ...props
-        } = this.props;
-
-        if (label === '') {
-            console.error('You must provide a label. Use hideLabel={true} to remove it visually');
-        }
-
-        return (
-            <div
-                className={classNames({
-                'cmds-select': true,
-            })}>
-                <label
-                    className={classNames({
-                        'cmds-g-visuallyhidden': hideLabel,
-                        'cmds-label': true,
-                    })}
-                    htmlFor={id}
-                >
-                    {label}
-                </label>
-                <div className={classNames({'cmds-select__connect-right': connectRight})}>
-                    <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>
-                        <span className="cmds-select-inner">
-                            <SolarSelect
-                                {...props}
-                                aria-invalid={isInvalid && true}
-                                className={classNames({
-                                    'cmds-select__control': true,
-                                    [`qa-select-${id}`]: id && !qaOverride,
-                                    [`qa-${qaOverride}`]: qaOverride,
-                                    'is-invalid': isInvalid,
-                                })}
-                                required={required}
-                                disabled={disabled}
-                                id={id}
-                            >
-                                {Boolean(hasPlaceholder) && (
-                                    <option disabled={true} value="">
-                                        {placeholderText}
-                                    </option>
-                                )}
-
-                                {children}
-                            </SolarSelect>
-                        </span>
-                        {Boolean(description || isInvalid) && (
-                            <FormHint
-                                block={true}
-                                description={description}
-                                errorMessage={errorMessage}
-                                id={`${id}-helper`}
-                                isInvalid={isInvalid}
-                            />
-                        )}
-                    </div>
-                    {connectRight}
-                </div>
-            </div>
-        );
+const Select = forwardRef<HTMLSelectElement, SelectProps>(({
+    connectRight,
+    hasPlaceholder = true,
+    placeholderText = 'Select...',
+    errorMessage,
+    description,
+    isInvalid,
+    hideLabel = false,
+    label,
+    id,
+    children,
+    disabled = false,
+    required,
+    qaOverride,
+    ...rest
+}: SelectProps, ref) => {
+    if (label === '') {
+        console.error('You must provide a label. Use hideLabel={true} to remove it visually');
     }
-}
+
+    return (
+        <div
+            className={classNames({
+            'cmds-select': true,
+        })}>
+            <label
+                className={classNames({
+                    'cmds-g-visuallyhidden': hideLabel,
+                    'cmds-label': true,
+                })}
+                htmlFor={id}
+            >
+                {label}
+            </label>
+            <div className={classNames({'cmds-select__connect-right': connectRight})}>
+                <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>
+                    <span className="cmds-select-inner">
+                        <SolarSelect
+                            {...rest}
+                            ref={ref}
+                            aria-invalid={isInvalid && true}
+                            className={classNames({
+                                'cmds-select__control': true,
+                                [`qa-select-${id}`]: id && !qaOverride,
+                                [`qa-${qaOverride}`]: qaOverride,
+                                'is-invalid': isInvalid,
+                            })}
+                            required={required}
+                            disabled={disabled}
+                            id={id}
+                        >
+                            {Boolean(hasPlaceholder) && (
+                                <option disabled={true} value="">
+                                    {placeholderText}
+                                </option>
+                            )}
+
+                            {children}
+                        </SolarSelect>
+                    </span>
+                    {Boolean(description || isInvalid) && (
+                        <FormHint
+                            block={true}
+                            description={description}
+                            errorMessage={errorMessage}
+                            id={`${id}-helper`}
+                            isInvalid={isInvalid}
+                        />
+                    )}
+                </div>
+                {connectRight}
+            </div>
+        </div>
+    );
+});
 
 export {Select};

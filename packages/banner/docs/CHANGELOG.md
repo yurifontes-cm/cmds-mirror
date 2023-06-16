@@ -1,3 +1,6 @@
+#### 14.1.1 (16 Jun 2023)
+* Change: convert banner to function component.
+
 #### 14.1.0 (10 Jan 2023)
 * Change: Improve screen reader experience by only using `role="alert"` on `error` appearance.
 

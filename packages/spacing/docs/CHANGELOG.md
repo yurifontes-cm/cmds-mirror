@@ -1,3 +1,6 @@
+#### 3.2.1 (16 Jun 2023)
+* Change: PureComponent to Function Component.
+
 #### 3.2.0 (5 Nov 2021)
 * Add: guard for custom properties so they don't inherit.
 

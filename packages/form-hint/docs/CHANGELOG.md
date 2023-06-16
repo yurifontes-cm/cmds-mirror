@@ -1,3 +1,6 @@
+#### 4.0.1 (16 Jun 2023)
+* Change: from PureComponent to Function Component.
+
 #### 4.0.0 (12 May 2020)
 * Change: Remove italicised styling.
 * Change: Make regular link inherit text color.

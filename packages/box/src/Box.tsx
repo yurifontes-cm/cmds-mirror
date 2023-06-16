@@ -1,5 +1,4 @@
-import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
+import React from 'react';
 import classNames from 'classnames';
 import {CloseIcon} from '@cmds/icon';
 import {IconButton} from '@cmds/button';
@@ -9,7 +8,7 @@ type Appearance = 'dark' | 'light';
 
 type Sizes = 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
 
-interface Props {
+export interface BoxProps {
     /**
      * Adds styling to the box.
      */
@@ -53,63 +52,56 @@ interface Props {
     qaOverride?: string;
 }
 
-class Box extends PureComponent<Props, {}> {
-    static defaultProps = {
-        appearance: 'light',
+const Box = ({
+    appearance = 'light',
+    children,
+    id,
+    onClose,
+    spacing,
+    bottomSpacing,
+    topSpacing,
+    leftSpacing,
+    rightSpacing,
+    qaOverride}: BoxProps) => {
+
+    const appearanceTypes = {
+        light: 'light',
+        dark: 'dark',
     };
 
-    render() {
-        const {
-            appearance,
-            children,
-            id,
-            onClose,
-            spacing,
-            bottomSpacing,
-            topSpacing,
-            leftSpacing,
-            rightSpacing,
-            qaOverride,
-        } = this.props;
+    const appearanceType = appearanceTypes[appearance];
 
-        const appearanceTypes = {
-            light: 'light',
-            dark: 'dark',
-        };
+    const classList = classNames(
+        {
+            'cmds-box': true,
+            [`qa-${qaOverride}`]: qaOverride,
+            [`cmds-box--${appearanceType}`]: appearanceType,
+            [`cmds-box--spacing-${spacing}`]: spacing,
+            [`cmds-box--spacing-top-${topSpacing}`]: topSpacing,
+            [`cmds-box--spacing-right-${rightSpacing}`]: rightSpacing,
+            [`cmds-box--spacing-bottom-${bottomSpacing}`]: bottomSpacing,
+            [`cmds-box--spacing-left-${leftSpacing}`]: leftSpacing,
+        },
+    );
 
-        const appearanceType = appearanceTypes[appearance];
+    return (
+        <div className={classList}>
+            {children}
+            {onClose && (
+                <div className="cmds-box__close">
+                    <IconButton
+                        id={`box-close-${id}`}
+                        appearance="simple"
+                        onClick={onClose}
+                        iconTitle="Close box"
+                    >
+                        <CloseIcon size="small" />
+                    </IconButton>
+                </div>
+            )}
+        </div>
+    );
 
-        const classList = classNames(
-            {
-                'cmds-box': true,
-                [`qa-${qaOverride}`]: qaOverride,
-                [`cmds-box--${appearanceType}`]: appearanceType,
-                [`cmds-box--spacing-${spacing}`]: spacing,
-                [`cmds-box--spacing-top-${topSpacing}`]: topSpacing,
-                [`cmds-box--spacing-right-${rightSpacing}`]: rightSpacing,
-                [`cmds-box--spacing-bottom-${bottomSpacing}`]: bottomSpacing,
-                [`cmds-box--spacing-left-${leftSpacing}`]: leftSpacing,
-            },
-        );
-
-        return (
-            <div className={classList}>
-                {children}
-                {onClose && (
-                    <div className="cmds-box__close">
-                        <IconButton
-                            id={`box-close-${id}`}
-                            appearance="simple"
-                            onClick={onClose}
-                            iconTitle="Close box"
-                        >
-                            <CloseIcon size="small" />
-                        </IconButton>
-                    </div>
-                )}
-            </div>
-        );
-    }
 }
 
 export {Box};

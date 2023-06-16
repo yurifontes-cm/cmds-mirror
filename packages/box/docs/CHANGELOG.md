@@ -1,3 +1,6 @@
+#### 7.0.1 (16 Jun 2023)
+* Change: from PureComponent to Function component.
+
 #### 7.0.0 (26 Sep 2022)
 * Remove: `version` property.
 

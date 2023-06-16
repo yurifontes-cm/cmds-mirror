@@ -1,5 +1,4 @@
-import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
+import React from 'react';
 import classNames from 'classnames';
 import {CautionIcon, CloseCircleIcon, CloseIcon, InfoIcon, TickIcon} from '@cmds/icon';
 import {IconButton} from '@cmds/button';
@@ -7,66 +6,44 @@ import './Banner.scss';
 
 export type BannerAppearance = 'error' | 'info' | 'caution' | 'success';
 
-export interface Props {
+export interface BannerProps {
+    /**
+     * Adds styling to the component.
+     */
     appearance: BannerAppearance;
+    /**
+     * Contents of the Banner.
+     */
     children?: React.ReactNode | React.ReactNode[];
+    /**
+     * Display an icon.
+     */
     hasIcon?: boolean;
+    /**
+     * An optional heading for the component.
+     */
     heading?: string;
+     /**
+     * A unique identifier for the component.
+     */
     id: string;
+    /**
+     * A hook to fire when the close button is clicked. To be set in the parent component.
+     */
     onClose?: () => void;
+    /**
+     * Specifies the type of Banner.
+     */
     type?: 'simple';
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
     qaOverride?: string;
 }
 
-interface AppearanceDictionary {
-    [key: string]: React.ReactNode;
-}
+const Banner = ({appearance = 'info', hasIcon = true, children, heading, id, onClose = () => {}, type = 'simple', qaOverride}: BannerProps) => {
 
-class Banner extends PureComponent<Props, {}> {
-    static propTypes = {
-        /**
-         * Adds styling to the component.
-         */
-        appearance: PropTypes.oneOf(['error', 'info', 'caution', 'success']),
-        /**
-         * Contents of the Banner.
-         */
-        children: PropTypes.node.isRequired,
-        /**
-         * Display an icon.
-         */
-        hasIcon: PropTypes.bool,
-        /**
-         * An optional heading for the component.
-         */
-        heading: PropTypes.string,
-        /**
-         * A unique identifier for the component.
-         */
-        id: PropTypes.string,
-        /**
-         * A hook to fire when the close button is clicked. To be set in the parent component.
-         */
-        onClose: PropTypes.func,
-        /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
-         */
-        qaOverride: PropTypes.string,
-        /**
-         * Specifies the type of Banner.
-         */
-        type: PropTypes.oneOf(['simple']),
-    };
-
-    static defaultProps = {
-        appearance: 'info',
-        hasIcon: true,
-    };
-
-    render() {
-        const {appearance, children, hasIcon, heading, id, onClose, qaOverride, type} = this.props;
-
-        const callBackFn = onClose;
+    const callBackFn = onClose;
 
         const classList = classNames({
             'cmds-banner': true,
@@ -77,7 +54,7 @@ class Banner extends PureComponent<Props, {}> {
             [`qa-${qaOverride}`]: qaOverride,
         });
 
-        const iconAppearanceTypes: AppearanceDictionary = {
+        const iconAppearanceTypes: Record<string, React.ReactNode> = {
             info: InfoIcon,
             success: TickIcon,
             error: CloseCircleIcon,
@@ -88,10 +65,10 @@ class Banner extends PureComponent<Props, {}> {
 
         const isAlertBanner = appearance === 'error';
 
-        return (
-            <div
-                className={classList}
-                role={isAlertBanner ? 'alert' : undefined}
+    return (
+        <div
+            className={classList}
+            role={isAlertBanner ? 'alert' : undefined}
             >
                 <div className="cmds-banner__inner">
                     {appearance && hasIcon && (
@@ -117,8 +94,7 @@ class Banner extends PureComponent<Props, {}> {
                     </div>
                 )}
             </div>
-        );
-    }
+    )
 }
 
 export {Banner};

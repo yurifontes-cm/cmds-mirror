@@ -1,3 +1,6 @@
+#### 15.0.3 (16 Jun 2023)
+* Change: PureComponent to Function Component
+
 #### 15.0.2 (16 Jun 2023)
 * Fix: Select when text is zoomed will now scale appropriately.
 
