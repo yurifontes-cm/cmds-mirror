@@ -6,9 +6,7 @@ exports[`Spinner render correctly 1`] = `
     class="cmds-spinner cmds-spinner--small"
   >
     <div
-      aria-live="polite"
       class="cmds-g-visuallyhidden"
-      role="status"
     >
       Loading, please wait
     </div>
@@ -26,9 +24,7 @@ exports[`Spinner should accept center alignment 1`] = `
     class="cmds-spinner cmds-spinner--large"
   >
     <div
-      aria-live="polite"
       class="cmds-g-visuallyhidden"
-      role="status"
     >
       Loading, please wait
     </div>
@@ -46,9 +42,7 @@ exports[`Spinner should render size large 1`] = `
     class="cmds-spinner cmds-spinner--large"
   >
     <div
-      aria-live="polite"
       class="cmds-g-visuallyhidden"
-      role="status"
     >
       Loading, please wait
     </div>
@@ -66,9 +60,7 @@ exports[`Spinner should render size small 1`] = `
     class="cmds-spinner cmds-spinner--small"
   >
     <div
-      aria-live="polite"
       class="cmds-g-visuallyhidden"
-      role="status"
     >
       Loading, please wait
     </div>
