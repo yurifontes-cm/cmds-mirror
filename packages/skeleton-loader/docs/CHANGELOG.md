@@ -1,3 +1,6 @@
+#### 4.0.1 (16 Jun 2023)
+* Fix: remove scenario where undefined could be cast as a string in SkeletonLoaderItem
+
 #### 4.0.0 (15 Jun 2023)
 * Change: Update component to be function based.
 * Change: Remove bottom margin from `SkeletonLoaderRowItem` and apply spacing between sibling `SkeletonLoaderRow`s.
