@@ -3,8 +3,10 @@ import {SkeletonLoader, SkeletonLoaderRow, SkeletonLoaderItem} from '@cmds/skele
 
 const SkeletonLoaderPreview = () => (
     <SkeletonLoader>
-        <SkeletonLoaderItem width="50%" />
-        <SkeletonLoaderItem width="20%" />
+        <SkeletonLoaderRow>
+            <SkeletonLoaderItem width="50%" />
+            <SkeletonLoaderItem width="20%" />
+        </SkeletonLoaderRow>
         <SkeletonLoaderRow>
             <SkeletonLoaderItem width="25%" />
             <SkeletonLoaderItem width="25%" />
