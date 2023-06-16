@@ -1,6 +1,5 @@
 import React, {PureComponent} from 'react';
 import {ActivityGaugeData} from './ActivityGaugeDataType';
-import PropTypes, {number} from 'prop-types';
 import classNames from 'classnames';
 import './ActivityGauge.scss';
 import {Divider} from '@cmds/divider';
@@ -205,7 +204,7 @@ class ActivityGauge extends PureComponent<Props, {}> {
                                 }
                                 id={tooltipId}
                                 position="right-middle"
-                                width="144px"
+                                width="9rem"
                             />
                         ) : (
                             <span className="cmds-activity-gauge__info">

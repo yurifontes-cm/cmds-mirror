@@ -1,3 +1,6 @@
+#### 6.0.1 (16 Jun 2023)
+* Fix: Make activity gauge handle text scaling better.
+
 #### 6.0.0 (26 Sep 2022)
 * Remove: `version` property.
 

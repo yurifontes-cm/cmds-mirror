@@ -13,9 +13,9 @@
 }
 
 .cmds-activity-gauge__inner {
-    height: rem($cmds-activity-gauge-inner-size);
+    height: px($cmds-activity-gauge-inner-size);
     position: relative;
-    width: rem($cmds-activity-gauge-inner-size);
+    width: px($cmds-activity-gauge-inner-size);
 }
 
 /**
@@ -25,21 +25,21 @@
  */
 
 .cmds-activity-gauge__info-wrapper {
-    bottom: rem(8);
-    left: rem(8);
+    bottom: px(8);
+    left: px(8);
     position: absolute;
-    right: rem(8);
-    top: rem(8);
+    right: px(8);
+    top: px(8);
 }
 
 .cmds-activity-gauge__info {
     align-items: center;
     display: flex;
     flex-flow: column;
-    height: rem($cmds-activity-gauge-info-size);
+    height: px($cmds-activity-gauge-info-size);
     justify-content: center;
     text-align: center;
-    width: rem($cmds-activity-gauge-info-size);
+    width: px($cmds-activity-gauge-info-size);
 }
 
 .cmds-activity-gauge__info .cmds-tooltip__popup {
@@ -86,9 +86,9 @@
  */
 
 .cmds-activity-gauge__ring--compared-to {
-    left: rem(8); // [1]
+    left: px(8); // [1]
     position: absolute; // [1]
-    top: rem(8); // [1]
+    top: px(8); // [1]
 }
 
 .cmds-activity-gauge__ring-meter,
