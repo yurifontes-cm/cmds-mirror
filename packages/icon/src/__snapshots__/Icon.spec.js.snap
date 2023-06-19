@@ -5,7 +5,7 @@ exports[`Icon should render AddIcon 1`] = `
   <svg
     aria-hidden="true"
     class="cmds-icon cmds-icon--size-16 cmds-icon--block"
-    fill="red"
+    fill="currentColor"
     focusable="false"
     viewBox="0 0 24 24"
     xmlns="http://www.w3.org/2000/svg"
@@ -135,7 +135,7 @@ exports[`Icon should render CautionIcon 1`] = `
   <svg
     aria-hidden="true"
     class="cmds-icon cmds-icon--size-16 cmds-icon--block"
-    fill="red"
+    fill="currentColor"
     focusable="false"
     viewBox="0 0 28 28"
     xmlns="http://www.w3.org/2000/svg"
@@ -227,7 +227,7 @@ exports[`Icon should render CloseCircleIcon 1`] = `
   <svg
     aria-hidden="true"
     class="cmds-icon cmds-icon--size-16 cmds-icon--block"
-    fill="red"
+    fill="currentColor"
     focusable="false"
     viewBox="0 0 28 28"
     xmlns="http://www.w3.org/2000/svg"
@@ -398,7 +398,7 @@ exports[`Icon should render DownloadIcon 1`] = `
   <svg
     aria-hidden="true"
     class="cmds-icon cmds-icon--size-16 cmds-icon--block"
-    fill="red"
+    fill="currentColor"
     focusable="false"
     viewBox="0 0 12 14"
     xmlns="http://www.w3.org/2000/svg"
@@ -883,7 +883,7 @@ exports[`Icon should render TickIcon 1`] = `
     <svg
       aria-hidden="true"
       class="cmds-icon cmds-icon--size-16 cmds-icon--block"
-      fill="red"
+      fill="currentColor"
       focusable="false"
       viewBox="0 0 54 54"
       xmlns="http://www.w3.org/2000/svg"

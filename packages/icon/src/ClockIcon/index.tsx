@@ -7,27 +7,21 @@ interface Props extends BaseIconProps {
     color?: string;
 }
 
-/* eslint-disable max-len */
-class ClockIcon extends PureComponent<Props> {
-    render() {
-        const {color = 'currentColor'} = this.props;
-
-        return (
-            <Icon
-                viewBox="0 0 24 24"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                {...this.props}
-                fill="none"
-                stroke={color}
-            >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 6v6l4 2" />
-            </Icon>
-        );
-    }
+const ClockIcon = ({color = 'currentColor', ...rest}: Props) => {
+    return (
+        <Icon
+            viewBox="0 0 24 24"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            {...rest}
+            fill="none"
+            stroke={color}
+        >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 6v6l4 2" />
+        </Icon>
+    );
 }
 
 export {ClockIcon};
-/* eslint-disable max-len */

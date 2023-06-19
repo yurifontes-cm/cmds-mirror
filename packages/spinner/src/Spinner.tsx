@@ -5,7 +5,6 @@ import './Spinner.scss';
 export interface SpinnerProps {
     size?: 'small' | 'large' | 'full';
 }
-
 const Spinner = ({size = 'small'}: SpinnerProps) => {
     return (
         <div

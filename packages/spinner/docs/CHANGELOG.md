@@ -1,6 +1,6 @@
 #### 5.2.1 (16 Jun 2023)
+* Change: Spinner is now a function component.
 * Change: Remove aria role and aria live.
-* Change: PureComponent to Function Component.
 
 #### 5.2.0 (26 Oct 2022)
 * Add: Interface css Custom properties.
