@@ -1,3 +1,6 @@
+### 17.1.3 (19 Jun 2023)
+* Change: make media queries REM-based to better accomodate text zooming.
+
 ### 17.1.2 (4 Apr 2023)
 * Fix: Behavior of cmHeader on TabsMode is not different.
 

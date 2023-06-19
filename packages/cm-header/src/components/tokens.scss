@@ -24,11 +24,11 @@ $cm-header-breadcrumb-color-dark: rgba(51, 60, 78, 0.5);
 
 $cm-header-logo-height: 53.0008px;
 
-$cm-header-small-screen-breakpoint: 1024px;
-$cm-header-medium-screen-breakpoint: 1132px;
-$cm-header-large-screen-breakpoint: 1280px;
-$cm-header-height-small: 48px;
-$cm-header-agency-height-large: 80px;
+$cm-header-small-screen-breakpoint: rem(1024);
+$cm-header-medium-screen-breakpoint: rem(1132);
+$cm-header-large-screen-breakpoint: rem(1280);
+$cm-header-height-small: rem(48);
+$cm-header-agency-height-large: rem(80);
 
 /**
  * What are the layers here?
