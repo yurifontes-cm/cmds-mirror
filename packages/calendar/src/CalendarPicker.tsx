@@ -257,6 +257,7 @@ const CalendarPicker = ({
             className={classNames({
                 'cmds-calendarpicker': true,
                 [`cmds-calendarpicker--is-invalid`]: isInvalid,
+                [`cmds-calendarpicker--is-clearable`]: isClearable,
                 [`js-calendarpicker-${id}`]: true,
                 [`cmds-calendarpicker-${id}`]: true,
                 [`cmds-calendarpicker--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,

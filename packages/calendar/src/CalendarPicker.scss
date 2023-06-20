@@ -4,8 +4,12 @@
 .cmds-calendarpicker {
     --solar-interface-input-border-color: $cmds-g-color-border-primary;
     --solar-interface-input-focus-outer-ring-color: $cmds-g-color-blue-400;
-    --solar-interface-input-padding: 0 px(40) 0 px($cmds-g-space-small);
+    --solar-interface-input-padding: 0 px($cmds-g-space-small) 0 px($cmds-g-space-small);
     position: relative;
+}
+
+.cmds-calendarpicker.cmds-calendarpicker--is-clearable {
+    --solar-interface-input-padding: 0 px(40) 0 px($cmds-g-space-small);
 }
 
 .cmds-calendarpicker.cmds-calendarpicker--is-invalid {
