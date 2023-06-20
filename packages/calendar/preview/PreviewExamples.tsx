@@ -273,6 +273,11 @@ const calendarPickerControls = [
                 name: 'Competing calendar test',
                 id: 'hasCompetingCalendar',
             },
+
+            {
+                name: 'isClearable',
+                id: 'isClearable',
+            },
         ],
     },
 ];
@@ -289,6 +294,7 @@ const calendarPickerControlSetup = {
         hasLabel: true,
         viewport: false,
         hasCompetingCalendar: false,
+        isClearable: false,
     },
 }
 
@@ -337,6 +343,7 @@ const CalendarPickerExample = ({controlState}) => {
                 }}
             /></div> : null}
             <CalendarPicker
+                isClearable={controlState.isClearable}
                 hideLabel={!controlState.hasLabel}
                 disabledDatesBy={controlState.disabledCustom ? (dateObj) => {
                     const {day, month, year} = dateObj;
