@@ -272,7 +272,7 @@ const calendarPickerControls = [
             {
                 name: 'Competing calendar test',
                 id: 'hasCompetingCalendar',
-            }
+            },
         ],
     },
 ];
@@ -297,6 +297,8 @@ const CalendarPickerExample = ({controlState}) => {
     const {numberOfMonths} = controlState;
 
     const [theDate, setTheDate] = useState('2022-02-02');
+
+    const [theSecondDate, setTheSecondDate] = useState('2023-03-03');
 
     const [commitList, setCommitList] = useState([]);
 
@@ -364,6 +366,38 @@ const CalendarPickerExample = ({controlState}) => {
                 date={theDate}
                 onChange={(newDate) => {
                     setTheDate(newDate)
+                }
+            } />
+             <CalendarPicker
+                 hideLabel={!controlState.hasLabel}
+                 disabledDatesBy={controlState.disabledCustom ? (dateObj) => {
+                    const {day, month, year} = dateObj;
+
+                          if (day > 5 && day < 10) {
+                              return true;
+                          }
+
+                          return false;
+                } : undefined}
+                 onCommit={
+                    (newDate, validationMessage) => {
+                        if (validationMessage.isValid) {
+                            addToCommitList(newDate);
+                        } else {
+                            addToCommitList(`Error: ${validationMessage.message}`);
+                        }
+
+                    }}
+                 isInvalid={controlState.hasError}
+                 errorMessage={'Please use the format YYYY-MM-DD'}
+                 disabledDatesAfter={controlState.disabledAfter ? disabledDate : undefined}
+                 disabledDatesBefore={controlState.disabledBefore ? disabledDate : undefined}
+                 numberOfMonths={numberOfMonths}
+                 label="I'm a calendar picker"
+                 id="second"
+                 date={theSecondDate}
+                 onChange={(newDate) => {
+                    setTheSecondDate(newDate)
                 }
             } />
             <div>

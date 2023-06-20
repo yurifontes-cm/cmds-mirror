@@ -156,9 +156,8 @@ const useCalendarKeys = ({id, onKeyDown, setCalendarDate, onKeyboardUpdate, curr
 
             const focusableElement = focusCalendar.querySelector('.cmds-calendar__day-button.is-keyboard-active');
 
-            const inputElement = document.querySelector(`.cmds-calendar-picker__input`);
-
-            const isInputElement = activeElement!.isSameNode(inputElement);
+            // double check we're not stealing focus from an input
+            const isInputElement = activeElement?.tagName.toLowerCase() === 'input';
 
             if (focusableElement && !isInputElement) {
                 (focusableElement as HTMLElement).focus();

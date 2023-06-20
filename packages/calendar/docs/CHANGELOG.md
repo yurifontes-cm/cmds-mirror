@@ -1,3 +1,6 @@
+#### 4.0.5 (20 Jun 2023)
+* Fix: situation where multiple `<CalendarPicker>` was too aggressive in stealing focus from an input for keyboard calendar controls.
+
 #### 4.0.4 (20 Jun 2023)
 * Fix: add in border color change on `isInvalid` being true.
 
