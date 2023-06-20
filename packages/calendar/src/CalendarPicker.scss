@@ -8,6 +8,22 @@
     position: relative;
 }
 
+.cmds-calendarpicker.cmds-calendarpicker--is-invalid {
+    --solar-interface-input-border-color: $cmds-g-form-invalid-focus-border-color;
+    --solar-interface-input-hover-border-color: $cmds-g-form-invalid-focus-border-color;
+
+    --solar-interface-input-hover-inner-ring-size: 6px;
+    --solar-interface-input-hover-inner-ring-color: $cmds-g-color-grey-100;
+
+    --solar-interface-input-hover-outer-ring-size: 0;
+
+    --solar-interface-input-focus-inner-ring-size: 2px;
+    --solar-interface-input-focus-inner-ring-color: $cmds-g-color-white;
+
+    --solar-interface-input-focus-outer-ring-size: 4px;
+    --solar-interface-input-focus-outer-ring-color: $cmds-g-color-blue-400;
+}
+
 .cmds-calendar-picker__input {
     min-height: px($cmds-g-form-min-height);
 }

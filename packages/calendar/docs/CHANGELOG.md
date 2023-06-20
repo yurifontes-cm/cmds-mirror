@@ -1,3 +1,6 @@
+#### 4.0.4 (20 Jun 2023)
+* Fix: add in border color change on `isInvalid` being true.
+
 #### 4.0.3 (15 Jun 2023)
 * Fix: text zoom on calendar
 
