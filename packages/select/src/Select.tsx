@@ -4,7 +4,7 @@ import {Select as SolarSelect} from '@solar/react-select';
 import {FormHint} from '@cmds/form-hint';
 import './Select.scss';
 
-interface SelectProps {
+interface SelectProps extends React.HTMLProps<HTMLSelectElement> {
     /**
      * Allows you to add a component or element that appears to the right of the Select.
      */
@@ -67,7 +67,7 @@ interface SelectProps {
     qaOverride?: string;
 }
 
-const Select = forwardRef<HTMLSelectElement, SelectProps & React.HTMLProps<HTMLSelectElement>>(({
+const Select = forwardRef<HTMLSelectElement, SelectProps>(({
     connectRight,
     hasPlaceholder = true,
     placeholderText = 'Select...',
