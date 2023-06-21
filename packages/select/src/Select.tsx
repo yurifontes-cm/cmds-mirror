@@ -67,7 +67,7 @@ interface SelectProps {
     qaOverride?: string;
 }
 
-const Select = forwardRef<HTMLSelectElement, SelectProps>(({
+const Select = forwardRef<HTMLSelectElement, SelectProps & React.HTMLProps<HTMLSelectElement>>(({
     connectRight,
     hasPlaceholder = true,
     placeholderText = 'Select...',

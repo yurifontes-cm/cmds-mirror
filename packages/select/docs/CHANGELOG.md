@@ -1,3 +1,6 @@
+#### 15.0.4 (21 Jun 2023)
+* Fix: Type missing around HTML Select props.
+
 #### 15.0.3 (16 Jun 2023)
 * Change: PureComponent to Function Component
 
