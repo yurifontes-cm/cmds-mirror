@@ -1611,10 +1611,10 @@
   dependencies:
     "@cmds/css-internal" "6.3.2"
 
-"@cmds/select@^15.0.3":
-  version "15.0.3"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/select/-/select-15.0.3.tgz#73e15c0f2c7d612eaffa7a54610539312cdaca5a"
-  integrity sha512-9zVLu7TkpwacxLetIMNd/xnFUdO+6V6oDqBytqT4nR7X0441/k4bRM5lQmx9g2pV0wOt0xlsDKQxNxTsVbsNXQ==
+"@cmds/select@^15.0.5":
+  version "15.0.5"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/select/-/select-15.0.5.tgz#9017cf93adb642c46b2806423f62e1e9c3d4facb"
+  integrity sha512-YZsxVSGyn3232GX3uQ3yf7fNwvlfve6owsdupcq2nkQcAGEarO0ckbc1bLGJ6VRdubtVBwQ0GOgrhzMLKHwi1A==
 
 "@cmds/skeleton-loader@^4.0.1":
   version "4.0.1"
