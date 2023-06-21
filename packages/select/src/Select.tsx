@@ -6,6 +6,10 @@ import './Select.scss';
 
 interface SelectProps {
     /**
+     * Allows you to automatically focus the select box on render. We advise caution when doing this.
+     */
+    autoFocus?: boolean;
+    /**
      * Allows you to add a component or element that appears to the right of the Select.
      */
     connectRight?: React.ReactNode | React.ReactNode[];
