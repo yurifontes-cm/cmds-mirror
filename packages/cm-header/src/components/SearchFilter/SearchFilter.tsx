@@ -22,6 +22,7 @@ const SearchFilter = ({onChange, filterText, results}: SearchFilterProps) => (
                 tabIndex={-1}
                 type="search"
                 value={filterText || ''}
+                autoFocus
             />
             <strong aria-live="polite" className="h-hide-visually" role="status">
                 {results} results are available.

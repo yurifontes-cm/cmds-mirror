@@ -72,8 +72,8 @@ class AgencyClientMenuBase extends Component<AgencyClientMenuProps, AgencyClient
                                     key={`${dropDownMenuId}-clientmenu-${id}`}
                                     keyName={`${dropDownMenuId}-clientmenu-${id}`}
                                     role="presentation"
-                                    link={`/?ID=${id}`}
                                     qaHook={`qa-${dropDownMenuId}-clientmenu-${id}`}
+                                    searchFilter={searchFilter}
                                 />
                             ))}
                         </ul>
