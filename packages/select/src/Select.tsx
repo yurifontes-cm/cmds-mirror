@@ -4,7 +4,7 @@ import {Select as SolarSelect} from '@solar/react-select';
 import {FormHint} from '@cmds/form-hint';
 import './Select.scss';
 
-interface SelectProps extends React.HTMLProps<HTMLSelectElement> {
+interface SelectProps {
     /**
      * Allows you to add a component or element that appears to the right of the Select.
      */
@@ -45,6 +45,14 @@ interface SelectProps extends React.HTMLProps<HTMLSelectElement> {
      * Provides a label for the component. Hide with `hideLabel`.
      */
     label: string;
+    /**
+     * Identifier a named group.
+     */
+    name?: string;
+    /**
+     * A function that is called when a change in the component is detected.
+     */
+    onChange?: (event: React.FormEvent<HTMLSelectElement>) => void;
     /**
      * Sets the component to require user input for successful form submission.
      */
