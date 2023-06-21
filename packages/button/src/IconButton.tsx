@@ -1,4 +1,4 @@
-import React, {PureComponent, forwardRef} from 'react';
+import React, {forwardRef} from 'react';
 import classNames from 'classnames';
 import {Button as SolarButton} from '@solar/react-button';
 import './IconButton.scss';
@@ -38,6 +38,10 @@ export interface Props {
      */
     iconTitle: string;
     /**
+     * Switches the button to block mode, to be used when the icon button is not in a paragraph.
+     */
+    isBlock?: boolean;
+    /**
      * A unique identifier for the component.
      */
     id: string;
@@ -72,6 +76,7 @@ const IconButton = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
             form,
             id,
             iconTitle,
+            isBlock = false,
             target,
             type = 'button',
             qaOverride,
@@ -85,6 +90,7 @@ const IconButton = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
             [`qa-button-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
             [`cmds-icon-button--${appearance}`]: appearance,
+            [`cmds-icon-button--block`]: isBlock,
             'cmds-icon-button--has-focus-visible': hasFocusVisible,
         });
 

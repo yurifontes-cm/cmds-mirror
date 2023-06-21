@@ -68,6 +68,10 @@
     display: inline-block;
 }
 
+.cmds-icon-button.cmds-icon-button--block {
+    display: block;
+}
+
 /**
  * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
  */
