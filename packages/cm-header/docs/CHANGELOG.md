@@ -1,3 +1,6 @@
+### 17.1.4 (21 Jun 2023)
+* Add: Add instrumentation and autofocus to cmHeader client switcher (Agency)
+
 ### 17.1.3 (19 Jun 2023)
 * Change: make media queries REM-based to better accomodate text zooming.
 
