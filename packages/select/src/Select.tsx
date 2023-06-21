@@ -20,7 +20,7 @@ interface SelectProps {
     /**
      * Signals that the component is disabled.
      */
-    disabled: boolean;
+    disabled?: boolean;
     /**
      * Sets the error message, dependant on `isInvalid`.
      */
@@ -28,11 +28,11 @@ interface SelectProps {
     /**
      * Signals if the placeholder is present or disabled.
      */
-    hasPlaceholder: boolean;
+    hasPlaceholder?: boolean;
     /**
      * Visually hides the label.
      */
-    hideLabel: boolean;
+    hideLabel?: boolean;
     /**
      * A unique identifier for the component.
      */
@@ -60,7 +60,7 @@ interface SelectProps {
     /**
      * Allows you to set the placeholder text.
      */
-    placeholderText: string;
+    placeholderText?: string;
     /**
      * Specifies the value of the Select.
      */
