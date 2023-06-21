@@ -58,6 +58,10 @@ interface SelectProps {
      */
     onChange?: (event: React.FormEvent<HTMLSelectElement>) => void;
     /**
+     * A function that is called when a keydown is detected.
+     */
+    onKeyDown?: (event: React.KeyboardEvent<HTMLSelectElement>) => void;
+    /**
      * Sets the component to require user input for successful form submission.
      */
     required?: boolean;
