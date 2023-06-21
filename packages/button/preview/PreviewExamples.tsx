@@ -200,6 +200,18 @@ const controls = [
         ],
     },
     {
+        name: 'Block setting',
+        id: 'block',
+        type: 'options',
+        viewCategories: ['iconButton'],
+        values: [
+            {
+                name: 'Block mode',
+                id: 'isBlock',
+            },
+        ],
+    },
+    {
         name: 'Loading',
         id: 'loading',
         viewCategories: ['button'],
@@ -297,6 +309,7 @@ const controlSetup = {
         viewCategory: 'button',
         isInlineText: false,
         isLink: false,
+        isBlock: false,
     },
 };
 
@@ -357,6 +370,7 @@ const interactiveExample = ({controlState}) => {
                 target={controlState.isLink ? '_blank' : undefined}
                 id="example-icon-button"
                 onClick={() => {}}
+                isBlock={controlState.isBlock}
                 iconTitle="Close this thing">
                 {controlState.appearance === 'none' ? <CloseCircleIcon size="32" /> : <InboxIcon />}
             </IconButton>
