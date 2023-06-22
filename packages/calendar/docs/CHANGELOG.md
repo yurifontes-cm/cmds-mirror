@@ -1,3 +1,6 @@
+#### 4.1.0 (20 Jun 2023)
+* Add: `isClearable` option to hide the clear button. Defaults to `false`.
+
 #### 4.0.5 (20 Jun 2023)
 * Fix: situation where multiple `<CalendarPicker>` was too aggressive in stealing focus from an input for keyboard calendar controls.
 

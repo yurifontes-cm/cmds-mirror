@@ -27,6 +27,8 @@ interface CalendarPickerProps {
     numberOfMonths?: 'one' | 'two';
     /** Allows for setting the picker active externally */
     isCalendarExternallyActive?: boolean;
+    /** Enables a clickable clear button to clear the input  */
+    isClearable?: boolean;
     /** A unique identifier for the component. Adds a qa hook. */
     id: string;
     /** Allows for setting different formats */
@@ -64,6 +66,7 @@ const CalendarPicker = ({
     date,
     onChange,
     isInvalid = false,
+    isClearable = false,
     errorMessage = '',
     format = 'iso',
     label,
@@ -254,6 +257,7 @@ const CalendarPicker = ({
             className={classNames({
                 'cmds-calendarpicker': true,
                 [`cmds-calendarpicker--is-invalid`]: isInvalid,
+                [`cmds-calendarpicker--is-clearable`]: isClearable,
                 [`js-calendarpicker-${id}`]: true,
                 [`cmds-calendarpicker-${id}`]: true,
                 [`cmds-calendarpicker--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
@@ -322,7 +326,7 @@ const CalendarPicker = ({
                 <p id={`cmds-calendarpicker-${id}-screenreader-message`} className="cmds-g-visuallyhidden">
                     Press the down arrow key to select a date.  Press enter to select a date. Press escape to cancel.
                 </p>
-                {date !== ''
+                {isClearable && date !== ''
                     ? <div className="cmds-calendarpicker__clear">
                         <button
                             className="cmds-calendarpicker__clear-button qa-cmds-calendar-clear-button"
