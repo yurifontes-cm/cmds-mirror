@@ -16,7 +16,27 @@ export interface ValidationMessage {
     response: 'success' | 'invalid' | 'disabled' | 'empty';
 }
 
+export interface CustomDateFormat {
+    placeholder: string;
+    // take any string and convert to `{day, month year}`
+    formatInput: (dateString: string) => {
+        day: number;
+        month: number;
+        year: number;
+    };
+    // take `{day, month year}` and convert to your string output
+    formatOutput: (dateObject: {
+        day: number;
+        month: number;
+        year: number;
+    }) => string;
+    // takes the date string and returns a boolean for validity
+    validFunction: (dateString: string) => boolean;
+}
+
 interface CalendarPickerProps {
+    /** Custom format for the calendar picker. */
+    customFormat?: CustomDateFormat;
     /** Custom function to disable specific days */
     disabledDatesBy?: (date: SimpleDateObject) => boolean;
     /** A date object `{day, month, year}` of dates to disable before.  */
@@ -69,6 +89,7 @@ const CalendarPicker = ({
     isClearable = false,
     errorMessage = '',
     format = 'iso',
+    customFormat,
     label,
     maxLength = 10,
     hideLabel = false,
@@ -95,7 +116,7 @@ const CalendarPicker = ({
         },
     }
 
-    const dateSetting = dateFormats[format];
+    const dateSetting = customFormat || dateFormats[format];
 
     const inputRef = useRef<HTMLInputElement>(null);
 
