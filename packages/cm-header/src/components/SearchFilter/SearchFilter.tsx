@@ -5,9 +5,10 @@ interface SearchFilterProps {
     onChange: (event: React.FormEvent<HTMLInputElement>) => void;
     filterText?: string;
     results: number;
+    autoFocus: boolean;
 }
 
-const SearchFilter = ({onChange, filterText, results}: SearchFilterProps) => (
+const SearchFilter = ({onChange, filterText, results, autoFocus}: SearchFilterProps) => (
     <div className="cmds-header__search-filter">
         <div className="cmds-header__search-filter-inner">
             <label className="cmds-header__search-label h-hide-visually" htmlFor="client-switcher-filter">
@@ -22,7 +23,7 @@ const SearchFilter = ({onChange, filterText, results}: SearchFilterProps) => (
                 tabIndex={-1}
                 type="search"
                 value={filterText || ''}
-                autoFocus
+                autoFocus={autoFocus}
             />
             <strong aria-live="polite" className="h-hide-visually" role="status">
                 {results} results are available.

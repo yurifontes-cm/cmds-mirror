@@ -1,28 +1,19 @@
 import classNames from 'classnames';
 import React from 'react';
-
 import './DropDownMenuItem.scss';
 
 interface DropDownMenuItemProps {
     keyName: string;
     id: string;
+    link: string;
     activeItem: string;
     qaHook: string;
     hasDivider?: boolean;
     name: string;
     role?: 'presentation';
-    searchFilter?: string;
 }
 
-const DropDownMenuItem = ({id, keyName, hasDivider, qaHook, name, activeItem, role, searchFilter}: DropDownMenuItemProps) => {
-    const params = new URLSearchParams();
-
-    params.append('ID', id);
-    params.append('switcher', 'true');
-
-    if (searchFilter) {
-        params.append('filtered', 'true');
-    }
+const DropDownMenuItem = ({id, keyName, hasDivider, qaHook, link, name, activeItem, role}: DropDownMenuItemProps) => {
 
     return (
         <li
@@ -39,7 +30,7 @@ const DropDownMenuItem = ({id, keyName, hasDivider, qaHook, name, activeItem, ro
                     'is-active': id === activeItem,
                     [qaHook]: true,
                 })}
-                href={`/?${params.toString()}`}
+                href={link}
                 tabIndex={0}>
                 {name}
             </a>
