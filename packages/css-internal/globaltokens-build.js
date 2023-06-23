@@ -262,6 +262,14 @@ const primaryBackgrounds = [
         description: 'Dark background colour',
         category: categories.background,
     }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-background-primary',
+        value: '#fff',
+        keywords: ['background'],
+        description: 'Main base background color used in our application',
+        category: categories.color,
+    }),
 ];
 
 const statusBackgrounds = [

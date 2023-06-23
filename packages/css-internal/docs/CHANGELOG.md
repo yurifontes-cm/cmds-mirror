@@ -1,3 +1,6 @@
+#### 7.2.0 (23 Jun 2023)
+* Add: `$cmds-g-color-background-primary` to create a token for the main background colour in the application.
+
 #### 7.1.0 (25 Jan 2023)
 * Add: `$cmds-g-color-text-error` for `#ad0201` hex value.
 
