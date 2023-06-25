@@ -1503,6 +1503,14 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
+"@cmds/css-internal@^7.2.0":
+  version "7.2.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-7.2.0.tgz#46dcb2b8ceccc3ce9ff19b0be6a460e11be920d4"
+  integrity sha512-/xRio/zf69KiJVYuOtjNOKDXUDBdZv71ejCwLEwCqT315XllXFB0KHRWObjIGmh+2OKR25cuHx6AVk9VD6c3Og==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    esm "^3.2.25"
+
 "@cmds/date-picker@^2.0.2":
   version "2.0.2"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/date-picker/-/date-picker-2.0.2.tgz#37185e0c6488b2772f637de421aff812b04eb474"
