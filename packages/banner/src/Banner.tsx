@@ -41,13 +41,12 @@ export interface BannerProps {
     qaOverride?: string;
 }
 
-const Banner = ({appearance = 'info', hasIcon = true, children, heading, id, onClose = () => {}, type = 'simple', qaOverride}: BannerProps) => {
+const Banner = ({appearance = 'info', hasIcon = true, children, heading, id, onClose, type = 'simple', qaOverride}: BannerProps) => {
 
-    const callBackFn = onClose;
 
         const classList = classNames({
             'cmds-banner': true,
-            'cmds-banner--has-close-button': callBackFn,
+            'cmds-banner--has-close-button': onClose,
             [`cmds-banner--${appearance}`]: appearance,
             [`cmds-banner--${type}`]: type,
             [`qa-banner-${id}`]: !qaOverride,
@@ -81,12 +80,12 @@ const Banner = ({appearance = 'info', hasIcon = true, children, heading, id, onC
                         {children && <div className="cmds-banner__text">{children}</div>}
                     </div>
                 </div>
-                {callBackFn && (
+                {Boolean(onClose) && (
                     <div className="cmds-banner__close">
                         <IconButton
                             id={`banner-close-${id}`}
                             appearance="simple"
-                            onClick={callBackFn}
+                            onClick={onClose}
                             iconTitle="Close the banner"
                         >
                             <CloseIcon size="small" />

@@ -1,3 +1,6 @@
+#### 22.2.0 (21 Jun 2023)
+* Add: `isBlock` to enable the IconButton to manage added white space to implementations.
+
 #### 22.1.0 (1 Jun 2023)
 * Add: New custom property to IconButton to adjust padding in `none` appearance.
 

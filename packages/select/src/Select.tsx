@@ -6,6 +6,10 @@ import './Select.scss';
 
 interface SelectProps {
     /**
+     * Allows you to automatically focus the select box on render. We advise caution when doing this.
+     */
+    autoFocus?: boolean;
+    /**
      * Allows you to add a component or element that appears to the right of the Select.
      */
     connectRight?: React.ReactNode | React.ReactNode[];
@@ -20,7 +24,7 @@ interface SelectProps {
     /**
      * Signals that the component is disabled.
      */
-    disabled: boolean;
+    disabled?: boolean;
     /**
      * Sets the error message, dependant on `isInvalid`.
      */
@@ -28,11 +32,11 @@ interface SelectProps {
     /**
      * Signals if the placeholder is present or disabled.
      */
-    hasPlaceholder: boolean;
+    hasPlaceholder?: boolean;
     /**
      * Visually hides the label.
      */
-    hideLabel: boolean;
+    hideLabel?: boolean;
     /**
      * A unique identifier for the component.
      */
@@ -46,13 +50,33 @@ interface SelectProps {
      */
     label: string;
     /**
+     * Identifier a named group.
+     */
+    name?: string;
+    /**
+     * A function that is called when a change in the component is detected.
+     */
+    onChange?: (event: React.FormEvent<HTMLSelectElement>) => void;
+    /**
+     * A function that is called when a click on the component is detected.
+     */
+    onClick?: (event: React.MouseEvent<HTMLSelectElement>) => void;
+    /**
+     * A function that is called when a keydown is detected.
+     */
+    onKeyDown?: (event: React.KeyboardEvent<HTMLSelectElement>) => void;
+    /**
+     * A function that is called when a onMouseDown is detected.
+     */
+    onMouseDown?: (event: React.MouseEvent<HTMLSelectElement>) => void;
+    /**
      * Sets the component to require user input for successful form submission.
      */
     required?: boolean;
     /**
      * Allows you to set the placeholder text.
      */
-    placeholderText: string;
+    placeholderText?: string;
     /**
      * Specifies the value of the Select.
      */
@@ -67,7 +91,7 @@ interface SelectProps {
     qaOverride?: string;
 }
 
-const Select = forwardRef<HTMLSelectElement, SelectProps & React.HTMLProps<HTMLSelectElement>>(({
+const Select = forwardRef<HTMLSelectElement, SelectProps>(({
     connectRight,
     hasPlaceholder = true,
     placeholderText = 'Select...',

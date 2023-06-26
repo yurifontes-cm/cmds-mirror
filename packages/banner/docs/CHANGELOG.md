@@ -1,3 +1,6 @@
+#### 14.1.2 (22 Jun 2023)
+* Fix: The close button on the banner only appears if you set `onClose`.
+
 #### 14.1.1 (16 Jun 2023)
 * Change: convert banner to function component.
 
