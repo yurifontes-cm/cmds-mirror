@@ -270,6 +270,14 @@ const primaryBackgrounds = [
         description: 'Main base background color used in our application',
         category: categories.color,
     }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-focus',
+        value: '#63b1f9',
+        keywords: ['focus'],
+        description: 'Main focus colour.',
+        category: categories.color,
+    }),
 ];
 
 const statusBackgrounds = [

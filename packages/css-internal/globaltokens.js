@@ -283,6 +283,34 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-color-background-primary",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#fff",
+		"description": "Main base background color used in our application",
+		"keywords": [
+			"background"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-color-focus",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#63b1f9",
+		"description": "Main focus colour.",
+		"keywords": [
+			"focus"
+		],
+		"actualvalue": "#63b1f9"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-color-bg-status-success",
 		"hidden": false,
 		"type": "global-token",
