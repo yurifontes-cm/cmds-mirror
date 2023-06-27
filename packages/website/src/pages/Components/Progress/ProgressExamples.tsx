@@ -239,6 +239,10 @@ const Example = () => {${exampleState.type === 'steps' ? `
                 ? `
             theme={theme}`
                 : ``
+        }${exampleState.appearance
+                ? `
+            appearance="${exampleState.appearance}"`
+                : ``
         }${exampleState.color
                 ? `
             color="${exampleState.color}"`
@@ -253,7 +257,8 @@ const Example = () => {${exampleState.type === 'steps' ? `
             percentSlot="${getPercentSlot[exampleState.type]}"`
                         : ``
                 }
-            percent={50} // display of the bar${
+            percent={50} // display of the bar
+            stepMax={100}${
                 exampleState.hasDescriptionSlot
                     ? `
             ${
