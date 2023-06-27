@@ -76,7 +76,11 @@ const controls = [
             {
                 name: 'Dismissible',
                 id: 'isDismissible'
-            }
+            },
+            {
+                name: 'Custom theme',
+                id: 'hasTheme',
+            },
         ],
     },
 ];
@@ -255,7 +259,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
         'multiple': <ToasterExample />
     }
 
-    return showToastExample[exampleState.composition];
+    return (
+        <div className={exampleState.hasTheme && 'c-preview-toast-theme'}>
+            {showToastExample[exampleState.composition]}
+        </div>
+    );
 }
 
 const examples = [

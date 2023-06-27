@@ -1,63 +1,89 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-toast-animation: cmds-slightfade $cmds-g-transition-slow;
+    --cmds-interface-toast-background-color: $cmds-toast-background-color;
+    --cmds-interface-toast-border-weight: 1px;
+    --cmds-interface-toast-border-color: $cmds-toast-border-color;
+    --cmds-interface-toast-border-radius: rem($cmds-toast-border-radius);
+    --cmds-interface-toast-box-shadow: $cmds-toast-shadow;
+    --cmds-interface-toast-max-width: rem($cmds-toast-max-width);
+    --cmds-interface-toast-vertical-padding: $cmds-toast-padding;
+    --cmds-interface-toast-left-padding: calc($cmds-toast-padding + px($cmds-toast-status-line-width)); // side border width
+    --cmds-interface-toast-right-padding: rem($cmds-g-space-large);
+    --cmds-interface-toast-side-border-radius: rem($cmds-toast-status-line-border-radius);
+    --cmds-interface-toast-side-border-width: rem($cmds-toast-status-line-width);
+    --cmds-interface-toast-appearance-caution-background-color: $cmds-toast-status-caution-background-color;
+    --cmds-interface-toast-appearance-success-background-color: $cmds-toast-status-success-background-color;
+    --cmds-interface-toast-appearance-error-background-color: $cmds-toast-status-error-background-color;
+    --cmds-interface-toast-paragraph-font-size: rem($cmds-toast-paragraph-font-size);
+    --cmds-interface-toast-paragraph-spacing: rem($cmds-toast-paragraph-spacing-below);
+    --cmds-interface-toast-heading-font-weight: $cmds-toast-heading-font-weight;
+    --cmds-interface-toast-heading-spacing: rem($cmds-toast-heading-spacing-below);
+
+    --cmds-interface-toaster-spacing: rem($cmds-toaster-spacing-between);
+    --cmds-interface-toaster-position-offset-size: rem($cmds-toaster-position-offset-size);
+}
+
 /**
  * 1. Defensive line-height for when parent is aligned center, e.g. Journeys.
  */
 
 .cmds-toast {
-    animation: cmds-slightfade $cmds-g-transition-slow;
-    background: $cmds-toast-background-color;
-    border: 1px solid $cmds-toast-border-color;
-    border-radius: rem($cmds-toast-border-radius);
-    box-shadow: $cmds-toast-shadow;
-    max-width: rem($cmds-toast-max-width);
+    animation: var(--cmds-interface-toast-animation);
+    background: var(--cmds-interface-toast-background-color);
+    border: var(--cmds-interface-toast-border-weight) solid var(--cmds-interface-toast-border-color);
+    border-radius: var(--cmds-interface-toast-border-radius);
+    box-shadow: var(--cmds-interface-toast-box-shadow);
+    color: var(--cmds-interface-toast-text-color, $cmds-g-color-text-primary);
+    max-width: var(--cmds-interface-toast-max-width);
     text-align: left; // [1]
     width: 100%;
 }
 
 .cmds-toast__inner::before {
-    border-bottom-left-radius: rem($cmds-toast-status-line-border-radius);
-    border-top-left-radius: rem($cmds-toast-status-line-border-radius);
+    border-bottom-left-radius: var(--cmds-interface-toast-side-border-radius);
+    border-top-left-radius: var(--cmds-interface-toast-side-border-radius);
     content: '';
     height: 100%;
     left: 0;
     position: absolute;
     top: 0;
-    width: rem($cmds-toast-status-line-width);
+    width: var(--cmds-interface-toast-side-border-width);
 }
 
 .cmds-toast--caution .cmds-toast__inner::before {
-    background-color: $cmds-toast-status-caution-background-color;
+    background-color: var(--cmds-interface-toast-appearance-caution-background-color);
 }
 
 .cmds-toast--success .cmds-toast__inner::before {
-    background-color: $cmds-toast-status-success-background-color;
+    background-color: var(--cmds-interface-toast-appearance-success-background-color);
 }
 
 .cmds-toast--error .cmds-toast__inner::before {
-    background-color: $cmds-toast-status-error-background-color;
+    background-color: var(--cmds-interface-toast-appearance-error-background-color);
 }
 
 .cmds-toast__inner {
-    padding-bottom: $cmds-toast-padding;
-    padding-left: calc($cmds-toast-padding + 11px); // status line size
-    padding-right: rem($cmds-g-space-large);
-    padding-top: $cmds-toast-padding;
+    padding-bottom: var(--cmds-interface-toast-vertical-padding);
+    padding-left: var(--cmds-interface-toast-left-padding);
+    padding-right: var(--cmds-interface-toast-right-padding);
+    padding-top: var(--cmds-interface-toast-vertical-padding);
     position: relative;
 }
 
 .cmds-toast__inner > p {
-    font-size: rem($cmds-toast-paragraph-font-size);
+    font-size: var(--cmds-interface-toast-paragraph-font-size);
 }
 
 .cmds-toast__inner > p:not(:last-child) {
-    margin-bottom: rem($cmds-toast-paragraph-spacing-below);
+    margin-bottom: var(--cmds-interface-toast-paragraph-spacing);
 }
 
 .cmds-toast__heading {
-    font-weight: $cmds-toast-heading-font-weight;
-    margin-bottom: rem($cmds-toast-heading-spacing-below);
+    font-weight: var(--cmds-interface-toast-heading-font-weight);
+    margin-bottom: var(--cmds-interface-toast-heading-spacing);
 }
 
 /**
@@ -68,10 +94,10 @@
  */
 
 .cmds-toast__close {
-    --cmds-interface-icon-button-simple-padding: 4px;
+    --cmds-interface-icon-button-simple-padding: rem(4);
     position: absolute;
-    right: 7px; // [1]
-    top: 7px; // [1]
+    right: rem(7); // [1]
+    top: rem(7); // [1]
 }
 
 /**
@@ -79,7 +105,7 @@
  */
 
 .cmds-toaster > .cmds-toast + .cmds-toast {
-    margin-top: rem($cmds-toaster-spacing-between);
+    margin-top: var(--cmds-interface-toaster-spacing);
 }
 
 .cmds-toaster {
@@ -88,21 +114,21 @@
 }
 
 .cmds-toaster--bottom-left {
-    bottom: rem($cmds-toaster-position-offset-size);
-    left: rem($cmds-toaster-position-offset-size);
+    bottom: var(--cmds-interface-toaster-position-offset-size);
+    left: var(--cmds-interface-toaster-position-offset-size);
 }
 
 .cmds-toaster--bottom-right {
-    bottom: rem($cmds-toaster-position-offset-size);
-    right: rem($cmds-toaster-position-offset-size);
+    bottom: var(--cmds-interface-toaster-position-offset-size);
+    right: var(--cmds-interface-toaster-position-offset-size);
 }
 
 .cmds-toaster--top-left {
-    left: rem($cmds-toaster-position-offset-size);
-    top: rem($cmds-toaster-position-offset-size);
+    left: var(--cmds-interface-toaster-position-offset-size);
+    top: var(--cmds-interface-toaster-position-offset-size);
 }
 
 .cmds-toaster--top-right {
-    right: rem($cmds-toaster-position-offset-size);
-    top: rem($cmds-toaster-position-offset-size);
+    right: var(--cmds-interface-toaster-position-offset-size);
+    top: var(--cmds-interface-toaster-position-offset-size);
 }

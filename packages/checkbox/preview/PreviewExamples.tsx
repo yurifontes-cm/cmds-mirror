@@ -75,7 +75,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     console.log('checked items: ', checkedItems);
 
     return (
-       <div className={exampleState.hasTheme && 'c-preview-checkbox-theme'}>
+        <div className={exampleState.hasTheme && 'c-preview-checkbox-theme'}>
             <div style={parentStyles}>
                <React.Fragment>
                     <Checkbox
