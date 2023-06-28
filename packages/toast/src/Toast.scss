@@ -37,7 +37,7 @@
     border: var(--cmds-interface-toast-border-weight) solid var(--cmds-interface-toast-border-color);
     border-radius: var(--cmds-interface-toast-border-radius);
     box-shadow: var(--cmds-interface-toast-box-shadow);
-    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
+    color: var(--cmds-g-color-text-primary, $cmds-toast-text-color);
     max-width: var(--cmds-interface-toast-max-width);
     text-align: left; // [1]
     width: 100%;
