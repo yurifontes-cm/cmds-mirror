@@ -15,10 +15,6 @@
 
     // global theme once we figure out what to do with this alternate color
     --cmds-interface-box-dark-background-color: $cmds-box-dark-background-color;
-
-    // global theme
-    --cmds-interface-box-background-color: var(--cmds-g-color-background-primary, $cmds-box-background-color);
-    --cmds-interface-box-border-color: var(--cmds-g-color-border-primary, $cmds-box-border-color);
 }
 
 /**
@@ -26,8 +22,8 @@
  */
 
 .cmds-box {
-    background-color: var(--cmds-interface-box-background-color);
-    border: 1px solid var(--cmds-interface-box-border-color);
+    background-color: var(--cmds-g-color-background-primary, $cmds-box-background-color);
+    border: 1px solid var(--cmds-g-color-border-primary, $cmds-box-border-color);
     border-radius: var(--cmds-interface-box-border-radius);
     box-shadow: var(--cmds-interface-box-box-shadow);
     position: relative;
