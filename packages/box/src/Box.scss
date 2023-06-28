@@ -3,8 +3,6 @@
 
 :root {
     --cmds-interface-box-border-radius: px($cmds-box-border-radius);
-    --cmds-interface-box-border-color: var(--cmds-g-color-border-primary, $cmds-box-border-color);
-    --cmds-interface-box-background-color: var(--cmds-g-color-background-primary, $cmds-box-background-color);
     --cmds-interface-box-box-shadow: 0 2px 0 0 $cmds-box-shadow-color;
     --cmds-interface-box-spacing-none: initial;
     --cmds-interface-box-spacing-tiny: rem($cmds-g-space-tiny);
@@ -14,6 +12,13 @@
     --cmds-interface-box-spacing-large: rem($cmds-g-space-large);
     --cmds-interface-box-spacing-x-large: rem($cmds-g-space-x-large);
     --cmds-interface-box-spacing-xx-large: rem($cmds-g-space-xx-large);
+
+    // global theme once we figure out what to do with this alternate color
+    --cmds-interface-box-dark-background-color: $cmds-box-dark-background-color;
+
+    // global theme
+    --cmds-interface-box-background-color: var(--cmds-g-color-background-primary, $cmds-box-background-color);
+    --cmds-interface-box-border-color: var(--cmds-g-color-border-primary, $cmds-box-border-color);
 }
 
 /**
@@ -29,7 +34,7 @@
 }
 
 .cmds-box.cmds-box--dark {
-    background-color: $cmds-box-dark-background-color;
+    background-color: var(--cmds-interface-box-dark-background-color);
     box-shadow: none;
 }
 
