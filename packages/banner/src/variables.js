@@ -19,7 +19,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-banner-background-color',
-		'value': '$cmds-g-color-border-primary',
+		'value': '$cmds-g-color-background-primary',
 		category: categories.color,
 		displayProperty: 'background',
 	},
