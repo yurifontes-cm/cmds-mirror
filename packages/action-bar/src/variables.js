@@ -11,10 +11,10 @@ const categories = {
 
 const variables = [
     {
-        id: '$cmds-actionbar-shadow',
-        value: '0 4px 8px -4px $cmds-g-color-medium-grey',
+        id: '$cmds-action-bar-shadow-color',
+        value: '$cmds-g-color-medium-grey',
         category: categories.shadow,
-        displayProperty: 'box-shadow',
+        displayProperty: 'background',
     },
     {
         'id': '$cmds-actionbar-font-size',
@@ -55,6 +55,12 @@ const variables = [
     {
         id: '$cmds-actionbar-text-color',
         value: '$cmds-g-color-text-primary',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-actionbar-background-color',
+        value: '$cmds-g-color-background-primary',
         category: categories.color,
         displayProperty: 'background',
     },

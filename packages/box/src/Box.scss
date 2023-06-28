@@ -2,9 +2,9 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-box-border-radius: rem($cmds-box-border-radius);
-    --cmds-interface-box-border-color: $cmds-box-border-color;
-    --cmds-interface-box-background-color: $cmds-box-background-color;
+    --cmds-interface-box-border-radius: px($cmds-box-border-radius);
+    --cmds-interface-box-border-color: var(--cmds-g-color-border-primary, $cmds-box-border-color);
+    --cmds-interface-box-background-color: var(--cmds-g-color-background-primary, $cmds-box-background-color);
     --cmds-interface-box-box-shadow: 0 2px 0 0 $cmds-box-shadow-color;
     --cmds-interface-box-spacing-none: initial;
     --cmds-interface-box-spacing-tiny: rem($cmds-g-space-tiny);
