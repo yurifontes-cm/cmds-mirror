@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 
 import {Radio} from '../src';
+import './Preview.scss';
 
 const controls = [
     {
@@ -30,6 +31,10 @@ const controls = [
             {
                 name: 'Disabled',
                 id: 'isDisabled',
+            },
+            {
+                name: 'Custom theme',
+                id: 'hasTheme',
             },
         ],
     },
@@ -70,64 +75,66 @@ const InteractiveExample = ({controlState: exampleState}) => {
         : {display: 'grid', gridGap: exampleState.hasBadge ? '16px' : '8px', width: '350px'};
 
     return (
-        <div style={parentStyles}>
-           <React.Fragment>
-                <Radio
-                    size={size}
-                    disabled={isDisabled}
-                    checked={isChecked('1')}
-                    onChange={() => {
-                        toggleChecked('1');
-                    }}
-                    name="edibles"
-                    label="Apples"
-                    id="example-choice-1"
-                />
-                <Radio
-                    size={size}
-                    disabled={isDisabled}
-                    checked={isChecked('2')}
-                    onChange={() => {
-                        toggleChecked('2');
-                    }}
-                    name="edibles"
-                    label="Pears are a delicious sources of vitamins"
-                    id="example-choice-2"
-                />
-                <Radio
-                    size={size}
-                    disabled={isDisabled}
-                    checked={isChecked('3')}
-                    onChange={() => {
-                        toggleChecked('3');
-                    }}
-                    name="edibles"
-                    label="Bananas"
-                    id="example-choice-3"
-                />
-                <Radio
-                    size={size}
-                    disabled={isDisabled}
-                    checked={isChecked('4')}
-                    onChange={() => {
-                        toggleChecked('4');
-                    }}
-                    name="edibles"
-                    label="Are green and stuff"
-                    id="example-choice-4"
-                />
-                <Radio
-                    size={size}
-                    name="edibles"
-                    onChange={() => {
-                        toggleChecked('5');
-                    }}
-                    label="Are totally green and stuff"
-                    id="example-choice-5"
-                    disabled={true}
-                    checked={exampleState.type === 'checkbox' ? true : undefined}
-                />
-            </React.Fragment>
+        <div className={exampleState.hasTheme && 'c-preview-radio-theme'}>
+            <div style={parentStyles}>
+               <React.Fragment>
+                    <Radio
+                        size={size}
+                        disabled={isDisabled}
+                        checked={isChecked('1')}
+                        onChange={() => {
+                            toggleChecked('1');
+                        }}
+                        name="edibles"
+                        label="Apples"
+                        id="example-choice-1"
+                    />
+                    <Radio
+                        size={size}
+                        disabled={isDisabled}
+                        checked={isChecked('2')}
+                        onChange={() => {
+                            toggleChecked('2');
+                        }}
+                        name="edibles"
+                        label="Pears are a delicious sources of vitamins"
+                        id="example-choice-2"
+                    />
+                    <Radio
+                        size={size}
+                        disabled={isDisabled}
+                        checked={isChecked('3')}
+                        onChange={() => {
+                            toggleChecked('3');
+                        }}
+                        name="edibles"
+                        label="Bananas"
+                        id="example-choice-3"
+                    />
+                    <Radio
+                        size={size}
+                        disabled={isDisabled}
+                        checked={isChecked('4')}
+                        onChange={() => {
+                            toggleChecked('4');
+                        }}
+                        name="edibles"
+                        label="Are green and stuff"
+                        id="example-choice-4"
+                    />
+                    <Radio
+                        size={size}
+                        name="edibles"
+                        onChange={() => {
+                            toggleChecked('5');
+                        }}
+                        label="Are totally green and stuff"
+                        id="example-choice-5"
+                        disabled={true}
+                        checked={exampleState.type === 'checkbox' ? true : undefined}
+                    />
+                </React.Fragment>
+            </div>
         </div>
     );
 };

@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-checkbox-label-text-color: $cmds-g-label-color;
+    --cmds-interface-checkbox-label-text-color: var(--cmds-g-color-text-primary, $cmds-g-label-color);
     --cmds-interface-checkbox-tick-weight: rem(2);
     --cmds-interface-checkbox-box-border-color: $cmds-g-color-grey-medium;
     --cmds-interface-checkbox-hover-box-inner-ring-size: 4px;
