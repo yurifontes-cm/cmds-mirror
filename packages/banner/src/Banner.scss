@@ -12,9 +12,9 @@
     --cmds-interface-banner-icon-dimensions: rem($cmds-banner-icon-min-width);
 
     // global theme
-    --cmds-interface-banner-background-color: $cmds-g-color-background-primary;
-    --cmds-interface-banner-border-color: $cmds-g-color-border-primary;
-    --cmds-interface-banner-text-color: $cmds-g-color-text-primary;
+    --cmds-interface-banner-background-color: var(--cmds-g-color-background-primary, $cmds-g-color-background-primary);
+    --cmds-interface-banner-border-color: var(--cmds-g-color-border-primary, $cmds-g-color-border-primary);
+    --cmds-interface-banner-text-color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
 
     // local theme
     --cmds-interface-banner-appearance-success-color: $cmds-banner-appearance-success-color;
