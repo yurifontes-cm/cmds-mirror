@@ -3,8 +3,10 @@
 
 :root {
     // global theme
-    --cmds-interface-action-bar-background-color: $cmds-actionbar-background-color;
-    --cmds-interface-action-bar-text-color: $cmds-actionbar-text-color;
+    --cmds-interface-action-bar-background-color: var(--cmds-g-color-background-primary, $cmds-actionbar-background-color);
+    --cmds-interface-action-bar-text-color: var(--cmds-g-color-text-primary, $cmds-actionbar-text-color);
+
+    // global theme once we figure out what these values are called
     --cmds-interface-action-bar-border-color: $cmds-g-color-border-primary-light;
     --cmds-interface-action-bar-box-shadow-color: $cmds-action-bar-shadow-color;
 
