@@ -3,21 +3,21 @@
 
 :root {
     // global theme
-    --cmds-interface-action-bar-background-color: var(--cmds-g-color-background-primary, $cmds-actionbar-background-color);
-    --cmds-interface-action-bar-text-color: var(--cmds-g-color-text-primary, $cmds-actionbar-text-color);
+    --cmds-interface-action-bar-background-color: var(--cmds-g-color-background-primary, $cmds-action-bar-background-color);
+    --cmds-interface-action-bar-text-color: var(--cmds-g-color-text-primary, $cmds-action-bar-text-color);
 
     // global theme once we figure out what these values are called
     --cmds-interface-action-bar-border-color: $cmds-g-color-border-primary-light;
     --cmds-interface-action-bar-box-shadow-color: $cmds-action-bar-shadow-color;
 
     // global state theme
-    --cmds-interface-action-bar-hover-state-background-color: $cmds-actionbar-background-color-hover;
+    --cmds-interface-action-bar-hover-state-background-color: $cmds-action-bar-background-color-hover;
 }
 
 /**
- * ActionBar
+ * action-bar
  *
- * 1. Forces SVG elements used in the ActionBarButton to be display block, removing
+ * 1. Forces SVG elements used in the action-barButton to be display block, removing
  *    unwanted whitespace.
  */
 
@@ -27,7 +27,7 @@
     border-radius: px($cmds-g-border-radius-small);
     box-shadow: 0 4px 8px -4px var(--cmds-interface-action-bar-box-shadow-color);
     color: var(--cmds-interface-action-bar-text-color);
-    font-size: rem($cmds-actionbar-font-size);
+    font-size: rem($cmds-action-bar-font-size);
 }
 
 .cmds-action-bar__description {
@@ -84,19 +84,19 @@
 }
 
 .cmds-action-bar__button:focus {
-    outline: 2px solid $cmds-actionbar-outline-color-focus;
+    outline: 2px solid $cmds-action-bar-outline-color-focus;
 }
 
 .cmds-action-bar__button:active {
-    background-color: $cmds-actionbar-background-color-active;
+    background-color: $cmds-action-bar-background-color-active;
 }
 
 .cmds-action-bar__button.is-active {
-    background-color: $cmds-actionbar-background-color-selected;
+    background-color: $cmds-action-bar-background-color-selected;
 }
 
 .cmds-action-bar__button.is-active:hover {
-    background-color: $cmds-actionbar-background-color-selected-hover;
+    background-color: $cmds-action-bar-background-color-selected-hover;
 }
 
 .cmds-action-bar__button:disabled,
@@ -109,12 +109,12 @@
 }
 
 /**
- * Override ActionBarButton used in descriptionSlot.
+ * Override action-barButton used in descriptionSlot.
  * This changes the colour of the text to be blue.
  */
 
 .cmds-action-bar__description .cmds-action-bar__button {
-    color: $cmds-actionbar-description-button-text-color;
+    color: $cmds-action-bar-description-button-text-color;
 }
 
 /**
