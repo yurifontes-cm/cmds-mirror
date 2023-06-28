@@ -2,7 +2,6 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-radio-label-text-color: var(--cmds-g-color-text-primary, $cmds-g-label-color);
     --cmds-interface-radio-box-border-color: $cmds-g-color-grey-medium;
     --cmds-interface-radio-hover-box-inner-ring-size: 4px;
     --cmds-interface-radio-hover-box-inner-ring-color: rgba(240, 240, 240, 0.5);
@@ -30,7 +29,7 @@
 }
 
 .cmds-radio {
-    --solar-interface-radio-label-text-color: var(--cmds-interface-radio-label-text-color);
+    --solar-interface-radio-label-text-color: var(--cmds-g-color-text-primary, $cmds-radio-label-text-color);
     --solar-interface-radio-box-border-color: var(--cmds-interface-radio-box-border-color);
 
     --solar-interface-radio-hover-box-inner-ring-size: var(--cmds-interface-radio-hover-box-inner-ring-size);

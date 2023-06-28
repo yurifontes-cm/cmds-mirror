@@ -2,7 +2,6 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-checkbox-label-text-color: var(--cmds-g-color-text-primary, $cmds-g-label-color);
     --cmds-interface-checkbox-tick-weight: rem(2);
     --cmds-interface-checkbox-box-border-color: $cmds-g-color-grey-medium;
     --cmds-interface-checkbox-hover-box-inner-ring-size: 4px;
@@ -38,7 +37,7 @@
 }
 
 .cmds-checkbox {
-    --solar-interface-checkbox-label-text-color: var(--cmds-interface-checkbox-label-text-color);
+    --solar-interface-checkbox-label-text-color: var(--cmds-g-color-text-primary, $cmds-checkbox-label-text-color);
     --solar-interface-checkbox-tick-weight: var(--cmds-interface-checkbox-tick-weight);
     --solar-interface-checkbox-box-border-color: var(--cmds-interface-checkbox-box-border-color);
 

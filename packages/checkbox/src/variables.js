@@ -11,6 +11,12 @@ const categories = {
 
 const variables = [
     {
+        'id': '$cmds-checkbox-label-text-color',
+        'value': '$cmds-g-label-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
         'id': '$cmds-checkbox-label-font-size',
         'value': '$cmds-g-form-label-font-size',
         category: categories.type,

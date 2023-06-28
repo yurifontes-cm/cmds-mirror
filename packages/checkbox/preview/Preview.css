@@ -25,5 +25,5 @@
 
 .c-preview-checkbox-theme {
     background-color: peachpuff;
-    --cmds-interface-checkbox-label-text-color: red;
+    --cmds-g-color-text-primary: red;
 }

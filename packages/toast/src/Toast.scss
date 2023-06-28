@@ -8,7 +8,6 @@
     --cmds-interface-toast-border-color: $cmds-toast-border-color;
     --cmds-interface-toast-border-radius: rem($cmds-toast-border-radius);
     --cmds-interface-toast-box-shadow: $cmds-toast-shadow;
-    --cmds-interface-toast-text-color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     --cmds-interface-toast-max-width: rem($cmds-toast-max-width);
     --cmds-interface-toast-vertical-padding: $cmds-toast-padding;
     --cmds-interface-toast-left-padding: calc($cmds-toast-padding + px($cmds-toast-status-line-width)); // side border width

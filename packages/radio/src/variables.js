@@ -11,6 +11,12 @@ const categories = {
 
 const variables = [
     {
+        'id': '$cmds-radio-label-text-color',
+        'value': '$cmds-g-label-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
         id: '$cmds-radio-size-20',
         value: '20',
         category: categories.size,
