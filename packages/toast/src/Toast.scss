@@ -10,7 +10,9 @@
     --cmds-interface-toast-box-shadow: $cmds-toast-shadow;
     --cmds-interface-toast-max-width: rem($cmds-toast-max-width);
     --cmds-interface-toast-vertical-padding: $cmds-toast-padding;
-    --cmds-interface-toast-left-padding: calc($cmds-toast-padding + px($cmds-toast-status-line-width)); // side border width
+    --cmds-interface-toast-left-padding: calc(
+        $cmds-toast-padding + px($cmds-toast-status-line-width)
+    ); // side border width
     --cmds-interface-toast-right-padding: rem($cmds-g-space-large);
     --cmds-interface-toast-side-border-radius: rem($cmds-toast-status-line-border-radius);
     --cmds-interface-toast-side-border-width: rem($cmds-toast-status-line-width);
@@ -82,6 +84,7 @@
 }
 
 .cmds-toast__heading {
+    color: var(--cmds-g-color-text-primary, $cmds-toast-text-color);
     font-weight: var(--cmds-interface-toast-heading-font-weight);
     margin-bottom: var(--cmds-interface-toast-heading-spacing);
 }

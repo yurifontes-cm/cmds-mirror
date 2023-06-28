@@ -43,10 +43,18 @@
 
     --solar-interface-radio-checked-hover-box-border-color: var(--cmds-interface-radio-checked-hover-box-border-color);
 
-    --solar-interface-radio-checked-focus-box-inner-ring-size: var(--cmds-interface-radio-checked-focus-box-inner-ring-size);
-    --solar-interface-radio-checked-focus-box-inner-ring-color: var(--cmds-interface-radio-checked-focus-box-inner-ring-color);
-    --solar-interface-radio-checked-focus-box-outer-ring-size: var(--cmds-interface-radio-checked-focus-box-outer-ring-size);
-    --solar-interface-radio-checked-focus-box-outer-ring-color: var(--cmds-interface-radio-checked-focus-box-outer-ring-color);
+    --solar-interface-radio-checked-focus-box-inner-ring-size: var(
+        --cmds-interface-radio-checked-focus-box-inner-ring-size
+    );
+    --solar-interface-radio-checked-focus-box-inner-ring-color: var(
+        --cmds-interface-radio-checked-focus-box-inner-ring-color
+    );
+    --solar-interface-radio-checked-focus-box-outer-ring-size: var(
+        --cmds-interface-radio-checked-focus-box-outer-ring-size
+    );
+    --solar-interface-radio-checked-focus-box-outer-ring-color: var(
+        --cmds-interface-radio-checked-focus-box-outer-ring-color
+    );
     --solar-interface-radio-box-width: var(--cmds-interface-radio-box-width);
     --solar-interface-radio-box-height: var(--cmds-interface-radio-box-height);
     --solar-interface-radio-tick-width: var(--cmds-interface-radio-tick-width);
