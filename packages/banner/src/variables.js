@@ -12,8 +12,14 @@ const categories = {
 
 const variables = [
 	{
+		id: '$cmds-banner-text-color',
+		value: '$cmds-g-color-text-primary',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
 		'id': '$cmds-banner-background-color',
-		'value': '$cmds-g-color-white',
+		'value': '$cmds-g-color-border-primary',
 		category: categories.color,
 		displayProperty: 'background',
 	},

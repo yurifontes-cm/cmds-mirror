@@ -11,11 +11,6 @@
     --cmds-interface-banner-line-height: $cmds-g-line-height;
     --cmds-interface-banner-icon-dimensions: rem($cmds-banner-icon-min-width);
 
-    // global theme
-    --cmds-interface-banner-background-color: var(--cmds-g-color-background-primary, $cmds-g-color-background-primary);
-    --cmds-interface-banner-border-color: var(--cmds-g-color-border-primary, $cmds-g-color-border-primary);
-    --cmds-interface-banner-text-color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
-
     // local theme
     --cmds-interface-banner-appearance-success-color: $cmds-banner-appearance-success-color;
     --cmds-interface-banner-appearance-info-color: $cmds-banner-appearance-info-color;
@@ -25,10 +20,10 @@
 }
 
 .cmds-banner {
-    background-color: var(--cmds-interface-banner-background-color);
+    background-color: var(--cmds-g-color-background-primary, $cmds-banner-background-color);
     border: 1px solid transparent;
     border-radius: px($cmds-banner-border-radius);
-    color: var(--cmds-interface-banner-text-color);
+    color: var(--cmds-g-color-text-primary, $cmds-banner-text-color);
     padding: var(--cmds-interface-banner-spacing-vertical) var(--cmds-interface-banner-spacing-horizontal);
     position: relative;
 
@@ -57,7 +52,7 @@
 }
 
 .cmds-banner--success {
-    border-color: var(--cmds-interface-banner-border-color);
+    border-color: var(--cmds-g-color-border-primary, $cmds-banner-border-color);
 
     &::before {
         background-color: var(--cmds-interface-banner-appearance-success-color);
@@ -65,7 +60,7 @@
 }
 
 .cmds-banner--info {
-    border-color: var(--cmds-interface-banner-border-color);
+    border-color: var(--cmds-g-color-border-primary, $cmds-banner-border-color);
 
     &::before {
         background-color: var(--cmds-interface-banner-appearance-info-color);
@@ -73,7 +68,7 @@
 }
 
 .cmds-banner--error {
-    border-color: var(--cmds-interface-banner-border-color);
+    border-color: var(--cmds-g-color-border-primary, $cmds-banner-border-color);
 
     &::before {
         background-color: var(--cmds-interface-banner-appearance-error-color);
@@ -81,7 +76,7 @@
 }
 
 .cmds-banner--caution {
-    border-color: var(--cmds-interface-banner-border-color);
+    border-color: var(--cmds-g-color-border-primary, $cmds-banner-border-color);
 
     &::before {
         background-color: var(--cmds-interface-banner-appearance-caution-color);
