@@ -3,14 +3,15 @@
 
 :root {
 
---cmds-actionbar-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
---cmds-actionbar-font-size: $cmds-g-font-size--base;
---cmds-actionbar-background-color-hover: $cmds-g-color-bg-light;
---cmds-actionbar-outline-color-focus: $cmds-g-color-blue-400;
---cmds-actionbar-background-color-active: rgba(209, 226, 252, 0.25);
---cmds-actionbar-background-color-selected: $cmds-g-color-bg-light;
---cmds-actionbar-background-color-selected-hover: $cmds-g-color-bg-medium;
---cmds-actionbar-text-color: $cmds-g-color-text-primary;
---cmds-actionbar-description-button-text-color: $cmds-g-color-link;
+--cmds-action-bar-shadow-color: $cmds-g-color-medium-grey;
+--cmds-action-bar-font-size: $cmds-g-font-size--base;
+--cmds-action-bar-background-color-hover: $cmds-g-color-bg-light;
+--cmds-action-bar-outline-color-focus: $cmds-g-color-blue-400;
+--cmds-action-bar-background-color-active: rgba(209, 226, 252, 0.25);
+--cmds-action-bar-background-color-selected: $cmds-g-color-bg-light;
+--cmds-action-bar-background-color-selected-hover: $cmds-g-color-bg-medium;
+--cmds-action-bar-text-color: $cmds-g-color-text-primary;
+--cmds-action-bar-background-color: $cmds-g-color-background-primary;
+--cmds-action-bar-description-button-text-color: $cmds-g-color-link;
 
 }

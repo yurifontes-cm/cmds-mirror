@@ -1,6 +1,7 @@
 @import '@cmds/css-internal/index.scss';
 
-$cmds-banner-background-color: $cmds-g-color-white;
+$cmds-banner-text-color: $cmds-g-color-text-primary;
+$cmds-banner-background-color: $cmds-g-color-border-primary;
 $cmds-banner-padding-horizontal: $cmds-g-spacing-x-large;
 $cmds-banner-padding-vertical: $cmds-g-spacing-large;
 $cmds-banner-border-radius: $cmds-g-border-radius-small;
