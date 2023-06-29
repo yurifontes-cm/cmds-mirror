@@ -9,7 +9,7 @@ $cmds-label-font-weight: $cmds-g-form-label-font-weight;
 $cmds-label-spacing-below: $cmds-g-form-label-spacing-below;
 
 .cmds-label {
-    color: $cmds-label-color;
+    color: var(--cmds-g-label-color, $cmds-label-color);
     display: block;
     font-size: rem($cmds-label-font-size);
     font-weight: $cmds-label-font-weight;

@@ -1,10 +1,17 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-form-hint-text-color: $cmds-form-hint-text-color;
+    --cmds-interface-form-hint-invalid-text-color: $cmds-form-hint-invalid-text-color;
+    --cmds-interface-form-hint-font-size: rem($cmds-form-hint-font-size);
+    --cmds-interface-form-hint-top-spacing: rem($cmds-form-hint-spacing-above);
+}
+
 .cmds-form-hint {
-    color: $cmds-form-hint-text-color;
-    font-size: rem($cmds-form-hint-font-size);
-    margin-top: rem($cmds-form-hint-spacing-above);
+    color: var(--cmds-interface-form-hint-text-color);
+    font-size: var(--cmds-interface-form-hint-font-size);
+    margin-top: var(--cmds-interface-form-hint-top-spacing);
 
     & > a {
         color: inherit;
@@ -12,7 +19,7 @@
 }
 
 .cmds-form-hint.is-invalid {
-    color: $cmds-form-hint-invalid-text-color;
+    color: var(--cmds-interface-form-hint-invalid-text-color);
 }
 
 .cmds-form-hint--no-block {

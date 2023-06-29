@@ -1,3 +1,6 @@
+#### 4.1.0 (29 Jun 2023)
+* Add: Ability to update text colour, font size and top spacing with CSS custom properties.
+
 #### 4.0.1 (16 Jun 2023)
 * Change: from PureComponent to Function Component.
 

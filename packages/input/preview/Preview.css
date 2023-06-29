@@ -28,5 +28,10 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-preview-input-theme {
+    background-color: peachpuff;
+    --cmds-g-label-color: blue;
 }

@@ -22,5 +22,10 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-preview-form-hint-theme {
+    --cmds-interface-form-hint-text-color: lemonchiffon;
+    --cmds-interface-form-hint-invalid-text-color: maroon;
 }
