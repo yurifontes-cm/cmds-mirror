@@ -7,28 +7,28 @@
     --solar-interface-textarea-focus-border-size: 0;
 
     --solar-interface-textarea-border-size: 1px;
-    --solar-interface-textarea-border-color: $cmds-textarea-border-color;
-    --solar-interface-textarea-hover-border-color: $cmds-textarea-border-color;
+    --solar-interface-textarea-border-color: var(--cmds-g-color-border-primary, $cmds-textarea-border-color);
+    --solar-interface-textarea-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-textarea-border-color);
 
     --solar-interface-textarea-hover-shadow-size: 6px;
-    --solar-interface-textarea-hover-shadow-color: $cmds-g-color-grey-100;
+    --solar-interface-textarea-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-g-color-grey-100);
 
     --solar-interface-textarea-focus-inner-ring-size: 2px;
-    --solar-interface-textarea-focus-inner-ring-color: $cmds-g-color-white;
+    --solar-interface-textarea-focus-inner-ring-color: var(--cmds-g-form-focus-inner-ring-color, $cmds-g-color-white);
 
     --solar-interface-textarea-focus-outer-ring-size: 4px;
-    --solar-interface-textarea-focus-outer-ring-color: $cmds-g-color-blue-400;
+    --solar-interface-textarea-focus-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
 
     --solar-interface-textarea-transition: box-shadow $cmds-g-transition-instant ease;
 }
 
 .cmds-textarea:focus-within {
-    --solar-interface-textarea-border-color: $cmds-g-form-focus-border-color;
+    --solar-interface-textarea-border-color: var(--cmds-g-form-focus-border-color, $cmds-g-form-focus-border-color);
 }
 
 .cmds-textarea.is-invalid {
-    --solar-interface-textarea-border-color: $cmds-g-form-invalid-focus-border-color;
-    --solar-interface-textarea-hover-border-color: $cmds-g-form-invalid-focus-border-color;
+    --solar-interface-textarea-border-color: var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-focus-border-color);
+    --solar-interface-textarea-hover-border-color: var(--cmds-g-form-invalid-hover-border-color, $cmds-g-form-invalid-focus-border-color);
 }
 
 /**
@@ -87,7 +87,7 @@
 }
 
 .cmds-textarea__counter {
-    color: $cmds-textarea-counter-text-color;
+    color: var(--cmds-interface-form-hint-text-color, $cmds-textarea-counter-text-color);
     font-size: rem($cmds-textarea-counter-font-size);
     margin-left: rem($cmds-textarea-counter-left-spacing);
     margin-top: rem($cmds-textarea-counter-top-spacing);

@@ -15,6 +15,14 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
+"@cmds/css-internal@^7.3.0":
+  version "7.3.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-7.3.0.tgz#71f29a782fd4725d4bb44528236daeacaf3cd699"
+  integrity sha512-KGbw8qwU6Uj2u5BGYoPmBZJEvq5mVD9INh8sD14XBEhGU4X4NYpuL24CIfQPS1EE3+cAB/R+3gu+QE5IzCOnpw==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    esm "^3.2.25"
+
 "@cmds/form-hint@^4.0.0":
   version "4.0.2"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/form-hint/-/form-hint-4.0.2.tgz#1196f0946270d975c997f5e76969e8c16e9377aa"

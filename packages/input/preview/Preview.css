@@ -32,10 +32,10 @@
 }
 
 .c-preview-input-theme {
-    background-color: peachpuff;
+/*    background-color: peachpuff;*/
     --cmds-g-label-color: blue;
     --cmds-g-color-border-primary: forestgreen;
-    --cmds-g-color-focus: pink;
+    --cmds-g-color-focus: orange;
     --cmds-interface-form-hint-text-color: forestgreen;
     --cmds-interface-form-hint-invalid-text-color: maroon;
 }
