@@ -180,7 +180,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     return (
-        <div style={{width: '100%'}}>
+        <div className={exampleState.hasTheme && 'c-preview-input-theme'} style={{width: '100%'}}>
             {showInput[exampleState.viewCategory]}
         </div>
     )
@@ -362,6 +362,18 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        viewCategories: ['input'],
+        id: 'theme',
+        type: 'options',
+        values: [
+            {
+                name: 'Custom theme',
+                id: 'hasTheme',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {

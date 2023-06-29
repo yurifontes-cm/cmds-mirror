@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import {FormHint} from '../src';
 import {Button} from '@cmds/button';
+import './Preview.css';
 
 const controls = [
     {
@@ -30,6 +31,17 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'options',
+        values: [
+            {
+                name: 'Custom theme',
+                id: 'hasTheme',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {
@@ -56,10 +68,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     const isInvalid = exampleState.type === 'error-state';
-    const isBlock = !exampleState.type === 'no-block-spacing';
+    const isBlock = exampleState.type !== 'no-block-spacing';
 
     return (
-        <div style={{width: '100%'}}>
+        <div className={exampleState.hasTheme && 'c-preview-form-hint-theme'} style={{width: '100%'}}>
             <div style={{padding: '1rem', backgroundColor: '#666'}} />
                 <FormHint
                     id="preview-form-hint"
