@@ -50,7 +50,7 @@ class AgencyClientMenuBase extends Component<AgencyClientMenuProps, AgencyClient
 
         const getParameterizedLink = (id: string) => {
             const params = new URLSearchParams();
-                                
+
             params.append('ID', id);
             params.append('switcher', 'true');
 
