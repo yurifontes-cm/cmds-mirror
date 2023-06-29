@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 .cmds-input {
-    --solar-interface-input-border-color: $cmds-g-color-border-primary;
+    --solar-interface-input-border-color: var(--cmds-g-color-border-primary, $cmds-g-color-border-primary);
     --solar-interface-input-hover-border-color: $cmds-g-color-grey-200;
 
     --solar-interface-input-hover-shadow-size: 6px;
@@ -14,7 +14,7 @@
     --solar-interface-input-focus-inner-ring-color: $cmds-g-color-white;
 
     --solar-interface-input-focus-outer-ring-size: 4px;
-    --solar-interface-input-focus-outer-ring-color: $cmds-g-color-blue-400;
+    --solar-interface-input-focus-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
 
     min-height: rem($cmds-input-min-height);
 }
@@ -36,7 +36,7 @@
     --solar-interface-input-focus-inner-ring-color: $cmds-g-color-white;
 
     --solar-interface-input-focus-outer-ring-size: 4px;
-    --solar-interface-input-focus-outer-ring-color: $cmds-g-color-blue-400;
+    --solar-interface-input-focus-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
 }
 
 /**
