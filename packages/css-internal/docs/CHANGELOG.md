@@ -1,3 +1,6 @@
+#### 7.3.0 (27 Jun 2023)
+* Add: `$cmds-g-color-focus` to create a token for the main focus colour in the application.
+
 #### 7.2.0 (23 Jun 2023)
 * Add: `$cmds-g-color-background-primary` to create a token for the main background colour in the application.
 

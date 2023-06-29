@@ -76,6 +76,16 @@ const globalTokenMap = {
 		"actualvalue": "#434d5d",
 		"displayProperty": "background"
 	},
+	"$cmds-g-color-background-primary": {
+		"id": "$cmds-g-color-background-primary",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-focus": {
+		"id": "$cmds-g-color-focus",
+		"actualvalue": "#63b1f9",
+		"displayProperty": "background"
+	},
 	"$cmds-g-color-bg-status-success": {
 		"id": "$cmds-g-color-bg-status-success",
 		"actualvalue": "#61962b",
