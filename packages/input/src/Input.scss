@@ -2,6 +2,7 @@
 @import './ComponentVariables.scss';
 
 .cmds-input {
+    --solar-interface-input-background-color: var(--cmds-g-form-background-color, $cmds-g-color-white);
     --solar-interface-input-border-color: var(--cmds-g-color-border-primary, $cmds-g-color-border-primary);
     --solar-interface-input-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-g-color-grey-200);
 
