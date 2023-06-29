@@ -48,12 +48,25 @@ class AgencyClientMenuBase extends Component<AgencyClientMenuProps, AgencyClient
 
         const filteredClients = getFilteredClients(clients, searchFilter);
 
+        const getParameterizedLink = (id: string) => {
+            const params = new URLSearchParams();
+
+            params.append('ID', id);
+            params.append('switcher', 'true');
+
+            if (searchFilter) {
+                params.append('filtered', 'true');
+            }
+
+            return `/?${params.toString()}`;
+        }
+
         return (
             <DropDownMenu offsetLeft={16} offsetTop={-16} id="menu-button-target-1">
                 <div ref={innerRef}>
                     {clientFilterEnabled && (
                         <HotKeys keyMap={{NAVIGATE: ['Enter']}} handlers={{NAVIGATE: this.navigateToClient}}>
-                            <SearchFilter onChange={handleFilter} filterText={searchFilter} results={clientAmount} />
+                            <SearchFilter onChange={handleFilter} filterText={searchFilter} results={clientAmount} autoFocus={true} />
                         </HotKeys>
                     )}
                     <HotKeys
@@ -72,7 +85,7 @@ class AgencyClientMenuBase extends Component<AgencyClientMenuProps, AgencyClient
                                     key={`${dropDownMenuId}-clientmenu-${id}`}
                                     keyName={`${dropDownMenuId}-clientmenu-${id}`}
                                     role="presentation"
-                                    link={`/?ID=${id}`}
+                                    link={getParameterizedLink(id)}
                                     qaHook={`qa-${dropDownMenuId}-clientmenu-${id}`}
                                 />
                             ))}
