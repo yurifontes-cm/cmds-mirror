@@ -1,3 +1,6 @@
+#### 17.2.0 (29 Jun 2023)
+* Change: Assign `--cmds-g-label-color` to `.cmds-label` class.
+
 #### 17.1.0 (20 Feb 2023)
 * Add: Global classes for common CMDS components (Input, Textarea, Select, Radio, Checkbox, Toggle, FileInput).
 
