@@ -33,9 +33,25 @@
 
 .c-preview-input-theme {
 /*    background-color: peachpuff;*/
+
     --cmds-g-label-color: blue;
     --cmds-g-color-border-primary: forestgreen;
     --cmds-g-color-focus: orange;
+
+    --cmds-g-form-background-color: lemonchiffon;
+    --cmds-g-form-border-color: orange;
+    --cmds-g-form-hover-border-color: red;
+    --cmds-g-form-hover-shadow-color: lavender;
+    --cmds-g-form-focus-inner-ring-color: lemonchiffon;
+    --cmds-g-form-focus-outer-ring-color: fuchsia;
+
+    --cmds-g-form-invalid-border-color: maroon;
+    --cmds-g-form-invalid-hover-border-color: fuchsia;
+    --cmds-g-form-invalid-hover-inner-ring-color: peachpuff;
+
+    --cmds-g-form-invalid-focus-inner-ring-color: peachpuff;
+    --cmds-g-form-invalid-focus-outer-ring-color: maroon;
+
     --cmds-interface-form-hint-text-color: forestgreen;
     --cmds-interface-form-hint-invalid-text-color: maroon;
 }

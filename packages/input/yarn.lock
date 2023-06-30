@@ -7,10 +7,10 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
   integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
 
-"@cmds/css-internal@^7.3.0":
-  version "7.3.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-7.3.0.tgz#71f29a782fd4725d4bb44528236daeacaf3cd699"
-  integrity sha512-KGbw8qwU6Uj2u5BGYoPmBZJEvq5mVD9INh8sD14XBEhGU4X4NYpuL24CIfQPS1EE3+cAB/R+3gu+QE5IzCOnpw==
+"@cmds/css-internal@^7.5.0":
+  version "7.5.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-7.5.0.tgz#62fb5614b7ec6d69aea2c82b6a45f1c3e3ce7d14"
+  integrity sha512-ta01ajjiFz6cSMcj8Da5zQzycq6fyjRh1tRj+1zXzy2hlBa+iH9csxpWQbEzdbAm9vg3vVFWX24l9NVPE2vp7A==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"

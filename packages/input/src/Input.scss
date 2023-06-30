@@ -2,20 +2,20 @@
 @import './ComponentVariables.scss';
 
 .cmds-input {
-    --solar-interface-input-background-color: var(--cmds-g-form-background-color, $cmds-g-color-white);
-    --solar-interface-input-border-color: var(--cmds-g-color-border-primary, $cmds-g-color-border-primary);
-    --solar-interface-input-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-g-color-grey-200);
+    --solar-interface-input-background-color: var(--cmds-g-form-background-color, $cmds-g-form-background-color);
+    --solar-interface-input-border-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
+    --solar-interface-input-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-g-form-hover-border-color);
 
     --solar-interface-input-hover-shadow-size: 6px;
-    --solar-interface-input-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-g-color-grey-100);
+    --solar-interface-input-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-g-form-hover-shadow-color);
 
     --solar-interface-input-hover-outer-ring-size: 0;
 
     --solar-interface-input-focus-inner-ring-size: 2px;
-    --solar-interface-input-focus-inner-ring-color: var(--cmds-g-form-focus-inner-ring-color, $cmds-g-color-white);
+    --solar-interface-input-focus-inner-ring-color: var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color);
 
     --solar-interface-input-focus-outer-ring-size: 4px;
-    --solar-interface-input-focus-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
+    --solar-interface-input-focus-outer-ring-color: var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
 
     min-height: rem($cmds-input-min-height);
 }
@@ -25,19 +25,19 @@
 }
 
 .cmds-input.is-invalid {
-    --solar-interface-input-border-color: var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-focus-border-color);
-    --solar-interface-input-hover-border-color: var(--cmds-g-form-invalid-hover-border-color, $cmds-g-form-invalid-focus-border-color);
+    --solar-interface-input-border-color: var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-border-color);
+    --solar-interface-input-hover-border-color: var(--cmds-g-form-invalid-hover-border-color, $cmds-g-form-invalid-hover-border-color);
 
     --solar-interface-input-hover-inner-ring-size: 6px;
-    --solar-interface-input-hover-inner-ring-color: var(--cmds-g-form-invalid-hover-inner-ring-color, $cmds-g-color-grey-100);
+    --solar-interface-input-hover-inner-ring-color: var(--cmds-g-form-invalid-hover-inner-ring-color, $cmds-g-form-invalid-hover-inner-ring-color);
 
     --solar-interface-input-hover-outer-ring-size: 0;
 
     --solar-interface-input-focus-inner-ring-size: 2px;
-    --solar-interface-input-focus-inner-ring-color: var(--cmds-g-form-invalid-focus-inner-ring-color, $cmds-g-color-white);
+    --solar-interface-input-focus-inner-ring-color: var(--cmds-g-form-invalid-focus-inner-ring-color, $cmds-g-form-invalid-focus-inner-ring-color);
 
     --solar-interface-input-focus-outer-ring-size: 4px;
-    --solar-interface-input-focus-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
+    --solar-interface-input-focus-outer-ring-color: var(--cmds-g-form-invalid-focus-outer-ring-color, $cmds-g-form-invalid-focus-outer-ring-color);
 }
 
 /**
