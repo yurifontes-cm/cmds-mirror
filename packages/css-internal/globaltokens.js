@@ -625,6 +625,47 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-form-invalid-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-red-700",
+		"description": "Border colour of invalid form elements",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"red",
+			"reds",
+			"form",
+			"form error"
+		],
+		"actualvalue": "#dd362a"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-invalid-hover-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-red-700",
+		"description": "Border colour of invalid form elements in hover",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"red",
+			"reds",
+			"form",
+			"form hover",
+			"form error"
+		],
+		"actualvalue": "#dd362a"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-form-invalid-hover-inner-ring-color",
 		"hidden": false,
 		"type": "global-token",
@@ -665,6 +706,22 @@ const globalTokens = [
 			"form error"
 		],
 		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-invalid-focus-outer-ring-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-focus",
+		"description": "Outer ring colour of invalid form elements on focus",
+		"keywords": [
+			"form",
+			"form focus",
+			"form error"
+		],
+		"actualvalue": "$cmds-g-color-focus"
 	},
 	{
 		"aliasIds": [],

@@ -426,6 +426,22 @@ const form = [
 
     // invalid
     createGlobalToken({
+        id: '$cmds-g-form-invalid-border-color',
+        value: '$cmds-g-color-red-700',
+        category: categories.border,
+        keywords: ['form', 'form error'],
+        description: 'Border colour of invalid form elements',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-invalid-hover-border-color',
+        value: '$cmds-g-color-red-700',
+        category: categories.border,
+        keywords: ['form', 'form hover', 'form error'],
+        description: 'Border colour of invalid form elements in hover',
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-form-invalid-hover-inner-ring-color',
         value: '$cmds-g-color-grey-100',
         category: categories.color,
@@ -439,6 +455,14 @@ const form = [
         category: categories.color,
         keywords: ['form', 'form focus', 'form error'],
         description: 'Inner ring colour of invalid form elements on focus',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-invalid-focus-outer-ring-color',
+        value: '$cmds-g-color-focus',
+        category: categories.color,
+        keywords: ['form', 'form focus', 'form error'],
+        description: 'Outer ring colour of invalid form elements on focus',
     }),
 
     // unused

@@ -171,6 +171,16 @@ const globalTokenMap = {
 		"actualvalue": "$cmds-g-color-focus",
 		"displayProperty": "background"
 	},
+	"$cmds-g-form-invalid-border-color": {
+		"id": "$cmds-g-form-invalid-border-color",
+		"actualvalue": "#dd362a",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-invalid-hover-border-color": {
+		"id": "$cmds-g-form-invalid-hover-border-color",
+		"actualvalue": "#dd362a",
+		"displayProperty": "background"
+	},
 	"$cmds-g-form-invalid-hover-inner-ring-color": {
 		"id": "$cmds-g-form-invalid-hover-inner-ring-color",
 		"actualvalue": "#f5f6f8",
@@ -179,6 +189,11 @@ const globalTokenMap = {
 	"$cmds-g-form-invalid-focus-inner-ring-color": {
 		"id": "$cmds-g-form-invalid-focus-inner-ring-color",
 		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-invalid-focus-outer-ring-color": {
+		"id": "$cmds-g-form-invalid-focus-outer-ring-color",
+		"actualvalue": "$cmds-g-color-focus",
 		"displayProperty": "background"
 	},
 	"$cmds-g-form-border-shadow": {
