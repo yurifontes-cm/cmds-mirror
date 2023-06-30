@@ -1,3 +1,6 @@
+#### 7.5.0 (30 Jun 2023)
+* Add: Form-related global tokens for invalid state.
+
 #### 7.4.0 (30 Jun 2023)
 * Add: Form-related global tokens for background, border, shadow, hover, and focus colours.
 
