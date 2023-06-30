@@ -141,6 +141,46 @@ const globalTokenMap = {
 		"actualvalue": "#e85244",
 		"displayProperty": "background"
 	},
+	"$cmds-g-form-background-color": {
+		"id": "$cmds-g-form-background-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-border-color": {
+		"id": "$cmds-g-form-border-color",
+		"actualvalue": "$cmds-g-color-border-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-hover-border-color": {
+		"id": "$cmds-g-form-hover-border-color",
+		"actualvalue": "#e9ebef",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-hover-shadow-color": {
+		"id": "$cmds-g-form-hover-shadow-color",
+		"actualvalue": "#f5f6f8",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-focus-inner-ring-color": {
+		"id": "$cmds-g-form-focus-inner-ring-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-focus-outer-ring-color": {
+		"id": "$cmds-g-form-focus-outer-ring-color",
+		"actualvalue": "$cmds-g-color-focus",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-invalid-hover-inner-ring-color": {
+		"id": "$cmds-g-form-invalid-hover-inner-ring-color",
+		"actualvalue": "#f5f6f8",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-invalid-focus-inner-ring-color": {
+		"id": "$cmds-g-form-invalid-focus-inner-ring-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
 	"$cmds-g-form-border-shadow": {
 		"id": "$cmds-g-form-border-shadow",
 		"actualvalue": "inset 0 0 0 1px #d2d7df",

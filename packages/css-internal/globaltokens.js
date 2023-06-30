@@ -513,6 +513,161 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-white",
+		"description": "Background colour of form elements",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"white",
+			"whites",
+			"form"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-border-primary",
+		"description": "Border colour of form elements",
+		"keywords": [
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-border-primary"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-hover-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-grey-200",
+		"description": "Border colour of form elements on hover",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"grey",
+			"greys",
+			"gray",
+			"grays",
+			"form"
+		],
+		"actualvalue": "#e9ebef"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-hover-shadow-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-grey-100",
+		"description": "Shadow colour of form elements on hover",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"grey",
+			"greys",
+			"gray",
+			"grays",
+			"form",
+			"form hover"
+		],
+		"actualvalue": "#f5f6f8"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-focus-inner-ring-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-white",
+		"description": "Inner ring colour of form elements on focus",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"white",
+			"whites",
+			"form",
+			"form focus"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-focus-outer-ring-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-focus",
+		"description": "Outer ring colour of form elements on focus",
+		"keywords": [
+			"form",
+			"form focus"
+		],
+		"actualvalue": "$cmds-g-color-focus"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-invalid-hover-inner-ring-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-grey-100",
+		"description": "Inner ring colour of invalid form elements on hover",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"grey",
+			"greys",
+			"gray",
+			"grays",
+			"form",
+			"form hover",
+			"form error"
+		],
+		"actualvalue": "#f5f6f8"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-invalid-focus-inner-ring-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-white",
+		"description": "Inner ring colour of invalid form elements on focus",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"white",
+			"whites",
+			"form",
+			"form focus",
+			"form error"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
 		"displayProperty": "box-shadow",
 		"id": "$cmds-g-form-border-shadow",
 		"hidden": false,
