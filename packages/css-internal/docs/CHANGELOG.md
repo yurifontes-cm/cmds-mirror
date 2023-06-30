@@ -1,3 +1,6 @@
+#### 7.4.0 (30 Jun 2023)
+* Add: Form-related global tokens for background, border, shadow, hover, and focus colours.
+
 #### 7.3.0 (27 Jun 2023)
 * Add: `$cmds-g-color-focus` to create a token for the main focus colour in the application.
 

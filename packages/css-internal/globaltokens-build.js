@@ -344,6 +344,7 @@ const formBase = [
         description: 'Focus colour used on the inner ring of the box shadow of form focus',
     }),
 
+    // unused
     createGlobalToken({
         id: '$cmds-g-form-focus-glow-color',
         // should map to $cmds-g-color-blue, 0.25
@@ -362,6 +363,7 @@ const formBase = [
         description: 'Focus colour used on the inner ring of the box shadow of invalid form focus',
     }),
 
+    // unused
     createGlobalToken({
         id: '$cmds-g-form-invalid-glow-color',
         value: '$cmds-g-color-red-500',
@@ -372,7 +374,74 @@ const formBase = [
 ];
 
 const form = [
-    // shadows
+    // background
+    createGlobalToken({
+        id: '$cmds-g-form-background-color',
+        value: '$cmds-g-color-white',
+        category: categories.background,
+        keywords: ['form'],
+        description: 'Background colour of form elements',
+    }),
+
+    // border
+    createGlobalToken({
+        id: '$cmds-g-form-border-color',
+        value: '$cmds-g-color-border-primary',
+        category: categories.border,
+        keywords: ['form'],
+        description: 'Border colour of form elements',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-hover-border-color',
+        value: '$cmds-g-color-grey-200',
+        category: categories.border,
+        keywords: ['form'],
+        description: 'Border colour of form elements on hover',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-hover-shadow-color',
+        value: '$cmds-g-color-grey-100',
+        category: categories.color,
+        keywords: ['form', 'form hover'],
+        description: 'Shadow colour of form elements on hover',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-focus-inner-ring-color',
+        value: '$cmds-g-color-white',
+        category: categories.color,
+        keywords: ['form', 'form focus'],
+        description: 'Inner ring colour of form elements on focus',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-focus-outer-ring-color',
+        value: '$cmds-g-color-focus',
+        category: categories.color,
+        keywords: ['form', 'form focus'],
+        description: 'Outer ring colour of form elements on focus',
+    }),
+
+    // invalid
+    createGlobalToken({
+        id: '$cmds-g-form-invalid-hover-inner-ring-color',
+        value: '$cmds-g-color-grey-100',
+        category: categories.color,
+        keywords: ['form', 'form hover', 'form error'],
+        description: 'Inner ring colour of invalid form elements on hover',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-invalid-focus-inner-ring-color',
+        value: '$cmds-g-color-white',
+        category: categories.color,
+        keywords: ['form', 'form focus', 'form error'],
+        description: 'Inner ring colour of invalid form elements on focus',
+    }),
+
+    // unused
     createGlobalToken({
         id: '$cmds-g-form-border-shadow',
         value: `inset 0 0 0 1px $cmds-g-color-border-primary`,
@@ -383,6 +452,7 @@ const form = [
         description: 'Box shadow to create a faux-border around form elements',
     }),
 
+    // unused
     createGlobalToken({
         id: '$cmds-g-form-focus-shadow',
         displayProperty: 'box-shadow',
@@ -396,6 +466,7 @@ const form = [
         description: 'Box shadow to create a faux-border around form elements',
     }),
 
+    // unused
     createGlobalToken({
         id: '$cmds-g-form-invalid-shadow',
         displayProperty: 'box-shadow',
@@ -412,6 +483,7 @@ const form = [
         description: 'Box shadow to create an invalid state around a form element',
     }),
 
+    // unused
     createGlobalToken({
         id: '$cmds-g-form-invalid-focus-shadow',
         displayProperty: 'box-shadow',
