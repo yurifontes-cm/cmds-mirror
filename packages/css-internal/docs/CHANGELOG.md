@@ -1,3 +1,6 @@
+#### 7.6.0 (4 Jul 2023)
+* Add: Form-related global token for text colour.
+
 #### 7.5.0 (30 Jun 2023)
 * Add: Form-related global tokens for invalid state.
 
