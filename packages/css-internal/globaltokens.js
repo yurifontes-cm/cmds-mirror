@@ -781,6 +781,27 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-grey-900",
+		"description": "Default text colour on all form elements",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"grey",
+			"greys",
+			"gray",
+			"grays",
+			"form"
+		],
+		"actualvalue": "#434d5d"
+	},
+	{
+		"aliasIds": [],
 		"displayProperty": "font-size",
 		"id": "$cmds-g-form-font-size",
 		"hidden": false,

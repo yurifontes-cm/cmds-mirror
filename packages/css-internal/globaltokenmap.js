@@ -216,6 +216,11 @@ const globalTokenMap = {
 		"actualvalue": "inset 0 0 0 1px #dd362a, 0 0 4px 0 #e85244, 0 0 11px -2px #e85244",
 		"displayProperty": "box-shadow"
 	},
+	"$cmds-g-form-text-color": {
+		"id": "$cmds-g-form-text-color",
+		"actualvalue": "#434d5d",
+		"displayProperty": "background"
+	},
 	"$cmds-g-form-font-size": {
 		"id": "$cmds-g-form-font-size",
 		"actualvalue": "14px",

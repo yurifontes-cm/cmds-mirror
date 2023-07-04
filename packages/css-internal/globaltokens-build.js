@@ -527,6 +527,14 @@ const form = [
 
     // form font
     createGlobalToken({
+        id: '$cmds-g-form-text-color',
+        value: '$cmds-g-color-grey-900',
+        keywords: ['form'],
+        description: 'Default text colour on all form elements',
+        category: categories.color,
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-form-font-size',
         displayProperty: 'font-size',
         value: '$cmds-g-font-size-small',
