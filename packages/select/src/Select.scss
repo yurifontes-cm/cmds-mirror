@@ -3,12 +3,26 @@
 
 .cmds-select {
     --solar-interface-select-background: var(--cmds-g-form-background-color, $cmds-g-color-white);
+    --solar-interface-select-text-color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
+
+    --solar-interface-select-border-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
+    --solar-interface-select-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-g-form-hover-border-color);
+
+    --solar-interface-select-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-g-form-hover-shadow-color);
+
+    --solar-interface-select-focus-border-color: var(--cmds-g-form-focus-border-color, $cmds-g-form-focus-border-color);
+    --solar-interface-select-focus-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
+    );
+    --solar-interface-select-focus-outer-ring-color: var(
+        --cmds-g-form-focus-outer-ring-color,
+        $cmds-g-form-focus-outer-ring-color
+    );
+
     --solar-interface-select-height: rem(46);
     --solar-interface-select-padding: 12px 40px 12px 16px;
-    --solar-interface-select-focus-border-color: var(--cmds-g-form-focus-border-color, $cmds-g-form-focus-border-color);
-    --solar-interface-select-border-color: var(--cmds-g-color-border-primary, $cmds-g-color-border-primary);
-    --solar-interface-select-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-g-color-grey-100);
-    --solar-interface-select-focus-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
+
     line-height: $cmds-select-line-height;
 }
 
@@ -25,18 +39,22 @@
  * 3. Hide the arrow in IE 10.
  */
 
-.cmds-select__control {
-    &.is-invalid {
-        --solar-interface-select-border-color: var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-focus-border-color);
-    }
+.cmds-select__control.is-invalid {
+    --solar-interface-select-border-color: var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-border-color);
+}
 
-    &.is-invalid:hover {
-        --solar-interface-select-hover-border-color: var(--cmds-g-form-invalid-hover-border-color, $cmds-g-form-invalid-focus-border-color);
-    }
+.cmds-select__control.is-invalid:hover {
+    --solar-interface-select-hover-border-color: var(
+        --cmds-g-form-invalid-hover-border-color,
+        $cmds-g-form-invalid-hover-border-color
+    );
 }
 
 .cmds-select .cmds-select__control.is-invalid:focus-within {
-    --solar-interface-select-focus-border-color: var(--cmds-g-form-invalid-focus-border-color, $cmds-g-form-invalid-focus-border-color);
+    --solar-interface-select-focus-border-color: var(
+        --cmds-g-form-invalid-focus-border-color,
+        $cmds-g-form-invalid-focus-border-color
+    );
 }
 
 /**

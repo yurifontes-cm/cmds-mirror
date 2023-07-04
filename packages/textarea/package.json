@@ -48,8 +48,8 @@
     "react": "^16.13.1"
   },
   "devDependencies": {
-    "@cmds/css-internal": "^7.3.0",
-    "@cmds/form-hint": "^4.0.0",
+    "@cmds/css-internal": "^7.6.0",
+    "@cmds/form-hint": "^4.1.0",
     "@solar/react-textarea": "^1.0.0",
     "cross-env": "^7.0.2",
     "prop-types": "^15.7.2"
