@@ -1,3 +1,6 @@
+#### 5.0.0 (5 Jul 2023)
+* Rename: CSS custom properties to use `--cmds-g-` prefix.
+
 #### 4.1.0 (29 Jun 2023)
 * Add: Ability to update text colour, font size and top spacing with CSS custom properties.
 

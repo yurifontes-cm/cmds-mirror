@@ -26,6 +26,6 @@
 }
 
 .c-preview-form-hint-theme {
-    --cmds-interface-form-hint-text-color: lemonchiffon;
-    --cmds-interface-form-hint-invalid-text-color: maroon;
+    --cmds-g-form-hint-text-color: lemonchiffon;
+    --cmds-g-form-hint-invalid-text-color: maroon;
 }
