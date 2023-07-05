@@ -121,26 +121,6 @@ const globalTokenMap = {
 		"actualvalue": "#e9ebef",
 		"displayProperty": "background"
 	},
-	"$cmds-g-form-focus-border-color": {
-		"id": "$cmds-g-form-focus-border-color",
-		"actualvalue": "#509cf6",
-		"displayProperty": "background"
-	},
-	"$cmds-g-form-focus-glow-color": {
-		"id": "$cmds-g-form-focus-glow-color",
-		"actualvalue": "rgba(80, 156, 246, 0.25)",
-		"displayProperty": "background"
-	},
-	"$cmds-g-form-invalid-focus-border-color": {
-		"id": "$cmds-g-form-invalid-focus-border-color",
-		"actualvalue": "#dd362a",
-		"displayProperty": "background"
-	},
-	"$cmds-g-form-invalid-glow-color": {
-		"id": "$cmds-g-form-invalid-glow-color",
-		"actualvalue": "#e85244",
-		"displayProperty": "background"
-	},
 	"$cmds-g-form-background-color": {
 		"id": "$cmds-g-form-background-color",
 		"actualvalue": "#fff",
@@ -151,6 +131,11 @@ const globalTokenMap = {
 		"actualvalue": "$cmds-g-color-border-primary",
 		"displayProperty": "background"
 	},
+	"$cmds-g-form-text-color": {
+		"id": "$cmds-g-form-text-color",
+		"actualvalue": "#434d5d",
+		"displayProperty": "background"
+	},
 	"$cmds-g-form-hover-border-color": {
 		"id": "$cmds-g-form-hover-border-color",
 		"actualvalue": "#e9ebef",
@@ -159,6 +144,11 @@ const globalTokenMap = {
 	"$cmds-g-form-hover-shadow-color": {
 		"id": "$cmds-g-form-hover-shadow-color",
 		"actualvalue": "#f5f6f8",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-focus-border-color": {
+		"id": "$cmds-g-form-focus-border-color",
+		"actualvalue": "#509cf6",
 		"displayProperty": "background"
 	},
 	"$cmds-g-form-focus-inner-ring-color": {
@@ -186,6 +176,11 @@ const globalTokenMap = {
 		"actualvalue": "#f5f6f8",
 		"displayProperty": "background"
 	},
+	"$cmds-g-form-invalid-focus-border-color": {
+		"id": "$cmds-g-form-invalid-focus-border-color",
+		"actualvalue": "#dd362a",
+		"displayProperty": "background"
+	},
 	"$cmds-g-form-invalid-focus-inner-ring-color": {
 		"id": "$cmds-g-form-invalid-focus-inner-ring-color",
 		"actualvalue": "#fff",
@@ -194,31 +189,6 @@ const globalTokenMap = {
 	"$cmds-g-form-invalid-focus-outer-ring-color": {
 		"id": "$cmds-g-form-invalid-focus-outer-ring-color",
 		"actualvalue": "$cmds-g-color-focus",
-		"displayProperty": "background"
-	},
-	"$cmds-g-form-border-shadow": {
-		"id": "$cmds-g-form-border-shadow",
-		"actualvalue": "inset 0 0 0 1px #d2d7df",
-		"displayProperty": "box-shadow"
-	},
-	"$cmds-g-form-focus-shadow": {
-		"id": "$cmds-g-form-focus-shadow",
-		"actualvalue": "inset 0 0 0 1px #509cf6, 0 0 0 3px rgba(80, 156, 246, 0.25)",
-		"displayProperty": "box-shadow"
-	},
-	"$cmds-g-form-invalid-shadow": {
-		"id": "$cmds-g-form-invalid-shadow",
-		"actualvalue": "inset 0 0 0 1px #dd362a, 0 0 4px 0 #e85244, 0 0 2px -2px #e85244",
-		"displayProperty": "box-shadow"
-	},
-	"$cmds-g-form-invalid-focus-shadow": {
-		"id": "$cmds-g-form-invalid-focus-shadow",
-		"actualvalue": "inset 0 0 0 1px #dd362a, 0 0 4px 0 #e85244, 0 0 11px -2px #e85244",
-		"displayProperty": "box-shadow"
-	},
-	"$cmds-g-form-text-color": {
-		"id": "$cmds-g-form-text-color",
-		"actualvalue": "#434d5d",
 		"displayProperty": "background"
 	},
 	"$cmds-g-form-font-size": {

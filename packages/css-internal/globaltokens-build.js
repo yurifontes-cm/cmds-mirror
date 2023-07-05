@@ -336,44 +336,6 @@ const borders = [
 ];
 
 const formBase = [
-    createGlobalToken({
-        id: '$cmds-g-form-focus-border-color',
-        value: '$cmds-g-color-blue-500',
-        category: categories.border,
-        keywords: ['form focus'],
-        description: 'Focus colour used on the inner ring of the box shadow of form focus',
-    }),
-
-    // unused
-    createGlobalToken({
-        id: '$cmds-g-form-focus-glow-color',
-        // should map to $cmds-g-color-blue, 0.25
-        // value: 'rgba($cmds-g-color-blue-500, 0.25)',
-        value: 'rgba(80, 156, 246, 0.25)',
-        category: categories.color,
-        keywords: ['form focus'],
-        description: 'Focus colour used on the outer ring of the box shadow of form focus',
-    }),
-
-    createGlobalToken({
-        id: '$cmds-g-form-invalid-focus-border-color',
-        value: '$cmds-g-color-red-700',
-        keywords: ['form error'],
-        category: categories.border,
-        description: 'Focus colour used on the inner ring of the box shadow of invalid form focus',
-    }),
-
-    // unused
-    createGlobalToken({
-        id: '$cmds-g-form-invalid-glow-color',
-        value: '$cmds-g-color-red-500',
-        category: categories.color,
-        keywords: ['form error'],
-        description: 'Focus colour used on the outer ring of the box shadow of invalid form focus',
-    }),
-];
-
-const form = [
     // background
     createGlobalToken({
         id: '$cmds-g-form-background-color',
@@ -392,6 +354,18 @@ const form = [
         description: 'Border colour of form elements',
     }),
 
+    // font
+    createGlobalToken({
+        id: '$cmds-g-form-text-color',
+        value: '$cmds-g-color-grey-900',
+        keywords: ['form'],
+        description: 'Default text colour on all form elements',
+        category: categories.color,
+    }),
+];
+
+const form = [
+    // hover state
     createGlobalToken({
         id: '$cmds-g-form-hover-border-color',
         value: '$cmds-g-color-grey-200',
@@ -406,6 +380,15 @@ const form = [
         category: categories.color,
         keywords: ['form', 'form hover'],
         description: 'Shadow colour of form elements on hover',
+    }),
+
+    // focus state
+    createGlobalToken({
+        id: '$cmds-g-form-focus-border-color',
+        value: '$cmds-g-color-blue-500',
+        category: categories.border,
+        keywords: ['form focus'],
+        description: 'Focus colour used on the inner ring of the box shadow of form focus',
     }),
 
     createGlobalToken({
@@ -450,6 +433,14 @@ const form = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-form-invalid-focus-border-color',
+        value: '$cmds-g-color-red-700',
+        keywords: ['form error'],
+        category: categories.border,
+        description: 'Focus colour used on the inner ring of the box shadow of invalid form focus',
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-form-invalid-focus-inner-ring-color',
         value: '$cmds-g-color-white',
         category: categories.color,
@@ -465,75 +456,7 @@ const form = [
         description: 'Outer ring colour of invalid form elements on focus',
     }),
 
-    // unused
-    createGlobalToken({
-        id: '$cmds-g-form-border-shadow',
-        value: `inset 0 0 0 1px $cmds-g-color-border-primary`,
-        displayProperty: 'box-shadow',
-        category: categories.shadow,
-        keywords: ['form'],
-        actualValue: `inset 0 0 0 1px ${extractTokenValue(borders, '$cmds-g-color-border-primary')}`,
-        description: 'Box shadow to create a faux-border around form elements',
-    }),
-
-    // unused
-    createGlobalToken({
-        id: '$cmds-g-form-focus-shadow',
-        displayProperty: 'box-shadow',
-        value: `inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color`,
-        actualValue: `inset 0 0 0 1px ${extractTokenValue(
-            formBase,
-            '$cmds-g-form-focus-border-color'
-        )}, 0 0 0 3px ${extractTokenValue(formBase, '$cmds-g-form-focus-glow-color')}`,
-        category: categories.shadow,
-        keywords: ['form focus'],
-        description: 'Box shadow to create a faux-border around form elements',
-    }),
-
-    // unused
-    createGlobalToken({
-        id: '$cmds-g-form-invalid-shadow',
-        displayProperty: 'box-shadow',
-        value: `inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color`,
-        keywords: ['form error'],
-        actualValue: `inset 0 0 0 1px ${extractTokenValue(
-            formBase,
-            '$cmds-g-form-invalid-focus-border-color'
-        )}, 0 0 4px 0 ${extractTokenValue(
-            formBase,
-            '$cmds-g-form-invalid-glow-color'
-        )}, 0 0 2px -2px ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}`,
-        category: categories.shadow,
-        description: 'Box shadow to create an invalid state around a form element',
-    }),
-
-    // unused
-    createGlobalToken({
-        id: '$cmds-g-form-invalid-focus-shadow',
-        displayProperty: 'box-shadow',
-        value:
-            'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 11px -2px $cmds-g-form-invalid-glow-color',
-        actualValue: `inset 0 0 0 1px ${extractTokenValue(
-            formBase,
-            '$cmds-g-form-invalid-focus-border-color'
-        )}, 0 0 4px 0 ${extractTokenValue(
-            formBase,
-            '$cmds-g-form-invalid-glow-color'
-        )}, 0 0 11px -2px ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}`,
-        keywords: ['form error'],
-        category: categories.shadow,
-        description: 'Box shadow to create an invalid state around a form element while focused',
-    }),
-
-    // form font
-    createGlobalToken({
-        id: '$cmds-g-form-text-color',
-        value: '$cmds-g-color-grey-900',
-        keywords: ['form'],
-        description: 'Default text colour on all form elements',
-        category: categories.color,
-    }),
-
+    // font
     createGlobalToken({
         id: '$cmds-g-form-font-size',
         displayProperty: 'font-size',
