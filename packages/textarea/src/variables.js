@@ -11,28 +11,10 @@ const categories = {
 
 const variables = [
     {
-        id: '$cmds-textarea-border-color',
-        value: '$cmds-g-color-border-primary',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-textarea-box-shadow',
-        value: 'inset 0 0 0 1px $cmds-textarea-border-color',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
-    },
-    {
         id: '$cmds-textarea-border-radius',
         value: '$cmds-g-border-radius-small',
         category: categories.border,
         displayProperty: 'border-radius',
-    },
-    {
-        id: '$cmds-textarea-text-color',
-        value: '$cmds-g-color-text',
-        category: categories.color,
-        displayProperty: 'background',
     },
     {
         id: '$cmds-textarea-counter-text-color',

@@ -1,6 +1,6 @@
 {
   "name": "@cmds/select",
-  "version": "15.0.5-6",
+  "version": "15.0.5-10",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -48,8 +48,8 @@
     "react": "^16.13.1"
   },
   "devDependencies": {
-    "@cmds/css-internal": "^6.1.0",
-    "@cmds/form-hint": "^4.0.0",
+    "@cmds/css-internal": "^8.0.0",
+    "@cmds/form-hint": "^5.0.0",
     "@cmds/icon": "^10.0.0",
     "@solar/react-select": "^1.0.1",
     "cross-env": "^7.0.2"

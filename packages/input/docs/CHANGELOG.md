@@ -1,3 +1,8 @@
+#### 17.1.0 (5 Jul 2023)
+* Change: Open component up to global theming with custom props.
+* Change: Update `css-internal` and `FormHint` packages.
+* Remove: Unnecessary Solar declarations.
+
 #### 17.0.2 (31 May 2023)
 * Fix: Increase hit area of clear button in `SearchInput`.
 

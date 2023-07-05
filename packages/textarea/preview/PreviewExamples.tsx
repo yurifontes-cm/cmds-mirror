@@ -127,6 +127,17 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'options',
+        values: [
+            {
+                name: 'Custom theme',
+                id: 'hasTheme',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {
@@ -281,7 +292,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     };
 
     return (
-        <div style={{width: '100%'}}>
+        <div className={exampleState.hasTheme && 'c-preview-textarea-theme'} style={{width: '100%'}}>
             {showTextarea[exampleState.type]}
         </div>
     )

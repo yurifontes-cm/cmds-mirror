@@ -1,3 +1,9 @@
+#### 16.1.0 (5 Jul 2023)
+* Change: Open component up to global theming with custom props.
+* Change: Update `css-internal` and `FormHint` packages.
+* Remove: Unnecessary Solar declarations.
+* Remove: Unused variables.
+
 #### 16.0.0 (16 Dec 2022)
 * Change: Externalise `@solar/react-textarea` dependency.
 
