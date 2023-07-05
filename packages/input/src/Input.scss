@@ -139,7 +139,7 @@
 
 .cmds-input__below-actions {
     align-items: center;
-    color: var(--cmds-interface-form-hint-text-color, $cmds-input-below-actions-text-color);
+    color: var(--cmds-g-form-hint-text-color, $cmds-input-below-actions-text-color);
     display: flex;
     font-size: rem($cmds-input-below-actions-font-size);
     margin-left: rem($cmds-input-below-actions-left-spacing);

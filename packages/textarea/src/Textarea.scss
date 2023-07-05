@@ -98,7 +98,7 @@
 }
 
 .cmds-textarea__counter {
-    color: var(--cmds-interface-form-hint-text-color, $cmds-textarea-counter-text-color);
+    color: var(--cmds-g-form-hint-text-color, $cmds-textarea-counter-text-color);
     font-size: rem($cmds-textarea-counter-font-size);
     margin-left: rem($cmds-textarea-counter-left-spacing);
     margin-top: rem($cmds-textarea-counter-top-spacing);

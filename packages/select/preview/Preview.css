@@ -46,6 +46,6 @@
     --cmds-g-form-invalid-focus-inner-ring-color: peachpuff;
     --cmds-g-form-invalid-focus-outer-ring-color: maroon;
 
-    --cmds-interface-form-hint-text-color: forestgreen;
-    --cmds-interface-form-hint-invalid-text-color: maroon;
+    --cmds-g-form-hint-text-color: forestgreen;
+    --cmds-g-form-hint-invalid-text-color: maroon;
 }
