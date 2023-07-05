@@ -1,3 +1,6 @@
+#### 8.0.0 (5 Jul 2023)
+* Remove: Unused global variables related to form elements.
+
 #### 7.6.0 (4 Jul 2023)
 * Add: Form-related global token for text colour.
 

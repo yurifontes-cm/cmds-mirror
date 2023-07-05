@@ -443,77 +443,6 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
-		"id": "$cmds-g-form-focus-border-color",
-		"hidden": false,
-		"type": "global-token",
-		"category": "Border",
-		"value": "$cmds-g-color-blue-500",
-		"description": "Focus colour used on the inner ring of the box shadow of form focus",
-		"keywords": [
-			"colors",
-			"colours",
-			"legacy",
-			"blue",
-			"blues",
-			"form focus"
-		],
-		"actualvalue": "#509cf6"
-	},
-	{
-		"aliasIds": [],
-		"displayProperty": "background",
-		"id": "$cmds-g-form-focus-glow-color",
-		"hidden": false,
-		"type": "global-token",
-		"category": "Color",
-		"value": "rgba(80, 156, 246, 0.25)",
-		"description": "Focus colour used on the outer ring of the box shadow of form focus",
-		"keywords": [
-			"form focus"
-		],
-		"actualvalue": "rgba(80, 156, 246, 0.25)"
-	},
-	{
-		"aliasIds": [],
-		"displayProperty": "background",
-		"id": "$cmds-g-form-invalid-focus-border-color",
-		"hidden": false,
-		"type": "global-token",
-		"category": "Border",
-		"value": "$cmds-g-color-red-700",
-		"description": "Focus colour used on the inner ring of the box shadow of invalid form focus",
-		"keywords": [
-			"colors",
-			"colours",
-			"legacy",
-			"red",
-			"reds",
-			"form error"
-		],
-		"actualvalue": "#dd362a"
-	},
-	{
-		"aliasIds": [],
-		"displayProperty": "background",
-		"id": "$cmds-g-form-invalid-glow-color",
-		"hidden": false,
-		"type": "global-token",
-		"category": "Color",
-		"value": "$cmds-g-color-red-500",
-		"description": "Focus colour used on the outer ring of the box shadow of invalid form focus",
-		"keywords": [
-			"colors",
-			"colours",
-			"legacy",
-			"red",
-			"reds",
-			"form error"
-		],
-		"actualvalue": "#e85244"
-	},
-	{
-		"aliasIds": [],
-		"displayProperty": "background",
 		"id": "$cmds-g-form-background-color",
 		"hidden": false,
 		"type": "global-token",
@@ -543,6 +472,27 @@ const globalTokens = [
 			"form"
 		],
 		"actualvalue": "$cmds-g-color-border-primary"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-grey-900",
+		"description": "Default text colour on all form elements",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"grey",
+			"greys",
+			"gray",
+			"grays",
+			"form"
+		],
+		"actualvalue": "#434d5d"
 	},
 	{
 		"aliasIds": [],
@@ -586,6 +536,25 @@ const globalTokens = [
 			"form hover"
 		],
 		"actualvalue": "#f5f6f8"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-focus-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-blue-500",
+		"description": "Focus colour used on the inner ring of the box shadow of form focus",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"blue",
+			"blues",
+			"form focus"
+		],
+		"actualvalue": "#509cf6"
 	},
 	{
 		"aliasIds": [],
@@ -689,6 +658,25 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-form-invalid-focus-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-red-700",
+		"description": "Focus colour used on the inner ring of the box shadow of invalid form focus",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"red",
+			"reds",
+			"form error"
+		],
+		"actualvalue": "#dd362a"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-form-invalid-focus-inner-ring-color",
 		"hidden": false,
 		"type": "global-token",
@@ -722,83 +710,6 @@ const globalTokens = [
 			"form error"
 		],
 		"actualvalue": "$cmds-g-color-focus"
-	},
-	{
-		"aliasIds": [],
-		"displayProperty": "box-shadow",
-		"id": "$cmds-g-form-border-shadow",
-		"hidden": false,
-		"type": "global-token",
-		"category": "Shadow",
-		"value": "inset 0 0 0 1px $cmds-g-color-border-primary",
-		"description": "Box shadow to create a faux-border around form elements",
-		"keywords": [
-			"form"
-		],
-		"actualvalue": "inset 0 0 0 1px #d2d7df"
-	},
-	{
-		"aliasIds": [],
-		"displayProperty": "box-shadow",
-		"id": "$cmds-g-form-focus-shadow",
-		"hidden": false,
-		"type": "global-token",
-		"category": "Shadow",
-		"value": "inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color",
-		"description": "Box shadow to create a faux-border around form elements",
-		"keywords": [
-			"form focus"
-		],
-		"actualvalue": "inset 0 0 0 1px #509cf6, 0 0 0 3px rgba(80, 156, 246, 0.25)"
-	},
-	{
-		"aliasIds": [],
-		"displayProperty": "box-shadow",
-		"id": "$cmds-g-form-invalid-shadow",
-		"hidden": false,
-		"type": "global-token",
-		"category": "Shadow",
-		"value": "inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color",
-		"description": "Box shadow to create an invalid state around a form element",
-		"keywords": [
-			"form error"
-		],
-		"actualvalue": "inset 0 0 0 1px #dd362a, 0 0 4px 0 #e85244, 0 0 2px -2px #e85244"
-	},
-	{
-		"aliasIds": [],
-		"displayProperty": "box-shadow",
-		"id": "$cmds-g-form-invalid-focus-shadow",
-		"hidden": false,
-		"type": "global-token",
-		"category": "Shadow",
-		"value": "inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 11px -2px $cmds-g-form-invalid-glow-color",
-		"description": "Box shadow to create an invalid state around a form element while focused",
-		"keywords": [
-			"form error"
-		],
-		"actualvalue": "inset 0 0 0 1px #dd362a, 0 0 4px 0 #e85244, 0 0 11px -2px #e85244"
-	},
-	{
-		"aliasIds": [],
-		"displayProperty": "background",
-		"id": "$cmds-g-form-text-color",
-		"hidden": false,
-		"type": "global-token",
-		"category": "Color",
-		"value": "$cmds-g-color-grey-900",
-		"description": "Default text colour on all form elements",
-		"keywords": [
-			"colors",
-			"colours",
-			"legacy",
-			"grey",
-			"greys",
-			"gray",
-			"grays",
-			"form"
-		],
-		"actualvalue": "#434d5d"
 	},
 	{
 		"aliasIds": [],
