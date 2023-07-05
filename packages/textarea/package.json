@@ -1,6 +1,6 @@
 {
   "name": "@cmds/textarea",
-  "version": "16.0.1-4",
+  "version": "16.1.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
