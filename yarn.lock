@@ -1561,12 +1561,12 @@
     "@cmds/css-internal" "^6.1.0"
     react-focus-lock "^2.5.0"
 
-"@cmds/file-input@^2.0.2":
-  version "2.0.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/file-input/-/file-input-2.0.2.tgz#ae93490c13a7f092a2e962dc7e060773d7ab1a14"
-  integrity sha512-gFvaaHt9DneCt6ksbyPNVYao/tO4DMkUTeZstWYF3YebPJcTGN1FZrVbsKiH2YDMp+R1UzJcq8jvdEBf75wsng==
+"@cmds/file-input@^2.1.0":
+  version "2.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/file-input/-/file-input-2.1.0.tgz#a863410da0d54fedd4a95a785bb02fb34edae1f4"
+  integrity sha512-+SHU6shZZAo6IKMJU89Qr9ARq9kSu1FxcJ6b2SK0NyRdOfVCKXDe87hYQsUZRQx4ina/WYP648vS1RTWKbefqw==
   dependencies:
-    "@cmds/css-internal" "^7.0.0"
+    "@cmds/css-internal" "^8.0.0"
 
 "@cmds/form-hint@^3.0.1":
   version "3.1.2"
