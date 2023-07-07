@@ -97,6 +97,17 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'options',
+        values: [
+            {
+                name: 'Custom theme',
+                id: 'hasTheme',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {
@@ -203,7 +214,8 @@ return;
         onClick: event => console.log(event),
     });
 
-    return (<React.Fragment> {controlState.viewCategory === 'file-input'
+    return (<div className={controlState.hasTheme && 'c-preview-file-input-theme'}>
+        {controlState.viewCategory === 'file-input'
         ? <FileInput
                 buttonName={getButtonText[controlState.buttonName]}
                 id="preview"
@@ -260,7 +272,7 @@ return;
                 label="Zip file with images"
             /></div>
         </React.Fragment> : null}
-    </React.Fragment>)
+    </div>)
 
 }
 

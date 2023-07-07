@@ -1,3 +1,8 @@
+#### 2.1.0 (6 Jul 2023)
+* Change: Open component up to global theming with custom props.
+* Change: Update `css-internal` package.
+* Remove: Unnecessary Solar declarations.
+
 #### 2.0.2 (1 Jun 2023)
 * Fix: Add explicit screen reader helper text in description.
 

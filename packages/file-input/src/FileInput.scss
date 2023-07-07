@@ -5,34 +5,73 @@
  *  FileInput
  */
 
+:root {
+    --cmds-interface-file-input-button-background-color: $cmds-file-input-button-background-color;
+    --cmds-interface-file-input-button-border-color: $cmds-file-input-button-border-color;
+    --cmds-interface-file-input-button-text-color: $cmds-file-input-button-text-color;
+    --cmds-interface-file-input-hover-button-background-color: $cmds-file-input-hover-button-background-color;
+}
+
 .cmds-file-input {
     --solar-interface-file-input-height: rem($cmds-file-input-height);
     --solar-interface-file-input-min-height: rem($cmds-file-input-min-height);
-    --solar-interface-file-input-border-color: $cmds-file-input-border-color;
+
+    --solar-interface-file-input-background: var(--cmds-g-form-background-color, $cmds-g-form-background-color);
+    --solar-interface-file-input-text-color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
+
+    --solar-interface-file-input-border-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
     --solar-interface-file-input-button-padding: rem($cmds-file-input-padding-vertical)
         rem($cmds-file-input-padding-horizontal);
-    --solar-interface-file-input-button-background: $cmds-file-input-button-background-color;
-    --solar-interface-file-input-button-text-color: $cmds-file-input-button-text-color;
+    --solar-interface-file-input-button-background: var(--cmds-interface-file-input-button-background-color);
+    --solar-interface-file-input-button-text-color: var(--cmds-interface-file-input-button-text-color);
 
-    --solar-interface-file-input-hover-border-color: $cmds-file-input-hover-border-color;
+    --solar-interface-file-input-hover-border-color: var(
+        --cmds-g-form-hover-border-color,
+        $cmds-g-form-hover-border-color
+    );
+    --solar-interface-file-input-hover-shadow-color: var(
+        --cmds-g-form-hover-shadow-color,
+        $cmds-g-form-hover-shadow-color
+    );
 
-    --solar-interface-file-input-hover-button-background: $cmds-file-input-hover-button-background-color;
+    --solar-interface-file-input-hover-button-background: var(
+        --cmds-interface-file-input-hover-button-background-color
+    );
 
-    --solar-interface-file-input-focus-border-color: $cmds-file-input-focus-border-color;
-    --solar-interface-file-input-focus-outer-ring-color: $cmds-file-input-focus-outer-ring-color;
+    --solar-interface-file-input-focus-border-color: var(
+        --cmds-g-form-focus-border-color,
+        $cmds-g-form-focus-border-color
+    );
+
+    --solar-interface-file-input-focus-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
+    );
+
+    --solar-interface-file-input-focus-outer-ring-color: var(
+        --cmds-g-form-focus-outer-ring-color,
+        $cmds-g-form-focus-outer-ring-color
+    );
 
     --solar-interface-file-input-active-button-background: var(--solar-interface-file-input-button-background);
-
-    --solar-interface-file-input-transition: $cmds-file-input-transition;
 }
 
 .cmds-file-input__button {
-    border: 1px solid $cmds-file-input-border-color;
+    border: 1px solid var(--cmds-interface-file-input-button-border-color);
     font-weight: bold;
 }
 
 .cmds-file-input.is-invalid {
-    --solar-interface-file-input-border-color: $cmds-g-form-invalid-focus-border-color;
-    --solar-interface-file-input-hover-border-color: $cmds-g-form-invalid-focus-border-color;
-    --solar-interface-file-input-focus-border-color: $cmds-g-form-invalid-focus-border-color;
+    --solar-interface-file-input-border-color: var(
+        --cmds-g-form-invalid-border-color,
+        $cmds-g-form-invalid-border-color
+    );
+    --solar-interface-file-input-hover-border-color: var(
+        --cmds-g-form-invalid-hover-border-color,
+        $cmds-g-form-invalid-hover-border-color
+    );
+    --solar-interface-file-input-focus-border-color: var(
+        --cmds-g-form-focus-border-color,
+        $cmds-g-form-focus-border-color
+    );
 }
