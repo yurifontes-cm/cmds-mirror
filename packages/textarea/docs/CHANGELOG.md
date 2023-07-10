@@ -1,3 +1,6 @@
+#### 16.1.1 (10 Jul 2023)
+* Fix: Point internal custom property fallback to correct global variable.
+
 #### 16.1.0 (5 Jul 2023)
 * Change: Open component up to global theming with custom props.
 * Change: Update `css-internal` and `FormHint` packages.

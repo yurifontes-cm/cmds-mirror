@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 .cmds-textarea {
-    --solar-interface-textarea-background-color: var(--cmds-g-form-background-color, $cmds-g-color-white);
+    --solar-interface-textarea-background-color: var(--cmds-g-form-background-color, $cmds-g-form-background-color);
     --solar-interface-textarea-text-color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
 
     --solar-interface-textarea-border-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
