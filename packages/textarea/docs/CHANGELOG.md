@@ -1,3 +1,6 @@
+#### 16.1.2 (10 Jul 2023)
+* Fix: Point internal custom property fallback to correct global variable.
+
 #### 16.1.1 (10 Jul 2023)
 * Fix: Point internal custom property fallback to correct global variable.
 

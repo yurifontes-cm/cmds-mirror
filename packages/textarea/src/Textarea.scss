@@ -32,10 +32,7 @@
 }
 
 .cmds-textarea.is-invalid {
-    --solar-interface-textarea-border-color: var(
-        --cmds-g-form-invalid-border-color,
-        $cmds-g-form-invalid-hover-border-color
-    );
+    --solar-interface-textarea-border-color: var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-border-color);
     --solar-interface-textarea-hover-border-color: var(
         --cmds-g-form-invalid-hover-border-color,
         $cmds-g-form-invalid-hover-border-color
