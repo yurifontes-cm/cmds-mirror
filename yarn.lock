@@ -1815,10 +1815,10 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/textarea@^16.1.1":
-  version "16.1.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/textarea/-/textarea-16.1.1.tgz#0bd9a0a736240d5fa0eeffac759c414549c2c9a0"
-  integrity sha512-lKolImqxyHLuWu94w469dFZe0ld84nEvTUc3Xc1bGUx8jCJFHS+UQvfJ+zjsEGfyQR1un5gZXJe+UBvPqUt6WA==
+"@cmds/textarea@^16.1.2":
+  version "16.1.2"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/textarea/-/textarea-16.1.2.tgz#614579df5fad96f2fe9ea06ce3b250fbbea89b95"
+  integrity sha512-tX7D2y9DIdOHEaUmFiZiMIc1kS4oM2tRSwr2qJHIdzW6/R1EERyjQAJbOM4Tqn/e6725w/8iyrdkHyfmuDDHAA==
 
 "@cmds/toast@^11.0.1":
   version "11.0.1"
