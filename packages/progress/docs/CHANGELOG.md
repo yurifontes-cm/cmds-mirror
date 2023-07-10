@@ -1,3 +1,7 @@
+#### 7.1.0 (11 Jul 2023)
+* Change: Open component up to global theming with custom props.
+* Change: Update `css-internal` package.
+
 #### 7.0.0 (5 Jun 2023)
 * Change: Update component to be function-based.
 * Remove: `children` property.

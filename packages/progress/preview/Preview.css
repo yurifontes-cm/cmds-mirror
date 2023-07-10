@@ -42,3 +42,20 @@
 .c-progress-button button:active {
     transform: translate(1px, 1px);
 }
+
+.c-preview-progress-dark-theme {
+    background-color: #222;
+    padding: 10rem 5rem;
+
+    --cmds-g-color-text-primary: pink;
+    --cmds-g-color-border-primary: orange;
+    --cmds-g-color-focus: orange;
+
+    --cmds-interface-progress-heading-text-color: deeppink;
+    --cmds-interface-progress-description-text-color: dodgerblue;
+
+    --cmds-interface-progress-background-color-base: rgb(125, 125, 125, 0.6);
+    --cmds-interface-progress-background-color-primary: #8cac1a;
+    --cmds-interface-progress-background-color-secondary: #e19b2e;
+
+}
