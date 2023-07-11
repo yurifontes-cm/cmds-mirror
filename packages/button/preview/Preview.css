@@ -71,3 +71,24 @@
         --cmds-interface-button-icon-spacing: 8px;
     }
 }
+
+.c-preview-button-custom-theme {
+    --cmds-g-color-border-primary: forestgreen;
+    --cmds-g-color-focus: orange;
+
+    --cmds-g-form-border-color: orange;
+    --cmds-g-form-hover-border-color: red;
+    --cmds-g-form-hover-shadow-color: lavender;
+    --cmds-g-form-focus-inner-ring-color: lemonchiffon;
+    --cmds-g-form-focus-outer-ring-color: fuchsia;
+}
+
+
+.c-preview-button-dark-theme {
+    background-color: #222;
+    padding: 10rem;
+
+
+    --cmds-g-form-focus-inner-ring-color: #222;
+    --cmds-g-form-focus-outer-ring-color: fuchsia;
+}

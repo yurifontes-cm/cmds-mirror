@@ -64,16 +64,8 @@ const customProps = [
         description: 'Button primary color of inset text-shadow',
     },
     {
-        name: '--cmds-interface-button-primary-focus-ring-gap-color',
-        description: 'Access to change the color of the area between the edge of the button and the focus ring',
-    },
-    {
         name: '--cmds-interface-button-primary-focus-ring-gap-weight',
         description: 'Access to change the weight of the area between the edge of the button and the focus ring',
-    },
-    {
-        name: '--cmds-interface-button-primary-focus-ring-color',
-        description: 'Access to change the colour of the blue focus ring',
     },
     {
         name: '--cmds-interface-button-primary-focus-ring-weight',
@@ -84,18 +76,9 @@ const customProps = [
         description: 'Access to the border-radius of IconButton',
     },
     {
-        name: '--cmds-interface-icon-button-focus-ring-gap-color',
-        description:
-            'Access to change the color of the area between the edge of the button and the focus ring for IconButton',
-    },
-    {
         name: '--cmds-interface-icon-button-focus-ring-gap-weight',
         description:
             'Access to change the weight of the area between the edge of the button and the focus ring for IconButton',
-    },
-    {
-        name: '--cmds-interface-icon-button-focus-ring-color',
-        description: 'Access to change the colour of the focus ring for IconButton',
     },
     {
         name: '--cmds-interface-icon-button-focus-ring-weight',

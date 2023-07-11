@@ -9,9 +9,7 @@
     --cmds-interface-button-link-icon-spacing: rem($cmds-g-space-tiny);
     --cmds-interface-button-border-radius: rem($cmds-button-border-radius);
     --cmds-interface-button-padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
-    --cmds-interface-button-focus-ring-gap-color: $cmds-g-color-white;
     --cmds-interface-button-focus-ring-gap-weight: 2px;
-    --cmds-interface-button-focus-ring-color: $cmds-g-color-blue-400;
     --cmds-interface-button-focus-ring-weight: 4px;
 
     /** Flat Primary */
@@ -39,10 +37,16 @@
     --solar-interface-button-transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
     --solar-interface-button-border-radius: var(--cmds-interface-button-border-radius);
-    --solar-interface-button-focus-inner-ring-color: var(--cmds-interface-button-focus-ring-gap-color);
+    --solar-interface-button-focus-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
+    );
     --solar-interface-button-focus-inner-ring-size: var(--cmds-interface-button-focus-ring-gap-weight);
     --solar-interface-button-focus-outer-ring-size: var(--cmds-interface-button-focus-ring-weight);
-    --solar-interface-button-focus-outer-ring-color: var(--cmds-interface-button-focus-ring-color);
+    --solar-interface-button-focus-outer-ring-color: var(
+        --cmds-g-form-focus-outer-ring-color,
+        $cmds-g-form-focus-outer-ring-color
+    );
 
     --solar-interface-button-inner-gap: var(--cmds-interface-button-icon-spacing);
     --solar-interface-link-inner-gap: var(--cmds-interface-button-link-icon-spacing);

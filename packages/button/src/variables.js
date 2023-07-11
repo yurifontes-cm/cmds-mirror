@@ -29,12 +29,6 @@ const variables = [
         displayProperty: 'border-radius',
     },
     {
-        id: '$cmds-button-box-shadow-focus',
-        value: '0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
-    },
-    {
         id: '$cmds-button-small-font-size',
         value: '$cmds-g-font-size-x-small',
         category: categories.type,
