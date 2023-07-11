@@ -34,7 +34,7 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
             value: value.label,
         });
 
-        this.props.onChange!(value, {action: 'select-option', option: undefined});
+        this.props.onChange!(value);
     };
 
     handleInputChange = (value: string, reason: {action: string}) => {
@@ -53,8 +53,7 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
     };
 
     handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-         // @ts-ignore
-        this.props.onChange!({value: e.target.value}, {action: 'select-option', option: undefined});
+        this.props.onChange!({value: e.target.value});
     };
 
     creatableHandleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
@@ -112,8 +111,7 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
         });
 
         if (this.props.onChange) {
-            // @ts-ignore
-            this.props.onChange(newValue, {action: 'select-option', option: undefined});
+            this.props.onChange(newValue);
         }
     };
 
