@@ -1,6 +1,14 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-progress-background-color-base: $cmds-progress-background-stroke;
+    --cmds-interface-progress-background-color-primary: $cmds-progress-primary-background-color;
+    --cmds-interface-progress-background-color-secondary: $cmds-progress-secondary-background-color;
+    --cmds-interface-progress-heading-text-color: var(--cmds-g-color-text-primary), inherit;
+    --cmds-interface-progress-description-text-color: $cmds-g-color-text-secondary-medium;
+}
+
 .cmds-progress {
     &.cmds-progress--line-top {
         left: 0;
@@ -12,6 +20,7 @@
 }
 
 .cmds-progress__heading {
+    color: var(--cmds-interface-progress-heading-text-color);
     font-size: rem($cmds-progress-heading-font-size);
     font-weight: $cmds-progress-heading-font-weight;
     margin-bottom: rem($cmds-progress-heading-spacing-below);
@@ -38,7 +47,7 @@
 }
 
 .cmds-progress__bg {
-    stroke: $cmds-progress-background-stroke;
+    stroke: var(--cmds-interface-progress-background-color-base);
 }
 
 .cmds-progress__fg {
@@ -47,11 +56,11 @@
     transition: stroke-dashoffset $cmds-g-transition-base $cmds-g-transition-ease-in-out;
 
     .cmds-progress--green & {
-        stroke: $cmds-progress-green-background-color;
+        stroke: var(--cmds-interface-progress-background-color-primary);
     }
 
     .cmds-progress--yellow & {
-        stroke: $cmds-progress-yellow-background-color;
+        stroke: var(--cmds-interface-progress-background-color-secondary);
     }
 
     &.cmds-progress--pulse {
@@ -77,6 +86,6 @@
 }
 
 .cmds-progress__details {
-    color: $cmds-g-color-text-secondary-medium;
+    color: var(--cmds-interface-progress-description-text-color);
     margin-top: rem($cmds-g-spacing-x-small);
 }

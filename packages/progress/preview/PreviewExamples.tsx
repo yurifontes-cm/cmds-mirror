@@ -3,9 +3,9 @@ import {Button} from '@cmds/button';
 import {Progress} from '../src';
 
 const InteractiveExample = ({controlState: exampleState}) => {
-    const {hasCustomTheme} = exampleState;
+    const {theme} = exampleState;
 
-    const theme = hasCustomTheme
+    const customTheme = theme === 'custom'
         ? {
               trackColor: 'peachpuff',
               backgroundColor: 'black',
@@ -59,7 +59,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     return (
-        <React.Fragment>
+        <div className={exampleState.theme === 'dark' && 'c-preview-progress-dark-theme'}>
             <Progress
                 ariaLabel={getLabel[exampleState.type]}
                 actionSlot={
@@ -89,7 +89,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <button onClick={() => updateProgress(true)}>+</button>
                 </div>
             </div>
-        </React.Fragment>
+        </div>
     );
 };
 
@@ -183,9 +183,24 @@ const controls = [
                 name: 'Pulsing animation',
                 id: 'isPulsing',
             },
+        ],
+    },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
             {
-                name: 'Custom theme',
-                id: 'hasCustomTheme',
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Custom',
+                id: 'custom',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
             },
         ],
     },
@@ -194,7 +209,7 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
-        hasCustomTheme: false,
+        theme: 'theme-none',
         color: 'green',
         type: 'steps',
         speed: 'base',
