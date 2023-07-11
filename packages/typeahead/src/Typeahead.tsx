@@ -51,7 +51,7 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /* Handle blur events on the control. */
     onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
     /* Handle change events on the select. */
-    onChange?: (value: ValueType<OptionTypeBase, any>, action?: ActionMeta<OptionTypeBase>) => void;
+    onChange?: (value: ValueType<OptionTypeBase>, action?: ActionMeta<OptionTypeBase>) => void;
     /* Handle focus events on the control. */
     onFocus?: (event?: React.FocusEvent<HTMLElement>) => void;
     /* Handle change events on the input field. */
@@ -69,9 +69,9 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /** An array of custom styles supplied to the Typeahead. */
     styles?: object;
     /** Controlled way of setting what is selected in the Typeahead. */
-    value?: ValueType<OptionTypeBase, any>;
+    value?: ValueType<OptionTypeBase>;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
-    defaultValue?: ValueType<OptionTypeBase, any>;
+    defaultValue?: ValueType<OptionTypeBase>;
 }
 
 /**
