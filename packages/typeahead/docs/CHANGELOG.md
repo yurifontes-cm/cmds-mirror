@@ -1,3 +1,7 @@
+
+#### 16.1.1 (11 Jul 2023)
+* Change: downgrade `react-select` version due to some kinks that need to be worked out. We will be incrementally updating the package in the near future to make upgrading have less friction.
+
 #### 16.1.0 (11 Jul 2023)
 * Change: Open component up to global theming with custom props.
 * Change: Update `css-internal` and `FormHint` packages.
