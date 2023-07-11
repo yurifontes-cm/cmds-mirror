@@ -9,7 +9,8 @@
 @import '@cmds/button/dist/component.css';
 @import '@cmds/input/dist/component.css';
 @import '@cmds/select/dist/component.css';
-@import '@cmds/choice/dist/component.css';
+@import '@cmds/checkbox/dist/component.css';
+@import '@solar/react-checkbox/dist/style.css';
 @import '@solar/react-button/dist/style.css';
 @import '@solar/react-select/dist/style.css';
 @import '@solar/react-input/dist/style.css';
@@ -30,4 +31,86 @@
     font-family: 'Graphik';
     font-weight: 600;
     src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-preview-typeahead-theme {
+    --cmds-g-label-color: blue;
+    --cmds-g-color-border-primary: forestgreen;
+    --cmds-g-color-focus: orange;
+
+    --cmds-g-form-background-color: lemonchiffon;
+    --cmds-g-form-border-color: orange;
+    --cmds-g-form-hover-border-color: red;
+    --cmds-g-form-hover-shadow-color: lavender;
+    --cmds-g-form-focus-border-color: var(--cmds-g-form-border-color);
+    --cmds-g-form-focus-inner-ring-color: lemonchiffon;
+    --cmds-g-form-focus-outer-ring-color: fuchsia;
+
+    --cmds-g-form-invalid-border-color: maroon;
+    --cmds-g-form-invalid-hover-border-color: fuchsia;
+
+    --cmds-g-form-invalid-focus-inner-ring-color: peachpuff;
+    --cmds-g-form-invalid-focus-outer-ring-color: maroon;
+
+    --cmds-g-form-hint-text-color: forestgreen;
+    --cmds-g-form-hint-invalid-text-color: maroon;
+
+    --cmds-interface-typeahead-group-heading-text-color: forestgreen;
+
+    --cmds-interface-typeahead-separator-color: var(--cmds-g-form-border-color);
+    --cmds-interface-typeahead-indicator-color: deeppink;
+    --cmds-interface-typeahead-indicator-active-color: var(--cmds-g-form-border-color);
+    --cmds-interface-typeahead-indicator-hover-color: dodgerblue;
+
+    --cmds-interface-typeahead-menu-background-color: lemonchiffon;
+    --cmds-interface-typeahead-multi-value-background-color: lavender;
+    --cmds-interface-typeahead-multi-value-text-color: deeppink;
+    --cmds-interface-typeahead-option-hover-background-color: peachpuff;
+    --cmds-interface-typeahead-option-hover-text-color: maroon;
+    --cmds-interface-typeahead-option-selected-background-color: pink;
+    --cmds-interface-typeahead-option-selected-text-color: maroon;
+}
+
+.c-preview-typeahead-dark-theme {
+    background: #222;
+    padding: 5rem 5rem 28rem 5rem;
+
+    --cmds-g-label-color: #fefefe;
+    --cmds-g-color-border-primary: forestgreen;
+    --cmds-g-color-focus: deeppink;
+
+    --cmds-g-form-background-color: #222;
+    --cmds-g-form-text-color: #fefefe;
+    --cmds-g-form-border-color: deeppink;
+    --cmds-g-form-hover-border-color: deeppink;
+    --cmds-g-form-hover-shadow-color: rgba(125, 125, 125, 0.5);
+    --cmds-g-form-focus-border-color: var(--cmds-g-form-border-color);
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-g-form-background-color);
+    --cmds-g-form-focus-outer-ring-color: deeppink;
+
+    --cmds-g-form-invalid-border-color: maroon;
+    --cmds-g-form-invalid-hover-border-color: deeppink;
+
+    --cmds-g-form-invalid-focus-inner-ring-color: #fefefe;
+    --cmds-g-form-invalid-focus-outer-ring-color: maroon;
+
+    --cmds-g-form-hint-text-color: forestgreen;
+    --cmds-g-form-hint-invalid-text-color: deeppink;
+
+    --cmds-interface-typeahead-group-heading-text-color: deeppink;
+
+    --cmds-interface-typeahead-separator-color: var(--cmds-g-form-border-color);
+    --cmds-interface-typeahead-indicator-color: deeppink;
+    --cmds-interface-typeahead-indicator-active-color: pink;
+    --cmds-interface-typeahead-indicator-hover-color: deeppink;
+
+    --cmds-interface-typeahead-menu-border-color: var(--cmds-g-form-border-color);
+    --cmds-interface-typeahead-menu-background-color: var(--cmds-g-form-background-color);
+    --cmds-interface-typeahead-multi-value-background-color: var(--cmds-g-form-hover-shadow-color);
+    --cmds-interface-typeahead-multi-value-text-color: var(--cmds-g-form-text-color);
+    --cmds-interface-typeahead-option-text-color: var(--cmds-g-form-text-color);
+    --cmds-interface-typeahead-option-hover-background-color: var(--cmds-g-form-hover-shadow-color);
+    --cmds-interface-typeahead-option-hover-text-color: var(--cmds-g-form-text-color);
+    --cmds-interface-typeahead-option-selected-background-color: #8d0c52;
+    --cmds-interface-typeahead-option-selected-text-color: var(--cmds-g-form-text-color);
 }

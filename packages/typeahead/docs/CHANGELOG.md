@@ -1,3 +1,7 @@
+#### 16.1.0 (11 Jul 2023)
+* Change: Open component up to global theming with custom props.
+* Change: Update `css-internal` and `FormHint` packages.
+
 #### 16.0.1 (6 Jan 2022)
 * Fix: Adjust height of button in `connectRight` to match height of Typeahead.
 

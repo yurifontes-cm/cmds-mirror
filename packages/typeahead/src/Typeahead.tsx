@@ -62,8 +62,16 @@ export interface TypeaheadProps extends Props {
     inputValue?: string;
     /** Add prefix text inside the input field. */
     prefixText?: string;
+    /**
+     * Custom method to filter whether an option should be displayed in the menu.
+     */
+    filterOption?: (option: string, value: string) => boolean;
     /** Allows for options to be created on the fly. */
     isCreateable?: boolean;
+    /**
+     * Signals if the component allows multiple values to be selected.
+     */
+    isMulti?: boolean;
     /** 🚀 validation 🚀 */
     isValidNewOption?: (value: string) => boolean;
     /** Text to display when there are no options. */
@@ -82,6 +90,10 @@ export interface TypeaheadProps extends Props {
     onMenuOpen?: () => void;
     /** Handle the menu closing. */
     onMenuClose?: () => void;
+    /**
+     * Placeholder text for the component.
+     */
+    placeholder?: string;
     /** Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook. */
     qaOverride?: string;
     /** An array of options supplied to the Typeahead. */
@@ -221,6 +233,7 @@ const Typeahead = ({
             </div>
             {Boolean(description || isInvalid) &&
                 <FormHint
+                    block={true}
                     errorMessage={errorMessage}
                     id={`${id}-hint`}
                     isInvalid={isInvalid}

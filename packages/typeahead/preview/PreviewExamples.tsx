@@ -1,8 +1,9 @@
 import React, {Component, useState, useEffect} from 'react';
+import classNames from 'classnames';
 import {Typeahead} from '../src/Typeahead';
 import {components} from 'react-select';
 import {Button} from '@cmds/button';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {Input} from '@cmds/input';
 import {Select} from '@cmds/select';
 import {multiInteractiveExamples} from './MultiInteractiveExamples';
@@ -117,6 +118,25 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Custom theme',
+                id: 'custom',
+            },
+            {
+                name: 'Dark ish theme',
+                id: 'dark',
+            },
+        ],
+    }
 ];
 
 
@@ -139,7 +159,7 @@ const filterDataset: {value: string; label: string}[] = [
 const CustomOption = (props, selected) => {
     return (
         <components.Option className="cmds-typeahead__choice-option" {...props}>
-            <Choice
+            <Checkbox
                 name="names"
                 id={props.value}
                 checked={props.isSelected}
@@ -177,6 +197,7 @@ const controlSetup = {
         isNoOptionsTextVisible: true,
         hasCustomNoOptionsMessage: false,
         hasCustomCursor: false,
+        theme: 'theme-none',
     }
 }
 
@@ -240,7 +261,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const noOptionsMessage = exampleState.isNoOptionsTextVisible ? () => noOptionsMessageText : () => null;
 
     return (
-        <div style={{width: '100%'}}>
+        <div className={classNames({
+                'c-preview-typeahead-theme': exampleState.theme === 'custom',
+                'c-preview-typeahead-dark-theme': exampleState.theme === 'dark',
+            })} style={{width: '100%'}}>
             <Typeahead
                 id="Default"
                 label="Default typeahead"

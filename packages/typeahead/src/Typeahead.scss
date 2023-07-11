@@ -1,16 +1,44 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-typeahead-group-heading-text-color: $cmds-typeahead-group-heading-text-color;
+    --cmds-interface-typeahead-separator-color: $cmds-typeahead-separator-color;
+    --cmds-interface-typeahead-indicator-color: $cmds-typeahead-indicator-color;
+    --cmds-interface-typeahead-indicator-hover-color: $cmds-typeahead-indicator-hover-color;
+    --cmds-interface-typeahead-indicator-active-color: $cmds-typeahead-indicator-active-color;
+    --cmds-interface-typeahead-multi-value-background-color: $cmds-typeahead-multi-value-background-color;
+    --cmds-interface-typeahead-multi-value-text-color: $cmds-typeahead-multi-value-text-color;
+    --cmds-interface-typeahead-menu-background-color: $cmds-typeahead-menu-background-color;
+    --cmds-interface-typeahead-menu-border-color: $cmds-typeahead-menu-border-color;
+    --cmds-interface-typeahead-menu-text-color: $cmds-typeahead-menu-text-color;
+    --cmds-interface-typeahead-option-text-color: $cmds-typeahead-option-text-color;
+    --cmds-interface-typeahead-option-hover-background-color: $cmds-typeahead-option-hover-background-color;
+    --cmds-interface-typeahead-option-hover-text-color: $cmds-typeahead-option-hover-text-color;
+    --cmds-interface-typeahead-option-selected-background-color: $cmds-typeahead-option-selected-background-color;
+    --cmds-interface-typeahead-option-selected-text-color: $cmds-typeahead-option-selected-text-color;
+}
+
 .cmds-typeahead {
-    color: $cmds-typeahead-text-color;
+    color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
     width: 100%;
 }
 
+.cmds-typeahead .cmds-typeahead__single-value,
+.cmds-typeahead .cmds-typeahead__input-container,
+.cmds-typeahead .cmds-typeahead__menu-notice--no-options {
+    color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
+}
+
+.cmds-typeahead .cmds-typeahead__group-heading {
+    color: var(--cmds-interface-typeahead-group-heading-text-color);
+}
+
 .cmds-typeahead .cmds-typeahead__control {
-    background-color: $cmds-g-color-white;
+    background-color: var(--cmds-g-form-background-color, $cmds-g-form-background-color);
     border: 0;
     border-radius: rem($cmds-typeahead-border-radius);
-    box-shadow: $cmds-typeahead-box-shadow;
+    box-shadow: inset 0 0 0 1px var(--cmds-g-form-border-color, $cmds-g-form-border-color);
     font-size: rem($cmds-typeahead-control-font-size);
     line-height: $cmds-typeahead-control-line-height;
     min-height: rem($cmds-typeahead-control-min-height);
@@ -20,29 +48,54 @@
 }
 
 .cmds-typeahead .cmds-typeahead__control:hover {
-    box-shadow: $cmds-typeahead-control-hover-shadow;
+    box-shadow: inset 0 0 0 1px var(--cmds-g-form-hover-border-color, $cmds-g-form-hover-border-color),
+        0 0 0 6px var(--cmds-g-form-hover-shadow-color, $cmds-g-form-hover-shadow-color);
 }
 
 .cmds-typeahead .cmds-typeahead__control--is-focused,
 .cmds-typeahead .cmds-typeahead__control--is-focused:hover {
-    box-shadow: $cmds-typeahead-control-focus-shadow;
+    box-shadow: inset 0 0 0 1px var(--cmds-g-form-focus-border-color, $cmds-g-form-focus-border-color),
+        0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
+}
+
+/**
+ * Indicator
+ */
+
+.cmds-typeahead .cmds-typeahead__indicator {
+    color: var(--cmds-interface-typeahead-indicator-color);
 }
 
 .cmds-typeahead .cmds-typeahead__indicator-separator {
-    background-color: $cmds-typeahead-control-separator-color;
+    background-color: var(--cmds-interface-typeahead-separator-color);
 }
 
+.cmds-typeahead .cmds-typeahead__indicator:hover,
+.cmds-typeahead .cmds-typeahead__control--is-focused .cmds-typeahead__indicator:hover {
+    color: var(--cmds-interface-typeahead-indicator-hover-color);
+}
+
+.cmds-typeahead .cmds-typeahead__control--is-focused .cmds-typeahead__indicator {
+    color: var(--cmds-interface-typeahead-indicator-active-color);
+}
+
+/**
+ * Values
+ */
+
 .cmds-typeahead .cmds-typeahead__value-container {
+    border-color: pink;
     padding-left: rem($cmds-typeahead-value-container-horizontal-spacing);
     padding-right: rem($cmds-typeahead-value-container-horizontal-spacing);
 }
 
-.cmds-typeahead .cmds-typeahead__menu {
-    background-color: $cmds-typeahead-menu-background-color;
-    border-radius: rem($cmds-typeahead-menu-border-radius);
-    box-shadow: $cmds-typeahead-menu-shadow;
-    font-size: rem($cmds-typeahead-menu-font-size);
-    padding: rem($cmds-typeahead-menu-inside-spacing);
+.cmds-typeahead .cmds-typeahead__multi-value {
+    background-color: var(--cmds-interface-typeahead-multi-value-background-color);
+}
+
+.cmds-typeahead .cmds-typeahead__multi-value__label {
+    color: var(--cmds-interface-typeahead-multi-value-text-color);
 }
 
 .cmds-typeahead__select.is-disabled {
@@ -54,16 +107,49 @@
 }
 
 .cmds-typeahead__select.is-invalid .cmds-typeahead__control {
-    box-shadow: $cmds-typeahead-select-invalid-control-shadow;
+    box-shadow: inset 0 0 0 1px var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-hover-border-color);
 }
 
 .cmds-typeahead__select.is-invalid .cmds-typeahead__control:hover {
-    box-shadow: $cmds-typeahead-select-invalid-control-hover-shadow;
+    box-shadow: inset 0 0 0 1px var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-hover-border-color),
+        0 0 0 6px var(--cmds-g-form-hover-shadow-color, $cmds-g-form-hover-shadow-color);
 }
 
 .cmds-typeahead__select.is-invalid .cmds-typeahead__control--is-focused,
 .cmds-typeahead__select.is-invalid .cmds-typeahead__control--is-focused:hover {
-    box-shadow: $cmds-typeahead-select-invalid-control-focus-shadow;
+    box-shadow: inset 0 0 0 1px var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-hover-border-color),
+        inset 0 0 0 1px var(--cmds-g-form-focus-border-color, $cmds-g-form-focus-border-color),
+        0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
+}
+
+/**
+ * Menu and options
+ */
+
+.cmds-typeahead .cmds-typeahead__menu {
+    background-color: var(--cmds-interface-typeahead-menu-background-color);
+    border-radius: rem($cmds-typeahead-menu-border-radius);
+    box-shadow: inset 0 0 0 1px var(--cmds-interface-typeahead-menu-border-color);
+    color: var(--cmds-interface-typeahead-menu-text-color);
+    font-size: rem($cmds-typeahead-menu-font-size);
+    padding: rem($cmds-typeahead-menu-inside-spacing);
+}
+
+.cmds-typeahead .cmds-typeahead__option {
+    color: var(--cmds-interface-typeahead-option-text-color);
+}
+
+.cmds-typeahead .cmds-typeahead__option--is-focused,
+.cmds-typeahead .cmds-typeahead__option:hover {
+    background: var(--cmds-interface-typeahead-option-hover-background-color);
+    color: var(--cmds-interface-typeahead-option-hover-text-color);
+}
+
+.cmds-typeahead .cmds-typeahead__option--is-selected,
+.cmds-typeahead .cmds-typeahead__option--is-selected:hover {
+    background: var(--cmds-interface-typeahead-option-selected-background-color);
+    color: var(--cmds-interface-typeahead-option-selected-text-color);
 }
 
 /**
