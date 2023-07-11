@@ -36,24 +36,14 @@
 
 .cmds-filter-button__text-btn:focus {
     background-color: $cmds-button-secondary-background-focus-color;
-    box-shadow: 0 0 0 2px var(
-        --cmds-g-form-focus-inner-ring-color,
-        $cmds-g-form-focus-inner-ring-color
-    ), 0 0 0 4px var(
-        --cmds-g-form-focus-outer-ring-color,
-        $cmds-g-form-focus-outer-ring-color
-    );
+    box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
     outline: 0;
 }
 
 .cmds-filter-button.cmds-filter-button--has-focus-visible .cmds-filter-button__text-btn:focus-visible {
-    box-shadow: 0 0 0 2px var(
-        --cmds-g-form-focus-inner-ring-color,
-        $cmds-g-form-focus-inner-ring-color
-    ), 0 0 0 4px var(
-        --cmds-g-form-focus-outer-ring-color,
-        $cmds-g-form-focus-outer-ring-color
-    );
+    box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
     outline: 0;
 }
 

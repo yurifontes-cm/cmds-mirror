@@ -88,7 +88,19 @@
     background-color: #222;
     padding: 10rem;
 
+    --cmds-g-button-primary-background-color: deeppink;
+    --cmds-g-button-primary-border-color: deeppink;
+    --cmds-g-button-primary-hover-background-color: #eb1f8e;
+
+    --cmds-g-button-secondary-background-color: #222;
+    --cmds-g-button-secondary-border-color: #eb1f8e;
+    --cmds-g-button-secondary-text-color: #eee;
+    --cmds-g-button-secondary-hover-background-color: #333;
+
+    --cmds-g-color-link: deeppink;
+    --cmds-g-button-link-hover-text-color: pink;
+    --cmds-g-button-link-secondary-hover-text-color: #999;
 
     --cmds-g-form-focus-inner-ring-color: #222;
-    --cmds-g-form-focus-outer-ring-color: fuchsia;
+    --cmds-g-form-focus-outer-ring-color: orange;
 }
