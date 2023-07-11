@@ -121,6 +121,56 @@ const globalTokenMap = {
 		"actualvalue": "#e9ebef",
 		"displayProperty": "background"
 	},
+	"$cmds-g-button-primary-background-color": {
+		"id": "$cmds-g-button-primary-background-color",
+		"actualvalue": "#61962b",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-primary-border-color": {
+		"id": "$cmds-g-button-primary-border-color",
+		"actualvalue": "#61962b",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-primary-text-color": {
+		"id": "$cmds-g-button-primary-text-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-primary-hover-background-color": {
+		"id": "$cmds-g-button-primary-hover-background-color",
+		"actualvalue": "#61962b",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-secondary-background-color": {
+		"id": "$cmds-g-button-secondary-background-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-secondary-border-color": {
+		"id": "$cmds-g-button-secondary-border-color",
+		"actualvalue": "#d2d7df",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-secondary-text-color": {
+		"id": "$cmds-g-button-secondary-text-color",
+		"actualvalue": "#434d5d",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-secondary-hover-background-color": {
+		"id": "$cmds-g-button-secondary-hover-background-color",
+		"actualvalue": "#f5f6f8",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-link-hover-text-color": {
+		"id": "$cmds-g-button-link-hover-text-color",
+		"actualvalue": "#266ef0",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-link-secondary-hover-text-color": {
+		"id": "$cmds-g-button-link-secondary-hover-text-color",
+		"actualvalue": "$cmds-g-color-text-primary",
+		"displayProperty": "background"
+	},
 	"$cmds-g-form-background-color": {
 		"id": "$cmds-g-form-background-color",
 		"actualvalue": "#fff",

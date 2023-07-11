@@ -443,6 +443,209 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-button-primary-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-legacy-color-green-700",
+		"description": "Background colour of primary button",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"green",
+			"greens",
+			"button",
+			"form"
+		],
+		"actualvalue": "#61962b"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-primary-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-legacy-color-green-700",
+		"description": "Border colour of primary button",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"green",
+			"greens",
+			"button",
+			"form"
+		],
+		"actualvalue": "#61962b"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-primary-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-white",
+		"description": "Text colour of primary button",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"white",
+			"whites",
+			"button",
+			"form"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-primary-hover-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-legacy-color-green-700",
+		"description": "Background colour of primary button on hover",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"green",
+			"greens",
+			"button",
+			"form"
+		],
+		"actualvalue": "#61962b"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-secondary-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-white",
+		"description": "Background colour of secondary button",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"white",
+			"whites",
+			"button",
+			"form"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-secondary-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-grey-300",
+		"description": "Border colour of secondary button",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"grey",
+			"greys",
+			"gray",
+			"grays",
+			"button",
+			"form"
+		],
+		"actualvalue": "#d2d7df"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-secondary-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-grey-900",
+		"description": "Text colour of secondary button",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"grey",
+			"greys",
+			"gray",
+			"grays",
+			"button",
+			"form"
+		],
+		"actualvalue": "#434d5d"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-secondary-hover-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-grey-100",
+		"description": "Background colour of secondary button on hover",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"grey",
+			"greys",
+			"gray",
+			"grays",
+			"button",
+			"form"
+		],
+		"actualvalue": "#f5f6f8"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-link-hover-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-blue-800",
+		"description": "Text colour of link button on hover",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"blue",
+			"blues",
+			"button",
+			"form",
+			"link"
+		],
+		"actualvalue": "#266ef0"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-link-secondary-hover-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-text-primary",
+		"description": "Text colour of link secondary button on hover",
+		"keywords": [
+			"button",
+			"form",
+			"link"
+		],
+		"actualvalue": "$cmds-g-color-text-primary"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-form-background-color",
 		"hidden": false,
 		"type": "global-token",

@@ -1,3 +1,6 @@
+#### 8.1.0 (11 Jul 2023)
+* Add: Button-related global tokens for background, border, hover, and text colours.
+
 #### 8.0.0 (5 Jul 2023)
 * Remove: Unused global variables related to form elements.
 
