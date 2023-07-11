@@ -108,9 +108,9 @@ const Typeahead = ({
     };
 
     const presetStyles = {
-        input: (typeaheadStyles: any) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
-        placeholder: (typeaheadStyles: any) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
-        singleValue: (typeaheadStyles: any) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        input: (typeaheadStyles: Styles) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        placeholder: (typeaheadStyles: Styles) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        singleValue: (typeaheadStyles: Styles) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
         ...styles,
     };
 
@@ -142,7 +142,7 @@ const Typeahead = ({
                 isDisabled={isDisabled}
                 instanceId={id}
                 noOptionsMessage={noOptionsMessage}
-                styles={selectStyles as any}
+                styles={selectStyles as Partial<Styles>}
             />
         );
     };
@@ -164,7 +164,7 @@ const Typeahead = ({
                 isDisabled={isDisabled}
                 instanceId={id}
                 noOptionsMessage={noOptionsMessage}
-                styles={selectStyles as any}
+                styles={selectStyles as Partial<Styles>}
             />
         );
     };
