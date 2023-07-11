@@ -65,7 +65,7 @@ export interface TypeaheadProps extends Props {
     /**
      * Custom method to filter whether an option should be displayed in the menu.
      */
-    filterOption?: (option: string, value: string) => boolean;
+    filterOption?: (option: any, value: string) => boolean;
     /** Allows for options to be created on the fly. */
     isCreateable?: boolean;
     /**
