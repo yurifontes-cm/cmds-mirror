@@ -369,6 +369,30 @@ const buttons = [
         description: 'Background colour of primary button on hover',
     }),
 
+    createGlobalToken({
+        id: '$cmds-g-button-primary-disabled-background-color',
+        value: '$cmds-g-color-light-grey',
+        category: categories.background,
+        keywords: ['button', 'form'],
+        description: 'Background colour of disabled primary button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-primary-disabled-border-color',
+        value: '$cmds-g-color-light-grey',
+        category: categories.border,
+        keywords: ['button', 'form'],
+        description: 'Border colour of disabled primary button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-primary-disabled-text-color',
+        value: '$cmds-g-color-medium-grey',
+        category: categories.color,
+        keywords: ['button', 'form'],
+        description: 'Text colour of disabled primary button',
+    }),
+
     // secondary
     createGlobalToken({
         id: '$cmds-g-button-secondary-background-color',
@@ -400,6 +424,30 @@ const buttons = [
         category: categories.background,
         keywords: ['button', 'form'],
         description: 'Background colour of secondary button on hover',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-secondary-disabled-background-color',
+        value: '$cmds-g-color-white',
+        category: categories.background,
+        keywords: ['button', 'form'],
+        description: 'Background colour of disabled secondary button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-secondary-disabled-border-color',
+        value: '$cmds-g-color-border-primary',
+        category: categories.border,
+        keywords: ['button', 'form'],
+        description: 'Border colour of disabled secondary button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-secondary-disabled-text-color',
+        value: '$cmds-g-color-text-inactive',
+        category: categories.color,
+        keywords: ['button', 'form'],
+        description: 'Text colour of disabled secondary button',
     }),
 
     // link
@@ -452,7 +500,39 @@ const buttons = [
         description: 'Background colour of outline button on hover',
     }),
 
+    createGlobalToken({
+        id: '$cmds-g-button-outline-focus-border-color',
+        value: '$cmds-g-color-text-secondary-dark',
+        category: categories.border,
+        keywords: ['button', 'form'],
+        description: 'Background colour of outline button on focus',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-outline-disabled-border-color',
+        value: '$cmds-g-color-light-grey',
+        category: categories.border,
+        keywords: ['button', 'form'],
+        description: 'Border colour of disabled outline button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-outline-disabled-text-color',
+        value: '$cmds-g-color-grey',
+        category: categories.color,
+        keywords: ['button', 'form'],
+        description: 'Text colour of disabled outline button',
+    }),
+
     // text
+    createGlobalToken({
+        id: '$cmds-g-button-text-background-color',
+        value: '$cmds-g-color-white',
+        category: categories.background,
+        keywords: ['button', 'form'],
+        description: 'Background colour of text button',
+    }),
+
     createGlobalToken({
         id: '$cmds-g-button-text-text-color',
         value: '$cmds-g-color-text-primary',
@@ -475,6 +555,90 @@ const buttons = [
         category: categories.color,
         keywords: ['button', 'form'],
         description: 'Text colour of text button on hover',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-text-focus-background-color',
+        value: '$cmds-g-color-bg-medium',
+        category: categories.background,
+        keywords: ['button', 'form'],
+        description: 'Background colour of text button on focus',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-text-disabled-background-color',
+        value: '$cmds-g-color-white',
+        category: categories.background,
+        keywords: ['button', 'form'],
+        description: 'Background colour of disabled text button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-text-disabled-text-color',
+        value: '$cmds-g-color-grey',
+        category: categories.color,
+        keywords: ['button', 'form'],
+        description: 'Text colour of disabled text button',
+    }),
+];
+
+const iconButtons = [
+    // none
+    createGlobalToken({
+        id: '$cmds-g-icon-button-none-icon-color',
+        value: '$cmds-g-color-grey-700',
+        category: categories.background,
+        keywords: ['button', 'form', 'icon'],
+        description: 'Color of icon button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-icon-button-none-hover-icon-color',
+        value: '$cmds-g-color-grey-900',
+        category: categories.background,
+        keywords: ['button', 'form', 'icon'],
+        description: 'Color of icon button on hover',
+    }),
+
+    // simple
+    createGlobalToken({
+        id: '$cmds-g-icon-button-simple-icon-color',
+        value: '$cmds-g-color-text-primary',
+        category: categories.background,
+        keywords: ['button', 'form', 'icon'],
+        description: 'Color of simple icon button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-icon-button-simple-hover-background-color',
+        value: '$cmds-g-color-bg-light',
+        category: categories.background,
+        keywords: ['button', 'form', 'icon'],
+        description: 'Background color of simple icon button on hover',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-icon-button-simple-hover-icon-color',
+        value: '$cmds-g-color-text-primary',
+        category: categories.background,
+        keywords: ['button', 'form', 'icon'],
+        description: 'Color of simple icon button on hover',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-icon-button-simple-focus-background-color',
+        value: '$cmds-g-color-bg-medium',
+        category: categories.background,
+        keywords: ['button', 'form', 'icon'],
+        description: 'Background color of simple icon button on focus',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-icon-button-simple-focus-icon-color',
+        value: '$cmds-g-color-text-primary',
+        category: categories.background,
+        keywords: ['button', 'form', 'icon'],
+        description: 'Color of simple icon button on focus',
     }),
 ];
 
@@ -729,6 +893,7 @@ export const globalTokens = [
     ...statusBackgrounds,
     ...borders,
     ...buttons,
+    ...iconButtons,
     ...formBase,
     ...form,
     ...layerTokens,

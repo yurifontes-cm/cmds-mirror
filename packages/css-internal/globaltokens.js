@@ -523,6 +523,51 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-button-primary-disabled-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-light-grey",
+		"description": "Background colour of disabled primary button",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-light-grey"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-primary-disabled-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-light-grey",
+		"description": "Border colour of disabled primary button",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-light-grey"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-primary-disabled-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-medium-grey",
+		"description": "Text colour of disabled primary button",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-medium-grey"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-button-secondary-background-color",
 		"hidden": false,
 		"type": "global-token",
@@ -605,6 +650,56 @@ const globalTokens = [
 			"form"
 		],
 		"actualvalue": "#f5f6f8"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-secondary-disabled-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-white",
+		"description": "Background colour of disabled secondary button",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"white",
+			"whites",
+			"button",
+			"form"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-secondary-disabled-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-border-primary",
+		"description": "Border colour of disabled secondary button",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-border-primary"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-secondary-disabled-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-text-inactive",
+		"description": "Text colour of disabled secondary button",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-text-inactive"
 	},
 	{
 		"aliasIds": [],
@@ -711,6 +806,75 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-button-outline-focus-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-text-secondary-dark",
+		"description": "Background colour of outline button on focus",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-text-secondary-dark"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-outline-disabled-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-light-grey",
+		"description": "Border colour of disabled outline button",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-light-grey"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-outline-disabled-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-grey",
+		"description": "Text colour of disabled outline button",
+		"keywords": [
+			"envelope",
+			"colors",
+			"colours",
+			"primary",
+			"button",
+			"form"
+		],
+		"actualvalue": "#8a8b93"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-text-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-white",
+		"description": "Background colour of text button",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"white",
+			"whites",
+			"button",
+			"form"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-button-text-text-color",
 		"hidden": false,
 		"type": "global-token",
@@ -750,6 +914,186 @@ const globalTokens = [
 		"keywords": [
 			"button",
 			"form"
+		],
+		"actualvalue": "$cmds-g-color-text-primary"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-text-focus-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-bg-medium",
+		"description": "Background colour of text button on focus",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-bg-medium"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-text-disabled-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-white",
+		"description": "Background colour of disabled text button",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"white",
+			"whites",
+			"button",
+			"form"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-text-disabled-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-grey",
+		"description": "Text colour of disabled text button",
+		"keywords": [
+			"envelope",
+			"colors",
+			"colours",
+			"primary",
+			"button",
+			"form"
+		],
+		"actualvalue": "#8a8b93"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-icon-button-none-icon-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-grey-700",
+		"description": "Color of icon button",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"grey",
+			"greys",
+			"gray",
+			"grays",
+			"button",
+			"form",
+			"icon"
+		],
+		"actualvalue": "#8e9aad"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-icon-button-none-hover-icon-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-grey-900",
+		"description": "Color of icon button on hover",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"grey",
+			"greys",
+			"gray",
+			"grays",
+			"button",
+			"form",
+			"icon"
+		],
+		"actualvalue": "#434d5d"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-icon-button-simple-icon-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-text-primary",
+		"description": "Color of simple icon button",
+		"keywords": [
+			"button",
+			"form",
+			"icon"
+		],
+		"actualvalue": "$cmds-g-color-text-primary"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-icon-button-simple-hover-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-bg-light",
+		"description": "Background color of simple icon button on hover",
+		"keywords": [
+			"button",
+			"form",
+			"icon"
+		],
+		"actualvalue": "$cmds-g-color-bg-light"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-icon-button-simple-hover-icon-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-text-primary",
+		"description": "Color of simple icon button on hover",
+		"keywords": [
+			"button",
+			"form",
+			"icon"
+		],
+		"actualvalue": "$cmds-g-color-text-primary"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-icon-button-simple-focus-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-bg-medium",
+		"description": "Background color of simple icon button on focus",
+		"keywords": [
+			"button",
+			"form",
+			"icon"
+		],
+		"actualvalue": "$cmds-g-color-bg-medium"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-icon-button-simple-focus-icon-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-text-primary",
+		"description": "Color of simple icon button on focus",
+		"keywords": [
+			"button",
+			"form",
+			"icon"
 		],
 		"actualvalue": "$cmds-g-color-text-primary"
 	},
