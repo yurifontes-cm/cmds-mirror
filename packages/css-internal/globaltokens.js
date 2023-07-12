@@ -646,6 +646,116 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-button-outline-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-white",
+		"description": "Background colour of outline button",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"white",
+			"whites",
+			"button",
+			"form"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-outline-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-border-primary-light",
+		"description": "Border colour of outline button",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-border-primary-light"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-outline-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-text-primary",
+		"description": "Text colour of outline button",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-text-primary"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-outline-hover-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-border-primary",
+		"description": "Background colour of outline button on hover",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-border-primary"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-text-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-text-primary",
+		"description": "Text colour of text button",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-text-primary"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-text-hover-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-bg-light",
+		"description": "Background colour of text button on hover",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-bg-light"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-button-text-hover-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-text-primary",
+		"description": "Text colour of text button on hover",
+		"keywords": [
+			"button",
+			"form"
+		],
+		"actualvalue": "$cmds-g-color-text-primary"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-form-background-color",
 		"hidden": false,
 		"type": "global-token",

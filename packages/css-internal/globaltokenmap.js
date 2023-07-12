@@ -171,6 +171,41 @@ const globalTokenMap = {
 		"actualvalue": "$cmds-g-color-text-primary",
 		"displayProperty": "background"
 	},
+	"$cmds-g-button-outline-background-color": {
+		"id": "$cmds-g-button-outline-background-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-outline-border-color": {
+		"id": "$cmds-g-button-outline-border-color",
+		"actualvalue": "$cmds-g-color-border-primary-light",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-outline-text-color": {
+		"id": "$cmds-g-button-outline-text-color",
+		"actualvalue": "$cmds-g-color-text-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-outline-hover-border-color": {
+		"id": "$cmds-g-button-outline-hover-border-color",
+		"actualvalue": "$cmds-g-color-border-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-text-text-color": {
+		"id": "$cmds-g-button-text-text-color",
+		"actualvalue": "$cmds-g-color-text-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-text-hover-background-color": {
+		"id": "$cmds-g-button-text-hover-background-color",
+		"actualvalue": "$cmds-g-color-bg-light",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-text-hover-text-color": {
+		"id": "$cmds-g-button-text-hover-text-color",
+		"actualvalue": "$cmds-g-color-text-primary",
+		"displayProperty": "background"
+	},
 	"$cmds-g-form-background-color": {
 		"id": "$cmds-g-form-background-color",
 		"actualvalue": "#fff",

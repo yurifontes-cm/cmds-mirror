@@ -418,6 +418,64 @@ const buttons = [
         keywords: ['button', 'form', 'link'],
         description: 'Text colour of link secondary button on hover',
     }),
+
+    // outline
+    createGlobalToken({
+        id: '$cmds-g-button-outline-background-color',
+        value: '$cmds-g-color-white',
+        category: categories.background,
+        keywords: ['button', 'form'],
+        description: 'Background colour of outline button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-outline-border-color',
+        value: '$cmds-g-color-border-primary-light',
+        category: categories.border,
+        keywords: ['button', 'form'],
+        description: 'Border colour of outline button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-outline-text-color',
+        value: '$cmds-g-color-text-primary',
+        category: categories.color,
+        keywords: ['button', 'form'],
+        description: 'Text colour of outline button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-outline-hover-border-color',
+        value: '$cmds-g-color-border-primary',
+        category: categories.border,
+        keywords: ['button', 'form'],
+        description: 'Background colour of outline button on hover',
+    }),
+
+    // text
+    createGlobalToken({
+        id: '$cmds-g-button-text-text-color',
+        value: '$cmds-g-color-text-primary',
+        category: categories.color,
+        keywords: ['button', 'form'],
+        description: 'Text colour of text button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-text-hover-background-color',
+        value: '$cmds-g-color-bg-light',
+        category: categories.background,
+        keywords: ['button', 'form'],
+        description: 'Background colour of text button on hover',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-text-hover-text-color',
+        value: '$cmds-g-color-text-primary',
+        category: categories.color,
+        keywords: ['button', 'form'],
+        description: 'Text colour of text button on hover',
+    }),
 ];
 
 const formBase = [
