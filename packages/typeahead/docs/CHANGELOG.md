@@ -1,3 +1,5 @@
+#### 16.1.2 (13 Jul 2023)
+* Remove: CSS that was accidentally applied.
 
 #### 16.1.1 (11 Jul 2023)
 * Change: downgrade `react-select` version due to some kinks that need to be worked out. We will be incrementally updating the package in the near future to make upgrading have less friction.
