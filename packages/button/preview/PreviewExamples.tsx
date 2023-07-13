@@ -298,6 +298,25 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Custom',
+                id: 'custom',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -310,6 +329,7 @@ const controlSetup = {
         isInlineText: false,
         isLink: false,
         isBlock: false,
+        theme: 'theme-none'
     },
 };
 
@@ -443,6 +463,7 @@ const interactiveExample = ({controlState}) => {
                 'c-branded': controlState.hasCustomProps && controlState.viewCategory === 'button',
                 'c-custom-icon-button': controlState.hasCustomProps && controlState.viewCategory === 'iconButton',
                 'c-responsive': controlState.isResponsive,
+                [`c-preview-button-${controlState.theme}-theme`]: controlState.theme,
             })}>
             {showButton[controlState.viewCategory]}
         </div>

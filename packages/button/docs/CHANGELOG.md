@@ -1,3 +1,7 @@
+#### 22.3.0 (14 Jul 2023)
+* Change: Open component up to global theming with custom props.
+* Change: Update `css-internal` package.
+
 #### 22.2.0 (21 Jun 2023)
 * Add: `isBlock` to enable the IconButton to manage added white space to implementations.
 

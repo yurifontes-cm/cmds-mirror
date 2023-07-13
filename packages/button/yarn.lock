@@ -15,10 +15,10 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
-"@cmds/css-internal@^6.5.0":
-  version "6.5.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.5.0.tgz#cab7cecba9fdec8846396d487d2da6965df3e7d5"
-  integrity sha512-PoFCMf29OkV9OzKu9VmbaJPegDjFiX/auNsyUt0vRNBYZAxrz8Qq1kPLtMmAQbLzzp4ya5JSQqCiR74VKsHGVg==
+"@cmds/css-internal@^8.1.0":
+  version "8.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-8.1.0.tgz#36df87420ebc7ca0ec0d072503f5c66ee921bb8f"
+  integrity sha512-2x2WLcPPrkDNIXlk9wiHhpRZaAkuLsyDgCVOrH+B8LZeOtMn7xvdYKPkqaghkmOrAsnynASrm2KPJAXLNKLYEg==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"

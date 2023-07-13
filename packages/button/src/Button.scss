@@ -9,14 +9,10 @@
     --cmds-interface-button-link-icon-spacing: rem($cmds-g-space-tiny);
     --cmds-interface-button-border-radius: rem($cmds-button-border-radius);
     --cmds-interface-button-padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
-    --cmds-interface-button-focus-ring-gap-color: $cmds-g-color-white;
     --cmds-interface-button-focus-ring-gap-weight: 2px;
-    --cmds-interface-button-focus-ring-color: $cmds-g-color-blue-400;
     --cmds-interface-button-focus-ring-weight: 4px;
 
     /** Flat Primary */
-    --cmds-interface-button-flat-primary-background: $cmds-button-flat-primary-background-color;
-    --cmds-interface-button-flat-primary-text-color: $cmds-button-flat-primary-foreground-color;
     --cmds-interface-button-flat-primary-border-radius: rem(4);
 
     /** Button text */
@@ -24,6 +20,9 @@
 
     /** Button outline */
     --cmds-interface-button-outline-padding: rem($cmds-g-space-tiny) rem($cmds-g-space-small);
+
+    /** Button link secondary **/
+    --cmds-interface-button-link-secondary-focus-outer-ring-color: $cmds-button-link-secondary-focus-outer-ring-color;
 }
 
 /**
@@ -39,10 +38,16 @@
     --solar-interface-button-transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
     --solar-interface-button-border-radius: var(--cmds-interface-button-border-radius);
-    --solar-interface-button-focus-inner-ring-color: var(--cmds-interface-button-focus-ring-gap-color);
+    --solar-interface-button-focus-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
+    );
     --solar-interface-button-focus-inner-ring-size: var(--cmds-interface-button-focus-ring-gap-weight);
     --solar-interface-button-focus-outer-ring-size: var(--cmds-interface-button-focus-ring-weight);
-    --solar-interface-button-focus-outer-ring-color: var(--cmds-interface-button-focus-ring-color);
+    --solar-interface-button-focus-outer-ring-color: var(
+        --cmds-g-form-focus-outer-ring-color,
+        $cmds-g-form-focus-outer-ring-color
+    );
 
     --solar-interface-button-inner-gap: var(--cmds-interface-button-icon-spacing);
     --solar-interface-link-inner-gap: var(--cmds-interface-button-link-icon-spacing);
@@ -55,22 +60,39 @@
  */
 
 .cmds-button.cmds-button--flat-primary {
-    --solar-interface-button-background: var(--cmds-interface-button-flat-primary-background);
-    --solar-interface-button-text-color: var(--cmds-interface-button-flat-primary-text-color);
+    --solar-interface-button-background: var(
+        --cmds-g-button-primary-background-color,
+        $cmds-g-button-primary-background-color
+    );
+    --solar-interface-button-text-color: var(--cmds-g-button-primary-text-color, $cmds-g-button-primary-text-color);
     --solar-interface-button-transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
     --solar-interface-button-border-radius: var(--cmds-interface-button-flat-primary-border-radius);
     --solar-interface-button-box-shadow: $cmds-g-elevation-1;
     --solar-interface-button-hover-box-shadow: $cmds-g-elevation-2;
-    --solar-interface-button-hover-background: var(--cmds-interface-button-flat-primary-background);
-    --solar-interface-button-focus-background: var(--cmds-interface-button-flat-primary-background);
+    --solar-interface-button-hover-background: var(
+        --cmds-g-button-primary-hover-background-color,
+        $cmds-g-button-primary-hover-background-color
+    );
+    --solar-interface-button-focus-background: var(
+        --cmds-g-button-primary-background-color,
+        $cmds-g-button-primary-background-color
+    );
     --solar-interface-button-active-box-shadow: inset 0px 4px 16px rgba(17, 19, 36, 0.18);
-    --solar-interface-button-active-background: var(--cmds-interface-button-flat-primary-background);
-    --solar-interface-button-disabled-background: $cmds-button-primary-disabled-background-color none;
-    --solar-interface-button-disabled-text-color: $cmds-button-primary-disabled-color;
+    --solar-interface-button-active-background: var(
+        --cmds-g-button-primary-background-color,
+        $cmds-g-button-primary-background-color
+    );
+    --solar-interface-button-disabled-background: var(
+        --cmds-g-button-primary-disabled-background-color,
+        $cmds-g-button-primary-disabled-background-color
+    );
+    --solar-interface-button-disabled-text-color: var(
+        --cmds-g-button-primary-disabled-text-color,
+        $cmds-g-button-primary-disabled-text-color
+    );
     --solar-interface-button-disabled-opacity: 1;
 
-    border: 1px solid;
-    border-color: var(--cmds-interface-button-flat-primary-background);
+    border: 1px solid var(--cmds-g-button-primary-border-color, $cmds-g-button-primary-border-color);
     font-size: var(--cmds-interface-button-font-size);
     font-weight: $cmds-g-font-weight--medium;
 }
@@ -80,23 +102,49 @@
  */
 
 .cmds-button.cmds-button--secondary {
-    --solar-interface-button-background: $cmds-button-secondary-background-color;
-    --solar-interface-button-text-color: $cmds-button-secondary-foreground-color;
+    --solar-interface-button-background: var(
+        --cmds-g-button-secondary-background-color,
+        $cmds-g-button-secondary-background-color
+    );
+    --solar-interface-button-text-color: var(--cmds-g-button-secondary-text-color, $cmds-g-button-secondary-text-color);
     --solar-interface-button-box-shadow: none;
     --solar-interface-button-hover-box-shadow: none;
-    --solar-interface-button-hover-background: $cmds-button-secondary-background-hover-color;
-    --solar-interface-button-hover-text-color: $cmds-button-secondary-foreground-color;
-    --solar-interface-button-focus-background: $cmds-button-secondary-background-focus-color;
-    --solar-interface-button-focus-text-color: $cmds-button-secondary-foreground-color;
-    --solar-interface-button-active-background: $cmds-button-secondary-background-color;
-    --solar-interface-button-active-text-color: $cmds-button-secondary-foreground-color;
+    --solar-interface-button-hover-background: var(
+        --cmds-g-button-secondary-hover-background-color,
+        $cmds-g-button-secondary-hover-background-color
+    );
+    --solar-interface-button-hover-text-color: var(
+        --cmds-g-button-secondary-text-color,
+        $cmds-g-button-secondary-text-color
+    );
+    --solar-interface-button-focus-background: var(
+        --cmds-g-button-secondary-background-color,
+        $cmds-g-button-secondary-background-color
+    );
+    --solar-interface-button-focus-text-color: var(
+        --cmds-g-button-secondary-text-color,
+        $cmds-g-button-secondary-text-color
+    );
+    --solar-interface-button-active-background: var(
+        --cmds-g-button-secondary-background-color,
+        $cmds-g-button-secondary-background-color
+    );
+    --solar-interface-button-active-text-color: var(
+        --cmds-g-button-secondary-text-color,
+        $cmds-g-button-secondary-text-color
+    );
     --solar-interface-button-active-box-shadow: none;
-    --solar-interface-button-disabled-background: $cmds-button-secondary-disabled-background-color;
-    --solar-interface-button-disabled-text-color: $cmds-button-secondary-disabled-color;
+    --solar-interface-button-disabled-background: var(
+        --cmds-g-button-secondary-disabled-background-color,
+        $cmds-g-button-secondary-disabled-background-color
+    );
+    --solar-interface-button-disabled-text-color: var(
+        --cmds-g-button-secondary-disabled-text-color,
+        $cmds-g-button-secondary-disabled-text-color
+    );
     --solar-interface-button-disabled-opacity: 1;
 
-    border: 1px solid;
-    border-color: $cmds-button-secondary-border-color;
+    border: 1px solid var(--cmds-g-button-secondary-border-color, $cmds-g-button-secondary-border-color);
     font-size: var(--cmds-interface-button-font-size);
     font-weight: var(--cmds-interface-button-font-weight);
 }
@@ -135,13 +183,13 @@
 
 .cmds-button.cmds-button--flat-primary:disabled,
 .cmds-button.cmds-button--flat-primary.is-disabled {
-    border-color: $cmds-button-primary-disabled-border-color;
+    border-color: var(--cmds-g-button-primary-disabled-border-color, $cmds-g-button-primary-disabled-border-color);
     box-shadow: none;
 }
 
 .cmds-button.cmds-button--secondary:disabled,
 .cmds-button.cmds-button--secondary.is-disabled {
-    border-color: $cmds-button-secondary-disabled-border-color;
+    border-color: var(--cmds-g-button-secondary-disabled-border-color, $cmds-g-button-secondary-disabled-border-color);
     box-shadow: none;
 }
 
@@ -152,24 +200,47 @@
  */
 
 .cmds-button.cmds-button--link {
-    --solar-interface-link-text-color: $cmds-button-link-foreground-color;
-    --solar-interface-link-focus-outer-ring-color: $cmds-button-link-outline-color-focus;
-    --solar-interface-link-hover-text-color: $cmds-g-color-blue-800;
-    --solar-interface-link-active-text-color: $cmds-g-color-blue-800;
-    --solar-interface-link-focus-text-color: $cmds-button-link-foreground-color;
-    --solar-interface-link-visited-text-color: $cmds-button-link-foreground-color;
-    --solar-interface-link-disabled-text-color: $cmds-button-link-foreground-color;
+    --solar-interface-link-text-color: var(--cmds-g-color-link, $cmds-g-color-link);
+    --solar-interface-link-focus-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
+    );
+    --solar-interface-link-focus-outer-ring-color: var(
+        --cmds-g-form-focus-outer-ring-color,
+        $cmds-g-form-focus-outer-ring-color
+    );
+    --solar-interface-link-hover-text-color: var(
+        --cmds-g-button-link-hover-text-color,
+        $cmds-g-button-link-hover-text-color
+    );
+    --solar-interface-link-active-text-color: var(
+        --cmds-g-button-link-hover-text-color,
+        $cmds-g-button-link-hover-text-color
+    );
+    --solar-interface-link-focus-text-color: var(--cmds-g-color-link, $cmds-g-color-link);
+    --solar-interface-link-visited-text-color: var(--cmds-g-color-link, $cmds-g-color-link);
+    --solar-interface-link-disabled-text-color: var(--cmds-g-color-link, $cmds-g-color-link);
     --solar-interface-link-disabled-opacity: 0.5;
 }
 
 .cmds-button.cmds-button--link-secondary {
-    --solar-interface-link-text-color: $cmds-g-color-link-secondary;
-    --solar-interface-link-focus-outer-ring-color: $cmds-button-link-secondary-outline-color-focus;
-    --solar-interface-link-hover-text-color: $cmds-g-color-text-primary;
-    --solar-interface-link-active-text-color: $cmds-g-color-text-primary;
-    --solar-interface-link-focus-text-color: $cmds-g-color-link-secondary;
-    --solar-interface-link-visited-text-color: $cmds-g-color-link-secondary;
-    --solar-interface-link-disabled-text-color: $cmds-g-color-link-secondary;
+    --solar-interface-link-text-color: var(--cmds-g-color-link-secondary, $cmds-g-color-link-secondary);
+    --solar-interface-link-focus-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
+    );
+    --solar-interface-link-focus-outer-ring-color: var(--cmds-interface-button-link-secondary-focus-outer-ring-color);
+    --solar-interface-link-hover-text-color: var(
+        --cmds-g-button-link-secondary-hover-text-color,
+        $cmds-g-color-text-primary
+    );
+    --solar-interface-link-active-text-color: var(
+        --cmds-g-button-link-secondary-hover-text-color,
+        $cmds-g-color-text-primary
+    );
+    --solar-interface-link-focus-text-color: var(--cmds-g-color-link-secondary, $cmds-g-color-link-secondary);
+    --solar-interface-link-visited-text-color: var(--cmds-g-color-link-secondary, $cmds-g-color-link-secondary);
+    --solar-interface-link-disabled-text-color: var(--cmds-g-color-link-secondary, $cmds-g-color-link-secondary);
     --solar-interface-link-disabled-opacity: 0.5;
 }
 
@@ -190,26 +261,53 @@
 
 .cmds-button.cmds-button--outline {
     --solar-interface-button-disabled-opacity: 1;
-    --solar-interface-button-background: $cmds-button-appearance-outline-background-color;
-    --solar-interface-button-text-color: $cmds-button-appearance-outline-color;
+    --solar-interface-button-background: var(
+        --cmds-g-button-outline-background-color,
+        $cmds-g-button-outline-background-color
+    );
+    --solar-interface-button-text-color: var(--cmds-g-button-outline-text-color, $cmds-g-button-outline-text-color);
     --solar-interface-button-padding: var(--cmds-interface-button-outline-padding);
 
     --solar-interface-button-box-shadow: none;
     --solar-interface-button-hover-box-shadow: none;
 
-    --solar-interface-button-hover-background: $cmds-button-appearance-outline-background-color;
-    --solar-interface-button-hover-text-color: $cmds-button-appearance-outline-color;
-    --solar-interface-button-focus-background: $cmds-button-appearance-outline-background-color;
-    --solar-interface-button-focus-text-color: $cmds-button-appearance-outline-color;
-    --solar-interface-button-active-background: $cmds-button-appearance-outline-background-color;
-    --solar-interface-button-active-text-color: $cmds-button-appearance-outline-color;
+    --solar-interface-button-hover-background: var(
+        --cmds-g-button-outline-background-color,
+        $cmds-g-button-outline-background-color
+    );
+    --solar-interface-button-hover-text-color: var(
+        --cmds-g-button-outline-text-color,
+        $cmds-g-button-outline-text-color
+    );
+    --solar-interface-button-focus-background: var(
+        --cmds-g-button-outline-background-color,
+        $cmds-g-button-outline-background-color
+    );
+    --solar-interface-button-focus-text-color: var(
+        --cmds-g-button-outline-text-color,
+        $cmds-g-button-outline-text-color
+    );
+    --solar-interface-button-active-background: var(
+        --cmds-g-button-outline-background-color,
+        $cmds-g-button-outline-background-color
+    );
+    --solar-interface-button-active-text-color: var(
+        --cmds-g-button-outline-text-color,
+        $cmds-g-button-outline-text-color
+    );
     --solar-interface-button-active-box-shadow: none;
-    --solar-interface-button-disabled-background: $cmds-button-appearance-outline-background-color;
-    --solar-interface-button-disabled-text-color: $cmds-button-appearance-outline-disabled-color;
+    --solar-interface-button-disabled-background: var(
+        --cmds-g-button-outline-background-color,
+        $cmds-g-button-outline-background-color
+    );
+    --solar-interface-button-disabled-text-color: var(
+        --cmds-g-button-outline-disabled-text-color,
+        $cmds-g-button-outline-disabled-text-color
+    );
     --solar-interface-button-disabled-opacity: 1;
 
     border: 1px solid;
-    border-color: $cmds-button-appearance-outline-border-color;
+    border-color: var(--cmds-g-button-outline-border-color, $cmds-g-button-outline-border-color);
     line-height: rem(24);
 
     &:active {
@@ -217,11 +315,11 @@
     }
 
     &:hover {
-        border-color: $cmds-button-appearance-outline-border-color-hover;
+        border-color: var(--cmds-g-button-outline-hover-border-color, $cmds-g-button-outline-hover-border-color);
     }
 
     &:focus {
-        border-color: $cmds-button-appearance-outline-border-color-focus;
+        border-color: var(--cmds-g-button-outline-focus-border-color, $cmds-g-button-outline-focus-border-color);
     }
 }
 
@@ -234,7 +332,7 @@
 
 .cmds-button.cmds-button--outline:disabled,
 .cmds-button.cmds-button--outline.is-disabled {
-    border-color: $cmds-button-appearance-outline-disabled-border-color;
+    border-color: var(--cmds-g-button-outline-disabled-border-color, $cmds-g-button-outline-disabled-border-color);
 }
 
 /**
@@ -243,16 +341,37 @@
 
 .cmds-button.cmds-button--text {
     --solar-interface-button-disabled-opacity: 1;
-    --solar-interface-button-text-color: $cmds-button-appearance-text-color;
-    --solar-interface-button-background: $cmds-g-color-white;
-    --solar-interface-button-hover-background: $cmds-button-appearance-text-background-color;
-    --solar-interface-button-hover-text-color: $cmds-button-appearance-text-color;
-    --solar-interface-button-focus-background: $cmds-button-appearance-text-background-color-focus;
-    --solar-interface-button-focus-text-color: $cmds-button-appearance-text-color;
-    --solar-interface-button-active-background: $cmds-button-appearance-text-background-color-focus;
-    --solar-interface-button-active-text-color: $cmds-button-appearance-text-color;
-    --solar-interface-button-disabled-text-color: $cmds-button-appearance-text-disabled-color;
-    --solar-interface-button-disabled-background: $cmds-g-color-white;
+    --solar-interface-button-text-color: var(--cmds-g-button-text-text-color, $cmds-g-button-text-text-color);
+    --solar-interface-button-background: var(
+        --cmds-g-button-text-background-color,
+        $cmds-g-button-text-background-color
+    );
+    --solar-interface-button-hover-background: var(
+        --cmds-g-button-text-hover-background-color,
+        $cmds-g-button-text-hover-background-color
+    );
+    --solar-interface-button-hover-text-color: var(
+        --cmds-g-button-text-hover-text-color,
+        $cmds-g-button-text-hover-text-color
+    );
+    --solar-interface-button-focus-background: var(
+        --cmds-g-button-text-focus-background-color,
+        $cmds-g-button-text-focus-background-color
+    );
+    --solar-interface-button-focus-text-color: var(--cmds-g-button-text-text-color, $cmds-g-button-text-text-color);
+    --solar-interface-button-active-background: var(
+        --cmds-g-button-text-focus-background-color,
+        $cmds-g-button-text-focus-background-color
+    );
+    --solar-interface-button-active-text-color: var(--cmds-g-button-text-text-color, $cmds-g-button-text-text-color);
+    --solar-interface-button-disabled-text-color: var(
+        --cmds-g-button-text-disabled-text-color,
+        $cmds-g-button-text-disabled-text-color
+    );
+    --solar-interface-button-disabled-background: var(
+        --cmds-g-button-text-disabled-background-color,
+        $cmds-g-button-text-disabled-background-color
+    );
 
     --solar-interface-button-box-shadow: none;
     --solar-interface-button-hover-box-shadow: none;
@@ -263,7 +382,7 @@
     line-height: rem(24);
 
     &:hover {
-        border-color: $cmds-button-appearance-text-border-color;
+        border-color: var(--cmds-g-button-text-hover-background-color, $cmds-g-button-text-hover-background-color);
     }
 }
 
@@ -315,19 +434,31 @@
 .cmds-button--none {
     --solar-interface-button-background: transparent;
     --solar-interface-button-box-shadow: none;
-    --solar-interface-button-text-color: $cmds-button-none-color;
+    --solar-interface-button-text-color: var(--cmds-g-icon-button-none-icon-color, $cmds-g-icon-button-none-icon-color);
     --solar-interface-button-transition: color $cmds-g-transition-fast;
     --solar-interface-button-padding: 0;
     --solar-interface-button-hover-box-shadow: none;
     --solar-interface-button-hover-background: transparent;
-    --solar-interface-button-hover-text-color: $cmds-button-none-hover-color;
+    --solar-interface-button-hover-text-color: var(
+        --cmds-g-icon-button-none-hover-icon-color,
+        $cmds-g-icon-button-none-hover-icon-color
+    );
     --solar-interface-button-focus-background: transparent;
-    --solar-interface-button-focus-text-color: $cmds-button-none-color;
+    --solar-interface-button-focus-text-color: var(
+        --cmds-g-icon-button-none-icon-color,
+        $cmds-g-icon-button-none-icon-color
+    );
     --solar-interface-button-active-background: transparent;
-    --solar-interface-button-active-text-color: $cmds-button-none-color;
+    --solar-interface-button-active-text-color: var(
+        --cmds-g-icon-button-none-icon-color,
+        $cmds-g-icon-button-none-icon-color
+    );
     --solar-interface-button-active-box-shadow: none;
     --solar-interface-button-disabled-background: transparent;
-    --solar-interface-button-disabled-text-color: $cmds-button-none-color;
+    --solar-interface-button-disabled-text-color: var(
+        --cmds-g-icon-button-none-icon-color,
+        $cmds-g-icon-button-none-icon-color
+    );
     --solar-interface-button-disabled-opacity: 0.5;
 }
 
