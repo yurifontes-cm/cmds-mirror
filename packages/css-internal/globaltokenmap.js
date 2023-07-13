@@ -121,6 +121,191 @@ const globalTokenMap = {
 		"actualvalue": "#e9ebef",
 		"displayProperty": "background"
 	},
+	"$cmds-g-button-primary-background-color": {
+		"id": "$cmds-g-button-primary-background-color",
+		"actualvalue": "#61962b",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-primary-border-color": {
+		"id": "$cmds-g-button-primary-border-color",
+		"actualvalue": "#61962b",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-primary-text-color": {
+		"id": "$cmds-g-button-primary-text-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-primary-hover-background-color": {
+		"id": "$cmds-g-button-primary-hover-background-color",
+		"actualvalue": "#61962b",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-primary-disabled-background-color": {
+		"id": "$cmds-g-button-primary-disabled-background-color",
+		"actualvalue": "$cmds-g-color-light-grey",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-primary-disabled-border-color": {
+		"id": "$cmds-g-button-primary-disabled-border-color",
+		"actualvalue": "$cmds-g-color-light-grey",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-primary-disabled-text-color": {
+		"id": "$cmds-g-button-primary-disabled-text-color",
+		"actualvalue": "$cmds-g-color-medium-grey",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-secondary-background-color": {
+		"id": "$cmds-g-button-secondary-background-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-secondary-border-color": {
+		"id": "$cmds-g-button-secondary-border-color",
+		"actualvalue": "#d2d7df",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-secondary-text-color": {
+		"id": "$cmds-g-button-secondary-text-color",
+		"actualvalue": "#434d5d",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-secondary-hover-background-color": {
+		"id": "$cmds-g-button-secondary-hover-background-color",
+		"actualvalue": "#f5f6f8",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-secondary-disabled-background-color": {
+		"id": "$cmds-g-button-secondary-disabled-background-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-secondary-disabled-border-color": {
+		"id": "$cmds-g-button-secondary-disabled-border-color",
+		"actualvalue": "$cmds-g-color-border-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-secondary-disabled-text-color": {
+		"id": "$cmds-g-button-secondary-disabled-text-color",
+		"actualvalue": "$cmds-g-color-text-inactive",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-link-hover-text-color": {
+		"id": "$cmds-g-button-link-hover-text-color",
+		"actualvalue": "#266ef0",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-link-secondary-hover-text-color": {
+		"id": "$cmds-g-button-link-secondary-hover-text-color",
+		"actualvalue": "$cmds-g-color-text-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-outline-background-color": {
+		"id": "$cmds-g-button-outline-background-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-outline-border-color": {
+		"id": "$cmds-g-button-outline-border-color",
+		"actualvalue": "$cmds-g-color-border-primary-light",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-outline-text-color": {
+		"id": "$cmds-g-button-outline-text-color",
+		"actualvalue": "$cmds-g-color-text-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-outline-hover-border-color": {
+		"id": "$cmds-g-button-outline-hover-border-color",
+		"actualvalue": "$cmds-g-color-border-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-outline-focus-border-color": {
+		"id": "$cmds-g-button-outline-focus-border-color",
+		"actualvalue": "$cmds-g-color-text-secondary-dark",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-outline-disabled-border-color": {
+		"id": "$cmds-g-button-outline-disabled-border-color",
+		"actualvalue": "$cmds-g-color-light-grey",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-outline-disabled-text-color": {
+		"id": "$cmds-g-button-outline-disabled-text-color",
+		"actualvalue": "#8a8b93",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-text-background-color": {
+		"id": "$cmds-g-button-text-background-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-text-text-color": {
+		"id": "$cmds-g-button-text-text-color",
+		"actualvalue": "$cmds-g-color-text-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-text-hover-background-color": {
+		"id": "$cmds-g-button-text-hover-background-color",
+		"actualvalue": "$cmds-g-color-bg-light",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-text-hover-text-color": {
+		"id": "$cmds-g-button-text-hover-text-color",
+		"actualvalue": "$cmds-g-color-text-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-text-focus-background-color": {
+		"id": "$cmds-g-button-text-focus-background-color",
+		"actualvalue": "$cmds-g-color-bg-medium",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-text-disabled-background-color": {
+		"id": "$cmds-g-button-text-disabled-background-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-text-disabled-text-color": {
+		"id": "$cmds-g-button-text-disabled-text-color",
+		"actualvalue": "#8a8b93",
+		"displayProperty": "background"
+	},
+	"$cmds-g-icon-button-none-icon-color": {
+		"id": "$cmds-g-icon-button-none-icon-color",
+		"actualvalue": "#8e9aad",
+		"displayProperty": "background"
+	},
+	"$cmds-g-icon-button-none-hover-icon-color": {
+		"id": "$cmds-g-icon-button-none-hover-icon-color",
+		"actualvalue": "#434d5d",
+		"displayProperty": "background"
+	},
+	"$cmds-g-icon-button-simple-icon-color": {
+		"id": "$cmds-g-icon-button-simple-icon-color",
+		"actualvalue": "$cmds-g-color-text-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-icon-button-simple-hover-background-color": {
+		"id": "$cmds-g-icon-button-simple-hover-background-color",
+		"actualvalue": "$cmds-g-color-bg-light",
+		"displayProperty": "background"
+	},
+	"$cmds-g-icon-button-simple-hover-icon-color": {
+		"id": "$cmds-g-icon-button-simple-hover-icon-color",
+		"actualvalue": "$cmds-g-color-text-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-icon-button-simple-focus-background-color": {
+		"id": "$cmds-g-icon-button-simple-focus-background-color",
+		"actualvalue": "$cmds-g-color-bg-medium",
+		"displayProperty": "background"
+	},
+	"$cmds-g-icon-button-simple-focus-icon-color": {
+		"id": "$cmds-g-icon-button-simple-focus-icon-color",
+		"actualvalue": "$cmds-g-color-text-primary",
+		"displayProperty": "background"
+	},
 	"$cmds-g-form-background-color": {
 		"id": "$cmds-g-form-background-color",
 		"actualvalue": "#fff",
