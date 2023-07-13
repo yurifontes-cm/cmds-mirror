@@ -37,13 +37,9 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Primary',
-                id: 'primary',
-                default: true,
-            },
-            {
                 name: 'Flat Primary (Button default)',
                 id: 'flat-primary',
+                default: true,
             },
             {
                 name: 'Secondary',
@@ -105,7 +101,7 @@ const controls = [
         name: 'Size',
         id: 'size',
         viewCategories: ['button'],
-        viewSubCategories: ['primary', 'flat-primary', 'secondary', 'text', 'outline'],
+        viewSubCategories: ['flat-primary', 'secondary', 'text', 'outline'],
         hideGroup: (controlState: any) => {
             return controlState.icon !== 'none';
         },
@@ -167,7 +163,7 @@ const controls = [
         name: 'Disabled',
         id: 'disabled',
         viewCategories: ['button', 'iconButton'],
-        viewSubCategories: ['primary', 'flat-primary', 'secondary', 'none', 'simple'],
+        viewSubCategories: ['flat-primary', 'secondary', 'none', 'simple'],
         type: 'options',
         values: [
             {
@@ -183,7 +179,7 @@ const controls = [
         name: 'Loading',
         id: 'loading',
         viewCategories: ['button'],
-        viewSubCategories: ['primary', 'flat-primary', 'secondary', 'small'],
+        viewSubCategories: ['flat-primary', 'secondary', 'small'],
         type: 'options',
         values: [
             {
