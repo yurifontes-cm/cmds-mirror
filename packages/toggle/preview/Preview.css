@@ -23,5 +23,26 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-preview-toggle-dark-theme {
+    background: #222;
+    padding: 10rem;
+
+    --color-semideeppink: #eb1f8e;
+    --color-mutedpink: #b05185;
+    --color-mutedpink-hover: #d72084;
+
+    --cmds-g-color-focus: deeppink;
+
+    --cmds-interface-toggle-label-color: #eee;
+
+    --cmds-interface-toggle-track-background-color: var(--color-mutedpink);
+    --cmds-interface-toggle-thumb-background-color: #eee;
+    --cmds-interface-toggle-hover-track-background-color: var(--color-mutedpink-hover);
+    --cmds-interface-toggle-focus-track-background-color: var(--color-mutedpink-hover);
+    --cmds-interface-toggle-checked-track-background-color: var(--color-semideeppink);
+    --cmds-interface-toggle-checked-hover-track-background-color: var(--color-mutedpink-hover);
+    --cmds-interface-toggle-checked-focus-track-background-color: var(--color-semideeppink);
 }

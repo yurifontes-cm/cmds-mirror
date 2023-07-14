@@ -1,3 +1,8 @@
+#### 9.1.0 (13 Jul 2023)
+* Change: Improve custom property usage for theming.
+* Update: `css-internal` package.
+* Change: Use CMDS variable for property that was defaulting to Solar’s default colour.
+
 #### 9.0.2 (15 Jun 2023)
 * Fix: Improve how the toggle handles an increased browser text zoom.
 

@@ -52,6 +52,21 @@ const controls = [
         id: 'wrapperWidth',
         type: 'input',
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {
@@ -61,6 +76,7 @@ const controlSetup = {
         hideLabel: false,
         isDisabled: false,
         orientation: 'orientation-default',
+        theme: 'theme-none',
     },
 }
 
@@ -121,7 +137,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const getWrapperStyle = (exampleState.wrapperWidth !== undefined || exampleState.wrapperWidth !== '') ? {width: exampleState.wrapperWidth} : {};
 
     return (
-        <div style={getWrapperStyle}>
+        <div style={getWrapperStyle} className={exampleState.theme === 'dark' && 'c-preview-toggle-dark-theme'}>
             {showToggle[exampleState.type]}
         </div>
     );

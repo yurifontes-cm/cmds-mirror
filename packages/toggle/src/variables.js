@@ -71,16 +71,16 @@ const variables = [
         displayProperty: 'background',
     },
     {
-        'id': '$cmds-toggle-checked-hover-background-color',
-        'value': '$cmds-g-legacy-color-green-600',
+        'id': '$cmds-toggle-focus-background-color',
+        'value': '$cmds-g-color-grey-500',
         category: categories.color,
         displayProperty: 'background',
     },
     {
-        'id': '$cmds-toggle-focus-shadow',
-        'value': '0 0 0 0 transparent, inset 0 0 0 2px $cmds-g-color-blue-400',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
+        'id': '$cmds-toggle-checked-hover-background-color',
+        'value': '$cmds-g-legacy-color-green-600',
+        category: categories.color,
+        displayProperty: 'background',
     },
 ];
 
