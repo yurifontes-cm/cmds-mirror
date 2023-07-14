@@ -20,5 +20,16 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+/**
+ * Dark mode
+ */
+
+.c-preview-spinner-dark-theme {
+    background-color: #222;
+    padding: 2rem;
+
+    --cmds-interface-spinner-color: #999;
 }

@@ -5,6 +5,9 @@
 
 :root {
     --cmds-interface-skeleton-loader-row-spacing: rem($cmds-skeleton-loader-row-spacing);
+    --cmds-interface-skeleton-loader-row-item-background-color: $cmds-skeleton-loader-row-item-background-color;
+    --cmds-interface-skeleton-loader-row-item-gradient-color-1: $cmds-skeleton-loader-row-item-gradient-color-1;
+    --cmds-interface-skeleton-loader-row-item-gradient-color-2: $cmds-skeleton-loader-row-item-gradient-color-2;
 }
 
 .cmds-skeleton-loader__row {
@@ -21,8 +24,14 @@
 
 .cmds-skeleton-loader__row-item::after {
     animation: shimmer 1s forwards infinite linear;
-    background-color: $cmds-skeleton-loader-row-item-background-color;
-    background-image: $cmds-skeleton-loader-row-item-gradient;
+    background-color: var(--cmds-interface-skeleton-loader-row-item-background-color);
+    background-image: linear-gradient(
+        to right,
+        var(--cmds-interface-skeleton-loader-row-item-gradient-color-1) 0%,
+        var(--cmds-interface-skeleton-loader-row-item-gradient-color-2) 20%,
+        var(--cmds-interface-skeleton-loader-row-item-gradient-color-1) 40%,
+        var(--cmds-interface-skeleton-loader-row-item-gradient-color-1) 100%
+    );
     background-size: 300% 100%;
     content: '';
     display: flex;

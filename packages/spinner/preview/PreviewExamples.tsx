@@ -3,7 +3,7 @@ import {Spinner} from '../src';
 
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
-        <div>
+        <div className={`c-preview-spinner-${exampleState.theme}-theme`}>
             {exampleState.size === 'full' ? (
                 <div style={{height: '30rem', width: '100%', position: 'relative'}}>
                     <Spinner {...{...exampleState}} />
@@ -36,12 +36,28 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
     controls,
     defaultState: {
         size: 'small',
+        theme: 'theme-none',
     }
 }
 

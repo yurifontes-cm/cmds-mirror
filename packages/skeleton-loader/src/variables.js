@@ -29,8 +29,14 @@ const variables = [
 		displayProperty: 'padding',
 	},
 	{
-		'id': '$cmds-skeleton-loader-row-item-gradient',
-		'value': 'linear-gradient(to right, $cmds-g-color-grey-100 0%, $cmds-g-color-grey-200 20%, $cmds-g-color-grey-100 40%, $cmds-g-color-grey-100 100%)',
+		'id': '$cmds-skeleton-loader-row-item-gradient-color-1',
+		'value': '$cmds-g-color-grey-100',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
+		'id': '$cmds-skeleton-loader-row-item-gradient-color-2',
+		'value': '$cmds-g-color-grey-200',
 		category: categories.color,
 		displayProperty: 'background',
 	},

@@ -1,3 +1,7 @@
+#### 4.1.0 (14 Jul 2023)
+* Change: Open component up to global theming with custom props.
+* Update: `css-internal` package.
+
 #### 4.0.1 (16 Jun 2023)
 * Fix: Remove scenario where undefined could be cast as a string in `SkeletonLoaderItem`
 

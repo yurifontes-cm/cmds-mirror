@@ -36,7 +36,24 @@
     --cmds-interface-skeleton-loader-row-spacing: 32px !important;
 }
 
-/** cmds classes for old shit only, comment out as needed **/
+/**
+ * Dark mode
+ */
+
+.c-preview-skeleton-loader-dark-theme {
+    background-color: #222;
+    padding: 2rem;
+
+    --cmds-interface-skeleton-loader-row-item-background-color: #333;
+    --cmds-interface-skeleton-loader-row-item-gradient-color-1: #555;
+    --cmds-interface-skeleton-loader-row-item-gradient-color-2: #444;
+}
+
+/**
+ * 💀💀💀
+ * cmds classes for old shit only, comment out as needed
+ * 💀💀💀
+ **/
 
 .cmds-skeleton-loader__section:not(:last-child) {
     border-bottom: 1px solid #e9ebef;

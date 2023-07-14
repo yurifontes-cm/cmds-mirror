@@ -36,12 +36,28 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
     controls,
     defaultState: {
         composition: 'full-composition',
+        theme: 'theme-none',
     },
 };
 
@@ -102,7 +118,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     return (
-        <div style={{width: '100%'}}>
+        <div className={`c-preview-skeleton-loader-${exampleState.theme}-theme`} style={{width: '100%'}}>
             {isCurrentVersion ? (
                 <React.Fragment>
                     <div style={{marginBottom: '1rem'}}>
