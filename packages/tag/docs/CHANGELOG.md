@@ -1,6 +1,6 @@
 #### 1.2.0 (14 Jul 2023)
 * Change: Improve custom property usage for theming.
-* Change: Update `css-internal` package.
+* Update: `css-internal` package.
 
 #### 1.1.0 (31 May 2023)
 * Change: Make `onClick` property optional for `<TagAddButton>`.
