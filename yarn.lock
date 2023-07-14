@@ -1823,12 +1823,12 @@
     "@solar/react-select" "^0.0.25"
     prop-types "^15.7.2"
 
-"@cmds/tag@^1.1.0":
-  version "1.1.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tag/-/tag-1.1.0.tgz#c5fcb9066682ffa71579849035291d7725c0e76e"
-  integrity sha512-K2F08WUjbFNmXz/Idh/PtjM4eteoXQXh24RB8cQN7vOXJOyR9ZTpqEsOcitjL7h3Wd4Uctj+BKvLb8ZY8SgNUQ==
+"@cmds/tag@^1.2.0":
+  version "1.2.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tag/-/tag-1.2.0.tgz#37ed1ebc398178d9d9fb6b37272e2e640ef7ce10"
+  integrity sha512-Adt5FXeZgK+/YjMvi9UaZJHHxw5XXSHoYPjRcMMVbxF5nY81t6D5jwcBQL0mIvtgdlyJaewU0jBXmrqjChE2Wg==
   dependencies:
-    "@cmds/css-internal" "^6.1.0"
+    "@cmds/css-internal" "^8.1.0"
 
 "@cmds/textarea@^16.1.2":
   version "16.1.2"
