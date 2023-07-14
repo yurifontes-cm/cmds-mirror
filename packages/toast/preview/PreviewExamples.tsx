@@ -76,7 +76,22 @@ const controls = [
             {
                 name: 'Dismissible',
                 id: 'isDismissible'
-            }
+            },
+        ],
+    },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
         ],
     },
 ];
@@ -123,6 +138,7 @@ const controlSetup = {
         appearance: 'caution',
         hasHeading: false,
         isDismissible: false,
+        theme: 'theme-none',
     },
 }
 
@@ -255,7 +271,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
         'multiple': <ToasterExample />
     }
 
-    return showToastExample[exampleState.composition];
+    return (
+        <div className={exampleState.theme === 'dark' && 'c-preview-toast-dark-theme'}>
+            {showToastExample[exampleState.composition]}
+        </div>
+    );
 }
 
 const examples = [

@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from 'react';
 
 import {Checkbox} from '../src';
+import './Preview.css';
 
 const controls = [
     {
@@ -27,8 +28,20 @@ const controls = [
                 name: 'Horizontal',
                 id: 'isHorizontal',
             },
+
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'options',
+        values: [
+            {
+                name: 'Custom theme',
+                id: 'hasTheme',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {
@@ -70,59 +83,61 @@ const InteractiveExample = ({controlState: exampleState}) => {
     console.log('checked items: ', checkedItems);
 
     return (
-        <div style={parentStyles}>
-           <React.Fragment>
-                <Checkbox
-                    size={size}
-                    checked={isChecked('1')}
-                    onChange={() => {
-                        toggleChecked('1');
-                    }}
-                    name="edibles"
-                    label="Apples"
-                    id="example-choice-1"
-                />
-                <Checkbox
-                    size={size}
-                    checked={isChecked('2')}
-                    onChange={() => {
-                        toggleChecked('2');
-                    }}
-                    name="edibles"
-                    label="Pears are a delicious sources of vitamins"
-                    id="example-choice-2"
-                />
-                <Checkbox
-                    size={size}
-                    checked={isChecked('3')}
-                    onChange={() => {
-                        toggleChecked('3');
-                    }}
-                    name="edibles"
-                    label="Bananas"
-                    id="example-choice-3"
-                />
-                <Checkbox
-                    size={size}
-                    checked={isChecked('4')}
-                    onChange={() => {
-                        toggleChecked('4');
-                    }}
-                    name="edibles"
-                    label="Are green and stuff"
-                    id="example-choice-4"
-                    disabled={true}
-                />
-                <Checkbox
-                    size={size}
-                    name="edibles"
-                    label="Are totally green and stuff"
-                    onChange={()=>{}}
-                    id="example-choice-5"
-                    disabled={true}
-                    checked={exampleState.type === 'checkbox' ? true : undefined}
-                />
-            </React.Fragment>
+        <div className={exampleState.hasTheme && 'c-preview-checkbox-theme'}>
+            <div style={parentStyles}>
+               <React.Fragment>
+                    <Checkbox
+                        size={size}
+                        checked={isChecked('1')}
+                        onChange={() => {
+                            toggleChecked('1');
+                        }}
+                        name="edibles"
+                        label="Apples"
+                        id="example-choice-1"
+                    />
+                    <Checkbox
+                        size={size}
+                        checked={isChecked('2')}
+                        onChange={() => {
+                            toggleChecked('2');
+                        }}
+                        name="edibles"
+                        label="Pears are a delicious sources of vitamins"
+                        id="example-choice-2"
+                    />
+                    <Checkbox
+                        size={size}
+                        checked={isChecked('3')}
+                        onChange={() => {
+                            toggleChecked('3');
+                        }}
+                        name="edibles"
+                        label="Bananas"
+                        id="example-choice-3"
+                    />
+                    <Checkbox
+                        size={size}
+                        checked={isChecked('4')}
+                        onChange={() => {
+                            toggleChecked('4');
+                        }}
+                        name="edibles"
+                        label="Are green and stuff"
+                        id="example-choice-4"
+                        disabled={true}
+                    />
+                    <Checkbox
+                        size={size}
+                        name="edibles"
+                        label="Are totally green and stuff"
+                        onChange={()=>{}}
+                        id="example-choice-5"
+                        disabled={true}
+                        checked={exampleState.type === 'checkbox' ? true : undefined}
+                    />
+                </React.Fragment>
+            </div>
         </div>
     );
 };

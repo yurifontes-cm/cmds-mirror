@@ -1,3 +1,9 @@
+#### 12.1.0 (14 Jul 2023)
+* Add: Assign global custom property `--cmds-g-color-text-primary` to label text color.
+* Add: Assign global custom property `--cmds-g-color-focus` to outer focus ring.
+* Add: CSS custom properties for global theming/customisation.
+* Update: `css-internal` package.
+
 #### 12.0.1 (15 Jun 2023)
 * Fix: How checkbox box and tick respond to increased browser font size.
 

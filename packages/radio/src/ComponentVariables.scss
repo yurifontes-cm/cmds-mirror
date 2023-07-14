@@ -1,3 +1,14 @@
 @import '@cmds/css-internal/index.scss';
 
+$cmds-radio-label-text-color: $cmds-g-label-color;
+$cmds-radio-label-font-size: $cmds-g-form-label-font-size;
+$cmds-radio-box-border-color: $cmds-g-color-grey-medium;
+$cmds-radio-hover-box-inner-ring-color: rgba(240, 240, 240, 0.5);
+$cmds-radio-focus-box-border-color: $cmds-g-color-focus;
+$cmds-radio-checked-box-background: $cmds-g-color-focus;
+$cmds-radio-checked-box-border-color: $cmds-g-color-focus;
+$cmds-radio-checked-hover-box-border-color: $cmds-g-color-focus;
+$cmds-radio-checked-focus-box-inner-ring-color: $cmds-g-color-white;
+$cmds-radio-checked-focus-box-outer-ring-color: $cmds-g-color-focus;
+$cmds-radio-spacing-between: $cmds-g-space-small;
 $cmds-radio-size-20: 20;

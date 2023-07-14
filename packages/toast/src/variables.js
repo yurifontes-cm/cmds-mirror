@@ -11,6 +11,12 @@ const categories = {
 
 const variables = [
 	{
+		id: '$cmds-toast-text-color',
+		value: '$cmds-g-color-text-primary',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
 		'id': '$cmds-toast-heading-font-weight',
 		'value': '$cmds-g-font-weight-bold',
 		category: categories.type,

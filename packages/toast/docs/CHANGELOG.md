@@ -1,3 +1,8 @@
+#### 11.1.0 (14 Jul 2023)
+* Add: Assign global custom property `--cmds-g-color-text-primary` to heading and content text of Toast.
+* Add: CSS custom properties for global theming/customisation.
+* Update: `css-internal` package.
+
 #### 11.0.1 (16 Jun 2023)
 * Change: PureComponent to Function Component.
 
