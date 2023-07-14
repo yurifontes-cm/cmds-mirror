@@ -44,6 +44,10 @@ const customProps = [
         description: 'Transition of the remove button in the tag.'
     },
     {
+        name: '--cmds-interface-tag-remove-button-hover-text-color',
+        description: 'Text color of the remove button in the tag on hover.'
+    },
+    {
         name: '--cmds-interface-tag-add-button-background-color',
         description: 'Background color of tag add button.'
     },
@@ -83,10 +87,6 @@ const customProps = [
         name: '--cmds-interface-tag-focus-background-color',
         description: 'Focus background color for tag.'
     },
-    {
-        name: '--cmds-interface-tag-focus-box-shadow',
-        description: 'Focus box shadow for tag.'
-    }
 ];
 
 module.exports = customProps;

@@ -17,5 +17,22 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-preview-tag-dark-theme {
+    background: #222;
+    padding: 5rem;
+
+    --cmds-g-form-focus-inner-ring-color: #222;
+    --cmds-g-form-focus-outer-ring-color: deeppink;
+
+    --cmds-interface-tag-background-color: #444;
+    --cmds-interface-tag-text-color: #eee;
+    --cmds-interface-tag-hover-background-color: #666;
+    --cmds-interface-tag-focus-background-color: #666;
+
+    --cmds-interface-tag-add-button-background-color: #b05185;
+    --cmds-interface-tag-add-button-text-color: #fff;
+    --cmds-interface-tag-remove-button-hover-text-color: #eee;
 }

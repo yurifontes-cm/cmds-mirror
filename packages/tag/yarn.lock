@@ -22,10 +22,10 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
-"@cmds/css-internal@^6.1.0":
-  version "6.4.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.4.1.tgz#eba5c9ef46009683ccf09300b635874dd0ea732d"
-  integrity sha512-NxC7Hue94oLgCTuywV07gMKldUAM6J+gPs35ldyTacJhSV8gCeNZF2jfiWW/FnZa5B7zKFx+q+Scj2sBAvRO2A==
+"@cmds/css-internal@^8.1.0":
+  version "8.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-8.1.0.tgz#36df87420ebc7ca0ec0d072503f5c66ee921bb8f"
+  integrity sha512-2x2WLcPPrkDNIXlk9wiHhpRZaAkuLsyDgCVOrH+B8LZeOtMn7xvdYKPkqaghkmOrAsnynASrm2KPJAXLNKLYEg==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"

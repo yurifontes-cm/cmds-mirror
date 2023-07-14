@@ -13,6 +13,7 @@
     --cmds-interface-tag-label-transition: $cmds-tag-label-transition;
     --cmds-interface-tag-remove-button-padding: rem(7) rem(6);
     --cmds-interface-tag-remove-button-transition: $cmds-tag-delete-button-transition;
+    --cmds-interface-tag-remove-button-hover-text-color: $cmds-tag-delete-button-hover-text-color;
     --cmds-interface-tag-add-button-background-color: $cmds-g-color-light-grey;
     --cmds-interface-tag-add-button-text-color: $cmds-tag-add-button-text-color;
     --cmds-interface-tag-add-button-padding: rem($cmds-tag-label-padding-vertical)
@@ -24,7 +25,6 @@
     --cmds-interface-tag-add-button-transition: $cmds-tag-add-button-transition;
     --cmds-interface-tag-hover-background-color: $cmds-tag-hover-background-color;
     --cmds-interface-tag-focus-background-color: $cmds-tag-focus-background-color;
-    --cmds-interface-tag-focus-box-shadow: $cmds-tag-focus-box-shadow;
 }
 
 .cmds-tag-group {
@@ -41,7 +41,7 @@
 }
 
 .cmds-tag:hover .cmds-tag__remove-button:not([disabled]) {
-    color: $cmds-tag-delete-button-hover-text-color;
+    color: var(--cmds-interface-tag-remove-button-hover-text-color);
 }
 
 /**
@@ -81,12 +81,14 @@
 }
 
 .cmds-tag__label:focus-within {
-    box-shadow: var(--cmds-interface-tag-focus-box-shadow);
+    box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
 }
 
 .cmds-tag.is-dismissible .cmds-tag__label:focus-within {
     background: var(--cmds-interface-tag-focus-background-color);
-    box-shadow: var(--cmds-interface-tag-focus-box-shadow);
+    box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
     color: var(--cmds-interface-tag-text-color);
     outline: 0;
 }
@@ -129,7 +131,8 @@
 }
 
 .cmds-tag__remove-button:focus-visible {
-    box-shadow: var(--cmds-interface-tag-focus-box-shadow);
+    box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
 }
 
 .cmds-tag-add-button {
@@ -149,7 +152,8 @@
 }
 
 .cmds-tag-add-button:focus-visible {
-    box-shadow: var(--cmds-interface-tag-focus-box-shadow);
+    box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
     outline: 0;
 }
 
