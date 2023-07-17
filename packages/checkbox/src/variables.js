@@ -47,12 +47,6 @@ const variables = [
         displayProperty: 'background',
     },
     {
-        'id': '$cmds-checkbox-focus-box-border-color',
-        'value': '$cmds-g-color-focus',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
         'id': '$cmds-checkbox-checked-box-background',
         'value': '$cmds-g-color-focus',
         category: categories.color,
@@ -73,12 +67,6 @@ const variables = [
     {
         'id': '$cmds-checkbox-checked-focus-box-inner-ring-color',
         'value': '$cmds-g-color-white',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        'id': '$cmds-checkbox-checked-focus-box-outer-ring-color',
-        'value': '$cmds-g-color-focus',
         category: categories.color,
         displayProperty: 'background',
     },

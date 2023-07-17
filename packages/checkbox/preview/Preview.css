@@ -28,7 +28,7 @@
     padding: 1rem;
 
     --cmds-g-color-text-primary: deeppink;
-    --cmds-g-color-focus: hotpink;
+    --cmds-g-color-focus: lime;
 
     --cmds-interface-checkbox-box-background-color: #222;
 
@@ -36,10 +36,9 @@
     --cmds-interface-checkbox-hover-box-border-color: deeppink;
     --cmds-interface-checkbox-hover-box-inner-ring-color: pink;
 
-    --cmds-interface-checkbox-focus-box-border-color: orange;
-    --cmds-interface-checkbox-checked-box-background: purple;
-    --cmds-interface-checkbox-checked-box-border-color: purple;
-    --cmds-interface-checkbox-checked-hover-box-border-color: purple;
+    --cmds-interface-checkbox-checked-box-background: hotpink;
+    --cmds-interface-checkbox-checked-box-border-color: hotpink;
+    --cmds-interface-checkbox-checked-hover-box-border-color: hotpink;
 
-    --cmds-interface-checkbox-checked-focus-box-inner-ring-color: yellow;
+    --cmds-interface-checkbox-checked-focus-box-inner-ring-color: #222;
 }

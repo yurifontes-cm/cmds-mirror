@@ -6,7 +6,6 @@
     --cmds-interface-checkbox-box-border-color: $cmds-checkbox-box-border-color;
     --cmds-interface-checkbox-hover-box-border-color: $cmds-checkbox-hover-box-border-color;
     --cmds-interface-checkbox-hover-box-inner-ring-color: $cmds-checkbox-hover-box-inner-ring-color;
-    --cmds-interface-checkbox-focus-box-border-color: $cmds-checkbox-focus-box-border-color;
     --cmds-interface-checkbox-checked-box-background: $cmds-checkbox-checked-box-background;
     --cmds-interface-checkbox-checked-box-border-color: $cmds-checkbox-checked-box-border-color;
     --cmds-interface-checkbox-checked-hover-box-border-color: $cmds-checkbox-checked-hover-box-border-color;
@@ -27,7 +26,7 @@
     --solar-interface-checkbox-hover-box-inner-ring-color: var(--cmds-interface-checkbox-hover-box-inner-ring-color);
     --solar-interface-checkbox-hover-box-outer-ring-size: 0px;
 
-    --solar-interface-checkbox-focus-box-border-color: var(--cmds-interface-checkbox-focus-box-border-color);
+    --solar-interface-checkbox-focus-box-border-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
 
     --solar-interface-checkbox-checked-box-background: var(--cmds-interface-checkbox-checked-box-background);
     --solar-interface-checkbox-checked-box-border-color: var(--cmds-interface-checkbox-checked-box-border-color);
@@ -43,7 +42,7 @@
     --solar-interface-checkbox-checked-focus-box-outer-ring-size: 4px;
     --solar-interface-checkbox-checked-focus-box-outer-ring-color: var(
         --cmds-g-color-focus,
-        $cmds-checkbox-checked-focus-box-outer-ring-color
+        $cmds-g-color-focus
     );
     --solar-interface-checkbox-label-font-size: rem($cmds-checkbox-label-font-size);
     --solar-interface-checkbox-box-width: rem(16);
