@@ -73,14 +73,26 @@
         --cmds-g-button-primary-hover-background-color,
         $cmds-g-button-primary-hover-background-color
     );
+    --solar-interface-button-hover-text-color: var(
+        --cmds-g-button-primary-text-color,
+        $cmds-g-button-primary-text-color
+    );
     --solar-interface-button-focus-background: var(
         --cmds-g-button-primary-background-color,
         $cmds-g-button-primary-background-color
+    );
+    --solar-interface-button-focus-text-color: var(
+        --cmds-g-button-primary-text-color,
+        $cmds-g-button-primary-text-color
     );
     --solar-interface-button-active-box-shadow: inset 0px 4px 16px rgba(17, 19, 36, 0.18);
     --solar-interface-button-active-background: var(
         --cmds-g-button-primary-background-color,
         $cmds-g-button-primary-background-color
+    );
+    --solar-interface-button-active-text-color: var(
+        --cmds-g-button-primary-text-color,
+        $cmds-g-button-primary-text-color
     );
     --solar-interface-button-disabled-background: var(
         --cmds-g-button-primary-disabled-background-color,

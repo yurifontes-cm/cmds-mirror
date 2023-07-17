@@ -1,3 +1,6 @@
+#### 22.3.1 (17 Jul 2023)
+* Fix: Explicitly set hover, focus, and active text colour on `flat-primary` button to match resting text colour.
+
 #### 22.3.0 (14 Jul 2023)
 * Change: Open component up to global theming with custom props.
 * Change: Update `css-internal` package.
