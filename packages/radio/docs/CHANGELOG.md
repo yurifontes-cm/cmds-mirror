@@ -1,3 +1,6 @@
+#### 7.2.0 (17 Jul 2023)
+* Add: CSS custom properties for background colour and hover border colour.
+
 #### 7.1.0 (14 Jul 2023)
 * Add: Assign global custom property `--cmds-g-color-text-primary` to label text color.
 * Add: Assign global custom property `--cmds-g-color-focus` to outer focus ring.

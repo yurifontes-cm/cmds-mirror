@@ -29,7 +29,11 @@
 
     --cmds-g-color-text-primary: deeppink;
     --cmds-g-color-focus: hotpink;
+
+    --cmds-interface-checkbox-box-background-color: #222;
+
     --cmds-interface-checkbox-box-border-color: hotpink;
+    --cmds-interface-checkbox-hover-box-border-color: deeppink;
     --cmds-interface-checkbox-hover-box-inner-ring-color: pink;
 
     --cmds-interface-checkbox-focus-box-border-color: orange;

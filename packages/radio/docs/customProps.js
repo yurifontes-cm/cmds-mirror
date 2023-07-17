@@ -1,7 +1,15 @@
 const customProps = [
     {
+        name: '--cmds-interface-radio-box-background-color',
+        description: 'Background colour for radio.',
+    },
+    {
         name: '--cmds-interface-radio-box-border-color',
         description: 'Border colour for radio.',
+    },
+    {
+        name: '--cmds-interface-radio-hover-box-border-color',
+        description: 'Border colour for radio on hover.',
     },
     {
         name: '--cmds-interface-radio-hover-box-inner-ring-color',

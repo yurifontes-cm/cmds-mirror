@@ -2,7 +2,9 @@
 @import './ComponentVariables.scss';
 
 :root {
+    --cmds-interface-checkbox-box-background-color: $cmds-checkbox-box-background-color;
     --cmds-interface-checkbox-box-border-color: $cmds-checkbox-box-border-color;
+    --cmds-interface-checkbox-hover-box-border-color: $cmds-checkbox-hover-box-border-color;
     --cmds-interface-checkbox-hover-box-inner-ring-color: $cmds-checkbox-hover-box-inner-ring-color;
     --cmds-interface-checkbox-focus-box-border-color: $cmds-checkbox-focus-box-border-color;
     --cmds-interface-checkbox-checked-box-background: $cmds-checkbox-checked-box-background;
@@ -14,10 +16,13 @@
 }
 
 .cmds-checkbox {
+    --solar-interface-checkbox-box-background: var(--cmds-interface-checkbox-box-background-color);
+
     --solar-interface-checkbox-label-text-color: var(--cmds-g-color-text-primary, $cmds-checkbox-label-text-color);
     --solar-interface-checkbox-tick-weight: rem(2);
     --solar-interface-checkbox-box-border-color: var(--cmds-interface-checkbox-box-border-color);
 
+    --solar-interface-checkbox-hover-box-border-color: var(--cmds-interface-checkbox-hover-box-border-color);
     --solar-interface-checkbox-hover-box-inner-ring-size: 4px;
     --solar-interface-checkbox-hover-box-inner-ring-color: var(--cmds-interface-checkbox-hover-box-inner-ring-color);
     --solar-interface-checkbox-hover-box-outer-ring-size: 0px;

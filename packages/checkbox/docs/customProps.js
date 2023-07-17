@@ -1,7 +1,15 @@
 const customProps = [
     {
+        name: '--cmds-interface-checkbox-box-background-color',
+        description: 'Background colour for checkbox.',
+    },
+    {
         name: '--cmds-interface-checkbox-box-border-color',
         description: 'Border colour for checkbox.',
+    },
+    {
+        name: '--cmds-interface-checkbox-hover-box-border-color',
+        description: 'Border colour for checkbox on hover.',
     },
     {
         name: '--cmds-interface-checkbox-hover-box-inner-ring-color',

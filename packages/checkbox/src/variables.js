@@ -11,6 +11,12 @@ const categories = {
 
 const variables = [
     {
+        'id': '$cmds-checkbox-box-background-color',
+        'value': '$cmds-g-color-white',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
         'id': '$cmds-checkbox-label-text-color',
         'value': '$cmds-g-label-color',
         category: categories.color,
@@ -25,6 +31,12 @@ const variables = [
     {
         'id': '$cmds-checkbox-box-border-color',
         'value': '$cmds-g-color-grey-medium',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        'id': '$cmds-checkbox-hover-box-border-color',
+        'value': '$cmds-g-color-grey-500',
         category: categories.color,
         displayProperty: 'background',
     },

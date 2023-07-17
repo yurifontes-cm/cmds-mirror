@@ -2,7 +2,9 @@
 @import './ComponentVariables.scss';
 
 :root {
+    --cmds-interface-radio-box-background-color: $cmds-radio-box-background-color;
     --cmds-interface-radio-box-border-color: $cmds-radio-box-border-color;
+    --cmds-interface-radio-hover-box-border-color: $cmds-radio-hover-box-border-color;
     --cmds-interface-radio-hover-box-inner-ring-color: $cmds-radio-hover-box-inner-ring-color;
     --cmds-interface-radio-focus-box-border-color: $cmds-radio-focus-box-border-color;
     --cmds-interface-radio-checked-box-background: $cmds-radio-checked-box-background;
@@ -14,9 +16,12 @@
 }
 
 .cmds-radio {
+    --solar-interface-radio-box-background: var(--cmds-interface-radio-box-background-color);
+
     --solar-interface-radio-label-text-color: var(--cmds-g-color-text-primary, $cmds-radio-label-text-color);
     --solar-interface-radio-box-border-color: var(--cmds-interface-radio-box-border-color);
 
+    --solar-interface-radio-hover-box-border-color: var(--cmds-interface-radio-hover-box-border-color);
     --solar-interface-radio-hover-box-inner-ring-size: 4px;
     --solar-interface-radio-hover-box-inner-ring-color: var(--cmds-interface-radio-hover-box-inner-ring-color);
     --solar-interface-radio-hover-box-outer-ring-size: 0px;

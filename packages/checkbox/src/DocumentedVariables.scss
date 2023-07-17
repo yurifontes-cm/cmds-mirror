@@ -3,9 +3,11 @@
 
 :root {
 
+--cmds-checkbox-box-background-color: $cmds-g-color-white;
 --cmds-checkbox-label-text-color: $cmds-g-label-color;
 --cmds-checkbox-label-font-size: $cmds-g-form-label-font-size;
 --cmds-checkbox-box-border-color: $cmds-g-color-grey-medium;
+--cmds-checkbox-hover-box-border-color: $cmds-g-color-grey-500;
 --cmds-checkbox-hover-box-inner-ring-color: rgba(240, 240, 240, 0.5);
 --cmds-checkbox-focus-box-border-color: $cmds-g-color-focus;
 --cmds-checkbox-checked-box-background: $cmds-g-color-focus;
