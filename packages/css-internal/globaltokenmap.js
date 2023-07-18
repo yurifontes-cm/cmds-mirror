@@ -406,6 +406,36 @@ const globalTokenMap = {
 		"actualvalue": "46",
 		"displayProperty": "padding"
 	},
+	"$cmds-g-form-control-background-color": {
+		"id": "$cmds-g-form-control-background-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-control-border-color": {
+		"id": "$cmds-g-form-control-border-color",
+		"actualvalue": "#bebec2",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-control-tick-color": {
+		"id": "$cmds-g-form-control-tick-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-control-hover-border-color": {
+		"id": "$cmds-g-form-control-hover-border-color",
+		"actualvalue": "#bcc3ce",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-control-hover-shadow-color": {
+		"id": "$cmds-g-form-control-hover-shadow-color",
+		"actualvalue": "rgba(240, 240, 240, 0.5)",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-control-checked-color": {
+		"id": "$cmds-g-form-control-checked-color",
+		"actualvalue": "$cmds-g-color-focus",
+		"displayProperty": "background"
+	},
 	"$cmds-g-layer-loader": {
 		"id": "$cmds-g-layer-loader",
 		"actualvalue": "2",

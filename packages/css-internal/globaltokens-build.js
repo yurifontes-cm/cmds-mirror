@@ -365,7 +365,7 @@ const buttons = [
         id: '$cmds-g-button-primary-hover-background-color',
         value: '$cmds-g-legacy-color-green-700',
         category: categories.background,
-        keywords: ['button', 'form'],
+        keywords: ['button', 'form', 'form-hover'],
         description: 'Background colour of primary button on hover',
     }),
 
@@ -422,7 +422,7 @@ const buttons = [
         id: '$cmds-g-button-secondary-hover-background-color',
         value: '$cmds-g-color-grey-100',
         category: categories.background,
-        keywords: ['button', 'form'],
+        keywords: ['button', 'form', 'form-hover'],
         description: 'Background colour of secondary button on hover',
     }),
 
@@ -496,7 +496,7 @@ const buttons = [
         id: '$cmds-g-button-outline-hover-border-color',
         value: '$cmds-g-color-border-primary',
         category: categories.border,
-        keywords: ['button', 'form'],
+        keywords: ['button', 'form', 'form-hover'],
         description: 'Background colour of outline button on hover',
     }),
 
@@ -545,7 +545,7 @@ const buttons = [
         id: '$cmds-g-button-text-hover-background-color',
         value: '$cmds-g-color-bg-light',
         category: categories.background,
-        keywords: ['button', 'form'],
+        keywords: ['button', 'form', 'form-hover'],
         description: 'Background colour of text button on hover',
     }),
 
@@ -553,7 +553,7 @@ const buttons = [
         id: '$cmds-g-button-text-hover-text-color',
         value: '$cmds-g-color-text-primary',
         category: categories.color,
-        keywords: ['button', 'form'],
+        keywords: ['button', 'form', 'form-hover'],
         description: 'Text colour of text button on hover',
     }),
 
@@ -596,7 +596,7 @@ const iconButtons = [
         id: '$cmds-g-icon-button-none-hover-icon-color',
         value: '$cmds-g-color-grey-900',
         category: categories.background,
-        keywords: ['button', 'form', 'icon'],
+        keywords: ['button', 'form', 'form-hover', 'icon'],
         description: 'Color of icon button on hover',
     }),
 
@@ -613,7 +613,7 @@ const iconButtons = [
         id: '$cmds-g-icon-button-simple-hover-background-color',
         value: '$cmds-g-color-bg-light',
         category: categories.background,
-        keywords: ['button', 'form', 'icon'],
+        keywords: ['button', 'form', 'form-hover', 'icon'],
         description: 'Background color of simple icon button on hover',
     }),
 
@@ -621,7 +621,7 @@ const iconButtons = [
         id: '$cmds-g-icon-button-simple-hover-icon-color',
         value: '$cmds-g-color-text-primary',
         category: categories.background,
-        keywords: ['button', 'form', 'icon'],
+        keywords: ['button', 'form', 'form-hover', 'icon'],
         description: 'Color of simple icon button on hover',
     }),
 
@@ -677,7 +677,7 @@ const form = [
         id: '$cmds-g-form-hover-border-color',
         value: '$cmds-g-color-grey-200',
         category: categories.border,
-        keywords: ['form'],
+        keywords: ['form', 'form-hover'],
         description: 'Border colour of form elements on hover',
     }),
 
@@ -821,6 +821,56 @@ const form = [
     }),
 ];
 
+const formOptions = [
+    createGlobalToken({
+        id: '$cmds-g-form-control-background-color',
+        value: '$cmds-g-color-white',
+        category: categories.color,
+        keywords: ['form', 'input', 'radio', 'checkbox'],
+        description: 'Background colour of checkbox and radio elements',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-control-border-color',
+        value: '$cmds-g-color-grey-medium',
+        category: categories.border,
+        keywords: ['form', 'input', 'radio', 'checkbox'],
+        description: 'Border colour of checkbox and radio elements',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-control-tick-color',
+        value: '$cmds-g-color-white',
+        category: categories.color,
+        keywords: ['form', 'input', 'radio', 'checkbox'],
+        description: 'Tick colour of checkbox and radio elements',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-control-hover-border-color',
+        value: '$cmds-g-color-grey-500',
+        category: categories.border,
+        keywords: ['form', 'form-hover', 'input', 'radio', 'checkbox'],
+        description: 'Border colour of checkbox and radio elements on hover',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-control-hover-shadow-color',
+        value: 'rgba(240, 240, 240, 0.5)',
+        category: categories.color,
+        keywords: ['form', 'form hover', 'input', 'radio', 'checkbox'],
+        description: 'Shadow colour of checkbox and radio elements on hover',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-control-checked-color',
+        value: '$cmds-g-color-focus',
+        category: categories.color,
+        keywords: ['form', 'input', 'radio', 'checkbox'],
+        description: 'Checked colour (background and border) of checkbox and radio elements',
+    }),
+];
+
 const layerTokens = [
     createGlobalToken({
         id: '$cmds-g-layer-loader',
@@ -896,5 +946,6 @@ export const globalTokens = [
     ...iconButtons,
     ...formBase,
     ...form,
+    ...formOptions,
     ...layerTokens,
 ];

@@ -28,15 +28,14 @@
     padding: 1rem;
 
     --cmds-g-color-text-primary: deeppink;
-    --cmds-g-color-focus: hotpink;
-    --cmds-interface-radio-box-border-color: hotpink;
-    --cmds-interface-radio-hover-box-inner-ring-color: pink;
+    --cmds-g-color-focus: lime;
 
-    --cmds-interface-radio-focus-box-border-color: orange;
-    --cmds-interface-radio-checked-box-background: purple;
-    --cmds-interface-radio-checked-box-border-color: purple;
-    --cmds-interface-radio-checked-hover-box-border-color: purple;
+    --cmds-g-form-focus-inner-ring-color: #222;
 
-    --cmds-interface-radio-checked-focus-box-inner-ring-color: yellow;
-
+    --cmds-g-form-control-tick-color: #222;
+    --cmds-g-form-control-background-color: #222;
+    --cmds-g-form-control-border-color: hotpink;
+    --cmds-g-form-control-hover-border-color: deeppink;
+    --cmds-g-form-control-hover-shadow-color: pink;
+    --cmds-g-form-control-checked-color: hotpink;
 }

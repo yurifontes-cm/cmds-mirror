@@ -298,6 +298,12 @@
 --cmds-g-form-connect-right-spacing: var(--cmds-g-space-tiny); 
 --cmds-g-form-label-spacing-below: var(--cmds-g-spacing-x-small); 
 --cmds-g-form-min-height: 46; 
+--cmds-g-form-control-background-color: var(--cmds-g-color-white); 
+--cmds-g-form-control-border-color: var(--cmds-g-color-grey-medium); 
+--cmds-g-form-control-tick-color: var(--cmds-g-color-white); 
+--cmds-g-form-control-hover-border-color: var(--cmds-g-color-grey-500); 
+--cmds-g-form-control-hover-shadow-color: rgba(240, 240, 240, 0.5); 
+--cmds-g-form-control-checked-color: var(--cmds-g-color-focus); 
 --cmds-g-layer-loader: var(--cmds-g-layer-2); 
 --cmds-g-layer-sticky: var(--cmds-g-layer-3); 
 --cmds-g-layer-popover: var(--cmds-g-layer-4); 

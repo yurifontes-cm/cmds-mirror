@@ -516,7 +516,8 @@ const globalTokens = [
 			"green",
 			"greens",
 			"button",
-			"form"
+			"form",
+			"form-hover"
 		],
 		"actualvalue": "#61962b"
 	},
@@ -647,7 +648,8 @@ const globalTokens = [
 			"gray",
 			"grays",
 			"button",
-			"form"
+			"form",
+			"form-hover"
 		],
 		"actualvalue": "#f5f6f8"
 	},
@@ -799,7 +801,8 @@ const globalTokens = [
 		"description": "Background colour of outline button on hover",
 		"keywords": [
 			"button",
-			"form"
+			"form",
+			"form-hover"
 		],
 		"actualvalue": "$cmds-g-color-border-primary"
 	},
@@ -898,7 +901,8 @@ const globalTokens = [
 		"description": "Background colour of text button on hover",
 		"keywords": [
 			"button",
-			"form"
+			"form",
+			"form-hover"
 		],
 		"actualvalue": "$cmds-g-color-bg-light"
 	},
@@ -913,7 +917,8 @@ const globalTokens = [
 		"description": "Text colour of text button on hover",
 		"keywords": [
 			"button",
-			"form"
+			"form",
+			"form-hover"
 		],
 		"actualvalue": "$cmds-g-color-text-primary"
 	},
@@ -1013,6 +1018,7 @@ const globalTokens = [
 			"grays",
 			"button",
 			"form",
+			"form-hover",
 			"icon"
 		],
 		"actualvalue": "#434d5d"
@@ -1045,6 +1051,7 @@ const globalTokens = [
 		"keywords": [
 			"button",
 			"form",
+			"form-hover",
 			"icon"
 		],
 		"actualvalue": "$cmds-g-color-bg-light"
@@ -1061,6 +1068,7 @@ const globalTokens = [
 		"keywords": [
 			"button",
 			"form",
+			"form-hover",
 			"icon"
 		],
 		"actualvalue": "$cmds-g-color-text-primary"
@@ -1168,7 +1176,8 @@ const globalTokens = [
 			"greys",
 			"gray",
 			"grays",
-			"form"
+			"form",
+			"form-hover"
 		],
 		"actualvalue": "#e9ebef"
 	},
@@ -1461,6 +1470,131 @@ const globalTokens = [
 			"form"
 		],
 		"actualvalue": "46"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-control-background-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-white",
+		"description": "Background colour of checkbox and radio elements",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"white",
+			"whites",
+			"form",
+			"input",
+			"radio",
+			"checkbox"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-control-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-grey-medium",
+		"description": "Border colour of checkbox and radio elements",
+		"keywords": [
+			"envelope",
+			"colors",
+			"colours",
+			"primary",
+			"form",
+			"input",
+			"radio",
+			"checkbox"
+		],
+		"actualvalue": "#bebec2"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-control-tick-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-white",
+		"description": "Tick colour of checkbox and radio elements",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"white",
+			"whites",
+			"form",
+			"input",
+			"radio",
+			"checkbox"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-control-hover-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Border",
+		"value": "$cmds-g-color-grey-500",
+		"description": "Border colour of checkbox and radio elements on hover",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"grey",
+			"greys",
+			"gray",
+			"grays",
+			"form",
+			"form-hover",
+			"input",
+			"radio",
+			"checkbox"
+		],
+		"actualvalue": "#bcc3ce"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-control-hover-shadow-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "rgba(240, 240, 240, 0.5)",
+		"description": "Shadow colour of checkbox and radio elements on hover",
+		"keywords": [
+			"form",
+			"form hover",
+			"input",
+			"radio",
+			"checkbox"
+		],
+		"actualvalue": "rgba(240, 240, 240, 0.5)"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-form-control-checked-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-focus",
+		"description": "Checked colour (background and border) of checkbox and radio elements",
+		"keywords": [
+			"form",
+			"input",
+			"radio",
+			"checkbox"
+		],
+		"actualvalue": "$cmds-g-color-focus"
 	},
 	{
 		"aliasIds": [],

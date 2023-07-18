@@ -2,50 +2,63 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-checkbox-box-border-color: $cmds-checkbox-box-border-color;
-    --cmds-interface-checkbox-hover-box-inner-ring-color: $cmds-checkbox-hover-box-inner-ring-color;
-    --cmds-interface-checkbox-focus-box-border-color: $cmds-checkbox-focus-box-border-color;
-    --cmds-interface-checkbox-checked-box-background: $cmds-checkbox-checked-box-background;
-    --cmds-interface-checkbox-checked-box-border-color: $cmds-checkbox-checked-box-border-color;
-    --cmds-interface-checkbox-checked-hover-box-border-color: $cmds-checkbox-checked-hover-box-border-color;
-    --cmds-interface-checkbox-checked-focus-box-inner-ring-color: $cmds-checkbox-checked-focus-box-inner-ring-color;
-
     --cmds-interface-checkbox-spacing-between: rem($cmds-checkbox-spacing-between);
 }
 
 .cmds-checkbox {
-    --solar-interface-checkbox-label-text-color: var(--cmds-g-color-text-primary, $cmds-checkbox-label-text-color);
-    --solar-interface-checkbox-tick-weight: rem(2);
-    --solar-interface-checkbox-box-border-color: var(--cmds-interface-checkbox-box-border-color);
+    --solar-interface-checkbox-box-background: var(
+        --cmds-g-form-control-background-color,
+        $cmds-g-form-control-background-color
+    );
 
+    --solar-interface-checkbox-label-text-color: var(--cmds-g-color-text-primary, $cmds-checkbox-label-text-color);
+    --solar-interface-checkbox-box-border-color: var(
+        --cmds-g-form-control-border-color,
+        $cmds-g-form-control-border-color
+    );
+
+    --solar-interface-checkbox-hover-box-border-color: var(
+        --cmds-g-form-control-hover-border-color,
+        $cmds-g-form-control-hover-border-color
+    );
     --solar-interface-checkbox-hover-box-inner-ring-size: 4px;
-    --solar-interface-checkbox-hover-box-inner-ring-color: var(--cmds-interface-checkbox-hover-box-inner-ring-color);
+    --solar-interface-checkbox-hover-box-inner-ring-color: var(
+        --cmds-g-form-control-hover-shadow-color,
+        $cmds-g-form-control-hover-shadow-color
+    );
     --solar-interface-checkbox-hover-box-outer-ring-size: 0px;
 
-    --solar-interface-checkbox-focus-box-border-color: var(--cmds-interface-checkbox-focus-box-border-color);
+    --solar-interface-checkbox-focus-box-border-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
 
-    --solar-interface-checkbox-checked-box-background: var(--cmds-interface-checkbox-checked-box-background);
-    --solar-interface-checkbox-checked-box-border-color: var(--cmds-interface-checkbox-checked-box-border-color);
+    --solar-interface-checkbox-checked-box-background: var(
+        --cmds-g-form-control-checked-color,
+        $cmds-g-form-control-checked-color
+    );
+    --solar-interface-checkbox-checked-box-border-color: var(
+        --cmds-g-form-control-checked-color,
+        $cmds-g-form-control-checked-color
+    );
 
     --solar-interface-checkbox-checked-hover-box-border-color: var(
-        --cmds-interface-checkbox-checked-hover-box-border-color
+        --cmds-g-form-control-checked-color,
+        $cmds-g-form-control-checked-color
     );
 
     --solar-interface-checkbox-checked-focus-box-inner-ring-size: 2px;
     --solar-interface-checkbox-checked-focus-box-inner-ring-color: var(
-        --cmds-interface-checkbox-checked-focus-box-inner-ring-color
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
     );
     --solar-interface-checkbox-checked-focus-box-outer-ring-size: 4px;
-    --solar-interface-checkbox-checked-focus-box-outer-ring-color: var(
-        --cmds-g-color-focus,
-        $cmds-checkbox-checked-focus-box-outer-ring-color
-    );
+    --solar-interface-checkbox-checked-focus-box-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
     --solar-interface-checkbox-label-font-size: rem($cmds-checkbox-label-font-size);
     --solar-interface-checkbox-box-width: rem(16);
     --solar-interface-checkbox-box-height: rem(16);
+    --solar-interface-checkbox-tick-color: var(--cmds-g-form-control-tick-color, $cmds-g-form-control-tick-color);
     --solar-interface-checkbox-tick-long-tail-length: rem(10);
     --solar-interface-checkbox-tick-short-tail-length: rem(6);
     --solar-interface-checkbox-tick-top: rem(2);
+    --solar-interface-checkbox-tick-weight: rem(2);
 }
 
 /**

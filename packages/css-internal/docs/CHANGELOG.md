@@ -1,3 +1,6 @@
+#### 8.2.0 (17 Jul 2023)
+* Add: Form control-related global tokens for checkbox and radio elements.
+
 #### 8.1.0 (13 Jul 2023)
 * Add: Button-related global tokens for background, border, hover, and text colours.
 
