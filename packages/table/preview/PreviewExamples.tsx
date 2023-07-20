@@ -219,6 +219,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {
@@ -239,6 +254,7 @@ const controlSetup = {
         hasCustomLinkActions: false,
         isFavoriteEnabled: false,
         isOverflow: false,
+        theme: 'theme-none',
     }
 }
 
@@ -283,7 +299,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const showSelectAllCheckbox = exampleState.tableRow === 'component' && exampleState.isSelectable;
 
     return (
-        <div className="c-table-preview" style={exampleState.isOverflow ? getStyles['overflow'] : getStyles['default']}>
+        <div
+            className={classNames({
+                'c-table-preview': true,
+                [`c-table-preview-${exampleState.theme}-theme`]: exampleState.theme,
+            })}
+            style={exampleState.isOverflow ? getStyles['overflow'] : getStyles['default']}
+        >
             {exampleState.hasStickyOffset &&
                 <div
                     style={{

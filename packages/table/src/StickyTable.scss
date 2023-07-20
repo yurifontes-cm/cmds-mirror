@@ -20,7 +20,7 @@
     // [2]
     .cmds-table.cmds-table--is-sticky thead > tr,
     .cmds-table.cmds-table--is-sticky :not(tbody) tr:first-child {
-        background-color: $cmds-g-color-white;
+        background-color: var(--cmds-g-color-background-primary, $cmds-g-color-background-primary);
         position: sticky;
         top: var(--cmds-interface-table-sticky-offset);
         z-index: $cmds-g-layer-sticky;
@@ -33,7 +33,7 @@
     }
 
     .cmds-table.cmds-table--is-sticky .cmds-th__border-bottom {
-        border-bottom: 1px solid $cmds-table-sticky-th-border-color;
+        border-bottom: 1px solid var(--cmds-g-color-border-primary-light, $cmds-table-sticky-th-border-color);
         bottom: 0;
         display: inline-block;
         height: 1px;

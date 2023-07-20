@@ -87,3 +87,11 @@
         display: table-cell;
     }
 }
+
+.c-table-preview-dark-theme {
+    background-color: #222;
+    padding: 1rem;
+    --cmds-g-color-background-primary: #222;
+    --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-border-primary-light: #444;
+}

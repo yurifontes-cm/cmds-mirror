@@ -191,7 +191,7 @@ const Tr = ({
                     {!isActionsHidden && !isDisabled ? (
                         <div className="cmds-td__overflow-actions-menu">
                             <div className="cmds-td__overflow-actions-menu-inner">
-                                <OverflowMenu id={`tr-${id}`} position="bottom-left">
+                                <OverflowMenu id={`tr-${id}`} position="right">
                                     {actions.map((actionItem, index) => (
                                         <OverflowMenuItem
                                             key={`${id}-menu-item-${index}`}
