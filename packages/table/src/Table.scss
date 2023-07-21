@@ -6,6 +6,8 @@
  */
 
 .cmds-table {
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-g-color-background-primary); // [1]
+
     border-collapse: collapse;
     table-layout: fixed;
 }

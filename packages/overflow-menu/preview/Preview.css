@@ -72,3 +72,18 @@
 .viewport-horizontal {
     padding-left: 600px;
 }
+
+.c-preview-overflow-menu-dark-theme {
+    background-color: #222;
+    padding: 10rem;
+
+    --cmds-g-color-background-primary: #222;
+    --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-border-primary: rgba(139, 208, 107, 0.7);
+    --cmds-interface-overflow-menu-active-background-color: rgba(139, 208, 107, 0.7);
+    --cmds-interface-overflow-menu-item-hover: #444;
+    --cmds-interface-overflow-menu-item-destructive-hover: #444;
+    --cmds-interface-overflow-menu-item-destructive-focus: #444;
+    --cmds-g-form-focus-inner-ring-color: #222;
+    --cmds-g-form-focus-outer-ring-color: lime;
+}

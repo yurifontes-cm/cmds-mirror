@@ -9,7 +9,7 @@
  */
 
 .cmds-overflow-menu__item-inner {
-    color: $cmds-g-color-grey-900;
+    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     display: block;
     padding: rem($cmds-overflow-menu-item-vertical-padding) rem($cmds-g-space-regular);
     position: relative;
@@ -20,7 +20,7 @@
 
 .cmds-overflow-menu__item-inner:hover,
 .cmds-overflow-menu__item-inner:focus {
-    background-color: $cmds-g-color-bg-light;
+    background-color: var(--cmds-interface-overflow-menu-item-hover, $cmds-g-color-bg-light);
     cursor: pointer;
     outline: none;
 }
@@ -47,11 +47,17 @@
 }
 
 .cmds-overflow-menu__item-inner.is-destructive:hover {
-    background-color: $cmds-overflow-menu-item-destructive-hover-background-color;
+    background-color: var(
+        --cmds-interface-overflow-menu-item-destructive-hover,
+        $cmds-overflow-menu-item-destructive-hover-background-color
+    );
 }
 
 .cmds-overflow-menu__item-inner.is-destructive:focus {
-    background-color: $cmds-overflow-menu-item-destructive-focus-background-color;
+    background-color: var(
+        --cmds-interface-overflow-menu-item-destructive-focus,
+        $cmds-overflow-menu-item-destructive-focus-background-color
+    );
 }
 
 /**
