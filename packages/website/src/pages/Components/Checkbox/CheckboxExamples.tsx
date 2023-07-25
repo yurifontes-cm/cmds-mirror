@@ -20,7 +20,7 @@ const controls = [
         values: [
             {
                 name: 'Checkbox',
-                id: 'choice',
+                id: 'checkbox',
             },
             {
                 name: 'Compositions',
@@ -44,7 +44,7 @@ const controls = [
         name: 'Size',
         id: 'size',
         type: 'union',
-        viewCategories: ['choice'],
+        viewCategories: ['checkbox'],
         values: [
             {
                 id: '16',
@@ -59,17 +59,13 @@ const controls = [
 
     {
         name: 'Attributes',
-        viewCategories: ['choice', 'appearance'],
-        viewSubCategories: ['none', 'panel', 'compact-panel', 'base-panel'],
+        viewCategories: ['checkbox'],
         id: 'attributes',
         type: 'options',
         values: [
             {
-                name: 'Horizontal',
-                id: 'isHorizontal',
-                hideOption: (exampleState: any) => {
-                    return exampleState.hasBanner === true;
-                },
+                name: 'Disabled',
+                id: 'isDisabled',
             },
         ],
     },
@@ -204,8 +200,9 @@ const CheckboxExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         size: '16',
         isHorizontal: false,
-        viewCategory: 'choice',
+        viewCategory: 'checkbox',
         compositionType: 'nested',
+        isDisabled: false,
     });
 
     const [checkedItems, setCheckedItems] = useState([]);
@@ -283,75 +280,6 @@ const CheckboxExamples = () => {
         ? horizontalParentStyles
         : {display: 'grid', gridGap: exampleState.hasBadge ? '16px' : '8px', width: '350px'};
 
-    const bannerLabelCode1 = exampleState.hasBanner
-        ? `{
-                    <div>
-                        <p>UI Services</p>
-                        {isChecked('2') ? (
-                            <div role="alert">
-                                <Spacing vertical="tiny">
-                                    <Banner
-                                        id="choice-banner"
-                                        type="simple"
-                                        appearance="info"
-                                        heading="We will review your PR within 24 hours"></Banner>
-                                </Spacing>
-                            </div>
-                        ) : null}
-                    </div>
-                }`
-        : `${exampleState.appearance === 'panel' ? `"Established 2017"` : `"UI Services"`}`;
-
-    const bannerLabelCode2 = exampleState.hasBanner
-        ? `{
-                    <div>
-                        <p>HTML/CSS Crew</p>
-                        {isChecked('2') ? (
-                            <div role="alert">
-                                <Spacing vertical="tiny">
-                                    <Banner
-                                        id="choice-banner"
-                                        type="simple"
-                                        appearance="info"
-                                        heading="We will review your PR within 24 hours"></Banner>
-                                </Spacing>
-                            </div>
-                        ) : null}
-                    </div>
-                }`
-        : `${exampleState.appearance === 'panel' ? `"We’re not scary, we promise"` : `"HTML/CSS Crew"`}`;
-
-    const bannerLabelCode3 = exampleState.hasBanner
-        ? `{
-                    <div>
-                        <p>Team Content</p>
-                        {isChecked('2') ? (
-                            <div role="alert">
-                                <Spacing vertical="tiny">
-                                    <Banner
-                                        id="choice-banner"
-                                        type="simple"
-                                        appearance="info"
-                                        heading="We will review your PR within 24 hours"></Banner>
-                                </Spacing>
-                            </div>
-                        ) : null}
-                    </div>
-                }`
-        : `${exampleState.appearance === 'panel' ? `"Affectionately known as Mega UX"` : `"Team Content"`}`;
-
-    const shouldHaveBadge =
-        exampleState.hasBadge && exampleState.appearance !== 'none' && exampleState.appearance !== 'list';
-    const badgeExample = shouldHaveBadge
-        ? `
-                    badgeSlot={
-                        <Lozenge isUppercase={true} theme={{backgroundColor: '#b6f0df', color: '#434d5d'}}>
-                            New
-                        </Lozenge>
-                    }`
-        : '';
-
-
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -361,7 +289,7 @@ const CheckboxExamples = () => {
                         minWidth={400}
                         componentSlot={
                             <React.Fragment>
-                                {exampleState.viewCategory === 'choice' ? (
+                                {exampleState.viewCategory === 'checkbox' ? (
                                     <div style={parentStyles}>
                                         <React.Fragment>
                 <div>
@@ -374,6 +302,7 @@ const CheckboxExamples = () => {
                         name="campaign-monitor"
                         label={`UI Services`}
                         id="example-choice-1"
+                        disabled={exampleState.isDisabled}
                     />
                 </div>
                 <div>
@@ -386,6 +315,7 @@ const CheckboxExamples = () => {
                         name="campaign-monitor"
                         label={`HTML/CSS Crew`}
                         id="example-choice-2"
+                        disabled={exampleState.isDisabled}
                     />
                 </div>
                 <div>
@@ -398,6 +328,7 @@ const CheckboxExamples = () => {
                         name="campaign-monitor"
                         label={`Team Content`}
                         id="example-choice-3"
+                        disabled={exampleState.isDisabled}
                     />
                 </div>
             </React.Fragment>
@@ -457,7 +388,8 @@ const Example = () => {
                     onChange={(event) => {
                         onToggleCheckbox('1');
                     }}
-                    label="UI Services" 
+                    label="UI Services"${exampleState.isDisabled ? `
+                    disabled={true}` : ''}
                 />
             </div>
             <div>
@@ -469,7 +401,8 @@ const Example = () => {
                     onChange={(event) => {
                         onToggleCheckbox('2');
                     }}
-                    label="HTML/CSS Crew" 
+                    label="HTML/CSS Crew"${exampleState.isDisabled ? `
+                    disabled={true}` : ''}
                 />
             </div>
             <div>
@@ -481,7 +414,8 @@ const Example = () => {
                     onChange={(event) => {
                         onToggleCheckbox('3');
                     }}
-                    label="Team Content" 
+                    label="Team Content"${exampleState.isDisabled ? `
+                    disabled={true}` : ''}
                 />
             </div>
         </React.Fragment>
