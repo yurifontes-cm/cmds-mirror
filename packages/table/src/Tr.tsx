@@ -200,7 +200,8 @@ const Tr = ({
                                             id={actionItem.id}
                                             isDestructiveAction={actionItem.isDestructiveAction}
                                             hasDivider={actionItem.hasDivider}
-                                            iconSlot={actionItem.iconSlot}>
+                                            iconSlot={actionItem.iconSlot}
+                                            isLinkNewWindow={actionItem.isLinkNewWindow}>
                                             {actionItem.name}
                                         </OverflowMenuItem>
                                     ))}

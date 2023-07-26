@@ -175,6 +175,12 @@ export const selectableTableData = [
 
 export const tableActionsData = [
     {
+        id: 'preview',
+        name: 'Preview',
+        href: 'https://cmds.campmon.com',
+        isLinkNewWindow: true,
+    },
+    {
         id: 'duplicate',
         name: 'Duplicate',
         onClick: () => {

@@ -1,3 +1,9 @@
+#### 20.1.1 (26 Jul 2023)
+* Fix: Pass `isLinkNewWindow` to overflow menu in `Tr`.
+
+#### 20.1.0 (26 Jul 2023)
+* Add: `isLinkNewWindow` to `RowActionsData` types.
+
 #### 20.0.0 (19 Apr 2023)
 * Change: Show checkboxes at all times in selectable tables, and integrate checkboxes into the table layout.
 * Change: Remove padding to left and right of table so that items are flush with the edges; also changes positioning of `customRowActionSlot`.
