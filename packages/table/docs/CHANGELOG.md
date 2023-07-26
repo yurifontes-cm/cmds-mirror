@@ -1,3 +1,6 @@
+#### 20.1.1 (26 Jul 2023)
+* Fix: Pass `isLinkNewWindow` to overflow menu in `Tr`.
+
 #### 20.1.0 (26 Jul 2023)
 * Add: `isLinkNewWindow` to `RowActionsData` types.
 
