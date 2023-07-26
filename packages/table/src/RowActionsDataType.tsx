@@ -29,6 +29,10 @@ export interface RowActionsData {
      * An optional icon for the action item.
      */
     iconSlot?: React.ReactNode | React.ReactNode[];
+    /**
+     * Signals if the link (`href`) should open in a new tab/window.
+     */
+    isLinkNewWindow?: boolean;
 }
 
 // This is here so we can force react docgen to generate a type
