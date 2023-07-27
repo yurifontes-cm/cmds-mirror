@@ -1,3 +1,6 @@
+### 17.2.0 (27 Jul 2023)
+* Add: Flag for search path in member navigation, and link to search path.
+
 ### 17.1.5 (23 Jun 2023)
 * Add: Add instrumentation and autofocus to cmHeader client switcher (Agency)
 

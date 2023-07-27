@@ -83,6 +83,7 @@ describe('SecondaryMenu', () => {
                         subscribers: true,
                         insights: true,
                         integrations: true,
+                        search: false,
                     },
                 }}>
                 <MemberMenu links={MEMBER_MENU_LINKS_DIRECT} />
@@ -108,6 +109,7 @@ describe('SecondaryMenu', () => {
                         subscribers: true,
                         insights: true,
                         integrations: true,
+                        search: false,
                     },
                 }}>
                 <MemberMenu links={MEMBER_MENU_AGENCY_CLIENT} />

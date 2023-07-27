@@ -276,6 +276,10 @@ const controls = [
                 id: 'smssettingspage',
                 name: 'SmsSettingsPage',
             },
+            {
+                id: 'search',
+                name: 'Search',
+            },
         ],
     },
     {
@@ -326,6 +330,7 @@ const controlSetup = {
         clientsettingsrefresh: false,
         smssettingspage: false,
         admin: false,
+        search: false,
     },
 };
 
@@ -370,6 +375,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             chromeOptions: exampleState.chromeOptions,
                             isCommerceInNewTab: true,
                             admin: exampleState.admin,
+                            search: exampleState.search,
                         },
                         actions: {
                             actionOnNotification: () => {},

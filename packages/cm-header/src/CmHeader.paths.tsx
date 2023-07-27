@@ -61,6 +61,7 @@ export interface MemberNavigationLink {
     permissions: string[];
     exclusions: string[];
     qaHook: string;
+    isFeatureFlagged?: boolean;
 }
 
 export const memberNavigationLinks = (clientId: string): MemberNavigationLink[] => [
@@ -143,6 +144,15 @@ export const memberNavigationLinks = (clientId: string): MemberNavigationLink[] 
         link: '/admin/clients/',
         name: 'Manage clients',
         qaHook: 'clients',
+        exclusions: [],
+    },
+    {
+        isFeatureFlagged: true,
+        link: '/search',
+        name: 'Search',
+        permissions: ['search'],
+        qaHook: 'search',
+        id: 'search',
         exclusions: [],
     },
     {

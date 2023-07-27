@@ -16,6 +16,7 @@ describe('getMemberLinks', () => {
                 subscribers: true,
                 insights: true,
                 integrations: true,
+                search: false,
             },
         };
         const expected = [
@@ -47,6 +48,7 @@ describe('getMemberLinks', () => {
                 subscribers: true,
                 insights: true,
                 integrations: true,
+                search: false,
             },
         };
         const expected = ['/settings/', '/help-doc/campus-home', '/logout.aspx'];
@@ -71,6 +73,7 @@ describe('getMemberLinks', () => {
                 subscribers: true,
                 insights: true,
                 integrations: true,
+                search: false,
             },
         };
         const expected = [
@@ -103,6 +106,7 @@ describe('getMemberLinks', () => {
                 subscribers: true,
                 insights: true,
                 integrations: true,
+                search: false,
             },
         };
 
