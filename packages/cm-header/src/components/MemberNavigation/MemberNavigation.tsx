@@ -30,13 +30,13 @@ const MEMBER_MENU_ID = {
 
 const getMemberLinks = (clientId: string, permissions: Permissions, accountType?: string): MemberNavigationLink[] => {
     return memberNavigationLinks(clientId!).filter(
-        ({accountType: itemAccountType, permissions: linkPermissions, exclusions}) => {
+        ({accountType: itemAccountType, permissions: linkPermissions, exclusions, isFeatureFlagged}) => {
             const isSameLinkType = !itemAccountType || itemAccountType === accountType;
 
-            const hasAccess = (!linkPermissions.includes('feature') &&
+            const hasAccess = (!isFeatureFlagged &&
                 permissions.admin) ||
                 linkPermissions.every((permission) => {
-                    return permission === 'feature' || permissions[permission] as boolean;
+                    return permissions[permission] as boolean;
                 });
 
             const isExcluded = exclusions.some((exclusion) => {
