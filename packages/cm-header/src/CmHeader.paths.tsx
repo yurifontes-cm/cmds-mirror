@@ -146,7 +146,6 @@ export const memberNavigationLinks = (clientId: string): MemberNavigationLink[] 
         exclusions: [],
     },
     {
-        accountType: 'Direct',
         link: '/search',
         name: 'Search',
         permissions: ['feature', 'search'],
