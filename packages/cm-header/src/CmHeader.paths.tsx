@@ -146,6 +146,14 @@ export const memberNavigationLinks = (clientId: string): MemberNavigationLink[] 
         exclusions: [],
     },
     {
+        link: '/search',
+        name: 'Search',
+        permissions: ['search'],
+        qaHook: 'search',
+        id: 'search',
+        exclusions: [],
+    },
+    {
         link: '/help-doc/campus-home',
         name: 'Help',
         permissions: [],
