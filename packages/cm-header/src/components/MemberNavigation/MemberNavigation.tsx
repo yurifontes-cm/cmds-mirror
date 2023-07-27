@@ -33,10 +33,10 @@ const getMemberLinks = (clientId: string, permissions: Permissions, accountType?
         ({accountType: itemAccountType, permissions: linkPermissions, exclusions}) => {
             const isSameLinkType = !itemAccountType || itemAccountType === accountType;
 
-            const hasAccess =
-                permissions.admin ||
+            const hasAccess = (!linkPermissions.includes('feature') &&
+                permissions.admin) ||
                 linkPermissions.every((permission) => {
-                    return permissions[permission] as boolean;
+                    return permission === 'feature' || permissions[permission] as boolean;
                 });
 
             const isExcluded = exclusions.some((exclusion) => {

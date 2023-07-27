@@ -661,6 +661,7 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
+                    search: false,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -693,6 +694,7 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
+                    search: false,
                 },
                 siteName: 'Campaign Monitor',
             });
