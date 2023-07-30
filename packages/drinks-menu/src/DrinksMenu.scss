@@ -8,6 +8,10 @@
     --cmds-drinks-menu-panel-width: rem(480);
 }
 
+.cmds-drinks-menu.cmds-drinks-menu--small {
+    --cmds-drinks-menu-panel-width: rem(320);
+}
+
 .cmds-drinks-menu.cmds-drinks-menu--large {
     --cmds-drinks-menu-panel-width: rem(640);
 }
