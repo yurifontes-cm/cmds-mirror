@@ -1,3 +1,8 @@
+#### 1.1.0 (31 Jul 2023)
+* Add: `size` now allows the drinks menu to take over a wider amount of screen size.
+* Add: custom property `--cmds-drinks-menu-panel-width`
+* Change: type for heading from `string` to `React.ReactNode`.
+
 #### 1.0.4 (4 Jan 2023)
 * Fix: Positioning of infotip for close button.
 * Fix: Width of infotip for second panel option.

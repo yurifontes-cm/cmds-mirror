@@ -55,7 +55,7 @@ interface DrinksMenuProps {
     /**
      * Sets the size of the panel.
      */
-    size?: 'default' | 'large';
+    size?: 'small' | 'medium' | 'large';
 
 }
 

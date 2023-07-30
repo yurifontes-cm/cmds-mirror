@@ -3,3 +3,11 @@
 /**
  *  DrinksMenu
  */
+
+:root {
+    --cmds-drinks-menu-panel-width: rem(480);
+}
+
+.cmds-drinks-menu.cmds-drinks-menu--large {
+    --cmds-drinks-menu-panel-width: rem(640);
+}

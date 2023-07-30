@@ -31,8 +31,8 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Default',
-                id: 'default-size',
+                name: 'Medium',
+                id: 'medium-size',
             },
             {
                 name: 'Large',
@@ -80,7 +80,7 @@ const controlSetup = {
         button: 'default',
         panels: 'one',
         hasInfotip: false,
-        size: 'size-default',
+        size: 'size-medium',
         content: false,
     },
 }
@@ -108,7 +108,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const sizeMap = {
         'large-size': 'large',
-        'default-size': 'default',
+        'medium-size': 'medium',
     }
 
     return (
