@@ -221,7 +221,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
 
                                 </div>
                             </div>
-                            <div className="cmds-drinks-menu-panel__contents">
+                            <div className="cmds-drinks-menu-panel__contents js-drinks-menu-contents">
                                 <div className="cmds-drinks-menu-panel__contents-inner">{children}</div>
                             </div>
                         </div>
