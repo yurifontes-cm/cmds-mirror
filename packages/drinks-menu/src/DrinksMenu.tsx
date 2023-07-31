@@ -59,7 +59,7 @@ interface DrinksMenuProps {
 
 }
 
-const DrinksMenu = ({buttonSlot, children, id, isOpenOnLoad, onDrinksMenuChange = () => {}, size = 'default'}: DrinksMenuProps) => {
+const DrinksMenu = ({buttonSlot, children, id, isOpenOnLoad, onDrinksMenuChange = () => {}, size = 'medium'}: DrinksMenuProps) => {
     const drinksMenuTrigger = useRef<HTMLButtonElement>(null);
     // the primary panel is always active when open, the secondary panels will open on top of them
 
