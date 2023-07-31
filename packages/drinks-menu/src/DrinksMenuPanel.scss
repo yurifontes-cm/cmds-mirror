@@ -29,7 +29,7 @@ $cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
     top: 0;
     transform: translateX(100%);
     transition: transform $cmds-g-transition-base ease;
-    width: var(--cmds-drinks-menu-panel-width);
+    width: var(--cmds-interface-drinks-menu-panel-width);
     z-index: $cmds-drinks-menu-panel-layer;
 }
 
@@ -59,7 +59,7 @@ $cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
     justify-content: space-between;
     padding-left: rem($cmds-g-space-medium);
     padding-right: rem($cmds-g-space-base);
-    width: var(--cmds-drinks-menu-panel-width);
+    width: var(--cmds-interface-drinks-menu-panel-width);
 }
 
 .cmds-drinks-menu-panel.cmds-drinks-menu-panel--secondary {
