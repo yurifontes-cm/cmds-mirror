@@ -17,6 +17,10 @@ const controls = [
                 name: 'Dark',
                 id: 'dark',
             },
+            {
+                name: 'Transparent',
+                id: 'transparent',
+            },
         ],
     },
     {
@@ -57,6 +61,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
         switch (appearance) {
             case 'dark':
                 lozengeTxt = 'New tier';
+                break;
+            case 'transparent':
+                lozengeTxt = 'New';
                 break;
             default:
                 lozengeTxt = 'Developer';
@@ -108,6 +115,7 @@ const examples = [
             const getLozengeText = {
                 'dark': 'New tier',
                 'light': 'Developer',
+                'transparent': 'New',
             }
 
             const getLozengeOutput = `<Lozenge ${!controlState.isUppercase ? `
