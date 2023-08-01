@@ -1,3 +1,7 @@
+### 17.2.1 (1 August 2023)
+* Change: Insights tab of the client navigation is switched between `/insights/{clientId}/` and `/analytics/{clientId}/` depending on feature flag check (525)
+
+
 ### 17.2.0 (27 Jul 2023)
 * Add: Flag for search path in member navigation, and link to search path.
 
