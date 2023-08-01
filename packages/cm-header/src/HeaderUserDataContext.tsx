@@ -20,6 +20,7 @@ export type Permissions = {
     clientsettingsrefresh: boolean;
     smssettingspage: boolean;
     [key: string]: string | boolean | ChromeOptions;
+    useInsightsMonolith: boolean;
 };
 
 type HeaderUserData = {
