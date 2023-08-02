@@ -31,9 +31,13 @@ export interface SimpleDrinksMenuProps {
      * A heading that displays at the top of the panel.
      */
     heading: React.ReactNode;
+    /**
+     * Optional submit event for the form wrapping the panel.
+     */
+    onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void;
 }
 
-const SimpleDrinksMenu = forwardRef<HTMLDivElement, SimpleDrinksMenuProps>(({isOpen, onClose, children, size, id, heading}: SimpleDrinksMenuProps, ref) => {
+const SimpleDrinksMenu = forwardRef<HTMLDivElement, SimpleDrinksMenuProps>(({isOpen, onClose, onSubmit, children, size, id, heading}: SimpleDrinksMenuProps, ref) => {
 
     const focusRef = useRef<HTMLDivElement>(null);
 
@@ -57,7 +61,13 @@ const SimpleDrinksMenu = forwardRef<HTMLDivElement, SimpleDrinksMenuProps>(({isO
                     [`qa-simple-drinks-menu-panel-primary`]: true,
                     [`qa-simple-drinks-menu-${id}-panel-primary`]: id,
                 })}>
-            <form className="cmds-drinks-menu-panel__form" id={`simple-drinks-menu-form-${id}`}>
+            <form
+                onSubmit={(event) => {
+                    if (onSubmit === undefined) {
+                        return;
+                    }
+                    onSubmit(event);
+            }} className="cmds-drinks-menu-panel__form" id={`simple-drinks-menu-form-${id}`}>
                 <fieldset disabled={!isOpen}>
                     <div
                         onKeyDown={(event) => {
