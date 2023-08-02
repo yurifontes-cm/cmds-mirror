@@ -1,4 +1,4 @@
-import React, {useRef} from 'react';
+import React, {useRef, forwardRef} from 'react';
 import classNames from 'classnames';
 import {IconButton} from '@cmds/button';
 import {CloseIcon} from '@cmds/icon';
@@ -6,7 +6,7 @@ import {focusTrap} from '@cm-utils/dom-focus';
 import {TooltipPopover} from '@cmds/tooltip';
 import './SimpleDrinksMenu.scss';
 
-interface SimpleDrinksMenuProps {
+export interface SimpleDrinksMenuProps {
     isOpen: boolean;
     onClose: () => void;
     children: React.ReactNode;
@@ -18,7 +18,7 @@ interface SimpleDrinksMenuProps {
     heading: React.ReactNode;
 }
 
-const SimpleDrinksMenu = ({isOpen, onClose, children, size, id, heading}: SimpleDrinksMenuProps) => {
+const SimpleDrinksMenu = forwardRef<HTMLDivElement, SimpleDrinksMenuProps>(({isOpen, onClose, children, size, id, heading}: SimpleDrinksMenuProps, ref) => {
 
     const focusRef = useRef<HTMLDivElement>(null);
 
@@ -42,7 +42,7 @@ const SimpleDrinksMenu = ({isOpen, onClose, children, size, id, heading}: Simple
                     [`qa-simple-drinks-menu-panel-primary`]: true,
                     [`qa-simple-drinks-menu-${id}-panel-primary`]: id,
                 })}>
-            <form className="cmds-drinks-menu-panel__form">
+            <form className="cmds-drinks-menu-panel__form" id={`simple-drinks-menu-form-${id}`}>
                 <fieldset disabled={!isOpen}>
                 <div
                     onKeyDown={(event) => {
@@ -87,7 +87,7 @@ const SimpleDrinksMenu = ({isOpen, onClose, children, size, id, heading}: Simple
 
                                 </div>
                             </div>
-                            <div className="cmds-simple-drinks-menu-panel__contents">
+                            <div className="cmds-simple-drinks-menu-panel__contents" ref={ref}>
                                 <div className="cmds-simple-drinks-menu-panel__contents-inner">{children}</div>
                             </div>
                             </div>
@@ -98,6 +98,6 @@ const SimpleDrinksMenu = ({isOpen, onClose, children, size, id, heading}: Simple
     )
 
 
-}
+});
 
 export {SimpleDrinksMenu};
