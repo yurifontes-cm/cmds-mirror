@@ -1557,10 +1557,10 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/divider@^4.0.1":
-  version "4.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/divider/-/divider-4.0.1.tgz#f7f3d12cf8fa821d8e9bf7fc489f70f32bc5c084"
-  integrity sha512-yj9nNCzTi8MP3LyiOOdRrkGIlUv41K1D/kgQyd+81B/w59KcA1EgqgTe7hWY7loun/tHB3EsgbbRb/9U0KwmMQ==
+"@cmds/divider@^4.1.0":
+  version "4.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/divider/-/divider-4.1.0.tgz#a8e6683b0801e1f88f959c6a6516f05cbb37b1c0"
+  integrity sha512-wAeD5pvTDv/WnvniGz/QWNUm1Fw46vctZuwm4+u7mMYU3dIRBP7Y0DbYGJkx0qXjzM+hXziHc/hzfE7QXyRZ0w==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"

@@ -2,6 +2,7 @@
 @import './ComponentVariables.scss';
 
 :root {
+    --cmds-interface-divider-color: $cmds-divider-border-color;
     --cmds-interface-divider-spacing-tiny: rem($cmds-g-space-tiny);
     --cmds-interface-divider-spacing-small: rem($cmds-g-space-small);
     --cmds-interface-divider-spacing-base: rem($cmds-g-space-regular);
@@ -17,7 +18,7 @@
 
 .cmds-divider,
 .cmds-divider.cmds-divider--spacing-none {
-    border-bottom: 1px solid $cmds-divider-border-color;
+    border-bottom: 1px solid var(--cmds-interface-divider-color);
 }
 
 .cmds-divider.cmds-divider--spacing-tiny {

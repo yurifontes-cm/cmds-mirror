@@ -6,7 +6,7 @@ interface LozengeProps {
     /**
      * Applies styling to the component.
      */
-    appearance?: 'light' | 'dark';
+    appearance?: 'light' | 'dark' | 'outline';
     /**
      * Contents of the Lozenge.
      */

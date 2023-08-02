@@ -37,7 +37,7 @@ interface PanelProps {
     /**
      * A heading that displays at the top of the panel.
      */
-    heading: string;
+    heading: React.ReactNode;
     /**
      * Specifies the amount of horizontal spacing on the inside of the panel.
      */
