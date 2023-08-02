@@ -46,10 +46,10 @@ const SimpleDrinksMenu = ({isOpen, onClose, children, size, id, heading}: Simple
                 <fieldset disabled={!isOpen}>
                 <div
                     onKeyDown={(event) => {
-                                if (isOpen) {
-                                    focusTrap(focusRef.current, event, true);
-                                }
-                            }}
+                        if (isOpen) {
+                            focusTrap(focusRef.current, event, true);
+                        }
+                    }}
                     ref={focusRef}
                     tabIndex={isOpen ? 0 : -1}
                     className={classNames({
