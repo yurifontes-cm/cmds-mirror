@@ -1,3 +1,6 @@
+#### 4.1.0 (2 Aug 2023)
+* Add: `--cmds-interface-divider-color` custom property to allow changing divider colour.
+
 #### 4.0.1 (16 Jun 2023)
 * Change: from PureComponent to Function Component
 

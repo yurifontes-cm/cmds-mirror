@@ -31,3 +31,9 @@
     --cmds-interface-divider-spacing-x-large: 24px;
     --cmds-interface-divider-spacing-xx-large: 32px;
 }
+
+.c-preview-divider-dark-theme {
+    background-color: #222;
+    padding: 1rem;
+    --cmds-interface-divider-color: #555;
+}

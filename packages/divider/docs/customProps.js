@@ -1,5 +1,9 @@
 const customProps = [
     {
+        name: '--cmds-interface-divider-color',
+        description: 'Colour of divider.'
+    },
+    {
         name: '--cmds-interface-divider-spacing-tiny',
         description: 'Default divider spacing value for tiny.'
     },
