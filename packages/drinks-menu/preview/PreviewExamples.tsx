@@ -3,11 +3,9 @@ import {Button} from '@cmds/button';
 import {DrinksMenu} from '../src/DrinksMenu';
 import {DrinksMenuPanel} from '../src/DrinksMenuPanel';
 import {Spacing} from '@cmds/spacing';
-import {Tooltip} from '@cmds/tooltip';
 import {Input} from '@cmds/input';
 import {CogIcon, InfoIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
-import {Lozenge} from '@cmds/lozenge';
 import {SimpleDrinksMenu} from '../src/SimpleDrinksMenu';
 
 const controls = [
@@ -233,7 +231,7 @@ const InteractiveSimpleExample = ({controlState: exampleState}) => {
         <div>
             <button type="button" onClick={() => setIsOpen(true)}>Trigger one</button>
             <button type="button" onClick={() => setIsOpen(true)}>Trigger two</button>
-            <SimpleDrinksMenu onClose={() => setIsOpen(false)} id="assistant" heading="Assistant" isOpen={isOpen}>
+            <SimpleDrinksMenu size="large" onClose={() => setIsOpen(false)} id="assistant" heading="Assistant" isOpen={isOpen}>
                 Hi
             </SimpleDrinksMenu>
         </div>

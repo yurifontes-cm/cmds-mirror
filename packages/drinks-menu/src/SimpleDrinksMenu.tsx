@@ -1,7 +1,7 @@
 import React, {useRef} from 'react';
 import classNames from 'classnames';
 import {IconButton} from '@cmds/button';
-import {BackIcon, CloseIcon} from '@cmds/icon';
+import {CloseIcon} from '@cmds/icon';
 import {focusTrap} from '@cm-utils/dom-focus';
 import {TooltipPopover} from '@cmds/tooltip';
 import './SimpleDrinksMenu.scss';
@@ -26,7 +26,7 @@ const SimpleDrinksMenu = ({isOpen, onClose, children, size, id, heading}: Simple
         <div
             className={classNames({
             'cmds-simple-drinks-menu': true,
-            [`'cmds-simpledrinks-menu--${size}`]: true,
+            [`cmds-simple-drinks-menu--${size}`]: true,
             'js-simple-drinks-menu': true,
             [`qa-simple-drinks-menu-${id}`]: id,
             [`js-simple-drinks-menu-${id}`]: id,
@@ -38,7 +38,7 @@ const SimpleDrinksMenu = ({isOpen, onClose, children, size, id, heading}: Simple
                     'cmds-simple-drinks-menu-panel': true,
                     [`cmds-simple-drinks-menu-panel--horizontal-spacing-medium`]: true,
                     [`cmds-simple-drinks-menu-panel--primary`]: true,
-                    [`is-active`]: true,
+                    [`is-active`]: isOpen,
                     [`qa-simple-drinks-menu-panel-primary`]: true,
                     [`qa-simple-drinks-menu-${id}-panel-primary`]: id,
                 })}>
