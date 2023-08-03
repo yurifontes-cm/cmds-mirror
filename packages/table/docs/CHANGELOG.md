@@ -1,4 +1,5 @@
-#### 21.0.0 (2 Aug 2023)
+#### 21.0.0 (4 Aug 2023)
+* Update: `OverflowMenu` package.
 * Add: CSS custom properties for global theming/customisation.
 * Change: Replace local custom properties with global custom properties for checkbox control styling.
 * Change: Explicitly hide the custom actions when the row is in a selected state.

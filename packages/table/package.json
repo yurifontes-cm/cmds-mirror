@@ -63,7 +63,7 @@
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
     "@cmds/icon": "^12.5.0",
-    "@cmds/overflow-menu": "^10.0.1-0",
+    "@cmds/overflow-menu": "^10.1.0",
     "@solar/react-checkbox": "^1.0.3",
     "cross-env": "^7.0.2"
   }
