@@ -4,8 +4,9 @@
 
 import React from 'react';
 import {CogIcon} from '@cmds/icon';
+import {Permissions} from './CmHeader.types';
 
-export const createSiteNavigationLinks = (clientId: string) => [
+export const createSiteNavigationLinks = (clientId: string, permissions: Permissions) => [
     {
         id: 'overview',
         link: `/overview/${clientId}`,
@@ -34,7 +35,7 @@ export const createSiteNavigationLinks = (clientId: string) => [
     },
     {
         id: 'insights',
-        link: `/insights/${clientId}/`,
+        link: permissions.useinsightsmonolith ? `/analytics/${clientId}/` : `/insights/${clientId}/`,
         name: 'Insights',
     },
     {

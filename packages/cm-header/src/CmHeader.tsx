@@ -90,6 +90,7 @@ const CmHeader = ({
         smssettingspage: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,
+        useInsightsMonolith: false,
     },
     siteName = 'Site',
     hasErrors,
