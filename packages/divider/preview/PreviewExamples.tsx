@@ -55,12 +55,28 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
     controls,
     defaultState: {
         spacing: 'none',
+        theme: 'theme-none',
     },
 }
 
@@ -69,6 +85,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         <div className={classNames({
             'c-preview': true,
             'c-preview--has-custom-properties': exampleState.hasCustomProps,
+            [`c-preview-divider-${exampleState.theme}-theme`]: exampleState.theme,
         })}>
             A divider appears below this paragraph.
             <Divider

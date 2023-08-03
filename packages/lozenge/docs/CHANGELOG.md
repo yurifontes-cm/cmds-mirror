@@ -1,3 +1,13 @@
+#### 4.2.0 (31 Jul 2023)
+* Add: new custom prop to control `padding` : `--cmds-interface-lozenge-padding`.
+* Add new custom prop to control `line-height` : `--cmds-interface-lozenge-line-height`.
+
+#### 4.1.0 (31 Jul 2023)
+* Add: new `appearance` `outline` to `Lozenge`.
+* Add: new custom prop to control `background-color` : `-cmds-interface-lozenge-background-color`
+* Add: new custom prop to control `color` : `--cmds-interface-lozenge-text-color`
+* Add: new custom prop to control `box-shadow`: `--cmds-interface-lozenge-border`
+
 #### 4.0.1 (16 Jun 2023)
 * Change: PureComponent to Function Component.
 

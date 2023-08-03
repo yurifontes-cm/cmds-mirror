@@ -52,10 +52,14 @@ interface DrinksMenuProps {
      * Signals if the menu is open when the component is loaded.
      */
     isOpenOnLoad?: boolean;
+    /**
+     * Sets the size of the panel.
+     */
+    size?: 'small' | 'medium' | 'large';
 
 }
 
-const DrinksMenu = ({buttonSlot, children, id, isOpenOnLoad, onDrinksMenuChange = () => {}}: DrinksMenuProps) => {
+const DrinksMenu = ({buttonSlot, children, id, isOpenOnLoad, onDrinksMenuChange = () => {}, size = 'medium'}: DrinksMenuProps) => {
     const drinksMenuTrigger = useRef<HTMLButtonElement>(null);
     // the primary panel is always active when open, the secondary panels will open on top of them
 
@@ -185,6 +189,7 @@ const DrinksMenu = ({buttonSlot, children, id, isOpenOnLoad, onDrinksMenuChange 
             <div
                 className={classNames({
                     'cmds-drinks-menu': true,
+                    [`cmds-drinks-menu--${size}`]: true,
                     'js-drinks-menu': true,
                     [`qa-drinks-menu-${id}`]: id,
                     [`js-drinks-menu-${id}`]: id,

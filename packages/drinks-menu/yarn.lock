@@ -51,6 +51,19 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
+"@cmds/input@^17.1.0":
+  version "17.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/input/-/input-17.1.0.tgz#fb5c30a0cf7d4bc0277b415cc844223320e7df19"
+  integrity sha512-W6oz1MNBf8Gb+x5j+T9vwLjOSlflAcivplGRWgmwCWGJqdDTUtF79P7elW+tSBDzWGyT/XdkIXS9S12RfzTuMg==
+
+"@cmds/lozenge@^4.0.1":
+  version "4.0.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/lozenge/-/lozenge-4.0.1.tgz#944823d62f2963ea2596c2b1f8b07505da9c8456"
+  integrity sha512-z8Au5xcWDDRUmPWK4lWJDEJKenK24YUy2Gks/je28J9Fim5ufnzwnuWVLeJYNGjY1r7m7nXeOkEW1Ws1Gk4fUA==
+  dependencies:
+    "@cmds/css-internal" "^6.1.0"
+    prop-types "^15.7.2"
+
 "@cmds/tooltip@^11.0.0":
   version "11.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tooltip/-/tooltip-11.0.0.tgz#519c55735b8e5e246f331c1282a3b5178d2226ff"

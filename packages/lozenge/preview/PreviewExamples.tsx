@@ -17,6 +17,10 @@ const controls = [
                 name: 'Dark',
                 id: 'dark',
             },
+            {
+                name: 'Outline',
+                id: 'outline',
+            },
         ],
     },
     {
@@ -35,6 +39,14 @@ const controls = [
             {
                 name: 'Alongside text',
                 id: 'isAlongsideText',
+            },
+            {
+                name: 'Custom padding',
+                id: 'hasCustomPadding',
+            },
+            {
+                name: 'Custom line-height',
+                id: 'hasCustomLineHeight',
             },
         ],
     },
@@ -57,6 +69,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
         switch (appearance) {
             case 'dark':
                 lozengeTxt = 'New tier';
+                break;
+            case 'outline':
+                lozengeTxt = 'New';
                 break;
             default:
                 lozengeTxt = 'Developer';
@@ -84,7 +99,15 @@ const InteractiveExample = ({controlState: exampleState}) => {
         </div>
     );
 
+    const paddingStyle = exampleState.hasCustomPadding ? {'--cmds-interface-lozenge-padding': '0.25rem'} : {};
+    const lineHeightStyle = exampleState.hasCustomLineHeight ? {'--cmds-interface-lozenge-line-height': '1'} : {}
+
+    const style = {
+        ...paddingStyle,
+        ...lineHeightStyle,
+    }
     const showLozenge = (
+        <span style={style}>
         <Lozenge
             {...{
                 isUppercase: exampleState.isUppercase,
@@ -93,6 +116,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             }}>
             {lozengeText(exampleState.appearance)}
         </Lozenge>
+        </span>
     );
 
     return exampleState.isAlongsideText ? showLozengeWithText : showLozenge;
@@ -108,6 +132,7 @@ const examples = [
             const getLozengeText = {
                 'dark': 'New tier',
                 'light': 'Developer',
+                'outline': 'New',
             }
 
             const getLozengeOutput = `<Lozenge ${!controlState.isUppercase ? `

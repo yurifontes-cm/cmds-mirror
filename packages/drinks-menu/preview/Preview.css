@@ -2,8 +2,12 @@
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/button/dist/component.css';
 @import '@cmds/tooltip/dist/component.css';
+@import '@cmds/lozenge/dist/component.css';
 @import '@solar/react-button/dist/style.css';
 @import '@solar/react-tooltip/dist/style.css';
+@import '@solar/react-input/dist/style.css';
+@import '@cmds/input/dist/component.css';
+
 
 /**
  * Override CMDS for nicer font weight, is all.
