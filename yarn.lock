@@ -1693,10 +1693,10 @@
     prop-types "^15.7.2"
     react-focus-lock "1.17.0"
 
-"@cmds/overflow-menu@^10.0.0":
-  version "10.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-10.0.0.tgz#3da321df3da1a90990d71592ac572e53e0e5b7c3"
-  integrity sha512-adKRl+Y709PMbYblsFDob5byt4MYZjr/1/y1QOqycJOUGFjL8DK/iqylOS4txWPkj5POyIPYRXCFEoqOM4sK9Q==
+"@cmds/overflow-menu@^10.1.0":
+  version "10.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-10.1.0.tgz#33d1a0276af4d88b5d82d45f44c02a7946fbfdb7"
+  integrity sha512-v/OmGFAkCe8OJfmZI1snL3v0l5I9AXnn1SgzDOq/U19QUlE5VLvDKVpPBy3aIes5wGkU/x6CBuLbF8GpQqOmzw==
   dependencies:
     "@cm-utils/dom-click-outside" "^2.2.0"
     "@cm-utils/react-click-outside" "^3.0.2"
@@ -1798,12 +1798,12 @@
     "@cmds/css-internal" "6.3.2"
     react-router-dom "5.2.0"
 
-"@cmds/table@^20.1.1":
-  version "20.1.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/table/-/table-20.1.1.tgz#815a0e2a4b2bd3885667456b292dad370f878151"
-  integrity sha512-rvGla+uu4Ap2Czi9jSct3KzpMQvkvuMPMfluA983hC40AOjjpsWH53yrfIGTsoSDIfBHLtvg/51RhrSfaGf9iA==
+"@cmds/table@^21.0.0":
+  version "21.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/table/-/table-21.0.0.tgz#9e26314eb36a8cf9cbf5b2118569411d25b1ae1e"
+  integrity sha512-dh+VJRatA1sPHucYL0xoS5IqA21WsW+jbDCK5I86+oCiMY1Pkcp/54Zfmh+3cYHzbDxDR2745aJToz3tmgu9yg==
   dependencies:
-    "@cmds/css-internal" "^7.0.0"
+    "@cmds/css-internal" "^8.2.0"
     es7-object-polyfill "^1.0.1"
 
 "@cmds/tabs@^10.0.0":
