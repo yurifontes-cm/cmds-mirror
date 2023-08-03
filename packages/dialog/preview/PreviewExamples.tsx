@@ -122,6 +122,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -135,6 +150,7 @@ const controlSetup = {
         isFormSubmit: false,
         isContentScrollable: true,
         isScrollable: false,
+        theme: 'theme-none',
     },
 };
 
@@ -310,6 +326,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             {isDialogActive && (
                 <div className={classNames({
                     'c-custom-overlay': exampleState.hasCustomOverlayColor,
+                    [`c-preview-dialog-${exampleState.theme}-theme`]: exampleState.theme,
                 })}>
                     <DialogForm onClose={() => setDialogActive(false)} isForm={exampleState.isFormSubmit}>
                         <Dialog

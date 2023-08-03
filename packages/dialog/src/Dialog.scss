@@ -1,11 +1,19 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+/**
+ * 1. Local override for inner ring colour on dismiss button (and any other buttons used).
+ *    This ensures that the colour matches the background of the dialog, and appears transparent.
+ */
+
 :root {
     --cmds-interface-dialog-overlay-background-color: $cmds-dialog-overlay-background-color;
+    --cmds-interface-dialog-background-color: $cmds-dialog-inner-wrapper-background-color;
 }
 
 .cmds-dialog {
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-dialog-background-color); // [1]
+
     background-color: var(--cmds-interface-dialog-overlay-background-color);
     bottom: 0;
     box-sizing: border-box;
@@ -30,7 +38,7 @@
 .cmds-dialog__inner-wrapper {
     align-items: stretch;
     animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
-    background-color: $cmds-dialog-inner-wrapper-background-color;
+    background-color: var(--cmds-interface-dialog-background-color);
     border-radius: rem($cmds-dialog-inner-wrapper-border-radius);
     box-shadow: $cmds-g-elevation-2;
     display: flex;
@@ -52,7 +60,7 @@
 }
 
 .cmds-dialog__content {
-    color: $cmds-dialog-content-text-color;
+    color: var(--cmds-g-color-text-primary, $cmds-dialog-content-text-color);
 }
 
 .cmds-dialog__footer {
@@ -87,16 +95,16 @@
     font-size: initial; // [1]
 }
 
-.cmds-dialog__footer .cmds-button--link,
-.cmds-dialog__footer .cmds-button--link-secondary {
-    color: $cmds-g-color-grey-700;
-    text-decoration: underline;
+// .cmds-dialog__footer .cmds-button--link,
+// .cmds-dialog__footer .cmds-button--link-secondary {
+//     color: $cmds-g-color-grey-700;
+//     text-decoration: underline;
 
-    &:hover,
-    &:focus {
-        text-decoration: none;
-    }
-}
+//     &:hover,
+//     &:focus {
+//         text-decoration: none;
+//     }
+// }
 
 /**
  * Appearance: Takeover
@@ -137,7 +145,7 @@
 
     .cmds-dialog__header + .cmds-dialog__content,
     .cmds-dialog__content + .cmds-dialog__footer {
-        border-top: 1px solid $cmds-dialog-border-color;
+        border-top: 1px solid var(--cmds-interface-dialog-border-color, $cmds-dialog-border-color);
     }
 
     .cmds-dialog__content {
@@ -225,24 +233,24 @@ $cmds-dialog-header-action-offset: 18;
     z-index: $cmds-dialog-close-button-zindex-layer;
 }
 
-.cmds-dialog-header__actions button {
-    border: none;
-    border-radius: rem($cmds-g-border-radius-small);
-    color: $cmds-g-color-text-primary;
-    padding: rem($cmds-g-space-tiny);
-    transition: background $cmds-g-transition-instant linear;
-}
+// .cmds-dialog-header__actions button {
+//     border: none;
+//     border-radius: rem($cmds-g-border-radius-small);
+//     color: $cmds-g-color-text-primary;
+//     padding: rem($cmds-g-space-tiny);
+//     transition: background $cmds-g-transition-instant linear;
+// }
 
-.cmds-dialog-header__actions button:hover {
-    background: $cmds-g-color-bg-light;
-    outline: 0;
-}
+// .cmds-dialog-header__actions button:hover {
+//     background: $cmds-g-color-bg-light;
+//     outline: 0;
+// }
 
-.cmds-dialog-header__actions button:focus {
-    background: $cmds-g-color-grey-200;
-    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
-    outline: 0;
-}
+// .cmds-dialog-header__actions button:focus {
+//     background: $cmds-g-color-grey-200;
+//     box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+//     outline: 0;
+// }
 
 .cmds-dialog__close-icon {
     display: block;
