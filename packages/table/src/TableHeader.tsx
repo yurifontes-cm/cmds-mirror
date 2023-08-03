@@ -69,7 +69,7 @@ const TableHeader = ({
         >
             {onSelectAllChange && (
                 <Th
-                    width="36px"
+                    width="2.25rem"
                     verticalAlign="middle"
                     cellSpacing="none"
                 >

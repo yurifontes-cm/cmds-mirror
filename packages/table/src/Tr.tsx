@@ -43,9 +43,9 @@ interface TrProps {
      */
     isHighlighted?: boolean;
     /**
-     * Signals if the component favorite state (star) is on.
+     * Signals if the component favourite state (star) is on.
      */
-    isFavorited?: boolean;
+    isFavourited?: boolean;
     /**
      * Signals if the component is selected. Controls the checkbox.
      *
@@ -66,9 +66,9 @@ interface TrProps {
      */
     customRowActionSlot?: React.ReactNode;
     /**
-     * Function to pass to the component if it can be favorited/starred.
+     * Function to pass to the component if it can be favourited/starred.
      */
-    onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
+    onFavourite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     /**
      * Function to pass to the component if it is a selectable row.
      */
@@ -85,14 +85,14 @@ const Tr = ({
     href,
     isActionsHidden,
     isDisabled,
-    isFavorited,
+    isFavourited,
     isHighlighted,
     isSelected,
     id,
     isActive,
     label,
     customRowActionSlot,
-    onFavorite,
+    onFavourite,
     onSelect,
     ...props
 }: TrProps) => {
@@ -109,7 +109,7 @@ const Tr = ({
                 'is-selectable--visible': !isDisabled,
                 'is-selectable--hidden': isDisabled,
                 'is-selected': isSelected,
-                'is-favorite': onFavorite,
+                'is-favourite': onFavourite,
             })}>
             {onSelect && (
                 <td className="cmds-td cmds-td--vertical-align-middle">
@@ -132,7 +132,7 @@ const Tr = ({
 
                 const cellContent = tableCell.props.children;
                 const hasRowHref = href && index === 0;
-                const isRowFavorite = onFavorite && index === 0;
+                const isRowFavourite = onFavourite && index === 0;
 
                 const classList = classNames({
                     'cmds-td': true,
@@ -142,26 +142,30 @@ const Tr = ({
                     [`${className}`]: className,
                 });
 
-                if (isRowFavorite) {
+                const favouriteIconColor = `var(--cmds-interface-tr-favourite-checked-color)`;
+
+                if (isRowFavourite) {
                     return (
                         <td className={classList} key={`tableCell-id-${index}`}>
                             <div className="cmds-g-layout-vertical-center">
-                                <div className="cmds-tr__favorite-wrapper">
+                                <div className="cmds-tr__favourite-wrapper">
                                     <input
                                         id={`tr-favorite-${id}`}
-                                        className="cmds-tr__favorite-input"
+                                        className="cmds-tr__favourite-input"
                                         type="checkbox"
-                                        checked={isFavorited}
-                                        onChange={onFavorite}
+                                        checked={isFavourited}
+                                        onChange={onFavourite}
                                     />
-                                    <div className="cmds-tr__favorite-styled">
-                                        {isFavorited ? <StarFilledIcon color="#509cf6" /> :<StarIcon size="16" />}
+                                    <div className="cmds-tr__favourite-styled">
+                                        {isFavourited ? <StarFilledIcon color={favouriteIconColor} /> : <StarIcon isActive={false} size="16" />}
                                     </div>
-                                    <label className="cmds-g-visuallyhidden" htmlFor={`tr-favorite-${id}`}>
+                                    <label className="cmds-g-visuallyhidden" htmlFor={`tr-favourite-${id}`}>
                                         Favorite {label}
                                     </label>
                                 </div>
-                                {hasRowHref && !isDisabled ? <a href={href}>{cellContent}</a> : cellContent}
+                                <div>
+                                    {hasRowHref && !isDisabled ? <a href={href}>{cellContent}</a> : cellContent}
+                                </div>
                             </div>
                         </td>
                     );
@@ -191,7 +195,7 @@ const Tr = ({
                     {!isActionsHidden && !isDisabled ? (
                         <div className="cmds-td__overflow-actions-menu">
                             <div className="cmds-td__overflow-actions-menu-inner">
-                                <OverflowMenu id={`tr-${id}`} position="bottom-left">
+                                <OverflowMenu id={`tr-${id}`} position="right">
                                     {actions.map((actionItem, index) => (
                                         <OverflowMenuItem
                                             key={`${id}-menu-item-${index}`}

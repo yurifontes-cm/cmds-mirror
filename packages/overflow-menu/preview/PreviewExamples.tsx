@@ -138,16 +138,18 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (
        <div
-           className={classNames({
-            [`viewport-vertical`]: exampleState[`viewport-vertical`],
-            [`viewport-horizontal`]: exampleState[`viewport-horizontal`],
-        })}>
-        <div style={{backgroundColor: 'pink'}}>
-            {exampleState.hasContainingElementWidth
-                ? <div style={{width: '25px'}}>
-                    {showMenu}
-                </div> : showMenu}
-        </div>
+            className={classNames({
+                [`viewport-vertical`]: exampleState[`viewport-vertical`],
+                [`viewport-horizontal`]: exampleState[`viewport-horizontal`],
+                [`c-preview-overflow-menu-${exampleState.theme}-theme`]: exampleState.theme,
+            })}
+        >
+            <div style={exampleState.theme !== 'dark' ? {backgroundColor: 'pink'} : {}}>
+                {exampleState.hasContainingElementWidth
+                    ? <div style={{width: '25px'}}>
+                        {showMenu}
+                    </div> : showMenu}
+            </div>
         </div>
     )
 }
@@ -251,6 +253,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {
@@ -264,6 +281,7 @@ const controlSetup = {
         offsetVertical: 0,
         'viewport-vertical': false,
         'viewport-horizontal': false,
+        theme: 'theme-none',
     },
 }
 

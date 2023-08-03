@@ -11,7 +11,7 @@ const categories = {
 
 const variables = [
     {
-        'id': '$cmds-tr-favorite-icon-dimensions',
+        'id': '$cmds-tr-favourite-icon-dimensions',
         'value': '20',
         category: categories.size,
         displayProperty: 'padding',
@@ -55,12 +55,6 @@ const variables = [
     {
         'id': '$cmds-table-tr-hover-anchor-color',
         'value': '$cmds-g-color-blue-600',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        'id': '$cmds-table-tr-hover-overflow-menu-border-color',
-        'value': '$cmds-g-color-grey-300',
         category: categories.color,
         displayProperty: 'background',
     },
@@ -117,18 +111,6 @@ const variables = [
         'value': '13',
         category: categories.spacing,
         displayProperty: 'padding',
-    },
-    {
-        'id': '$cmds-table-tr-favourite-hover-background-color',
-        'value': 'rgba($cmds-g-color-grey-200, 0.6)',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        'id': '$cmds-table-tr-favourite-focus-background-color',
-        'value': 'rgba($cmds-g-color-blue-500, 0.16)',
-        category: categories.color,
-        displayProperty: 'background',
     },
     {
         'id': '$cmds-table-tr-favourite-border-radius',

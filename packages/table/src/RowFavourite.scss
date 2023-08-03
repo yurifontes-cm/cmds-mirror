@@ -1,8 +1,14 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-tr-favourite-color: $cmds-table-tr-favourite-color;
+    --cmds-interface-tr-favourite-hover-color: $cmds-g-color-grey-900;
+    --cmds-interface-tr-favourite-checked-color: $cmds-g-form-focus-border-color;
+}
+
 /**
- * Rows that can be favorited.
+ * Rows that can be favourited.
  *
  * 1. Remove left padding in first cell regardless of table row selectability or not; the first cell should be
  *    flush with the left edge of the Table.
@@ -12,48 +18,50 @@
  * 5. Removes vertical whitespace around the icon in an icon button.
  */
 
-.cmds-tr.is-favorite .cmds-td:first-child {
+.cmds-tr.is-favourite .cmds-td:first-child {
     padding-left: 0; // [1]
 }
 
-.cmds-tr__favorite-wrapper {
-    height: rem($cmds-tr-favorite-icon-dimensions); // [3]
+.cmds-tr__favourite-wrapper {
+    height: rem($cmds-tr-favourite-icon-dimensions); // [3]
     margin-right: rem(16);
     position: relative;
-    width: rem($cmds-tr-favorite-icon-dimensions); // [3]
+    width: rem($cmds-tr-favourite-icon-dimensions); // [3]
 }
 
-.cmds-tr__favorite-input {
+.cmds-tr__favourite-input {
     cursor: pointer;
-    height: rem($cmds-tr-favorite-icon-dimensions); // [2]
+    height: rem($cmds-tr-favourite-icon-dimensions); // [2]
     opacity: 0;
     position: relative;
-    width: rem($cmds-tr-favorite-icon-dimensions); // [2]
+    width: rem($cmds-tr-favourite-icon-dimensions); // [2]
     z-index: $cmds-table-tr-favourite-input-zindex-layer; // [2]
 }
 
-.cmds-tr__favorite-input:hover + .cmds-tr__favorite-styled {
-    color: $cmds-g-color-grey-900;
+.cmds-tr__favourite-input:hover + .cmds-tr__favourite-styled {
+    color: var(--cmds-interface-tr-favourite-hover-color);
 }
 
-.cmds-tr__favorite-input:focus + .cmds-tr__favorite-styled {
-    box-shadow: inset 0 0 0 0 transparent, 0 0 0 2px #fff, 0 0 0 4px #63b1f9;
+.cmds-tr__favourite-input:focus + .cmds-tr__favourite-styled {
+    box-shadow: inset 0 0 0 0 transparent,
+        0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-color-focus, $cmds-g-color-focus);
 }
 
-.cmds-tr__favorite-styled {
+.cmds-tr__favourite-styled {
     align-items: center;
     border-radius: rem($cmds-table-tr-favourite-border-radius);
-    color: $cmds-table-tr-favourite-color;
+    color: var(--cmds-interface-tr-favourite-color);
     display: flex;
-    height: rem($cmds-tr-favorite-icon-dimensions);
+    height: rem($cmds-tr-favourite-icon-dimensions);
     justify-content: center;
     position: absolute;
     top: 0; // [4]
-    transition: background-color 0.1s cubic-bezier(0.42, 0, 1, 1), color 0.1s cubic-bezier(0.42, 0, 1, 1),
-        box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
-    width: rem($cmds-tr-favorite-icon-dimensions);
+    transition: background-color 0.1s $cmds-g-transition-ease-in, color 0.1s $cmds-g-transition-ease-in,
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+    width: rem($cmds-tr-favourite-icon-dimensions);
 }
 
-.cmds-tr__favorite-styled .cmds-icon {
+.cmds-tr__favourite-styled .cmds-icon {
     display: block; // [5]
 }

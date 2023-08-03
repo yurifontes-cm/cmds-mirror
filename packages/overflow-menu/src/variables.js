@@ -29,33 +29,9 @@ const variables = [
         displayProperty: 'background',
     },
     {
-        id: '$cmds-overflow-menu-trigger-color',
-        value: '$cmds-g-color-text-primary',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-overflow-menu-trigger-hover-focus-border-color',
-        value: '$cmds-g-color-grey-300',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
         id: '$cmds-overflow-menu-inner-zindex-layer',
         value: '$cmds-g-layer-context-menu',
         category: categories.layer,
-    },
-    {
-        id: '$cmds-overflow-menu-box-background-color',
-        value: '$cmds-g-color-white',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-overflow-menu-box-border-color',
-        value: '$cmds-g-color-border-primary',
-        category: categories.color,
-        displayProperty: 'background',
     },
     {
         id: '$cmds-overflow-menu-box-border-radius',
@@ -68,12 +44,6 @@ const variables = [
         value: '0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2)',
         category: categories.shadow,
         displayProperty: 'box-shadow',
-    },
-    {
-        id: '$cmds-overflow-menu-box-text-color',
-        value: '$cmds-g-color-grey-900',
-        category: categories.color,
-        displayProperty: 'background',
     },
     {
         id: '$cmds-overflow-menu-box-font-size',

@@ -1,6 +1,10 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-overflow-menu-active-background-color: $cmds-overflow-menu-active-background-color;
+}
+
 .cmds-overflow-menu {
     display: inline-block;
     position: relative;
@@ -9,25 +13,26 @@
 .cmds-overflow-menu__trigger {
     border: 1px solid transparent;
     border-radius: rem($cmds-overflow-menu-border-radius);
-    color: $cmds-overflow-menu-trigger-color;
+    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     padding: $cmds-overflow-menu-icon-padding;
 
     &.is-active,
     &.is-active:hover,
     &.is-active:focus {
-        background-color: $cmds-overflow-menu-active-background-color;
+        background-color: var(--cmds-interface-overflow-menu-active-background-color);
         border-color: transparent;
     }
 }
 
 .cmds-overflow-menu__trigger:hover,
 .cmds-overflow-menu__trigger:focus {
-    border-color: $cmds-overflow-menu-trigger-hover-focus-border-color;
+    border-color: var(--cmds-g-color-border-primary, $cmds-g-color-border-primary);
     outline: 0;
 }
 
 .cmds-overflow-menu__trigger:focus {
-    box-shadow: inset 0 0 0 0 rgb(0 0 0 / 0%), 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+    box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
     transition: background-color 0.1s $cmds-g-transition-ease-in,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 }

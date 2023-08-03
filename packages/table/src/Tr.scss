@@ -1,6 +1,11 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-tr-selected-background-color: $cmds-table-data-selected-td-background-color;
+    --cmds-interface-tr-highlighted-background-color: $cmds-table-data-td-highlighted-background-color;
+}
+
 .cmds-tr:not(.is-selected) > .cmds-td:not(.cmds-td--has-custom-action-slot) a:not(.cmds-overflow-menu__item-inner) {
     color: inherit;
     text-decoration: none;
@@ -21,16 +26,6 @@
 
 .cmds-tr .cmds-td__overflow-actions-menu-inner {
     width: rem($cmds-g-space-medium);
-}
-
-.cmds-tr:hover .cmds-overflow-menu__trigger {
-    border-color: $cmds-table-tr-hover-overflow-menu-border-color;
-}
-
-.cmds-tr:hover .cmds-overflow-menu__trigger.is-active,
-.cmds-tr .cmds-overflow-menu__trigger.is-active,
-.cmds-tr .cmds-overflow-menu__trigger.is-active:hover {
-    border-color: transparent;
 }
 
 .cmds-tr .cmds-td.cmds-td--actions {
@@ -83,11 +78,21 @@
 /**
  *  Selected table row
  *  1. Necessary sledgehammer to not break the other animated style.
+ *  2. Reset position of actions `td` to counter bottom border being obscured.
+ *  3. Explicitly hide contents of custom action slot.
  */
 
 .cmds-tr.is-selected .cmds-td {
-    background-color: $cmds-table-data-selected-td-background-color;
+    background-color: var(--cmds-interface-tr-selected-background-color);
     transition: background-color 0ms linear; // [1]
+}
+
+.cmds-tr.is-selected .cmds-td.cmds-td--actions {
+    position: initial; // [2]
+}
+
+.cmds-tr.is-selected .cmds-td__custom-action-slot {
+    display: none; // [3]
 }
 
 /**
@@ -96,7 +101,7 @@
 
 .cmds-tr .cmds-td {
     background-color: transparent;
-    transition: background-color 1000ms linear;
+    transition: background-color $cmds-g-transition-slow linear;
 }
 
 .cmds-tr.is-active .cmds-td {
@@ -109,7 +114,7 @@
  */
 
 .cmds-tr.is-highlighted .cmds-td {
-    background-color: $cmds-table-data-td-highlighted-background-color;
+    background-color: var(--cmds-interface-tr-highlighted-background-color);
 }
 
 /**

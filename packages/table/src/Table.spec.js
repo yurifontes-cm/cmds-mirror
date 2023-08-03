@@ -577,7 +577,7 @@ describe('Table', () => {
         expect(container.querySelector('.cmds-tr.is-selectable.is-selectable--hidden')).toBeFalsy();
     });
 
-    it('should show favorite star and it should trigger onFavorite func', () => {
+    it('should show favourite star and it should trigger onFavourite func', () => {
         const testFn = jest.fn();
         const {container} = render(
             <Table id="selectable" appearance="data-table">
@@ -589,7 +589,7 @@ describe('Table', () => {
                     </tr>
                 </thead>
                 <tbody>
-                    <Tr onFavorite={testFn} id="1">
+                    <Tr onFavourite={testFn} id="1">
                         <Td verticalAlign="middle">Down to the Sea</Td>
                         <Td verticalAlign="middle" textAlign="right">
                             3 minutes ago
@@ -599,10 +599,10 @@ describe('Table', () => {
             </Table>
         );
 
-        expect(container.querySelector('.cmds-tr__favorite-input')).toBeTruthy();
-        expect(container.querySelector('.cmds-tr__favorite-styled')).toBeTruthy();
+        expect(container.querySelector('.cmds-tr__favourite-input')).toBeTruthy();
+        expect(container.querySelector('.cmds-tr__favourite-styled')).toBeTruthy();
 
-        fireEvent.click(container.querySelector('.cmds-tr__favorite-input'));
+        fireEvent.click(container.querySelector('.cmds-tr__favourite-input'));
 
         expect(testFn).toHaveBeenCalled();
     });

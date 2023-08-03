@@ -42,6 +42,14 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
+"@cmds/css-internal@^8.2.0":
+  version "8.2.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-8.2.0.tgz#736d1bcdc24ccf0d26a3bcc069e7d7a377263f3f"
+  integrity sha512-5BkTfRxx4vgsWLkDTxoutrXnvdBRtk9pLnaU3VgnpjZodJpYfTjKl68qMStWXHxQbugbNEZ6vPUhtDWTrts0Lg==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    esm "^3.2.25"
+
 "@cmds/divider@^3.2.0":
   version "3.4.5"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/divider/-/divider-3.4.5.tgz#e7ffb301e4d8ba704bf4e3bd5dc293023488175f"

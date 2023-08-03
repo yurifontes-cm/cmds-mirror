@@ -1,3 +1,12 @@
+#### 21.0.0 (2 Aug 2023)
+* Add: CSS custom properties for global theming/customisation.
+* Change: Replace local custom properties with global custom properties for checkbox control styling.
+* Change: Explicitly hide the custom actions when the row is in a selected state.
+* Fix: Bug in border of actions menu cell that caused the bottom border to be hidden when a row is selected.
+* Change: Rename classes to use UK/Australian spelling for “favourite”. There are no changes to `id`s.
+* Change: Rename `onFavorite` property to `onFavourite`.
+* Change: Rename `isFavorited` property to `isFavourited`.
+
 #### 20.1.1 (26 Jul 2023)
 * Fix: Pass `isLinkNewWindow` to overflow menu in `Tr`.
 

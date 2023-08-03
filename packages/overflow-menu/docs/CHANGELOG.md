@@ -1,3 +1,7 @@
+#### 10.1.0 (2 Aug 2023)
+* Change: Replace local custom properties with global custom properties for border and text colour.
+* Change: Clean up variables file.
+
 #### 10.0.0 (1 Jun 2023)
 * Remove: horizontal and vertical offset.
 * Add: viewport detection to left and right.
