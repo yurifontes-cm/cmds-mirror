@@ -4,11 +4,12 @@
 /**
  * Checkboxes in selectable table rows.
  *
- * 1. Adjust left padding on second cell with content.
+ * 1. Deliberate transparency to account for theming and row highlighting.
  * 2. Add height for consistency in Edge and IE11.
  *    This value is specifically the height of the row.
  *    In all browsers, a fixed height acts a min-height in tds, we give a basic padding for the data table
  *    We are making the assumption that all rows of a table will have similar repeated content rules.
+ * 3. Adjust left padding on second cell with content.
  */
 
 /**
@@ -16,29 +17,54 @@
  */
 
 .cmds-tr.is-selectable .cmds-td__checkbox {
-    --solar-interface-checkbox-box-border-color: $cmds-g-color-grey-medium;
-    --solar-interface-checkbox-hover-box-border-color: var(--solar-interface-checkbox-box-border-color);
-    --solar-interface-checkbox-focus-box-border-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-box-background: transparent; // [1]
+
+    --solar-interface-checkbox-box-border-color: var(
+        --cmds-g-form-control-border-color,
+        $cmds-g-form-control-border-color
+    );
+    --solar-interface-checkbox-hover-box-border-color: var(
+        --cmds-g-form-control-hover-border-color,
+        $cmds-g-form-control-hover-border-color
+    );
+    --solar-interface-checkbox-hover-box-inner-ring-size: 4px;
+    --solar-interface-checkbox-hover-box-inner-ring-color: var(
+        --cmds-g-form-control-hover-shadow-color,
+        $cmds-g-form-control-hover-shadow-color
+    );
+
+    --solar-interface-checkbox-checked-focus-box-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
+    );
+
+    --solar-interface-checkbox-checked-focus-box-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
+    --solar-interface-checkbox-focus-box-border-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
+
+    --solar-interface-checkbox-checked-box-background: var(
+        --cmds-g-form-control-checked-color,
+        $cmds-g-form-control-checked-color
+    );
+    --solar-interface-checkbox-checked-box-border-color: var(
+        --cmds-g-form-control-checked-color,
+        $cmds-g-form-control-checked-color
+    );
+    --solar-interface-checkbox-checked-hover-box-border-color: var(
+        --cmds-g-form-control-checked-color,
+        $cmds-g-form-control-checked-color
+    );
+
     --solar-interface-checkbox-box-border-weight: 2px;
     --solar-interface-checkbox-hover-box-border-weight: var(--solar-interface-checkbox-box-border-weight);
     --solar-interface-checkbox-box-top: 0;
-    --solar-interface-checkbox-box-height: 20px;
-    --solar-interface-checkbox-box-width: 20px;
-    --solar-interface-checkbox-tick-top: 4px;
-    --solar-interface-checkbox-tick-short-tail-length: 6px;
-    --solar-interface-checkbox-tick-long-tail-length: 11px;
-    --solar-interface-checkbox-hover-box-inner-ring-size: 4px;
-    --solar-interface-checkbox-hover-box-inner-ring-color: rgba(240, 240, 240, 0.5);
-    --solar-interface-checkbox-focus-box-inner-ring-size: 4px;
-    --solar-interface-checkbox-focus-box-inner-ring-color: rgba(240, 240, 240, 0.5);
-    --solar-interface-checkbox-checked-hover-box-border-color: $cmds-g-color-blue-400;
-    --solar-interface-checkbox-checked-box-border-color: $cmds-g-color-blue-400;
-    --solar-interface-checkbox-checked-box-background: $cmds-g-color-blue-400;
-    --solar-interface-checkbox-checked-focus-box-outer-ring-color: $cmds-g-color-blue-400;
-}
+    --solar-interface-checkbox-box-height: rem(20);
+    --solar-interface-checkbox-box-width: rem(20);
 
-.cmds-tr.is-selectable .cmds-td:first-child {
-    position: relative;
+    --solar-interface-checkbox-tick-color: var(--cmds-g-form-control-tick-color, $cmds-g-form-control-tick-color);
+    --solar-interface-checkbox-tick-top: rem(4);
+    --solar-interface-checkbox-tick-short-tail-length: rem(6);
+    --solar-interface-checkbox-tick-long-tail-length: rem(11);
+    --solar-interface-checkbox-tick-weight: rem(2);
 }
 
 .cmds-tr.is-selectable .cmds-td {
@@ -48,7 +74,7 @@
 }
 
 .cmds-tr.is-selectable .cmds-td:nth-child(2) {
-    padding-left: 0; // [1]
+    padding-left: 0; // [3]
 }
 
 .cmds-tr.is-selectable .cmds-td__checkbox-wrapper {

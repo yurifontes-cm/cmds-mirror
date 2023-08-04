@@ -354,7 +354,7 @@ const OverflowMenu= ({
                             Additional actions {menuTitle && `for ${menuTitle}`}
                         </span>
                         <span className="cmds-button__text-wrapper">
-                            <OverflowIcon isExactSize={true} size="16" />
+                            <OverflowIcon color={'var(--cmds-g-color-text-primary, $cmds-g-color-text-primary)'} isExactSize={true} size="16" />
                         </span>
                     </span>
                 </button>

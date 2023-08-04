@@ -57,11 +57,11 @@
 }
 
 .c-table-preview .c-table-preview__custom-action-slot {
-    background: #fff;
-    border: 1px solid #d2d7df;
+    background: var(--cmds-g-color-background-primary, #fff);
+    border: 1px solid var(--cmds-g-color-border-primary-light, #d2d7df);
     height: 32px;
     border-radius: 3px;
-    color: inherit;
+    color: var(--cmds-g-color-text-primary, inherit);
     padding: 4px 8px;
     text-decoration: none;
 }
@@ -86,4 +86,36 @@
     .c-table-preview-fun-cell {
         display: table-cell;
     }
+}
+
+.c-table-preview-dark-theme {
+    background-color: #222;
+    padding: 1rem;
+    --cmds-g-color-background-primary: #222;
+    --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-border-primary-light: orange;
+
+    --cmds-g-color-border-primary: rgba(139, 208, 107, 0.7);
+    --cmds-g-color-focus: lime;
+    --cmds-interface-divider-color: var(--cmds-g-color-border-primary);
+
+    --cmds-interface-overflow-menu-active-background-color: rgba(139, 208, 107, 0.7);
+    --cmds-interface-tr-selected-background-color: rgba(60, 60, 60, 0.8);
+    --cmds-interface-tr-highlighted-background-color: #555;
+    --cmds-interface-tr-favourite-color: hotpink;
+    --cmds-interface-tr-favourite-checked-color: orange;
+    --cmds-interface-tr-favourite-hover-color: orange;
+
+    --cmds-interface-overflow-menu-item-hover: #444;
+    --cmds-interface-overflow-menu-item-destructive-hover: #444;
+    --cmds-interface-overflow-menu-item-destructive-focus: #444;
+    --cmds-g-form-focus-inner-ring-color: #222;
+    --cmds-g-form-focus-outer-ring-color: lime;
+
+    --cmds-g-form-control-tick-color: #222;
+    --cmds-g-form-control-background-color: #222;
+    --cmds-g-form-control-border-color: hotpink;
+    --cmds-g-form-control-hover-border-color: deeppink;
+    --cmds-g-form-control-hover-shadow-color: pink;
+    --cmds-g-form-control-checked-color: hotpink;
 }

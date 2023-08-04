@@ -178,8 +178,8 @@ const controls = [
                 },
             },
             {
-                name: 'Favorite rows',
-                id: 'isFavoriteEnabled',
+                name: 'Favourite rows',
+                id: 'isFavouriteEnabled',
                 hideOption: (exampleState: any) => {
                     return (
                         exampleState.tableRow === 'html'
@@ -219,6 +219,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {
@@ -226,7 +241,7 @@ const controlSetup = {
     defaultState: {
         contents: 'multi',
         appearance: 'data-table',
-        density: 'comfortable',
+        density: 'x-compact',
         tableRow: 'component',
         cellSpacing: 'cellspacing-default',
         textAlign: 'default',
@@ -237,8 +252,9 @@ const controlSetup = {
         isSelectable: false,
         hasCustomActions: false,
         hasCustomLinkActions: false,
-        isFavoriteEnabled: false,
+        isFavouriteEnabled: false,
         isOverflow: false,
+        theme: 'theme-none',
     }
 }
 
@@ -246,7 +262,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const tableId = `table-preview`;
 
     const [selectedRows, updateSelectedRows] = useState([] as any);
-    const [favoritedRows, updateFavoritedRows] = useState([] as any);
+    const [favouritedRows, updateFavouritedRows] = useState([] as any);
     const isAllSelected = selectedRows.length === selectableTableData.length;
     const isIndeterminateSelected = !isAllSelected && selectedRows.length !== 0;
 
@@ -262,13 +278,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
         }
     };
 
-    const onFavoriteChange = (rowId: string) => {
-        const isFavorited = (favoritedRows as any).includes(rowId);
+    const onFavouriteChange = (rowId: string) => {
+        const isFavourited = (favouritedRows as any).includes(rowId);
 
-        if (isFavorited) {
-            updateFavoritedRows(favoritedRows.filter((id: string) => id !== rowId));
+        if (isFavourited) {
+            updateFavouritedRows(favouritedRows.filter((id: string) => id !== rowId));
         } else {
-            updateFavoritedRows([rowId, ...favoritedRows]);
+            updateFavouritedRows([rowId, ...favouritedRows]);
         }
     }
 
@@ -283,7 +299,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const showSelectAllCheckbox = exampleState.tableRow === 'component' && exampleState.isSelectable;
 
     return (
-        <div className="c-table-preview" style={exampleState.isOverflow ? getStyles['overflow'] : getStyles['default']}>
+        <div
+            className={classNames({
+                'c-table-preview': true,
+                [`c-table-preview-${exampleState.theme}-theme`]: exampleState.theme,
+            })}
+            style={exampleState.isOverflow ? getStyles['overflow'] : getStyles['default']}
+        >
             {exampleState.hasStickyOffset &&
                 <div
                     style={{
@@ -325,7 +347,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
                             verticalAlign="middle"
                             cellSpacing={
-                                exampleState.isSelectable || exampleState.isFavoriteEnabled
+                                exampleState.isSelectable || exampleState.isFavouriteEnabled
                                     ? 'none'
                                     : undefined
                             }
@@ -383,9 +405,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                         ? true
                                         : false
                                 }
-                                onFavorite={exampleState.isFavoriteEnabled ? () => onFavoriteChange(item.id) : undefined}
-                                isFavorited={
-                                    exampleState.isFavoriteEnabled && favoritedRows.includes(item.id)
+                                onFavourite={exampleState.isFavouriteEnabled ? () => onFavouriteChange(item.id) : undefined}
+                                isFavourited={
+                                    exampleState.isFavouriteEnabled && favouritedRows.includes(item.id)
                                         ? true
                                         : false
                                 }
@@ -404,8 +426,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                                 }}>
                                                 <button
                                                     style={{
-                                                        background: '#fff',
-                                                        border: '1px solid #d2d7df',
+                                                        background: 'var(--cmds-g-color-background-primary, #fff)',
+                                                        border: '1px solid var(--cmds-g-color-border-primary-light, #d2d7df)',
                                                         height: '32px',
                                                         borderRadius: '3px',
                                                         padding: '1px 8px',
