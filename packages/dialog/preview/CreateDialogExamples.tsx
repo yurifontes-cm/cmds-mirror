@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import classNames from 'classnames';
 import {CreateDialog} from '../src';
 import {CreateDialogPanel} from '../src/CreateDialog';
 import {Button} from '@cmds/button';
@@ -44,6 +45,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 /**
@@ -58,6 +74,7 @@ const controlSetup = {
         panels: 'three-panels',
         hasTooltip: false,
         hasDisabled: false,
+        theme: 'theme-none',
     },
 }
 
@@ -136,7 +153,9 @@ const InteractiveCreateDialogExample = ({controlState: exampleState}) => {
 
 
     return (
-        <div>
+        <div className={classNames({
+            [`c-preview-dialog-${exampleState.theme}-theme`]: exampleState.theme,
+        })}>
             <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
                 Open dialog example
             </Button>
