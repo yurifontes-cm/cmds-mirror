@@ -1,3 +1,7 @@
+#### 17.3.0 (8 Aug 2023)
+* Add: `.cmds-g-link-button` global class for button element with link styling.
+* Add: Global CSS custom properties to `.cmds-typography-` prefixed class names to allow theming.
+
 #### 17.2.0 (29 Jun 2023)
 * Change: Assign `--cmds-g-label-color` to `.cmds-label` class.
 

@@ -8,7 +8,7 @@ $font-family-graphik: Graphik, 'Helvetica Neue', Helvetica, Arial, sans-serif;
    ========================================================================= */
 
 html {
-    color: $cmds-g-color-text-primary;
+    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     font-family: $cmds-g-font-family;
     font-size: rem($cmds-g-font-size--base);
     font-weight: $cmds-g-font-weight-normal;
@@ -142,29 +142,13 @@ html {
 /* Legacy: Headings
    ========================================================================= */
 
-/**
- * Here we scope our Base Heading styles to classes instead of the `<hx>`
- * element selector so our styles are not tied to the semantics of the heading
- * element, i.e. if you want a `<h4>` to look like a `<h2>` you can easily do
- * this.
- */
-
-/**
- * Neutralise all the heading elements in favour of applying styles via the
- * `.cmds-heading-` class and its variants. We make all the heading elements use the
- * default typography styles and we may as well apply the default text colour.
- *
- * N.B. Resetting `margin` and `padding` are taken care of in
- * "Normalise/Reset".
- */
-
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-    color: $cmds-g-color-text;
+    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     font-size: rem($cmds-g-font-size);
     font-weight: $cmds-g-font-weight-normal;
     line-height: $cmds-g-line-height;
@@ -193,6 +177,6 @@ h6 {
  */
 
 .cmds-heading-supplementary:not(div):not(span) {
-    color: $cmds-g-color-grey-700;
+    color: var(--cmds-g-color-text-supplementary, $cmds-g-color-text-supplementary);
     font-size: rem($cmds-g-font-size-small);
 }
