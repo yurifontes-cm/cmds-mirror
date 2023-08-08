@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-button-font-size: medium;
+    --cmds-interface-button-font-size: rem($cmds-g-font-size);
     --cmds-interface-button-font-weight: $cmds-g-font-weight-bold;
     --cmds-interface-button-icon-size: auto;
     --cmds-interface-button-icon-spacing: rem(12);
