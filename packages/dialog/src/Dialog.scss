@@ -37,7 +37,7 @@
 
 .cmds-dialog__inner-wrapper {
     align-items: stretch;
-    animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+    animation: dialog-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     background-color: var(--cmds-interface-dialog-background-color);
     border-radius: rem($cmds-dialog-inner-wrapper-border-radius);
     box-shadow: $cmds-g-elevation-2;
@@ -69,22 +69,6 @@
 }
 
 /**
- * Dialog close button infotip.
- */
-
-.cmds-dialog__close-popover {
-    display: none;
-    position: absolute;
-    right: 20px;
-    top: 58px;
-}
-
-.cmds-dialog__close-button:hover + .cmds-dialog__close-popover,
-.cmds-dialog__close-button:focus-within + .cmds-dialog__close-popover {
-    display: block;
-}
-
-/**
  * CMDS Button override.
  *
  * 1. Fix for potential undesired font size inheritance, which can occur if the dialog is inside a table
@@ -95,17 +79,6 @@
     font-size: initial; // [1]
 }
 
-// .cmds-dialog__footer .cmds-button--link,
-// .cmds-dialog__footer .cmds-button--link-secondary {
-//     color: $cmds-g-color-grey-700;
-//     text-decoration: underline;
-
-//     &:hover,
-//     &:focus {
-//         text-decoration: none;
-//     }
-// }
-
 /**
  * Appearance: Takeover
  */
@@ -115,13 +88,13 @@
 }
 
 .cmds-dialog.cmds-dialog--appearance-takeover .cmds-dialog__inner-wrapper {
-    animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+    animation: dialog-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     border: 0;
     box-shadow: none;
 }
 
 /**
- * Modal with dividers.
+ * Dialog with dividers.
  *
  * 1. Max height calculated based on viewport height minus spacing around dialog.
  *    If the content exceeds this, it will scroll automatically.
@@ -164,7 +137,7 @@
 }
 
 /**
- * Modal with height full screen.
+ * Dialog with height full screen.
  *
  * 1. Height calculated based on viewport height minus spacing around dialog.
  *    This height will remain the same (based on vh) even if content does not fill the space.
@@ -252,15 +225,11 @@ $cmds-dialog-header-action-offset: 18;
 //     outline: 0;
 // }
 
-.cmds-dialog__close-icon {
-    display: block;
-}
-
 /**
- * Modal keyframe animations.
+ * Dialog keyframe animations.
  */
 
-@keyframes modal-fadeIn {
+@keyframes dialog-fadeIn {
     0% {
         opacity: 0;
     }
