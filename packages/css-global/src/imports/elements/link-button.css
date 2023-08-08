@@ -1,0 +1,32 @@
+/**
+ * CSS Link Button (button that looks like a link)
+ */
+
+.cmds-g-link-button {
+    border: none;
+    box-sizing: border-box;
+    color: var(--cmds-g-color-link, #428cf4);
+    display: inline-block;
+    font: inherit;
+    line-height: 1;
+    padding: 0;
+    text-decoration: underline;
+    transition: box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+    white-space: nowrap;
+}
+
+.cmds-g-link-button:hover,
+.cmds-g-link-button:active {
+    color: var(--cmds-g-button-link-hover-text-color, #266ef0);
+}
+
+.cmds-g-link-button:focus {
+    box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, #fff),
+                0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, #63b1f9);
+}
+
+.cmds-g-link-button:disabled,
+.cmds-g-link-button.is-disabled {
+    color: var(--cmds-g-color-link);
+    opacity: 0.5;
+}

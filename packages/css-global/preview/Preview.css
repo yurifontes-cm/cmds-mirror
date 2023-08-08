@@ -24,3 +24,25 @@
 .l-dark a {
     border-radius: 5px;
 }
+
+.c-preview-dark-theme {
+    background: #222;
+    color: #fff;
+    padding: 4rem;
+    --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-text-supplementary: pink;
+
+    --cmds-g-color-link: orange;
+    --cmds-g-button-link-hover-text-color: yellow;
+
+    --cmds-g-form-focus-inner-ring-color: #222;
+    --cmds-g-form-focus-outer-ring-color: lime;
+}
+
+.c-preview-link-button-wrapper {
+    margin-bottom: 2rem;
+}
+
+.c-preview-typography-wrapper > * + * {
+    margin-top: 2rem;
+}
