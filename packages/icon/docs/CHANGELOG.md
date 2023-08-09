@@ -1,6 +1,8 @@
 #### 12.8.0 (9 Aug 2023)
 * Add: `DatabaseIcon`.
 * Add: `TableIcon`.
+* Add: `ThumbsUpIcon`.
+* Add: `ThumbsDownIcon`.
 
 #### 12.7.2 (18 Jun 2023)
 * Change: Icon components from PureComponent to Function Components.
