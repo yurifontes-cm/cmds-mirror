@@ -54,6 +54,10 @@ import IconSet, {
     WarningIcon,
     CMLogoIcon,
     LightbulbIcon,
+    DatabaseIcon,
+    TableIcon,
+    ThumbsUpIcon,
+    ThumbsDownIcon,
 } from '@cmds/icon';
 
 import {Button} from '@cmds/button';
@@ -141,6 +145,22 @@ const controls = [
              {
                  name: 'ExternalLinkIcon',
                  id: 'ExternalLinkIcon',
+             },
+             {
+                name: 'DatabaseIcon',
+                id: 'DatabaseIcon',
+             },
+             {
+                name: 'TableIcon',
+                id: 'TableIcon',
+             },
+             {
+                name: 'ThumbsUpIcon',
+                id: 'ThumbsUpIcon',
+             },
+             {
+                name: 'ThumnsDownIcon',
+                id: 'ThumbsDownIcon',
              },
              {
                  name: 'FilterIcon',
@@ -520,6 +540,10 @@ const IconExamples = () => {
         WarningIcon,
         CMLogoIcon,
         LightbulbIcon,
+        TableIcon,
+        DatabaseIcon,
+        ThumbsUpIcon,
+        ThumbsDownIcon,
     };
 
     const Tag = IconByType[exampleState.icon];

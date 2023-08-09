@@ -53,6 +53,10 @@ import {
     WarningIcon,
     CMLogoIcon,
     LightbulbIcon,
+    TableIcon,
+    DatabaseIcon,
+    ThumbsUpIcon,
+    ThumbsDownIcon,
 } from '@cmds/icon';
 import './IconPreview.css';
 
@@ -292,6 +296,26 @@ const IconPreview = () => {
             <div className="cmds-docs-icon-preview__icon">
                 <WarningIcon size={SIZE} isInlineBlock={true} />
                 <p>Warning</p>
+            </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <ThumbsUpIcon size={SIZE} isInlineBlock={true} />
+                <p>Thumbs Up</p>
+            </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <ThumbsDownIcon size={SIZE} isInlineBlock={true} />
+                <p>Thumbs Down</p>
+            </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <DatabaseIcon size={SIZE} isInlineBlock={true} />
+                <p>Database</p>
+            </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <TableIcon size={SIZE} isInlineBlock={true} />
+                <p>Table</p>
             </div>
         </div>
     );
