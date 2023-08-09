@@ -1,5 +1,6 @@
 #### 1.2.0 (2 Aug 2023)
 * Add: `<SimpleDrinksMenu />` component for a simpler interface to cater to most use cases for `<DrinksMenu />`.
+* Remove: `<Tooltip />` that explains what a close button does.
 
 #### 1.1.0 (31 Jul 2023)
 * Add: `size` now allows the drinks menu to take over a wider amount of screen size.

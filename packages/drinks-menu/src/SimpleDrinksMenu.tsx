@@ -3,7 +3,6 @@ import classNames from 'classnames';
 import {IconButton} from '@cmds/button';
 import {CloseIcon} from '@cmds/icon';
 import {focusTrap} from '@cm-utils/dom-focus';
-import {TooltipPopover} from '@cmds/tooltip';
 import './SimpleDrinksMenu.scss';
 
 export interface SimpleDrinksMenuProps {
@@ -95,15 +94,6 @@ const SimpleDrinksMenu = forwardRef<HTMLDivElement, SimpleDrinksMenuProps>(({isO
                                             iconTitle="Close panel"
                                         ><CloseIcon size="20" />
                                         </IconButton>
-                                    </div>
-                                    <div className="cmds-simple-drinks-menu-panel__control-button-infotip">
-                                        <TooltipPopover
-                                            id={`simple-drinks-menu-panel-icon-close-tip`}
-                                            arrowPosition="top-right"
-                                            type="infotip"
-                                            textAlign="center"
-                                            width="auto"
-                                        >Close</TooltipPopover>
                                     </div>
                                 </div>
                             </div>
