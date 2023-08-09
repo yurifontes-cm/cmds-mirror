@@ -1,11 +1,21 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+/**
+ * 1. Local override for inner ring colour on dismiss button (and any other buttons used).
+ *    This ensures that the colour matches the background of the dialog, and appears transparent.
+ */
+
 :root {
     --cmds-interface-dialog-overlay-background-color: $cmds-dialog-overlay-background-color;
+    --cmds-interface-dialog-inner-wrapper-background-color: $cmds-dialog-inner-wrapper-background-color;
+    --cmds-interface-dialog-takeover-background-color: $cmds-dialog-takeover-background-color;
+    --cmds-interface-dialog-divider-border-color: $cmds-dialog-border-color;
 }
 
 .cmds-dialog {
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-dialog-inner-wrapper-background-color); // [1]
+
     background-color: var(--cmds-interface-dialog-overlay-background-color);
     bottom: 0;
     box-sizing: border-box;
@@ -29,8 +39,8 @@
 
 .cmds-dialog__inner-wrapper {
     align-items: stretch;
-    animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
-    background-color: $cmds-dialog-inner-wrapper-background-color;
+    animation: dialog-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+    background-color: var(--cmds-interface-dialog-inner-wrapper-background-color);
     border-radius: rem($cmds-dialog-inner-wrapper-border-radius);
     box-shadow: $cmds-g-elevation-2;
     display: flex;
@@ -52,7 +62,7 @@
 }
 
 .cmds-dialog__content {
-    color: $cmds-dialog-content-text-color;
+    color: var(--cmds-g-color-text-primary, $cmds-dialog-content-text-color);
 }
 
 .cmds-dialog__footer {
@@ -61,41 +71,19 @@
 }
 
 /**
- * Dialog close button infotip.
- */
-
-.cmds-dialog__close-popover {
-    display: none;
-    position: absolute;
-    right: 20px;
-    top: 58px;
-}
-
-.cmds-dialog__close-button:hover + .cmds-dialog__close-popover,
-.cmds-dialog__close-button:focus-within + .cmds-dialog__close-popover {
-    display: block;
-}
-
-/**
  * CMDS Button override.
  *
- * 1. Fix for potential undesired font size inheritance, which can occur if the dialog is inside a table
- *    or other UI that has its font-size set.
+ * Fix for potential undesired font size inheritance, which can occur if the dialog is inside a table
+ * or other UI that has its font-size set. This was changed from the original value `initial` to use the
+ * actual button font sizes, because `initial` didn’t have the desired effect.
  */
 
 .cmds-dialog .cmds-button {
-    font-size: initial; // [1]
+    font-size: rem($cmds-g-font-size); // 16px
 }
 
-.cmds-dialog__footer .cmds-button--link,
-.cmds-dialog__footer .cmds-button--link-secondary {
-    color: $cmds-g-color-grey-700;
-    text-decoration: underline;
-
-    &:hover,
-    &:focus {
-        text-decoration: none;
-    }
+.cmds-dialog .cmds-button.cmds-button--small {
+    font-size: rem($cmds-g-font-size-x-small); // 13px
 }
 
 /**
@@ -103,17 +91,17 @@
  */
 
 .cmds-dialog.cmds-dialog--appearance-takeover {
-    background: $cmds-dialog-takeover-background-color;
+    background: var(--cmds-interface-dialog-takeover-background-color);
 }
 
 .cmds-dialog.cmds-dialog--appearance-takeover .cmds-dialog__inner-wrapper {
-    animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+    animation: dialog-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     border: 0;
     box-shadow: none;
 }
 
 /**
- * Modal with dividers.
+ * Dialog with dividers.
  *
  * 1. Max height calculated based on viewport height minus spacing around dialog.
  *    If the content exceeds this, it will scroll automatically.
@@ -137,7 +125,7 @@
 
     .cmds-dialog__header + .cmds-dialog__content,
     .cmds-dialog__content + .cmds-dialog__footer {
-        border-top: 1px solid $cmds-dialog-border-color;
+        border-top: 1px solid var(--cmds-interface-dialog-divider-border-color);
     }
 
     .cmds-dialog__content {
@@ -156,7 +144,7 @@
 }
 
 /**
- * Modal with height full screen.
+ * Dialog with height full screen.
  *
  * 1. Height calculated based on viewport height minus spacing around dialog.
  *    This height will remain the same (based on vh) even if content does not fill the space.
@@ -225,34 +213,11 @@ $cmds-dialog-header-action-offset: 18;
     z-index: $cmds-dialog-close-button-zindex-layer;
 }
 
-.cmds-dialog-header__actions button {
-    border: none;
-    border-radius: rem($cmds-g-border-radius-small);
-    color: $cmds-g-color-text-primary;
-    padding: rem($cmds-g-space-tiny);
-    transition: background $cmds-g-transition-instant linear;
-}
-
-.cmds-dialog-header__actions button:hover {
-    background: $cmds-g-color-bg-light;
-    outline: 0;
-}
-
-.cmds-dialog-header__actions button:focus {
-    background: $cmds-g-color-grey-200;
-    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
-    outline: 0;
-}
-
-.cmds-dialog__close-icon {
-    display: block;
-}
-
 /**
- * Modal keyframe animations.
+ * Dialog keyframe animations.
  */
 
-@keyframes modal-fadeIn {
+@keyframes dialog-fadeIn {
     0% {
         opacity: 0;
     }

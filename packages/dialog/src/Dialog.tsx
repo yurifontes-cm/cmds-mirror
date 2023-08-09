@@ -250,7 +250,7 @@ const Dialog = forwardRef<DialogHandle, DialogProps>(
                                                         <span className="cmds-dialog__action" key={index}>
                                                             <Button
                                                                 {...actionProps}
-                                                                appearance={buttonAppearance}
+                                                                appearance={buttonAppearance === 'link' ? 'link-secondary' : buttonAppearance}
                                                                 id={`dialog-button-${id}-${index}`}
                                                                 key={index}
                                                                 onClick={onClick}>
@@ -263,25 +263,14 @@ const Dialog = forwardRef<DialogHandle, DialogProps>(
                                     )}
                                     {hasCloseButton && (
                                         <div className="cmds-dialog-header__actions">
-                                            <div className="cmds-dialog__close-button">
-                                                <IconButton
-                                                    appearance="simple"
-                                                    id={`dialog-${id}-close`}
-                                                    iconTitle="Close dialog"
-                                                    onClick={onClose}
-                                                >
-                                                    <CloseIcon size="20" />
-                                                </IconButton>
-                                            </div>
-                                            <div className="cmds-dialog__close-popover">
-                                                <TooltipPopover
-                                                    id={`dialog-close-${id}`}
-                                                    arrowPosition="top-right"
-                                                    type="infotip"
-                                                    width="auto">
-                                                    Close
-                                                </TooltipPopover>
-                                            </div>
+                                            <IconButton
+                                                appearance="simple"
+                                                id={`dialog-${id}-close`}
+                                                iconTitle="Close dialog"
+                                                onClick={onClose}
+                                            >
+                                                <CloseIcon size="20" />
+                                            </IconButton>
                                         </div>
                                     )}
                                 </div>

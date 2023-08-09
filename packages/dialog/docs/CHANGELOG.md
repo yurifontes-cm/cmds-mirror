@@ -1,3 +1,10 @@
+#### 8.0.0 (9 Aug 2023)
+* Change: Remove “Close” tooltip from close button.
+* Add: CSS custom properties for global theming/customisation.
+* Change: Force `link` buttons in `actionSlot` to be `link-secondary` appearance through JS instead of CSS.
+* Change: Explicitly set font-size to regular and small CMDS buttons inside of dialog.
+* Change: Remove CSS associated with close button since this is handled by the IconButton import.
+
 #### 7.1.0 (7 Jun 2023)
 * Add: Custom property for dialog overlay background color.
 

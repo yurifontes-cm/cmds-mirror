@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import classNames from 'classnames';
 import {ChoiceDialog} from '../src/ChoiceDialog';
 import {Button} from '@cmds/button';
 import {Input} from '@cmds/input';
@@ -16,12 +17,28 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
     controls,
     defaultState: {
         hasSecondary: true,
+        theme: 'theme-none',
     },
 }
 
@@ -32,7 +49,9 @@ const ChoiceDialogInteractiveExample = ({controlState: exampleState}) => {
     const [isDialogActive, setDialogActive] = useState(false);
 
     return (
-        <div>
+        <div className={classNames({
+            [`c-preview-dialog-${exampleState.theme}-theme`]: exampleState.theme,
+        })}>
         <Button id="choice-dialog" onClick={() => setDialogActive(true)}>
                 Open dialog example
             </Button>

@@ -5,6 +5,11 @@
 $cmds-content-dialog-small-size-breakpoint: 684px;
 $cmds-content-dialog-medium-size-breakpoint: 1010px;
 
+:root {
+    --cmds-interface-dialog-inner-wrapper-background-color: $cmds-dialog-inner-wrapper-background-color;
+    --cmds-interface-dialog-divider-border-color: $cmds-dialog-border-color;
+}
+
 /**
  * 1. Adds the extra 22px on the right to give enough room for the close button so the title won’t go over the close button.
  */
@@ -29,7 +34,7 @@ $cmds-content-dialog-medium-size-breakpoint: 1010px;
 }
 
 .cmds-content-dialog .cmds-dialog__footer-inner {
-    background-color: $cmds-g-color-white;
+    background-color: var(--cmds-interface-dialog-inner-wrapper-background-color);
     border-bottom-left-radius: rem(8);
     border-bottom-right-radius: rem(8);
     width: 100%;
@@ -61,7 +66,7 @@ $cmds-content-dialog-medium-size-breakpoint: 1010px;
     }
 
     .cmds-dialog__content + .cmds-dialog__footer .cmds-dialog__footer-inner {
-        border-top: 1px solid $cmds-dialog-border-color;
+        border-top: 1px solid var(--cmds-interface-dialog-divider-border-color);
     }
 }
 

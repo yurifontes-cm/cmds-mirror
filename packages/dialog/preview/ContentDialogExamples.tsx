@@ -1,4 +1,5 @@
 import React, {useState, useEffect, useRef} from 'react';
+import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {Calendar} from '@cmds/calendar';
 import {Choice} from '@cmds/choice';
@@ -75,6 +76,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -89,6 +105,7 @@ const controlSetup = {
         isDismissibleOutside: false,
         isFooterHidden: false,
         isFooterSticky: true,
+        theme: 'theme-none',
     },
 };
 
@@ -119,7 +136,9 @@ const AlertInteractiveExample = ({controlState: exampleState}) => {
     const ref = useRef({scrollStatus: false});
 
     return (
-        <div>
+        <div className={classNames({
+            [`c-preview-dialog-${exampleState.theme}-theme`]: exampleState.theme,
+        })}>
             <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
                 Open dialog example
             </Button>

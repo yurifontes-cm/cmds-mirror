@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import classNames from 'classnames';
 import {AlertDialog} from '../src/AlertDialog';
 import {Button} from '@cmds/button';
 
@@ -14,12 +15,28 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
     controls,
     defaultState: {
         hasSecondary: true,
+        theme: 'theme-none',
     },
 }
 
@@ -30,7 +47,9 @@ const AlertInteractiveExample = ({controlState: exampleState}) => {
     const [isDialogActive, setDialogActive] = useState(false);
 
     return (
-        <div>
+        <div className={classNames({
+            [`c-preview-dialog-${exampleState.theme}-theme`]: exampleState.theme,
+        })}>
         <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
                 Open dialog example
             </Button>
@@ -43,7 +62,7 @@ const AlertInteractiveExample = ({controlState: exampleState}) => {
                             id="yes-cancel" onClick={() => {
                                 setDialogActive(false);
                             }}>Yes, cancel</Button>}
-                    secondaryButtonSlot={hasSecondary ? <Button appearance="link-secondary" id="no-remain">No, remain scheduled</Button> : undefined}
+                    secondaryButtonSlot={hasSecondary ? <Button appearance="link-secondary" id="no-remain" onClick={() => setDialogActive(false)}>No, remain scheduled</Button> : undefined}
                 />)}
 
         </div>

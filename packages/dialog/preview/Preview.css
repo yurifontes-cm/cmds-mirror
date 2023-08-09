@@ -2,6 +2,7 @@
 @import '@cmds/icon/dist/component.css';
 @import '@solar/react-choice-panel/dist/style.css';
 @import '@solar/react-button/dist/style.css';
+@import '@solar/react-link/dist/style.css';
 @import '@solar/react-checkbox/dist/style.css';
 @import '@solar/react-tooltip/dist/style.css';
 @import '@solar/react-input/dist/style.css';
@@ -70,4 +71,54 @@ code {
     .preview-app-controls {
         display: block;
     }
+}
+
+.c-preview-dialog-dark-theme {
+    --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-text-supplementary: #eee;
+    --cmds-g-color-focus: lime;
+    --cmds-g-color-link: deeppink;
+    --cmds-g-color-link-hover-text-color: pink;
+    --cmds-g-color-link-secondary: orange;
+
+    --cmds-g-button-link-secondary-hover-text-color: peachpuff;
+    --cmds-interface-button-link-focus-outer-ring-color: lime;
+    --cmds-interface-button-link-secondary-focus-outer-ring-color: lime;
+
+    --cmds-g-label-color: #fff;
+
+    --cmds-g-form-text-color: #fff;
+
+    --cmds-g-form-background-color: #222;
+    --cmds-g-form-border-color: hotpink;
+    --cmds-g-form-hover-border-color: deeppink;
+    --cmds-g-form-hover-shadow-color: rgba(150, 150, 150, 0.75);
+
+    --cmds-g-form-focus-border-color: deeppink;
+
+    --cmds-g-form-focus-outer-ring-color: lime;
+    --cmds-g-form-focus-inner-ring-color: #222;
+
+    --cmds-g-form-control-tick-color: #222;
+    --cmds-g-form-control-background-color: #222;
+    --cmds-g-form-control-border-color: hotpink;
+    --cmds-g-form-control-hover-border-color: deeppink;
+    --cmds-g-form-control-hover-shadow-color: var(--cmds-g-form-hover-shadow-color);
+    --cmds-g-form-control-checked-color: hotpink;
+
+    --cmds-g-button-primary-background-color: deeppink;
+    --cmds-g-button-primary-border-color: deeppink;
+    --cmds-g-button-primary-hover-background-color: #eb1f8e;
+
+    --cmds-g-icon-button-simple-icon-color: #fff;
+    --cmds-g-icon-button-simple-hover-background-color: #444;
+    --cmds-g-icon-button-simple-hover-icon-color: var(--cmds-g-icon-button-simple-icon-color);
+    --cmds-g-icon-button-simple-focus-background-color: #444;
+    --cmds-g-icon-button-simple-focus-icon-color: var(--cmds-g-icon-button-simple-icon-color);
+
+    --cmds-interface-dialog-inner-wrapper-background-color: #222;
+    --cmds-interface-dialog-takeover-background-color: var(--cmds-interface-dialog-inner-wrapper-background-color);
+    --cmds-interface-dialog-divider-border-color: #555;
+    --cmds-interface-create-dialog-panel-border-color: #999;
+    --cmds-interface-create-dialog-panel-focus-ring-color: var(--cmds-g-color-focus);
 }
