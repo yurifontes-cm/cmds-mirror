@@ -1571,10 +1571,10 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/icon@^12.7.2":
-  version "12.7.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.7.2.tgz#50ddc00c86eccc728cd44179b96462b107d5f973"
-  integrity sha512-mZxDg1li8N0Ja/3Sc1rZedwO0oPgq6RAoEV85d+tJxohdRighK89R1sCewgXAeHK+W64avt1MjD1/zdYB+IzBQ==
+"@cmds/icon@^12.8.0":
+  version "12.8.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.8.0.tgz#516858bf69c4aaf61c9bac9f0ac3754bef061efb"
+  integrity sha512-cDutu06Q6yM3TCMgXCQPYp/Ds9tNJCg1+IHzsTypijcK3ZXkdP0yN0EYYKkMAPc5ASL5Na/pwmidkTCfNtbJpw==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
