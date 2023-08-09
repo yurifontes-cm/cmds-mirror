@@ -56,6 +56,10 @@ import {
     VisibleIcon,
     WarningIcon,
     CMLogoIcon,
+    DatabaseIcon,
+    TableIcon,
+    ThumbsUpIcon,
+    ThumbsDownIcon,
 } from '../src';
 
 const controls = [
@@ -123,6 +127,10 @@ const controls = [
             {
                 name: 'ClockIcon',
                 id: 'ClockIcon',
+            },
+            {
+                name: 'DatabaseIcon',
+                id: 'DatabaseIcon',
             },
             {
                 name: 'EmailIcon',
@@ -219,6 +227,18 @@ const controls = [
             {
                 name: 'TagIcon',
                 id: 'TagIcon',
+            },
+            {
+                name: 'TableIcon',
+                id: 'TableIcon',
+            },
+            {
+                name: 'ThumbsUpIcon',
+                id: 'ThumbsUpIcon',
+            },
+            {
+                name: 'ThumbsDownIcon',
+                id: 'ThumbsDownIcon',
             },
             {
                 name: 'DownloadIcon',
@@ -472,6 +492,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
         VisibleIcon,
         WarningIcon,
         CMLogoIcon,
+        DatabaseIcon,
+        TableIcon,
+        ThumbsUpIcon,
+        ThumbsDownIcon,
     };
 
     const Tag = IconByType[exampleState.icon];
