@@ -1,7 +1,8 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
+import {Select} from '@cmds/select';
 import {Button, IconButton, FilterButton} from '@cmds/button';
-import {FilterIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon, OverflowIcon} from '@cmds/icon';
+import {FilterIcon, DeleteIcon, HorizontalArrowIcon, ExternalLinkIcon, OverflowIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -19,10 +20,25 @@ const controls = [
             {
                 name: 'Button',
                 id: 'button',
+                enableRule: (event: any, exampleState: any) => {
+                    if (exampleState.appearance === 'simple' || exampleState.appearance === 'none') {
+                        return {appearance: 'flat-primary'};
+                    }
+                },
             },
             {
                 name: 'IconButton',
                 id: 'iconButton',
+                enableRule: (event: any, exampleState: any) => {
+                    if (
+                        exampleState.appearance === 'link' ||
+                        exampleState.appearance === 'link-secondary' ||
+                        exampleState.appearance === 'outline' ||
+                        exampleState.appearance === 'text'
+                    ) {
+                        return {appearance: 'secondary'};
+                    }
+                },
             },
             {
                 name: 'FilterButton',
@@ -176,6 +192,20 @@ const controls = [
         ],
     },
     {
+        name: 'Display',
+        id: 'display',
+        type: 'options',
+        values: [
+            {
+                name: 'Block (most visible on ‘none’ appearance)',
+                id: 'isBlock',
+                hideOption: (exampleState: any) => {
+                    return exampleState.viewCategory !== 'iconButton';
+                },
+            },
+        ],
+    },
+    {
         name: 'Loading',
         id: 'loading',
         viewCategories: ['button'],
@@ -209,6 +239,7 @@ const ButtonExamples = () => {
         size: 'large',
         icon: 'none',
         viewCategory: 'button',
+        isBlock: false,
     });
 
     useEffect(() => {
@@ -272,6 +303,21 @@ const ButtonExamples = () => {
         return buttonText;
     };
 
+    const showSelect = () => {
+        return (
+            <Select
+                id="example-icon-button-select"
+                label="Define a rule based on"
+                hideLabel={true}>
+                <option value="a">Subscriber details</option>
+                <option value="b">Specific campaign activity</option>
+                <option value="c">Specific journey activity</option>
+                <option value="d">Engagement segment</option>
+                <option value="e">Custom fields</option>
+            </Select>
+        );
+    }
+
     const showButton = {
         button: (
             <Button
@@ -289,15 +335,23 @@ const ButtonExamples = () => {
             </Button>
         ),
         iconButton: (
-            <IconButton
-                appearance={exampleState.appearance}
-                disabled={exampleState.disabled}
-                id="example-icon-button"
-                onClick={() => {}}
-                iconTitle="Close this thing"
-                hasFocusVisible={exampleState.hasFocusVisible}>
-                {exampleState.appearance === 'none' ? <CloseCircleIcon size="32" /> : <OverflowIcon size="16" />}
-            </IconButton>
+            <React.Fragment>
+                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small cmds-g-layout-vertical-center">
+                    {showSelect()}
+                    <div>
+                        <IconButton
+                            appearance={exampleState.appearance}
+                            disabled={exampleState.disabled}
+                            id="example-icon-button"
+                            onClick={() => {}}
+                            iconTitle="Close this thing"
+                            hasFocusVisible={exampleState.hasFocusVisible}
+                            isBlock={exampleState.isBlock}>
+                            {exampleState.appearance === 'none' ? <DeleteIcon size="20" /> : <OverflowIcon size="16" />}
+                        </IconButton>
+                    </div>
+                </div>
+            </React.Fragment>
         ),
         filterButton: (
             <FilterButton
@@ -365,28 +419,38 @@ const Example = () => {
 }`,
         iconButton: `import React from 'react';
 import {IconButton} from '@cmds/button';
-import {CloseCircleIcon} from '@cmds/icon';
+import {DeleteIcon} from '@cmds/icon';
 
 const Example = () => {
     return (
-        <IconButton
-            appearance="${exampleState.appearance}"
-            id="example-icon-button"
-            onClick={() => { console.log('icon clicked') }}
-            iconTitle="Close this thing" ${
-                exampleState.disabled
-                    ? `
-            disabled={true}`
-                    : ''
-            }${
-            exampleState.hasFocusVisible
-                ? `
-            hasFocusVisible={true}`
-                : ''
-        }
-        >
-            ${exampleState.appearance === 'none' ? `<CloseCircleIcon size="32" />` : `<OverflowIcon size="16" />`}
-        </IconButton>
+        <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+            <CustomSelect />
+            <div>
+                <IconButton
+                    appearance="${exampleState.appearance}"
+                    id="example-icon-button"
+                    onClick={() => { console.log('icon clicked') }}
+                    iconTitle="Close this thing" ${
+                        exampleState.disabled
+                            ? `
+                    disabled={true}`
+                            : ''
+                    }${
+                    exampleState.hasFocusVisible
+                        ? `
+                    hasFocusVisible={true}`
+                        : ''
+                    }${
+                    exampleState.isBlock
+                        ? `
+                    isBlock={true}`
+                        : ''
+                }
+                >
+                    ${exampleState.appearance === 'none' ? `<DeleteIcon size="20" />` : `<OverflowIcon size="16" />`}
+                </IconButton>
+            </div>
+        </div>
     );
 }`,
         filterButton: `import React from 'react';
