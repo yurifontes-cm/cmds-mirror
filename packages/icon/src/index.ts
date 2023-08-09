@@ -53,6 +53,7 @@ export {SendIcon} from './SendIcon';
 export {VisibleIcon} from './VisibleIcon';
 export {WarningIcon} from './WarningIcon';
 export {CMLogoIcon} from './CMLogoIcon';
+export {DatabaseIcon} from './DatabaseIcon';
 
 
 export {CloseIconDeprecated} from './CloseIconDeprecated';
