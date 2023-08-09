@@ -14,3 +14,41 @@
 .c-tooltip-example__trigger:hover + .c-tooltip-example__infotip {
     display: block;
 }
+
+.c-tooltip-example-popover {
+    position: absolute;
+}
+
+.c-tooltip-example-popover.c-tooltip-example-popover--bottom-left,
+.c-tooltip-example-popover.c-tooltip-example-popover--bottom-center,
+.c-tooltip-example-popover.c-tooltip-example-popover--bottom-right {
+    bottom: calc(100% + 16px);
+}
+
+.c-tooltip-example-popover.c-tooltip-example-popover--top-left,
+.c-tooltip-example-popover.c-tooltip-example-popover--top-center,
+.c-tooltip-example-popover.c-tooltip-example-popover--top-right {
+    top: calc(100% + 16px);
+}
+
+.c-tooltip-example-popover.c-tooltip-example-popover--bottom-left,
+.c-tooltip-example-popover.c-tooltip-example-popover--top-left {
+    left: -17px;
+}
+
+.c-tooltip-example-popover.c-tooltip-example-popover--bottom-right,
+.c-tooltip-example-popover.c-tooltip-example-popover--top-right {
+    right: -15px;
+}
+
+.c-tooltip-example-popover.c-tooltip-example-popover--left-middle {
+    left: calc(100% + 16px);
+    margin-top: 50%;
+    transform: translateY(-50%);
+}
+
+.c-tooltip-example-popover.c-tooltip-example-popover--right-middle {
+    margin-top: 50%;
+    right: calc(100% + 16px);
+    transform: translateY(-50%);
+}

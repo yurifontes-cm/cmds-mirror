@@ -1,4 +1,5 @@
 import React, {useState, useEffect} from 'react';
+import classNames from 'classnames';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Tooltip, TooltipPopover, TooltipControlled} from '@cmds/tooltip';
 import {Spacing} from '../../../components/Spacing';
@@ -354,7 +355,12 @@ const TooltipExamples = () => {
                             <InfoIcon size="small" />
                         </button>
                         {isPopoverActive && (
-                            <div style={{position: 'absolute', bottom: 'calc(100% + 16px)'}}>
+                            <div
+                                className={classNames({
+                                    'c-tooltip-example-popover': true,
+                                    [`c-tooltip-example-popover--${exampleState.arrowPosition}`]: exampleState.arrowPosition,
+                                })}
+                            >
                                 <ReactClickOutside id="tooltip-click-outside" callback={onClose}>
                                     <TooltipPopover
                                         id="example-tooltip-click-outside"
