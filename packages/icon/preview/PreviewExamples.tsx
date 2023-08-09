@@ -57,6 +57,7 @@ import {
     WarningIcon,
     CMLogoIcon,
     DatabaseIcon,
+    TableIcon,
 } from '../src';
 
 const controls = [
@@ -224,6 +225,10 @@ const controls = [
             {
                 name: 'TagIcon',
                 id: 'TagIcon',
+            },
+            {
+                name: 'TableIcon',
+                id: 'TableIcon',
             },
             {
                 name: 'DownloadIcon',
@@ -478,6 +483,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         WarningIcon,
         CMLogoIcon,
         DatabaseIcon,
+        TableIcon,
     };
 
     const Tag = IconByType[exampleState.icon];

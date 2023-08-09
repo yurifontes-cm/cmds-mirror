@@ -6,7 +6,7 @@ interface Props extends BaseIconProps {
     size: IconSize;
 }
 
-const TagIcon = ({color = 'currentColor', ...rest}) => {
+const TagIcon = ({color = 'currentColor', ...rest}: Props) => {
 
     return (
         <Icon fill="none" viewBox="0 0 24 24" {...rest}>

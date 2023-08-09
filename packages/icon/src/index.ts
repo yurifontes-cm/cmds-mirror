@@ -54,6 +54,7 @@ export {VisibleIcon} from './VisibleIcon';
 export {WarningIcon} from './WarningIcon';
 export {CMLogoIcon} from './CMLogoIcon';
 export {DatabaseIcon} from './DatabaseIcon';
+export {TableIcon} from './TableIcon';
 
 
 export {CloseIconDeprecated} from './CloseIconDeprecated';
