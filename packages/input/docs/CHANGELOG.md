@@ -1,3 +1,6 @@
+#### 18.0.0 (10 Aug 2023)
+* Add: `connectRight` functionality to SearchInput.
+
 #### 17.1.0 (5 Jul 2023)
 * Change: Open component up to global theming with custom props.
 * Change: Update `css-internal` and `FormHint` packages.

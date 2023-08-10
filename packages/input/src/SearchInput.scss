@@ -29,7 +29,8 @@
  * 3. Removes vertical whitespace around the icon.
  */
 
-.cmds-search-input__inner {
+.cmds-search-input__inner,
+.cmds-search-input__icon-wrapper {
     position: relative;
 }
 
@@ -65,4 +66,34 @@
 .cmds-search-input-icon svg {
     display: block; // [3]
     pointer-events: none;
+}
+
+/**
+ * Support for connecting blocks in `connectRight`.
+ */
+
+.cmds-search-input__connect-right {
+    display: flex;
+}
+
+.cmds-search-input__connect-right-inner {
+    flex-grow: 1;
+}
+
+.cmds-search-input__connect-right-inner + * {
+    margin-left: rem($cmds-input-connect-right-spacing);
+}
+
+.cmds-search-input__connect-right > .cmds-input {
+    font-size: rem($cmds-input-connect-right-font-size);
+}
+
+.cmds-search-input__connect-right > .cmds-input:focus {
+    position: relative;
+    z-index: $cmds-input-connect-right-focus-zindex-layer;
+}
+
+.cmds-search-input__connect-right > .cmds-button {
+    align-self: flex-start;
+    height: rem($cmds-g-input-min-height); // this could potentially be removed if it’s baked into the button
 }

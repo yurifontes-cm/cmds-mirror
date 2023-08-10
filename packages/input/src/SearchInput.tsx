@@ -15,6 +15,10 @@ interface Props {
      */
     autoFocus?: boolean;
     /**
+     * Allows you to add a component or element that appears to the right of the SearchInput.
+     */
+    connectRight?: React.ReactNode | React.ReactNode[];
+    /**
      * Visually hides the label.
      */
     hideLabel?: boolean;
@@ -58,6 +62,7 @@ interface Props {
 
 const SearchInput = forwardRef<HTMLInputElement, Props>(({
     autoFocus,
+    connectRight,
     hideLabel = true,
     id,
     label,
@@ -93,56 +98,64 @@ const SearchInput = forwardRef<HTMLInputElement, Props>(({
                     htmlFor={id}>
                     {label}
                 </label>
-                <div
-                    className="cmds-search-input__inner"
-                    ref={inputRef}
-                >
-                    <SolarInput
-                        {...props}
-                        aria-label={label}
-                        autoFocus={autoFocus}
-                        onChange={onChange}
-                        onKeyPress={onKeyPress}
-                        onKeyDown={(event) => {
-                            if (event.key === 'Escape') {
-                                onClear();
-                            }
-                        }}
-                        placeholder={label}
-                        className={classNames({
-                            'cmds-search-input__field': true,
-                            [`qa-search-input-${id}`]: id && !qaOverride,
-                            [`qa-${qaOverride}`]: qaOverride,
-                        })}
-                        id={id}
-                        role="search"
-                        type="search"
-                        value={value}
-                        ref={ref}
-                    />
+                <div className={classNames({'cmds-search-input__connect-right': connectRight})}>
                     <div
                         className={classNames({
-                            'cmds-search-input-icon': true,
-                            'cmds-search-input-icon--is-button': value,
-                        })}>
-                        {value ? (
-                            <IconButton
-                                appearance="none"
-                                onClick={
-                                    () => {
+                            'cmds-search-input__inner': true,
+                            'cmds-search-input__connect-right-inner': connectRight,
+                        })}
+                        ref={inputRef}
+                    >
+                        <div className="cmds-search-input__icon-wrapper">
+                            <SolarInput
+                                {...props}
+                                aria-label={label}
+                                autoFocus={autoFocus}
+                                onChange={onChange}
+                                onKeyPress={onKeyPress}
+                                onKeyDown={(event) => {
+                                    if (event.key === 'Escape') {
                                         onClear();
-                                        inputFocus();
                                     }
-                                }
-                                id={`clear-search-${id}`}
-                                iconTitle="Clear search term"
-                            >
-                                <CloseIcon isExactSize={true} size="16" />
-                            </IconButton>
-                        ) : (
-                            <SearchIcon size="16" />
-                        )}
+                                }}
+                                placeholder={label}
+                                className={classNames({
+                                    'cmds-search-input__field': true,
+                                    [`qa-search-input-${id}`]: id && !qaOverride,
+                                    [`qa-${qaOverride}`]: qaOverride,
+                                })}
+                                id={id}
+                                role="search"
+                                type="search"
+                                value={value}
+                                ref={ref}
+                            />
+                            <div
+                                className={classNames({
+                                    'cmds-search-input-icon': true,
+                                    'cmds-search-input-icon--is-button': value,
+                                })}>
+                                {value ? (
+                                    <IconButton
+                                        appearance="none"
+                                        onClick={
+                                            () => {
+                                                onClear();
+                                                inputFocus();
+                                            }
+                                        }
+                                        id={`clear-search-${id}`}
+                                        iconTitle="Clear search term"
+                                    >
+                                        <CloseIcon isExactSize={true} size="16" />
+                                    </IconButton>
+                                ) : (
+                                    <SearchIcon size="16" />
+                                )}
+                            </div>
+                        </div>
                     </div>
+                    {connectRight}
                 </div>
             </form>
         </div>
