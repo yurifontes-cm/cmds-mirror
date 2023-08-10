@@ -42,10 +42,12 @@ const packages = fs.readdirSync('..').map((key) => {
     const customPropsFile = path.join(docPath, 'customProps.js');
     // what will happen if it doesn't find one
     const variableFile = path.join(srcPath, 'variables.js');
+    const themingFile = path.join(srcPath, 'theming.js');
     const changelogFile = path.join(docPath, 'CHANGELOG.md');
     const changelog = fs.existsSync(changelogFile) && fs.statSync(changelogFile).isFile();
 
     const variables = fs.existsSync(variableFile) && fs.statSync(variableFile).isFile();
+    const theming = fs.existsSync(themingFile) && fs.statSync(themingFile).isFile();
     const customProps = fs.existsSync(customPropsFile) && fs.statSync(customPropsFile).isFile();
 
     const requiredSources = require(sources);
@@ -57,6 +59,8 @@ const packages = fs.readdirSync('..').map((key) => {
         const code = fs.readFileSync(file).toString();
 
         const variablesData = variables ? require(variableFile) : [];
+
+        const themingData = theming ? require(themingFile) : [];
 
         const customPropsData = customProps ? require(customPropsFile) : [];
 
@@ -93,6 +97,7 @@ const packages = fs.readdirSync('..').map((key) => {
             changelog,
             changelogData,
             variablesData,
+            themingData,
             customPropsData,
             typeDefinitions,
             status,
@@ -222,6 +227,16 @@ const docsVariablesByName = docs.filter(filterChildComponents).reduce((acc, curr
     };
 }, {});
 
+const docsThemingByName = docs.filter(filterChildComponents).reduce((acc, curr) => {
+    const {themingData, name: keyVal} = curr;
+
+    return {
+        ...acc,
+        [keyVal]: themingData,
+    };
+}, {});
+
+
 const browseComponentsByCategory = groupByCategory(browseComponentsData);
 
 const folderNameByCategory = docs.reduce((acc, curr) => {
@@ -311,6 +326,12 @@ fs.writeFileSync(
 fs.writeFileSync(
     path.resolve('src/data', 'docsVariablesByName.js'),
     `export const docsVariablesByName = ${JSON.stringify(docsVariablesByName)};`,
+    'utf8'
+);
+
+fs.writeFileSync(
+    path.resolve('src/data', 'docsThemingByName.js'),
+    `export const docsThemingByName = ${JSON.stringify(docsThemingByName)};`,
     'utf8'
 );
 
