@@ -1421,12 +1421,12 @@
   dependencies:
     "@cmds/css-internal" "^7.0.0"
 
-"@cmds/css-global@^17.2.0":
-  version "17.2.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-17.2.0.tgz#f3da47914f4e6ae346263fd5a7a12469296cdc9a"
-  integrity sha512-BiZx00k8+nsnj+HoASPXUMNkcY/bG0FKqCENufpHBY3spCck5MAAm8TI/WnlsTh79yQEUYAhOoWOUdxdGf8Ttg==
+"@cmds/css-global@^17.3.0":
+  version "17.3.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-17.3.0.tgz#a7717f51d19991b58251eb04d3830c799879aec1"
+  integrity sha512-iPmoJBQU20bSygH5ypq8Lp5U3IRSAnGzpzvj0r52Z6t0MYpFL0M8kine1rRj5iNBnqCWIg76UhA9ILKnH//HWQ==
   dependencies:
-    "@cmds/css-internal" "^7.0.0"
+    "@cmds/css-internal" "^8.2.0"
 
 "@cmds/css-internal@*", "@cmds/css-internal@^7.0.0":
   version "7.0.0"
