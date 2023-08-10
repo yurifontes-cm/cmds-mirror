@@ -9,17 +9,17 @@ import './SubNavigationExamples.scss';
 const generateLink = (path: string, queryString: string) => `${path}?${queryString}`;
 
 const Test = () => {
-    let {test, secondary} = useParams();
+    const {test, secondary} = useParams();
 
     return (
-        <Box id="subnavigation-example-box" spacing="medium">
+        <Box appearance="light" id="subnavigation-example-box" spacing="medium">
             <h1 className="cmds-typography-subtitle">{NAME_MAP[test] ? NAME_MAP[test] : test}</h1>
             {secondary ? (
                 <p className="c-test__secondary-result">
                     <em>{secondary}</em>
                 </p>
             ) : null}
-            <p>This is an example of the sub navigation</p>
+            <p>This is an example of the sub navigation. Click on an item to see an active link.</p>
         </Box>
     );
 };
@@ -51,7 +51,7 @@ const SubItems = ({base, hasStats, queryString}: {base: string; hasStats?: boole
 };
 
 const ASection = ({name, id}: {name: string; id: string}) => {
-    let {test} = useParams();
+    const {test} = useParams();
     const h1Ref = useRef<HTMLHeadingElement>(null);
 
     useEffect(() => {
@@ -61,7 +61,7 @@ const ASection = ({name, id}: {name: string; id: string}) => {
     }, [test]);
 
     return (
-        <Box id="subnavigation-section-example-box" spacing="medium">
+        <Box appearance="light" id="subnavigation-section-example-box" spacing="medium">
             <h1 ref={h1Ref} className="cmds-typography-subtitle">
                 {name}
             </h1>
@@ -101,23 +101,29 @@ const SubNavigationExampleApp = ({exampleState}: {exampleState: any}) => {
                                     ? [
                                           {
                                               name: 'Snapshot',
-                                              to: '/components/sub-navigation/examples/snapshot',
+                                              to: '/components/sub-navigation',
                                           },
                                           {
                                               name: 'Recipient activity',
                                               to: '/components/sub-navigation/examples/recipientactivity',
                                           },
                                           {
+                                            name: 'Link activity & overlay',
+                                            to: '/components/sub-navigation/examples/link-activity',
+                                          },
+                                          {
                                               name: 'Bounce summary',
                                               to: '/components/sub-navigation/examples/bouncesummary',
                                           },
+
                                       ]
                                     : undefined
                             }>
                             <SubNavigationItem
                                 appearance="primary"
                                 name="Snapshot"
-                                to={generateLink('/components/sub-navigation/examples/snapshot', queryString)}
+                                exact={true}
+                                to={generateLink('/components/sub-navigation', queryString)}
                                 linkType="internal"
                             />
                             <SubNavigationItem
@@ -137,14 +143,14 @@ const SubNavigationExampleApp = ({exampleState}: {exampleState: any}) => {
                             <SubNavigationItem
                                 appearance="primary"
                                 name="Link activity & overlay"
-                                to="https://www.google.com"
-                                linkType="external"
+                                to={generateLink('/components/sub-navigation/examples/link-activity', queryString)}
+                                linkType="internal"
                             />
                             <SubNavigationItem
                                 appearance="primary"
                                 name="Worldview"
-                                to="https://www.google.com"
-                                linkType="external"
+                                to={generateLink('/components/sub-navigation/examples/worldview', queryString)}
+                                linkType="internal"
                             />
                             <SubNavigationItem
                                 appearance="primary"
@@ -156,14 +162,14 @@ const SubNavigationExampleApp = ({exampleState}: {exampleState: any}) => {
                             <SubNavigationItem
                                 appearance="primary"
                                 name="Opens & clicks"
-                                to="https://www.google.com"
-                                linkType="external"
+                                to={generateLink('/components/sub-navigation/examples/opens-clicks', queryString)}
+                                linkType="internal"
                             />
                             <SubNavigationItem
                                 appearance="primary"
                                 name="Email client usage"
-                                to="https://www.google.com"
-                                linkType="external"
+                                to={generateLink('/components/sub-navigation/examples/email-clients', queryString)}
+                                linkType="internal"
                             />
                         </SubNavigation>
                     ) : null}
