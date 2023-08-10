@@ -1,80 +1,70 @@
-import React, {useEffect, useState} from 'react';
+import React from 'react';
 import {ComponentPanel} from '../../components/ComponentPanel';
 import {Table, Tr, Th, Td} from '../../components/Table';
 import {CopyButton} from '../../components/CopyButton';
 import {FontSizeVariableDisplay} from '../../components/FontSizeVariableDisplay';
 
-interface ThemingSpecs {
-    themingSpecs: any;
+enum ThemingCategory {
+    Local = 'local',
+    Global = 'global',
 }
-const ThemingSpecs = ({themingSpecs}: ThemingSpecs) => {
-    const customPropStyles = getComputedStyle(document.documentElement);
 
-    const getSpecByCategory = (categoryName: string) => {
-        return themingSpecs.filter((spec: any) => {
-            return spec.category === categoryName;
-        });
+enum DisplayProperty {
+    Color = 'color',
+    Background = 'background',
+    BoxShadow = 'box-shadow',
+    FontSize = 'font-size',
+}
+
+interface ThemingProperty {
+    description: string;
+    id: string;
+    value: string;
+    category: ThemingCategory;
+    displayProperty: DisplayProperty;
+}
+
+interface ThemingCategoryHeadings {
+    global: {
+        heading: string;
+        value: string;
     };
+    local: {
+        heading: string;
+        value: string;
+    };
+    default: {
+        heading: string;
+        value: string;
+    }
+}
 
-    const categoryHeadings: {[key: string]: {heading: string; value: string}} = {
-        color: {
-            heading: 'Color',
+interface ThemingSpecsProps {
+    themingSpecs: ThemingProperty[];
+}
+
+const ThemingSpecs = ({themingSpecs}: ThemingSpecsProps) => {
+
+    const categoryHeadings: ThemingCategoryHeadings = {
+        global: {
+            heading: 'Globally set values',
             value: 'Property name',
         },
-        spacing: {
-            heading: 'Spacing',
-            value: 'Pixel value',
-        },
-        size: {
-            heading: 'Size',
-            value: 'Pixel value',
-        },
-        border: {
-            heading: 'Border',
-            value: 'Value',
-        },
-        typography: {
-            heading: 'Typography',
-            value: 'Font information',
-        },
-        shadow: {
-            heading: 'Shadow',
-            value: 'Value',
-        },
-        motion: {
-            heading: 'Motion',
-            value: 'Value',
+        local: {
+            heading: 'Locally set values',
+            value: 'Property name',
         },
         default: {
-            heading: 'Variable',
-            value: 'Value',
+            heading: 'Value',
+            value: 'Property name',
         },
     };
 
     const themingByCategory = themingSpecs
-        .filter((item: any) => {
-            const {category, hidden} = item;
+        .reduce((acc, curr) => {
+            const {description, category, id, value, displayProperty} = curr;
 
-            // there's an undefined in there
-
-            return !hidden && category !== 'none';
-        })
-        .reduce((acc: any, curr: any) => {
-            const {usingGlobalTheme, description, category, id, value, displayProperty} = curr;
-
-            /**
-             * {
-        description: 'Text color', // What it is
-        usesGlobalTheme: true, // if its global or not
-        id: 'cmds-textarea-text-color', // used only for unique key
-        value: '--cmds-g-form-text-color', // the actual value to map to
-        category: categories.color, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-             */
-
-
-            const variable = {id, value, displayProperty, description, usingGlobalTheme};
+            const variable = {id, value, displayProperty, description};
 
             const existingCategory = acc[category];
 
@@ -96,23 +86,23 @@ const ThemingSpecs = ({themingSpecs}: ThemingSpecs) => {
                             <Table>
                                 <thead>
                                     <tr>
-                                        <Th scope="col" width="30%">
+                                        <Th scope="col" width="35%">
                                             {categoryHeading.heading}
                                         </Th>
-                                        <Th scope="col" width="50%">
+                                        <Th scope="col" width="55%">
                                             {categoryHeading.value}
                                         </Th>
-                                        <Th scope="col" width="20%">
-                                            Preview
+                                        <Th scope="col" width="10%">
+                                           &nbsp;
                                         </Th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {themingByCategory[categoryName].map((variableItem: any, vId: number) => {
+                                    {themingByCategory[categoryName].map((variableItem) => {
                                         const {id, value, displayProperty, description} = variableItem;
 
                                         return (
-                                            <Tr key={vId}>
+                                            <Tr key={id}>
                                                 <Th scope="row">
                                                     <div>
                                                         <CopyButton style={{textAlign: 'left'}}>
@@ -122,14 +112,14 @@ const ThemingSpecs = ({themingSpecs}: ThemingSpecs) => {
                                                 </Th>
                                                 <Td verticalAlign="middle">
                                                     <React.Fragment>
-                                                        {(displayProperty === 'background' || displayProperty === 'color') && (
+                                                        {(displayProperty === DisplayProperty.Background || displayProperty === DisplayProperty.Color) && (
                                                             <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
                                                                 <div>
                                                                     <CopyButton>{value}</CopyButton>
                                                                 </div>
                                                             </div>
                                                         )}
-                                                        {displayProperty === 'box-shadow' && (
+                                                        {displayProperty === DisplayProperty.BoxShadow && (
                                                             <div className="">
                                                                 <div className="">
                                                                     <div
@@ -159,7 +149,7 @@ const ThemingSpecs = ({themingSpecs}: ThemingSpecs) => {
                                                                 </div>
                                                             </div>
                                                         )}
-                                                        {displayProperty === 'font-size' && (
+                                                        {displayProperty === DisplayProperty.FontSize && (
                                                             <div style={{display: 'flex', alignItems: 'center'}}>
                                                                 <div>
                                                                     <FontSizeVariableDisplay />
@@ -169,10 +159,10 @@ const ThemingSpecs = ({themingSpecs}: ThemingSpecs) => {
                                                                 </div>
                                                             </div>
                                                         )}
-                                                        {displayProperty !== 'background' &&
-                                                            displayProperty !== 'color' &&
-                                                            displayProperty !== 'box-shadow' &&
-                                                            displayProperty !== 'font-size' && (
+                                                        {displayProperty !== DisplayProperty.Background &&
+                                                            displayProperty !== DisplayProperty.Color &&
+                                                            displayProperty !== DisplayProperty.BoxShadow &&
+                                                            displayProperty !== DisplayProperty.FontSize && (
                                                                 <React.Fragment>
                                                                     <CopyButton>{value}</CopyButton>
                                                                 </React.Fragment>
@@ -180,65 +170,65 @@ const ThemingSpecs = ({themingSpecs}: ThemingSpecs) => {
                                                     </React.Fragment>
                                                 </Td>
                                                 <Td verticalAlign='middle'>
-                                                <React.Fragment>
-                                                        {(displayProperty === 'background' || displayProperty === 'color') && (
-                                                            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
-                                                                <div>
-                                                                    <div
-                                                                        className="cmds-docs-variables-table-swatch"
-                                                                        style={{backgroundColor: `var(${value})`}}></div>
-                                                                </div>
-                                                            </div>
-                                                        )}
-                                                        {displayProperty === 'box-shadow' && (
-                                                            <div className="">
-                                                                <div className="">
-                                                                    <div
-                                                                        style={{
-                                                                            display: 'flex',
-                                                                            alignItems: 'center',
-                                                                            justifyContent: 'center',
-                                                                            width: '55px',
-                                                                            height: '25px',
-                                                                            background: 'transparent',
-                                                                        }}>
+                                                    <React.Fragment>
+                                                            {(displayProperty === DisplayProperty.Background || displayProperty === DisplayProperty.Color) && (
+                                                                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+                                                                    <div>
                                                                         <div
-                                                                            style={{
-                                                                                width: '50px',
-                                                                                height: '20px',
-                                                                                background: '#fff',
-                                                                                boxShadow: value,
-                                                                            }}
-                                                                        />
+                                                                            className="cmds-docs-variables-table-swatch"
+                                                                            style={{backgroundColor: `var(${value})`}}></div>
                                                                     </div>
                                                                 </div>
-                                                                <div className="">
-                                                                    <CopyButton
-                                                                        style={{textAlign: 'left'}}>
-                                                                        {value}
-                                                                    </CopyButton>
-                                                                </div>
-                                                            </div>
-                                                        )}
-                                                        {displayProperty === 'font-size' && (
-                                                            <div style={{display: 'flex', alignItems: 'center'}}>
-                                                                <div>
-                                                                    <FontSizeVariableDisplay />
-                                                                </div>
-                                                                <div style={{paddingLeft: '8px'}}>
-                                                                    <CopyButton>{value}</CopyButton>
-                                                                </div>
-                                                            </div>
-                                                        )}
-                                                        {displayProperty !== 'background' &&
-                                                            displayProperty !== 'color' &&
-                                                            displayProperty !== 'box-shadow' &&
-                                                            displayProperty !== 'font-size' && (
-                                                                <React.Fragment>
-                                                                    <CopyButton>{value}</CopyButton>
-                                                                </React.Fragment>
                                                             )}
-                                                    </React.Fragment>
+                                                            {displayProperty === DisplayProperty.BoxShadow && (
+                                                                <div>
+                                                                    <div>
+                                                                        <div
+                                                                            style={{
+                                                                                display: 'flex',
+                                                                                alignItems: 'center',
+                                                                                justifyContent: 'center',
+                                                                                width: '55px',
+                                                                                height: '25px',
+                                                                                background: 'transparent',
+                                                                            }}>
+                                                                            <div
+                                                                                style={{
+                                                                                    width: '50px',
+                                                                                    height: '20px',
+                                                                                    background: '#fff',
+                                                                                    boxShadow: value,
+                                                                                }}
+                                                                            />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div>
+                                                                        <CopyButton
+                                                                            style={{textAlign: 'left'}}>
+                                                                            {value}
+                                                                        </CopyButton>
+                                                                    </div>
+                                                                </div>
+                                                            )}
+                                                            {displayProperty === DisplayProperty.FontSize && (
+                                                                <div style={{display: 'flex', alignItems: 'center'}}>
+                                                                    <div>
+                                                                        <FontSizeVariableDisplay />
+                                                                    </div>
+                                                                    <div style={{paddingLeft: '8px'}}>
+                                                                        <CopyButton>{value}</CopyButton>
+                                                                    </div>
+                                                                </div>
+                                                            )}
+                                                            {displayProperty !== DisplayProperty.Background &&
+                                                                displayProperty !== DisplayProperty.Color &&
+                                                                displayProperty !== DisplayProperty.BoxShadow &&
+                                                                displayProperty !== DisplayProperty.FontSize && (
+                                                                    <React.Fragment>
+                                                                        <CopyButton>{value}</CopyButton>
+                                                                    </React.Fragment>
+                                                                )}
+                                                        </React.Fragment>
                                                 </Td>
                                             </Tr>
                                         );
