@@ -1,3 +1,6 @@
+#### 11.0.1 (10 Aug 2023)
+* Fix: Update source order of TooltipControlled to render button first, then tooltip popover bubble.
+
 #### 11.0.0 (16 Dec 2022)
 * Change: Externalise `@solar/react-tooltip` dependency.
 

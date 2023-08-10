@@ -144,6 +144,13 @@ const TooltipControlled = ({
             [`cmds-tooltip-controlled--position-${position}`]: position,
         })}>
             <div className="cmds-tooltip-controlled__inner">
+                {React.cloneElement(buttonSlot as ReactElement, {
+                    type: 'button',
+                    id: `cmds-tooltip-controlled-trigger-${id}`,
+                    onClick: (event: React.FormEvent<HTMLButtonElement>) => {
+                        onClick(event);
+                        setTooltipActive(!isTooltipActive);
+                    }})}
                 {isTooltipActive && (
                     <ReactClickOutside
                         className="cmds-tooltip-controlled__click-outside"
@@ -169,13 +176,6 @@ const TooltipControlled = ({
                         </div>
                     </ReactClickOutside>
                 )}
-                {React.cloneElement(buttonSlot as ReactElement, {
-                    type: 'button',
-                    id: `cmds-tooltip-controlled-trigger-${id}`,
-                    onClick: (event: React.FormEvent<HTMLButtonElement>) => {
-                        onClick(event);
-                        setTooltipActive(!isTooltipActive);
-                    }})}
             </div>
         </div>
     )
