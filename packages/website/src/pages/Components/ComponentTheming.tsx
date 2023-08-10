@@ -96,11 +96,14 @@ const ThemingSpecs = ({themingSpecs}: ThemingSpecs) => {
                             <Table>
                                 <thead>
                                     <tr>
-                                        <Th scope="col" width="65%">
+                                        <Th scope="col" width="30%">
                                             {categoryHeading.heading}
                                         </Th>
-                                        <Th scope="col" width="35%">
+                                        <Th scope="col" width="50%">
                                             {categoryHeading.value}
+                                        </Th>
+                                        <Th scope="col" width="20%">
+                                            Preview
                                         </Th>
                                     </tr>
                                 </thead>
@@ -122,12 +125,68 @@ const ThemingSpecs = ({themingSpecs}: ThemingSpecs) => {
                                                         {(displayProperty === 'background' || displayProperty === 'color') && (
                                                             <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
                                                                 <div>
+                                                                    <CopyButton>{value}</CopyButton>
+                                                                </div>
+                                                            </div>
+                                                        )}
+                                                        {displayProperty === 'box-shadow' && (
+                                                            <div className="">
+                                                                <div className="">
+                                                                    <div
+                                                                        style={{
+                                                                            display: 'flex',
+                                                                            alignItems: 'center',
+                                                                            justifyContent: 'center',
+                                                                            width: '55px',
+                                                                            height: '25px',
+                                                                            background: 'transparent',
+                                                                        }}>
+                                                                        <div
+                                                                            style={{
+                                                                                width: '50px',
+                                                                                height: '20px',
+                                                                                background: '#fff',
+                                                                                boxShadow: value,
+                                                                            }}
+                                                                        />
+                                                                    </div>
+                                                                </div>
+                                                                <div className="">
+                                                                    <CopyButton
+                                                                        style={{textAlign: 'left'}}>
+                                                                        {value}
+                                                                    </CopyButton>
+                                                                </div>
+                                                            </div>
+                                                        )}
+                                                        {displayProperty === 'font-size' && (
+                                                            <div style={{display: 'flex', alignItems: 'center'}}>
+                                                                <div>
+                                                                    <FontSizeVariableDisplay />
+                                                                </div>
+                                                                <div style={{paddingLeft: '8px'}}>
+                                                                    <CopyButton>{value}</CopyButton>
+                                                                </div>
+                                                            </div>
+                                                        )}
+                                                        {displayProperty !== 'background' &&
+                                                            displayProperty !== 'color' &&
+                                                            displayProperty !== 'box-shadow' &&
+                                                            displayProperty !== 'font-size' && (
+                                                                <React.Fragment>
+                                                                    <CopyButton>{value}</CopyButton>
+                                                                </React.Fragment>
+                                                            )}
+                                                    </React.Fragment>
+                                                </Td>
+                                                <Td verticalAlign='middle'>
+                                                <React.Fragment>
+                                                        {(displayProperty === 'background' || displayProperty === 'color') && (
+                                                            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+                                                                <div>
                                                                     <div
                                                                         className="cmds-docs-variables-table-swatch"
                                                                         style={{backgroundColor: `var(${value})`}}></div>
-                                                                </div>
-                                                                <div>
-                                                                    <CopyButton>{value}</CopyButton>
                                                                 </div>
                                                             </div>
                                                         )}
