@@ -21,8 +21,8 @@
     "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
   },
   "author": {
-    "name": "Ryan Yu",
-    "url": "https://github.com/iamryanyu"
+    "name": "Georgie Cooke",
+    "url": "https://git.campmon.com/georgiel"
   },
   "private": false,
   "license": "ISC",
