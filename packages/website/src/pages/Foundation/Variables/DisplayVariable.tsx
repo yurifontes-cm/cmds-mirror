@@ -15,14 +15,21 @@ const DisplayVariable = ({variable, displayProperty, copyCode}: DisplayVariable)
         boxShadow: {},
     };
 
+    const isSassVariable = variable.startsWith('$');
+
+    const sanitizedVariable = isSassVariable ? `--${variable.slice(1)}` : variable;
+
     const displayPropertyStyle = {
         ...displayPropertyDefaultStyles[displayProperty],
-        [displayProperty]: variable,
+        [displayProperty]: isSassVariable ? `var(${sanitizedVariable})` : sanitizedVariable,
     };
 
     const swatchStyles = {
         background: true,
     }
+
+
+    const sanitizedCopyButtonVariable = sanitizedVariable.startsWith('--') ? window.getComputedStyle(document.body).getPropertyValue(sanitizedVariable) : sanitizedVariable;
 
     const hasSwatchStyle = swatchStyles[displayProperty];
 
@@ -34,7 +41,7 @@ const DisplayVariable = ({variable, displayProperty, copyCode}: DisplayVariable)
             </div> : null}
             <div>
                 <CopyButton style={{textAlign: 'left'}}>
-                    {variable}
+                    {sanitizedCopyButtonVariable}
                 </CopyButton>
             </div>
         </div>
