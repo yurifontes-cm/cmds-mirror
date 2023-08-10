@@ -67,3 +67,5 @@ const variables = [
         displayProperty: 'background', // for swatch
     },
 ];
+
+module.exports = variables;
