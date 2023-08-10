@@ -1512,14 +1512,15 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/drinks-menu@^1.0.2":
-  version "1.0.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/drinks-menu/-/drinks-menu-1.0.2.tgz#dfb1255cb6a7560c7b58224bad992d15468a7047"
-  integrity sha512-TR7FbyAgSwrvaV77C0YO7dCh9aKBC9wiTCL5XGBzFyTFDzj00GIF+QmlB8bmCeQW4vFSRxS03SNF+rtMIfW2bQ==
+"@cmds/drinks-menu@^1.2.0":
+  version "1.2.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/drinks-menu/-/drinks-menu-1.2.0.tgz#7cebf24c0ac9009ed82def62b785b3ed27c80d84"
+  integrity sha512-iTmJFAmMuIkY965Vt14yitZAwIdNtm5WtLU2BHlnZ+6lGcmRmRXqdAco10t4PXjK/BlsUVIchZh2daJm+Lyhww==
   dependencies:
     "@cm-utils/dom-focus" "^1.0.0"
     "@cmds/button" "^22.0.0"
     "@cmds/css-internal" "^6.5.0"
+    "@cmds/lozenge" "^4.0.1"
 
 "@cmds/edit-inline@^11.0.0":
   version "11.0.0"
@@ -1602,10 +1603,10 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/input/-/input-18.0.0.tgz#31ece008bc4760ab272795b9cddae10589078fe3"
   integrity sha512-ear0FzkeFsXpB+egycD6RCkeDUe7XvU86H1EF3c+JSdR4cxy7ERqAWYKylPvKW1YxZGg2ArTsdN40StzDPkyjg==
 
-"@cmds/lozenge@^4.0.1":
-  version "4.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/lozenge/-/lozenge-4.0.1.tgz#944823d62f2963ea2596c2b1f8b07505da9c8456"
-  integrity sha512-z8Au5xcWDDRUmPWK4lWJDEJKenK24YUy2Gks/je28J9Fim5ufnzwnuWVLeJYNGjY1r7m7nXeOkEW1Ws1Gk4fUA==
+"@cmds/lozenge@^4.0.1", "@cmds/lozenge@^4.1.0":
+  version "4.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/lozenge/-/lozenge-4.1.0.tgz#59a02d0e8acbd914269d77d7978b42c743f4525d"
+  integrity sha512-LuyxtwSrzzfKAkmc2G0ijVwVW7G3Rm6b6ffKhGTLhX350AizpY4itPPLaaUZM74nSPuj6JZ5ErMkbhAXHCPXtg==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
