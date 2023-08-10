@@ -95,5 +95,7 @@
 
 .cmds-search-input__connect-right > .cmds-button {
     align-self: flex-start;
-    height: rem($cmds-g-input-min-height); // this could potentially be removed if it’s baked into the button, but is needed for now
+    height: rem(
+        $cmds-g-input-min-height
+    ); // this could potentially be removed if it’s baked into the button, but is needed for now
 }

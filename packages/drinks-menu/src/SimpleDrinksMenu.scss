@@ -17,13 +17,13 @@
  * The $cmds-simple-drinks-menu-panel-shadow is elevation level 1.
  */
 
- $cmds-simple-drinks-menu-panel-shadow: 0 2px 8px rgba(17, 19, 36, 0.18);
- $cmds-simple-drinks-menu-panel-header-height: 80;
- $cmds-simple-drinks-menu-panel-header-border-color: $cmds-g-color-border-primary-light;
- $cmds-simple-drinks-menu-panel-button-color: $cmds-g-color-text-primary;
- $cmds-simple-drinks-menu-panel-button-background-color-hover: $cmds-g-color-bg-light;
- $cmds-simple-drinks-menu-panel-button-color-hover: $cmds-g-color-almost-black;
- $cmds-simple-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
+$cmds-simple-drinks-menu-panel-shadow: 0 2px 8px rgba(17, 19, 36, 0.18);
+$cmds-simple-drinks-menu-panel-header-height: 80;
+$cmds-simple-drinks-menu-panel-header-border-color: $cmds-g-color-border-primary-light;
+$cmds-simple-drinks-menu-panel-button-color: $cmds-g-color-text-primary;
+$cmds-simple-drinks-menu-panel-button-background-color-hover: $cmds-g-color-bg-light;
+$cmds-simple-drinks-menu-panel-button-color-hover: $cmds-g-color-almost-black;
+$cmds-simple-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
 
 .cmds-simple-drinks-menu.cmds-simple-drinks-menu--small {
     --cmds-interface-simple-drinks-menu-panel-width: rem(320);
@@ -113,12 +113,14 @@
     padding-top: rem($cmds-g-space-base);
 }
 
-.cmds-simple-drinks-menu-panel.cmds-simple-drinks-menu-panel--horizontal-spacing-medium .cmds-simple-drinks-menu-panel__contents {
+.cmds-simple-drinks-menu-panel.cmds-simple-drinks-menu-panel--horizontal-spacing-medium
+    .cmds-simple-drinks-menu-panel__contents {
     padding-left: rem($cmds-g-space-medium);
     padding-right: rem($cmds-g-space-medium);
 }
 
-.cmds-simple-drinks-menu-panel.cmds-simple-drinks-menu-panel--horizontal-spacing-none .cmds-simple-drinks-menu-panel__contents {
+.cmds-simple-drinks-menu-panel.cmds-simple-drinks-menu-panel--horizontal-spacing-none
+    .cmds-simple-drinks-menu-panel__contents {
     padding-left: 0;
     padding-right: 0;
 }
@@ -140,7 +142,9 @@
  * Overriding CMDS TooltipPopover to give access to adjusting width of the tooltip via CSS custom prop.
  * This is the alternative to adding more customisation via the API.
  */
-:not(.cmds-simple-drinks-menu-panel__close) .cmds-simple-drinks-menu-panel__control-button-wrapper .cmds-tooltip-popover {
+:not(.cmds-simple-drinks-menu-panel__close)
+    .cmds-simple-drinks-menu-panel__control-button-wrapper
+    .cmds-tooltip-popover {
     width: var(--cmds-interface-simple-drinks-menu-control-button-infotip-width);
 }
 
