@@ -1,0 +1,175 @@
+@import '@cmds/css-internal/index.scss';
+
+/**
+ *  DrinksMenu
+ */
+
+:root {
+    --cmds-interface-simple-drinks-menu-panel-width: rem(480);
+    --cmds-interface-simple-drinks-menu-overlay-background: rgba(0, 0, 0, 0.6);
+    --cmds-interface-simple-drinks-menu-control-button-infotip-width: 80px;
+    --cmds-interface-simple-drinks-menu-control-button-infotip-position-left: calc(-40px + 22px);
+    --cmds-interface-simple-drinks-menu-overlay-layer: $cmds-g-layer-overlay;
+    --cmds-interface-simple-drinks-menu-panel-layer: $cmds-g-layer-9;
+}
+
+/**
+ * The $cmds-simple-drinks-menu-panel-shadow is elevation level 1.
+ */
+
+ $cmds-simple-drinks-menu-panel-shadow: 0 2px 8px rgba(17, 19, 36, 0.18);
+ $cmds-simple-drinks-menu-panel-header-height: 80;
+ $cmds-simple-drinks-menu-panel-header-border-color: $cmds-g-color-border-primary-light;
+ $cmds-simple-drinks-menu-panel-button-color: $cmds-g-color-text-primary;
+ $cmds-simple-drinks-menu-panel-button-background-color-hover: $cmds-g-color-bg-light;
+ $cmds-simple-drinks-menu-panel-button-color-hover: $cmds-g-color-almost-black;
+ $cmds-simple-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
+
+.cmds-simple-drinks-menu.cmds-simple-drinks-menu--small {
+    --cmds-interface-simple-drinks-menu-panel-width: rem(320);
+}
+
+.cmds-simple-drinks-menu.cmds-simple-drinks-menu--large {
+    --cmds-interface-simple-drinks-menu-panel-width: rem(640);
+}
+
+.cmds-simple-drinks-menu-overlay {
+    background: var(--cmds-interface-simple-drinks-menu-overlay-background);
+    bottom: 0;
+    box-sizing: border-box;
+    left: 0;
+    opacity: 0;
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+    pointer-events: none;
+    position: fixed;
+    right: 0;
+    top: 0;
+    transition: opacity $cmds-g-transition-fast linear;
+    z-index: var(--cmds-interface-simple-drinks-menu-overlay-layer);
+}
+
+.cmds-simple-drinks-menu.is-open .cmds-simple-drinks-menu-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.cmds-simple-drinks-menu-panel__inner {
+    background: $cmds-g-color-white;
+    box-shadow: $cmds-simple-drinks-menu-panel-shadow;
+    font-size: rem($cmds-g-font-size--base);
+    height: 100vh;
+    pointer-events: none;
+    position: fixed;
+    right: 0;
+    top: 0;
+    transform: translateX(100%);
+    transition: transform $cmds-g-transition-base ease;
+    width: var(--cmds-interface-simple-drinks-menu-panel-width);
+    z-index: var(--cmds-interface-simple-drinks-menu-panel-layer);
+}
+
+.cmds-simple-drinks-menu-panel__form {
+    font-size: 0; // have to force firefox to collapse.
+}
+
+.cmds-simple-drinks-menu-panel__inner:focus {
+    outline: 0;
+}
+
+.cmds-simple-drinks-menu-panel.is-active .cmds-simple-drinks-menu-panel__inner {
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.cmds-simple-drinks-menu.is-open .cmds-drinks-menu-panel--primary .cmds-simple--menu-panel__inner {
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.cmds-simple-drinks-menu-panel__header {
+    align-items: center;
+    border-bottom: 1px solid $cmds-simple-drinks-menu-panel-header-border-color;
+    display: flex;
+    height: rem($cmds-simple-drinks-menu-panel-header-height);
+    justify-content: space-between;
+    padding-left: rem($cmds-g-space-medium);
+    padding-right: rem($cmds-g-space-base);
+    position: relative;
+    width: var(--cmds-interface-simple-drinks-menu-panel-width);
+    z-index: $cmds-g-layer-2;
+}
+
+.cmds-simple-drinks-menu-panel.cmds-simple-drinks-menu-panel--secondary {
+    .cmds-simple-drinks-menu-panel__back-button {
+        margin-left: rem(-$cmds-g-space-tiny);
+    }
+}
+
+.cmds-simple-drinks-menu-panel__contents {
+    height: calc(100vh - 80px);
+    overflow-y: auto;
+    padding-bottom: rem($cmds-g-space-base);
+    padding-top: rem($cmds-g-space-base);
+}
+
+.cmds-simple-drinks-menu-panel.cmds-simple-drinks-menu-panel--horizontal-spacing-medium .cmds-simple-drinks-menu-panel__contents {
+    padding-left: rem($cmds-g-space-medium);
+    padding-right: rem($cmds-g-space-medium);
+}
+
+.cmds-simple-drinks-menu-panel.cmds-simple-drinks-menu-panel--horizontal-spacing-none .cmds-simple-drinks-menu-panel__contents {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.cmds-simple-drinks-menu-panel__contents-inner {
+    padding-bottom: rem($cmds-g-space-base);
+}
+
+.cmds-simple-drinks-menu-panel__control-button-wrapper,
+.cmds-simple-drinks-menu-panel__close {
+    position: relative;
+}
+
+.cmds-simple-drinks-menu-panel__control-button-wrapper:hover {
+    z-index: $cmds-g-layer-1;
+}
+
+/**
+ * Overriding CMDS TooltipPopover to give access to adjusting width of the tooltip via CSS custom prop.
+ * This is the alternative to adding more customisation via the API.
+ */
+:not(.cmds-simple-drinks-menu-panel__close) .cmds-simple-drinks-menu-panel__control-button-wrapper .cmds-tooltip-popover {
+    width: var(--cmds-interface-simple-drinks-menu-control-button-infotip-width);
+}
+
+.cmds-simple-drinks-menu-panel__close .cmds-simple-drinks-menu-panel__control-button-infotip {
+    display: none;
+    left: -19px;
+    position: absolute;
+    top: calc(100% + 16px);
+}
+
+.cmds-simple-drinks-menu-menu-panel__control-button-infotip {
+    display: none;
+    left: var(--cmds-interface-drinks-menu-control-button-infotip-position-left);
+    position: absolute;
+    top: calc(100% + 16px);
+}
+
+.cmds-simple-drinks-menu-panel__control-button:hover + .cmds-simple-drinks-menu-panel__control-button-infotip,
+.cmds-simple-drinks-menu-panel__control-button:focus-within + .cmds-simple-drinks-menu-panel__control-button-infotip,
+.cmds-simple-drinks-menu-panel__close-button:hover + .cmds-simple-drinks-menu-panel__control-button-infotip,
+.cmds-simple-drinks-menu-panel__close-button:focus-within + .cmds-simple-drinks-menu-panel__control-button-infotip {
+    display: block;
+}
+
+.cmds-simple-drinks-menu-panel__controls {
+    display: flex;
+    margin-right: rem(-$cmds-g-space-tiny);
+}
+
+.cmds-simple-drinks-menu-panel__controls > * + * {
+    margin-left: rem($cmds-g-space-micro);
+}
