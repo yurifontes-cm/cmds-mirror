@@ -7,10 +7,12 @@ import {ContentErrorBoundary} from '../../components/ContentErrorBoundary';
 import {Tabs, Tab} from '@cmds/tabs';
 import {docsByName} from '../../data/docsByName';
 import {docsVariablesByName} from '../../data/docsVariablesByName';
+import {docsThemingByName} from '../../data/docsThemingByName';
 
 import {TechnicalSpecifications} from './TechnicalSpecifications';
 import {ExamplesPanel} from './ExamplesPanel';
 import {DesignSpecs} from './DesignSpecs';
+import {ThemingSpecs} from './ComponentTheming';
 import {useLocation} from 'react-router-dom';
 
 export interface TechSpecDescription {
@@ -48,6 +50,10 @@ const ComponentDoc = ({
     const {folderName} = libraryComponent;
 
     const componentSpecs = variablesLookup[name] as any;
+
+    const themingLookup = docsThemingByName as any;
+
+    const themingSpecs = themingLookup[name];
 
     const componentName = name.toLowerCase().replace(/\s+/g, '-');
 
@@ -145,6 +151,12 @@ const ComponentDoc = ({
                     {componentSpecs.length > 0 && (
                         <Tab id="design" title="Design specification">
                             <DesignSpecs componentSpecs={componentSpecs} />
+                        </Tab>
+                    )}
+
+                    {themingSpecs.length > 0 && (
+                        <Tab id="theming" title="Theming">
+                            <ThemingSpecs themingSpecs={themingSpecs} />
                         </Tab>
                     )}
                 </Tabs>
