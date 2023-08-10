@@ -174,6 +174,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 ref={exampleState.hasCustomRef ? searchInputExampleRef : undefined}
                 {...{
                     hideLabel: !exampleState.showLabel,
+                    connectRight: displayConnectRight[exampleState.connectRight],
                 }}
             />,
         'input-ref': <RefInput />,
@@ -209,7 +210,7 @@ const controls = [
     },
     {
         name: 'Connect right',
-        viewCategories: ['input'],
+        viewCategories: ['input', 'search-input'],
         id: 'connectRight',
         type: 'union',
         values: [

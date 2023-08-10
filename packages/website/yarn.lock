@@ -1597,10 +1597,10 @@
     "@cm-utils/use-previous" "^1.0.1"
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/input@^17.0.2":
-  version "17.0.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/input/-/input-17.0.2.tgz#0a0bb9c4f9f9707a78f6c36326ea8f4944ce976d"
-  integrity sha512-yU4gK3Uoe0Dq/R65PPpbe95gWSkoRLyaHjiFwUQnoOr0cd3RwN45sam+kXLlLa1yeCvQsBZ8v7SVTOWRGsfRSA==
+"@cmds/input@^17.1.1-0":
+  version "17.1.1-0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/input/-/input-17.1.1-0.tgz#3d659eb58485e40279b6b5ee63c35b9ef0a35a77"
+  integrity sha512-/T9forwe6EYDni4eNEKRrtwu5WXLaatjI/Ve9a/0S5LwpKSEP9Y8ayg/0VunZw15xYo//gDrkBnOdhaFlBNA+w==
 
 "@cmds/lozenge@^4.0.1":
   version "4.0.1"

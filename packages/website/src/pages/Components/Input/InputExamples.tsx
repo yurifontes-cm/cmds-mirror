@@ -49,7 +49,7 @@ const controls = [
     {
         name: 'Connect right',
         viewCategories: ['single'],
-        viewSubCategories: ['input'],
+        viewSubCategories: ['input', 'search-input'],
         id: 'connectRight',
         type: 'union',
         values: [
@@ -266,6 +266,7 @@ const InputExamples = () => {
                         value={searchTerm}
                         {...{
                             hideLabel: !exampleState.showLabel,
+                            connectRight: displayConnectRight[exampleState.connectRight],
                         }}
                     />
                 }
@@ -459,6 +460,33 @@ const Example = () => {
             value={searchTerm} ${
                 exampleState.showLabel ? `
             hideLabel={false}` : ''
+            } ${
+                    exampleState.connectRight === 'select'
+                ? `
+            connectRight={
+                <Select
+                    defaultValue=""
+                    label="Suffix"
+                    hideLabel={true}
+                    id="name-suffix"
+                    placeholderText="Choose name suffix..."
+                >
+                    <option>esq.</option>
+                    <option>B.A.</option>
+                    <option>B.A., Hons.</option>
+                    <option>M.A.</option>
+                    <option>M.Sc.</option>
+                    <option>M.Eng</option>
+                    <option>M.D.</option>
+                    <option>Ph.D.</option>
+                    <option>D.Phil.</option>
+                </Select>
+            }`
+                : ''
+                } ${exampleState.connectRight === 'button'
+                ? `
+            connectRight={<Button appearance="flat-primary" id="example-input-connect-right">Submit</Button>}`
+                : ''
             }
         />
     );
