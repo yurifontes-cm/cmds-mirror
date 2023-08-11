@@ -1,127 +1,183 @@
 const categories = {
-	global: 'Global',
+    global: 'Global',
     local: 'Local',
 }
 
-/**
- * Example:
- * {
-        description: 'Text color', // What it is
-        id: 'cmds-toast-text-color', // used only for unique key
-        value: '--cmds-g-color-text-primary', // the actual value to map to
+const variables = [
+    {
+        description: 'Background', // What it is
+        id: 'cmds-typeahead-background', // used only for unique key
+        value: '--cmds-g-form-background-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Text colour', // What it is
+        id: 'cmds-typeahead-text-color', // used only for unique key
+        value: '--cmds-g-form-text-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background',// for swatch
     },
- */
-
-const variables = [
     {
-        description: 'Group heading text color', // What it is
-        id: 'cmds-interface-typeahead-group-heading-text-color', // used only for unique key
-        value: '--cmds-interface-typeahead-group-heading-text-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-    {
-        description: 'Separator color', // What it is
-        id: 'cmds-interface-typeahead-separator-color', // used only for unique key
-        value: '--cmds-interface-typeahead-separator-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-    {
-        description: 'Indicator color', // What it is
-        id: 'cmds-interface-typeahead-indicator-color', // used only for unique key
-        value: '--cmds-interface-typeahead-indicator-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-    {
-        description: 'Indicator active color', // What it is
-        id: 'cmds-interface-typeahead-indicator-active-color', // used only for unique key
-        value: '--cmds-interface-typeahead-indicator-active-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-
-    {
-        description: 'Indicator hover color', // What it is
-        id: 'cmds-interface-typeahead-indicator-hover-color', // used only for unique key
-        value: '--cmds-interface-typeahead-indicator-hover-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-
-    {
-        description: 'Menu border color', // What it is
-        id: 'cmds-interface-typeahead-menu-border-color', // used only for unique key
-        value: '--cmds-interface-typeahead-menu-border-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-
-    {
-        description: 'Menu background color', // What it is
-        id: 'cmds-interface-typeahead-menu-background-color', // used only for unique key
-        value: '--cmds-interface-typeahead-menu-background-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-
-    {
-        description: 'Multi-value background color', // What it is
-        id: 'cmds-interface-typeahead-multi-value-background-color', // used only for unique key
-        value: '--cmds-interface-typeahead-multi-value-background-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-
-    {
-        description: 'Multi-value text color', // What it is
-        id: 'cmds-interface-typeahead-multi-value-text-color', // used only for unique key
-        value: '--cmds-interface-typeahead-multi-value-text-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-
-    {
-        description: 'Option text color', // What it is
-        id: 'cmds-interface-typeahead-option-text-color', // used only for unique key
-        value: '--cmds-interface-typeahead-option-text-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-
-    {
-        description: 'Option hover background color', // What it is
-        id: 'cmds-interface-typeahead-option-hover-background-color', // used only for unique key
-        value: '--cmds-interface-typeahead-option-hover-background-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-
-    {
-        description: 'Option hover text color', // What it is
-        id: 'cmds-interface-typeahead-option-hover-text-color', // used only for unique key
-        value: '--cmds-interface-typeahead-option-hover-text-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-
-    {
-        description: 'Option selected background color', // What it is
-        id: 'cmds-interface-typeahead-option-selected-background-color', // used only for unique key
-        value: '--cmds-interface-typeahead-option-selected-background-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
-    },
-
-    {
-        description: 'Option selected text color', // What it is
-        id: 'cmds-interface-typeahead-option-selected-text-color', // used only for unique key
-        value: '--cmds-interface-typeahead-option-selected-text-color', // the actual value to map to
-        category: categories.local, // for categorization
+        description: 'Border colour', // What it is
+        id: 'cmds-typeahead-border-color', // used only for unique key
+        value: '--cmds-g-form-border-color', // the actual value to map to
+        category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Hover border colour', // What it is
+        id: 'cmds-typeahead-hover-border-color', // used only for unique key
+        value: '--cmds-g-form-hover-border-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Hover shadow colour', // What it is
+        id: 'cmds-typeahead-hover-shadow-color', // used only for unique key
+        value: '--cmds-g-form-hover-shadow-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Focus border colour', // What it is
+        id: 'cmds-typeahead-focus-border-color', // used only for unique key
+        value: '--cmds-g-form-focus-border-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Focus ring inner colour', // What it is
+        id: 'cmds-typeahead-focus-ring-inner-color', // used only for unique key
+        value: '--cmds-g-form-focus-inner-ring-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Focus ring outer colour', // What it is
+        id: 'cmds-typeahead-focus-ring-outer-color', // used only for unique key
+        value: '--cmds-g-form-focus-outer-ring-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Invalid border colour', // What it is
+        id: 'cmds-typeahead-invalid-border-color', // used only for unique key
+        value: '--cmds-g-form-invalid-border-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Invalid hover border colour', // What it is
+        id: 'cmds-typeahead-invalid-hover-border-color', // used only for unique key
+        value: '--cmds-g-form-invalid-hover-border-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Group heading text colour',
+        id: 'cmds-typeahead-group-heading-text-color',
+        value: '--cmds-interface-typeahead-group-heading-text-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Separator colour',
+        id: 'cmds-typeahead-separator-color',
+        value: '--cmds-interface-typeahead-separator-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Indicator icon colour',
+        id: 'cmds-typeahead-indicator-color',
+        value: '--cmds-interface-typeahead-indicator-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Indicator icon hover colour',
+        id: 'cmds-typeahead-indicator-hover-color',
+        value: '--cmds-interface-typeahead-indicator-hover-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Indicator icon active colour',
+        id: 'cmds-typeahead-indicator-active-color',
+        value: '--cmds-interface-typeahead-indicator-active-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Multi value background colour',
+        id: 'cmds-typeahead-multi-value-background-color',
+        value: '--cmds-interface-typeahead-multi-value-background-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Multi value text colour',
+        id: 'cmds-typeahead-multi-value-text-color',
+        value: '--cmds-interface-typeahead-multi-value-text-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Menu background colour',
+        id: 'cmds-typeahead-menu-background-color',
+        value: '--cmds-interface-typeahead-menu-background-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Menu border colour',
+        id: 'cmds-typeahead-menu-border-color',
+        value: '--cmds-interface-typeahead-menu-border-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Menu text colour',
+        id: 'cmds-typeahead-menu-text-color',
+        value: '--cmds-interface-typeahead-menu-text-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Menu option text colour',
+        id: 'cmds-typeahead-option-text-color',
+        value: '--cmds-interface-typeahead-option-text-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Menu option hover background colour',
+        id: 'cmds-typeahead-option-hover-background-color',
+        value: '--cmds-interface-typeahead-option-hover-background-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Menu option hover text colour',
+        id: 'cmds-typeahead-option-hover-text-color',
+        value: '--cmds-interface-typeahead-option-hover-text-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Menu option selected background colour',
+        id: 'cmds-typeahead-option-selected-background-color',
+        value: '--cmds-interface-typeahead-option-selected-background-color',
+        category: categories.local,
+        displayProperty: 'background',
+    },
+    {
+        description: 'Menu option selected text colour',
+        id: 'cmds-typeahead-option-selected-text-color',
+        value: '--cmds-interface-typeahead-option-selected-text-color',
+        category: categories.local,
+        displayProperty: 'background',
     },
 ];
 
