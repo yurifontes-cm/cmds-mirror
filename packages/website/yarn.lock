@@ -1658,12 +1658,12 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/select/-/select-15.1.0.tgz#9cfcd29349527489d18e781a56e801a9c676443e"
   integrity sha512-rlZPKR78zYU24Pl1vUs+hEV8ocEBxqXtv6pSEjT68vYaVwD+RDZrAv4QDfFsAutfgRozBirdnEjio1fbVVGVgQ==
 
-"@cmds/skeleton-loader@^4.0.1":
-  version "4.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/skeleton-loader/-/skeleton-loader-4.0.1.tgz#a26ddb6424092138c5cef07797fd8b9ee1172250"
-  integrity sha512-5BF9X0XyIcHmuHX6J80l2KKdBY2GgVt1sYm77GoWj0afGGiwqR/I4x5HbSPcbKP6KjaXgSy39ZM3Cf3s5DGNGg==
+"@cmds/skeleton-loader@^4.1.0":
+  version "4.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/skeleton-loader/-/skeleton-loader-4.1.0.tgz#3d83d195884b48c626c1e4e4e2ac2f8de551106c"
+  integrity sha512-XcuEZi/Pd3MRDXqVoxXUa4p/6KJXbjwsnasq1HUjSZM7tgABHlLXlBwKQWATss5iDXKGf452pVKy698PwdBmrw==
   dependencies:
-    "@cmds/css-internal" "^6.1.0"
+    "@cmds/css-internal" "^8.1.0"
     prop-types "^15.7.2"
 
 "@cmds/snackbar@^0.1.4":

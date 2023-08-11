@@ -3,17 +3,14 @@ const categories = {
     local: 'Local',
 }
 
-/**
- * Example:
- * {
-        description: 'Text color', // What it is
-        id: 'cmds-toast-text-color', // used only for unique key
-        value: '--cmds-g-color-text-primary', // the actual value to map to
-        category: categories.global, // for categorization
+const variables = [
+    {
+        description: 'Spinner color', // What it is
+        id: 'cmds-spinner-color', // used only for unique key
+        value: '--cmds-interface-spinner-color', // the actual value to map to
+        category: categories.local, // for categorization
         displayProperty: 'background',// for swatch
     },
- */
-
-const variables = [];
+];
 
 module.exports = variables;
