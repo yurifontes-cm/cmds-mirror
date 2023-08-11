@@ -42,7 +42,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-toast-padding',
-		'value': 'rem($cmds-g-space-base)',
+		'value': '$cmds-g-space-base',
 		category: categories.spacing,
         displayProperty: 'padding',
 	},

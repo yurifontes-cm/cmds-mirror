@@ -9,9 +9,9 @@
     --cmds-interface-toast-border-radius: rem($cmds-toast-border-radius);
     --cmds-interface-toast-box-shadow: $cmds-toast-shadow;
     --cmds-interface-toast-max-width: rem($cmds-toast-max-width);
-    --cmds-interface-toast-vertical-padding: $cmds-toast-padding;
+    --cmds-interface-toast-vertical-padding: rem($cmds-toast-padding);
     --cmds-interface-toast-left-padding: calc(
-        $cmds-toast-padding + px($cmds-toast-status-line-width)
+        rem($cmds-toast-padding) + px($cmds-toast-status-line-width)
     ); // side border width
     --cmds-interface-toast-right-padding: rem($cmds-g-space-large);
     --cmds-interface-toast-side-border-radius: rem($cmds-toast-status-line-border-radius);

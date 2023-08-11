@@ -7,14 +7,57 @@ import {FontSizeVariableDisplay} from '../../components/FontSizeVariableDisplay'
 interface DesignSpecs {
     componentSpecs: any;
 }
-const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
+
+const getCustomProperty = (value: string) => {
     const customPropStyles = getComputedStyle(document.documentElement);
 
-    const getSpecByCategory = (categoryName: string) => {
-        return componentSpecs.filter((spec: any) => {
-            return spec.category === categoryName;
-        });
-    };
+    /**
+     * case 1 $somefuckingproperty
+     * case 2 rem($someproperty);
+     * case 3 something $somethingelse
+     * case 4 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400'
+     * case 5 rgba($cmdsvalue, 0.5); // not handled
+     */
+
+    const valueWithCustomProp = `${value}`.replaceAll('$', '--').trim();
+
+    /**
+     * case 1 is now: --somefuckingproperty
+     * case 2 is now: rem(--somefuckingproperty)
+     * case 3 is now box-shadow --cmds-g-transition-instant ease
+     */
+
+    // [somefuckingproperty]
+    // [rem()]
+    // [box-shadow, '--cmds, 'ease'];
+
+    const multiValueParse = valueWithCustomProp.split(' ').map((valueProperty, index, arr) => {
+
+        const endsWithComma = valueProperty.endsWith(',');
+
+        const startsWithDashes = valueProperty.startsWith('--');
+
+        if (!startsWithDashes) {
+            return valueProperty;
+        }
+
+        if (endsWithComma) {
+            const temporaryLookupValue = valueProperty.slice(0, -1);
+            const cssPropertyValue = customPropStyles.getPropertyValue(temporaryLookupValue);
+
+            return `${cssPropertyValue},`;
+        }
+
+        const customPropValue = customPropStyles.getPropertyValue(valueProperty);
+
+        return customPropValue || valueProperty;
+    }).join(' ');
+
+    return {
+        value: multiValueParse,
+    }
+}
+const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
 
     const categoryHeadings: {[key: string]: {heading: string; value: string}} = {
         color: {
@@ -62,15 +105,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
         .reduce((acc: any, curr: any) => {
             const {category, id, value, displayProperty} = curr;
 
-            console.log('id would be: ', id);
-
-            console.log('custom prop value would be: ', `--${id.slice(1)}`);
-
-            const parsedValue = customPropStyles.getPropertyValue(`--${id.slice(1)}`) || value;
-
-            // const parsedValue = getInterpolatedValue(value);
-
-            const variable = {id, value: parsedValue, displayProperty};
+            const variable = {id, value, displayProperty};
 
             const existingCategory = acc[category];
 
@@ -80,7 +115,6 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
             };
         }, {});
 
-    console.log('variables by category: ', variablesByCategory);
 
     return (
         <ComponentPanel>
@@ -106,6 +140,8 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                     {variablesByCategory[categoryName].map((variableItem: any, vId: number) => {
                                         const {id, value, displayProperty} = variableItem;
 
+                                        const customPropDetails = getCustomProperty(value);
+
                                         return (
                                             <Tr key={vId}>
                                                 <Th scope="row">
@@ -122,10 +158,10 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                                 <div>
                                                                     <div
                                                                         className="cmds-docs-variables-table-swatch"
-                                                                        style={{backgroundColor: value}}></div>
+                                                                        style={{backgroundColor: customPropDetails.value}}></div>
                                                                 </div>
                                                                 <div>
-                                                                    <CopyButton>{value}</CopyButton>
+                                                                    <CopyButton>{customPropDetails.value}</CopyButton>
                                                                 </div>
                                                             </div>
                                                         )}
@@ -146,7 +182,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                                                 width: '50px',
                                                                                 height: '20px',
                                                                                 background: '#fff',
-                                                                                boxShadow: value,
+                                                                                boxShadow: customPropDetails.value,
                                                                             }}
                                                                         />
                                                                     </div>
@@ -154,7 +190,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                                 <div className="">
                                                                     <CopyButton
                                                                         style={{textAlign: 'left'}}>
-                                                                        {value}
+                                                                        {customPropDetails.value || value}
                                                                     </CopyButton>
                                                                 </div>
                                                             </div>
@@ -165,7 +201,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                                     <FontSizeVariableDisplay />
                                                                 </div>
                                                                 <div style={{paddingLeft: '8px'}}>
-                                                                    <CopyButton>{value}</CopyButton>
+                                                                    <CopyButton>{customPropDetails.value || value}</CopyButton>
                                                                 </div>
                                                             </div>
                                                         )}
@@ -174,7 +210,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                             displayProperty !== 'box-shadow' &&
                                                             displayProperty !== 'font-size' && (
                                                                 <React.Fragment>
-                                                                    <CopyButton>{value}</CopyButton>
+                                                                    <CopyButton>{customPropDetails.value || value}</CopyButton>
                                                                 </React.Fragment>
                                                             )}
                                                     </React.Fragment>
