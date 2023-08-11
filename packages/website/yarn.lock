@@ -1768,13 +1768,13 @@
     "@cmds/css-internal" "^8.1.0"
     prop-types "^15.7.2"
 
-"@cmds/toggle@^9.0.1":
-  version "9.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/toggle/-/toggle-9.0.1.tgz#aa7f7bbd969ab61822eff31cfb4deafe7c17fb0d"
-  integrity sha512-7EdmlZzXM2c4FCyJR5gHCTC0w7lXWICYqD2+8685vBeUV1wsLSk6PpLXgzX3/AldnSvr/rIp67BwQPOTp4nMpw==
+"@cmds/toggle@^9.1.0":
+  version "9.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/toggle/-/toggle-9.1.0.tgz#50a064e6a3ec6d413a3e4a4c969f938838de7c21"
+  integrity sha512-jC1T6mKxTmTkZYdr7bnY7fHE8rJoM0Z/f0yKbAB/arBVVbpkdAct/LMumhnTLw2CNi6fKO3wgzB5T7DQ064tHw==
   dependencies:
     "@cm-utils/is-nil" "^3.2.0"
-    "@cmds/css-internal" "^6.1.0"
+    "@cmds/css-internal" "^8.1.0"
     classnames "^2.2.6"
     prop-types "^15.7.2"
 

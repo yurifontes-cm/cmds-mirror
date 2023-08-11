@@ -24,7 +24,7 @@ const CustomPropTable = ({rows}: any) => {
                 return (
                     <Tr key={`custom-${index}`}>
                         <Td>
-                            <CopyButton><code>{row.name}</code></CopyButton>
+                            <CopyButton style={{textAlign: 'left'}}><code>{row.name}</code></CopyButton>
                         </Td>
                         <Td>
                             <MarkdownParser data={row.description} />

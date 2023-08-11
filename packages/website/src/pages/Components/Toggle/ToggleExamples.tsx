@@ -109,7 +109,6 @@ const ToggleExamples = () => {
                                 {...{
                                     hideLabel: exampleState.hideLabel,
                                     disabled: exampleState.isDisabled,
-                                    ...exampleState,
                                 }}
                                 orientation={exampleState.orientation === 'orientation-default' ? 'default' : exampleState.orientation}
                                 id="example-toggle"
