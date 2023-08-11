@@ -24,6 +24,8 @@ const getCustomProperty = (value: string) => {
 
     const isRgba = valueWithCustomProp.startsWith('rgba')
 
+    const isRem = valueWithCustomProp.startsWith('rem');
+
     // if it's a color function we need to just look for the value and interpolate it
 
     if (isRgba) {
@@ -42,7 +44,13 @@ const getCustomProperty = (value: string) => {
 
     }
 
-    // const check = valueWithCustomProp.match(valueWithCustomProp);
+    if (isRem) {
+        const matcher = valueWithCustomProp.match(/rem\((.+)\)/);
+
+        return {
+            value: matcher[1],
+        }
+    }
 
     /**
      * case 1 is now: --somefuckingproperty
