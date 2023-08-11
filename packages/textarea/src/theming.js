@@ -54,15 +54,15 @@ const variables = [
         displayProperty: 'background', // for swatch
     },
     {
-        description: 'Focus ring inner color', // What it is
-        id: 'cmds-textarea-focus-ring-inner-color', // used only for unique key
+        description: 'Focus inner ring color', // What it is
+        id: 'cmds-textarea-focus-inner-ring-color', // used only for unique key
         value: '--cmds-g-form-focus-inner-ring-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
     {
-        description: 'Focus ring outer color', // What it is
-        id: 'cmds-textarea-focus-ring-outer-color', // used only for unique key
+        description: 'Focus outer ring color', // What it is
+        id: 'cmds-textarea-focus-outer-ring-color', // used only for unique key
         value: '--cmds-g-form-focus-outer-ring-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch

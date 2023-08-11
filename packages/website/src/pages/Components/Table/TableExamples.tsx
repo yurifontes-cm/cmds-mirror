@@ -70,8 +70,8 @@ const controls = [
                 id: 'hasCustomActions',
             },
             {
-                name: 'Favorite rows',
-                id: 'isFavoriteEnabled',
+                name: 'Favourite rows',
+                id: 'isFavouriteEnabled',
             },
         ],
     },
@@ -105,7 +105,7 @@ const TableExamples = () => {
         isSticky: false,
         hasStickyOffset: false,
         isSelectable: false,
-        isFavoriteEnabled: false,
+        isFavouriteEnabled: false,
         hasCustomActions: false,
         density: 'x-compact',
         isLeftAligned: false,
@@ -113,7 +113,7 @@ const TableExamples = () => {
 
     const [selectedTableRows, updateSelectedTableRows] = useState([] as any);
 
-    const [favouritedTableRows, updateFavoritedTableRows] = useState([] as any);
+    const [favouritedTableRows, updateFavouritedTableRows] = useState([] as any);
 
     const isAllSelected = {
         'regular': selectedTableRows.length === tableData.length,
@@ -140,13 +140,13 @@ const TableExamples = () => {
         }
     };
 
-    const onFavoriteChange = (rowId: string) => {
-        const isFavorited = (favouritedTableRows as any).includes(rowId);
+    const onFavouriteChange = (rowId: string) => {
+        const isFavourited = (favouritedTableRows as any).includes(rowId);
 
-        if (isFavorited) {
-            updateFavoritedTableRows(favouritedTableRows.filter((id: string) => id !== rowId));
+        if (isFavourited) {
+            updateFavouritedTableRows(favouritedTableRows.filter((id: string) => id !== rowId));
         } else {
-            updateFavoritedTableRows([rowId, ...favouritedTableRows]);
+            updateFavouritedTableRows([rowId, ...favouritedTableRows]);
         }
     }
 
@@ -266,8 +266,8 @@ const TableExamples = () => {
         data.map((item, i) => (
             <Tr
                 key={item.id}
-                isFavorited={favouritedTableRows.includes(item.id)}
-                onFavorite={exampleState.isFavoriteEnabled ? () => onFavoriteChange(item.id) : undefined}
+                isFavourited={favouritedTableRows.includes(item.id)}
+                onFavourite={exampleState.isFavouriteEnabled ? () => onFavouriteChange(item.id) : undefined}
                 onSelect={exampleState.isSelectable ? () => onSelectChange(item.id) : undefined}
                 isSelected={
                     exampleState.isSelectable && selectedTableRows.includes(item.id)
@@ -412,9 +412,9 @@ const TableExamples = () => {
                                 },
                                 isDestructiveAction: true,
                             },
-                        ]}${exampleState.isFavoriteEnabled ? `
-                        isFavorited={favouritedTableRows.includes(id)} // write your own function
-                        onFavorite={() => onFavoriteChange(id)}` : ``} ${exampleState.isSelectable
+                        ]}${exampleState.isFavouriteEnabled ? `
+                        isFavourited={favouritedTableRows.includes(id)} // write your own function
+                        onFavourite={() => onFavouriteChange(id)}` : ``} ${exampleState.isSelectable
             ? `
                         onSelect={() => {onSelectChange(id)}} // write your own function`
             : ''
