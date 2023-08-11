@@ -62,7 +62,11 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
         .reduce((acc: any, curr: any) => {
             const {category, id, value, displayProperty} = curr;
 
-            const parsedValue = customPropStyles.getPropertyValue(`--${id.slice(1)}`);
+            console.log('id would be: ', id);
+
+            console.log('custom prop value would be: ', `--${id.slice(1)}`);
+
+            const parsedValue = customPropStyles.getPropertyValue(`--${id.slice(1)}`) || value;
 
             // const parsedValue = getInterpolatedValue(value);
 
@@ -75,6 +79,8 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                 [category]: [...(existingCategory || []), variable],
             };
         }, {});
+
+    console.log('variables by category: ', variablesByCategory);
 
     return (
         <ComponentPanel>
