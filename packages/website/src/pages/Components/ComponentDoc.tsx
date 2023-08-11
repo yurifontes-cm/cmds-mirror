@@ -64,9 +64,11 @@ const ComponentDoc = ({
         design: 'design',
         technical: 'technical',
         interaction: 'interaction',
+        theming: 'theming',
         0: 'examples',
         1: 'technical',
         2: 'design',
+        3: 'theming',
     };
 
     const location = useLocation();

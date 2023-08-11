@@ -29,7 +29,7 @@ const variables = [
         id: 'cmds-toast-box-shadow', // used only for unique key
         value: '--cmds-interface-toast-box-shadow', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'box-shadow',// for swatch
     },
     {
         description: 'Border color', // What it is
