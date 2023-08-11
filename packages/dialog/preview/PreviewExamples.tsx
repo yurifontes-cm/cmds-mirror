@@ -12,6 +12,7 @@ import {createDialogExamples} from './CreateDialogExamples';
 import {alertDialogExamples} from './AlertDialogExamples';
 import {choiceDialogExamples} from './ChoiceDialogExamples';
 import {contentDialogExamples} from './ContentDialogExamples';
+import {contentToChoiceDialogExamples} from './ContentToChoiceDialogExamples';
 
 const controls = [
     {
@@ -421,6 +422,7 @@ const examples = [
     ...choiceDialogExamples,
     ...createDialogExamples,
     ...contentDialogExamples,
+    ...contentToChoiceDialogExamples,
     ...staticExamples,
 ];
 
