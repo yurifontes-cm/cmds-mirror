@@ -3,6 +3,7 @@ import {ComponentPanel} from '../../components/ComponentPanel';
 import {Table, Tr, Th, Td} from '../../components/Table';
 import {CopyButton} from '../../components/CopyButton';
 import {FontSizeVariableDisplay} from '../../components/FontSizeVariableDisplay';
+import {hexToRgb} from '@cm-utils/hex-to-rgb';
 
 interface DesignSpecs {
     componentSpecs: any;
@@ -20,6 +21,28 @@ const getCustomProperty = (value: string) => {
      */
 
     const valueWithCustomProp = `${value}`.replaceAll('$', '--').trim();
+
+    const isRgba = valueWithCustomProp.startsWith('rgba')
+
+    // if it's a color function we need to just look for the value and interpolate it
+
+    if (isRgba) {
+        const newValue = valueWithCustomProp.replace(/--.+,/gm, (match) => {
+            const lookup = match.slice(0, -1);
+            const hexCode = customPropStyles.getPropertyValue(lookup);
+
+            const rgb = hexToRgb(hexCode);
+
+            return `${rgb.red}, ${rgb.green}, ${rgb.blue},`;
+        });
+
+        return {
+            value: newValue,
+        };
+
+    }
+
+    // const check = valueWithCustomProp.match(valueWithCustomProp);
 
     /**
      * case 1 is now: --somefuckingproperty
@@ -154,7 +177,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                 <Td verticalAlign="middle">
                                                     <React.Fragment>
                                                         {(displayProperty === 'background' || displayProperty === 'color') && (
-                                                            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+                                                            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small" style={{textAlign: 'left'}}>
                                                                 <div>
                                                                     <div
                                                                         className="cmds-docs-variables-table-swatch"
@@ -187,7 +210,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                                         />
                                                                     </div>
                                                                 </div>
-                                                                <div className="">
+                                                                <div style={{textAlign: 'left'}} className="">
                                                                     <CopyButton
                                                                         style={{textAlign: 'left'}}>
                                                                         {customPropDetails.value || value}
@@ -210,7 +233,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                             displayProperty !== 'box-shadow' &&
                                                             displayProperty !== 'font-size' && (
                                                                 <React.Fragment>
-                                                                    <CopyButton>{customPropDetails.value || value}</CopyButton>
+                                                                    <CopyButton style={{textAlign: 'left'}}>{customPropDetails.value || value}</CopyButton>
                                                                 </React.Fragment>
                                                             )}
                                                     </React.Fragment>
