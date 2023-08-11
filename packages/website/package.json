@@ -64,7 +64,7 @@
     "@cmds/overflow-menu": "^10.0.0",
     "@cmds/progress": "^7.0.0",
     "@cmds/radio": "^7.0.1",
-    "@cmds/select": "^15.0.5",
+    "@cmds/select": "^15.1.0",
     "@cmds/skeleton-loader": "^4.0.1",
     "@cmds/snackbar": "^0.1.4",
     "@cmds/spacing": "^3.2.5",
