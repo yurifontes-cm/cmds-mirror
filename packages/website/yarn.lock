@@ -1497,12 +1497,12 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/dialog@^7.1.0":
-  version "7.1.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-7.1.0.tgz#48f359f4f84da79b203327c642199a9ba01e719c"
-  integrity sha512-n1FE7xXO/dMb3xUASnhXtS/TF4MA2jsaoHRSZPDTllrGsVWc+ThuDMRP9CrssXYd65+UYkwC2FBjuBfuVjYlDw==
+"@cmds/dialog@^8.0.0":
+  version "8.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-8.0.0.tgz#82d4ff314c791cbb0cf3cdbd4252cb7f0e34efb2"
+  integrity sha512-RrUEw1afOYLyo8uqu9lIgEjxmkTjWGgdCdwWv0U2T4QvL8jKD0HVR+VYSB8DN3cBC77XJ1e6s0+GMw27F4/GLQ==
   dependencies:
-    "@cmds/css-internal" "^6.1.0"
+    "@cmds/css-internal" "^8.2.0"
 
 "@cmds/divider@^4.1.0":
   version "4.1.0"
