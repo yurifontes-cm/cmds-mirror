@@ -1,6 +1,11 @@
+#### 7.2.0 (14 Aug 2023)
+* Fix: `--cmds-interface-progress-heading-text-color` custom property value that didn’t have a properly coded fallback.
+* Update: `css-internal` package.
+* Change: Rename internal CSS classes.
+
 #### 7.1.0 (11 Jul 2023)
 * Change: Open component up to global theming with custom props.
-* Change: Update `css-internal` package.
+* Update: `css-internal` package.
 
 #### 7.0.0 (5 Jun 2023)
 * Change: Update component to be function-based.

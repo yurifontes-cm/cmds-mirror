@@ -41,9 +41,9 @@ const PulsingBar = ({progressStyle, line, pulseColor}: PulsingBarProps) => (
             </rect>
         </pattern>
 
-        <path className="cmds-progress__path cmds-progress__bg" d={line} />
+        <path className="cmds-progress__path cmds-progress__background" d={line} />
         <line
-            className="cmds-progress__path cmds-progress__fg cmds-progress--pulse"
+            className="cmds-progress__path cmds-progress__foreground"
             x1="0"
             x2="100%"
             y1="0"

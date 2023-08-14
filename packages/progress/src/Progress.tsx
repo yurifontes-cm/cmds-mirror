@@ -92,6 +92,7 @@ const Progress = ({
         [`cmds-progress--speed-${speed}`]: true,
         [`cmds-progress--${appearanceType}`]: appearanceType,
         [`cmds-progress--${color}`]: colorType && !showPulsingBar,
+        'cmds-progress--is-pulsing': showPulsingBar,
     });
 
     const svgPath = {
@@ -150,11 +151,11 @@ const Progress = ({
                                 stroke: backgroundColor,
                                 strokeWidth,
                             }}
-                            className="cmds-progress__path cmds-progress__bg"
+                            className="cmds-progress__path cmds-progress__background"
                             d={svgPath.line}
                         />
                         <path
-                            className="cmds-progress__path cmds-progress__fg"
+                            className="cmds-progress__path cmds-progress__foreground"
                             d={svgPath.line}
                             style={progressStyle}
                         />

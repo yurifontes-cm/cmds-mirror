@@ -21,7 +21,7 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }
 
 
@@ -51,7 +51,7 @@
     --cmds-g-color-border-primary: orange;
     --cmds-g-color-focus: orange;
 
-    --cmds-interface-progress-heading-text-color: deeppink;
+    --cmds-interface-progress-heading-text-color: orange;
     --cmds-interface-progress-description-text-color: dodgerblue;
 
     --cmds-interface-progress-background-color-base: rgb(125, 125, 125, 0.6);
