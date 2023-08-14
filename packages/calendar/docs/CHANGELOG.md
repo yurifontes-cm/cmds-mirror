@@ -1,3 +1,6 @@
+#### 4.2.0 (22 Jun 2023)
+* Add: ability to pass in a custom format instead of just iso strings.
+
 #### 4.1.0 (20 Jun 2023)
 * Add: `isClearable` option to hide the clear button. Defaults to `false`.
 
