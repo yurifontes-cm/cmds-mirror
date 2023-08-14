@@ -3,6 +3,7 @@
 
 :root {
     --cmds-interface-checkbox-spacing-between: rem($cmds-checkbox-spacing-between);
+    --cmds-interface-checkbox-label-font-size: rem($cmds-checkbox-label-font-size);
 }
 
 .cmds-checkbox {
@@ -51,7 +52,7 @@
     );
     --solar-interface-checkbox-checked-focus-box-outer-ring-size: 4px;
     --solar-interface-checkbox-checked-focus-box-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
-    --solar-interface-checkbox-label-font-size: rem($cmds-checkbox-label-font-size);
+    --solar-interface-checkbox-label-font-size: var(--cmds-interface-checkbox-label-font-size);
     --solar-interface-checkbox-box-width: rem(16);
     --solar-interface-checkbox-box-height: rem(16);
     --solar-interface-checkbox-tick-color: var(--cmds-g-form-control-tick-color, $cmds-g-form-control-tick-color);

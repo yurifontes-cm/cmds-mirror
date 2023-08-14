@@ -27,6 +27,8 @@
     background: #222;
     padding: 1rem;
 
+    --cmds-interface-checkbox-label-font-size: 18px;
+
     --cmds-g-color-text-primary: deeppink;
     --cmds-g-color-focus: lime;
 

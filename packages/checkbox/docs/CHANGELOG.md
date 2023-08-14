@@ -1,3 +1,6 @@
+#### 12.2.1 (14 Aug 2023)
+* Fix: Restore `--cmds-interface-checkbox-label-font-size` custom property that was deleted.
+
 #### 12.2.0 (17 Jul 2023)
 * Change: Replace local custom properties with global custom properties for form control styling.
 * Update: `css-internal` package.
