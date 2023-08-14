@@ -1628,10 +1628,10 @@
     prop-types "^15.7.2"
     react-focus-lock "1.17.0"
 
-"@cmds/overflow-menu@^10.0.0":
-  version "10.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-10.0.0.tgz#3da321df3da1a90990d71592ac572e53e0e5b7c3"
-  integrity sha512-adKRl+Y709PMbYblsFDob5byt4MYZjr/1/y1QOqycJOUGFjL8DK/iqylOS4txWPkj5POyIPYRXCFEoqOM4sK9Q==
+"@cmds/overflow-menu@^10.1.0":
+  version "10.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-10.1.0.tgz#33d1a0276af4d88b5d82d45f44c02a7946fbfdb7"
+  integrity sha512-v/OmGFAkCe8OJfmZI1snL3v0l5I9AXnn1SgzDOq/U19QUlE5VLvDKVpPBy3aIes5wGkU/x6CBuLbF8GpQqOmzw==
   dependencies:
     "@cm-utils/dom-click-outside" "^2.2.0"
     "@cm-utils/react-click-outside" "^3.0.2"
