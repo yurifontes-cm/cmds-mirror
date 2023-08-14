@@ -17,7 +17,7 @@ const variables = [
 		displayProperty: 'font-size',
 	},
 	{
-		'id': '$cmds-card-favorite-icon-dimensions',
+		'id': '$cmds-card-favourite-icon-dimensions',
 		'value': '40',
 		category: categories.size,
 		displayProperty: 'padding',

@@ -1,3 +1,7 @@
+#### 12.0.0 (15 Aug 2023)
+* Change: Rename `onFavorite` property to `onFavourite`.
+* Change: Rename `isFavorited` property to `isFavourited`.
+
 #### 11.0.0 (27 Apr 2023)
 * Add: New `BaseCard` export for a simple version of a card. Can be used to build a more custom card.
 * Change: Update `Card` component to be function based.

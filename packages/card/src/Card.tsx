@@ -49,9 +49,9 @@ interface CardProps {
      */
     isActionsHidden?: boolean;
     /**
-     * Signals if the component favorite state (star) is on.
+     * Signals if the component favourite state (star) is on.
      */
-    isFavorited?: boolean;
+    isFavourited?: boolean;
     /**
      * Signals if the component is highlighted.
      */
@@ -83,9 +83,9 @@ interface CardProps {
      */
     label?: string;
     /**
-     * Function to pass to the component if it can be favorited/starred.
+     * Function to pass to the component if it can be favourited/starred.
      */
-    onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
+    onFavourite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     /**
      * Function to pass to the component if it is a selectable card.
      */
@@ -130,14 +130,14 @@ const Card = ({
     id,
     isActionsHidden,
     isActive,
-    isFavorited,
+    isFavourited,
     isLoading,
     isSelected,
     isHighlighted,
     label,
     isThumbnailLinked = true,
     isTitleLinked = true,
-    onFavorite,
+    onFavourite,
     onSelect,
     subtitle,
     thumbnailSlot,
@@ -149,7 +149,7 @@ const Card = ({
 }: CardProps) => {
     const hasThumbnailOrThumbnailUrl = thumbnailSlot || thumbnailUrl !== undefined;
 
-    const hasActionsOrFavorite = actions || onFavorite || customActionSlot;
+    const hasActionsOrFavourite = actions || onFavourite || customActionSlot;
 
     const classList = classNames({
         'cmds-card': true,
@@ -241,19 +241,19 @@ const Card = ({
                 {subtitle && <div className="cmds-card__subtitle">{subtitle}</div>}
                 {children && <div className="cmds-card__supporting-text">{children}</div>}
             </div>
-            {hasActionsOrFavorite && (
+            {hasActionsOrFavourite && (
                 <div className="cmds-card__overflow-actions">
-                    {onFavorite && (
-                        <div className="cmds-card__favorite-wrapper">
+                    {onFavourite && (
+                        <div className="cmds-card__favourite-wrapper">
                             <input
                                 id={`card-favorite-${id}`}
-                                className="cmds-card__favorite-input"
+                                className="cmds-card__favourite-input"
                                 type="checkbox"
-                                checked={isFavorited}
-                                onChange={onFavorite}
+                                checked={isFavourited}
+                                onChange={onFavourite}
                             />
-                            <div className="cmds-card__favorite-styled">
-                                <StarIcon size="16" isActive={isFavorited} />
+                            <div className="cmds-card__favourite-styled">
+                                <StarIcon size="16" isActive={isFavourited} />
                             </div>
                             <label
                                 className="cmds-g-visuallyhidden"

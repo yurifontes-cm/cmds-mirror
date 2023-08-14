@@ -95,8 +95,8 @@ const controls = [
                 id: 'isMenuPositionChanged',
             },
             {
-                name: 'Favorite',
-                id: 'isFavoriteEnabled',
+                name: 'Favourite',
+                id: 'isFavouriteEnabled',
             },
         ]
     },
@@ -182,7 +182,7 @@ const controlSetup = {
         hasActions: true,
         titleIcon: 'none',
         subtitle: 'default',
-        isFavoriteEnabled: false,
+        isFavouriteEnabled: false,
         hasCustomTitle: false,
         hasCustomContent: false,
         isThumbnailLinked: true,
@@ -223,7 +223,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     ];
 
     const [selectedCards, updateSelectedCards] = useState([] as any);
-    const [favoritedCards, updateFavoritedCards] = useState([] as any);
+    const [favouritedCards, updateFavouritedCards] = useState([] as any);
 
     const onSelectChange = (rowId: string) => {
         const isSelected = (selectedCards as any).includes(rowId);
@@ -235,13 +235,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
         }
     };
 
-    const onFavoriteChange = (rowId: string) => {
-        const isFavorited = (favoritedCards as any).includes(rowId);
+    const onFavouriteChange = (rowId: string) => {
+        const isFavourited = (favouritedCards as any).includes(rowId);
 
-        if (isFavorited) {
-            updateFavoritedCards(favoritedCards.filter((id: string) => id !== rowId));
+        if (isFavourited) {
+            updateFavouritedCards(favouritedCards.filter((id: string) => id !== rowId));
         } else {
-            updateFavoritedCards([rowId, ...favoritedCards]);
+            updateFavouritedCards([rowId, ...favouritedCards]);
         }
     };
 
@@ -303,8 +303,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 subtitle={showSubtitle[exampleState.subtitle]}
                 href="https://cmds.campmon.com/"
                 label="Juice"
-                onFavorite={exampleState.isFavoriteEnabled ? () => onFavoriteChange('card-1') : undefined}
-                isFavorited={favoritedCards.includes('card-1')}
+                onFavourite={exampleState.isFavouriteEnabled ? () => onFavouriteChange('card-1') : undefined}
+                isFavourited={favouritedCards.includes('card-1')}
                 thumbnailUrl={exampleState.thumbnail === 'url' ? `https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1` : undefined}
                 thumbnailSlot={shouldShowThumbnailSlot && showThumbnailSlot[exampleState.thumbnail]}
                 actions={exampleState.hasActions ? cardActions : undefined}
