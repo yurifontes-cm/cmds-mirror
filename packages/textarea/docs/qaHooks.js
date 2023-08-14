@@ -1,7 +1,7 @@
 const qaHooks = [
     {
         id: 'textarea',
-        description: 'Textarea',
+        title: 'Textarea',
         value: 'qa-textarea-${id}',
     },
 ];

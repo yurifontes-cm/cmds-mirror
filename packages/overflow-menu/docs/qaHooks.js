@@ -1,7 +1,7 @@
 const qaHooks = [
     {
         id: 'overflow-menu',
-        description: 'OverflowMenu',
+        title: 'OverflowMenu',
         value: 'qa-overflow-menu-${id}',
     },
 ];

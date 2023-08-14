@@ -1,7 +1,7 @@
 const qaHooks = [
     {
         id: 'tooltip',
-        description: 'Tooltip',
+        title: 'Tooltip',
         value: 'qa-tooltip-${id}',
     },
 ];

@@ -1,7 +1,7 @@
 const qaHooks = [
     {
         id: 'radio',
-        description: 'Radio',
+        title: 'Radio',
         value: 'qa-radio-label-${id}',
     },
 ];

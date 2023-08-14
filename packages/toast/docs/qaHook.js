@@ -1,7 +1,7 @@
 const qaHooks = [
     {
         id: 'toast',
-        description: 'Toast',
+        title: 'Toast',
         value: 'qa-toast-${id}',
     },
 ];

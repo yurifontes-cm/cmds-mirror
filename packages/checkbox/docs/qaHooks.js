@@ -1,7 +1,7 @@
 const qaHooks = [
     {
         id: 'checkbox',
-        description: 'Checkbox label',
+        title: 'Checkbox label',
         value: 'qa-choice-label-${id}',
     },
 ];

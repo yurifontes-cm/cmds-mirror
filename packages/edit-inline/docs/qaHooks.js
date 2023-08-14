@@ -1,7 +1,7 @@
 const qaHooks = [
     {
         id: 'edit-inline',
-        description: 'EditInline',
+        title: 'EditInline',
         value: 'qa-input-editable-${id}',
     },
 ];

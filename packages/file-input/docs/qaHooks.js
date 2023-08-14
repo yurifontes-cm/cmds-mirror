@@ -1,7 +1,7 @@
 const qaHooks = [
     {
         id: 'file-input',
-        description: 'FileInput',
+        title: 'FileInput',
         value: 'qa-file-input-${id}',
     },
 ];

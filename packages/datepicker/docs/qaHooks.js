@@ -1,7 +1,7 @@
 const qaHooks = [
     {
         id: 'datepicker',
-        description: 'Datepicker',
+        title: 'Datepicker',
         value: 'qa-datepicker-${id}',
     },
 ];
