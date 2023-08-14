@@ -129,14 +129,15 @@ ${dependencyString}`;
                                 </Spacing>
                                 <Spacing bottom="16">
                                     <p>
-                                        Use these patterns for testing:
+                                       Classes to target for testing:
                                     </p>
                                 </Spacing>
-                                {qaHookData.map((qaHook) => {
+                                {qaHookData.map(({title, value, description, id}) => {
                                     return (
-                                        <Spacing between="24" key={qaHook.id}>
-                                            <h3 className="cmds-docs-heading-size-medium">{qaHook.description}</h3>
-                                            <CodeSample>{`${qaHook.value}`}</CodeSample>
+                                        <Spacing between="24" key={id}>
+                                            {title ? <h3 className="cmds-docs-heading-size-medium">{title}</h3> : null}
+                                            {description ? <p>{description}</p> : null}
+                                            <CodeSample>{`${value}`}</CodeSample>
                                         </Spacing>)
                                     })}
                         </div>
