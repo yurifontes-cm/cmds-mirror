@@ -24,12 +24,10 @@ const packages = fs.readdirSync('..').map((key) => {
     const name = packageFile['cmds:component'] || key;
     const status = packageFile['cmds:status'] || status;
     const menuName = packageFile['cmds:menuname'] || name;
-    const qaHook = packageFile['cmds:qahook'] || '';
     const shortdesc = packageFile['cmds:shortdesc'];
     const keywords = packageFile.keywords || [];
     const {category} = packageFile;
     const imports = packageFile['cmds:imports'] ? packageFile['cmds:imports'] || imports : null;
-    const childComponents = packageFile['cmds:childcomponents'] || null;
     const {version} = packageFile;
     // if any @cmds peer dependencies are declared, we'll include these in documentation
     const cssDependencies = packageFile.peerDependencies
@@ -44,8 +42,10 @@ const packages = fs.readdirSync('..').map((key) => {
     const variableFile = path.join(srcPath, 'variables.js');
     const themingFile = path.join(srcPath, 'theming.js');
     const changelogFile = path.join(docPath, 'CHANGELOG.md');
+    const qaHooksFile = path.join(docPath, 'qaHooks.js');
     const changelog = fs.existsSync(changelogFile) && fs.statSync(changelogFile).isFile();
 
+    const qaHooks = fs.existsSync(qaHooksFile) && fs.statSync(qaHooksFile).isFile();
     const variables = fs.existsSync(variableFile) && fs.statSync(variableFile).isFile();
     const theming = fs.existsSync(themingFile) && fs.statSync(themingFile).isFile();
     const customProps = fs.existsSync(customPropsFile) && fs.statSync(customPropsFile).isFile();
@@ -63,6 +63,8 @@ const packages = fs.readdirSync('..').map((key) => {
         const themingData = theming ? require(themingFile) : [];
 
         const customPropsData = customProps ? require(customPropsFile) : [];
+
+        const qaHook = qaHooks ? require(qaHooksFile) : [];
 
         const changelogData = changelog ? fs.readFileSync(changelogFile).toString() : '';
 
@@ -236,6 +238,14 @@ const docsThemingByName = docs.filter(filterChildComponents).reduce((acc, curr) 
     };
 }, {});
 
+const docsQaHooksByName = docs.filter(filterChildComponents).reduce((acc, curr) => {
+    const {qaHook, name: keyVal} = curr;
+
+    return {
+        ...acc,
+        [keyVal]: qaHook,
+    };
+}, {});
 
 const browseComponentsByCategory = groupByCategory(browseComponentsData);
 
@@ -332,6 +342,12 @@ fs.writeFileSync(
 fs.writeFileSync(
     path.resolve('src/data', 'docsThemingByName.js'),
     `export const docsThemingByName = ${JSON.stringify(docsThemingByName)};`,
+    'utf8'
+);
+
+fs.writeFileSync(
+    path.resolve('src/data', 'docsQaHooksByName.js'),
+    `export const docsQaHooksByName = ${JSON.stringify(docsQaHooksByName)};`,
     'utf8'
 );
 

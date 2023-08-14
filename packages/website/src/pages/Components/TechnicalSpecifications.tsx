@@ -8,14 +8,14 @@ import {HeadingWithLink} from '../../components/HeadingLink';
 import {MarkdownParser} from './MarkdownParser';
 import {useParams} from 'react-router-dom';
 import {PropTable} from './PropTable';
-import {TechSpecDescription} from './Componentdoc';
 import {CustomPropTable} from './CustomPropTable';
 import {ChildComponentProps} from './ChildComponentProps';
 import {TableRowDisplay} from './TableRowDisplay';
+import {docsQaHooksByName} from '../../data/docsQaHooksByName';
 
 interface TechnicalSpecifications {
     componentProps: any;
-    techSpecDescription: TechSpecDescription;
+    techSpecDescription: any;
 }
 
 const TechnicalSpecifications = ({componentProps, techSpecDescription}: TechnicalSpecifications) => {
@@ -33,6 +33,14 @@ const TechnicalSpecifications = ({componentProps, techSpecDescription}: Technica
         customPropsData,
         typeDefinitions,
     } = componentProps;
+
+    const qaHooksLookup = docsQaHooksByName as any;
+
+    const qaHookData = qaHooksLookup[name] as any;
+
+    console.log('qa hooks lookup: ', qaHooksLookup);
+
+    console.log('qa hook data: ', qaHookData);
 
     const createCSSCodeblock = (packageFolderName: string, dependencies: []) => {
         const dependencyString = dependencies
@@ -111,16 +119,30 @@ ${dependencyString}`;
                     </Spacing>
                 </div>
 
-                {Boolean(qaHook) && (
-                    <div id="tab-name-technical-testing" className="cmds-docs-qa-hook">
-                        <Spacing bottom="16" top="48">
-                            <h2 className="cmds-docs-heading-size-large">Testing</h2>
-                        </Spacing>
-                        <Spacing between="24">
-                            <p>Use this pattern for your QA hook:</p>
-                            <CodeSample>{`${qaHook}`}</CodeSample>
-                        </Spacing>
-                    </div>
+                {Boolean(qaHook) && qaHook.length !== 0 && (
+                    <React.Fragment>
+
+                            <div id="tab-name-technical-testing" className="cmds-docs-qa-hook">
+                                <Spacing bottom="16" top="48">
+                                    <h2 className="cmds-docs-heading-size-large">Testing</h2>
+                                    
+                                </Spacing>
+                                <Spacing bottom="16">
+                                    <p>
+                                        Use these patterns for testing:
+                                    </p>
+                                </Spacing>
+                                {qaHookData.map((qaHook) => {
+                                    return (
+                                        <Spacing between="24" key={qaHook.id}>
+                                            <h3 className="cmds-docs-heading-size-medium">{qaHook.description}</h3>
+                                            <CodeSample>{`${qaHook.value}`}</CodeSample>
+                                        </Spacing>)
+                                    })}
+                        </div>
+
+
+                    </React.Fragment>
                 )}
 
                 {Boolean(changelog) && (
