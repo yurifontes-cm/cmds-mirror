@@ -17,18 +17,26 @@ const getCustomProperty = (value: string) => {
      * case 2 rem($someproperty);
      * case 3 something $somethingelse
      * case 4 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400'
-     * case 5 rgba($cmdsvalue, 0.5); // not handled
+     * case 5 rgba($cmdsvalue, 0.5);
      */
 
     const valueWithCustomProp = `${value}`.replaceAll('$', '--').trim();
 
-    const isRgba = valueWithCustomProp.startsWith('rgba')
+    const isRgba = valueWithCustomProp.startsWith('rgba');
+
+    const includesRgba = valueWithCustomProp.includes('rgba');
 
     const isRem = valueWithCustomProp.startsWith('rem');
 
-    // if it's a color function we need to just look for the value and interpolate it
+    const includesRem = valueWithCustomProp.includes('rem(');
 
-    if (isRgba) {
+    /*
+        If it finds rgba, we do a regex for `--<whatshere>,` this will return an array
+        of values, the second value is the thing we want `rgba(--somevalue, 0.5); so we actually get --somevalue
+        we then do the a look up of that from the global custom prop styles and ge ta hex code
+        then we plug that hex code into the `hexToRgb` function, and write it to a string
+    */
+    if (isRgba || includesRgba) {
         const newValue = valueWithCustomProp.replace(/--.+,/gm, (match) => {
             const lookup = match.slice(0, -1);
             const hexCode = customPropStyles.getPropertyValue(lookup);
@@ -44,13 +52,30 @@ const getCustomProperty = (value: string) => {
 
     }
 
-    if (isRem) {
-        const matcher = valueWithCustomProp.match(/rem\((.+)\)/);
+    // if we find the value includes `rem() we take the contents, and then pass it into value
+    if (includesRem) {
+
+        const cleanMatch = valueWithCustomProp.match(/rem\((.+)\)/);
+
+        const [_, contents] = cleanMatch;
+
+        // const newValue = contents.replace(/--.+,/gm, (match) => {
+
+        //     const lookup = match.slice(0, -1);
+
+        //     const pxValue = customPropStyles.getPropertyValue(lookup);
+
+        //     return pxValue;
+        // });
 
         return {
-            value: matcher[1],
+            // value: matcher[1],
+            value: contents,
         }
+
     }
+
+
 
     /**
      * case 1 is now: --somefuckingproperty
@@ -61,7 +86,10 @@ const getCustomProperty = (value: string) => {
     // [somefuckingproperty]
     // [rem()]
     // [box-shadow, '--cmds, 'ease'];
-
+    /*
+        in the, primarily, box-shadow case we get multiple values split by both spaces and commas.
+        To handle this we do some string splitting, and create a if branches to handle the different cases.
+    */
     const multiValueParse = valueWithCustomProp.split(' ').map((valueProperty, index, arr) => {
 
         const endsWithComma = valueProperty.endsWith(',');
