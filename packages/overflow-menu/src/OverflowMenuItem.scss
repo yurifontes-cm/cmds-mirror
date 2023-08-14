@@ -1,6 +1,10 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-overflow-menu-item-hover-background-color: $cmds-g-color-bg-light;
+}
+
 /**
  * Overflow menu Item
  *
@@ -20,7 +24,7 @@
 
 .cmds-overflow-menu__item-inner:hover,
 .cmds-overflow-menu__item-inner:focus {
-    background-color: var(--cmds-interface-overflow-menu-item-hover-background-color, $cmds-g-color-bg-light);
+    background-color: var(--cmds-interface-overflow-menu-item-hover-background-color);
     cursor: pointer;
     outline: none;
 }

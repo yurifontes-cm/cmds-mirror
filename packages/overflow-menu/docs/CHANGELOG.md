@@ -1,3 +1,6 @@
+#### 10.1.1 (14 Aug 2023)
+* Fix: Set `--cmds-interface-overflow-menu-item-hover-background-color` value on `:root`.
+
 #### 10.1.0 (2 Aug 2023)
 * Change: Replace local custom properties with global custom properties for border and text colour.
 * Change: Clean up variables file.
