@@ -68,28 +68,28 @@ const variables = [
         displayProperty: 'background', // for swatch
     },
     {
-        description: 'Secondary button background colour', // What it is
+        description: 'Secondary button and FilterButton background colour', // What it is
         id: 'cmds-button-secondary-background-color', // used only for unique key
         value: '--cmds-g-button-secondary-background-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
     {
-        description: 'Secondary button border colour', // What it is
+        description: 'Secondary button and FilterButton border colour', // What it is
         id: 'cmds-button-secondary-border-color', // used only for unique key
         value: '--cmds-g-button-secondary-border-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
     {
-        description: 'Secondary button text colour', // What it is
+        description: 'Secondary button and FilterButton text colour', // What it is
         id: 'cmds-button-secondary-text-color', // used only for unique key
         value: '--cmds-g-button-secondary-text-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
     {
-        description: 'Secondary button hover background colour', // What it is
+        description: 'Secondary button and FilterButton hover background colour', // What it is
         id: 'cmds-button-secondary-hover-background-color', // used only for unique key
         value: '--cmds-g-button-secondary-hover-background-color', // the actual value to map to
         category: categories.global, // for categorization
@@ -239,6 +239,83 @@ const variables = [
         description: 'Link secondary button focus outer ring colour', // What it is
         id: 'cmds-button-link-secondary-focus-outer-ring-color', // used only for unique key
         value: '--cmds-interface-button-link-secondary-focus-outer-ring-color', // the actual value to map to
+        category: categories.local, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Icon button none icon colour', // What it is
+        id: 'cmds-icon-button-none-icon-color', // used only for unique key
+        value: '--cmds-g-icon-button-none-icon-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Icon button none icon colour', // What it is
+        id: 'cmds-icon-button-none-icon-color', // used only for unique key
+        value: '--cmds-g-icon-button-none-icon-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Icon button none hover icon colour', // What it is
+        id: 'cmds-icon-button-none-hover-icon-color', // used only for unique key
+        value: '--cmds-g-icon-button-none-hover-icon-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Icon button none hover icon colour', // What it is
+        id: 'cmds-icon-button-none-hover-icon-color', // used only for unique key
+        value: '--cmds-g-icon-button-none-hover-icon-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Icon button simple icon colour', // What it is
+        id: 'cmds-icon-button-simple-icon-color', // used only for unique key
+        value: '--cmds-g-icon-button-simple-icon-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Icon button simple hover icon colour', // What it is
+        id: 'cmds-icon-button-simple-hover-icon-color', // used only for unique key
+        value: '--cmds-g-icon-button-simple-hover-icon-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Icon button simple hover background colour', // What it is
+        id: 'cmds-icon-button-simple-hover-background-color', // used only for unique key
+        value: '--cmds-g-icon-button-simple-hover-background-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Icon button simple focus icon colour', // What it is
+        id: 'cmds-icon-button-simple-focus-icon-color', // used only for unique key
+        value: '--cmds-g-icon-button-simple-focus-icon-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Icon button simple focus background colour', // What it is
+        id: 'cmds-icon-button-simple-focus-background-color', // used only for unique key
+        value: '--cmds-g-icon-button-simple-focus-background-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Filter button active text colour', // What it is
+        id: 'cmds-filter-button-active-text-color', // used only for unique key
+        value: '--cmds-interface-filter-button-active-text-color', // the actual value to map to
+        category: categories.local, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Filter button active background colour', // What it is
+        id: 'cmds-filter-button-active-background-color', // used only for unique key
+        value: '--cmds-interface-filter-button-active-background-color', // the actual value to map to
         category: categories.local, // for categorization
         displayProperty: 'background', // for swatch
     },
