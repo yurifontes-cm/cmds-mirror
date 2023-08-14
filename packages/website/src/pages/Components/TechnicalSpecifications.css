@@ -125,8 +125,13 @@
 
 .cmds-docs-changelog__block {
     background: var(--cmds-docs-color-background-panel);
-    padding: var(--cmds-docs-spacing-40);
+    padding: var(--cmds-docs-spacing-32);
     border: 1px solid var(--cmds-docs-color-border);
+    color: var(--cmds-docs-color-text-light);;
+}
+
+.cmds-docs-changelog__block p + * {
+    margin-top: var(--cmds-docs-spacing-16);
 }
 
 .cmds-docs-changelog__block > div {
@@ -135,19 +140,19 @@
 }
 
 .cmds-docs-changelog__block h4 {
-    padding-bottom: 24px;
+    padding-bottom: var(--cmds-docs-spacing-12);
     font-weight: 500;
 }
 
 .cmds-docs-changelog__block ul {
-    padding-bottom: 40px;
+    padding-bottom: var(--cmds-docs-spacing-24);
 }
 
 .cmds-docs-changelog__block ul > li {
     padding-left: var(--cmds-docs-spacing-16);
     position: relative;
     font-size: var(--cmds-docs-font-size-16);
-    margin-bottom: var(--cmds-docs-spacing-12);
+    margin-bottom: var(--cmds-docs-spacing-8);
     color: var(--cmds-docs-color-text-light);
     line-height: var(--cmds-docs-line-height-paragraph);
     max-width: 736px;

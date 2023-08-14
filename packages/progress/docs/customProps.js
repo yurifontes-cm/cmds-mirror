@@ -1,23 +1,23 @@
 const customProps = [
     {
         name: '--cmds-interface-progress-background-color-base',
-        description: 'Base background color for progress bar.',
+        description: 'Base background colour for progress bar.',
     },
     {
         name: '--cmds-interface-progress-background-color-primary',
-        description: 'Background color for progress bar primary variant.',
+        description: 'Background colour for progress bar primary variant.',
     },
     {
         name: '--cmds-interface-progress-background-color-secondary',
-        description: 'Background color for progress bar secondary variant.',
+        description: 'Background colour for progress bar secondary variant.',
     },
     {
         name: '--cmds-interface-progress-heading-text-color',
-        description: 'Heading text color.',
+        description: 'Heading text colour.',
     },
     {
         name: '--cmds-interface-progress-description-text-color',
-        description: 'Description text color.',
+        description: 'Description text colour.',
     },
 ];
 
