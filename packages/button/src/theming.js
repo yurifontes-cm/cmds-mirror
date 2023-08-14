@@ -235,6 +235,13 @@ const variables = [
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
+    {
+        description: 'Link secondary button focus outer ring colour', // What it is
+        id: 'cmds-button-link-secondary-focus-outer-ring-color', // used only for unique key
+        value: '--cmds-interface-button-link-secondary-focus-outer-ring-color', // the actual value to map to
+        category: categories.local, // for categorization
+        displayProperty: 'background', // for swatch
+    },
 ];
 
 module.exports = variables;
