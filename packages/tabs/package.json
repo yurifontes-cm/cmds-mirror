@@ -32,7 +32,6 @@
     "dist"
   ],
   "category": "structure",
-  "cmds:qahook": "qa-tabs-${id}",
   "cmds:status": "stable",
   "cmds:component": "tabs",
   "cmds:menuname": "Tabs",

@@ -35,7 +35,6 @@
     "dist"
   ],
   "category": "structure",
-  "cmds:qahook": "qa-table-${id}",
   "cmds:status": "stable",
   "cmds:component": "table",
   "cmds:menuname": "Table",

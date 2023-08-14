@@ -29,7 +29,6 @@
     "dist"
   ],
   "category": "forms",
-  "cmds:qahook": "qa-datepicker-${id}",
   "cmds:status": "stable",
   "cmds:component": "datepicker",
   "cmds:menuname": "Datepicker",

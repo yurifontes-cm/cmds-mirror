@@ -24,7 +24,6 @@
     "dist"
   ],
   "category": "feedback-indicators",
-  "cmds:qahook": "qa-status-bar-${id}",
   "cmds:status": "stable",
   "cmds:component": "status-bar",
   "cmds:menuname": "StatusBar",

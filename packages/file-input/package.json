@@ -28,7 +28,6 @@
         "dist"
     ],
     "cmds:status": "experimental",
-    "cmds:qahook": "qa-file-input-${id}",
     "category": "forms",
     "cmds:component": "file-input",
     "cmds:menuname": "FileInput",

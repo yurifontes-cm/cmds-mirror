@@ -30,7 +30,6 @@
     "popup"
   ],
   "cmds:status": "stable",
-  "cmds:qahook": "qa-dialog-${id}",
   "category": "overlays",
   "cmds:component": "dialog",
   "cmds:menuname": "Dialog",

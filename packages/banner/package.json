@@ -31,7 +31,6 @@
     "dist"
   ],
   "category": "feedback-indicators",
-  "cmds:qahook": "qa-banner-${id}",
   "cmds:status": "stable",
   "cmds:component": "banner",
   "cmds:menuname": "Banner",

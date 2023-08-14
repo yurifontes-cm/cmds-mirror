@@ -72,6 +72,8 @@ ${dependencyString}`;
         }
     }, []);
 
+    console.log('what is qaHook: ', qaHook);
+
     return (
         <ComponentPanel>
             <Spacing bottom="24">

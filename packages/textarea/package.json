@@ -30,7 +30,6 @@
     "dist"
   ],
   "category": "forms",
-  "cmds:qahook": "qa-textarea-${id}",
   "cmds:status": "stable",
   "cmds:component": "textarea",
   "cmds:menuname": "Textarea",

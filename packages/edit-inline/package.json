@@ -31,7 +31,6 @@
     "dist"
   ],
   "category": "forms",
-  "cmds:qahook": "qa-input-editable-${id}",
   "cmds:status": "stable",
   "cmds:component": "edit-inline",
   "cmds:menuname": "EditInline",

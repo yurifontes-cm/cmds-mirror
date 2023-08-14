@@ -27,7 +27,6 @@
     "files": [
         "dist"
     ],
-    "cmds:qahook": "qa-choice-label-${id}",
     "cmds:status": "stable",
     "cmds:component": "checkbox",
     "cmds:menuname": "Checkbox",

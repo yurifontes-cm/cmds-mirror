@@ -33,7 +33,6 @@
     "dist"
   ],
   "category": "overlays",
-  "cmds:qahook": "qa-overflow-menu-${id}",
   "cmds:status": "stable",
   "cmds:component": "overflow-menu",
   "cmds:menuname": "OverflowMenu",
