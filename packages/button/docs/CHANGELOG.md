@@ -1,8 +1,12 @@
+#### 23.0.0 (14 Aug 2023)
+* Change: Version bump for previous publish.
+
 #### 22.3.1 (17 Jul 2023)
 * Fix: Explicitly set hover, focus, and active text colour on `flat-primary` button to match resting text colour.
 * Update: `css-internal` package.
 
 #### 22.3.0 (14 Jul 2023)
+⚠️ This version contains breaking changes. Some `--cmds-interface-button-` and `--cmds-interface-icon-button-` prefixed properties were removed and replaced with global custom properties which can be located in the Theming tab of the documentation.
 * Change: Open component up to global theming with custom props.
 * Update: `css-internal` package.
 

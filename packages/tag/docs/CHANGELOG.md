@@ -1,4 +1,8 @@
+#### 2.0.0 (14 Aug 2023)
+* Change: Version bump for previous publish.
+
 #### 1.2.0 (14 Jul 2023)
+⚠️ This version contains breaking changes. Some `--cmds-interface-tag-` prefixed properties were removed and replaced with global custom properties which can be located in the Theming tab of the documentation.
 * Change: Improve custom property usage for theming.
 * Update: `css-internal` package.
 
