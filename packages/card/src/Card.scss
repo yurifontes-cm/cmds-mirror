@@ -5,7 +5,7 @@
     --cmds-interface-card-spacing: rem($cmds-card-content-spacing);
     --cmds-interface-card-bottom-spacing: rem($cmds-card-content-spacing-bottom);
     --cmds-interface-card-width: rem($cmds-card-width);
-    --cmds-interface-card-background-color: $cmds-card-background-color;
+    // --cmds-interface-card-background-color: var(--cmds-g-color-background-primary, $cmds-card-background-color);
     --cmds-interface-card-border-color: $cmds-card-border-color;
     --cmds-interface-card-border-radius: rem($cmds-card-border-radius);
     --cmds-interface-card-box-shadow: 0 2px 0 0 $cmds-card-shadow-color;
@@ -20,40 +20,34 @@
 /**
  * Card
  *
- * 1. Covers the case where only a title is present in the content.
- *
+ * 1. Local override for inner ring colour on checkbox (and any other form elements used).
+ *    This ensures that the colour matches the background of the page, and appears transparent.
+ * 2. Covers the case where only a title is present in the content.
  */
 
 .cmds-card {
-    background-color: var(--cmds-interface-card-background-color);
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-g-color-background-primary); // [1]
+
+    background-color: var(--cmds-interface-card-background-color, var(--cmds-g-color-background-primary));
     border: 1px solid var(--cmds-interface-card-border-color);
     border-radius: var(--cmds-interface-card-border-radius);
     box-shadow: var(--cmds-interface-card-box-shadow);
+    color: var(--cmds-interface-card-text-color, var(--cmds-g-color-text-primary));
     display: flex;
     flex-direction: column;
     transition: var(--cmds-interface-card-transition);
     width: var(--cmds-interface-card-width);
 }
 
-.cmds-card.is-active,
-.cmds-card:hover {
-    .cmds-card__title-link * {
-        color: $cmds-card-title-link-color;
-    }
+.cmds-card.is-active .cmds-card__title-link *,
+.cmds-card:hover .cmds-card__title-link * {
+    color: $cmds-card-title-link-color;
+}
 
-    .cmds-card__title-link {
-        color: $cmds-card-title-link-color;
-        text-decoration: underline;
-    }
-
-    .cmds-overflow-menu__trigger {
-        border-color: $cmds-card-overflow-menu-trigger-color;
-    }
-
-    .cmds-overflow-menu__trigger.is-active,
-    .cmds-overflow-menu__trigger.is-active:hover {
-        border-color: transparent;
-    }
+.cmds-card.is-active .cmds-card__title-link,
+.cmds-card:hover .cmds-card__title-link {
+    color: $cmds-card-title-link-color;
+    text-decoration: underline;
 }
 
 .cmds-card.is-active {
@@ -96,7 +90,7 @@
 }
 
 .cmds-card__title:only-child {
-    margin-bottom: 0; // [1]
+    margin-bottom: 0; // [2]
 }
 
 .cmds-card__thumbnail {
@@ -269,12 +263,18 @@
  *
  * These styles are isolated to selectable Cards only. They follow the same methods used in the Tr selectable data table.
  * ⚠️ These must be descendant selectors to avoid styles leaking into checkboxes used in the flexible content area.
+ *
+ * 1. Deliberate transparency to account for theming and row highlighting.
  */
 
 .cmds-card__checkbox {
+    --solar-interface-checkbox-box-background: transparent; // [1]
     --solar-interface-checkbox-box-border-color: $cmds-g-color-grey-medium;
-    --solar-interface-checkbox-hover-box-border-color: var(--solar-interface-checkbox-box-border-color);
-    --solar-interface-checkbox-focus-box-border-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-hover-box-border-color: var(
+        --cmds-g-form-control-hover-border-color,
+        $cmds-g-form-control-hover-border-color
+    );
+    --solar-interface-checkbox-focus-box-border-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
     --solar-interface-checkbox-box-border-weight: 2px;
     --solar-interface-checkbox-hover-box-border-weight: var(--solar-interface-checkbox-box-border-weight);
     --solar-interface-checkbox-box-height: 20px;
@@ -283,13 +283,32 @@
     --solar-interface-checkbox-tick-short-tail-length: 6px;
     --solar-interface-checkbox-tick-long-tail-length: 11px;
     --solar-interface-checkbox-hover-box-inner-ring-size: 4px;
-    --solar-interface-checkbox-hover-box-inner-ring-color: rgba(240, 240, 240, 0.5);
+    --solar-interface-checkbox-hover-box-inner-ring-color: var(
+        --cmds-g-form-control-hover-shadow-color,
+        $cmds-g-form-control-hover-shadow-color
+    );
     --solar-interface-checkbox-focus-box-inner-ring-size: 4px;
-    --solar-interface-checkbox-focus-box-inner-ring-color: rgba(240, 240, 240, 0.5);
-    --solar-interface-checkbox-checked-hover-box-border-color: $cmds-g-color-blue-400;
-    --solar-interface-checkbox-checked-box-border-color: $cmds-g-color-blue-400;
-    --solar-interface-checkbox-checked-box-background: $cmds-g-color-blue-400;
-    --solar-interface-checkbox-checked-focus-box-outer-ring-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-focus-box-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
+    );
+    --solar-interface-checkbox-checked-hover-box-border-color: var(
+        --cmds-g-form-control-checked-color,
+        $cmds-g-form-control-checked-color
+    );
+    --solar-interface-checkbox-checked-box-border-color: var(
+        --cmds-g-form-control-checked-color,
+        $cmds-g-form-control-checked-color
+    );
+    --solar-interface-checkbox-checked-box-background: var(
+        --cmds-g-form-control-checked-color,
+        $cmds-g-form-control-checked-color
+    );
+    --solar-interface-checkbox-checked-focus-box-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
+    );
+    --solar-interface-checkbox-checked-focus-box-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
 }
 
 .cmds-card.is-selectable {

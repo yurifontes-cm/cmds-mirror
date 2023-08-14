@@ -83,3 +83,35 @@
     background-color: pink;
     display: inline-block;
 }
+
+.c-card-preview-dark-theme {
+    background-color: #222;
+    padding: 3rem;
+    --cmds-g-color-background-primary: #222;
+    --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-border-primary-light: orange;
+
+    --cmds-g-color-border-primary: rgba(139, 208, 107, 0.7);
+    --cmds-g-color-focus: lime;
+    --cmds-interface-divider-color: var(--cmds-g-color-border-primary);
+
+
+    --cmds-interface-card-background-color: navy;
+    --cmds-interface-card-border-color: blue;
+    --cmds-interface-card-text-color: var(--cmds-g-color-text-primary);
+
+    --cmds-interface-overflow-menu-active-background-color: rgba(139, 208, 107, 0.7);
+
+    --cmds-interface-overflow-menu-item-hover-background-color: #444;
+    --cmds-interface-overflow-menu-item-destructive-hover-background-color: #444;
+    --cmds-interface-overflow-menu-item-destructive-focus-background-color: #444;
+    --cmds-g-form-focus-inner-ring-color: #222;
+    --cmds-g-form-focus-outer-ring-color: lime;
+
+    --cmds-g-form-control-tick-color: #222;
+    --cmds-g-form-control-background-color: #222;
+    --cmds-g-form-control-border-color: hotpink;
+    --cmds-g-form-control-hover-border-color: deeppink;
+    --cmds-g-form-control-hover-shadow-color: pink;
+    --cmds-g-form-control-checked-color: hotpink;
+}

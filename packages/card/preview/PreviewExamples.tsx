@@ -172,6 +172,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {
@@ -192,6 +207,7 @@ const controlSetup = {
         isLoading: false,
         isActive: false,
         isHighlighted: false,
+        theme: 'theme-none',
     },
 }
 
@@ -290,6 +306,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             className={classNames({
                 'c-preview': true,
                 'c-preview--has-custom-properties': exampleState.hasCustomProps,
+                [`c-card-preview-${exampleState.theme}-theme`]: exampleState.theme,
             })}
         >
             <Card
