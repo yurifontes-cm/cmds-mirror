@@ -238,13 +238,6 @@ const variables = [
         category: categories.color,
         displayProperty: 'background',
     },
-    // this one not actually connected
-    {
-        id: '$cmds-button-link-secondary-focus-outer-ring-color',
-        value: '$cmds-g-form-focus-outer-ring-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
 
     {
         id: '$cmds-button-link-secondary-hover-text-color',
@@ -277,15 +270,102 @@ const variables = [
         category: categories.color,
         displayProperty: 'background',
     },
-
-
-
     {
         id: '$cmds-button-link-secondary-focus-outer-ring-color',
         value: '$cmds-g-color-border-primary',
         category: categories.color,
         displayProperty: 'background',
     },
+
+
+    // outline
+    {
+        id: '$cmds-button-outline-background',
+        value: '$cmds-g-button-outline-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-button-outline-text-color',
+        value: '$cmds-g-button-outline-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-button-outline-hover-background',
+        value: '$cmds-g-button-outline-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-outline-hover-text-color',
+        value: '$cmds-g-button-outline-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-outline-focus-background',
+        value: '$cmds-g-button-outline-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-outline-focus-text-color',
+        value: '$cmds-g-button-outline-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-button-outline-active-background',
+        value: '$cmds-g-button-outline-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-outline-active-text-color',
+        value: '$cmds-g-button-outline-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-outline-disabled-background',
+        value: '$cmds-g-button-outline-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-outline-disabled-text-color',
+        value: '$cmds-g-button-outline-disabled-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-outline-hover-border-color',
+        value: '$cmds-g-button-outline-hover-border-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-outline-focus-border-color',
+        value: ' $cmds-g-button-outline-focus-border-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-outline-disabled-border-color',
+        value: '$cmds-g-button-outline-disabled-border-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    // text (8)
+
+    // end text
+
+
     {
         id: '$cmds-button-border-radius',
         value: '$cmds-g-border-radius-small',
