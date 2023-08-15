@@ -174,6 +174,10 @@ const Variables = () => {
             return showLegacyVars ? allValues : filterLegacyVars(allValues);
         }
 
+        const exactMatch = allValues.find((el) => {
+            return searchString.startsWith('$') ? searchString === el.id : `$${searchString}` === el.id;
+        });
+
         const valuesMatching = allValues.filter((el) => {
             const {value, id, aliasIds, keywords, actualvalue = ''} = el;
 
@@ -182,6 +186,11 @@ const Variables = () => {
             const keywordAggregate = createContainsString(keywords);
 
             const normalizedSearchString = normalizeString(searchString);
+
+            // if exact match filter it
+            if (id === searchString) {
+                return false;
+            }
 
             return (
                 normalizeString(value).includes(normalizedSearchString) ||
@@ -193,6 +202,11 @@ const Variables = () => {
         });
 
         const allMatching = showLegacyVars ? valuesMatching : filterLegacyVars(valuesMatching);
+
+       if (exactMatch) {
+            return [exactMatch].concat(allMatching);
+       }
+
         return allMatching;
     };
 
