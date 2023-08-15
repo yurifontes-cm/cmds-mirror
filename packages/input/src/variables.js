@@ -11,6 +11,55 @@ const categories = {
 
 const variables = [
     {
+        id: '$cmds-input-background-color',
+        value: '$cmds-g-form-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-input-text-color',
+        value: '$cmds-g-form-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-input-border-color',
+        value: '$cmds-g-form-border-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-input-hover-border-color',
+        value: '$cmds-g-form-hover-border-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-input-hover-shadow-color',
+        value: '$cmds-g-form-hover-shadow-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+
+    {
+        id: '$cmds-input-focus-inner-ring-color',
+        value: '$cmds-g-form-focus-inner-ring-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-input-focus-outer-ring-color',
+        value: '$cmds-g-form-focus-outer-ring-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
         id: '$cmds-input-line-height',
         value: '1.5',
         category: categories.type,

@@ -2,22 +2,22 @@
 @import './ComponentVariables.scss';
 
 .cmds-input {
-    --solar-interface-input-background-color: var(--cmds-g-form-background-color, $cmds-g-form-background-color);
-    --solar-interface-input-text-color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
+    --solar-interface-input-background-color: var(--cmds-g-form-background-color, $cmds-input-background-color);
+    --solar-interface-input-text-color: var(--cmds-g-form-text-color, $cmds-input-text-color);
 
-    --solar-interface-input-border-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
-    --solar-interface-input-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-g-form-hover-border-color);
+    --solar-interface-input-border-color: var(--cmds-g-form-border-color, $cmds-input-border-color);
+    --solar-interface-input-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-input-hover-border-color);
 
-    --solar-interface-input-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-g-form-hover-shadow-color);
+    --solar-interface-input-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-input-hover-shadow-color);
 
     --solar-interface-input-focus-inner-ring-color: var(
         --cmds-g-form-focus-inner-ring-color,
-        $cmds-g-form-focus-inner-ring-color
+        $cmds-input-focus-inner-ring-color
     );
 
     --solar-interface-input-focus-outer-ring-color: var(
         --cmds-g-form-focus-outer-ring-color,
-        $cmds-g-form-focus-outer-ring-color
+        $cmds-input-focus-outer-ring-color
     );
 
     min-height: rem($cmds-input-min-height);
