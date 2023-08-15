@@ -1,3 +1,8 @@
+#### 18.1.0 (16 Aug 2023)
+* Add: Theming capability for `SearchInput`.
+* Add: Ability to customise icon colour with custom prop.
+* Change: Use `simple` appearance for IconButton in clear button in `SearchInput`.
+
 #### 18.0.0 (10 Aug 2023)
 * Add: `connectRight` functionality to SearchInput.
 
