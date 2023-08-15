@@ -11,6 +11,276 @@ const categories = {
 
 const variables = [
     {
+        id: '$cmds-button-focus-inner-ring-color',
+        value: '$cmds-g-form-focus-inner-ring-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-focus-outer-ring-color',
+        value: '$cmds-g-form-focus-outer-ring-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-background',
+        value: '$cmds-g-button-primary-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-text-color',
+        value: '$cmds-g-button-primary-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    // hover
+    {
+        id: '$cmds-button-hover-background',
+        value: '$cmds-g-button-primary-hover-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-hover-text-color',
+        value: '$cmds-g-button-primary-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    // focus
+    {
+        id: '$cmds-button-focus-background',
+        value: '$cmds-g-button-primary-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-focus-text-color',
+        value: '$cmds-g-button-primary-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    // active
+    {
+        id: '$cmds-button-active-background',
+        value: '$cmds-g-button-primary-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-active-text-color',
+        value: '$cmds-g-button-primary-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    // disabled
+
+    {
+        id: '$cmds-button-disabled-background',
+        value: '$cmds-g-button-primary-disabled-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-button-disabled-text-color',
+        value: '$cmds-g-button-primary-disabled-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-button-border-color',
+        value: '$cmds-g-button-primary-border-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    // secondary
+    {
+        id: '$cmds-button-secondary-background',
+        value: '$cmds-g-button-secondary-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-secondary-text-color',
+        value: '$cmds-g-button-secondary-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    // secondary hover
+    {
+        id: '$cmds-button-secondary-hover-background',
+        value: '$cmds-g-button-secondary-hover-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-secondary-hover-text-color',
+        value: '$cmds-g-button-secondary-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    // secondary focus
+    {
+        id: '$cmds-button-secondary-focus-background',
+        value: '$cmds-g-button-secondary-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-secondary-focus-text-color',
+        value: '$cmds-g-button-secondary-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    //secondary active
+    {
+        id: '$cmds-button-secondary-active-background',
+        value: '$cmds-g-button-secondary-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-secondary-active-text-color',
+        value: '$cmds-g-button-secondary-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    // secondary disabled
+
+    {
+        id: '$cmds-button-secondary-disabled-background',
+        value: '$cmds-g-button-secondary-disabled-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-secondary-disabled-text-color',
+        value: '$cmds-g-button-secondary-disabled-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-button-flat-primary-disabled-border-color',
+        value: '$cmds-g-button-primary-disabled-border-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    // link
+    {
+        id: '$cmds-button-link-text-color',
+        value: '$cmds-g-color-link',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-link-focus-inner-ring-color',
+        value: '$cmds-g-form-focus-inner-ring-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-link-focus-outer-ring-color',
+        value: '$cmds-g-form-focus-outer-ring-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-link-hover-text-color',
+        value: '$cmds-g-button-link-hover-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-link-active-text-color',
+        value: '$cmds-g-button-link-hover-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-button-link-focus-text-color',
+        value: '$cmds-g-color-link',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-button-link-visited-text-color',
+        value: '$cmds-g-color-link',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-button-link-disabled-text-color',
+        value: '$cmds-g-color-link',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    // link secondary
+    {
+        id: '$cmds-button-link-secondary-text-color',
+        value: '$cmds-g-color-link-secondary',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-link-secondary-focus-inner-ring-color',
+        value: '$cmds-g-form-focus-inner-ring-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    // this one not actually connected
+    {
+        id: '$cmds-button-link-secondary-focus-outer-ring-color',
+        value: '$cmds-g-form-focus-outer-ring-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-button-link-secondary-hover-text-color',
+        value: '$cmds-g-color-text-primary',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-link-secondary-active-text-color',
+        value: '$cmds-g-color-text-primary',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-button-link-secondary-focus-text-color',
+        value: '$cmds-g-color-link-secondary',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-link-secondary-visited-text-color',
+        value: '$cmds-g-color-link-secondary',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-button-link-secondary-disabled-text-color',
+        value: '$cmds-g-color-link-secondary',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+
+
+    {
         id: '$cmds-button-link-secondary-focus-outer-ring-color',
         value: '$cmds-g-color-border-primary',
         category: categories.color,
