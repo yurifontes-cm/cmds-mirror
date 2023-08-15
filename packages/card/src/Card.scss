@@ -8,25 +8,24 @@
     --cmds-interface-card-background-color: $cmds-card-background-color;
     --cmds-interface-card-border-color: $cmds-card-border-color;
     --cmds-interface-card-border-radius: rem($cmds-card-border-radius);
-    --cmds-interface-card-box-shadow: 0 2px 0 0 $cmds-card-shadow-color;
+    --cmds-interface-card-box-shadow: $cmds-card-box-shadow;
     --cmds-interface-card-transition: border $cmds-g-transition-instant $cmds-g-transition-ease-in-out,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
-    --cmds-interface-card-text-color: $cmds-g-color-text-primary;
+    --cmds-interface-card-text-color: $cmds-card-text-color;
     --cmds-interface-card-title-font-size: rem($cmds-card-title-font-size);
     --cmds-interface-card-title-line-height: 1.4; // design has 28px line height
-    --cmds-interface-card-thumbnail-background-color: rgba($cmds-g-color-light-grey, 0.5);
+    --cmds-interface-card-thumbnail-background-color: $cmds-card-thumbnail-background-color;
     --cmds-interface-card-thumbnail-text-color: $cmds-card-thumbnail-slot-text-color;
     --cmds-interface-card-thumbnail-height: rem($cmds-card-thumbnail-height-small);
-    --cmds-interface-card-thumbnail-width: 100%;
+    --cmds-interface-card-thumbnail-width: $cmds-card-thumbnail-width;
     --cmds-interface-card-active-border-color: $cmds-card-active-border-color;
-    --cmds-interface-card-title-link-hover-color: $cmds-card-title-link-color;
+    --cmds-interface-card-title-link-hover-color: $cmds-card-title-link-hover-color;
     --cmds-interface-card-title-link-focus-color: $cmds-card-title-link-focus-color;
     --cmds-interface-card-selected-border-color: $cmds-card-selected-border-color;
-    --cmds-interface-card-selected-box-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
+    --cmds-interface-card-selected-box-shadow: $cmds-card-selected-box-shadow;
     --cmds-interface-card-highlighted-background-color: $cmds-card-highlighted-background-color;
     --cmds-interface-card-favourite-color: $cmds-card-favourite-color;
-    --cmds-interface-card-favourite-hover-background-color: $cmds-card-favourite-hover-background-color;
-    --cmds-interface-card-favourite-focus-background-color: $cmds-card-favourite-focus-background-color;
+    --cmds-interface-card-favourite-hover-color: $cmds-card-favourite-hover-color;
     --cmds-interface-card-favourite-checked-color: $cmds-card-favourite-checked-color;
 }
 
@@ -207,6 +206,8 @@
 }
 
 .cmds-card__overflow-actions {
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-card-background-color); // [4]
+
     display: flex;
     margin-top: auto;
     padding: rem($cmds-g-space-base) rem($cmds-g-space-small) rem($cmds-g-space-small);
@@ -225,34 +226,35 @@
  * Favourite functionality.
  *
  * 1. Set specific height for wrapper for Chrome only (🐛 it kills two pixels from height when rendered).
- * 2. Apply small offset to favourite to bring closer to the corner compared to the Overflow menu (if included).
- * 3. Set specific height and `z-index` so input is clickable.
- * 4. Position the star in the same place as the clickable input.
- * 5. Removes vertical whitespace around the icon in an icon button.
+ * 2. Set specific height and `z-index` so input is clickable.
+ * 3. Position the star in the same place as the clickable input.
+ * 4. Removes vertical whitespace around the icon in an icon button.
  */
 
 .cmds-card__favourite-wrapper {
+    align-self: center;
     height: rem($cmds-card-favourite-icon-dimensions); // [1]
-    margin-bottom: rem(-4); // [2]
-    margin-left: rem(-4); // [2]
+    margin-left: rem(4);
     position: relative;
     width: rem($cmds-card-favourite-icon-dimensions); // [1]
 }
 
 .cmds-card__favourite-input {
-    height: rem($cmds-card-favourite-icon-dimensions); // [3]
+    height: rem($cmds-card-favourite-icon-dimensions); // [2]
     opacity: 0;
     position: relative;
-    width: rem($cmds-card-favourite-icon-dimensions); // [3]
-    z-index: 1; // [3]
+    width: rem($cmds-card-favourite-icon-dimensions); // [2]
+    z-index: 1; // [2]
 }
 
 .cmds-card__favourite-input:hover + .cmds-card__favourite-styled {
-    background-color: var(--cmds-interface-card-favourite-hover-background-color);
+    color: var(--cmds-interface-card-favourite-hover-color);
 }
 
 .cmds-card__favourite-input:focus + .cmds-card__favourite-styled {
-    background-color: var(--cmds-interface-card-favourite-focus-background-color);
+    box-shadow: inset 0 0 0 0 transparent,
+        0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-color-focus, $cmds-g-color-focus);
 }
 
 .cmds-card__favourite-styled {
@@ -263,12 +265,14 @@
     height: rem($cmds-card-favourite-icon-dimensions);
     justify-content: center;
     position: absolute;
-    top: 0; // [4]
+    top: 0; // [3]
+    transition: background-color 0.1s $cmds-g-transition-ease-in, color 0.1s $cmds-g-transition-ease-in,
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
     width: rem($cmds-card-favourite-icon-dimensions);
 }
 
 .cmds-card__favourite-styled .cmds-icon-wrapper {
-    // [5]
+    // [4]
     font-size: 0;
 }
 
@@ -291,8 +295,8 @@
     --solar-interface-checkbox-focus-box-border-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
     --solar-interface-checkbox-box-border-weight: 2px;
     --solar-interface-checkbox-hover-box-border-weight: var(--solar-interface-checkbox-box-border-weight);
-    --solar-interface-checkbox-box-height: 20px;
-    --solar-interface-checkbox-box-width: 20px;
+    --solar-interface-checkbox-box-height: px($cmds-card-checkbox-size);
+    --solar-interface-checkbox-box-width: px($cmds-card-checkbox-size);
     --solar-interface-checkbox-tick-top: 4px;
     --solar-interface-checkbox-tick-short-tail-length: 6px;
     --solar-interface-checkbox-tick-long-tail-length: 11px;

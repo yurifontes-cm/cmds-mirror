@@ -18,9 +18,15 @@ const variables = [
 	},
 	{
 		'id': '$cmds-card-favourite-icon-dimensions',
-		'value': '40',
+		'value': '20',
 		category: categories.size,
 		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-card-text-color',
+		'value': '$cmds-g-color-text-primary',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-card-background-color',
@@ -35,10 +41,10 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
-		'id': '$cmds-card-shadow-color',
-		'value': 'rgba(142, 154, 173, 0.1)',
+		'id': '$cmds-card-box-shadow',
+		'value': '0 2px 0 0 rgba(142, 154, 173, 0.1)',
 		category: categories.color,
-		displayProperty: 'background',
+		displayProperty: 'box-shadow',
 	},
 	{
 		'id': '$cmds-card-border-radius',
@@ -77,6 +83,12 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
+		'id': '$cmds-card-selected-box-shadow',
+		'value': '0 4px 8px -4px $cmds-g-color-medium-grey',
+		category: categories.color,
+		displayProperty: 'box-shadow',
+	},
+	{
 		'id': '$cmds-card-subtitle-font-size',
 		'value': '$cmds-g-font-size-small',
 		category: categories.type,
@@ -87,6 +99,12 @@ const variables = [
 		'value': 'rgba($cmds-g-color-light-grey, 0.5)',
 		category: categories.color,
 		displayProperty: 'background',
+	},
+	{
+		'id': '$cmds-card-thumbnail-width',
+		'value': '100%',
+		category: categories.size,
+		displayProperty: 'size',
 	},
 	{
 		'id': '$cmds-card-thumbnail-height-small',
@@ -124,7 +142,7 @@ const variables = [
 		category: 'none',
 	},
 	{
-		'id': '$cmds-card-title-link-color',
+		'id': '$cmds-card-title-link-hover-color',
 		'value': '$cmds-g-color-blue-600',
 		category: categories.color,
 		displayProperty: 'background',
@@ -133,12 +151,6 @@ const variables = [
 		'id': '$cmds-card-title-link-focus-color',
 		'value': 'rgba($cmds-g-color-almost-black, 0.8)',
 		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-card-overflow-menu-trigger-color',
-		'value': '$cmds-g-color-border-primary',
-		category: categories.border,
 		displayProperty: 'background',
 	},
 	{
@@ -190,50 +202,14 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
-		'id': '$cmds-card-favourite-hover-background-color',
-		'value': 'rgba($cmds-g-color-grey-200, 0.6)',
+		'id': '$cmds-card-favourite-hover-color',
+		'value': '$cmds-g-color-grey-900',
 		category: categories.color,
 		displayProperty: 'background',
 	},
 	{
-		'id': '$cmds-card-favourite-focus-background-color',
-		'value': 'rgba($cmds-g-color-blue-500, 0.16)',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-card-choice-checkbox-size',
-		'value': '24',
-		category: categories.size,
-		displayProperty: 'padding',
-	},
-	{
-		'id': '$cmds-card-choice-border-radius',
-		'value': '$cmds-g-border-radius-small',
-		category: categories.border,
-		displayProperty: 'border-radius',
-	},
-	{
-		'id': '$cmds-card-choice-checkbox-inner-height',
-		'value': '8',
-		category: categories.size,
-		displayProperty: 'padding',
-	},
-	{
-		'id': '$cmds-card-choice-checkbox-inner-width',
-		'value': '16',
-		category: categories.size,
-		displayProperty: 'padding',
-	},
-	{
-		'id': '$cmds-card-choice-checkbox-border-width',
-		'value': '2px',
-		category: categories.size,
-		displayProperty: 'padding',
-	},
-	{
-		'id': '$cmds-card-choice-checkbox-inner-border-width',
-		'value': '3px',
+		'id': '$cmds-card-checkbox-size',
+		'value': '20',
 		category: categories.size,
 		displayProperty: 'padding',
 	},

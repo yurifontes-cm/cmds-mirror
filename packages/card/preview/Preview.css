@@ -107,8 +107,7 @@
     --cmds-interface-card-highlighted-background-color: rebeccapurple;
     --cmds-interface-card-thumbnail-background-color: rgba(255, 255, 255, 0.3);
     --cmds-interface-card-thumbnail-text-color: navy;
-    --cmds-interface-card-favourite-hover-background-color: rgba(255, 255, 255, 0.3);
-    --cmds-interface-card-favourite-focus-background-color: rgba(255, 255, 255, 0.3);
+    --cmds-interface-card-favourite-hover-color: #fff;
     --cmds-interface-card-favourite-color: pink;
     --cmds-interface-card-favourite-checked-color: pink;
 
