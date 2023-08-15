@@ -5,7 +5,7 @@ import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Spinner} from '@cmds/spinner';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
 import {Checkbox as SolarCheckbox} from '@solar/react-checkbox';
-import {StarIcon} from '@cmds/icon';
+import {StarIcon, StarFilledIcon} from '@cmds/icon';
 import './Card.scss';
 
 interface CardProps {
@@ -28,7 +28,7 @@ interface CardProps {
     /**
      * Allows customising what direction the overflow menu will open.
      */
-    defaultMenuPosition?: 'bottom-left' | 'top-left' | 'top-right',
+    defaultMenuPosition?: 'right' | 'left',
     /**
      * A `href` value for the location the component links to.
      */
@@ -125,7 +125,7 @@ const Card = ({
     actions,
     children,
     customActionSlot,
-    defaultMenuPosition = 'bottom-left',
+    defaultMenuPosition = 'left',
     href,
     id,
     isActionsHidden,
@@ -205,6 +205,8 @@ const Card = ({
 
     const Tag = isThumbnailLinked ? 'a' : 'div';
 
+    const favouriteIconColor = `var(--cmds-interface-card-favourite-checked-color)`;
+
     return (
         <div className={classList}>
             {onSelect && (
@@ -253,7 +255,7 @@ const Card = ({
                                 onChange={onFavourite}
                             />
                             <div className="cmds-card__favourite-styled">
-                                <StarIcon size="16" isActive={isFavourited} />
+                                {isFavourited ? <StarFilledIcon color={favouriteIconColor} /> : <StarIcon isActive={false} size="16" />}
                             </div>
                             <label
                                 className="cmds-g-visuallyhidden"

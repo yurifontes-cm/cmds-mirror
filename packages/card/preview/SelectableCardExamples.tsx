@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import classNames from 'classnames';
 import {Card, CardThumbnailIcon} from '../src/index';
 import {Tooltip} from '@cmds/tooltip';
 import {Icon} from '@cmds/icon';
@@ -73,7 +74,7 @@ const controls = [
                 id: 'hasCustomActions',
             },
             {
-                name: 'Menu position (top right)',
+                name: 'Menu position reversed',
                 id: 'isMenuPositionChanged',
             },
         ]
@@ -100,6 +101,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {
@@ -156,6 +172,9 @@ const InteractiveSelectableCardExample = ({controlState: exampleState}) => {
     }
 
     return (
+        <div className={classNames({
+            [`c-card-preview-${exampleState.theme}-theme`]: exampleState.theme,
+        })}>
         <CardLayout>
             {multipleCards.map((card: any, index: number) => {
                 return (
@@ -166,7 +185,7 @@ const InteractiveSelectableCardExample = ({controlState: exampleState}) => {
                         titleIcon={shouldShowTitleIcon && showTitleIcon[exampleState.title]}
                         subtitle={getSubtitle(card.lastEdited)}
                         actions={card.actions}
-                        defaultMenuPosition={exampleState.isMenuPositionChanged ? 'top-right' : undefined}
+                        defaultMenuPosition={exampleState.isMenuPositionChanged ? 'right' : undefined}
                         thumbnailUrl={card.thumbnailUrl}
                         href={card.href}
                         isLoading={exampleState.isLoading}
@@ -193,6 +212,7 @@ const InteractiveSelectableCardExample = ({controlState: exampleState}) => {
                 );
             })}
         </CardLayout>
+        </div>
     )
 }
 

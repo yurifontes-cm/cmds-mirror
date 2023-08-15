@@ -89,12 +89,6 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
-		'id': '$cmds-card-thumbnail-border-color',
-		'value': '$cmds-g-color-border-primary',
-		category: categories.border,
-		displayProperty: 'background',
-	},
-	{
 		'id': '$cmds-card-thumbnail-height-small',
 		'value': '200',
 		category: categories.size,
@@ -132,12 +126,6 @@ const variables = [
 	{
 		'id': '$cmds-card-title-link-color',
 		'value': '$cmds-g-color-blue-600',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-card-title-link-hover-color',
-		'value': 'rgba($cmds-g-color-almost-black, 0.8)',
 		category: categories.color,
 		displayProperty: 'background',
 	},
@@ -192,6 +180,12 @@ const variables = [
 	{
 		'id': '$cmds-card-favourite-color',
 		'value': '$cmds-g-color-medium-grey',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
+		'id': '$cmds-card-favourite-checked-color',
+		'value': '$cmds-g-form-focus-border-color',
 		category: categories.color,
 		displayProperty: 'background',
 	},

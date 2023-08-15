@@ -91,7 +91,7 @@ const controls = [
                 id: 'hasCustomActions',
             },
             {
-                name: 'Menu position (top right)',
+                name: 'Menu position reversed',
                 id: 'isMenuPositionChanged',
             },
             {
@@ -294,7 +294,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 <svg width="50" height="42" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M48 .5c-.621 0-1.5.94-1.5 1.62v37.76c0 .81.871 1.62 1.5 1.62s1.5-.81 1.5-1.62V2.12c0-.67-.871-1.62-1.5-1.62m-26.15 33h-3.087c-.668 0-.937-.275-1.206-.825l-2.29-5.91H7.482L5.2 32.674c-.13.408-.399.825-.937.825H1.038c-.4 0-.538-.133-.538-.408 0-.133 0-.275.13-.408l8.724-23.5c.13-.409.399-.684.936-.684h2.689c.537 0 .806.275.936.683l8.455 23.359c.13.133.13.275.13.408-.113.417-.251.55-.65.55zM11.754 13.77C12.255 11.574 8.5 23.5 8.5 23.5h6c.008 0-3.367-11.926-2.746-9.73zm29.173 19.337h-1.79c-1.78 0-2.605-.924-2.88-2.121h-.132c-.824 1.325-3.296 2.514-5.351 2.514-4.935 0-7.274-4.105-7.274-8.602 0-6.089 3.703-9.398 7.681-9.398 1.923 0 3.845 1.189 4.66 2.386l.275-1.06c0-.394.275-.796.682-.796h2.339c.408 0 .682.265.682.795v12.186c0 .53.133.795.275 1.06.133.128.274.128.407.128h.275c.408 0 .682.129.682.53v1.856c.15.393-.124.522-.531.522zM35.5 21.24c-.71-1.074-2.427-1.741-3.857-1.741-2.288 0-4.143 1.88-4.143 5.5 0 2.954 1.144 5.5 3.857 5.5 1.855 0 3.57-1.343 4.143-2.417V21.24z"
-                        fill="#8E9AAD"
+                        fill="var(--cmds-interface-card-thumbnail-text-color)"
                     />
                 </svg>
             </CardThumbnailIcon>,
@@ -316,7 +316,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 titleContent={exampleState.hasCustomTitle && <h3 className="cmds-typography-subtitle">I’m cryyyyyin’ ’cause I loooooove you</h3>}
                 title={!exampleState.hasCustomTitle && `Blame it on my juice baby`}
                 titleIcon={showTitleIcon[exampleState.titleIcon]}
-                defaultMenuPosition={exampleState.isMenuPositionChanged ? "top-right" : undefined}
+                defaultMenuPosition={exampleState.isMenuPositionChanged ? 'right' : undefined}
                 subtitle={showSubtitle[exampleState.subtitle]}
                 href="https://cmds.campmon.com/"
                 label="Juice"

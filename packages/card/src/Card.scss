@@ -5,34 +5,47 @@
     --cmds-interface-card-spacing: rem($cmds-card-content-spacing);
     --cmds-interface-card-bottom-spacing: rem($cmds-card-content-spacing-bottom);
     --cmds-interface-card-width: rem($cmds-card-width);
-    // --cmds-interface-card-background-color: var(--cmds-g-color-background-primary, $cmds-card-background-color);
+    --cmds-interface-card-background-color: $cmds-card-background-color;
     --cmds-interface-card-border-color: $cmds-card-border-color;
     --cmds-interface-card-border-radius: rem($cmds-card-border-radius);
     --cmds-interface-card-box-shadow: 0 2px 0 0 $cmds-card-shadow-color;
     --cmds-interface-card-transition: border $cmds-g-transition-instant $cmds-g-transition-ease-in-out,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
+    --cmds-interface-card-text-color: $cmds-g-color-text-primary;
     --cmds-interface-card-title-font-size: rem($cmds-card-title-font-size);
     --cmds-interface-card-title-line-height: 1.4; // design has 28px line height
+    --cmds-interface-card-thumbnail-background-color: rgba($cmds-g-color-light-grey, 0.5);
+    --cmds-interface-card-thumbnail-text-color: $cmds-card-thumbnail-slot-text-color;
     --cmds-interface-card-thumbnail-height: rem($cmds-card-thumbnail-height-small);
     --cmds-interface-card-thumbnail-width: 100%;
+    --cmds-interface-card-active-border-color: $cmds-card-active-border-color;
+    --cmds-interface-card-title-link-hover-color: $cmds-card-title-link-color;
+    --cmds-interface-card-title-link-focus-color: $cmds-card-title-link-focus-color;
+    --cmds-interface-card-selected-border-color: $cmds-card-selected-border-color;
+    --cmds-interface-card-selected-box-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
+    --cmds-interface-card-highlighted-background-color: $cmds-card-highlighted-background-color;
+    --cmds-interface-card-favourite-color: $cmds-card-favourite-color;
+    --cmds-interface-card-favourite-hover-background-color: $cmds-card-favourite-hover-background-color;
+    --cmds-interface-card-favourite-focus-background-color: $cmds-card-favourite-focus-background-color;
+    --cmds-interface-card-favourite-checked-color: $cmds-card-favourite-checked-color;
 }
 
 /**
  * Card
  *
- * 1. Local override for inner ring colour on checkbox (and any other form elements used).
- *    This ensures that the colour matches the background of the page, and appears transparent.
+ * 1. Local override for inner ring colour on checkbox. This ensures that the colour matches the background of the page,
+ *    and appears transparent.
  * 2. Covers the case where only a title is present in the content.
  */
 
 .cmds-card {
     --cmds-g-form-focus-inner-ring-color: var(--cmds-g-color-background-primary); // [1]
 
-    background-color: var(--cmds-interface-card-background-color, var(--cmds-g-color-background-primary));
+    background-color: var(--cmds-interface-card-background-color);
     border: 1px solid var(--cmds-interface-card-border-color);
     border-radius: var(--cmds-interface-card-border-radius);
     box-shadow: var(--cmds-interface-card-box-shadow);
-    color: var(--cmds-interface-card-text-color, var(--cmds-g-color-text-primary));
+    color: var(--cmds-interface-card-text-color);
     display: flex;
     flex-direction: column;
     transition: var(--cmds-interface-card-transition);
@@ -41,26 +54,26 @@
 
 .cmds-card.is-active .cmds-card__title-link *,
 .cmds-card:hover .cmds-card__title-link * {
-    color: $cmds-card-title-link-color;
+    color: var(--cmds-interface-card-title-link-hover-color);
 }
 
 .cmds-card.is-active .cmds-card__title-link,
 .cmds-card:hover .cmds-card__title-link {
-    color: $cmds-card-title-link-color;
+    color: var(--cmds-interface-card-title-link-hover-color);
     text-decoration: underline;
 }
 
 .cmds-card.is-active {
-    border-color: $cmds-card-active-border-color;
+    border-color: var(--cmds-interface-card-active-border-color);
 }
 
 .cmds-card.is-highlighted {
-    background-color: $cmds-card-highlighted-background-color;
+    background-color: var(--cmds-interface-card-highlighted-background-color);
 }
 
 .cmds-card.is-selected {
-    border-color: $cmds-card-selected-border-color;
-    box-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
+    border-color: var(--cmds-interface-card-selected-border-color);
+    box-shadow: var(--cmds-interface-card-selected-box-shadow);
 }
 
 .cmds-card__title {
@@ -94,11 +107,12 @@
 }
 
 .cmds-card__thumbnail {
+    --cmds-interface-spinner-color: var(--cmds-interface-card-thumbnail-text-color);
     --cmds-card-border-radius: rem($cmds-card-border-radius);
 
     align-items: flex-start;
-    background-color: rgba($cmds-g-color-light-grey, 0.5);
-    border-bottom: 1px solid $cmds-card-thumbnail-border-color;
+    background-color: var(--cmds-interface-card-thumbnail-background-color);
+    border-bottom: 1px solid var(--cmds-interface-card-border-color);
     border-top-left-radius: calc(var(--cmds-card-border-radius) - 1px);
     border-top-right-radius: calc(var(--cmds-card-border-radius) - 1px);
     display: flex;
@@ -119,7 +133,7 @@
 
 .cmds-card__thumbnail-slot {
     align-self: center;
-    color: $cmds-card-thumbnail-slot-text-color;
+    color: var(--cmds-interface-card-thumbnail-text-color);
     display: flex;
     font-size: rem($cmds-card-thumbnail-slot-font-size);
 }
@@ -146,6 +160,8 @@
  * 1. Make the max-width the width of the container to fix IE11 flexbug.
  * 2. Minimum height needed so that height is retained when Overflow menu becomes hidden `isActionsHidden={true}`.
  * 3. Pin the Overflow menu to the bottom of the wrapper in the event that the (taller) favourite icon is present.
+ * 4. Local override for inner ring colour on any form elements inside the Card content.
+ *    This ensures that the colour matches the background of the Card, and appears transparent.
  */
 
 .cmds-card__thumbnail img {
@@ -157,16 +173,12 @@
 .cmds-card__title-link {
     color: inherit;
     text-decoration: none;
+}
 
-    &:hover {
-        color: $cmds-card-title-link-hover-color;
-    }
-
-    &:focus {
-        color: $cmds-card-title-link-focus-color;
-        outline: 0;
-        text-decoration: underline;
-    }
+.cmds-card__title-link:focus {
+    color: var(--cmds-interface-card-title-link-focus-color);
+    outline: 0;
+    text-decoration: underline;
 }
 
 .cmds-card__subtitle {
@@ -179,6 +191,8 @@
 }
 
 .cmds-card__content {
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-card-background-color); // [4]
+
     padding-left: var(--cmds-interface-card-spacing);
     padding-right: var(--cmds-interface-card-spacing);
     padding-top: var(--cmds-interface-card-spacing);
@@ -234,17 +248,17 @@
 }
 
 .cmds-card__favourite-input:hover + .cmds-card__favourite-styled {
-    background-color: $cmds-card-favourite-hover-background-color;
+    background-color: var(--cmds-interface-card-favourite-hover-background-color);
 }
 
 .cmds-card__favourite-input:focus + .cmds-card__favourite-styled {
-    background-color: $cmds-card-favourite-focus-background-color;
+    background-color: var(--cmds-interface-card-favourite-focus-background-color);
 }
 
 .cmds-card__favourite-styled {
     align-items: center;
     border-radius: rem($cmds-card-favourite-border-radius);
-    color: $cmds-card-favourite-color;
+    color: var(--cmds-interface-card-favourite-color);
     display: flex;
     height: rem($cmds-card-favourite-icon-dimensions);
     justify-content: center;

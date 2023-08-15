@@ -16,7 +16,6 @@
 --cmds-card-selected-border-color: $cmds-g-color-blue-600;
 --cmds-card-subtitle-font-size: $cmds-g-font-size-small;
 --cmds-card-thumbnail-background-color: rgba($cmds-g-color-light-grey, 0.5);
---cmds-card-thumbnail-border-color: $cmds-g-color-border-primary;
 --cmds-card-thumbnail-height-small: 200;
 --cmds-card-thumbnail-height-medium: 260;
 --cmds-card-thumbnail-height-large: 312;
@@ -24,7 +23,6 @@
 --cmds-card-thumbnail-slot-font-size: $cmds-g-font-size--small;
 --cmds-card-thumbnail-link-focus-opacity: 0.85;
 --cmds-card-title-link-color: $cmds-g-color-blue-600;
---cmds-card-title-link-hover-color: rgba($cmds-g-color-almost-black, 0.8);
 --cmds-card-title-link-focus-color: rgba($cmds-g-color-almost-black, 0.8);
 --cmds-card-overflow-menu-trigger-color: $cmds-g-color-border-primary;
 --cmds-card-icon-spacing-right: $cmds-g-space-tiny;
@@ -34,6 +32,7 @@
 --cmds-card-actions-hidden-offset-height: 32;
 --cmds-card-favourite-border-radius: $cmds-g-border-radius-small;
 --cmds-card-favourite-color: $cmds-g-color-medium-grey;
+--cmds-card-favourite-checked-color: $cmds-g-form-focus-border-color;
 --cmds-card-favourite-hover-background-color: rgba($cmds-g-color-grey-200, 0.6);
 --cmds-card-favourite-focus-background-color: rgba($cmds-g-color-blue-500, 0.16);
 --cmds-card-choice-checkbox-size: 24;

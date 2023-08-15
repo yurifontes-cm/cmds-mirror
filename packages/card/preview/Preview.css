@@ -99,6 +99,25 @@
     --cmds-interface-card-background-color: navy;
     --cmds-interface-card-border-color: blue;
     --cmds-interface-card-text-color: var(--cmds-g-color-text-primary);
+    --cmds-interface-card-selected-border-color: lime;
+    --cmds-interface-card-selected-box-shadow: none;
+    --cmds-interface-card-title-link-hover-color: yellow;
+    --cmds-interface-card-title-link-focus-color: orange;
+    --cmds-interface-card-active-border-color: yellow;
+    --cmds-interface-card-highlighted-background-color: rebeccapurple;
+    --cmds-interface-card-thumbnail-background-color: rgba(255, 255, 255, 0.3);
+    --cmds-interface-card-thumbnail-text-color: navy;
+    --cmds-interface-card-favourite-hover-background-color: rgba(255, 255, 255, 0.3);
+    --cmds-interface-card-favourite-focus-background-color: rgba(255, 255, 255, 0.3);
+    --cmds-interface-card-favourite-color: pink;
+    --cmds-interface-card-favourite-checked-color: pink;
+
+    --cmds-interface-base-card-background-color: navy;
+    --cmds-interface-base-card-border-color: blue;
+    --cmds-interface-base-card-text-color: var(--cmds-g-color-text-primary);
+    --cmds-interface-base-card-highlighted-background-color: rebeccapurple;
+    --cmds-interface-base-card-thumbnail-background-color: rgba(255, 255, 255, 0.3);
+    --cmds-interface-base-card-thumbnail-text-color: navy;
 
     --cmds-interface-overflow-menu-active-background-color: rgba(139, 208, 107, 0.7);
 
