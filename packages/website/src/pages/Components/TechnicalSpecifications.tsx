@@ -125,7 +125,6 @@ ${dependencyString}`;
                             <div id="tab-name-technical-testing" className="cmds-docs-qa-hook">
                                 <Spacing bottom="16" top="48">
                                     <h2 className="cmds-docs-heading-size-large">Testing</h2>
-                                    
                                 </Spacing>
                                 <Spacing bottom="16">
                                     <p>
