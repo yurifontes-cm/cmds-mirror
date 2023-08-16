@@ -5,7 +5,6 @@
     --cmds-interface-choice-panel-width: 100%;
     --cmds-interface-choice-panel-height: 100%;
     --cmds-interface-choice-panel-display: flex;
-    --cmds-interface-choice-border-color: $cmds-choice-border-color;
     --cmds-interface-choice-heading-color: $cmds-choice-heading-color;
     --cmds-interface-choice-description-color: $cmds-choice-description-color;
     --cmds-interface-choice-icon-color: $cmds-choice-icon-color;
@@ -18,7 +17,6 @@
     --solar-interface-choice-panel-checked-label-border-color: var(--cmds-interface-choice-checked-color);
     --solar-interface-choice-panel-checked-label-border-size: 2px;
 
-    --solar-interface-choice-panel-label-border-color: var(--cmds-interface-choice-border-color);
     --solar-interface-choice-panel-label-inner-ring-size: 0;
     --solar-interface-choice-panel-label-outer-ring-size: 0;
 
