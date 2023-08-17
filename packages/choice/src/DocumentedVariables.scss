@@ -4,11 +4,18 @@
 :root {
 
 --cmds-choice-heading-color: $cmds-g-color-text-primary;
+--cmds-choice-description-color: $cmds-g-color-text-secondary-medium;
+--cmds-choice-icon-color: $cmds-g-color-grey-300;
 --cmds-choice-heading-font-size: $cmds-g-font-size;
 --cmds-choice-heading-font-weight: $cmds-g-font-weight-bold;
 --cmds-choice-description-font-size: $cmds-g-font-size-small;
---cmds-choice-icon-color-selected: $cmds-g-color-blue-600;
---cmds-choice-panel-spacing-vertical: 23;
---cmds-choice-panel-spacing-horizontal: 32;
+--cmds-choice-checked-color: $cmds-g-color-blue-600;
+--cmds-choice-background-color: $cmds-g-form-background-color;
+--cmds-choice-text-color: $cmds-g-form-text-color;
+--cmds-choice-border-color: $cmds-g-form-border-color;
+--cmds-choice-hover-border-color: $cmds-g-form-hover-border-color;
+--cmds-choice-hover-shadow-color: $cmds-g-form-hover-shadow-color;
+--cmds-choice-focus-inner-ring-color: $cmds-g-form-focus-inner-ring-color;
+--cmds-choice-focus-outer-ring-color: $cmds-g-color-focus;
 
 }

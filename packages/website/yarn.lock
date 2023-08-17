@@ -1358,12 +1358,12 @@
   dependencies:
     "@cmds/css-internal" "^8.2.0"
 
-"@cmds/choice@^6.0.0":
-  version "6.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/choice/-/choice-6.0.0.tgz#b1269b2767ac6a1d11824d132dad41b8625d0865"
-  integrity sha512-Dbw+35XFQt/6L9/E6eiH9gcJjJQwk7H8T0JPdHJzJnSCHdarq5d3NZ+6f+iA0I5sPxl0bqXW64SuFdkee4X+nQ==
+"@cmds/choice@^6.0.1-0":
+  version "6.0.1-0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/choice/-/choice-6.0.1-0.tgz#a85292772df669552d4a7c1ac0ef5aca68928f65"
+  integrity sha512-YwTtzBYH+G9sk2cSP116T443i+GZFzuWcMtpSGueeRPLGNalwwsdd3M5lxe8pBhZH6m4A5KEPZBv9uiA/9XQ2g==
   dependencies:
-    "@cmds/css-internal" "^7.0.0"
+    "@cmds/css-internal" "^8.2.0"
 
 "@cmds/close-button@^1.0.1", "@cmds/close-button@^1.0.3":
   version "1.0.9"

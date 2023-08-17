@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-
+import classNames from 'classnames';
 import {Choice} from '../src';
 import {Spacing} from '@cmds/spacing';
 import {CopyIcon} from '@cmds/icon';
@@ -57,6 +57,21 @@ const controls = [
             {name: 'Has Badge', id: 'hasBadge'},
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {
@@ -66,6 +81,7 @@ const controlSetup = {
         type: 'checkbox',
         isHorizontal: false,
         hasBadge: false,
+        theme: 'theme-none',
     },
 };
 
@@ -100,7 +116,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     );
 
     const horizontalParentStyles = {
-        width: '700px',
+        width: '800px',
         display: 'grid',
         gridGap: exampleState.hasBadge ? '16px' : '8px',
         gridTemplateColumns: '1fr 1fr 1fr',
@@ -108,7 +124,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const parentStyles = exampleState.isHorizontal
         ? horizontalParentStyles
-        : {display: 'grid', gridGap: exampleState.hasBadge ? '16px' : '8px', width: '350px'};
+        : {display: 'grid', gridGap: exampleState.hasBadge ? '16px' : '8px', width: '400px'};
 
     
 
@@ -294,7 +310,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
     };
 
     return (
-        <div style={parentStyles}>
+        <div className={classNames({
+            [`c-choice-preview-${exampleState.theme}-theme`]: exampleState.theme,
+        })}
+            style={parentStyles}>
             {showNonListAppearanceExamples()}
         </div>
     );

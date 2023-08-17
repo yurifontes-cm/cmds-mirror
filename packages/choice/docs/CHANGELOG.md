@@ -1,3 +1,10 @@
+#### 7.0.0 (17 Aug 2023)
+* Change: Replace local custom properties with global custom properties for form styling.
+* Update: `css-internal` package.
+* Remove: Unused CSS custom properties.
+* Remove: CSS that is not needed as the styling is handled internally by Solar.
+* Change: Adjust hover and focus states and border thickness to be more in line with other input interaction styles.
+
 #### 6.0.0 (16 Dec 2022)
 * Change: Externalise `@solar/choice-panel` dependency.
 

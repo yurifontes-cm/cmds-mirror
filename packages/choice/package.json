@@ -1,6 +1,6 @@
 {
   "name": "@cmds/choice",
-  "version": "6.0.0",
+  "version": "6.0.1-0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -44,7 +44,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^7.0.0"
+    "@cmds/css-internal": "^8.2.0"
   },
   "devDependencies": {
     "@cmds/icon": "^12.5.0",
