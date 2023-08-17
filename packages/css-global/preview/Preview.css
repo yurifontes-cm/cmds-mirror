@@ -46,6 +46,11 @@
     --color-semideeppink: #eb1f8e;
     --color-mutedpink: #b05185;
     --color-mutedpink-hover: #d72084;
+    --color-bg-primary: #222;
+    --color-bg-primary-hover: rgba(60, 60, 60, 0.8);
+    --color-bg-primary-muted: #333;
+    --color-button-text-subtle: #eee;
+    --color-button-disabled: #666;
 
     --cmds-g-label-color: orange;
     --cmds-g-color-focus: orange;
@@ -59,6 +64,21 @@
     --cmds-g-form-focus-border-color: var(--cmds-g-form-border-color);
     --cmds-g-form-focus-inner-ring-color: lemonchiffon;
     --cmds-g-form-focus-outer-ring-color: fuchsia;
+
+    --cmds-g-button-primary-background-color: deeppink;
+    --cmds-g-button-primary-border-color: deeppink;
+    --cmds-g-button-primary-hover-background-color: var(--color-semideeppink);
+    --cmds-g-button-primary-disabled-border-color: var(--color-mutedpink);
+    --cmds-g-button-primary-disabled-background-color: var(--color-mutedpink);
+    --cmds-g-button-primary-disabled-text-color: var(--color-button-text-subtle);
+
+    --cmds-g-button-secondary-background-color: var(--color-bg-primary);
+    --cmds-g-button-secondary-border-color: var(--color-semideeppink);
+    --cmds-g-button-secondary-text-color: var(--color-button-text-subtle);
+    --cmds-g-button-secondary-hover-background-color: var(--color-bg-primary-muted);
+    --cmds-g-button-secondary-disabled-background-color: var(--color-bg-primary);
+    --cmds-g-button-secondary-disabled-border-color: var(--color-button-disabled);
+    --cmds-g-button-secondary-disabled-text-color: var(--color-button-disabled);
 
     --cmds-interface-file-input-button-background-color: lemonchiffon;
     --cmds-interface-file-input-button-border-color: var(--cmds-g-form-border-color);
