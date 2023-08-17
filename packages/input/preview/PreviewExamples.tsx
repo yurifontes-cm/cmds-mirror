@@ -365,7 +365,7 @@ const controls = [
     },
     {
         name: 'Theme',
-        viewCategories: ['input'],
+        viewCategories: ['input', 'search-input'],
         id: 'theme',
         type: 'options',
         values: [

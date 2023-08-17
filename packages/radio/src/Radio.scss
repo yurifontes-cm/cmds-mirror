@@ -6,16 +6,10 @@
 }
 
 .cmds-radio {
-    --solar-interface-radio-box-background: var(
-        --cmds-g-form-control-background-color,
-        $cmds-radio-box-background
-    );
+    --solar-interface-radio-box-background: var(--cmds-g-form-control-background-color, $cmds-radio-box-background);
 
     --solar-interface-radio-label-text-color: var(--cmds-g-color-text-primary, $cmds-radio-label-text-color);
-    --solar-interface-radio-box-border-color: var(
-        --cmds-g-form-control-border-color,
-        $cmds-radio-box-border-color
-    );
+    --solar-interface-radio-box-border-color: var(--cmds-g-form-control-border-color, $cmds-radio-box-border-color);
 
     --solar-interface-radio-hover-box-border-color: var(
         --cmds-g-form-control-hover-border-color,
@@ -50,7 +44,10 @@
         $cmds-radio-checked-focus-box-inner-ring-color
     );
     --solar-interface-radio-checked-focus-box-outer-ring-size: 4px;
-    --solar-interface-radio-checked-focus-box-outer-ring-color: var(--cmds-g-color-focus, $cmds-radio-checked-focus-box-outer-ring-color);
+    --solar-interface-radio-checked-focus-box-outer-ring-color: var(
+        --cmds-g-color-focus,
+        $cmds-radio-checked-focus-box-outer-ring-color
+    );
     --solar-interface-radio-label-font-size: rem($cmds-radio-label-font-size);
     --solar-interface-radio-box-width: rem(16);
     --solar-interface-radio-box-height: rem(16);

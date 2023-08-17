@@ -38,6 +38,14 @@
     --cmds-g-color-border-primary: forestgreen;
     --cmds-g-color-focus: orange;
 
+    --cmds-interface-input-icon-color: rebeccapurple;
+
+    --cmds-g-icon-button-simple-icon-color: rebeccapurple;
+    --cmds-g-icon-button-simple-hover-icon-color: orange;
+    --cmds-g-icon-button-simple-focus-icon-color: navy;
+    --cmds-g-icon-button-simple-hover-background-color: lavender;
+    --cmds-g-icon-button-simple-focus-background-color: lightblue;
+
     --cmds-g-form-background-color: lemonchiffon;
     --cmds-g-form-border-color: orange;
     --cmds-g-form-hover-border-color: red;

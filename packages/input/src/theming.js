@@ -81,6 +81,13 @@ const variables = [
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
+    {
+        description: 'Icon colour', // What it is
+        id: 'cmds-input-icon-color', // used only for unique key
+        value: '--cmds-interface-input-icon-color', // the actual value to map to
+        category: categories.local, // for categorization
+        displayProperty: 'background', // for swatch
+    },
 ];
 
 module.exports = variables;

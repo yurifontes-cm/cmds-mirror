@@ -137,7 +137,7 @@ const SearchInput = forwardRef<HTMLInputElement, Props>(({
                                 })}>
                                 {value ? (
                                     <IconButton
-                                        appearance="none"
+                                        appearance="simple"
                                         onClick={
                                             () => {
                                                 onClear();
