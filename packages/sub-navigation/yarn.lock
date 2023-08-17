@@ -14,18 +14,18 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
   integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
 
-"@cmds/css-internal@6.3.2":
-  version "6.3.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.3.2.tgz#a7dc777852a019399aac9a5eec6811d2a88092fb"
-  integrity sha512-UpdyVYkCZskzYUSEUbsYLm8GM4pjJ7jhSQn4e0Q32eM/27zgNFXb1QZjkrpt3CC8aj9BjGky31JLOsmZ9V4clg==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    esm "^3.2.25"
-
 "@cmds/css-internal@^6.1.0":
   version "6.5.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.5.0.tgz#cab7cecba9fdec8846396d487d2da6965df3e7d5"
   integrity sha512-PoFCMf29OkV9OzKu9VmbaJPegDjFiX/auNsyUt0vRNBYZAxrz8Qq1kPLtMmAQbLzzp4ya5JSQqCiR74VKsHGVg==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    esm "^3.2.25"
+
+"@cmds/css-internal@^8.2.0":
+  version "8.2.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-8.2.0.tgz#736d1bcdc24ccf0d26a3bcc069e7d7a377263f3f"
+  integrity sha512-5BkTfRxx4vgsWLkDTxoutrXnvdBRtk9pLnaU3VgnpjZodJpYfTjKl68qMStWXHxQbugbNEZ6vPUhtDWTrts0Lg==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
