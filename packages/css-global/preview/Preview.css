@@ -62,8 +62,8 @@
     --cmds-g-form-hover-border-color: red;
     --cmds-g-form-hover-shadow-color: yellow;
     --cmds-g-form-focus-border-color: var(--cmds-g-form-border-color);
-    --cmds-g-form-focus-inner-ring-color: lemonchiffon;
-    --cmds-g-form-focus-outer-ring-color: fuchsia;
+    --cmds-g-form-focus-inner-ring-color: #222;
+    --cmds-g-form-focus-outer-ring-color: orange;
 
     --cmds-g-button-primary-background-color: deeppink;
     --cmds-g-button-primary-border-color: deeppink;

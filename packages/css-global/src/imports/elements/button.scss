@@ -44,6 +44,7 @@ $cmds-button-transform-pressed: translateY(1px);
 .cmds-g-button {
     border: 1px solid transparent;
     border-radius: px($cmds-button-border-radius);
+    box-shadow: none;
     display: inline-block;
     font-weight: $cmds-g-font-weight-bold;
     line-height: 1; // [1]
@@ -51,14 +52,15 @@ $cmds-button-transform-pressed: translateY(1px);
     padding: px($cmds-button-padding-ends) px($cmds-button-padding-sides);
     text-decoration: none;
     // stylelint-disable-next-line max-line-length
-    // transition: background-color 0.1s cubic-bezier(0.42, 0, 1, 1),
-    //     box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+    transition: background-color 0.1s cubic-bezier(0.42, 0, 1, 1),
+        box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
     white-space: nowrap;
  }
 
 .cmds-g-button:active {
     transform: $cmds-button-transform-pressed;
 }
+
 
 /**
  * Flat primary (made primary by default)
@@ -86,7 +88,7 @@ $cmds-button-transform-pressed: translateY(1px);
 
 // active
 .cmds-g-button.cmds-g-button--primary:active {
-    box-shadow: inset 0px 4px 16px rgba(17, 19, 36, 0.18), 0 2px 8px rgba(17, 19, 36, 0.18);
+    box-shadow: inset 0px 4px 16px rgba(17, 19, 36, 0.18);
 }
 
 
