@@ -16,10 +16,10 @@
     --solar-interface-file-input-height: rem($cmds-file-input-height);
     --solar-interface-file-input-min-height: rem($cmds-file-input-min-height);
 
-    --solar-interface-file-input-background: var(--cmds-g-form-background-color, $cmds-g-form-background-color);
-    --solar-interface-file-input-text-color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
+    --solar-interface-file-input-background: var(--cmds-g-form-background-color, $cmds-file-input-background);
+    --solar-interface-file-input-text-color: var(--cmds-g-form-text-color, $cmds-file-input-text-color);
 
-    --solar-interface-file-input-border-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
+    --solar-interface-file-input-border-color: var(--cmds-g-form-border-color, $cmds-file-input-border-color);
     --solar-interface-file-input-button-padding: rem($cmds-file-input-padding-vertical)
         rem($cmds-file-input-padding-horizontal);
     --solar-interface-file-input-button-background: var(--cmds-interface-file-input-button-background-color);
@@ -27,11 +27,11 @@
 
     --solar-interface-file-input-hover-border-color: var(
         --cmds-g-form-hover-border-color,
-        $cmds-g-form-hover-border-color
+        $cmds-file-input-hover-border-color
     );
     --solar-interface-file-input-hover-shadow-color: var(
         --cmds-g-form-hover-shadow-color,
-        $cmds-g-form-hover-shadow-color
+        $cmds-file-input-hover-shadow-color
     );
 
     --solar-interface-file-input-hover-button-background: var(
@@ -40,17 +40,17 @@
 
     --solar-interface-file-input-focus-border-color: var(
         --cmds-g-form-focus-border-color,
-        $cmds-g-form-focus-border-color
+        $cmds-file-input-focus-border-color
     );
 
     --solar-interface-file-input-focus-inner-ring-color: var(
         --cmds-g-form-focus-inner-ring-color,
-        $cmds-g-form-focus-inner-ring-color
+        $cmds-file-input-focus-inner-ring-color
     );
 
     --solar-interface-file-input-focus-outer-ring-color: var(
         --cmds-g-form-focus-outer-ring-color,
-        $cmds-g-form-focus-outer-ring-color
+        $cmds-file-input-focus-outer-ring-color
     );
 
     --solar-interface-file-input-active-button-background: var(--solar-interface-file-input-button-background);
