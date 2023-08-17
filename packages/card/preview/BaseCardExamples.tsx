@@ -74,6 +74,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {
@@ -85,6 +100,7 @@ const controlSetup = {
         hasCustomActions: false,
         isLoading: false,
         thumbnail: 'url',
+        theme: 'theme-none',
     },
 }
 
@@ -92,6 +108,9 @@ const InteractiveBaseCardExample = ({controlState: exampleState}) => {
     const hasCardContent = exampleState.hasTitle || exampleState.hasLinkedTitle || exampleState.hasContent;
 
     return (
+        <div className={classNames({
+            [`c-card-preview-${exampleState.theme}-theme`]: exampleState.theme,
+        })}>
         <CardLayout>
             {multipleCards.map((card: any, index: number) => {
                 return (
@@ -154,6 +173,7 @@ const InteractiveBaseCardExample = ({controlState: exampleState}) => {
                 );
             })}
         </CardLayout>
+        </div>
     )
 }
 

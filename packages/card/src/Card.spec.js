@@ -233,9 +233,9 @@ describe('Card', () => {
                 actions={[
                     {
                         id: "star",
-                        name: "Favorite",
+                        name: "Favourite",
                         onClick: () => {
-                            console.log("you clicked favorite");
+                            console.log("you clicked favourite");
                         }
                     },
                     {
@@ -276,9 +276,9 @@ describe('Card', () => {
                 actions={[
                     {
                         id: "star",
-                        name: "Favorite",
+                        name: "Favourite",
                         onClick: () => {
-                            console.log("you clicked favorite");
+                            console.log("you clicked favourite");
                         }
                     },
                     {
@@ -317,9 +317,9 @@ describe('Card', () => {
                 actions={[
                     {
                         id: "star",
-                        name: "Favorite",
+                        name: "Favourite",
                         onClick: () => {
-                            console.log("you clicked favorite");
+                            console.log("you clicked favourite");
                         }
                     },
                     {
@@ -349,20 +349,20 @@ describe('Card', () => {
         expect(container.querySelector('.cmds-card.is-selectable.is-selectable--hidden')).toBeFalsy();
     });
 
-    it('should show favorite star and it should trigger onFavorite func', () => {
+    it('should show favourite star and it should trigger onFavourite func', () => {
         const testFn = jest.fn();
         const {container} = render(
             <Card
-                id="favorite"
-                isFavoriteEnabled={true}
-                onFavorite={testFn}
+                id="favourite"
+                isFavouriteEnabled={true}
+                onFavourite={testFn}
             />
         );
 
-        expect(container.querySelector('.cmds-card__favorite-input')).toBeTruthy();
-        expect(container.querySelector('.cmds-card__favorite-styled')).toBeTruthy();
+        expect(container.querySelector('.cmds-card__favourite-input')).toBeTruthy();
+        expect(container.querySelector('.cmds-card__favourite-styled')).toBeTruthy();
 
-        fireEvent.click(container.querySelector('.cmds-card__favorite-input'));
+        fireEvent.click(container.querySelector('.cmds-card__favourite-input'));
 
         expect(testFn).toHaveBeenCalled();
     });

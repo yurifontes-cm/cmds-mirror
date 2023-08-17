@@ -3,21 +3,33 @@
 
 :root {
     --cmds-interface-base-card-border-radius: rem($cmds-card-border-radius);
-    --cmds-interface-base-card-background-color: var(--cmds-interface-card-background-color);
-    --cmds-interface-base-card-border-color: var(--cmds-interface-card-border-color);
-    --cmds-interface-base-card-box-shadow: var(--cmds-interface-card-box-shadow);
-    --cmds-interface-base-card-transition: var(--cmds-interface-card-transition);
-    --cmds-interface-base-card-width: var(--cmds-interface-card-width);
-    --cmds-interface-base-card-thumbnail-height: var(--cmds-interface-card-thumbnail-height);
-    --cmds-interface-base-card-thumbnail-width: var(--cmds-interface-card-thumbnail-width);
-    --cmds-interface-base-card-spacing: var(--cmds-interface-card-spacing);
+    --cmds-interface-base-card-background-color: $cmds-card-background-color;
+    --cmds-interface-base-card-border-color: $cmds-card-border-color;
+    --cmds-interface-base-card-box-shadow: $cmds-card-box-shadow;
+    --cmds-interface-base-card-transition: border $cmds-g-transition-instant $cmds-g-transition-ease-in-out,
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
+    --cmds-interface-base-card-text-color: $cmds-card-text-color;
+    --cmds-interface-base-card-width: rem($cmds-card-width);
+    --cmds-interface-base-card-thumbnail-height: rem($cmds-card-thumbnail-height-small);
+    --cmds-interface-base-card-thumbnail-width: 100%;
+    --cmds-interface-base-card-thumbnail-background-color: $cmds-card-thumbnail-background-color;
+    --cmds-interface-base-card-thumbnail-text-color: $cmds-card-thumbnail-slot-text-color;
+    --cmds-interface-base-card-spacing: rem($cmds-card-content-spacing);
 }
 
+/**
+ * 1. Local override for inner ring colour on any form elements inside the BaseCard content.
+ *    This ensures that the colour matches the background of the BaseCard, and appears transparent.
+ */
+
 .cmds-base-card {
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-base-card-background-color); // [1]
+
     background-color: var(--cmds-interface-base-card-background-color);
     border: 1px solid var(--cmds-interface-base-card-border-color);
     border-radius: var(--cmds-interface-base-card-border-radius);
     box-shadow: var(--cmds-interface-base-card-box-shadow);
+    color: var(--cmds-interface-base-card-text-color);
     display: flex;
     flex-direction: column;
     transition: var(--cmds-interface-base-card-transition);
@@ -25,9 +37,11 @@
 }
 
 .cmds-base-card__thumbnail {
+    --cmds-interface-spinner-color: var(--cmds-interface-base-card-thumbnail-text-color);
+
     align-items: flex-start;
-    background-color: rgba($cmds-g-color-light-grey, 0.5);
-    border-bottom: 1px solid $cmds-card-thumbnail-border-color;
+    background-color: var(--cmds-interface-base-card-thumbnail-background-color);
+    border-bottom: 1px solid var(--cmds-interface-base-card-border-color);
     border-top-left-radius: calc(var(--cmds-interface-base-card-border-radius) - 1px);
     border-top-right-radius: calc(var(--cmds-interface-base-card-border-radius) - 1px);
     display: flex;
@@ -54,7 +68,7 @@
 
 .cmds-base-card__thumbnail-slot {
     align-self: center;
-    color: $cmds-card-thumbnail-slot-text-color;
+    color: var(--cmds-interface-base-card-thumbnail-text-color);
     display: flex;
     font-size: rem($cmds-card-thumbnail-slot-font-size);
 }

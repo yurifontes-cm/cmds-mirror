@@ -8,65 +8,71 @@
     --cmds-interface-card-background-color: $cmds-card-background-color;
     --cmds-interface-card-border-color: $cmds-card-border-color;
     --cmds-interface-card-border-radius: rem($cmds-card-border-radius);
-    --cmds-interface-card-box-shadow: 0 2px 0 0 $cmds-card-shadow-color;
+    --cmds-interface-card-box-shadow: $cmds-card-box-shadow;
     --cmds-interface-card-transition: border $cmds-g-transition-instant $cmds-g-transition-ease-in-out,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
+    --cmds-interface-card-text-color: $cmds-card-text-color;
     --cmds-interface-card-title-font-size: rem($cmds-card-title-font-size);
     --cmds-interface-card-title-line-height: 1.4; // design has 28px line height
+    --cmds-interface-card-thumbnail-background-color: $cmds-card-thumbnail-background-color;
+    --cmds-interface-card-thumbnail-text-color: $cmds-card-thumbnail-slot-text-color;
     --cmds-interface-card-thumbnail-height: rem($cmds-card-thumbnail-height-small);
     --cmds-interface-card-thumbnail-width: 100%;
+    --cmds-interface-card-active-border-color: $cmds-card-active-border-color;
+    --cmds-interface-card-title-link-hover-color: $cmds-card-title-link-hover-color;
+    --cmds-interface-card-title-link-focus-color: $cmds-card-title-link-focus-color;
+    --cmds-interface-card-selected-border-color: $cmds-card-selected-border-color;
+    --cmds-interface-card-selected-box-shadow: $cmds-card-selected-box-shadow;
+    --cmds-interface-card-highlighted-background-color: $cmds-card-highlighted-background-color;
+    --cmds-interface-card-favourite-color: $cmds-card-favourite-color;
+    --cmds-interface-card-favourite-hover-color: $cmds-card-favourite-hover-color;
+    --cmds-interface-card-favourite-checked-color: $cmds-card-favourite-checked-color;
 }
 
 /**
  * Card
  *
- * 1. Covers the case where only a title is present in the content.
- *
+ * 1. Local override for inner ring colour on checkbox. This ensures that the colour matches the background of the page,
+ *    and appears transparent.
+ * 2. Covers the case where only a title is present in the content.
  */
 
 .cmds-card {
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-g-color-background-primary); // [1]
+
     background-color: var(--cmds-interface-card-background-color);
     border: 1px solid var(--cmds-interface-card-border-color);
     border-radius: var(--cmds-interface-card-border-radius);
     box-shadow: var(--cmds-interface-card-box-shadow);
+    color: var(--cmds-interface-card-text-color);
     display: flex;
     flex-direction: column;
     transition: var(--cmds-interface-card-transition);
     width: var(--cmds-interface-card-width);
 }
 
-.cmds-card.is-active,
-.cmds-card:hover {
-    .cmds-card__title-link * {
-        color: $cmds-card-title-link-color;
-    }
+.cmds-card.is-active .cmds-card__title-link *,
+.cmds-card:hover .cmds-card__title-link * {
+    color: var(--cmds-interface-card-title-link-hover-color);
+}
 
-    .cmds-card__title-link {
-        color: $cmds-card-title-link-color;
-        text-decoration: underline;
-    }
-
-    .cmds-overflow-menu__trigger {
-        border-color: $cmds-card-overflow-menu-trigger-color;
-    }
-
-    .cmds-overflow-menu__trigger.is-active,
-    .cmds-overflow-menu__trigger.is-active:hover {
-        border-color: transparent;
-    }
+.cmds-card.is-active .cmds-card__title-link,
+.cmds-card:hover .cmds-card__title-link {
+    color: var(--cmds-interface-card-title-link-hover-color);
+    text-decoration: underline;
 }
 
 .cmds-card.is-active {
-    border-color: $cmds-card-active-border-color;
+    border-color: var(--cmds-interface-card-active-border-color);
 }
 
 .cmds-card.is-highlighted {
-    background-color: $cmds-card-highlighted-background-color;
+    background-color: var(--cmds-interface-card-highlighted-background-color);
 }
 
 .cmds-card.is-selected {
-    border-color: $cmds-card-selected-border-color;
-    box-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
+    border-color: var(--cmds-interface-card-selected-border-color);
+    box-shadow: var(--cmds-interface-card-selected-box-shadow);
 }
 
 .cmds-card__title {
@@ -96,15 +102,16 @@
 }
 
 .cmds-card__title:only-child {
-    margin-bottom: 0; // [1]
+    margin-bottom: 0; // [2]
 }
 
 .cmds-card__thumbnail {
+    --cmds-interface-spinner-color: var(--cmds-interface-card-thumbnail-text-color);
     --cmds-card-border-radius: rem($cmds-card-border-radius);
 
     align-items: flex-start;
-    background-color: rgba($cmds-g-color-light-grey, 0.5);
-    border-bottom: 1px solid $cmds-card-thumbnail-border-color;
+    background-color: var(--cmds-interface-card-thumbnail-background-color);
+    border-bottom: 1px solid var(--cmds-interface-card-border-color);
     border-top-left-radius: calc(var(--cmds-card-border-radius) - 1px);
     border-top-right-radius: calc(var(--cmds-card-border-radius) - 1px);
     display: flex;
@@ -125,7 +132,7 @@
 
 .cmds-card__thumbnail-slot {
     align-self: center;
-    color: $cmds-card-thumbnail-slot-text-color;
+    color: var(--cmds-interface-card-thumbnail-text-color);
     display: flex;
     font-size: rem($cmds-card-thumbnail-slot-font-size);
 }
@@ -151,7 +158,9 @@
 /**
  * 1. Make the max-width the width of the container to fix IE11 flexbug.
  * 2. Minimum height needed so that height is retained when Overflow menu becomes hidden `isActionsHidden={true}`.
- * 3. Pin the Overflow menu to the bottom of the wrapper in the event that the (taller) favorite icon is present.
+ * 3. Pin the Overflow menu to the bottom of the wrapper in the event that the (taller) favourite icon is present.
+ * 4. Local override for inner ring colour on any form elements inside the Card content.
+ *    This ensures that the colour matches the background of the Card, and appears transparent.
  */
 
 .cmds-card__thumbnail img {
@@ -163,16 +172,12 @@
 .cmds-card__title-link {
     color: inherit;
     text-decoration: none;
+}
 
-    &:hover {
-        color: $cmds-card-title-link-hover-color;
-    }
-
-    &:focus {
-        color: $cmds-card-title-link-focus-color;
-        outline: 0;
-        text-decoration: underline;
-    }
+.cmds-card__title-link:focus {
+    color: var(--cmds-interface-card-title-link-focus-color);
+    outline: 0;
+    text-decoration: underline;
 }
 
 .cmds-card__subtitle {
@@ -185,6 +190,8 @@
 }
 
 .cmds-card__content {
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-card-background-color); // [4]
+
     padding-left: var(--cmds-interface-card-spacing);
     padding-right: var(--cmds-interface-card-spacing);
     padding-top: var(--cmds-interface-card-spacing);
@@ -199,6 +206,8 @@
 }
 
 .cmds-card__overflow-actions {
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-card-background-color); // [4]
+
     display: flex;
     margin-top: auto;
     padding: rem($cmds-g-space-base) rem($cmds-g-space-small) rem($cmds-g-space-small);
@@ -214,53 +223,56 @@
 }
 
 /**
- * Favorite functionality.
+ * Favourite functionality.
  *
  * 1. Set specific height for wrapper for Chrome only (🐛 it kills two pixels from height when rendered).
- * 2. Apply small offset to favorite to bring closer to the corner compared to the Overflow menu (if included).
- * 3. Set specific height and `z-index` so input is clickable.
- * 4. Position the star in the same place as the clickable input.
- * 5. Removes vertical whitespace around the icon in an icon button.
+ * 2. Set specific height and `z-index` so input is clickable.
+ * 3. Position the star in the same place as the clickable input.
+ * 4. Removes vertical whitespace around the icon in an icon button.
  */
 
-.cmds-card__favorite-wrapper {
-    height: rem($cmds-card-favorite-icon-dimensions); // [1]
-    margin-bottom: rem(-4); // [2]
-    margin-left: rem(-4); // [2]
+.cmds-card__favourite-wrapper {
+    align-self: center;
+    height: rem($cmds-card-favourite-icon-dimensions); // [1]
+    margin-left: rem(4);
     position: relative;
-    width: rem($cmds-card-favorite-icon-dimensions); // [1]
+    width: rem($cmds-card-favourite-icon-dimensions); // [1]
 }
 
-.cmds-card__favorite-input {
-    height: rem($cmds-card-favorite-icon-dimensions); // [3]
+.cmds-card__favourite-input {
+    height: rem($cmds-card-favourite-icon-dimensions); // [2]
     opacity: 0;
     position: relative;
-    width: rem($cmds-card-favorite-icon-dimensions); // [3]
-    z-index: 1; // [3]
+    width: rem($cmds-card-favourite-icon-dimensions); // [2]
+    z-index: 1; // [2]
 }
 
-.cmds-card__favorite-input:hover + .cmds-card__favorite-styled {
-    background-color: $cmds-card-favourite-hover-background-color;
+.cmds-card__favourite-input:hover + .cmds-card__favourite-styled {
+    color: var(--cmds-interface-card-favourite-hover-color);
 }
 
-.cmds-card__favorite-input:focus + .cmds-card__favorite-styled {
-    background-color: $cmds-card-favourite-focus-background-color;
+.cmds-card__favourite-input:focus + .cmds-card__favourite-styled {
+    box-shadow: inset 0 0 0 0 transparent,
+        0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-color-focus, $cmds-g-color-focus);
 }
 
-.cmds-card__favorite-styled {
+.cmds-card__favourite-styled {
     align-items: center;
     border-radius: rem($cmds-card-favourite-border-radius);
-    color: $cmds-card-favourite-color;
+    color: var(--cmds-interface-card-favourite-color);
     display: flex;
-    height: rem($cmds-card-favorite-icon-dimensions);
+    height: rem($cmds-card-favourite-icon-dimensions);
     justify-content: center;
     position: absolute;
-    top: 0; // [4]
-    width: rem($cmds-card-favorite-icon-dimensions);
+    top: 0; // [3]
+    transition: background-color 0.1s $cmds-g-transition-ease-in, color 0.1s $cmds-g-transition-ease-in,
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+    width: rem($cmds-card-favourite-icon-dimensions);
 }
 
-.cmds-card__favorite-styled .cmds-icon-wrapper {
-    // [5]
+.cmds-card__favourite-styled .cmds-icon-wrapper {
+    // [4]
     font-size: 0;
 }
 
@@ -269,27 +281,54 @@
  *
  * These styles are isolated to selectable Cards only. They follow the same methods used in the Tr selectable data table.
  * ⚠️ These must be descendant selectors to avoid styles leaking into checkboxes used in the flexible content area.
+ *
+ * 1. Deliberate transparency to account for theming and row highlighting.
  */
 
 .cmds-card__checkbox {
-    --solar-interface-checkbox-box-border-color: $cmds-g-color-grey-medium;
-    --solar-interface-checkbox-hover-box-border-color: var(--solar-interface-checkbox-box-border-color);
-    --solar-interface-checkbox-focus-box-border-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-box-background: transparent; // [1]
+    --solar-interface-checkbox-box-border-color: var(
+        --cmds-g-form-control-border-color,
+        $cmds-g-form-control-border-color
+    );
+    --solar-interface-checkbox-hover-box-border-color: var(
+        --cmds-g-form-control-hover-border-color,
+        $cmds-g-form-control-hover-border-color
+    );
+    --solar-interface-checkbox-focus-box-border-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
     --solar-interface-checkbox-box-border-weight: 2px;
     --solar-interface-checkbox-hover-box-border-weight: var(--solar-interface-checkbox-box-border-weight);
-    --solar-interface-checkbox-box-height: 20px;
-    --solar-interface-checkbox-box-width: 20px;
+    --solar-interface-checkbox-box-height: px($cmds-card-checkbox-size);
+    --solar-interface-checkbox-box-width: px($cmds-card-checkbox-size);
     --solar-interface-checkbox-tick-top: 4px;
     --solar-interface-checkbox-tick-short-tail-length: 6px;
     --solar-interface-checkbox-tick-long-tail-length: 11px;
     --solar-interface-checkbox-hover-box-inner-ring-size: 4px;
-    --solar-interface-checkbox-hover-box-inner-ring-color: rgba(240, 240, 240, 0.5);
-    --solar-interface-checkbox-focus-box-inner-ring-size: 4px;
-    --solar-interface-checkbox-focus-box-inner-ring-color: rgba(240, 240, 240, 0.5);
-    --solar-interface-checkbox-checked-hover-box-border-color: $cmds-g-color-blue-400;
-    --solar-interface-checkbox-checked-box-border-color: $cmds-g-color-blue-400;
-    --solar-interface-checkbox-checked-box-background: $cmds-g-color-blue-400;
-    --solar-interface-checkbox-checked-focus-box-outer-ring-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-hover-box-inner-ring-color: var(
+        --cmds-g-form-control-hover-shadow-color,
+        $cmds-g-form-control-hover-shadow-color
+    );
+    --solar-interface-checkbox-focus-box-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
+    );
+    --solar-interface-checkbox-checked-hover-box-border-color: var(
+        --cmds-g-form-control-checked-color,
+        $cmds-g-form-control-checked-color
+    );
+    --solar-interface-checkbox-checked-box-border-color: var(
+        --cmds-g-form-control-checked-color,
+        $cmds-g-form-control-checked-color
+    );
+    --solar-interface-checkbox-checked-box-background: var(
+        --cmds-g-form-control-checked-color,
+        $cmds-g-form-control-checked-color
+    );
+    --solar-interface-checkbox-checked-focus-box-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
+    );
+    --solar-interface-checkbox-checked-focus-box-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
 }
 
 .cmds-card.is-selectable {

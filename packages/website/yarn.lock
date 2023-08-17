@@ -1328,13 +1328,13 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/card@^11.0.0":
-  version "11.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/card/-/card-11.0.0.tgz#b5eeef428f13f62adb7997562f0489f72bb952ee"
-  integrity sha512-59VYjkEnSZZYGnIq/aYxl4r9r7jUH3GtB+b0X3VWIuM/6JoH6mB9E8zyQwNruMALlN4emKmRNYSCq+1fpWl2yw==
+"@cmds/card@^11.0.1-0":
+  version "11.0.1-0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/card/-/card-11.0.1-0.tgz#fe0d2ea826266c959a354fee856f71378747b611"
+  integrity sha512-lha1SvnNsN8BdVoo/ko8UzS63qEKWeDh3r1eHLShG5LlSmWJxGlLRVV0d18ZVVlobp6fJdUnf93PR1jrCFal+A==
   dependencies:
     "@cmds/checkbox" "^10.1.5"
-    "@cmds/css-internal" "^7.0.0"
+    "@cmds/css-internal" "^8.2.0"
 
 "@cmds/chart-legend@^4.0.1":
   version "4.0.1"
