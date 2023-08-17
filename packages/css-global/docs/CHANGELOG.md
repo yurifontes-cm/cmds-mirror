@@ -1,3 +1,7 @@
+#### 18.0.0 (18 Aug 2023)
+* Add: Open up global component markup to theming with custom props.
+* Change: Update colour of label for checkbox and radio.
+
 #### 17.3.0 (8 Aug 2023)
 * Add: `.cmds-g-link-button` global class for button element with link styling.
 * Add: Global CSS custom properties to `.cmds-typography-` prefixed class names to allow theming.
