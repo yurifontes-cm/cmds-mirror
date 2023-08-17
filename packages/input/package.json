@@ -52,7 +52,7 @@
     "react": "^16.13.1"
   },
   "devDependencies": {
-    "@cmds/css-internal": "^8.0.0",
+    "@cmds/css-internal": "^8.2.0",
     "@cmds/form-hint": "^5.0.0",
     "@solar/react-input": "^1.0.0",
     "cross-env": "^7.0.2"
