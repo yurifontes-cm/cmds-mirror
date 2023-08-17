@@ -2,28 +2,28 @@
 @import './ComponentVariables.scss';
 
 .cmds-textarea {
-    --solar-interface-textarea-background-color: var(--cmds-g-form-background-color, $cmds-g-form-background-color);
-    --solar-interface-textarea-text-color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
+    --solar-interface-textarea-background-color: var(--cmds-g-form-background-color, $cmds-textarea-background-color);
+    --solar-interface-textarea-text-color: var(--cmds-g-form-text-color, $cmds-textarea-text-color);
 
-    --solar-interface-textarea-border-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
+    --solar-interface-textarea-border-color: var(--cmds-g-form-border-color, $cmds-textarea-border-color);
     --solar-interface-textarea-hover-border-color: var(
         --cmds-g-form-hover-border-color,
-        $cmds-g-form-hover-border-color
+        $cmds-textarea-hover-border-color
     );
 
     --solar-interface-textarea-hover-shadow-color: var(
         --cmds-g-form-hover-shadow-color,
-        $cmds-g-form-hover-shadow-color
+        $cmds-textarea-hover-shadow-color
     );
 
     --solar-interface-textarea-focus-inner-ring-color: var(
         --cmds-g-form-focus-inner-ring-color,
-        $cmds-g-form-focus-inner-ring-color
+        $cmds-textarea-focus-inner-ring-color
     );
 
     --solar-interface-textarea-focus-outer-ring-color: var(
         --cmds-g-form-focus-outer-ring-color,
-        $cmds-g-form-focus-outer-ring-color
+        $cmds-textarea-focus-outer-ring-color
     );
 }
 

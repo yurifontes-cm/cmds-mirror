@@ -11,6 +11,55 @@ const categories = {
 
 const variables = [
     {
+        id: '$cmds-textarea-background-color',
+        value: '$cmds-g-form-background-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-textarea-text-color',
+        value: '$cmds-g-form-text-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-textarea-border-color',
+        value: '$cmds-g-form-border-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-textarea-hover-border-color',
+        value: '$cmds-g-form-hover-border-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-textarea-hover-shadow-color',
+        value: '$cmds-g-form-hover-shadow-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-textarea-focus-inner-ring-color',
+        value: ' $cmds-g-form-focus-inner-ring-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
+        id: '$cmds-textarea-focus-outer-ring-color',
+        value: '$cmds-g-form-focus-outer-ring-color',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+
+    {
         id: '$cmds-textarea-border-radius',
         value: '$cmds-g-border-radius-small',
         category: categories.border,
