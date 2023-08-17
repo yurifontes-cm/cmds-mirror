@@ -1,25 +1,35 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-input-icon-color: $cmds-input-icon-color;
+}
+
 .cmds-search-input__field {
-    --solar-interface-input-border-color: $cmds-g-color-border-primary;
-    --solar-interface-input-hover-shadow-size: 6px;
-    --solar-interface-input-hover-shadow-color: $cmds-g-color-grey-100;
+    --solar-interface-input-background-color: var(--cmds-g-form-background-color, $cmds-input-background-color);
+    --solar-interface-input-text-color: var(--cmds-g-form-text-color, $cmds-input-text-color);
 
-    --solar-interface-input-hover-outer-ring-size: 0;
+    --solar-interface-input-border-color: var(--cmds-g-form-border-color, $cmds-input-border-color);
+    --solar-interface-input-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-input-hover-border-color);
 
-    --solar-interface-input-focus-inner-ring-size: 2px;
-    --solar-interface-input-focus-inner-ring-color: $cmds-g-color-white;
+    --solar-interface-input-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-input-hover-shadow-color);
 
-    --solar-interface-input-focus-outer-ring-size: 4px;
-    --solar-interface-input-focus-outer-ring-color: $cmds-g-color-blue-400;
+    --solar-interface-input-focus-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-input-focus-inner-ring-color
+    );
+
+    --solar-interface-input-focus-outer-ring-color: var(
+        --cmds-g-form-focus-outer-ring-color,
+        $cmds-input-focus-outer-ring-color
+    );
 
     line-height: $cmds-input-line-height;
     min-height: rem($cmds-input-min-height);
 }
 
 .cmds-search-input__field:focus {
-    --solar-interface-input-border-color: $cmds-g-form-focus-border-color;
+    --solar-interface-input-border-color: var(--cmds-g-form-focus-border-color, $cmds-g-form-focus-border-color);
 }
 
 /**
@@ -39,7 +49,7 @@
 }
 
 .cmds-search-input-icon {
-    color: $cmds-input-icon-color;
+    color: var(--cmds-interface-input-icon-color);
     left: auto;
     line-height: 0; // [1]
     position: absolute;
@@ -51,16 +61,6 @@
 
 .cmds-search-input-icon.cmds-search-input-icon--is-button {
     right: rem($cmds-search-input-icon-button-position-offset);
-}
-
-.cmds-search-input-icon .cmds-icon-button {
-    --solar-interface-button-transition: $cmds-search-input-icon-button-transition;
-    --solar-interface-button-padding: rem($cmds-search-input-icon-button-padding);
-    --solar-interface-button-hover-background: $cmds-search-input-hover-icon-button-background-color;
-}
-
-.cmds-search-input-icon:focus-within {
-    --solar-interface-button-focus-background: $cmds-search-input-hover-icon-button-background-color;
 }
 
 .cmds-search-input-icon svg {

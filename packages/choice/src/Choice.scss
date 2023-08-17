@@ -2,24 +2,47 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-choice-panel-spacing-vertical: rem($cmds-choice-panel-spacing-vertical);
-    --cmds-interface-choice-panel-spacing-horizontal: rem($cmds-choice-panel-spacing-horizontal);
     --cmds-interface-choice-panel-width: 100%;
     --cmds-interface-choice-panel-height: 100%;
     --cmds-interface-choice-panel-display: flex;
+    --cmds-interface-choice-heading-color: $cmds-choice-heading-color;
+    --cmds-interface-choice-description-color: $cmds-choice-description-color;
+    --cmds-interface-choice-icon-color: $cmds-choice-icon-color;
+    --cmds-interface-choice-checked-color: $cmds-choice-checked-color;
 }
 
 .cmds-choice {
-    --cmds-interface-choice-color: $cmds-g-color-grey-300;
-    --cmds-interface-choice-checked-color: $cmds-g-color-blue-600;
+    --solar-interface-choice-panel-icon-color: var(--cmds-interface-choice-icon-color);
+    --solar-interface-choice-panel-checked-icon-color: var(--cmds-interface-choice-checked-color);
+    --solar-interface-choice-panel-checked-label-border-color: var(--cmds-interface-choice-checked-color);
+    --solar-interface-choice-panel-checked-label-border-size: 2px;
 
-    --solar-interface-choice-panel-icon-color: var(--cmds-interface-choice-color);
-    --solar-interface-choice-panel-label-border-color: var(--cmds-interface-choice-color);
     --solar-interface-choice-panel-label-inner-ring-size: 0;
     --solar-interface-choice-panel-label-outer-ring-size: 0;
 
-    --solar-interface-choice-panel-checked-icon-color: var(--cmds-interface-choice-checked-color);
-    --solar-interface-choice-panel-checked-label-border-color: var(--cmds-interface-choice-checked-color);
+    --solar-interface-choice-panel-label-background: var(--cmds-g-form-background-color, $cmds-choice-background-color);
+    --solar-interface-choice-panel-label-border-color: var(--cmds-g-form-border-color, $cmds-choice-border-color);
+
+    --solar-interface-choice-panel-hover-label-border-color: var(
+        --cmds-g-form-hover-border-color,
+        $cmds-choice-hover-border-color
+    );
+    --solar-interface-choice-panel-hover-label-inner-ring-color: var(
+        --cmds-g-form-hover-shadow-color,
+        $cmds-choice-hover-shadow-color
+    );
+    --solar-interface-choice-panel-hover-label-inner-ring-size: 4px;
+
+    --solar-interface-choice-panel-focus-label-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-choice-focus-inner-ring-color
+    );
+
+    --solar-interface-choice-panel-focus-label-outer-ring-color: var(
+        --cmds-g-form-focus-outer-ring-color,
+        $cmds-choice-focus-outer-ring-color
+    );
+
     margin-bottom: rem($cmds-g-space-tiny);
     position: relative;
 }
@@ -59,7 +82,7 @@
 }
 
 .cmds-choice__panel-icon {
-    color: $cmds-choice-icon-color-selected;
+    color: var(--cmds-interface-choice-checked-color);
     opacity: 0;
     pointer-events: none;
     position: absolute;
@@ -83,49 +106,20 @@
 }
 
 .cmds-choice-heading {
-    color: $cmds-choice-heading-color;
+    color: var(--cmds-interface-choice-heading-color);
     font-size: rem($cmds-choice-heading-font-size);
     font-weight: $cmds-choice-heading-font-weight;
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
 }
 
 .cmds-choice-description {
-    color: $cmds-g-color-text-secondary-medium;
+    color: var(--cmds-interface-choice-description-color);
     font-size: rem($cmds-choice-description-font-size);
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
 }
 
 .cmds-choice-heading + .cmds-choice-description {
     margin-top: rem(8);
-}
-
-.cmds-choice__label {
-    border: 1px solid $cmds-g-color-grey-300;
-    box-shadow: none;
-    transition: border 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67), box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
-}
-
-.cmds-choice__input:hover + .cmds-choice__label {
-    box-shadow: 0 0 0 4px $cmds-g-color-grey-100;
-}
-
-.cmds-choice__input:focus + .cmds-choice__label {
-    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
-}
-
-.cmds-choice__input:checked + .cmds-choice__label {
-    border: 1px solid $cmds-g-color-blue-600;
-    box-shadow: inset 0 0 0 1px $cmds-g-color-blue-400;
-}
-
-.cmds-choice__input:checked:focus + .cmds-choice__label {
-    border: 1px solid $cmds-g-color-grey-300;
-    box-shadow: inset 0 0 0 1px $cmds-g-color-blue-400, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
-}
-
-.cmds-choice__input:checked:hover + .cmds-choice__label {
-    border: 1px solid $cmds-g-color-blue-600;
-    box-shadow: inset 0 0 0 1px $cmds-g-color-blue-400, 0 0 0 4px $cmds-g-color-grey-100;
 }
 
 /**

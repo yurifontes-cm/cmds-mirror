@@ -1,6 +1,10 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-input-icon-color: $cmds-input-icon-color;
+}
+
 .cmds-input {
     --solar-interface-input-background-color: var(--cmds-g-form-background-color, $cmds-input-background-color);
     --solar-interface-input-text-color: var(--cmds-g-form-text-color, $cmds-input-text-color);
@@ -71,7 +75,7 @@
 }
 
 .cmds-input__icon {
-    color: $cmds-input-icon-color;
+    color: var(--cmds-interface-input-icon-color);
     left: rem($cmds-input-icon-position-offset);
     line-height: 1;
     position: absolute;

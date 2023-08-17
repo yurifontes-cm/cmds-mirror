@@ -1328,13 +1328,13 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/card@^11.0.0":
-  version "11.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/card/-/card-11.0.0.tgz#b5eeef428f13f62adb7997562f0489f72bb952ee"
-  integrity sha512-59VYjkEnSZZYGnIq/aYxl4r9r7jUH3GtB+b0X3VWIuM/6JoH6mB9E8zyQwNruMALlN4emKmRNYSCq+1fpWl2yw==
+"@cmds/card@^12.0.0":
+  version "12.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/card/-/card-12.0.0.tgz#a6f25c73c3717595b86893af33e99da79aba3614"
+  integrity sha512-A9QM2Q9e8BM/D4UUXglmtFqZgKw7OKujMWPE5jKePAPwytyV7+LqZE/6oUqMsXkKMopMXQTBADpBLpkDJf7J8w==
   dependencies:
     "@cmds/checkbox" "^10.1.5"
-    "@cmds/css-internal" "^7.0.0"
+    "@cmds/css-internal" "^8.2.0"
 
 "@cmds/chart-legend@^4.0.1":
   version "4.0.1"
@@ -1358,12 +1358,12 @@
   dependencies:
     "@cmds/css-internal" "^8.2.0"
 
-"@cmds/choice@^6.0.0":
-  version "6.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/choice/-/choice-6.0.0.tgz#b1269b2767ac6a1d11824d132dad41b8625d0865"
-  integrity sha512-Dbw+35XFQt/6L9/E6eiH9gcJjJQwk7H8T0JPdHJzJnSCHdarq5d3NZ+6f+iA0I5sPxl0bqXW64SuFdkee4X+nQ==
+"@cmds/choice@^7.0.0":
+  version "7.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/choice/-/choice-7.0.0.tgz#b84d76e96d921b1a23ccf441e8cb42e43a8df23e"
+  integrity sha512-IoRgRYu8iu4onIIzOnG3EMD84gGqkGT6xq/ZzOHz/KlqBueIcAUr2cACtUL2jmwnty+x9b9DmpPOPh3QRETL7Q==
   dependencies:
-    "@cmds/css-internal" "^7.0.0"
+    "@cmds/css-internal" "^8.2.0"
 
 "@cmds/close-button@^1.0.1", "@cmds/close-button@^1.0.3":
   version "1.0.9"
@@ -1598,10 +1598,10 @@
     "@cm-utils/use-previous" "^1.0.1"
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/input@^18.0.0":
-  version "18.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/input/-/input-18.0.0.tgz#31ece008bc4760ab272795b9cddae10589078fe3"
-  integrity sha512-ear0FzkeFsXpB+egycD6RCkeDUe7XvU86H1EF3c+JSdR4cxy7ERqAWYKylPvKW1YxZGg2ArTsdN40StzDPkyjg==
+"@cmds/input@^18.1.0":
+  version "18.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/input/-/input-18.1.0.tgz#202424bac172ff0a269b37aebb4f0292d54930c5"
+  integrity sha512-JSIZH2HOSfH4rfNATtYRX+qdvUiXk+9HgRHabtd4mxG84RmQo5FXghsa4pny9OFMPZtv5aVH1BMz16yVZbwLjQ==
 
 "@cmds/lozenge@^4.0.1", "@cmds/lozenge@^4.1.0":
   version "4.1.0"

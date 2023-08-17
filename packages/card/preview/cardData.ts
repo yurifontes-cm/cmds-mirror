@@ -4,9 +4,9 @@ import {StarIcon, CloseIcon, DownloadIcon} from '@cmds/icon';
 export const iconCardActions = (id: number) => [
     {
         id: 'star',
-        name: 'Favorite',
+        name: 'Favourite',
         onClick: () => {
-            console.log('you clicked favorite');
+            console.log('you clicked favourite');
         },
         iconSlot: <StarIcon size="24" />,
     },

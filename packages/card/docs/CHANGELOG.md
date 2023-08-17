@@ -1,3 +1,13 @@
+#### 12.0.0 (16 Aug 2023)
+* Update: `OverflowMenu` package.
+* Add: CSS custom properties for global theming/customisation.
+* Change: Replace local custom properties with global custom properties for checkbox control styling.
+* Change: Rename classes to use UK/Australian spelling for “favourite”. There are no changes to `id`s.
+* Change: Rename `onFavorite` property to `onFavourite`.
+* Change: Rename `isFavorited` property to `isFavourited`.
+* Change: Update favourite/star styling to match Table component.
+* Change: Update `BaseCard` custom props to point directly to values instead of custom props.
+
 #### 11.0.0 (27 Apr 2023)
 * Add: New `BaseCard` export for a simple version of a card. Can be used to build a more custom card.
 * Change: Update `Card` component to be function based.

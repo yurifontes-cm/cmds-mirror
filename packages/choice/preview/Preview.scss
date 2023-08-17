@@ -45,6 +45,28 @@ body {
     font-family: 'Helvetica Neue', Arial, sans-serif !important;
 }
 
+.c-choice-preview-dark-theme {
+    background-color: #333;
+    padding: 5rem;
+
+    --cmds-g-color-background-primary: #333;
+
+    --cmds-g-color-text-primary: navy;
+    --cmds-g-color-focus: orange;
+
+    --cmds-g-form-background-color: lemonchiffon;
+    --cmds-g-form-border-color: red;
+    --cmds-g-form-hover-border-color: green;
+    --cmds-g-form-hover-shadow-color: lightblue;
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-g-color-background-primary);
+    --cmds-g-form-focus-outer-ring-color: fuchsia;
+
+    --cmds-interface-choice-heading-color: green;
+    --cmds-interface-choice-icon-color: orange;
+    --cmds-interface-choice-checked-color: fuchsia;
+    --cmds-interface-choice-description-color: green;
+}
+
 /**
  * stuff ripped from prototype
  */

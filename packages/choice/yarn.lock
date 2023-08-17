@@ -51,10 +51,10 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
-"@cmds/css-internal@^7.0.0":
-  version "7.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-7.0.0.tgz#a6d8f169a6db2d664c4fedc2d11fcc1674460882"
-  integrity sha512-ZimLZr5D0r7IPyVGILw3ajknK6OV897enyLSPaDrAIXMnTvBl9t2hFLvCta6jI3f32zvrtuThmm7FaIRzLfNQA==
+"@cmds/css-internal@^8.2.0":
+  version "8.2.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-8.2.0.tgz#736d1bcdc24ccf0d26a3bcc069e7d7a377263f3f"
+  integrity sha512-5BkTfRxx4vgsWLkDTxoutrXnvdBRtk9pLnaU3VgnpjZodJpYfTjKl68qMStWXHxQbugbNEZ6vPUhtDWTrts0Lg==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"

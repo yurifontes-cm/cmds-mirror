@@ -98,6 +98,10 @@ const controls = [
                 name: 'Disable 5th - 10th every month',
                 id: 'disabledCustom',
             },
+            {
+                name: 'Clearable',
+                id: 'isClearable',
+            },
         ],
     },
 ];
@@ -120,6 +124,7 @@ const CalendarExamples = () => {
         isWithinPopup: false,
         viewCategory: 'base-calendar',
         hasErrors: false,
+        isClearable: false,
     });
 
     useEffect(() => {
@@ -221,6 +226,7 @@ const CalendarExamples = () => {
         date: singleCalendarDate,
         isInvalid: !isValid,
         errorMessage,
+        isClearable: exampleState.isClearable,
         disabledDatesAfter: exampleState.disabledAfter ? disabledDate : undefined,
         disabledDatesBefore: exampleState.disabledBefore ? disabledDate : undefined,
         numberOfMonths: exampleState.numberOfMonths,
@@ -496,7 +502,8 @@ const Example = () => {
 
     return (
         <CalendarPicker
-            date={singleCalendarDate}
+            date={singleCalendarDate}${exampleState.isClearable ? `
+            isClearable={true}` : ``}
             onChange={(newDate) => {
                 setSingleCalendarDate(newDate);
             }}
