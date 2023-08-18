@@ -329,6 +329,19 @@ const OverflowMenu= ({
 
     const overflowMenuStyle = minWidth ? {'--cmds-interface-overflow-menu-popup-width': minWidth} : {};
 
+    useEffect(() => {
+
+        if (buttonSlot && triggerRef && triggerRef.current) {
+            // detect its height
+            const buttonDimensions = (triggerRef.current as HTMLElement).getBoundingClientRect();
+
+            const buttonHeight = buttonDimensions.height;
+
+            document.body.style.setProperty('--cmds-overflow-menu-trigger-calculated-height', `${buttonHeight}px`);
+        }
+
+    }, [triggerRef]);
+
     return (
         <div className={classList} id={prependedId} style={overflowMenuStyle as React.CSSProperties}>
             {buttonSlot ? (

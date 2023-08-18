@@ -1,3 +1,6 @@
+#### 10.2.0 (18 Aug 2023)
+* Add: button height detection when button slot is used to make sure the overflow menu positions correctly when it comes from underneath.
+
 #### 10.1.1 (14 Aug 2023)
 * Fix: Set `--cmds-interface-overflow-menu-item-hover-background-color` value on `:root`.
 
