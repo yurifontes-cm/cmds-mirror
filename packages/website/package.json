@@ -44,7 +44,7 @@
     "@cmds/cm-header": "^17.1.5",
     "@cmds/codeblock": "^4.0.1",
     "@cmds/colorpicker": "^6.2.0",
-    "@cmds/css-global": "^17.3.0",
+    "@cmds/css-global": "^18.0.0",
     "@cmds/css-internal": "^8.2.0",
     "@cmds/date-picker": "^2.0.2",
     "@cmds/datepicker": "^3.0.0",

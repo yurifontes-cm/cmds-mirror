@@ -17,6 +17,150 @@ const GlobalComponents = () => {
             />
             <div className="cmds-docs-typography">
                 <HeadingWithLink
+                    component={<h2 className="cmds-docs-heading-size-large">Button</h2>}
+                    id="button"
+                />
+                <figure style={{backgroundColor: 'var(--cmds-docs-color-background-panel)'}} id="global-buttons">
+                    <div style={{borderColor: 'var(--cmds-docs-color-border-other)'}}>
+                        <DocsSpacing horizontal="32" vertical="32" between="16">
+                            <div style={{display: 'flex', gap: '16px'}}>
+                                <button className="cmds-g-button cmds-g-button--primary">Create campaign</button>
+                                <button disabled={true} className="cmds-g-button cmds-g-button--primary">Create campaign</button>
+                            </div>
+                            <div style={{display: 'flex', gap: '16px'}}>
+                                <button className="cmds-g-button cmds-g-button--secondary">Export</button>
+                                <button disabled={true} className="cmds-g-button cmds-g-button--secondary">Export</button>
+                            </div>
+                            <div>
+                                <button className="cmds-g-button cmds-g-button--secondary">
+                                    <span className="cmds-g-button__inner">
+                                        <span className="cmds-g-button__text">Define details</span>
+                                        <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-16" fill="currentColor" viewBox="0 0 14 12">
+                                            <path
+                                                d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+                                                fill-rule="evenodd"></path>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </DocsSpacing>
+                    </div>
+                    <figcaption style={{marginTop: '-1px'}}>
+                        <CodeSample>
+                            {`<button class="cmds-g-button cmds-g-button--primary">Create campaign</button>
+<button disabled={true} class="cmds-g-button cmds-g-button--primary">Create campaign</button>
+
+<button class="cmds-g-button cmds-g-button--secondary">Export</button>
+<button disabled={true} class="cmds-g-button cmds-g-button--secondary">Export</button>
+
+<button class="cmds-g-button cmds-g-button--secondary">
+    <span class="cmds-g-button__inner">
+        <span class="cmds-g-button__text">Define details</span>
+        <svg aria-hidden="true" class="cmds-g-icon cmds-g-icon--size-16" fill="currentColor" viewBox="0 0 14 12">
+            <path d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+                fill-rule="evenodd"></path>
+        </svg>
+    </span>
+</button>`}
+                        </CodeSample>
+                    </figcaption>
+                </figure>
+                <HeadingWithLink
+                    component={<h2 className="cmds-docs-heading-size-large">Link button</h2>}
+                    id="link-button"
+                />
+                <figure style={{backgroundColor: 'var(--cmds-docs-color-background-panel)'}} id="global-link-button">
+                    <div style={{borderColor: 'var(--cmds-docs-color-border-other)'}}>
+                        <DocsSpacing horizontal="32" vertical="32">
+                            <button className="cmds-g-link-button">
+                                Preview
+                            </button>
+                        </DocsSpacing>
+                    </div>
+                    <figcaption style={{marginTop: '-1px'}}>
+                        <CodeSample>
+                            {`<button class="cmds-g-link-button">
+    Preview
+</button>`}
+                        </CodeSample>
+                    </figcaption>
+                </figure>
+                <HeadingWithLink
+                    component={<h2 className="cmds-docs-heading-size-large">Icon</h2>}
+                    id="icon"
+                />
+                <figure style={{backgroundColor: 'var(--cmds-docs-color-background-panel)'}} id="global-icon">
+                    <div style={{borderColor: 'var(--cmds-docs-color-border-other)'}}>
+                        <DocsSpacing horizontal="32" vertical="32">
+                            <div style={{display: 'flex', gap: '16px', alignItems: 'flex-start'}}>
+                                <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-8" fill="currentColor" viewBox="0 0 14 12">
+                                    <path
+                                        d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+                                        fill-rule="evenodd"></path>
+                                </svg>
+                                <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-16" fill="currentColor" viewBox="0 0 14 12">
+                                    <path
+                                        d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+                                        fill-rule="evenodd"></path>
+                                </svg>
+                                <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-20" fill="currentColor" viewBox="0 0 14 12">
+                                    <path
+                                        d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+                                        fill-rule="evenodd"></path>
+                                </svg>
+                                <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-28" fill="currentColor" viewBox="0 0 14 12">
+                                    <path
+                                        d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+                                        fill-rule="evenodd"></path>
+                                </svg>
+                                <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-32" fill="currentColor" viewBox="0 0 14 12">
+                                    <path
+                                        d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+                                        fill-rule="evenodd"></path>
+                                </svg>
+                                <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-64" fill="currentColor" viewBox="0 0 14 12">
+                                    <path
+                                        d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+                                        fill-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                        </DocsSpacing>
+                    </div>
+                    <figcaption style={{marginTop: '-1px'}}>
+                        <CodeSample>
+                            {`<svg aria-hidden="true" class="cmds-g-icon cmds-g-icon--size-8" fill="currentColor" viewBox="0 0 14 12">
+    <path d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+        fill-rule="evenodd"></path>
+</svg>
+
+<svg aria-hidden="true" class="cmds-g-icon cmds-g-icon--size-16" fill="currentColor" viewBox="0 0 14 12">
+    <path d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+        fill-rule="evenodd"></path>
+</svg>
+
+<svg aria-hidden="true" class="cmds-g-icon cmds-g-icon--size-20" fill="currentColor" viewBox="0 0 14 12">
+    <path d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+        fill-rule="evenodd"></path>
+</svg>
+
+<svg aria-hidden="true" class="cmds-g-icon cmds-g-icon--size-28" fill="currentColor" viewBox="0 0 14 12">
+    <path d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+        fill-rule="evenodd"></path>
+</svg>
+
+<svg aria-hidden="true" class="cmds-g-icon cmds-g-icon--size-32" fill="currentColor" viewBox="0 0 14 12">
+    <path d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+        fill-rule="evenodd"></path>
+</svg>
+
+<svg aria-hidden="true" class="cmds-g-icon cmds-g-icon--size-64" fill="currentColor" viewBox="0 0 14 12">
+    <path d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+        fill-rule="evenodd"></path>
+</svg>`}
+                        </CodeSample>
+                    </figcaption>
+                </figure>
+                <HeadingWithLink
                     component={<h2 className="cmds-docs-heading-size-large">Input</h2>}
                     id="input"
                 />

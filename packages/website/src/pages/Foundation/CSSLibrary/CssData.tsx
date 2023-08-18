@@ -182,54 +182,6 @@ export const cssLibData: {
         ],
     },
     {
-        id: 'components',
-        category: 'CSS Library',
-        name: 'Components',
-        keywords: ['components', 'button', 'icon'],
-        items: [
-            {
-                name: 'cmds-g-button cmds-g-button--primary',
-                description: 'Primary CMDS Button class',
-            },
-            {
-                name: 'cmds-g-button cmds-g-button--secondary',
-                description: 'Secondary CMDS Button class',
-            },
-            {
-                name: 'cmds-g-button__inner',
-                description: 'Inner layout for the button class',
-            },
-            {
-                name: 'cmds-g-button__text',
-                description: 'Text layer for the cmds button class',
-            },
-            {
-                name: 'cmds-g-icon cmds-g-icon--size-8',
-                description: 'Size 8 Icon',
-            },
-            {
-                name: 'cmds-g-icon cmds-g-icon--size-16',
-                description: 'Size 16 Icon',
-            },
-            {
-                name: 'cmds-g-icon cmds-g-icon--size-20',
-                description: 'Size 20 Icon',
-            },
-            {
-                name: 'cmds-g-icon cmds-g-icon--size-28',
-                description: 'Size 28 Icon',
-            },
-            {
-                name: 'cmds-g-icon cmds-g-icon--size-32',
-                description: 'Size 32 Icon',
-            },
-            {
-                name: 'cmds-g-icon cmds-g-icon--size-64',
-                description: 'Size 64 Icon',
-            },
-        ],
-    },
-    {
         id: 'positioning',
         category: 'CSS Library',
         name: 'Positioning',
