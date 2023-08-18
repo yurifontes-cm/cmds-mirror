@@ -99,7 +99,7 @@
     "@cmds/tabs": "^10.0.0",
     "@cmds/tag": "^2.0.0",
     "@cmds/textarea": "^16.1.2",
-    "@cmds/toast": "^11.1.0",
+    "@cmds/toast": "^11.1.1",
     "@cmds/toggle": "^9.1.0",
     "@cmds/typeahead": "^16.1.3",
     "@rollup/plugin-commonjs": "^21.0.2",

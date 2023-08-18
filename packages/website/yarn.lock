@@ -1760,10 +1760,10 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/textarea/-/textarea-16.1.2.tgz#614579df5fad96f2fe9ea06ce3b250fbbea89b95"
   integrity sha512-tX7D2y9DIdOHEaUmFiZiMIc1kS4oM2tRSwr2qJHIdzW6/R1EERyjQAJbOM4Tqn/e6725w/8iyrdkHyfmuDDHAA==
 
-"@cmds/toast@^11.1.0":
-  version "11.1.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/toast/-/toast-11.1.0.tgz#7036d5dc7b4de382e2807583c267cb6fabb3f1e7"
-  integrity sha512-28zxPWFINSQbzS5Sxr2L4GSBg4grWrLl1V4ZIA/N4l1CV2nKWxjzlzM3JaI61o8GxCSgTV+9NSQ5QF/HBvnULw==
+"@cmds/toast@^11.1.1":
+  version "11.1.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/toast/-/toast-11.1.1.tgz#c7205f39e07fb69706f366f90e65ae7994488ec6"
+  integrity sha512-MAFBRClusFcnxHpWlpZMzcgRSsNEPsMF9f4bJdh0VNEloGtHDGf/fJf0tILcg31YdvMNI7bR9cjpaX1ZfyVZkg==
   dependencies:
     "@cmds/css-internal" "^8.1.0"
     prop-types "^15.7.2"
