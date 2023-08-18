@@ -3,6 +3,7 @@
 
 :root {
     --cmds-interface-overflow-menu-active-background-color: $cmds-overflow-menu-active-background-color;
+    --cmds-overflow-menu-trigger-calculated-height: 32px;
 }
 
 .cmds-overflow-menu {
@@ -39,7 +40,7 @@
 
 .cmds-overflow-menu.cmds-overflow-menu--viewport-top {
     --cmds-interface-overflow-menu-popup-top: auto;
-    --cmds-interface-overflow-menu-popup-bottom: px(40);
+    --cmds-interface-overflow-menu-popup-bottom: calc(px(8) + var(--cmds-overflow-menu-trigger-calculated-height));
 }
 
 .cmds-overflow-menu.cmds-overflow-menu--viewport-bottom {

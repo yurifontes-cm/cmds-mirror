@@ -111,7 +111,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 isActive: exampleState.isActive,
                 position: exampleState.position,
                 minWidth: exampleState.minWidth !== 'default' ? exampleState.minWidth : undefined,
-            }} buttonSlot={exampleState.hasCustomTrigger ? <button><span style={{display: 'flex', gap: '8px'}}>Search <SearchIcon isExactSize={true} size="16" /></span></button> : undefined}>
+            }} buttonSlot={exampleState.hasCustomTrigger ? <button style={{height: '60px'}}><span style={{display: 'flex', gap: '8px'}}>Search <SearchIcon isExactSize={true} size="16" /></span></button> : undefined}>
             {exampleState.isLinkNewWindow ? (
                 <React.Fragment>
                     <OverflowMenuItem
