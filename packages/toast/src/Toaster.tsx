@@ -9,7 +9,7 @@ interface ToasterProps {
     /**
      * Specifies the position of the component relative to the parent element (apply `position: relative` to the parent).
      */
-    position: 'bottom-right' | 'bottom-left' | 'top-left' | 'top-right';
+    position?: 'bottom-right' | 'bottom-left' | 'top-left' | 'top-right';
 }
 
 const Toaster = ({

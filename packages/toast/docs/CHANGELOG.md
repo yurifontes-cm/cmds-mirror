@@ -1,3 +1,6 @@
+#### 11.1.1 (18 Aug 2023)
+* Fix: Make Toast `appearance` property optional and Toaster `position` optional.
+
 #### 11.1.0 (14 Jul 2023)
 * Add: Assign global custom property `--cmds-g-color-text-primary` to heading and content text of Toast.
 * Add: CSS custom properties for global theming/customisation.

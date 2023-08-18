@@ -8,7 +8,7 @@ interface Props {
     /**
      * Specifies the appearance of the component.
      */
-    appearance: 'caution' | 'success' | 'error';
+    appearance?: 'caution' | 'success' | 'error';
     /**
      * Contents of the Toast.
      */
