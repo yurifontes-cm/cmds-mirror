@@ -5,7 +5,7 @@
 .cmds-g-radio {
     align-items: flex-start;
     box-sizing: border-box;
-    color: #1e2e3b;
+    color: var(--cmds-g-color-text-primary, #434d5d);
     display: flex;
     font-size: 14px;
     position: relative;
@@ -32,8 +32,8 @@
 .cmds-g-radio > label::before {
     content: '';
     align-items: center;
-    background: #fff;
-    border: 1px solid #bebec2;
+    background: var(--cmds-g-form-control-background-color, #fff);
+    border: 1px solid var(--cmds-g-form-control-border-color, #bebec2);
     border-radius: 50%;
     display: flex;
     height: 16px;
@@ -46,13 +46,14 @@
 }
 
 .cmds-g-radio > input:checked + label::before {
-    border: 5px solid #63b1f9;
+    border: 5px solid var(--cmds-g-form-control-checked-color, #63b1f9);
 }
 
 .cmds-g-radio > input:hover + label::before {
-    box-shadow: 0 0 0 4px #f5f6f8;
+    box-shadow: 0 0 0 4px var(--cmds-g-form-control-hover-shadow-color, #f5f6f8);
 }
 
 .cmds-g-radio > input:focus + label::before {
-    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #63b1f9;
+    box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, #fff),
+        0 0 0 4px var(--cmds-g-color-focus, #63b1f9);
 }

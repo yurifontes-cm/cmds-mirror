@@ -5,7 +5,7 @@
 .cmds-g-checkbox {
     align-items: flex-start;
     box-sizing: border-box;
-    color: #1e2e3b;
+    color: var(--cmds-g-color-text-primary, #434d5d);
     display: flex;
     font-size: 14px;
     position: relative;
@@ -35,7 +35,7 @@
 
 .cmds-g-checkbox > label::after {
     content: '';
-    border: 2px solid #fff;
+    border: 2px solid var(--cmds-g-form-control-background-color, #fff);
     border-right: none;
     border-top: none;
     height: 6px;
@@ -51,8 +51,8 @@
 .cmds-g-checkbox > label::before {
     content: '';
     align-items: center;
-    background: #fff;
-    border: 1px solid #bebec2;
+    background: var(--cmds-g-form-control-background-color, #fff);
+    border: 1px solid var(--cmds-g-form-control-border-color, #bebec2);
     border-radius: 2px;
     display: flex;
     height: 16px;
@@ -65,18 +65,23 @@
 }
 
 .cmds-g-checkbox > input:checked + label::before {
-    background-color: #63b1f9;
-    border: 5px solid #63b1f9;
+    background-color: var(--cmds-g-form-control-checked-color, #63b1f9);
+    border: 5px solid var(--cmds-g-form-control-checked-color, #63b1f9);
 }
 
 .cmds-g-checkbox > input:hover + label::before {
-    box-shadow: 0 0 0 4px #f5f6f8;
+    box-shadow: 0 0 0 4px var(--cmds-g-form-control-hover-shadow-color, #f5f6f8);
 }
 
 .cmds-g-checkbox > input:focus + label::before {
-    border: 2px solid #63b1f9;
+    border: 2px solid var(--cmds-g-color-focus, #63b1f9);
 }
 
 .cmds-g-checkbox > input:checked:focus + label::before {
-    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #63b1f9;
+    border-color: var(--cmds-g-form-control-checked-color, #63b1f9);
+}
+
+.cmds-g-checkbox > input:checked:focus + label::before {
+    box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, #fff),
+        0 0 0 4px var(--cmds-g-color-focus, #63b1f9);
 }

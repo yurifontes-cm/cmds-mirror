@@ -1,5 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
+import {globalComponentExamples} from './GlobalComponents';
 import {staticExamples} from './StaticPreview';
 
 const controls = [
@@ -61,6 +62,7 @@ const examples = [
         category: 'Interactive',
         controlSetup,
     },
+    ...globalComponentExamples,
     ...staticExamples,
 ];
 

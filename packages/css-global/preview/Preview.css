@@ -39,6 +39,72 @@
     --cmds-g-form-focus-outer-ring-color: lime;
 }
 
+.c-global-components-preview-dark-theme {
+    background-color: #222;
+    padding: 1rem;
+
+    --color-semideeppink: #eb1f8e;
+    --color-mutedpink: #b05185;
+    --color-mutedpink-hover: #d72084;
+    --color-bg-primary: #222;
+    --color-bg-primary-hover: rgba(60, 60, 60, 0.8);
+    --color-bg-primary-muted: #333;
+    --color-button-text-subtle: #eee;
+    --color-button-disabled: #666;
+
+    --cmds-g-label-color: orange;
+    --cmds-g-color-focus: orange;
+    --cmds-g-color-text-primary: deeppink;
+    --cmds-g-color-link: deeppink;
+    --cmds-g-button-link-hover-text-color: var(--color-semideeppink);
+
+    --cmds-g-form-text-color: deeppink;
+    --cmds-g-form-background-color: lemonchiffon;
+    --cmds-g-form-border-color: orange;
+    --cmds-g-form-hover-border-color: red;
+    --cmds-g-form-hover-shadow-color: yellow;
+    --cmds-g-form-focus-border-color: var(--cmds-g-form-border-color);
+    --cmds-g-form-focus-inner-ring-color: #222;
+    --cmds-g-form-focus-outer-ring-color: orange;
+
+    --cmds-g-button-primary-background-color: deeppink;
+    --cmds-g-button-primary-border-color: deeppink;
+    --cmds-g-button-primary-hover-background-color: var(--color-semideeppink);
+    --cmds-g-button-primary-disabled-border-color: var(--color-mutedpink);
+    --cmds-g-button-primary-disabled-background-color: var(--color-mutedpink);
+    --cmds-g-button-primary-disabled-text-color: var(--color-button-text-subtle);
+
+    --cmds-g-button-secondary-background-color: var(--color-bg-primary);
+    --cmds-g-button-secondary-border-color: var(--color-semideeppink);
+    --cmds-g-button-secondary-text-color: var(--color-button-text-subtle);
+    --cmds-g-button-secondary-hover-background-color: var(--color-bg-primary-muted);
+    --cmds-g-button-secondary-disabled-background-color: var(--color-bg-primary);
+    --cmds-g-button-secondary-disabled-border-color: var(--color-button-disabled);
+    --cmds-g-button-secondary-disabled-text-color: var(--color-button-disabled);
+
+    --cmds-interface-file-input-button-background-color: lemonchiffon;
+    --cmds-interface-file-input-button-border-color: var(--cmds-g-form-border-color);
+    --cmds-interface-file-input-button-text-color: var(--cmds-g-form-text-color);
+    --cmds-interface-file-input-hover-button-background-color: lavender;
+
+    --cmds-g-form-control-tick-color: #222;
+    --cmds-g-form-control-background-color: #222;
+    --cmds-g-form-control-border-color: hotpink;
+    --cmds-g-form-control-hover-border-color: deeppink;
+    --cmds-g-form-control-hover-shadow-color: pink;
+    --cmds-g-form-control-checked-color: hotpink;
+
+    --cmds-interface-toggle-label-color: #eee;
+
+    --cmds-interface-toggle-track-background-color: var(--color-mutedpink);
+    --cmds-interface-toggle-thumb-background-color: #eee;
+    --cmds-interface-toggle-hover-track-background-color: var(--color-mutedpink-hover);
+    --cmds-interface-toggle-focus-track-background-color: var(--color-mutedpink-hover);
+    --cmds-interface-toggle-checked-track-background-color: var(--color-semideeppink);
+    --cmds-interface-toggle-checked-hover-track-background-color: var(--color-mutedpink-hover);
+    --cmds-interface-toggle-checked-focus-track-background-color: var(--color-semideeppink);
+}
+
 .c-preview-link-button-wrapper {
     margin-bottom: 2rem;
 }
