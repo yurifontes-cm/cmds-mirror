@@ -1,3 +1,6 @@
+#### 7.2.1 (18 Aug 2023)
+* Fix: Make `appearance`, `color`, and `stepMax` props optional.
+
 #### 7.2.0 (14 Aug 2023)
 * Fix: `--cmds-interface-progress-heading-text-color` custom property value that didn’t have a properly coded fallback.
 * Update: `css-internal` package.

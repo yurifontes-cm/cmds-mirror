@@ -16,9 +16,9 @@ interface Props {
     /** Adds an accessible name to the progress bar. */
     ariaLabel?: string;
     /** Adds styling to the component. */
-    appearance: 'line' | 'line-top';
+    appearance?: 'line' | 'line-top';
     /** Specifies the color of the progress bar. */
-    color: 'green' | 'yellow';
+    color?: 'green' | 'yellow';
     /** Content that displays above the component. */
     descriptionSlot?: React.ReactNode | React.ReactNode[];
     /** A unique identifier used for testing. */
@@ -32,7 +32,7 @@ interface Props {
     /** Specifies speed of the transition. */
     speed?: 'slow' | 'base' | 'fast' | 'instant';
     /** Adds the maximum number of increments in the component. */
-    stepMax: number;
+    stepMax?: number;
     /** Adds the value of the current increment. */
     stepNow?: number;
     /** Allows setting theme for trackColor, backgroundColor, stroke width, and border-radius. */
