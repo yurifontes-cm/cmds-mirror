@@ -324,6 +324,7 @@ const OverflowMenu= ({
             {
                 [`qa-button-${triggerId}`]: true,
                 'is-active': activeProperty,
+                [`js-overflow-menu-trigger-${prependedId}`]: true,
             },
             'cmds-overflow-menu__trigger js-overflow-menu-trigger cmds-button cmds-button--none cmds-button--icon-only'
         ),

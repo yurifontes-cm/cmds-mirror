@@ -1,3 +1,6 @@
+#### 10.2.2 (21 Aug 2023)
+* Fix: click outside now recognizes the non-custom button as something that should be excluded. Restoring toggle behaviour lost in `10.2.1`.
+
 #### 10.2.1 (21 Aug 2023)
 * Fix: Click outside now correctly references unique OverflowMenus
 * Fix: The custom prop for the OverflowMenu is now no longer set on the root/body and is set on the OverflowMenu itself.
