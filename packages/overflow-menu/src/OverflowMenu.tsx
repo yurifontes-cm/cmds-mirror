@@ -89,6 +89,7 @@ const OverflowMenu= ({
     // refs
     const triggerRef = useRef(null);
     const popupRef = useRef(null);
+    const buttonHeightRef = useRef(32); // default to 32px
 
     // states
     const [isPopupActive, setPopupActive] = useStateWithCallback(false);
@@ -295,6 +296,8 @@ const OverflowMenu= ({
         [`cmds-overflow-menu--viewport-${pickerHorizontalDirection}`]: pickerHorizontalDirection,
         [`qa-${qaOverride}`]: qaOverride,
         [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,
+        [`js-overflow-menu-${prependedId}`]: true,
+
     });
 
     const handlers = {
@@ -327,8 +330,6 @@ const OverflowMenu= ({
         id: triggerId,
     };
 
-    const overflowMenuStyle = minWidth ? {'--cmds-interface-overflow-menu-popup-width': minWidth} : {};
-
     useEffect(() => {
 
         if (buttonSlot && triggerRef && triggerRef.current) {
@@ -337,10 +338,18 @@ const OverflowMenu= ({
 
             const buttonHeight = buttonDimensions.height;
 
-            document.body.style.setProperty('--cmds-overflow-menu-trigger-calculated-height', `${buttonHeight}px`);
+            buttonHeightRef.current = buttonHeight;
+
         }
 
     }, [triggerRef]);
+
+    const overflowMenuMinWidthStyle = minWidth ? {'--cmds-interface-overflow-menu-popup-width': minWidth} : {};
+
+    const overflowMenuStyle = {
+        ...overflowMenuMinWidthStyle,
+        '--cmds-overflow-menu-trigger-calculated-height': `${buttonHeightRef.current}px`,
+    };
 
     return (
         <div className={classList} id={prependedId} style={overflowMenuStyle as React.CSSProperties}>
@@ -355,8 +364,9 @@ const OverflowMenu= ({
                                 'is-active': isActive,
                                 'cmds-overflow-menu__trigger': !buttonSlot.props.className,
                                 [`${buttonSlot.props.className}`]: buttonSlot.props.className,
+                                [`js-overflow-menu-trigger-${prependedId}`]: true,
                             },
-                            `js-overflow-menu-trigger cmds-button cmds-button--none cmds-button--icon-only`
+                            `cmds-button cmds-button--none cmds-button--icon-only`
                         ),
                     })}
                 </React.Fragment>
@@ -374,7 +384,7 @@ const OverflowMenu= ({
             )}
             {activeProperty && (
                 <ReactClickOutside
-                    excludeSelectors={['.js-overflow-menu-trigger']}
+                    excludeSelectors={[`.js-overflow-menu-trigger-${prependedId}`]}
                     id={`click-overflow-menu-${id}`} callback={() => {
                     onClose();
                     setPopupActive(false);

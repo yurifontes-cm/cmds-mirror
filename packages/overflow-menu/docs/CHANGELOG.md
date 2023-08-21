@@ -1,3 +1,7 @@
+#### 10.2.1 (21 Aug 2023)
+* Fix: Click outside now correctly references unique OverflowMenus
+* Fix: The custom prop for the OverflowMenu is now no longer set on the root/body and is set on the OverflowMenu itself.
+
 #### 10.2.0 (18 Aug 2023)
 * Add: button height detection when button slot is used to make sure the overflow menu positions correctly when it comes from underneath.
 
