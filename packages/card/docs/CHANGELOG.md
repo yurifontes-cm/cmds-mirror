@@ -1,3 +1,6 @@
+#### 12.0.1 (21 Aug 2023)
+* Fix: Change default value of `defaultMenuPosition` to `right` to coincide with OverflowMenu update.
+
 #### 12.0.0 (16 Aug 2023)
 * Update: `OverflowMenu` package.
 * Add: CSS custom properties for global theming/customisation.

@@ -125,7 +125,7 @@ const Card = ({
     actions,
     children,
     customActionSlot,
-    defaultMenuPosition = 'left',
+    defaultMenuPosition = 'right',
     href,
     id,
     isActionsHidden,
@@ -255,7 +255,7 @@ const Card = ({
                                 onChange={onFavourite}
                             />
                             <div className="cmds-card__favourite-styled">
-                                {isFavourited ? <StarFilledIcon color={favouriteIconColor} /> : <StarIcon isActive={false} size="16" />}
+                                {isFavourited ? <StarFilledIcon size="16" color={favouriteIconColor} /> : <StarIcon isActive={false} size="16" />}
                             </div>
                             <label
                                 className="cmds-g-visuallyhidden"
