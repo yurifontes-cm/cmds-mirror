@@ -1,3 +1,6 @@
+#### 16.1.4 (21 Aug 2023)
+* Fix: Set themable form text colour on Typeahead input when typing.
+
 #### 16.1.2 (13 Jul 2023)
 * Remove: CSS that was accidentally applied.
 

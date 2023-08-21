@@ -24,6 +24,10 @@
     width: 100%;
 }
 
+.cmds-typeahead__input {
+    color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
+}
+
 .cmds-typeahead .cmds-typeahead__single-value,
 .cmds-typeahead .cmds-typeahead__input-container,
 .cmds-typeahead .cmds-typeahead__menu-notice--no-options {
