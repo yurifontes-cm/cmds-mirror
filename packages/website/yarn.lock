@@ -1787,10 +1787,10 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/typeahead@^16.1.3":
-  version "16.1.3"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/typeahead/-/typeahead-16.1.3.tgz#761eec977dad246d4afb93aabdcaf8460be35e15"
-  integrity sha512-ZEfv4RrNTQGyVtuGN+1mKM17vMxyeYzIxcSoISbWD9omnyTZv4Fay4UcaRWoVIWgyEluhjBe/lrC0+dtlfUfFg==
+"@cmds/typeahead@^16.1.4":
+  version "16.1.4"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/typeahead/-/typeahead-16.1.4.tgz#e29dca2edaa98947a5875154c0c7fb8aba11d0ef"
+  integrity sha512-fQ78MMoPHy0x6xP1SHZLv5L4++nmRvrw47cX95on4BrZYMR7Z/VOF6IkNQkbsyMBPMG9SsKg3y5thMXZcvcN9w==
   dependencies:
     "@types/react-select" "3.0.14"
     prop-types "^15.7.2"
