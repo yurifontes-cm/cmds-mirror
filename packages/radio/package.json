@@ -41,7 +41,7 @@
     "license": "ISC",
     "dependencies": {
         "@cmds/css-internal": "^8.2.0",
-        "@solar/react-preview-app": "^1.1.1"
+        "@solar/react-preview-app": "^1.1.2"
     },
     "devDependencies": {
         "@solar/react-radio": "^1.0.2",
