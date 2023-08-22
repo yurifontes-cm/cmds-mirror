@@ -16,6 +16,8 @@
     --cmds-interface-tag-remove-button-hover-text-color: $cmds-tag-delete-button-hover-text-color;
     --cmds-interface-tag-add-button-background-color: $cmds-g-color-light-grey;
     --cmds-interface-tag-add-button-text-color: $cmds-tag-add-button-text-color;
+    --cmds-interface-tag-add-button-hover-background-color: $cmds-tag-hover-background-color;
+    --cmds-interface-tag-add-button-hover-text-color: $cmds-tag-add-button-text-color;
     --cmds-interface-tag-add-button-padding: rem($cmds-tag-label-padding-vertical)
         rem($cmds-tag-label-padding-horizontal);
     --cmds-interface-tag-add-button-padding-small: rem($cmds-tag-label-padding-vertical) rem(6);
@@ -24,6 +26,7 @@
     --cmds-interface-tag-add-button-inner-gap: rem($cmds-g-space-micro);
     --cmds-interface-tag-add-button-transition: $cmds-tag-add-button-transition;
     --cmds-interface-tag-hover-background-color: $cmds-tag-hover-background-color;
+    --cmds-interface-tag-hover-text-color: $cmds-tag-text-color;
     --cmds-interface-tag-focus-background-color: $cmds-tag-focus-background-color;
 }
 
@@ -95,6 +98,7 @@
 
 .cmds-tag.is-hoverable .cmds-tag__label:hover {
     background: var(--cmds-interface-tag-hover-background-color);
+    color: var(--cmds-interface-tag-hover-text-color);
 }
 
 .cmds-tag.is-hoverable .cmds-tag__label:focus-within {
@@ -122,6 +126,7 @@
 
 .cmds-tag__remove-button:hover {
     background: var(--cmds-interface-tag-hover-background-color);
+    color: var(--cmds-interface-tag-remove-button-hover-text-color);
 }
 
 .cmds-tag__remove-button:focus {
@@ -145,6 +150,11 @@
     line-height: var(--cmds-interface-tag-add-button-line-height);
     padding: var(--cmds-interface-tag-add-button-padding);
     transition: var(--cmds-interface-tag-add-button-transition);
+}
+
+.cmds-tag-add-button:hover {
+    background-color: var(--cmds-interface-tag-add-button-hover-background-color);
+    color: var(--cmds-interface-tag-add-button-hover-text-color);
 }
 
 .cmds-tag-add-button.cmds-tag-add-button--small-spacing {

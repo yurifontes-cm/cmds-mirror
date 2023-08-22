@@ -1,3 +1,7 @@
+#### 2.1.0 (22 Aug 2023)
+* Add: Hover colour for “Add tag” button.
+* Add: Custom properties for hover text colour on label, “Add tag” and remove button.
+
 #### 2.0.0 (14 Aug 2023)
 * Change: Version bump for previous publish.
 

@@ -36,6 +36,18 @@ const customProps = [
         description: 'Transition of the tag label.'
     },
     {
+        name: '--cmds-interface-tag-hover-background-color',
+        description: 'Hover background color for tag.'
+    },
+    {
+        name: '--cmds-interface-tag-hover-text-color',
+        description: 'Hover text color for tag.'
+    },
+    {
+        name: '--cmds-interface-tag-focus-background-color',
+        description: 'Focus background color for tag.'
+    },
+    {
         name: '--cmds-interface-tag-remove-button-padding',
         description: 'Padding of the remove button in the tag.'
     },
@@ -54,6 +66,14 @@ const customProps = [
     {
         name: '--cmds-interface-tag-add-button-text-color',
         description: 'Text color of tag add button.'
+    },
+    {
+        name: '--cmds-interface-tag-add-button-hover-background-color',
+        description: 'Hover background color of tag add button.'
+    },
+    {
+        name: '--cmds-interface-tag-add-button-hover-text-color',
+        description: 'Hover text color of tag add button.'
     },
     {
         name: '--cmds-interface-tag-add-button-padding',
@@ -78,14 +98,6 @@ const customProps = [
     {
         name: '--cmds-interface-tag-add-button-transition',
         description: 'Transition of tag add button.'
-    },
-    {
-        name: '--cmds-interface-tag-hover-background-color',
-        description: 'Hover background color for tag.'
-    },
-    {
-        name: '--cmds-interface-tag-focus-background-color',
-        description: 'Focus background color for tag.'
     },
 ];
 
