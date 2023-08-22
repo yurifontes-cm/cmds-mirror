@@ -2437,6 +2437,11 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-1.1.0.tgz#1f431222e2928dedb7a9cc2325920336146e5044"
   integrity sha512-CUTYMBiy8Fw1LpXA8mDgzFRmz6QmpdxjvpgjWtJe4pq8EATLp4oJsbjdg2PABO0XBzpG49JYG/koujtKnKkgZA==
 
+"@solar/react-preview-app@^1.1.1":
+  version "1.1.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-1.1.1.tgz#f84ab494d5627d6db9d7128a53c7a97df8510067"
+  integrity sha512-jF/OvJEukZygeGAScMbFpjs5MOtaQqh7T2l8qUL/LJT5mUm4PK3MckacT12e2h9m6g0XU6HxnnlQUPGU5Inl+A==
+
 "@solar/react-radio@^1.0.2":
   version "1.0.2"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-radio/-/react-radio-1.0.2.tgz#1f020716f6cb11a0aedcd857809c0f01c7c33ee5"

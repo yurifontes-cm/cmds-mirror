@@ -40,7 +40,8 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/css-internal": "^8.2.0"
+        "@cmds/css-internal": "^8.2.0",
+        "@solar/react-preview-app": "^1.1.1"
     },
     "devDependencies": {
         "@solar/react-radio": "^1.0.2",
