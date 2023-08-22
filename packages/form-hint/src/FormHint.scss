@@ -12,10 +12,10 @@
     color: var(--cmds-g-form-hint-text-color);
     font-size: var(--cmds-g-form-hint-font-size);
     margin-top: var(--cmds-g-form-hint-top-spacing);
+}
 
-    & > a {
-        color: inherit;
-    }
+.cmds-form-hint > a {
+    color: inherit;
 }
 
 .cmds-form-hint.is-invalid {

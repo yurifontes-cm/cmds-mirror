@@ -45,11 +45,11 @@
 .cmds-agency-client-navigation__client-name {
     color: #fff;
     padding-left: 11px;
+}
 
-    &:focus,
-    &:active {
-        outline: 1px dotted;
-    }
+.cmds-agency-client-navigation__client-name:focus,
+.cmds-agency-client-navigation__client-name:active {
+    outline: 1px dotted;
 }
 
 .cmds-agency-client-navigation__agency-link.is-active::after {
@@ -61,10 +61,11 @@
     font-weight: 600;
     letter-spacing: 0.405px;
     text-shadow: none;
-    &:hover,
-    &:focus {
-        color: $cm-brand-legacy-navigation-background !important;
-    }
+}
+
+.t-light-header .cmds-agency-client-navigation__agency-link:hover,
+.t-light-header .cmds-agency-client-navigation__agency-link:focus {
+    color: $cm-brand-legacy-navigation-background !important;
 }
 
 .t-light-header .cmds-agency-client-navigation__client-name {

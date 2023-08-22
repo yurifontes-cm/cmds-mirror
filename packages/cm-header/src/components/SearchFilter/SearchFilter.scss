@@ -34,12 +34,12 @@
     width: 100%;
     padding-left: 12px;
     padding-right: 24px;
+}
 
-    &:focus {
-        border-color: #aec7df;
-        box-shadow: 0 0 8px rgba(82, 168, 236, 0.3);
-        outline: none;
-    }
+.cmds-header__search-input:focus {
+    border-color: #aec7df;
+    box-shadow: 0 0 8px rgba(82, 168, 236, 0.3);
+    outline: none;
 }
 
 .cmds-header__search-icon {

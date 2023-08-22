@@ -65,11 +65,11 @@
     text-decoration: none;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
     transition: color 0.11s;
+}
 
-    &:hover,
-    &:focus {
-        color: #fff;
-    }
+.cmds-member-navigation__member-link:hover,
+.cmds-member-navigation__member-link:focus {
+    color: #fff;
 }
 
 .cmds-member-navigation__member-link.is-active::after {
@@ -81,10 +81,11 @@
     letter-spacing: 0.32px;
     font-weight: 600;
     text-shadow: none;
-    &:hover,
-    &:focus {
-        color: $cm-brand-legacy-navigation-background;
-    }
+}
+
+.t-light-header .cmds-member-navigation__member-link:hover,
+.t-light-header .cmds-member-navigation__member-link:focus {
+    color: $cm-brand-legacy-navigation-background;
 }
 
 .cmds-member-navigation__drop-down-menu-container {

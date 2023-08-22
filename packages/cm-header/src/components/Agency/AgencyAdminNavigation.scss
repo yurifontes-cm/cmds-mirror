@@ -34,11 +34,11 @@
     text-decoration: none;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
     transition: color 0.11s;
+}
 
-    &:focus,
-    &:hover {
-        color: #fff;
-    }
+.cmds-agency-admin-navigation__link:focus,
+.cmds-agency-admin-navigation__link:hover {
+    color: #fff;
 }
 
 .cmds-agency-admin-navigation__large-screen-size {

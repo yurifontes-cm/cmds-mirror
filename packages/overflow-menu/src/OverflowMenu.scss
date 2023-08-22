@@ -16,13 +16,13 @@
     border-radius: rem($cmds-overflow-menu-border-radius);
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     padding: $cmds-overflow-menu-icon-padding;
+}
 
-    &.is-active,
-    &.is-active:hover,
-    &.is-active:focus {
-        background-color: var(--cmds-interface-overflow-menu-active-background-color);
-        border-color: transparent;
-    }
+.cmds-overflow-menu__trigger.is-active,
+.cmds-overflow-menu__trigger.is-active:hover,
+.cmds-overflow-menu__trigger.is-active:focus {
+    background-color: var(--cmds-interface-overflow-menu-active-background-color);
+    border-color: transparent;
 }
 
 .cmds-overflow-menu__trigger:hover,

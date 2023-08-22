@@ -100,10 +100,8 @@ $cmds-simple-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-m
     z-index: $cmds-g-layer-2;
 }
 
-.cmds-simple-drinks-menu-panel.cmds-simple-drinks-menu-panel--secondary {
-    .cmds-simple-drinks-menu-panel__back-button {
-        margin-left: rem(-$cmds-g-space-tiny);
-    }
+.cmds-simple-drinks-menu-panel.cmds-simple-drinks-menu-panel--secondary .cmds-simple-drinks-menu-panel__back-button {
+    margin-left: rem(-$cmds-g-space-tiny);
 }
 
 .cmds-simple-drinks-menu-panel__contents {

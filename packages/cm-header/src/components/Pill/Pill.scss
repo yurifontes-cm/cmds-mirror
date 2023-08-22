@@ -19,15 +19,15 @@ $cmds-cm-header-pill-box-shadow-focus: 0 0 0 3px #111324, 0 0 0 4px #ccc0ff;
     vertical-align: middle;
     transition: background-color 0.15s, box-shadow 0.11s;
     text-shadow: $cmds-cm-header-pill-text-shadow;
+}
 
-    &:hover,
-    &:focus {
-        background-color: $cmds-cm-header-pill-background-color-hover;
-        color: $cmds-cm-header-pill-color;
-    }
+.cmds-header__pill:hover,
+.cmds-header__pill:focus {
+    background-color: $cmds-cm-header-pill-background-color-hover;
+    color: $cmds-cm-header-pill-color;
+}
 
-    &:focus {
-        box-shadow: $cmds-cm-header-pill-box-shadow-focus;
-        outline: 0;
-    }
+.cmds-header__pill:focus {
+    box-shadow: $cmds-cm-header-pill-box-shadow-focus;
+    outline: 0;
 }

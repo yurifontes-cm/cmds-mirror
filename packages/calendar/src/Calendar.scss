@@ -36,18 +36,20 @@
     top: rem($cmds-calendar-navigation-button-spacing-above);
     transition: opacity 0.3s linear;
     z-index: $cmds-calendar-navigation-button-layer;
+}
 
-    &:hover {
-        cursor: pointer;
-        opacity: 1;
-    }
-    &:focus {
-        box-shadow: $cmds-calendar-day-button-focus-shadow;
-        outline: 0;
-    }
-    &:active {
-        cursor: pointer;
-    }
+.cmds-calendar__nav-button:hover {
+    cursor: pointer;
+    opacity: 1;
+}
+
+.cmds-calendar__nav-button:focus {
+    box-shadow: $cmds-calendar-day-button-focus-shadow;
+    outline: 0;
+}
+
+.cmds-calendar__nav-button:active {
+    cursor: pointer;
 }
 
 /**
@@ -129,27 +131,27 @@
     outline: none;
     pointer-events: initial;
     width: rem($cmds-calendar-day-button-size);
+}
 
-    &:hover {
-        border: 1px solid $cmds-calendar-day-button-hover-border-color;
-        border-radius: rem($cmds-calendar-day-button-border-radius);
-        cursor: pointer;
-    }
+.cmds-calendar__day-button:hover {
+    border: 1px solid $cmds-calendar-day-button-hover-border-color;
+    border-radius: rem($cmds-calendar-day-button-border-radius);
+    cursor: pointer;
+}
 
-    &:focus {
-        background: $cmds-calendar-day-button-selected-background-color;
-        border-radius: rem($cmds-calendar-day-button-border-radius);
-        box-shadow: $cmds-calendar-day-button-focus-shadow;
-        color: $cmds-calendar-day-button-color;
-        outline: none;
-        pointer-events: initial;
-    }
+.cmds-calendar__day-button:focus {
+    background: $cmds-calendar-day-button-selected-background-color;
+    border-radius: rem($cmds-calendar-day-button-border-radius);
+    box-shadow: $cmds-calendar-day-button-focus-shadow;
+    color: $cmds-calendar-day-button-color;
+    outline: none;
+    pointer-events: initial;
+}
 
-    // required for safari
-    &:active {
-        color: inherit;
-        cursor: pointer;
-    }
+// required for safari
+.cmds-calendar__day-button:active {
+    color: inherit;
+    cursor: pointer;
 }
 
 .cmds-calendar__day-button.is-current-selected-date {
@@ -157,13 +159,13 @@
     border-radius: rem($cmds-calendar-day-button-border-radius);
     color: $cmds-calendar-day-button-color;
     outline: none;
+}
 
-    &:focus {
-        border: 1px solid $cmds-calendar-day-button-hover-border-color;
-        border-radius: rem($cmds-calendar-day-button-border-radius);
-        color: $cmds-calendar-day-button-color;
-        outline: none;
-    }
+.cmds-calendar__day-button.is-current-selected-date:focus {
+    border: 1px solid $cmds-calendar-day-button-hover-border-color;
+    border-radius: rem($cmds-calendar-day-button-border-radius);
+    color: $cmds-calendar-day-button-color;
+    outline: none;
 }
 
 .cmds-calendar__day-button.is-current-selected-date.is-keyboard-active {
@@ -183,10 +185,11 @@
     border-radius: rem($cmds-calendar-day-button-border-radius);
     color: $cmds-calendar-day-button-color;
     outline: none;
+}
 
-    &:focus {
-        border: 1px solid $cmds-calendar-day-button-hover-border-color;
-    }
+.cmds-calendar__day-button.is-selected-start-date:focus,
+.cmds-calendar__day-button.is-selected-end-date:focus {
+    border: 1px solid $cmds-calendar-day-button-hover-border-color;
 }
 
 .cmds-calendar__day-button.is-selected-start-date {
@@ -204,10 +207,10 @@
     border-radius: 0;
     color: $cmds-calendar-day-button-color;
     outline: none;
+}
 
-    &:focus {
-        border: 1px solid $cmds-calendar-day-button-hover-border-color;
-    }
+.cmds-calendar__day-button.is-within-date-range:focus {
+    border: 1px solid $cmds-calendar-day-button-hover-border-color;
 }
 
 .cmds-calendar__day-button.is-within-date-range.is-keyboard-active {

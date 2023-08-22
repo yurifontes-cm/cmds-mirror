@@ -21,7 +21,7 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }
 
 .story-outer {
@@ -123,10 +123,10 @@ body {
     padding: rem(8);
     transition: border-color $cmds-g-transition-base $cmds-g-transition-ease;
     width: 100%;
+}
 
-    &::after {
-        content: '';
-    }
+.c-branded-template-template__label::after {
+    content: '';
 }
 
 .c-branded-template-template__info-panel {
@@ -181,10 +181,10 @@ body {
     display: block;
     padding: rem(8);
     transition: border-color $cmds-g-transition-base $cmds-g-transition-ease;
+}
 
-    &::after {
-        content: '';
-    }
+.c-branded-template-logo__label::after {
+    content: '';
 }
 
 .c-branded-template-logo__logo {

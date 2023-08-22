@@ -108,39 +108,37 @@
  *    Responsive to window changing size.
  */
 
-.cmds-dialog.cmds-dialog--has-dividers {
-    .cmds-dialog__inner {
-        display: flex;
-        flex-direction: column;
-        max-height: calc(100vh - $cmds-dialog-spacing-double-px); // [1]
-    }
+.cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__inner {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - $cmds-dialog-spacing-double-px); // [1]
+}
 
-    .cmds-dialog__header {
-        padding-bottom: rem($cmds-dialog-vertical-spacing);
-    }
+.cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__header {
+    padding-bottom: rem($cmds-dialog-vertical-spacing);
+}
 
-    .cmds-dialog__footer {
-        padding-top: rem($cmds-dialog-vertical-spacing);
-    }
+.cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__footer {
+    padding-top: rem($cmds-dialog-vertical-spacing);
+}
 
-    .cmds-dialog__header + .cmds-dialog__content,
-    .cmds-dialog__content + .cmds-dialog__footer {
-        border-top: 1px solid var(--cmds-interface-dialog-divider-border-color);
-    }
+.cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__header + .cmds-dialog__content,
+.cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__content + .cmds-dialog__footer {
+    border-top: 1px solid var(--cmds-interface-dialog-divider-border-color);
+}
 
-    .cmds-dialog__content {
-        flex-grow: 1;
-        overflow-y: auto;
-    }
+.cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__content {
+    flex-grow: 1;
+    overflow-y: auto;
+}
 
-    /**
-     * Targets the footer class that is used when you have `footerSlot` and `hasDividers={true}`.
-     * Removes the padding so the slot is still fully custom.
-     */
+/**
+ * Targets the footer class that is used when you have `footerSlot` and `hasDividers={true}`.
+ * Removes the padding so the slot is still fully custom.
+ */
 
-    .cmds-dialog__footer.cmds-dialog__footer--footerslot {
-        padding: 0;
-    }
+.cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__footer.cmds-dialog__footer--footerslot {
+    padding: 0;
 }
 
 /**
@@ -151,27 +149,23 @@
  *    Responsive to window changing size.
  */
 
-.cmds-dialog.cmds-dialog--full-screen-height {
-    .cmds-dialog__inner {
-        display: flex;
-        flex-direction: column;
-        height: calc(100vh - $cmds-dialog-spacing-double-px); // [1]
-        max-height: none;
-    }
+.cmds-dialog.cmds-dialog--full-screen-height .cmds-dialog__inner {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - $cmds-dialog-spacing-double-px); // [1]
+    max-height: none;
+}
 
-    .cmds-dialog__content {
-        flex-grow: 1;
-    }
+.cmds-dialog.cmds-dialog--full-screen-height .cmds-dialog__content {
+    flex-grow: 1;
 }
 
 /**
  * Dialog with scrollable content turned off (`isContentScrollable={false}`).
  */
 
-.cmds-dialog.cmds-dialog--is-overflow-disabled {
-    .cmds-dialog__inner-wrapper {
-        overflow-y: initial;
-    }
+.cmds-dialog.cmds-dialog--is-overflow-disabled .cmds-dialog__inner-wrapper {
+    overflow-y: initial;
 }
 
 /**
@@ -185,20 +179,18 @@
  * 3. Removes default `max-height: 100%` so that the height of the dialog grows to the amount of content inside it.
  */
 
-.cmds-dialog.cmds-dialog--is-scrollable {
-    .cmds-dialog__position {
-        align-items: flex-start; // [1]
-        overflow-x: auto; // [2]
-        overflow-y: scroll; // [2]
-    }
+.cmds-dialog.cmds-dialog--is-scrollable .cmds-dialog__position {
+    align-items: flex-start; // [1]
+    overflow-x: auto; // [2]
+    overflow-y: scroll; // [2]
+}
 
-    .cmds-dialog__position--center {
-        align-items: center;
-    }
+.cmds-dialog.cmds-dialog--is-scrollable .cmds-dialog__position--center {
+    align-items: center;
+}
 
-    .cmds-dialog__inner-wrapper {
-        max-height: initial; // [3]
-    }
+.cmds-dialog.cmds-dialog--is-scrollable .cmds-dialog__inner-wrapper {
+    max-height: initial; // [3]
 }
 
 $cmds-dialog-header-action-offset: 18;

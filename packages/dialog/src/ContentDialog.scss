@@ -52,22 +52,24 @@ $cmds-content-dialog-medium-size-breakpoint: 1010px;
  * When hasDividers is enabled and it's content dialog
  */
 
-.cmds-content-dialog .cmds-dialog.cmds-dialog--has-dividers {
-    .cmds-dialog__inner {
-        max-height: none;
-    }
+.cmds-content-dialog .cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__inner {
+    max-height: none;
+}
 
-    .cmds-dialog__content {
-        overflow-y: visible;
-    }
+.cmds-content-dialog .cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__content {
+    overflow-y: visible;
+}
 
-    .cmds-dialog__content + .cmds-dialog__footer {
-        border-top: 0;
-    }
+.cmds-content-dialog .cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__content + .cmds-dialog__footer {
+    border-top: 0;
+}
 
-    .cmds-dialog__content + .cmds-dialog__footer .cmds-dialog__footer-inner {
-        border-top: 1px solid var(--cmds-interface-dialog-divider-border-color);
-    }
+.cmds-content-dialog
+    .cmds-dialog.cmds-dialog--has-dividers
+    .cmds-dialog__content
+    + .cmds-dialog__footer
+    .cmds-dialog__footer-inner {
+    border-top: 1px solid var(--cmds-interface-dialog-divider-border-color);
 }
 
 // Small dialog

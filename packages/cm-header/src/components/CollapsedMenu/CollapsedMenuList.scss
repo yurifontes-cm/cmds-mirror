@@ -80,46 +80,44 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 * If you are updating transition-delays for cmds-collapsed-menu-list__item, also update cmds-collapsed-menu-list__banner-slot
 */
 
-.cmds-collapsed-menu-list--fancy-animate .cmds-collapsed-menu-list__links .cmds-collapsed-menu-list__item {
-    &:nth-of-type(1) {
-        transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-1;
-    }
+.cmds-collapsed-menu-list--fancy-animate .cmds-collapsed-menu-list__links .cmds-collapsed-menu-list__item:nth-of-type(1) {
+    transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-1;
+}
 
-    &:nth-of-type(2) {
-        transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-2;
-    }
+.cmds-collapsed-menu-list--fancy-animate .cmds-collapsed-menu-list__links .cmds-collapsed-menu-list__item:nth-of-type(2) {
+    transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-2;
+}
 
-    &:nth-of-type(3) {
-        transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-3;
-    }
+.cmds-collapsed-menu-list--fancy-animate .cmds-collapsed-menu-list__links .cmds-collapsed-menu-list__item:nth-of-type(3) {
+    transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-3;
+}
 
-    &:nth-of-type(4) {
-        transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-4;
-    }
+.cmds-collapsed-menu-list--fancy-animate .cmds-collapsed-menu-list__links .cmds-collapsed-menu-list__item:nth-of-type(4) {
+    transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-4;
+}
 
-    &:nth-of-type(5) {
-        transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-5;
-    }
+.cmds-collapsed-menu-list--fancy-animate .cmds-collapsed-menu-list__links .cmds-collapsed-menu-list__item:nth-of-type(5) {
+    transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-5;
+}
 
-    &:nth-of-type(6) {
-        transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-6;
-    }
+.cmds-collapsed-menu-list--fancy-animate .cmds-collapsed-menu-list__links .cmds-collapsed-menu-list__item:nth-of-type(6) {
+    transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-6;
+}
 
-    &:nth-of-type(7) {
-        transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-7;
-    }
+.cmds-collapsed-menu-list--fancy-animate .cmds-collapsed-menu-list__links .cmds-collapsed-menu-list__item:nth-of-type(7) {
+    transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-7;
+}
 
-    &:nth-of-type(8) {
-        transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-8;
-    }
+.cmds-collapsed-menu-list--fancy-animate .cmds-collapsed-menu-list__links .cmds-collapsed-menu-list__item:nth-of-type(8) {
+    transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-8;
+}
 
-    &:nth-of-type(9) {
-        transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-9;
-    }
+.cmds-collapsed-menu-list--fancy-animate .cmds-collapsed-menu-list__links .cmds-collapsed-menu-list__item:nth-of-type(9) {
+    transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-9;
+}
 
-    &:nth-of-type(10) {
-        transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-10;
-    }
+.cmds-collapsed-menu-list--fancy-animate .cmds-collapsed-menu-list__links .cmds-collapsed-menu-list__item:nth-of-type(10) {
+    transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-10;
 }
 
 .cmds-collapsed-menu-list__item-link {
@@ -174,46 +172,46 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 .cmds-cm-header--direct .cmds-collapsed-menu-list__item-link.is-active {
     color: $cmds-g-color-purple;
     font-weight: $cmds-g-font-weight--medium;
+}
 
-    &:focus {
-        color: $cmds-g-color-white;
-        background-color: $cmds-g-color-purple;
-    }
+.cmds-cm-header--direct .cmds-collapsed-menu-list__item-link.is-active:focus {
+    color: $cmds-g-color-white;
+    background-color: $cmds-g-color-purple;
 }
 
 .cmds-cm-header--agency .cmds-collapsed-menu-list__item-link.is-active {
     color: $cmds-g-color-white;
     font-weight: $cmds-g-font-weight--medium;
     position: relative;
+}
 
-    ::after {
-        background-color: $cmds-g-color-white;
-        content: '';
-        height: 28px;
-        left: rem($cmds-g-space-micro);
-        position: absolute;
-        top: 0;
-        transform: translateY(50%);
-        width: 2px;
-    }
+.cmds-cm-header--agency .cmds-collapsed-menu-list__item-link.is-active::after {
+    background-color: $cmds-g-color-white;
+    content: '';
+    height: 28px;
+    left: rem($cmds-g-space-micro);
+    position: absolute;
+    top: 0;
+    transform: translateY(50%);
+    width: 2px;
+}
 
-    &:focus {
-        background-color: $cmds-g-color-blue-300;
-        color: $cmds-g-color-text-primary;
+.cmds-cm-header--agency .cmds-collapsed-menu-list__item-link.is-active:focus {
+    background-color: $cmds-g-color-blue-300;
+    color: $cmds-g-color-text-primary;
+}
 
-        ::after {
-            background-color: $cmds-g-color-text-primary;
-        }
-    }
+.cmds-cm-header--agency .cmds-collapsed-menu-list__item-link.is-active:focus::after {
+    background-color: $cmds-g-color-text-primary;
 }
 
 .cmds-cm-header--agency .cmds-collapsed-menu-list--light .cmds-collapsed-menu-list__item-link.is-active {
     color: $cmds-g-color-link;
     font-weight: $cmds-g-font-weight--medium;
+}
 
-    &:focus {
-        background-color: $cmds-g-color-grey-200;
-    }
+.cmds-cm-header--agency .cmds-collapsed-menu-list--light .cmds-collapsed-menu-list__item-link.is-active:focus {
+    background-color: $cmds-g-color-grey-200;
 }
 
 /**

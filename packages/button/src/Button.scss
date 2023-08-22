@@ -321,18 +321,18 @@
     border: 1px solid;
     border-color: var(--cmds-g-button-outline-border-color, $cmds-g-button-outline-border-color);
     line-height: rem(24);
+}
 
-    &:active {
-        transform: none;
-    }
+.cmds-button.cmds-button--outline:active {
+    transform: none;
+}
 
-    &:hover {
-        border-color: var(--cmds-g-button-outline-hover-border-color, $cmds-g-button-outline-hover-border-color);
-    }
+.cmds-button.cmds-button--outline:hover {
+    border-color: var(--cmds-g-button-outline-hover-border-color, $cmds-g-button-outline-hover-border-color);
+}
 
-    &:focus {
-        border-color: var(--cmds-g-button-outline-focus-border-color, $cmds-g-button-outline-focus-border-color);
-    }
+.cmds-button.cmds-button--outline:focus {
+    border-color: var(--cmds-g-button-outline-focus-border-color, $cmds-g-button-outline-focus-border-color);
 }
 
 .cmds-button.cmds-button--outline.cmds-button--small {
@@ -392,10 +392,10 @@
 
     border: 1px solid transparent;
     line-height: rem(24);
+}
 
-    &:hover {
-        border-color: var(--cmds-g-button-text-hover-background-color, $cmds-g-button-text-hover-background-color);
-    }
+.cmds-button.cmds-button--text:hover {
+    border-color: var(--cmds-g-button-text-hover-background-color, $cmds-g-button-text-hover-background-color);
 }
 
 .cmds-button.cmds-button--text.cmds-button--small {

@@ -12,14 +12,14 @@ $cmds-close-button-spacing-wide: 20;
     position: absolute;
     right: 0;
     top: 0;
+}
 
-    &:hover {
-        color: $cmds-close-button-hover-color;
-    }
+.cmds-close-button:hover {
+    color: $cmds-close-button-hover-color;
+}
 
-    &:focus {
-        color: $cmds-close-button-hover-color;
-    }
+.cmds-close-button:focus {
+    color: $cmds-close-button-hover-color;
 }
 
 .cmds-close-button.cmds-close-button--wide {
