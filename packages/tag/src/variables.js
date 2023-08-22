@@ -102,7 +102,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-tag-add-button-transition',
-		'value': 'box-shadow $cmds-g-transition-instant $cmds-g-transition-ease',
+		'value': 'background $cmds-g-transition-instant linear, box-shadow $cmds-g-transition-instant $cmds-g-transition-ease',
 		category: categories.motion,
 		displayProperty: 'transition',
 	},
