@@ -411,6 +411,16 @@ const InteractiveExample = ({controlState: exampleState}) => {
     );
 };
 
+const addControlSetup = (example) => {
+    return {
+        ...example,
+        controlSetup: {
+            controls: [],
+            defaultState: {},
+        },
+    }
+}
+
 const examples = [
     {
         name: 'Interactive',
@@ -423,7 +433,7 @@ const examples = [
     ...createDialogExamples,
     ...contentDialogExamples,
     ...contentToChoiceDialogExamples,
-    ...staticExamples,
+    ...staticExamples.map(addControlSetup),
 ];
 
 export {examples};

@@ -75,7 +75,7 @@ const controls = [
             },
             {
                 name: 'Dismissible',
-                id: 'isDismissible'
+                id: 'isDismissible',
             },
         ],
     },
@@ -268,7 +268,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const showToastExample = {
         'single': <SingleToastExample />,
-        'multiple': <ToasterExample />
+        'multiple': <ToasterExample />,
     }
 
     return (

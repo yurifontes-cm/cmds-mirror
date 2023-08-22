@@ -1,4 +1,5 @@
 
+@import '@solar/react-preview-app/dist/style.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/button/dist/component.css';
 @import '@cmds/input/dist/component.css';

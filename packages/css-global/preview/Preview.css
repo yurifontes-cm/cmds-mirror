@@ -1,3 +1,5 @@
+@import '@solar/react-preview-app/dist/style.css';
+
 @font-face {
     font-family: 'Graphik';
     font-weight: 400;

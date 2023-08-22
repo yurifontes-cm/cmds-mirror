@@ -285,6 +285,16 @@ const controlSetup = {
     },
 }
 
+const addControlSetup = (example) => {
+    return {
+        ...example,
+        controlSetup: {
+            controls: [],
+            defaultState: {},
+        },
+    }
+}
+
 const examples = [
     {
         name: 'Interactive',
@@ -292,7 +302,7 @@ const examples = [
         category: 'Interactive',
         controlSetup,
     },
-   ...staticExamples,
+   ...staticExamples.map(addControlSetup),
 ];
 
 export {examples};

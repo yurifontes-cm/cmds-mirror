@@ -1,8 +1,8 @@
 import React, {Component} from 'react';
 import classNames from 'classnames';
-import {ReactPreviewApp} from '@cm-utils/react-preview-app';
+import {PreviewApp} from '@solar/react-preview-app';
 import './Preview.css';
-import '@cm-utils/react-preview-app/dist/component.css';
+
 import '../src/index.scss';
 import '@cmds/css-global/dist/cmds.css';
 

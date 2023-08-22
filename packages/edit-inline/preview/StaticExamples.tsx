@@ -1,5 +1,13 @@
 import React, {Component, useState} from 'react';
 
+const controls = [
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {},
+};
+
 import {EditInline} from '../src';
 
 interface RenderProps {
@@ -145,6 +153,7 @@ const ExampleWithChildren = () => {
 
 export const staticExamples = [
     {
+        controlSetup,
         name: 'Default',
         component: () => (
             <div style={{padding: '2rem'}}>
@@ -163,10 +172,12 @@ export const staticExamples = [
         ),
     },
     {
+        controlSetup,
         name: 'Double edit',
         component: DoubleEdit,
     },
     {
+        controlSetup,
         name: 'Emit changes to console',
         component: () => (
             <EditInline
@@ -182,6 +193,7 @@ export const staticExamples = [
         ),
     },
     {
+        controlSetup,
         name: 'With children',
         component: () => (
             <ExampleWithChildren />

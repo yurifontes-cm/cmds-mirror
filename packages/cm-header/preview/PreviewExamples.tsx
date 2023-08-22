@@ -466,6 +466,17 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
     );
 };
 
+const addControlSetup = (example) => {
+    return {
+        ...example,
+        controlSetup: {
+            controls: [],
+            defaultState: {},
+        },
+    }
+}
+
+
 const examples = [
     {
         name: 'Interactive',
@@ -480,7 +491,7 @@ const examples = [
         controlSetup,
     },
 
-    ...staticExamples,
+    ...staticExamples.map(addControlSetup),
 ];
 
 export {examples};

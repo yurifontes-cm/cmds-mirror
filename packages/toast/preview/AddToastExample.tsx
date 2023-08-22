@@ -2,8 +2,19 @@ import React, {Component, useState} from 'react';
 import {Toast, Toaster} from '../src';
 import {Button} from '@cmds/button';
 
+const controls = [
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {},
+};
+
+
+
 export const addToastExample = [
     {
+        controlSetup,
         name: 'Add toast',
         category: 'Interactive',
         component: () => {

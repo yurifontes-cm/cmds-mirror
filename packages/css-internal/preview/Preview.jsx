@@ -1,21 +1,23 @@
-import React, { Component } from 'react';
-import { ReactPreviewApp } from '@cm-utils/react-preview-app';
+import React, {Component} from 'react';
+import {PreviewApp} from '@solar/react-preview-app';
 import './Preview.css';
-import '@cm-utils/react-preview-app/dist/component.css';
 
-class Preview extends Component {
-    render() {
-        return <ReactPreviewApp examples={examples} />;
-    }
-}
 
 const MyWorkingComponent = () => <div>This definitely works</div>;
 
 const examples = [
     {
         name: 'It might work',
-        component: MyWorkingComponent
-    }
+        component: MyWorkingComponent,
+    },
 ];
 
-export { Preview };
+
+class Preview extends Component {
+    render() {
+        return <PreviewApp examples={examples} />;
+    }
+}
+
+
+export {Preview};

@@ -24,14 +24,15 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
-        theme: 'theme-none'
+        theme: 'theme-none',
     },
 };
 
 
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
-        <div className={classNames({
+        <div
+            className={classNames({
             [`c-preview-${exampleState.theme}-theme`]: exampleState.theme,
         })}>
             <div className="c-preview-link-button-wrapper">

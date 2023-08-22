@@ -1,15 +1,8 @@
 import React, {Component} from 'react';
-import {ReactPreviewApp} from '@cm-utils/react-preview-app';
 import './Preview.css';
-import '@cm-utils/react-preview-app/dist/component.css';
+
 import '../src/index.scss';
 import '@cmds/css-global/dist/cmds.css';
-
-class Preview extends Component {
-    render() {
-        return <ReactPreviewApp examples={examples} />;
-    }
-}
 
 const EnvelopeTypographyExample = () => (
     <div>
@@ -1206,7 +1199,17 @@ const IconComponent = () => {
     )
 }
 
-export const staticExamples = [
+const controls = [
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {},
+};
+
+
+
+const staticRaw = [
     {
         name: 'Icon component',
         component: IconComponent,
@@ -1476,3 +1479,11 @@ export const staticExamples = [
         component: InteractionClasses,
     },
 ];
+
+export const staticExamples = staticRaw.map((staticExample) => {
+    return {
+        ...staticExample,
+        category: 'Static',
+        controlSetup,
+    }
+});

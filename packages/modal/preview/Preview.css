@@ -1,4 +1,5 @@
 
+@import '@solar/react-preview-app/dist/style.css';
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spinner/dist/component.css';
