@@ -50,7 +50,8 @@
     "@cm-utils/dom-focus": "^1.0.0",
     "@cmds/button": "^22.0.0",
     "@cmds/css-internal": "^6.5.0",
-    "@cmds/lozenge": "^4.0.1"
+    "@cmds/lozenge": "^4.0.1",
+    "@solar/react-preview-app": "^1.1.2"
   },
   "devDependencies": {
     "@cmds/input": "^17.1.0",

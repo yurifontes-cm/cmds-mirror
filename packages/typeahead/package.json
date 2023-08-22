@@ -41,6 +41,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
+    "@solar/react-preview-app": "^1.1.2",
     "@types/react-select": "3.0.14",
     "prop-types": "^15.7.2",
     "react-select": "3.1.0"

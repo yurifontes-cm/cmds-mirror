@@ -32,6 +32,7 @@
   },
   "dependencies": {
     "@cm-utils/string-replace": "^3.2.0",
+    "@solar/react-preview-app": "^1.1.2",
     "esm": "^3.2.25"
   }
 }

@@ -41,6 +41,11 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-1.1.0.tgz#1f431222e2928dedb7a9cc2325920336146e5044"
   integrity sha512-CUTYMBiy8Fw1LpXA8mDgzFRmz6QmpdxjvpgjWtJe4pq8EATLp4oJsbjdg2PABO0XBzpG49JYG/koujtKnKkgZA==
 
+"@solar/react-preview-app@^1.1.2":
+  version "1.1.2"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-1.1.2.tgz#1bd42121140c275d15c21aaf5ba062dd6984f652"
+  integrity sha512-LA5lsC+tCmw67/WaTudw2JQWg1m08Rd578dg07CfLV85u0VZdqI6UR5xW//0dOVElHx+5+ds9XZg96Uat98oNA==
+
 "@solar/react-select@^1.0.1":
   version "1.0.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-select/-/react-select-1.0.1.tgz#542de7fe232afc35eb380fd45837cbc45a8bb9ed"

@@ -46,7 +46,9 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {},
+  "dependencies": {
+    "@solar/react-preview-app": "^1.1.2"
+  },
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",
     "react": "^16.13.1"

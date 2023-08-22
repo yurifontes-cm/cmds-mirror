@@ -75,6 +75,11 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
+"@solar/react-preview-app@^1.1.2":
+  version "1.1.2"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-1.1.2.tgz#1bd42121140c275d15c21aaf5ba062dd6984f652"
+  integrity sha512-LA5lsC+tCmw67/WaTudw2JQWg1m08Rd578dg07CfLV85u0VZdqI6UR5xW//0dOVElHx+5+ds9XZg96Uat98oNA==
+
 "@testing-library/react-hooks@^3.4.1":
   version "3.7.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@testing-library/react-hooks/-/react-hooks-3.7.0.tgz#6d75c5255ef49bce39b6465bf6b49e2dac84919e"
