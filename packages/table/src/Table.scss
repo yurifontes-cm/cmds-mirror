@@ -37,7 +37,7 @@
  */
 
 .cmds-th {
-    color: var(--cmds-g-color-text-primary, $cmds-table-th-text-color);
+    color: var(--cmds-g-color-text-secondary-medium, $cmds-table-th-text-color);
     font-size: rem($cmds-table-th-font-size);
     font-weight: $cmds-table-th-font-weight;
     vertical-align: $cmds-table-th-vertical-align;

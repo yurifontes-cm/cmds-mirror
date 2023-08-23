@@ -1,3 +1,6 @@
+#### 21.0.1 (23 Aug 2023)
+* Fix: Set table header colour to be supplementary text colour instead of primary text colour.
+
 #### 21.0.0 (4 Aug 2023)
 * Update: `OverflowMenu` package.
 * Add: CSS custom properties for global theming/customisation.
