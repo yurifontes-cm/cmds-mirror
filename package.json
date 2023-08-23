@@ -95,7 +95,7 @@
     "@cmds/status-bar": "^2.0.2",
     "@cmds/steps": "^1.9.4",
     "@cmds/sub-navigation": "^1.4.0",
-    "@cmds/table": "^21.0.0",
+    "@cmds/table": "^21.0.1",
     "@cmds/tabs": "^10.0.0",
     "@cmds/tag": "^2.1.0",
     "@cmds/textarea": "^16.1.2",
