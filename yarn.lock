@@ -1397,12 +1397,13 @@
     md5 "^2.2.1"
     react-hotkeys "^2.0.0"
 
-"@cmds/codeblock@^4.0.1":
-  version "4.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/codeblock/-/codeblock-4.0.1.tgz#926f8aa6e4a21575bd83b44df72abaff1a5ecb64"
-  integrity sha512-TayZaUI1t8yiJQiz1urTiukCFSGARFFy9tXSjPi1O/xbzf2etaBvojoGPzeqcRkxORf6EpCjoCDaBgWKglM6bw==
+"@cmds/codeblock@^5.0.0":
+  version "5.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/codeblock/-/codeblock-5.0.0.tgz#6b3a424c4e19adba49d2ac2a7788ae0778c235c9"
+  integrity sha512-AjM72MjIXCMCM/z/uLRDfdmB++hf/NYEvAxdPY1ZQUg0Y1DeSg+9IX2vXYzM8KPYfJnD3hAWd7yQzzFL4pA1uA==
   dependencies:
-    "@cmds/css-internal" "^6.1.0"
+    "@cmds/css-internal" "^8.2.0"
+    "@solar/react-preview-app" "^1.1.2"
     "@types/prismjs" "^1.16.1"
     clipboard-copy "^3.1.0"
     prismjs "^1.20.0"
