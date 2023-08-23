@@ -27,7 +27,7 @@
     "files": [
         "dist"
     ],
-    "cmds:status": "experimental",
+    "cmds:status": "stable",
     "category": "forms",
     "cmds:component": "file-input",
     "cmds:menuname": "FileInput",

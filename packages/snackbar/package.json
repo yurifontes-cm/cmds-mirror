@@ -31,7 +31,7 @@
         "feedback",
         "snackbar"
     ],
-    "cmds:status": "experimental",
+    "cmds:status": "stable",
     "category": "structure",
     "cmds:component": "snackbar",
     "cmds:menuname": "Snackbar",
