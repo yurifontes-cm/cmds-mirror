@@ -5,15 +5,36 @@
  * 1. Allows non-code text to wrap when it is really long (e.g. TXT records).
  * 2. Custom line height to match design. Specific to Codeblock component only.
  * 3. Display flex allows extra spacing to be removed to allow for consistent line heights.
+ * 4. Local override for inner ring colour on Copy button.
+ *    This ensures that the colour matches the background of the Codeblock, and appears transparent.
  */
 
+:root {
+    --cmds-interface-codeblock-background-color: $cmds-codeblock-background-color;
+    --cmds-interface-codeblock-border-color: $cmds-codeblock-border-color;
+    --cmds-interface-codeblock-text-color: $cmds-codeblock-text-color;
+    --cmds-interface-codeblock-css-attribute-value-color: $cmds-codeblock-css-attribute-value-color;
+    --cmds-interface-codeblock-html-tag-color: $cmds-codeblock-html-tag-color;
+    --cmds-interface-codeblock-css-property-color: $cmds-codeblock-css-property-color;
+    --cmds-interface-codeblock-css-selector-color: $cmds-codeblock-css-selector-color;
+    --cmds-interface-codeblock-css-attribute-name-color: $cmds-codeblock-css-attribute-name-color;
+    --cmds-interface-codeblock-js-keyword-color: $cmds-codeblock-js-keyword-color;
+    --cmds-interface-codeblock-js-class-color: $cmds-codeblock-js-class-color;
+    --cmds-interface-codeblock-js-function-color: $cmds-codeblock-js-function-color;
+    --cmds-interface-codeblock-no-syntax-color: $cmds-codeblock-no-syntax-color;
+    --cmds-interface-codeblock-comment-color: $cmds-codeblock-comment-color;
+    --cmds-interface-codeblock-select-color: $cmds-codeblock-select-color;
+    --cmds-interface-codeblock-suffix-text-color: $cmds-codeblock-suffix-text-color;
+}
+
 .cmds-codeblock {
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-codeblock-background-color); // [4]
     position: relative;
 
     .cmds-codeblock__inner {
         align-items: center; // [3]
-        background-color: $cmds-codeblock-background-color;
-        border: 1px solid $cmds-codeblock-border-color;
+        background-color: var(--cmds-interface-codeblock-background-color);
+        border: 1px solid var(--cmds-interface-codeblock-border-color);
         border-radius: rem($cmds-codeblock-border-radius);
         display: flex; // [3]
         font-family: $cmds-codeblock-font-family;
@@ -23,47 +44,75 @@
     }
 
     .cmds-codeblock__inner:focus-visible {
-        box-shadow: $cmds-codeblock-box-shadow-focus;
+        box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+            0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
         outline: 0;
     }
 
     .cmds-codeblock__code {
-        background-color: $cmds-codeblock-background-color;
+        background-color: var(--cmds-interface-codeblock-background-color);
+        color: var(--cmds-interface-codeblock-text-color);
         font-size: rem($cmds-g-font-size);
         line-height: $cmds-codeblock-line-height; // [2]
         transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
     }
 
+    .token.punctuation,
+    .token.operator {
+        color: var(--cmds-interface-codeblock-text-color);
+    }
+
     code[class*="language-css"],
     .token.attr-value {
-        color: $cmds-codeblock-css-attribute-value-color;
+        color: var(--cmds-interface-codeblock-css-attribute-value-color);
+    }
+
+    .token.comment {
+        color: var(--cmds-interface-codeblock-comment-color);
+    }
+
+    .token.selector {
+        color: var(--cmds-interface-codeblock-css-selector-color);
+    }
+
+    .token.tag {
+        color: var(--cmds-interface-codeblock-html-tag-color);
     }
 
     .token.property {
-        color: $cmds-codeblock-css-property-color;
+        color: var(--cmds-interface-codeblock-css-property-color);
+    }
+
+    .token.keyword {
+        color: var(--cmds-interface-codeblock-js-keyword-color);
     }
 
     .token.attr-name {
-        color: $cmds-codeblock-css-attribute-name-color;
+        color: var(--cmds-interface-codeblock-css-attribute-name-color);
     }
 
+    .token.function {
+        color: var(--cmds-interface-codeblock-js-function-color);
+    }
+
+    .token.string,
     .token.class-name,
     .token.boolean,
     .token.number {
-        color: $cmds-codeblock-js-class-color;
+        color: var(--cmds-interface-codeblock-js-class-color);
     }
 }
 
 .cmds-codeblock.cmds-codeblock--no-syntax .cmds-codeblock__inner {
-    color: $cmds-codeblock-no-syntax-color;
+    color: var(--cmds-interface-codeblock-no-syntax-color);
 }
 
 .cmds-codeblock__code.is-selected {
-    background-color: $cmds-codeblock-select-color;
+    background-color: var(--cmds-interface-codeblock-select-color);
 }
 
 .cmds-codeblock__suffix-text {
-    color: $cmds-codeblock-suffix-text-color;
+    color: var(--cmds-interface-codeblock-suffix-text-color);
 }
 
 .cmds-codeblock__button-wrapper {
@@ -80,11 +129,10 @@
 }
 
 .cmds-codeblock__button {
-    background-color: $cmds-codeblock-button-background-color;
-    border: 1px solid $cmds-codeblock-button-border-color;
+    background-color: var(--cmds-g-button-secondary-background-color, $cmds-g-button-secondary-background-color);
+    border: 1px solid var(--cmds-g-button-secondary-border-color, $cmds-g-button-secondary-border-color);
     border-radius: rem($cmds-codeblock-button-border-radius);
-    box-shadow: $cmds-codeblock-button-shadow;
-    color: $cmds-codeblock-button-color;
+    color: var(--cmds-g-button-secondary-text-color, $cmds-g-button-secondary-text-color);
     display: inline-block;
     font-family: $cmds-codeblock-button-font-family;
     font-size: rem($cmds-codeblock-button-font-size);
@@ -100,12 +148,13 @@
 }
 
 .cmds-codeblock__button:hover {
-    background-color: $cmds-codeblock-button-hover-background-color;
+    background-color: var(--cmds-g-button-secondary-hover-background-color, $cmds-g-button-secondary-hover-background-color);
 }
 
 .cmds-codeblock__button:focus {
-    background-color: $cmds-codeblock-button-background-color;
-    box-shadow: $cmds-codeblock-button-box-shadow-focus;
+    background-color: var(--cmds-g-button-secondary-background-color, $cmds-g-button-secondary-background-color);
+    box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
     outline: 0;
 }
 

@@ -47,18 +47,6 @@ const variables = [
         displayProperty: 'transition',
     },
     {
-        'id': '$cmds-codeblock-box-shadow-focus',
-        'value': 'inset 0 1px 0 0 $cmds-g-color-white, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
-    },
-    {
-        'id': '$cmds-codeblock-button-box-shadow-focus',
-        'value': 'inset 0 1px 0 0 $cmds-g-color-white, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
-    },
-    {
         'id': '$cmds-codeblock-background-color',
         'value': '$cmds-g-color-white',
         category: categories.color,
@@ -67,6 +55,12 @@ const variables = [
     {
         'id': '$cmds-codeblock-border-color',
         'value': '$cmds-g-color-grey-200',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        'id': '$cmds-codeblock-text-color',
+        'value': '$cmds-g-color-text-primary',
         category: categories.color,
         displayProperty: 'background',
     },
@@ -113,6 +107,12 @@ const variables = [
         displayProperty: 'background',
     },
     {
+        'id': '$cmds-codeblock-css-selector-color',
+        'value': '#800000',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
         'id': '$cmds-codeblock-css-property-color',
         'value': '#b85602',
         category: categories.color,
@@ -125,26 +125,32 @@ const variables = [
         displayProperty: 'background',
     },
     {
+        'id': '$cmds-codeblock-html-tag-color',
+        'value': '#b85602',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        'id': '$cmds-codeblock-js-keyword-color',
+        'value': '#0000ff',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
         'id': '$cmds-codeblock-js-class-color',
         'value': '#228076',
         category: categories.color,
         displayProperty: 'background',
     },
     {
-        'id': '$cmds-codeblock-button-background-color',
-        'value': '$cmds-g-color-white',
+        'id': '$cmds-codeblock-js-function-color',
+        'value': '#393a34',
         category: categories.color,
         displayProperty: 'background',
     },
     {
-        'id': '$cmds-codeblock-button-hover-background-color',
-        'value': '$cmds-g-color-grey-100',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        'id': '$cmds-codeblock-button-border-color',
-        'value': '$cmds-g-color-grey-300',
+        'id': '$cmds-codeblock-comment-color',
+        'value': '#008000',
         category: categories.color,
         displayProperty: 'background',
     },
@@ -153,18 +159,6 @@ const variables = [
         'value': '$cmds-g-border-radius-small',
         category: categories.border,
         displayProperty: 'border-radius',
-    },
-    {
-        'id': '$cmds-codeblock-button-shadow',
-        'value': 'inset 0 1px 0 0 $cmds-g-color-white',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
-    },
-    {
-        'id': '$cmds-codeblock-button-color',
-        'value': '$cmds-g-color-grey-900',
-        category: categories.color,
-        displayProperty: 'background',
     },
     {
         'id': '$cmds-codeblock-button-font-family',

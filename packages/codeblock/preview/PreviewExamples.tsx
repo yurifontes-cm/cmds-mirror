@@ -1,4 +1,5 @@
 import React from 'react';
+import classNames from 'classnames';
 import {Codeblock} from '../src';
 
 const controls = [
@@ -101,6 +102,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    }
 ];
 
 
@@ -187,6 +203,7 @@ const controlSetup = {
         isScrollable: false,
         isSingleLine: false,
         hasSuffixText: false,
+        theme: 'theme-none',
     },
 }
 
@@ -196,7 +213,12 @@ const getCodeDescription = {
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
-    return (<div style={{maxWidth: '700px', width: '100%'}}>
+    return (
+        <div style={{maxWidth: '700px', width: '100%'}}
+            className={classNames({
+                'c-codeblock-preview': true,
+                [`c-codeblock-preview--${exampleState.theme}-theme`]: exampleState.theme,
+            })}>
         <p>test intro text for accessibility</p>
         <Codeblock
             suffixText={exampleState.hasSuffixText ? `.ripcurl.com.au` : undefined}

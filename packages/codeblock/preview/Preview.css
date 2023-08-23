@@ -20,5 +20,40 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-codeblock-preview.c-codeblock-preview--dark-theme {
+    padding: 2rem;
+    background: #222;
+    color: white;
+
+    --color-semideeppink: #eb1f8e;
+    --color-bg-primary: #222;
+    --color-bg-primary-hover: rgba(60, 60, 60, 0.8);
+    --color-bg-primary-muted: #333;
+    --color-button-text-subtle: #eee;
+
+    --cmds-g-button-secondary-background-color: var(--color-bg-primary);
+    --cmds-g-button-secondary-border-color: var(--color-semideeppink);
+    --cmds-g-button-secondary-text-color: var(--color-button-text-subtle);
+    --cmds-g-button-secondary-hover-background-color: var(--color-bg-primary-muted);
+
+    --cmds-interface-codeblock-background-color: #333;
+    --cmds-interface-codeblock-border-color: #888;
+    --cmds-interface-codeblock-text-color: #eee;
+    --cmds-interface-codeblock-css-attribute-value-color: orange;
+    --cmds-interface-codeblock-css-selector-color: peachpuff;
+    --cmds-interface-codeblock-css-property-color: dodgerblue;
+    --cmds-interface-codeblock-css-attribute-name-color: hotpink;
+    --cmds-interface-codeblock-js-keyword-color: lightgreen;
+    --cmds-interface-codeblock-js-class-color: hotpink;
+    --cmds-interface-codeblock-js-function-color: lemonchiffon;
+    --cmds-interface-codeblock-html-tag-color: dodgerblue;
+    --cmds-interface-codeblock-comment-color: orange;
+    --cmds-interface-codeblock-no-syntax-color: white;
+
+    --cmds-interface-codeblock-select-color: rgba(100, 100, 100, 0.6);
+    --cmds-interface-codeblock-suffix-text-color: orange;
+
 }
