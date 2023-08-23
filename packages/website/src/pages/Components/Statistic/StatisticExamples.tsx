@@ -135,10 +135,9 @@ const StatisticExamples = () => {
         percentage: {
             id: 'percentage-value',
             title: 'Delivery rate',
-            value: Number(34.312.toFixed(1)) + `%`,
-            valueCode: `{getStatisticValue(num)}`,
-            valueVars: `const num = 34.312;
-    const getStatisticValue = (value) => Number(value.toFixed(1)) + \`%\`;`
+            value: `34.3%`,
+            valueCode: `"34.3%"`,
+            valueVars: '',
         },
         zero: {
             title: 'Subscriber rate',
@@ -233,7 +232,7 @@ import {Tooltip} from '@cmds/tooltip';`
     :
 ''}
 
-const Example = () => {${exampleState.variants === 'percentage' || exampleState.variants === 'whole-number' ? `
+const Example = () => {${exampleState.variants === 'whole-number' ? `
 
     ${variantProps[exampleState.variants].valueVars}
 ` : ''}
