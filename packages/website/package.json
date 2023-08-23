@@ -42,7 +42,7 @@
     "@cmds/choice": "^7.0.0",
     "@cmds/close-button": "^1.0.3",
     "@cmds/cm-header": "^17.1.5",
-    "@cmds/codeblock": "^4.0.1",
+    "@cmds/codeblock": "^4.0.2-0",
     "@cmds/colorpicker": "^6.2.0",
     "@cmds/css-global": "^18.0.0",
     "@cmds/css-internal": "^8.2.0",

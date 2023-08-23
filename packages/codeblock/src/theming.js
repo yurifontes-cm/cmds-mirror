@@ -41,8 +41,8 @@ const variables = [
     },
     {
         description: 'CSS property color', // What it is
-        id: 'cmds-codeblock-css-property-value-color', // used only for unique key
-        value: '--cmds-interface-codeblock-css-property-value-color', // the actual value to map to
+        id: 'cmds-codeblock-css-property-color', // used only for unique key
+        value: '--cmds-interface-codeblock-css-property-color', // the actual value to map to
         category: categories.local, // for categorization
         displayProperty: 'background',// for swatch
     },
@@ -62,22 +62,22 @@ const variables = [
     },
     {
         description: 'JS keyword color', // What it is
-        id: 'cmds-codeblock-js-keyword-value-color', // used only for unique key
-        value: '--cmds-interface-codeblock-js-keyword-value-color', // the actual value to map to
+        id: 'cmds-codeblock-js-keyword-color', // used only for unique key
+        value: '--cmds-interface-codeblock-js-keyword-color', // the actual value to map to
         category: categories.local, // for categorization
         displayProperty: 'background',// for swatch
     },
     {
         description: 'JS class color', // What it is
-        id: 'cmds-codeblock-js-class-value-color', // used only for unique key
-        value: '--cmds-interface-codeblock-js-class-value-color', // the actual value to map to
+        id: 'cmds-codeblock-js-class-color', // used only for unique key
+        value: '--cmds-interface-codeblock-js-class-color', // the actual value to map to
         category: categories.local, // for categorization
         displayProperty: 'background',// for swatch
     },
     {
         description: 'JS function color', // What it is
-        id: 'cmds-codeblock-js-function-value-color', // used only for unique key
-        value: '--cmds-interface-codeblock-js-function-value-color', // the actual value to map to
+        id: 'cmds-codeblock-js-function-color', // used only for unique key
+        value: '--cmds-interface-codeblock-js-function-color', // the actual value to map to
         category: categories.local, // for categorization
         displayProperty: 'background',// for swatch
     },
@@ -90,8 +90,8 @@ const variables = [
     },
     {
         description: 'Comment color', // What it is
-        id: 'cmds-codeblock-comment-value-color', // used only for unique key
-        value: '--cmds-interface-codeblock-comment-value-color', // the actual value to map to
+        id: 'cmds-codeblock-comment-color', // used only for unique key
+        value: '--cmds-interface-codeblock-comment-color', // the actual value to map to
         category: categories.local, // for categorization
         displayProperty: 'background',// for swatch
     },
@@ -108,6 +108,48 @@ const variables = [
         value: '--cmds-interface-codeblock-suffix-text-color', // the actual value to map to
         category: categories.local, // for categorization
         displayProperty: 'background',// for swatch
+    },
+        {
+        description: 'Secondary button background colour', // What it is
+        id: 'cmds-button-secondary-background-color', // used only for unique key
+        value: '--cmds-g-button-secondary-background-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Secondary button border colour', // What it is
+        id: 'cmds-button-secondary-border-color', // used only for unique key
+        value: '--cmds-g-button-secondary-border-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Secondary button text colour', // What it is
+        id: 'cmds-button-secondary-text-color', // used only for unique key
+        value: '--cmds-g-button-secondary-text-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Secondary button hover background colour', // What it is
+        id: 'cmds-button-secondary-hover-background-color', // used only for unique key
+        value: '--cmds-g-button-secondary-hover-background-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Button focus inner ring colour', // What it is
+        id: 'cmds-button-focus-inner-ring-color', // used only for unique key
+        value: '--cmds-g-form-focus-inner-ring-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Button focus outer ring colour', // What it is
+        id: 'cmds-button-focus-outer-ring-color', // used only for unique key
+        value: '--cmds-g-form-focus-outer-ring-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
     },
 ];
 
