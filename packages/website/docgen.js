@@ -238,6 +238,26 @@ const docsThemingByName = docs.filter(filterChildComponents).reduce((acc, curr) 
     };
 }, {});
 
+
+const docsThemingGlobal = docs.filter(filterChildComponents).reduce((acc, curr) => {
+
+    const {themingData} = curr;
+
+    const globalThemingData = themingData.filter((theme) => {
+        return theme.category === 'Global' && !acc.find(el => {
+            return el.value === theme.value;
+        });
+    }).map(({value, displayProperty}) => {
+        return {
+            value,
+            displayProperty,
+        }
+    });
+
+    return [...acc, ...globalThemingData];
+
+}, []);
+
 const docsQaHooksByName = docs.filter(filterChildComponents).reduce((acc, curr) => {
     const {qaHook, name: keyVal} = curr;
 
@@ -324,6 +344,12 @@ const docsCustomPropsByName = docsCustomPropsComponents.reduce((acc, curr) => {
 fs.writeFileSync(
     path.resolve('src/data', 'customPropsData.js'),
     `export const customPropsData = ${JSON.stringify(allCustomProperties)};`,
+    'utf8'
+);
+
+fs.writeFileSync(
+    path.resolve('src/data', 'globalThemeData.js'),
+    `export const globalThemeData = ${JSON.stringify(docsThemingGlobal)};`,
     'utf8'
 );
 
