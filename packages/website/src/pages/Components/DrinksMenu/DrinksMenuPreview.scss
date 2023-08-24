@@ -67,3 +67,15 @@ $c-suggestion-item-indicator-width: 8;
 .c-suggestion-item__title {
     text-align: left;
 }
+
+.c-drinks-menu-trigger-button {
+    padding: 8px 16px;
+    border: 1px solid #d2d7df;
+}
+
+.l-simple-drinks-menu-layout {
+    display: grid;
+    gap: 16px;
+    max-width: 300px;
+    margin: 0 auto;
+}
