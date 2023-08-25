@@ -15,9 +15,6 @@ const Spinner = ({size = 'small'}: SpinnerProps) => {
                 }
             )}
         >
-            <div className="cmds-g-visuallyhidden">
-                Loading, please wait
-            </div>
             <div
                 aria-hidden={true}
                 className="cmds-spinner__indicator"
