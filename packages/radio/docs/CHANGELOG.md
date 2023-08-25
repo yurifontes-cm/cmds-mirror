@@ -1,3 +1,6 @@
+#### 7.3.0 (25 Aug 2023)
+* Add: qa hooks on disabled and checked.
+
 #### 7.2.0 (17 Jul 2023)
 * Change: Replace local custom properties with global custom properties for form control styling.
 * Update: `css-internal` package.

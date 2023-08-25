@@ -75,6 +75,8 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(({
                 'cmds-radio': true,
                 [`cmds-radio--size-${size}`]: true,
                 [`qa-radio-${id}`]: !qaOverride,
+                [`qa-radio-is-checked`]: checked,
+                [`qa-radio-is-disabled`]: disabled,
                 [`qa-${qaOverride}`]: qaOverride,
                 [`cmds-radio--is-disabled`]: disabled,
             })}
