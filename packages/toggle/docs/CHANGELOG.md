@@ -1,3 +1,6 @@
+#### 9.2.0 (25 Aug 2023)
+* Add: qa hooks for disabled and checked.
+
 #### 9.1.0 (13 Jul 2023)
 * Change: Improve custom property usage for theming.
 * Update: `css-internal` package.

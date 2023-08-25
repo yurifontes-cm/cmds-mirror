@@ -78,6 +78,8 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
                     'is-disabled': disabled,
                     [`cmds-toggle--orientation-${orientation}`]: orientation,
                     [`qa-toggle-${id}`]: id && !qaOverride,
+                    [`qa-toggle-is-disabled`]: disabled,
+                    [`qa-toggle-is-checked`]: checked,
                     [`qa-${qaOverride}`]: qaOverride,
                 }
             )}
