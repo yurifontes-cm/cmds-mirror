@@ -135,6 +135,8 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(({
                             className={classNames({
                                 'cmds-select__control': true,
                                 [`qa-select-${id}`]: id && !qaOverride,
+                                [`qa-select-is-invalid`]: isInvalid,
+                                [`qa-select-is-disabled`]: disabled,
                                 [`qa-${qaOverride}`]: qaOverride,
                                 'is-invalid': isInvalid,
                             })}
