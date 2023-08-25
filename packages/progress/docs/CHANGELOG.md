@@ -1,3 +1,6 @@
+#### 7.3.0 (25 Aug 2023)
+* Add: qa hook based on state.
+
 #### 7.2.1 (18 Aug 2023)
 * Fix: Make `appearance`, `color`, and `stepMax` props optional.
 

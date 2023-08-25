@@ -130,6 +130,7 @@ const Progress = ({
                 className={classNames({
                     'cmds-progress__bar': true,
                     [`qa-progress-bar-${id}`]: !qaOverride,
+                    [`qa-progress-bar-step-${stepNow}`]: stepNow,
                     [`qa-${qaOverride}`]: qaOverride,
                 })}
                 role={isLoadingType ? 'progressbar' : 'presentation'}>
