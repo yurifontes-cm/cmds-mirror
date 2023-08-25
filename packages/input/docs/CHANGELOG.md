@@ -1,3 +1,6 @@
+#### 18.2.0 (25 Aug 2023)
+* Add: state based qa hooks to `Input`
+
 #### 18.1.0 (16 Aug 2023)
 * Add: Theming capability for `SearchInput`.
 * Add: Ability to customise icon colour with custom prop.

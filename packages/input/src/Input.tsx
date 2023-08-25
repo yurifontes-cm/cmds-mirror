@@ -180,6 +180,8 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                                 'cmds-input': true,
                                 [`qa-input-${id}`]: id && !qaOverride,
                                 [`qa-${qaOverride}`]: qaOverride,
+                                [`qa-input-is-invalid`]: isInvalid,
+                                [`qa-input-is-disabled`]: disabled,
                                 'is-invalid': isInvalid,
                             })}
                             aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
