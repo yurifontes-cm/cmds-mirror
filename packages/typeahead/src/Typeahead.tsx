@@ -175,6 +175,8 @@ const Typeahead = ({
                 'cmds-typeahead': true,
                 [`qa-typeahead-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
+                [`qa-typeahead-is-disabled`]: isDisabled,
+                [`qa-typeahead-is-invalid`]: isInvalid,
             })}>
             <label
                 className={classNames({

@@ -1,3 +1,6 @@
+#### 16.2.0 (25 Aug 2023)
+* Add: qa hooks for disabled and invalid.
+
 #### 16.1.4 (21 Aug 2023)
 * Fix: Set themable form text colour on Typeahead input when typing.
 
