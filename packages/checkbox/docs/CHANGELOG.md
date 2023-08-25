@@ -1,3 +1,6 @@
+#### 12.3.0 (25 Aug 2023)
+* Add: state based qa hook for checked and disabled.
+
 #### 12.2.1 (14 Aug 2023)
 * Fix: Restore `--cmds-interface-checkbox-label-font-size` custom property that was deleted.
 
