@@ -3,7 +3,7 @@
 exports[`EditInline should render 1`] = `
 <div>
   <div
-    class="cmds-edit-inline cmds-edit-inline--confirm"
+    class="cmds-edit-inline cmds-edit-inline--confirm qa-edit-inline-default"
   >
     <div
       class="cmds-edit-inline__content"
