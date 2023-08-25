@@ -141,6 +141,9 @@ const EditInline = ({
             'cmds-edit-inline': true,
             [`cmds-edit-inline--${type}`]: type,
             'is-invalid': isInvalid,
+            [`qa-edit-inline-${id}`]: true,
+            [`qa-edit-inline-is-invalid`]: isInvalid,
+            [`qa-edit-inline-is-editable`]: isEditable,
         })}>
             {!isEditable ? <div
                 className="cmds-edit-inline__content"

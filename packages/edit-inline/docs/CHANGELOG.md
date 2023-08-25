@@ -1,3 +1,6 @@
+#### 11.1.0 (25 Aug 2023)
+* Add: state based qa hooks.
+
 #### 11.0.0 (26 Sep 2022)
 * Remove: `version` property.
 
