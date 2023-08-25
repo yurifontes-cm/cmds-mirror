@@ -150,7 +150,12 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
             <div className="cmds-textarea__inner-focus">
                 <SolarTextarea
                     {...props}
-                    className={`cmds-textarea__inner qa-textarea-${id}`}
+                    className={classNames({
+                        'cmds-textarea__inner': true,
+                        [`qa-textarea-${id}`]: id,
+                        [`qa-textarea-is-invalid`]: isInvalid,
+                        [`qa-textarea-is-disabled`]: disabled,
+                    })}
                     aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
                     aria-invalid={isInvalid || undefined}
                     autoFocus={autoFocus}

@@ -1,3 +1,6 @@
+#### 16.2.0 (25 Aug 2023)
+* Add: qa hooks based on disabled and invalid.
+
 #### 16.1.2 (10 Jul 2023)
 * Fix: Point internal custom property fallback to correct global variable.
 
