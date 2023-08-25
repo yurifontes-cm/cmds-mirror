@@ -1,3 +1,6 @@
+#### 1.3.0 (25 Aug 2023)
+* Add: qa hooks for simple drinks menu, and simple drinks menu state hook for open.
+
 #### 1.2.0 (2 Aug 2023)
 * Add: `<SimpleDrinksMenu />` component for a simpler interface to cater to most use cases for `<DrinksMenu />`.
 * Remove: `<Tooltip />` that explains what a close button does.

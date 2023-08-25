@@ -59,6 +59,7 @@ const SimpleDrinksMenu = forwardRef<HTMLDivElement, SimpleDrinksMenuProps>(({isO
                     [`is-active`]: isOpen,
                     [`qa-simple-drinks-menu-panel-primary`]: true,
                     [`qa-simple-drinks-menu-${id}-panel-primary`]: id,
+                    [`qa-simple-drinks-menu-is-active`]: isOpen,
                 })}>
             <form
                 onSubmit={(event) => {
