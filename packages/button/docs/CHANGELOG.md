@@ -1,3 +1,6 @@
+#### 23.1.0 (25 Aug 2023)
+* Add: `qa hooks` for `loading` and `disabled` states.
+
 #### 23.0.0 (14 Aug 2023)
 * Change: Version bump for previous publish.
 

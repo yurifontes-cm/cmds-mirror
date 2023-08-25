@@ -139,6 +139,8 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
             'cmds-button--icon-only': isIconOnly,
             'cmds-button--has-focus-visible': hasFocusVisible,
             [`qa-button-${id}`]: id && !qaOverride,
+            [`qa-button-is-loading`]: isLoading,
+            [`qa-button-is-disabled`]: isLoading || disabled,
             [`qa-${qaOverride}`]: qaOverride,
         });
 
