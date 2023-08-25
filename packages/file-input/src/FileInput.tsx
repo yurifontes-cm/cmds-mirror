@@ -130,7 +130,11 @@ const FileInput = forwardRef<HTMLInputElement, FileInputProps & React.HTMLProps<
             <SolarFileInput
                 {...props}
                 accept={accept}
-                className="cmds-file-input__input"
+                className={classNames({
+                    'cmds-file-input__input': true,
+                    'qa-file-input-is-invalid': isInvalid,
+                    'qa-file-input-is-disabled': disabled,
+                })}
                 inputBoxClassName="cmds-file-input__box"
                 buttonClassName="cmds-file-input__button"
                 buttonName={buttonName}

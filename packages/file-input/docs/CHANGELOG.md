@@ -1,3 +1,6 @@
+#### 2.2.0 (25 Aug 2023)
+* Add: state based qa hooks.
+
 #### 2.1.0 (6 Jul 2023)
 * Change: Open component up to global theming with custom props.
 * Change: Update `css-internal` package.
