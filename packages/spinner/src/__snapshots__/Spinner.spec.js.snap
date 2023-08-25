@@ -6,11 +6,6 @@ exports[`Spinner render correctly 1`] = `
     class="cmds-spinner cmds-spinner--small"
   >
     <div
-      class="cmds-g-visuallyhidden"
-    >
-      Loading, please wait
-    </div>
-    <div
       aria-hidden="true"
       class="cmds-spinner__indicator"
     />
@@ -23,11 +18,6 @@ exports[`Spinner should accept center alignment 1`] = `
   <div
     class="cmds-spinner cmds-spinner--large"
   >
-    <div
-      class="cmds-g-visuallyhidden"
-    >
-      Loading, please wait
-    </div>
     <div
       aria-hidden="true"
       class="cmds-spinner__indicator"
@@ -42,11 +32,6 @@ exports[`Spinner should render size large 1`] = `
     class="cmds-spinner cmds-spinner--large"
   >
     <div
-      class="cmds-g-visuallyhidden"
-    >
-      Loading, please wait
-    </div>
-    <div
       aria-hidden="true"
       class="cmds-spinner__indicator"
     />
@@ -59,11 +44,6 @@ exports[`Spinner should render size small 1`] = `
   <div
     class="cmds-spinner cmds-spinner--small"
   >
-    <div
-      class="cmds-g-visuallyhidden"
-    >
-      Loading, please wait
-    </div>
     <div
       aria-hidden="true"
       class="cmds-spinner__indicator"
