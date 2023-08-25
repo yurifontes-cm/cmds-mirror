@@ -154,6 +154,7 @@ const Card = ({
     const classList = classNames({
         'cmds-card': true,
         [`qa-card-${id}`]: id && !qaOverride,
+        [`qa-card-is-loading`]: isLoading,
         [`qa-${qaOverride}`]: qaOverride,
         'is-custom-actions-always-visible': !actions && customActionSlot,
         'is-highlighted': isHighlighted,

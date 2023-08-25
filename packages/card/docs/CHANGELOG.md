@@ -1,3 +1,6 @@
+#### 12.1.0 (25 Aug 2023)
+* Add: State based QA hook for loading `qa-card-is-loading`.
+
 #### 12.0.1 (21 Aug 2023)
 * Fix: Change default value of `defaultMenuPosition` to `right` to coincide with OverflowMenu update.
 
