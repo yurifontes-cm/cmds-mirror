@@ -12,12 +12,12 @@ const qaHooks = [
     {
         id: 'choice-disabled',
         title: 'Choice disabled',
-        value: 'qa-choice-disabled',
+        value: 'qa-choice-is-disabled',
     },
     {
         id: 'choice-checked',
         title: 'Choice Checked',
-        value: 'qa-choice-checked',
+        value: 'qa-choice-is-checked',
     },
 ];
 

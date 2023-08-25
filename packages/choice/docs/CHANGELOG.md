@@ -1,3 +1,6 @@
+#### 7.1.1 (25 Aug 2023)
+* Fix: qa hooks were missing `is` and now have correctly have them.
+
 #### 7.1.0 (25 Aug 2023)
 * Add: state based qa hook for checked and disabled.
 

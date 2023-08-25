@@ -101,8 +101,8 @@ const Choice = (props: ChoiceProps) => {
 
     const choicePanelClasseNames = classNames({
         'cmds-choice__panel': true,
-        [`qa-choice-disabled`]: disabled,
-        [`qa-choice-checked`]: checked,
+        [`qa-choice-is-disabled`]: disabled,
+        [`qa-choice-is-checked`]: checked,
     });
 
     return (
