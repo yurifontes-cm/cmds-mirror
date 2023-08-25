@@ -7,12 +7,12 @@ const qaHooks = [
     {
         id: 'checkbox-checked',
         title: 'Checkbox checked',
-        value: 'qa-checkbox-checked',
+        value: 'qa-checkbox-is-checked',
     },
     {
         id: 'checkbox-disabled',
         title: 'Checkbox disabled',
-        value: 'qa-checkbox-disabled',
+        value: 'qa-checkbox-is-disabled',
     },
 ];
 
