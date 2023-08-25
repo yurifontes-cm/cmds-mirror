@@ -99,6 +99,12 @@ const Choice = (props: ChoiceProps) => {
 
     const appearanceType = appearanceTypes[appearance];
 
+    const choicePanelClasseNames = classNames({
+        'cmds-choice__panel': true,
+        [`qa-choice-disabled`]: disabled,
+        [`qa-choice-checked`]: checked,
+    });
+
     return (
         <div
             className={classNames({
@@ -107,7 +113,7 @@ const Choice = (props: ChoiceProps) => {
         })}>
         {badgeSlot ? <div className="cmds-choice__badge">{badgeSlot}</div> : undefined}
         <SolarChoicePanel
-            className="cmds-choice__panel"
+            className={choicePanelClasseNames}
             inputClassName="cmds-choice__input"
             labelClassName="cmds-choice__label"
             iconClassName="cmds-choice__icon"

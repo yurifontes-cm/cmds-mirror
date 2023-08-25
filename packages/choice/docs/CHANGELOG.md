@@ -1,3 +1,6 @@
+#### 7.1.0 (25 Aug 2023)
+* Add: state based qa hook for checked and disabled.
+
 #### 7.0.0 (17 Aug 2023)
 * Change: Replace local custom properties with global custom properties for form styling.
 * Update: `css-internal` package.
