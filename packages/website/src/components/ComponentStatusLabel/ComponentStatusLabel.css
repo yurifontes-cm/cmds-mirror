@@ -31,6 +31,10 @@
     background-color: #ea6242;
 }
 
+.c-component-status.c-component-status--under-review::before {
+    background-color: #d4b509;
+}
+
 .c-component-status.c-component-status--experimental::before {
     background-color: #d585e6;
 }
