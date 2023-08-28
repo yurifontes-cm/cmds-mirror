@@ -29,7 +29,7 @@
     "dist"
   ],
   "category": "data-visualization",
-  "cmds:status": "stable",
+  "cmds:status": "under-review",
   "cmds:component": "chart-legend",
   "cmds:menuname": "ChartLegend",
   "cmds:shortdesc": "The Chart legend is a legend/key that gives context to a chart.",

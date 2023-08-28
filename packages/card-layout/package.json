@@ -32,7 +32,7 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable",
+  "cmds:status": "deprecated",
   "category": "templates",
   "cmds:component": "card-layout",
   "cmds:menuname": "CardLayout",

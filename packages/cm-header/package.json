@@ -32,7 +32,7 @@
   "category": "navigation",
   "cmds:component": "cm-header",
   "cmds:menuname": "CmHeader",
-  "cmds:status": "stable",
+  "cmds:status": "under-review",
   "cmds:shortdesc": "Our main application navigation",
   "webpack:entry": "src/index.ts",
   "publishConfig": {

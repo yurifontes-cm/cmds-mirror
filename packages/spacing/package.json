@@ -28,7 +28,7 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable",
+  "cmds:status": "under-review",
   "cmds:component": "spacing",
   "cmds:menuname": "Spacing",
   "cmds:shortdesc": "Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.",

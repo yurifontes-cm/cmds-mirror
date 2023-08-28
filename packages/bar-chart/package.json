@@ -29,7 +29,7 @@
     "dist"
   ],
   "category": "data-visualization",
-  "cmds:status": "stable",
+  "cmds:status": "under-review",
   "cmds:component": "bar-chart",
   "cmds:menuname": "BarChart",
   "cmds:shortdesc": "A set of horizontal bars that visually represents data.",

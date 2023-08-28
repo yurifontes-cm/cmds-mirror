@@ -29,7 +29,7 @@
     "dist"
   ],
   "category": "icons-labels",
-  "cmds:status": "stable",
+  "cmds:status": "under-review",
   "cmds:component": "steps",
   "cmds:menuname": "Steps",
   "cmds:shortdesc": "A visual helper for guiding a user through a flow.",

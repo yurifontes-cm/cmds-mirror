@@ -29,7 +29,7 @@
     "dist"
   ],
   "category": "forms",
-  "cmds:status": "deprecated",
+  "cmds:status": "under-review",
   "cmds:component": "datepicker",
   "cmds:menuname": "Datepicker",
   "cmds:shortdesc": "A Datepicker is used to allow users to select a date in the calendar.",

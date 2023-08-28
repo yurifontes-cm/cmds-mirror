@@ -30,7 +30,7 @@
     "dist"
   ],
   "category": "data-visualization",
-  "cmds:status": "stable",
+  "cmds:status": "under-review",
   "cmds:component": "activity-gauge",
   "cmds:menuname": "ActivityGauge",
   "cmds:shortdesc": "A circular chart with inner rings that visually represents data.",

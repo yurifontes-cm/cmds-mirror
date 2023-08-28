@@ -29,7 +29,7 @@
     "reporting"
   ],
   "category": "data-visualization",
-  "cmds:status": "stable",
+  "cmds:status": "under-review",
   "cmds:component": "status-badge",
   "cmds:menuname": "StatusBadge",
   "cmds:shortdesc": "A label that displays positive or negative status with the option for a numeric value.",
