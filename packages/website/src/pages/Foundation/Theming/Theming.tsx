@@ -1,10 +1,9 @@
 import React, {useEffect} from 'react';
-import {Spacing as DocsSpacing} from '../../../components/Spacing';
 import {PageHeading} from '../../../components/PageHeading';
-import {CodeSample} from '../../../components/CodeSample';
 import {HeadingWithLink} from '../../../components/HeadingLink';
 import {Table, Tr, Th, Td} from '../../../components/Table';
 import {globalThemeData} from '../../../data/globalThemeData';
+import {CopyButton} from '../../../components/CopyButton';
 
 const Theming = () => {
 
@@ -16,7 +15,7 @@ const Theming = () => {
         <div>
             <PageHeading
                 title="Theming"
-                introduction="CMDS is designed to be customizable within a set of constraints. A theme is a set of custom properties defined in the CMDS CSS API."
+                introduction="CMDS is designed to be customisable within a set of constraints. A theme is a set of custom properties defined in the CMDS CSS API."
             />
             <div style={{marginTop: '48px'}}>
 
@@ -26,8 +25,8 @@ const Theming = () => {
                     component={<h2 className="cmds-docs-heading-size-large">When to use</h2>}
                     id="theme-scenarios"
                     />
-                    <p>Theming has been designed in CMDS to cater to application-wide changes. This is not for the introduction of individual inconsistent variance in the library.</p>
-                    <p>Scenarios that would make sense might be a company re-brand, or the introduction of light/dark mode themes. Applying theming individually to introduce variance, would be counter to this goal and make it harder to achieve.</p>
+                    <p>We've designed theming in CMDS to cater to application-wide changes. This is not for the introduction of individual inconsistent variance in the library.</p>
+                    <p>Scenarios that would make sense might be a company re-brand, or the introduction of light/dark mode themes. Applying theming individually to introduce variance would be counter to this goal and make it harder to achieve.</p>
 
                 <HeadingWithLink
                     component={<h2 className="cmds-docs-heading-size-large">CSS Custom property API</h2>}
@@ -43,19 +42,47 @@ const Theming = () => {
                         CMDS has a set of global theme properties which typically define common elements throughout the application such as base background colour, text colour, and link colour.
                     </p>
 
-                   {globalThemeData.concat().sort((a, b) => {
+                    <div className="c-props-table" style={{marginBottom: '2rem'}}>
+                            <Table>
+                                <thead>
+                                    <tr>
+                                        <Th scope="col" width="30%">
+                                            Globally set values
+                                        </Th>
+                                        <Th scope="col" width="65%">
+                                            Property name
+                                        </Th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {globalThemeData.concat().sort((a, b) => {
                     return a.value.localeCompare(b.value);
-                   }).map((themeProperty) => {
+                   }).map(({value, description}) => {
                     return (
-                        <div key={themeProperty.value}>{themeProperty.value}</div>
-                    )
-                   })}
-
-                    <p>
+                        <Tr key={value}>
+                            <Td verticalAlign="middle" textAlign="left">
+                                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+                                    <div>
+                                        <div
+                                            className="cmds-docs-variables-table-swatch"
+                                            style={{backgroundColor: `var(${value})`}}></div>
+                                    </div>
+                                    <div>
+                                        {description}
+                                    </div>
+                                </div>
+                            </Td>
+                            <Td verticalAlign="middle" textAlign="left">
+                                <CopyButton><code>{value}</code></CopyButton>
+                            </Td>
+                        </Tr>)
+                        })}
+                    </tbody>
+                </Table>
+                <p>
                     In order to maintain maximum control over individual component theming, each component has some theming that is specific.
-                    </p>
+                </p>
 
-                    <p>Local theme table</p>
                     <div className="cmds-docs-typography">
 
                         <h2>Detecting the user's theming preference</h2>
@@ -68,12 +95,12 @@ const Theming = () => {
                             <li>Check for the media query `prefers-color-scheme`</li>
                         </ul>
 
-                        <h2>Sample theme</h2>
-                        <p>Sample theme</p>
+                        {/* TODO: sample theme */}
                     </div>
                 </div>
             </div>
 
+        </div>
         </div>
     )
 }

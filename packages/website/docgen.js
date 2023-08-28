@@ -247,10 +247,11 @@ const docsThemingGlobal = docs.filter(filterChildComponents).reduce((acc, curr) 
         return theme.category === 'Global' && !acc.find(el => {
             return el.value === theme.value;
         });
-    }).map(({value, displayProperty}) => {
+    }).map((theme) => {
         return {
-            value,
-            displayProperty,
+            ...theme,
+            value: theme.value,
+            displayProperty: theme.displayProperty,
         }
     });
 
