@@ -24,6 +24,10 @@ const controls = [
                 name: 'Dark',
                 id: 'dark',
             },
+            {
+                name: 'Outline',
+                id: 'outline',
+            },
         ],
     },
     {
