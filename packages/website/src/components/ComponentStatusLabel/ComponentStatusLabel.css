@@ -1,7 +1,6 @@
 .c-component-status {
     display: inline-block;
     position: relative;
-    text-transform: capitalize;
 }
 
 .c-component-status::before {

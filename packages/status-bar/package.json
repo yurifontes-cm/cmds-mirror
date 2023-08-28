@@ -24,7 +24,7 @@
     "dist"
   ],
   "category": "feedback-indicators",
-  "cmds:status": "stable",
+  "cmds:status": "under-review",
   "cmds:component": "status-bar",
   "cmds:menuname": "StatusBar",
   "cmds:shortdesc": "A three-level visual indicator of strength",

@@ -6,6 +6,22 @@ interface ComponentStatusLabelProps {
     status: string;
 }
 
+const componentLabelMapper = (status: string) => {
+
+    switch (status) {
+        case 'under-review':
+            return 'Under review';
+        case 'stable':
+            return 'Stable';
+        case 'experimental':
+            return 'Experimental';
+        case 'deprecated':
+            return 'Deprecated';
+        default:
+            return status;
+    }
+}
+
 const ComponentStatusLabel = ({status}: ComponentStatusLabelProps) => {
 
     const classList = classNames({
@@ -16,7 +32,7 @@ const ComponentStatusLabel = ({status}: ComponentStatusLabelProps) => {
 
     return (
         <span className={classList}>
-            {status}
+            {componentLabelMapper(status)}
         </span>
     );
 };
