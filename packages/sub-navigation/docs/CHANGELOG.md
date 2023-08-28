@@ -1,3 +1,6 @@
+#### 1.5.0 (28 Aug 2023)
+* Add: design specs to website for sub-navigation.
+
 #### 1.4.0 (29 Dec 2022)
 * Add: Improved focus state on all links in `SubNavigation`
 

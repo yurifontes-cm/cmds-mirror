@@ -3,10 +3,20 @@
 
 :root {
 
+--cmds-sub-navigation-focus-outer-ring-color: $cmds-g-color-focus;
+--cmds-sub-navigation-focus-inner-ring-color: $cmds-g-form-focus-inner-ring-color;
+--cmds-sub-navigation-group-title-border-color-responsive: $cmds-g-color-grey-200;
+--cmds-sub-navigation-item-text-color: $cmds-g-color-text-primary;
+--cmds-sub-navigation-item-hover-color: $cmds-g-color-link;
+--cmds-sub-navigation-item-active-link-color: $cmds-g-color-link;
+--cmds-sub-navigation-item-active-font-weight: $cmds-g-font-weight--medium;
+--cmds-sub-navigation-item-disabled-link-color: $cmds-g-color-text-secondary-medium;
+--cmds-sub-navigation-item-border-color-responsive: $cmds-g-color-grey-200;
+--cmds-sub-navigation-group-title-spacing: $cmds-g-space-small;
+--cmds-sub-navigation-group-spacing-between: $cmds-g-space-small;
+--cmds-sub-navigation-menu-spacing-bottom: $cmds-g-space-regular;
 --cmds-sub-navigation-general-breakpoint-small: 520;
 --cmds-sub-navigation-general-breakpoint-medium: 601;
 --cmds-sub-navigation-general-breakpoint-large: 768;
---cmds-sub-navigation-focus-outer-ring-color: $cmds-g-color-focus;
---cmds-subnavigation-focus-inner-ring-color: $cmds-g-form-focus-inner-ring-color;
 
 }

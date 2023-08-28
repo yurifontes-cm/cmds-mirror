@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 .cmds-sub-navigation-group ~ .cmds-sub-navigation-group {
-    padding-top: rem($cmds-g-space-small);
+    padding-top: rem($cmds-sub-navigation-group-spacing-between);
 }
 
 .cmds-sub-navigation-group .cmds-sub-navigation-group__name {
@@ -10,7 +10,7 @@
 }
 
 .cmds-sub-navigation-group.cmds-sub-navigation-group--base .cmds-sub-navigation-group__title {
-    margin-bottom: rem($cmds-g-space-small);
+    margin-bottom: rem($cmds-sub-navigation-group-title-spacing);
 }
 
 .cmds-sub-navigation-group.cmds-sub-navigation-group--accordion .cmds-sub-navigation-group__title {
@@ -35,7 +35,7 @@
 }
 
 .cmds-sub-navigation--responsive .cmds-sub-navigation-group__title {
-    border-bottom: 1px solid $cmds-g-color-grey-200;
+    border-bottom: 1px solid $cmds-sub-navigation-group-title-border-color-responsive;
     padding: rem($cmds-g-space-tiny) 0;
     width: 100%;
 }
