@@ -55,6 +55,8 @@ const ComponentStatus = () => {
                                         statusDescription =
                                             'Still undergoing testing and reviewing. Use with caution, as there may be bugs in functionality or appearance. Expect frequent package updates.';
                                         break;
+                                    case 'under-review':
+                                        'We are reviewing whether or not this should be moved out of CMDS.'
                                     case 'deprecated':
                                         statusDescription =
                                             'No longer supported. Avoid using deprecated components and find an alternative.';
