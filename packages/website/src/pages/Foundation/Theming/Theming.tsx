@@ -4,12 +4,30 @@ import {HeadingWithLink} from '../../../components/HeadingLink';
 import {Table, Tr, Th, Td} from '../../../components/Table';
 import {globalThemeData} from '../../../data/globalThemeData';
 import {CopyButton} from '../../../components/CopyButton';
-
+import {
+    globalTokens,
+} from '@cmds/css-internal';
 const Theming = () => {
 
     useEffect(() => {
         document.title = 'CMDS Website | Theming';
     }, []);
+
+    const globalThemeColors = globalTokens.filter((token) => {
+        return token.category === 'Color' && token.hidden === false;
+    }).map(({displayProperty, actualvalue, id, value, description}) => {
+
+        const customProperty = `--${id.slice(1)}`;
+
+        return {
+            customProperty,
+            displayProperty,
+            actualvalue,
+            id,
+            value,
+            description,
+        }
+    });
 
     return (
         <div>
@@ -55,17 +73,17 @@ const Theming = () => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                {globalThemeData.concat().sort((a, b) => {
-                    return a.value.localeCompare(b.value);
-                   }).map(({value, description}) => {
+                                {globalThemeColors.concat().sort((a, b) => {
+                    return b.id.localeCompare(a.id);
+                   }).map(({value, id, customProperty, description}) => {
                     return (
-                        <Tr key={value}>
+                        <Tr key={id}>
                             <Td verticalAlign="middle" textAlign="left">
                                 <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
                                     <div>
                                         <div
                                             className="cmds-docs-variables-table-swatch"
-                                            style={{backgroundColor: `var(${value})`}}></div>
+                                            style={{backgroundColor: `var(${customProperty})`}}></div>
                                     </div>
                                     <div>
                                         {description}
@@ -73,7 +91,7 @@ const Theming = () => {
                                 </div>
                             </Td>
                             <Td verticalAlign="middle" textAlign="left">
-                                <CopyButton><code>{value}</code></CopyButton>
+                                <CopyButton><code>{customProperty}</code></CopyButton>
                             </Td>
                         </Tr>)
                         })}
