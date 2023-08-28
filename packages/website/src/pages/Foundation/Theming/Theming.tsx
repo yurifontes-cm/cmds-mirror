@@ -98,8 +98,8 @@ const Theming = () => {
                     </tbody>
                 </Table>
                 <p>
-                    In order to maintain maximum control over individual component theming, each component has some theming that is specific.
-                </p>
+                    In order to maintain maximum control over individual component theming, each component has some theming that is specific. See the 'theming' tab on each component for details.
+                 </p>
 
                     <div className="cmds-docs-typography">
 
