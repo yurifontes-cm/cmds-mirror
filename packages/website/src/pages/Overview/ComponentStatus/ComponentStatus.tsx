@@ -9,6 +9,21 @@ import {GithubIcon} from '../../../components/Icon';
 const sortComponents = (componentList: any) =>
     componentList.concat().sort((a: any, b: any) => (a.name < b.name ? -1 : 1));
 
+const getStatusDescription = (status: string) => {
+
+    switch (status) {
+        case 'stable':
+           return 'Well supported and safe to use. High chance of already existing in parts of the product.';
+        case 'experimental':
+            return 'Still undergoing testing and reviewing. Use with caution, as there may be bugs in functionality or appearance. Expect frequent package updates.';
+        case 'under-review':
+            return 'We are reviewing whether or not this should be moved out of CMDS.'
+        case 'deprecated':
+            return 'No longer supported. Avoid using deprecated components and find an alternative.';
+        default: return '';
+    }
+}
+
 const ComponentStatus = () => {
     const components = [...docs];
 
@@ -43,29 +58,6 @@ const ComponentStatus = () => {
                             return component.displayName !== 'NoOpComponent';
                         })
                         .map((component: any) => {
-                            const getStatusDescription = (status: string) => {
-                                let statusDescription = '';
-
-                                switch (status) {
-                                    case 'stable':
-                                        statusDescription =
-                                            'Well supported and safe to use. High chance of already existing in parts of the product.';
-                                        break;
-                                    case 'experimental':
-                                        statusDescription =
-                                            'Still undergoing testing and reviewing. Use with caution, as there may be bugs in functionality or appearance. Expect frequent package updates.';
-                                        break;
-                                    case 'under-review':
-                                        'We are reviewing whether or not this should be moved out of CMDS.'
-                                    case 'deprecated':
-                                        statusDescription =
-                                            'No longer supported. Avoid using deprecated components and find an alternative.';
-                                        break;
-                                }
-
-                                return statusDescription;
-                            };
-
                             return (
                                 <Tr key={component.folderName}>
                                     <Td>
