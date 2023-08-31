@@ -1,3 +1,6 @@
+#### 1.3.1 (31 Aug 2023)
+* Change: update CMDS dependencies.
+
 #### 1.3.0 (25 Aug 2023)
 * Add: qa hooks for simple drinks menu, and simple drinks menu state hook for open.
 
