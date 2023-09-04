@@ -7,6 +7,7 @@
     --cmds-interface-lozenge-border: none;
     --cmds-interface-lozenge-line-height: $cmds-lozenge-line-height;
     --cmds-interface-lozenge-padding: rem($cmds-lozenge-vertical-spacing) rem($cmds-lozenge-horizontal-spacing);
+    --cmds-interface-lozenge-font-size: rem($cmds-lozenge-font-size);
 }
 
 .cmds-lozenge {
@@ -15,7 +16,7 @@
     box-shadow: var(--cmds-interface-lozenge-border);
     color: var(--cmds-interface-lozenge-text-color);
     display: inline-block;
-    font-size: rem($cmds-lozenge-font-size);
+    font-size: var(--cmds-interface-lozenge-font-size);
     font-weight: $cmds-lozenge-font-weight;
     line-height: var(--cmds-interface-lozenge-line-height);
     padding: var(--cmds-interface-lozenge-padding);

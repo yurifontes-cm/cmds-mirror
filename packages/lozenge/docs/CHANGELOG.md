@@ -1,6 +1,7 @@
 #### 4.2.0 (31 Jul 2023)
 * Add: new custom prop to control `padding` : `--cmds-interface-lozenge-padding`.
 * Add new custom prop to control `line-height` : `--cmds-interface-lozenge-line-height`.
+* Add new custom prop to control `font-size`: `--cmds-interface-lozenge-font-size`.
 
 #### 4.1.0 (31 Jul 2023)
 * Add: new `appearance` `outline` to `Lozenge`.
