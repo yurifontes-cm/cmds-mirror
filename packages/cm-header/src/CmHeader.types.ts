@@ -40,6 +40,7 @@ export type Permissions = {
     admin: boolean;
     clientsettingsrefresh: boolean;
     smssettingspage: boolean;
+    managefeatures: boolean;
     [key: string]: string | boolean | ChromeOptions;
     useInsightsMonolith: boolean;
 };
