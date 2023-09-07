@@ -1,3 +1,6 @@
+#### 18.3.0 (7 Sep 2023)
+* Add: custom property `--cmds-interface-input-icon-position-horizontal-offset` for the iconOffset for `iconSlotLeft` and `iconSlotRight`.
+
 #### 18.2.0 (25 Aug 2023)
 * Add: state based qa hooks to `Input`
 

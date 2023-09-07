@@ -3,6 +3,7 @@
 
 :root {
     --cmds-interface-input-icon-color: $cmds-input-icon-color;
+    --cmds-interface-input-icon-position-horizontal-offset: rem($cmds-input-icon-position-offset);
 }
 
 .cmds-input {
@@ -76,7 +77,7 @@
 
 .cmds-input__icon {
     color: var(--cmds-interface-input-icon-color);
-    left: rem($cmds-input-icon-position-offset);
+    left: var(--cmds-interface-input-icon-position-horizontal-offset);
     line-height: 1;
     position: absolute;
     top: 50%;
@@ -86,7 +87,7 @@
 
 .cmds-input__icon.cmds-input-icon--position-right {
     left: auto;
-    right: rem($cmds-input-icon-position-offset);
+    right: var(--cmds-interface-input-icon-position-horizontal-offset);
 }
 
 .cmds-input__icon svg {
