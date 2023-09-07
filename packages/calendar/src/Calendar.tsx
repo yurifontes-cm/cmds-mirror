@@ -44,6 +44,10 @@ type SingleCalendar = {
     disabledDatesBy?: (date: DateType) => boolean;
     /** Shows the previous months days on the calendar */
     isSiblingMonthsVisible?: boolean;
+    /** Shows the navigation arrow for the previous month */
+    isMonthNavigationPreviousVisible?: boolean;
+    /** Shows the navigation arrow for the next month */
+    isMonthNavigationNextVisible?: boolean;
     /** Number of months to display. */
     numberOfMonths?: 'one' | 'two';
     /** Callback for any key press on the Calendar buttons */
@@ -81,6 +85,10 @@ type RangedCalendar = {
     disabledDatesBy?: (date: DateType) => boolean;
     /** Shows the previous months days on the calendar */
     isSiblingMonthsVisible?: boolean;
+    /** Shows the navigation arrow for the previous month */
+    isMonthNavigationPreviousVisible?: boolean;
+    /** Shows the navigation arrow for the next month */
+    isMonthNavigationNextVisible?: boolean;
     /** Number of months to display. */
     numberOfMonths?: 'one' | 'two';
     /** Callback for any key press on the Calendar buttons */
@@ -115,6 +123,8 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
     endDate = {month: undefined, year: undefined, day: undefined},
     id,
     isSiblingMonthsVisible = false,
+    isMonthNavigationPreviousVisible = true,
+    isMonthNavigationNextVisible = true,
     numberOfMonths = 'one',
     onSelectDate = () => {},
     onKeyboardUpdate = () => {},
@@ -268,14 +278,14 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
             </span>
             <div className="cmds-calendar__inner">
                 <div className="cmds-calendar__nav">
-                    <button
+                    {isMonthNavigationPreviousVisible ? <button
                         className="cmds-calendar__nav-button qa-cmds-calendar-nav-previous cmds-calendar__nav-button-previous" onClick={onPreviousClick} type="button">
                         <ArrowRightIcon size="16" />
-                    </button>
-                    <button
+                    </button> : null}
+                    {isMonthNavigationNextVisible ? <button
                         className="cmds-calendar__nav-button qa-cmds-calendar-nav-forward cmds-calendar__nav-button-next" onClick={onNextClick} type="button">
                         <ArrowRightIcon size="16" />
-                    </button>
+                    </button> : null}
                 </div>
                 <div className="cmds-calendar__content">
                     <div

@@ -61,6 +61,14 @@ const controls = [
                 name: 'Within popup',
                 id: 'isWithinPopup',
             },
+            {
+                name: 'Show previous month arrow',
+                id: 'showPreviousArrow',
+            },
+            {
+                name: 'Show next month arrow',
+                id: 'showNextArrow',
+            },
         ],
     },
 ];
@@ -73,6 +81,8 @@ const controlSetup = {
         disabledCustom: false,
         isSiblingMonthsVisible: false,
         isWithinPopup: false,
+        showNextArrow: true,
+        showPreviousArrow: true,
     },
 }
 
@@ -133,6 +143,8 @@ const InteractiveExample = ({controlState}) => {
         type: controlState.type,
         id: 'calendar-example',
         isSiblingMonthsVisible: controlState.isSiblingMonthsVisible,
+        isMonthNavigationPreviousVisible: controlState.showPreviousArrow,
+        isMonthNavigationNextVisible: controlState.showNextArrow,
     };
 
 
@@ -278,6 +290,14 @@ const calendarPickerControls = [
                 name: 'isClearable',
                 id: 'isClearable',
             },
+            {
+                name: 'Show previous month arrow',
+                id: 'showPreviousArrow',
+            },
+            {
+                name: 'Show next month arrow',
+                id: 'showNextArrow',
+            },
         ],
     },
 ];
@@ -295,6 +315,8 @@ const calendarPickerControlSetup = {
         viewport: false,
         hasCompetingCalendar: false,
         isClearable: false,
+        showNextArrow: true,
+        showPreviousArrow: true,
     },
 }
 
@@ -343,6 +365,8 @@ const CalendarPickerExample = ({controlState}) => {
                 }}
             /></div> : null}
             <CalendarPicker
+                isMonthNavigationPreviousVisible={controlState.showPreviousArrow}
+                isMonthNavigationNextVisible={controlState.showNextArrow}
                 isClearable={controlState.isClearable}
                 hideLabel={!controlState.hasLabel}
                 disabledDatesBy={controlState.disabledCustom ? (dateObj) => {
@@ -376,6 +400,8 @@ const CalendarPickerExample = ({controlState}) => {
                 }
             } />
              <CalendarPicker
+                 isMonthNavigationPreviousVisible={controlState.showPreviousArrow}
+                 isMonthNavigationNextVisible={controlState.showNextArrow}
                  hideLabel={!controlState.hasLabel}
                  disabledDatesBy={controlState.disabledCustom ? (dateObj) => {
                     const {day, month, year} = dateObj;

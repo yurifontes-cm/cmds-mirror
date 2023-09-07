@@ -1,3 +1,6 @@
+#### 4.3.0 (7 Sep 2023)
+* Add: ability to hide next and previous month arrows.
+
 #### 4.2.0 (22 Jun 2023)
 * Add: ability to pass in a custom format instead of just iso strings.
 

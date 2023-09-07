@@ -49,6 +49,10 @@ interface CalendarPickerProps {
     isCalendarExternallyActive?: boolean;
     /** Enables a clickable clear button to clear the input  */
     isClearable?: boolean;
+    /** Shows the navigation arrow for the previous month */
+    isMonthNavigationPreviousVisible?: boolean;
+    /** Shows the navigation arrow for the next month */
+    isMonthNavigationNextVisible?: boolean;
     /** A unique identifier for the component. Adds a qa hook. */
     id: string;
     /** Allows for setting different formats */
@@ -87,6 +91,8 @@ const CalendarPicker = ({
     onChange,
     isInvalid = false,
     isClearable = false,
+    isMonthNavigationPreviousVisible = true,
+    isMonthNavigationNextVisible = true,
     errorMessage = '',
     format = 'iso',
     customFormat,
@@ -389,6 +395,8 @@ const CalendarPicker = ({
                             numberOfMonths={numberOfMonths}
                             date={calendarDate}
                             isSiblingMonthsVisible={true}
+                            isMonthNavigationNextVisible={isMonthNavigationNextVisible}
+                            isMonthNavigationPreviousVisible={isMonthNavigationPreviousVisible}
                             disabledDatesBy={disabledDatesBy}
                             disabledDatesBefore={disabledDatesBefore}
                             disabledDatesAfter={disabledDatesAfter}
