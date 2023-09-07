@@ -74,6 +74,14 @@ const controls = [
                 name: 'Disable 5th - 10th every month',
                 id: 'disabledCustom',
             },
+            {
+                name: 'Show previous month arrow',
+                id: 'showPreviousArrow',
+            },
+            {
+                name: 'Show next month arrow',
+                id: 'showNextArrow',
+            },
         ],
     },
     {
@@ -102,6 +110,14 @@ const controls = [
                 name: 'Clearable',
                 id: 'isClearable',
             },
+            {
+                name: 'Show previous month arrow',
+                id: 'showPreviousArrow',
+            },
+            {
+                name: 'Show next month arrow',
+                id: 'showNextArrow',
+            },
         ],
     },
 ];
@@ -125,6 +141,8 @@ const CalendarExamples = () => {
         viewCategory: 'base-calendar',
         hasErrors: false,
         isClearable: false,
+        showPreviousArrow: true,
+        showNextArrow: true,
     });
 
     useEffect(() => {
@@ -226,6 +244,8 @@ const CalendarExamples = () => {
         date: singleCalendarDate,
         isInvalid: !isValid,
         errorMessage,
+        isMonthNavigationPreviousVisible: exampleState.showPreviousArrow,
+        isMonthNavigationNextVisible: exampleState.showNextArrow,
         isClearable: exampleState.isClearable,
         disabledDatesAfter: exampleState.disabledAfter ? disabledDate : undefined,
         disabledDatesBefore: exampleState.disabledBefore ? disabledDate : undefined,
@@ -273,6 +293,8 @@ const CalendarExamples = () => {
             : () => false,
         startDate,
         endDate,
+        isMonthNavigationPreviousVisible: exampleState.showPreviousArrow,
+        isMonthNavigationNextVisible: exampleState.showNextArrow,
         disabledDatesAfter: exampleState.disabledAfter ? disabledDate : undefined,
         disabledDatesBefore: exampleState.disabledBefore ? disabledDate : undefined,
         onSelectDate: setSingleDate,
@@ -283,7 +305,9 @@ const CalendarExamples = () => {
 
     const calendarCodeOutput = `
         <CalendarPicker
-            id="example"
+            id="example"${!exampleState.showPreviousArrow ? `
+            isMonthNavigationPreviousVisible={false}` : ``}${!exampleState.showNextArrow ? `
+            isMonthNavigationNextVisible={false}` : ``}
             numberOfMonths="${exampleState.numberOfMonths}"${
         exampleState.type === 'single-date'
             ? `
@@ -503,7 +527,9 @@ const Example = () => {
     return (
         <CalendarPicker
             date={singleCalendarDate}${exampleState.isClearable ? `
-            isClearable={true}` : ``}
+            isClearable={true}` : ``}${!exampleState.showPreviousArrow ? `
+            isMonthNavigationPreviousVisible={false}` : ``}${!exampleState.showNextArrow ? `
+            isMonthNavigationNextVisible={false}` : ``}
             onChange={(newDate) => {
                 setSingleCalendarDate(newDate);
             }}
