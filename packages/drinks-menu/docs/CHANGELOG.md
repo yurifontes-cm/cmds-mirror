@@ -1,3 +1,6 @@
+#### 1.4.0 (7 Sep 2023)
+* Add: open up `--cmds-interface-simple-drinks-menu-panel-scrollable-height` custom property to allow flexibility over the height of the scrollable region.
+
 #### 1.3.1 (31 Aug 2023)
 * Change: update CMDS dependencies.
 
