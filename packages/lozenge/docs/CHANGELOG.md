@@ -5,7 +5,7 @@
 
 #### 4.1.0 (31 Jul 2023)
 * Add: new `appearance` `outline` to `Lozenge`.
-* Add: new custom prop to control `background-color` : `-cmds-interface-lozenge-background-color`
+* Add: new custom prop to control `background-color` : `--cmds-interface-lozenge-background-color`
 * Add: new custom prop to control `color` : `--cmds-interface-lozenge-text-color`
 * Add: new custom prop to control `box-shadow`: `--cmds-interface-lozenge-border`
 
