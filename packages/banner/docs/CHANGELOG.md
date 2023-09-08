@@ -1,3 +1,6 @@
+#### 14.1.3 (8 Sep 2023)
+* Fix: update references for better tree-shaking.
+
 #### 14.1.2 (22 Jun 2023)
 * Fix: The close button on the banner only appears if you set `onClose`.
 

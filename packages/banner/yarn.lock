@@ -30,10 +30,18 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
-"@cmds/icon@^12.0.0":
-  version "12.5.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.5.0.tgz#f007eb9923536c8f97f86ecb81d9a009bcefc5b5"
-  integrity sha512-9JIyssVl3Tt/5yunZmc6OJB2c/VqyJZ2pJeq0txaaiy/DKXIWxOC7vB0fh1p4au/L2FcfsJPPMiXuUAjpXXjrg==
+"@cmds/css-internal@^8.2.0":
+  version "8.2.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-8.2.0.tgz#736d1bcdc24ccf0d26a3bcc069e7d7a377263f3f"
+  integrity sha512-5BkTfRxx4vgsWLkDTxoutrXnvdBRtk9pLnaU3VgnpjZodJpYfTjKl68qMStWXHxQbugbNEZ6vPUhtDWTrts0Lg==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    esm "^3.2.25"
+
+"@cmds/icon@^12.8.0":
+  version "12.8.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.8.0.tgz#516858bf69c4aaf61c9bac9f0ac3754bef061efb"
+  integrity sha512-cDutu06Q6yM3TCMgXCQPYp/Ds9tNJCg1+IHzsTypijcK3ZXkdP0yN0EYYKkMAPc5ASL5Na/pwmidkTCfNtbJpw==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
