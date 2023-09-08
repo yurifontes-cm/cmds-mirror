@@ -17,6 +17,7 @@ import {Tag, TagGroup} from '@cmds/tag';
 import {Radio} from '@cmds/radio';
 import {Checkbox} from '@cmds/checkbox';
 import {FileInput} from '@cmds/file-input';
+import {BrowserSupport} from '@cmds/browser-support';
 
 // structure
 import {ActionBar, ActionBarButton} from '@cmds/action-bar';
@@ -46,7 +47,7 @@ import {Snackbar} from '@cmds/snackbar';
 // overlays
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Tooltip} from '@cmds/tooltip';
-import {DrinksMenu} from '@cmds/drinks-menu';
+import {DrinksMenu, SimpleDrinksMenu} from '@cmds/drinks-menu';
 
 // navigation
 import {CmHeader} from '@cmds/cm-header';
@@ -104,7 +105,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
         </ComponentThumbnail>
     ),
     Dialog: (href) => (
-        <ComponentThumbnail href={href} scale="0.5">
+        <ComponentThumbnail href={href} disabled={false} scale="0.5">
             <div style={{pointerEvents: 'none', marginLeft: '-6rem', marginRight: '-6rem'}}>
                 <div
                     className="cmds-dialog__inner-wrapper"
@@ -269,9 +270,9 @@ export const componentThumbnails: ComponentThumbnailMap = {
         </ComponentThumbnail>
     ),
     Button: (href) => (
-        <ComponentThumbnail href={href} scale="0.8">
-            <div className="cmds-g-layout-grouping" style={{justifyContent: 'center'}}>
-                <Button id="wat" appearance="flat-primary">
+        <ComponentThumbnail disabled={false} href={href} scale="0.8">
+            <div className="cmds-g-layout-grouping" tabIndex={0} style={{justifyContent: 'center'}}>
+                <Button disabled={false} id="wat" appearance="flat-primary">
                     Button
                 </Button>
 
@@ -303,7 +304,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
         </ComponentThumbnail>
     ),
     Radio: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
+        <ComponentThumbnail href={href} disabled={false} scale="0.9">
             <div style={{marginLeft: '5rem'}}>
                 <Radio checked={true} onChange={() => {}} id="songs-pre-selected_1" label="Radio one" name="choices" />
                 <Radio
@@ -525,8 +526,8 @@ export const componentThumbnails: ComponentThumbnailMap = {
         </ComponentThumbnail>
     ),
     OverflowMenu: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
-            <div style={{marginLeft: '3rem', marginTop: '-7rem'}}>
+        <ComponentThumbnail disabled={false} href={href} scale="0.9">
+            <div style={{marginLeft: '3rem', marginTop: '-6rem'}}>
                 <OverflowMenu id="campaigns" position="bottom-right" isActive={true}>
                     <OverflowMenuItem id="over-1" onClick={() => {}}>
                         Duplicate
@@ -543,9 +544,10 @@ export const componentThumbnails: ComponentThumbnailMap = {
     ),
     Tooltip: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
-            <div style={{marginLeft: '9.5rem', marginTop: '-10rem'}}>
+            <div style={{marginLeft: '9.5rem', marginTop: '-3rem'}}>
                 <Tooltip
                     isActive={true}
+                    type="infotip"
                     id="browse-tooltip-example"
                     isCssControlled={false}
                     isInline={true}
@@ -553,8 +555,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     tooltipSlot={
                         <div>
                             <span>
-                                We’ll analyse your subject based on length and words used. We’ll then suggest if you
-                                should review it or if it’s good to go.
+                                We’ll analyse your subject based on length and words used.
                             </span>
                         </div>
                     }
@@ -563,47 +564,22 @@ export const componentThumbnails: ComponentThumbnailMap = {
             </div>
         </ComponentThumbnail>
     ),
-    BrowserSupport: (href) => <ComponentThumbnail href={href} scale="0.6"></ComponentThumbnail>,
+    BrowserSupport: (href) => (<ComponentThumbnail href={href} scale="0.6">
+        <div style={{width: '1000px', marginLeft: '-200px'}}>
+            <BrowserSupport featureTests={[false]} />
+        </div>
+    </ComponentThumbnail>),
     DrinksMenu: (href) => (
         <ComponentThumbnail href={href} scale="0.6">
-            <div style={{marginRight: '-8.65rem', marginTop: '-10.75rem', position: 'relative'}}>
-                <div
-                    className="cmds-drinks-menu-panel is-active js-drinks-menu-panel-primary cmds-drinks-menu-panel--horizontal-spacing-medium cmds-drinks-menu-panel--primary"
-                    style={{
-                        position: 'absolute',
-                        transform: 'none',
-                        zIndex: '2',
-                    }}>
-                    <div className="cmds-drinks-menu-panel__header">
-                        <h2 className="cmds-typography-subtitle">Assistant</h2>
-                        <div className="cmds-drinks-menu-panel__controls">
-                            <button
-                                onClick={() => {
-                                    console.log('clicked DrinksMenu button');
-                                }}
-                                type="button"
-                                className="cmds-drinks-menu-panel__control-button">
-                                <CloseIcon size="base" />
-                            </button>
-                        </div>
-                    </div>
-                    <div className="cmds-drinks-menu-panel__contents">
-                        <div className="cmds-drinks-menu-panel__contents-inner">
-                            <Spacing bottom="small">
-                                <h3 className="cmds-typography-subtitle">1 issue</h3>
-                            </Spacing>
-                            <div className="c-suggestion-item c-suggestion-item--issue">
-                                <div className="c-suggestion-item__inner">
-                                    <div className="c-suggestion-item__indicator"></div>
-                                    <div className="c-suggestion-item__content">
-                                        <div className="c-suggestion-item__label cmds-typography-mini">Design</div>
-                                        <h3 className="c-suggestion-item__title">The countdown timer has expired</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div className="c-browse__drinks-menu" style={{marginRight: '-5.65rem', marginTop: '-10.75rem', position: 'relative'}}>
+            <SimpleDrinksMenu
+                size="medium"
+                onClose={() => {}}
+                id="ai-writer"
+                heading="AI Writer"
+                isOpen={true}>
+                    Hi, this is an example
+                </SimpleDrinksMenu>
             </div>
         </ComponentThumbnail>
     ),
@@ -728,11 +704,34 @@ export const componentThumbnails: ComponentThumbnailMap = {
         <ComponentThumbnail href={href} scale="0.9">
             <div style={{display: 'flex', justifyContent: 'center'}}>
                 <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
-                    <StatusBadge id="positive-growth" result="growth" status="positive" />
 
-                    <StatusBadge id="positive-reduction" result="reduction" status="positive" />
 
-                    <StatusBadge badgeValue={8.6} id="negative-reduction-value" result="reduction" status="negative" />
+                    <StatusBadge
+                        id="status-badge-positive-example"
+                        data={{
+                            value: 50,
+                            status: 'positive',
+                            result: 'growth',
+                        }}
+                    />
+
+                    <StatusBadge
+                        id="status-badge-neutral-example"
+                        data={{
+                                    value: 50,
+                                    status: 'neutral',
+                                    result: 'growth',
+                                }}
+                            />
+
+                    <StatusBadge
+                        id="status-badge-negative-example"
+                        data={{
+                                value: 50,
+                                status: 'negative',
+                                result: 'growth',
+                            }}
+                        />
                 </div>
             </div>
         </ComponentThumbnail>

@@ -7,8 +7,9 @@ interface ComponentThumbnail {
     href?: string;
     scale?: string;
     overflow?: string;
+    disabled?: boolean;
 }
-const ComponentThumbnail = ({children, href = '#', scale = '0.9', overflow = 'visible'}: ComponentThumbnail) => {
+const ComponentThumbnail = ({children, disabled = true, href = '#', scale = '0.9', overflow = 'visible'}: ComponentThumbnail) => {
     return (
         <Link to={href} className="cmds-docs-component-thumbnail">
             <div
@@ -19,7 +20,7 @@ const ComponentThumbnail = ({children, href = '#', scale = '0.9', overflow = 'vi
                     transform: `scale(${scale})`,
                 }}>
                 <form style={{width: '100%'}}>
-                    <fieldset disabled={true}>{children}</fieldset>
+                    <fieldset disabled={disabled}>{children}</fieldset>
                 </form>
             </div>
         </Link>

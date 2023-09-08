@@ -79,3 +79,11 @@
 .c-component-thumbnail .colorpicker__preview-text {
     /* background: #fff; */
 }
+
+
+/* override drinksmenu */
+.c-browse__drinks-menu .cmds-simple-drinks-menu-panel__inner {
+    position: absolute;
+    top: 100px;
+    right: -30px;
+}
