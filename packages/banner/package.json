@@ -1,6 +1,6 @@
 {
   "name": "@cmds/banner",
-  "version": "14.1.4",
+  "version": "14.1.5",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -51,9 +51,9 @@
     "react": "^16.13.1"
   },
   "devDependencies": {
-    "@solar/react-preview-app": "^1.1.2",
     "@cmds/close-button": "^1.0.1",
     "@cmds/icon": "^12.8.0",
+    "@solar/react-preview-app": "^1.1.2",
     "cross-env": "^7.0.2",
     "np": "2.17.0"
   },
