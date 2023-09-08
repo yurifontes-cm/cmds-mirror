@@ -55,6 +55,10 @@ const customProps = [
         name: '--cmds-interface-multi-state-icon-tick-delay',
         description: 'Delay for tick checkmark in tick symbol in MultiStateIcon.'
     },
+    {
+        name: '--cmds-interface-icon-size-custom',
+        description: 'For non standard sizes, allows setting height/width',
+    }
 ];
 
 module.exports = customProps;
