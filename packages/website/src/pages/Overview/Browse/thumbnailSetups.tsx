@@ -150,14 +150,13 @@ export const componentThumbnails: ComponentThumbnailMap = {
     ),
     InlineDialog: (href) => (
         <ComponentThumbnail href={href} scale="0.7">
-            <div style={{pointerEvents: 'none', marginLeft: '2rem', marginTop: '-11rem'}}>
+            <div style={{pointerEvents: 'none', marginLeft: '2rem', marginTop: '3rem'}}>
                 <InlineDialog
-                    offset={{top: '50px'}}
                     autofocus={false}
                     id="thumb-dialog"
                     isDialogControlledOpen={true}
                     isFocusTrapEnabled={false}
-                    triggerButtonSlot={
+                    buttonSlot={
                         <Button id="search-filter" appearance="secondary" onClick={() => {}}>
                             All types
                         </Button>
