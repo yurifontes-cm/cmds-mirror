@@ -52,7 +52,7 @@ const Icon = ({
             className={classNames('cmds-icon', {
                 [`cmds-icon--size-${size}`]: isStandardSize,
                 'cmds-icon--block': !isInlineBlock,
-                'cmds-icon-size--custom': !isStandardSize,
+                'cmds-icon--size-custom': !isStandardSize,
                 'cmds-icon--is-exact-size': isExactSize,
             })}
             focusable="false"

@@ -1,3 +1,6 @@
+#### 12.9.0 (8 Sep 2023)
+* Add: Class for size `custom` when a non-standard size is used, this class will be applied - allowing you to set a custom property. `--cmds-interface-icon-size-custom` to overcome a firefox issue where Firefox won't allow `style` to be applied to `SVG`.
+
 #### 12.8.0 (9 Aug 2023)
 * Add: `DatabaseIcon`.
 * Add: `TableIcon`.
