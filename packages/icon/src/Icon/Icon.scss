@@ -7,6 +7,7 @@
     --cmds-interface-icon-size-base: rem($cmds-icon-size-base);
     --cmds-interface-icon-size-medium: rem($cmds-icon-size-medium);
     --cmds-interface-icon-size-x-large: rem($cmds-icon-size-x-large);
+    --cmds-interface-icon-size-custom: rem($cmds-icon-size-small);
 }
 
 /**
@@ -22,6 +23,16 @@
 
 .cmds-icon--block {
     display: block;
+}
+
+.cmds-icon--size-custom {
+    height: var(--cmds-interface-icon-size-custom);
+    width: var(--cmds-interface-icon-size-custom);
+}
+
+.cmds-icon--is-exact-size.cmds-icon--size-custom {
+    min-height: var(--cmds-interface-icon-size-custom);
+    min-width: var(--cmds-interface-icon-size-custom);
 }
 
 .cmds-icon--size-8,
