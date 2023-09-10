@@ -7,6 +7,7 @@ export type IconSize =
     | '24'
     | '28'
     | '32'
+    | '40'
     | '64'
     | 'tiny'
     | 'small'

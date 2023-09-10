@@ -98,6 +98,16 @@
     width: var(--cmds-interface-icon-size-medium);
 }
 
+.cmds-icon--size-40 {
+    height: rem(40);
+    width: rem(40);
+}
+
+.cmds-icon--is-exact-size.cmds-icon--size-40 {
+    min-height: rem(40);
+    min-width: rem(40);
+}
+
 .cmds-icon--is-exact-size.cmds-icon--size-32,
 .cmds-icon--is-exact-size.cmds-icon--size-medium {
     min-height: var(--cmds-interface-icon-size-medium);
