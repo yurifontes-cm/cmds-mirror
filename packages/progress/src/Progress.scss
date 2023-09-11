@@ -7,6 +7,7 @@
     --cmds-interface-progress-background-color-secondary: $cmds-progress-secondary-background-color;
     --cmds-interface-progress-heading-text-color: inherit;
     --cmds-interface-progress-description-text-color: $cmds-g-color-text-secondary-medium;
+    --cmds-progress-clip-path-x: 0.5;
 }
 
 .cmds-progress.cmds-progress--line-top {
@@ -35,6 +36,49 @@
     width: 100%;
 }
 
+.cmds-progress__css {
+    border-radius: rem($cmds-progress-svg-border-radius);
+    display: block;
+    height: 10px;
+    width: 100%;
+    position: relative;
+}
+
+.cmds-progress__css-background {
+    border-radius: inherit;
+    height: inherit;
+    width: inherit;
+    background: var(--cmds-interface-progress-background-color-base);
+}
+
+.cmds-progress__css-foreground {
+    border-top-left-radius: inherit;
+    border-bottom-left-radius: inherit;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: inherit;
+    width: inherit;
+    clip-path: inset(0 0 0 round 10px)
+}
+
+.cmds-progress__css-foreground-color {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: #f0f;
+    transform-origin: 0 0;
+    transform: translateX(-50%);
+}
+
+.cmds-progress.cmds-progress--line-top .cmds-progress__css {
+    border-radius: 0;
+}
+
 .cmds-progress.cmds-progress--line-top .cmds-progress__svg {
     border-radius: 0;
 }
@@ -54,9 +98,71 @@
     transition: stroke-dashoffset $cmds-g-transition-base $cmds-g-transition-ease-in-out;
 }
 
+
+// @keyframes pump {
+//     0% {
+//         -webkit-filter: brightness(1);
+//         filter: brightness(1);
+//     }
+//     50% {
+//         -webkit-filter: brightness(1.2);
+//         filter: brightness(1.2);
+//     }
+//     100% {
+//         -webkit-filter: brightness(1);
+//         filter: brightness(1);
+//     }
+// }
+
+@keyframes pump {
+    0% {
+        opacity: 0;
+    }
+    50%{ 
+        opacity: 0.8;
+    }
+    75%{
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.cmds-progress__group {
+    position: relative;
+}
+
+.cmds-progress__animator {
+    border-radius: rem($cmds-progress-svg-border-radius);
+    opacity: 1;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.5);
+    mix-blend-mode: screen;
+    transform: scaleX(0.5);
+    transform-origin: 0 0;
+}
+
+.cmds-progress.cmds-progress--is-pumping .cmds-progress__animator {
+    animation: pump linear 1.5s infinite forwards;
+}
+
+.cmds-progress.cmds-progress--is-pumping { 
+    // --cmds-interface-progress-background-color-primary: pink;
+}
+
+
 .cmds-progress.cmds-progress--is-pulsing .cmds-progress__foreground {
     stroke-width: 8;
 }
+
+
+
+
 
 .cmds-progress.cmds-progress--green .cmds-progress__foreground {
     stroke: var(--cmds-interface-progress-background-color-primary);

@@ -25,6 +25,8 @@ interface Props {
     id?: string;
     /** Add a pulsing animation to the bar. */
     isPulsing?: boolean;
+    /** Alternate pulse for testing */
+    isPumping?: boolean;
     /** Specifies the percentage of the progress bar, out of 100%. */
     percent: number;
     /** Content that displays percent related text on the left side underneath the progress bar */
@@ -51,6 +53,7 @@ const Progress = ({
     descriptionSlot,
     id,
     isPulsing,
+    isPumping,
     percent = 0,
     percentSlot,
     qaOverride,
@@ -93,6 +96,7 @@ const Progress = ({
         [`cmds-progress--${appearanceType}`]: appearanceType,
         [`cmds-progress--${color}`]: colorType && !showPulsingBar,
         'cmds-progress--is-pulsing': showPulsingBar,
+        'cmds-progress--is-pumping': isPumping,
     });
 
     const svgPath = {
@@ -141,26 +145,34 @@ const Progress = ({
                         pulseColor={pulseColor[colorType]}
                     />
                 ) : (
-                    <svg
-                        aria-hidden="true"
-                        className="cmds-progress__svg"
-                        preserveAspectRatio="none"
-                        style={{borderRadius}}
-                        viewBox="0 0 100 4">
-                        <path
-                            style={{
-                                stroke: backgroundColor,
-                                strokeWidth,
-                            }}
-                            className="cmds-progress__path cmds-progress__background"
-                            d={svgPath.line}
-                        />
-                        <path
-                            className="cmds-progress__path cmds-progress__foreground"
-                            d={svgPath.line}
-                            style={progressStyle}
-                        />
-                    </svg>
+                    <div style={{display: 'grid', gap: '16px'}}>
+                            <div className="cmds-progress__css">
+                            <div className="cmds-progress__css-foreground">
+                                <div className="cmds-progress__css-foreground-color" />
+                            </div>
+                            <div className="cmds-progress__css-background" />
+                        </div>
+                        {/* <svg
+                            aria-hidden="true"
+                            className="cmds-progress__svg"
+                            preserveAspectRatio="none"
+                            style={{borderRadius}}
+                            viewBox="0 0 100 4">
+                            <path
+                                style={{
+                                    stroke: backgroundColor,
+                                    strokeWidth,
+                                }}
+                                className="cmds-progress__path cmds-progress__background"
+                                d={svgPath.line}
+                            />
+                            <path
+                                className="cmds-progress__path cmds-progress__foreground"
+                                d={svgPath.line}
+                                style={progressStyle}
+                            />
+                        </svg> */}
+                    </div>
                 )}
             </div>
             {(percentSlot || actionSlot) && appearance !== 'line-top' && (

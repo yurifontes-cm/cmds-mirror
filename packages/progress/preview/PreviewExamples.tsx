@@ -1,4 +1,5 @@
 import React, {Component, useState} from 'react';
+import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {Progress} from '../src';
 
@@ -59,7 +60,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     return (
-        <div className={exampleState.theme === 'dark' && 'c-preview-progress-dark-theme'}>
+        <div
+            className={classNames({
+            'c-preview-progress-dark-theme': exampleState.theme === 'dark',
+        })}>
             <Progress
                 ariaLabel={getLabel[exampleState.type]}
                 actionSlot={
@@ -92,6 +96,127 @@ const InteractiveExample = ({controlState: exampleState}) => {
         </div>
     );
 };
+
+
+const InteractiveExamplePulseComparison = ({controlState: exampleState}) => {
+    const {theme} = exampleState;
+
+    const customTheme = theme === 'custom'
+        ? {
+              trackColor: 'peachpuff',
+              backgroundColor: 'black',
+              strokeWidth: '2px',
+              borderRadius: '10px',
+          }
+        : undefined;
+
+    const [progPercent, setProgPercent] = useState(50.1);
+    const [currentStep, setCurrentStep] = useState(3);
+
+    const totalStep = 6;
+
+    const updateStep = (progress) => {
+        if (progress) {
+            if (currentStep < totalStep) {
+                setCurrentStep(currentStep + 1);
+            }
+        } else if (currentStep > 0) {
+            setCurrentStep(currentStep - 1);
+        }
+    };
+
+    const updateProgress = (progress) => {
+        if (progress) {
+            if (progPercent < 100) {
+                setProgPercent(progPercent + 16.7)
+            }
+        } else if (progPercent > 0.5) {
+            setProgPercent(progPercent - 16.7);
+        }
+
+        updateStep(progress);
+    };
+
+    const getPercentageProgress = (currentStep / totalStep * 100).toFixed() + '%';
+
+    const getDescription = {
+        'loading': 'Importing subscribers to My Soft Machine',
+        'steps': `You have completed ${currentStep} of ${totalStep} actions`,
+    }
+
+    const getLabel = {
+        'loading': 'Importing subscribers',
+        'steps': 'Steps completed',
+    }
+
+    const getPercentSlot = {
+        'loading': getPercentageProgress,
+        'steps': `${currentStep}/${totalStep}`,
+    }
+
+    return (
+        <div
+            style={{display: 'grid', gridTemplateColumns: '1fr', gridGap: '1rem', width: '100%'}} className={classNames({
+            'c-preview-progress-dark-theme': exampleState.theme === 'dark',
+        })}>
+            <Progress
+                ariaLabel={getLabel[exampleState.type]}
+                actionSlot={
+                    exampleState.hasActionSlot && (
+                        <Button id="cancel" appearance="link-secondary">
+                            Cancel
+                        </Button>
+                    )
+                }
+                descriptionSlot="Pulsing"
+                percentSlot={exampleState.hasPercentSlot && getPercentSlot[exampleState.type]}
+                percent={progPercent}
+                theme={theme}
+                stepMax={totalStep}
+                stepNow={currentStep}
+                {...{
+                    color: exampleState.color,
+                    type: exampleState.type,
+                    appearance: exampleState.appearance,
+                    speed: exampleState.speed,
+                }}
+                isPulsing={true}
+            />
+            <Progress
+                ariaLabel={getLabel[exampleState.type]}
+                actionSlot={
+                    exampleState.hasActionSlot && (
+                        <Button id="cancel" appearance="link-secondary">
+                            Cancel
+                        </Button>
+                    )
+                }
+                descriptionSlot="Pumping"
+                percentSlot={exampleState.hasPercentSlot && getPercentSlot[exampleState.type]}
+                percent={progPercent}
+
+                theme={theme}
+                stepMax={totalStep}
+                stepNow={currentStep}
+                {...{
+                    color: exampleState.color,
+                    type: exampleState.type,
+                    appearance: exampleState.appearance,
+                    speed: exampleState.speed,
+                }}
+                isPumping={true}
+            />
+            <div>
+                <div className="c-progress-button">
+                    <button onClick={() => updateProgress(false)}>-</button>
+                    <button onClick={() => updateProgress(true)}>+</button>
+                </div>
+            </div>
+        </div>
+
+    );
+};
+
 
 const controls = [
     {
@@ -226,6 +351,12 @@ const examples = [
         name: 'Interactive',
         category: 'Interactive',
         component: InteractiveExample,
+        controlSetup,
+    },
+    {
+        name: 'Pulsing comparison',
+        category: 'Interactive',
+        component: InteractiveExamplePulseComparison,
         controlSetup,
     },
 ];
