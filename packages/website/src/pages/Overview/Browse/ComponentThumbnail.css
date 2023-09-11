@@ -87,3 +87,8 @@
     top: 100px;
     right: -30px;
 }
+
+.c-browse__overflow-menu .cmds-overflow-menu.cmds-overflow-menu--viewport-top {
+    --cmds-interface-overflow-menu-popup-bottom: auto;
+    --cmds-interface-overflow-menu-popup-top: 8px;
+}

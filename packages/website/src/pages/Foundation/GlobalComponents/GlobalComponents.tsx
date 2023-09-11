@@ -6,13 +6,13 @@ import {CodeSample} from '../../../components/CodeSample';
 
 const GlobalComponents = () => {
     useEffect(() => {
-        document.title = 'CMDS Website | Global component markup';
+        document.title = 'CMDS Website | Component markup';
     }, []);
 
     return (
         <div>
             <PageHeading
-                title="Global component markup"
+                title="Component markup"
                 introduction="A selection of components in HTML markup, for use in legacy pages or in areas that current CMDS React components do not support."
             />
             <div className="cmds-docs-typography">

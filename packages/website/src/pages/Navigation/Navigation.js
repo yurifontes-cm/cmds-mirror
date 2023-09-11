@@ -59,7 +59,7 @@ const Navigation = () => {
                     {to: '/foundation/variables', title: 'Variables'},
                     {to: '/foundation/theming', title: 'Theming'},
                     {to: '/foundation/css-library', title: 'CSS Library'},
-                    {to: '/foundation/global-components', title: 'Global component markup'},
+                    {to: '/foundation/global-components', title: 'Component markup'},
                     {to: '/foundation/helpers', title: 'Helpers'},
                 ]}
             />

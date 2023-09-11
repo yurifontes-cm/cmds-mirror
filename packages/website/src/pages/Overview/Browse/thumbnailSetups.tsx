@@ -526,8 +526,8 @@ export const componentThumbnails: ComponentThumbnailMap = {
     ),
     OverflowMenu: (href) => (
         <ComponentThumbnail disabled={false} href={href} scale="0.9">
-            <div style={{marginLeft: '3rem', marginTop: '-6rem'}}>
-                <OverflowMenu id="campaigns" position="bottom-right" isActive={true}>
+            <div className="c-browse__overflow-menu" style={{marginLeft: '3rem', marginTop: '-6rem'}}>
+                <OverflowMenu id="campaigns" isActive={true}>
                     <OverflowMenuItem id="over-1" onClick={() => {}}>
                         Duplicate
                     </OverflowMenuItem>
