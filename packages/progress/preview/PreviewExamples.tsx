@@ -79,12 +79,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 theme={customTheme}
                 stepMax={totalStep}
                 stepNow={currentStep}
+                animationStyle={exampleState.isInfinite ? 'infinite' : 'pulsing'}
                 {...{
                     color: exampleState.color,
                     type: exampleState.type,
                     appearance: exampleState.appearance,
                     speed: exampleState.speed,
-                    isPulsing: exampleState.isPulsing,
+                    isAnimated: exampleState.isAnimated,
                 }}
             />
             <div>
@@ -186,7 +187,11 @@ const controls = [
             },
             {
                 name: 'Pulsing animation',
-                id: 'isPulsing',
+                id: 'isAnimated',
+            },
+            {
+                name: 'Infinite animation',
+                id: 'isInfinite',
             },
         ],
     },
@@ -222,7 +227,8 @@ const controlSetup = {
         hasDescriptionSlot: true,
         hasPercentSlot: true,
         hasActionSlot: true,
-        isPulsing: false,
+        isAnimated: false,
+        isInfinite: false,
     },
 };
 

@@ -10,6 +10,7 @@ interface ProgressTheme {
 }
 
 interface Props {
+    animationStyle?: 'infinite' | 'pulsing';
     /** Adds actions on the right side underneath the progress bar. */
     actionSlot?: React.ReactNode | React.ReactNode[];
     /** Adds an accessible name to the progress bar. */
@@ -23,7 +24,7 @@ interface Props {
     /** A unique identifier used for testing. */
     id?: string;
     /** Add a pulsing animation to the bar. */
-    isPulsing?: boolean;
+    isAnimated?: boolean;
     /** Specifies the percentage of the progress bar, out of 100%. */
     percent: number;
     /** Content that displays percent related text on the left side underneath the progress bar */
@@ -43,13 +44,14 @@ interface Props {
 }
 
 const Progress = ({
+    animationStyle = 'pulsing',
     actionSlot,
     appearance = 'line',
     ariaLabel,
     color = 'green',
     descriptionSlot,
     id,
-    isPulsing,
+    isAnimated,
     percent = 0,
     percentSlot,
     qaOverride,
@@ -93,7 +95,8 @@ const Progress = ({
             [`cmds-progress--speed-${speed}`]: true,
             [`cmds-progress--${appearanceType}`]: appearanceType,
             [`cmds-progress--${color}`]: colorType,
-            'cmds-progress--is-pulsing': isPulsing,
+            'cmds-progress--is-animated': isAnimated,
+            [`cmds-progress--animation-style-${animationStyle}`]: animationStyle,
         })} style={progressThemeStyles}>
             {descriptionSlot && appearance !== 'line-top' && (
                 <div aria-live="polite" className="cmds-progress__heading">
@@ -115,9 +118,9 @@ const Progress = ({
                     <div className="cmds-progress__bar-inner">
                         <div className="cmds-progress__foreground">
                             <div
-                                className="cmds-progress__foreground-color" style={{
+                                className="cmds-progress__foreground-color" style={animationStyle === 'pulsing' ? {
                                 transform: `scaleX(${scaleAmount})`,
-                            }} />
+                            } : undefined} />
                         </div>
                         <div className="cmds-progress__background" style={{backgroundColor}} />
                     </div>

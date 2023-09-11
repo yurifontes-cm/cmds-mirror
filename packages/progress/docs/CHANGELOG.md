@@ -1,3 +1,8 @@
+#### 8.0.0 (11 Sep 2023)
+* Change: rebuild `<Progress />` as pure html/css
+* Change: `isPulsing` is now `isAnimated`, as there are now more than one animation styles
+* Add: `animationStyle` can toggle between `pulsing` and `infinite`. `pulsing` is default.
+
 #### 7.3.0 (25 Aug 2023)
 * Add: qa hook based on state.
 
