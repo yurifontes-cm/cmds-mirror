@@ -9,10 +9,12 @@
     --cmds-interface-progress-description-text-color: $cmds-g-color-text-secondary-medium;
     --cmds-interface-progress-bar-height: rem(10);
     --cmds-interface-progress-bar-border-radius: rem($cmds-progress-bar-border-radius);
+    --cmds-interface-progress-pulsing-animation-name: CMDSProgressPulsing;
+    --cmds-interface-progress-pulsing-animation-speed: 1.25s;
 }
 
 
-@keyframes pump {
+@keyframes CMDSProgressPulsing {
     0% {
         filter: brightness(1);
     }
@@ -85,7 +87,7 @@
 }
 
 .cmds-progress.cmds-progress--is-pulsing .cmds-progress__foreground-color {
-    animation: pump linear 1.5s infinite forwards;
+    animation: var(--cmds-interface-progress-pulsing-animation-name) linear var(--cmds-interface-progress-pulsing-animation-speed) infinite forwards;
 }
 
 .cmds-progress.cmds-progress--green .cmds-progress__foreground-color {
