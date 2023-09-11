@@ -76,7 +76,7 @@ const getAgencyRefreshedSubNavigationLinks = (clientId: string, permissions: Per
             return true;
         }
 
-        if (item.id === 'smssetup') {
+        if (item.id === 'smssetup' || item.id === 'managefeatures') {
             return permissions!.admin && item.permissions.every((permission) => permissions![permission] as boolean);
         }
 
@@ -174,5 +174,5 @@ export {
     getNavigationLinks,
     getAgencyClientSubNavigationLinks,
     getAgencyRefreshSiteSmallSubNavigationLinks,
-    getAgencyRefreshedSubNavigationLinks,
+    getAgencyRefreshedSubNavigationLinks
 };
