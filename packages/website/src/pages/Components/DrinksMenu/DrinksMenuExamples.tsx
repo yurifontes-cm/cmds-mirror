@@ -71,7 +71,7 @@ const DrinksMenuExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         panels: 'one',
         viewCategory: 'drinksmenu',
-        size: 'medium-size',
+        size: 'medium',
     });
 
     useEffect(() => {
@@ -186,7 +186,7 @@ const DrinksMenuExamples = () => {
                 <button type="button" onClick={() => setIsOpen(true)}>Example trigger</button>
 
                 <SimpleDrinksMenu 
-                    size={${exampleState.size}} 
+                    size="${exampleState.size}"
                     onClose={() => setIsOpen(false)} 
                     id="ai-writer" 
                     heading="AI Writer" 
