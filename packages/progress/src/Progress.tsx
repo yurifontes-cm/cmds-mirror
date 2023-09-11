@@ -63,16 +63,6 @@ const Progress = ({
     theme = {},
     type = 'steps',
 }: Props) => {
-    const reversePercent = (percentValue: number): number => {
-        return 100 - percentValue;
-    };
-
-    const pulseColor: {[color: string]: {light: string; dark: string}} = {
-        green: {
-            light: '#81b245',
-            dark: '#61962b',
-        },
-    };
 
     const appearanceTypes = {
         line: 'line',
@@ -88,21 +78,6 @@ const Progress = ({
 
     const colorType = colorTypes[color];
 
-    const showPulsingBar = isPulsing && pulseColor[colorType];
-
-    const classList = classNames({
-        'cmds-progress': true,
-        [`cmds-progress--speed-${speed}`]: true,
-        [`cmds-progress--${appearanceType}`]: appearanceType,
-        [`cmds-progress--${color}`]: colorType && !showPulsingBar,
-        'cmds-progress--is-pulsing': showPulsingBar,
-        'cmds-progress--is-pumping': isPumping,
-    });
-
-    const svgPath = {
-        line: 'M 0,2 L 100,2',
-    };
-
     const {trackColor, backgroundColor, strokeWidth, borderRadius} = theme as ProgressTheme;
 
     const customThemeStroke = trackColor
@@ -113,14 +88,22 @@ const Progress = ({
         : {};
 
     const progressStyle = {
-        strokeDashoffset: reversePercent(percent),
         ...customThemeStroke,
     };
+
+    const scaleAmount = percent / 100;
 
     const isLoadingType = type === 'loading';
 
     return (
-        <div className={classList}>
+        <div
+            className={classNames({
+            'cmds-progress': true,
+            [`cmds-progress--speed-${speed}`]: true,
+            [`cmds-progress--${appearanceType}`]: appearanceType,
+            [`cmds-progress--${color}`]: colorType,
+            'cmds-progress--is-pulsing': isPulsing,
+        })}>
             {descriptionSlot && appearance !== 'line-top' && (
                 <div aria-live="polite" className="cmds-progress__heading">
                     {descriptionSlot}
@@ -138,42 +121,15 @@ const Progress = ({
                     [`qa-${qaOverride}`]: qaOverride,
                 })}
                 role={isLoadingType ? 'progressbar' : 'presentation'}>
-                {showPulsingBar ? (
-                    <PulsingBar
-                        progressStyle={progressStyle}
-                        line={svgPath.line}
-                        pulseColor={pulseColor[colorType]}
-                    />
-                ) : (
-                    <div style={{display: 'grid', gap: '16px'}}>
-                            <div className="cmds-progress__css">
-                            <div className="cmds-progress__css-foreground">
-                                <div className="cmds-progress__css-foreground-color" />
-                            </div>
-                            <div className="cmds-progress__css-background" />
+                    <div className="cmds-progress__bar-inner">
+                        <div className="cmds-progress__foreground">
+                            <div
+                                className="cmds-progress__foreground-color" style={{
+                                transform: `scaleX(${scaleAmount})`,
+                            }} />
                         </div>
-                        {/* <svg
-                            aria-hidden="true"
-                            className="cmds-progress__svg"
-                            preserveAspectRatio="none"
-                            style={{borderRadius}}
-                            viewBox="0 0 100 4">
-                            <path
-                                style={{
-                                    stroke: backgroundColor,
-                                    strokeWidth,
-                                }}
-                                className="cmds-progress__path cmds-progress__background"
-                                d={svgPath.line}
-                            />
-                            <path
-                                className="cmds-progress__path cmds-progress__foreground"
-                                d={svgPath.line}
-                                style={progressStyle}
-                            />
-                        </svg> */}
+                        <div className="cmds-progress__background" />
                     </div>
-                )}
             </div>
             {(percentSlot || actionSlot) && appearance !== 'line-top' && (
                 <div className="cmds-progress__details cmds-g-layout-pinned">
