@@ -88,6 +88,7 @@ const CmHeader = ({
         search: false,
         clientsettingsrefresh: false,
         smssettingspage: false,
+        managefeatures: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,
         useInsightsMonolith: false,
