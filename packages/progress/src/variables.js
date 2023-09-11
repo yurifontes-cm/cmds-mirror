@@ -42,13 +42,13 @@ const variables = [
 	},
 	{
 		'id': '$cmds-progress-primary-background-color',
-		'value': 'hsl(89, 49%, 43%)',
+		'value': '$cmds-g-legacy-color-green-600',
 		category: categories.color,
         displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-progress-secondary-background-color',
-		'value': 'hsl(46, 66%, 60%)',
+		'value': '$cmds-g-color-yellow',
 		category: categories.color,
         displayProperty: 'background',
 	},
