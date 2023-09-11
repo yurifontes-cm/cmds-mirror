@@ -268,7 +268,7 @@ export const createRefreshAgencySiteSmallScreenNavigationSecondaryLinks = (clien
     },
 ];
 
-export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
+export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: string, permissions: Permissions): AgencySecondaryLink[] => [
     {
         link: `/admin/settings/${clientId}/clientdetails`,
         name: 'Client details',
@@ -316,6 +316,15 @@ export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: stri
         permissions: ['admin'],
         chromeOptions: ['all'],
         qaHook: 'api-integrations',
+        divider: !permissions.managefeatures,
+    },
+    {
+        link: `/admin/settings/${clientId}/managefeatures`,
+        name: `Manage features`,
+        id: 'managefeatures',
+        permissions: ['admin', 'managefeatures'],
+        chromeOptions: ['all'],
+        qaHook: 'managefeatures',
         divider: true,
     },
     {

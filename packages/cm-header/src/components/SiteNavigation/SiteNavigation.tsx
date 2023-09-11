@@ -3,7 +3,12 @@ import {DirectLogo} from '../Direct/DirectLogo';
 import {Indicator} from '../Indicator/Indicator';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import classNames from 'classnames';
-import {createAgencySiteNavigationSecondaryLinks, createSiteNavigationLinks, createRefreshAgencySiteSmallScreenNavigationSecondaryLinks, createRefreshedAgencySiteNavigationSecondaryLinks} from '../../CmHeader.paths';
+import {
+    createAgencySiteNavigationSecondaryLinks,
+    createSiteNavigationLinks,
+    createRefreshAgencySiteSmallScreenNavigationSecondaryLinks,
+    createRefreshedAgencySiteNavigationSecondaryLinks,
+} from '../../CmHeader.paths';
 import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
 import {NAVIGATION_PAGE} from '../../CmHeader.constants';
@@ -16,12 +21,11 @@ import {TakeoverAgencyClientNavigation} from '../Agency/TakeoverAgencyClientNavi
 const shouldShowIndicator = (permissions: Permissions, pageId: string, active: ActivePage): boolean =>
     Boolean(pageId === 'overview' && permissions.setupguide && active !== 'overview');
 
-const shouldOpenInNewTab = (permissions: Permissions, id: string): boolean =>
-    id === NAVIGATION_PAGE.commerce && permissions?.isCommerceInNewTab;
+const shouldOpenInNewTab = (permissions: Permissions, id: string): boolean => id === NAVIGATION_PAGE.commerce && permissions?.isCommerceInNewTab;
 
 const shouldDisplayAlternativeSettings = (permissions: Permissions) => {
     return permissions.clientsettingsrefresh;
-}
+};
 
 interface SiteNavigationProps {
     hasErrors?: boolean;
@@ -48,10 +52,7 @@ const getAgencyClientSubNavigationLinks = (clientId: string, permissions: Permis
             return true;
         }
 
-        return (
-            permissions!.admin ||
-            (item.permissions.every((permission) => permissions![permission] as boolean))
-        );
+        return permissions!.admin || item.permissions.every((permission) => permissions![permission] as boolean);
     });
 };
 
@@ -63,32 +64,25 @@ const getAgencyRefreshSiteSmallSubNavigationLinks = (clientId: string, permissio
             return true;
         }
 
-        return (
-            permissions!.admin ||
-            (item.permissions.every((permission) => permissions![permission] as boolean))
-        );
+        return permissions!.admin || item.permissions.every((permission) => permissions![permission] as boolean);
     });
 };
 
 const getAgencyRefreshedSubNavigationLinks = (clientId: string, permissions: Permissions) => {
-    return createRefreshedAgencySiteNavigationSecondaryLinks(clientId!).filter((item) => {
+    return createRefreshedAgencySiteNavigationSecondaryLinks(clientId!, permissions).filter((item) => {
         const hasNoPermissionRequirement = item.permissions.length === 0;
 
         if (hasNoPermissionRequirement) {
             return true;
         }
 
-        if (item.id === 'smssetup') {
-            return permissions!.admin &&
-            (item.permissions.every((permission) => permissions![permission] as boolean))
+        if (item.id === 'smssetup' || item.id === 'managefeatures') {
+            return permissions!.admin && item.permissions.every((permission) => permissions![permission] as boolean);
         }
 
-        return (
-            permissions!.admin ||
-            (item.permissions.every((permission) => permissions![permission] as boolean))
-        );
+        return permissions!.admin || item.permissions.every((permission) => permissions![permission] as boolean);
     });
-}
+};
 
 const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     const {activePage} = useContext(ActivePageContext);
@@ -96,9 +90,7 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
 
     const siteLinksWithPermissions = getNavigationLinks(clientId!, permissions!);
 
-    const agencyClientSubNavigation = !isDirectAccount
-        ? getAgencyClientSubNavigationLinks(clientId!, permissions!)
-        : undefined;
+    const agencyClientSubNavigation = !isDirectAccount ? getAgencyClientSubNavigationLinks(clientId!, permissions!) : undefined;
 
     const agencyClientSmallScreenSubNavigation = shouldDisplayAlternativeSettings(permissions!)
         ? getAgencyRefreshSiteSmallSubNavigationLinks(clientId!, permissions!)
@@ -147,36 +139,40 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
             </nav>
             {!isDirectAccount ? (
                 <React.Fragment>
-                    {shouldDisplayAlternativeSettings(permissions!)
-                    ? <SettingsMenu links={getAgencyRefreshedSubNavigationLinks(clientId!, permissions!)} />
-                    : <nav
-                            aria-label="Sub navigation"
-                            className="qa-agency-secondary-links cmds-site-navigation__large-screen-wrapper"
-                            role="navigation">
-                        <ul className="cmds-header__site-navigation-secondary">
-                            {agencyClientSubNavigation!.map(({name: linkName, link, qaHook, id}, index) => {
-                                return (
-                                    <li key={`agencySiteNavigation-${index}`}>
-                                        <a
-                                            className={classNames({
-                                                'cmds-header__site-navigation-secondary-link': true,
-                                                'cmds-header__site-navigation-link--agency': true,
-                                                'is-active': activePage === id,
-                                                [`qa-drop-down-menu-list-link-${qaHook || name}`]: true,
-                                            })}
-                                            href={link}>
-                                            <span>{linkName}</span>
-                                        </a>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </nav>
-}
+                    {shouldDisplayAlternativeSettings(permissions!) ? (
+                        <SettingsMenu links={getAgencyRefreshedSubNavigationLinks(clientId!, permissions!)} />
+                    ) : (
+                        <nav aria-label="Sub navigation" className="qa-agency-secondary-links cmds-site-navigation__large-screen-wrapper" role="navigation">
+                            <ul className="cmds-header__site-navigation-secondary">
+                                {agencyClientSubNavigation!.map(({name: linkName, link, qaHook, id}, index) => {
+                                    return (
+                                        <li key={`agencySiteNavigation-${index}`}>
+                                            <a
+                                                className={classNames({
+                                                    'cmds-header__site-navigation-secondary-link': true,
+                                                    'cmds-header__site-navigation-link--agency': true,
+                                                    'is-active': activePage === id,
+                                                    [`qa-drop-down-menu-list-link-${qaHook || name}`]: true,
+                                                })}
+                                                href={link}>
+                                                <span>{linkName}</span>
+                                            </a>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </nav>
+                    )}
                 </React.Fragment>
             ) : null}
         </React.Fragment>
     );
 };
 
-export {SiteNavigation, getNavigationLinks, getAgencyClientSubNavigationLinks, getAgencyRefreshSiteSmallSubNavigationLinks, getAgencyRefreshedSubNavigationLinks};
+export {
+    SiteNavigation,
+    getNavigationLinks,
+    getAgencyClientSubNavigationLinks,
+    getAgencyRefreshSiteSmallSubNavigationLinks,
+    getAgencyRefreshedSubNavigationLinks
+};

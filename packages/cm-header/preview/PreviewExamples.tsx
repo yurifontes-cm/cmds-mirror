@@ -277,6 +277,10 @@ const controls = [
                 name: 'SmsSettingsPage',
             },
             {
+                id: 'managefeatures',
+                name: 'managefeatures',
+            },
+            {
                 id: 'search',
                 name: 'Search',
             },
@@ -329,6 +333,7 @@ const controlSetup = {
         templates: true,
         clientsettingsrefresh: false,
         smssettingspage: false,
+        managefeatures: false,
         admin: false,
         search: false,
     },
@@ -377,6 +382,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             admin: exampleState.admin,
                             search: exampleState.search,
                             useInsightsMonolith: true,
+                            managefeatures: exampleState.managefeatures,
                         },
                         actions: {
                             actionOnNotification: () => {},
@@ -397,9 +403,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             ? 'https://secure.gravatar.com/avatar/c44f47e1f9bcc969d1b873aca4211c46?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60'
                             : '',
                         name: 'Christopher Wright',
-                        siteName: SITE_NAME[exampleState.siteName]
-                            ? SITE_NAME[exampleState.siteName]
-                            : 'Campaign Monitor',
+                        siteName: SITE_NAME[exampleState.siteName] ? SITE_NAME[exampleState.siteName] : 'Campaign Monitor',
                     }}
                 />
             </div>
@@ -436,6 +440,7 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                             chromeOptions: exampleState.chromeOptions,
                             isCommerceInNewTab: true,
                             admin: exampleState.admin,
+                            managefeatures: exampleState.managefeatures,
                         },
                         actions: {
                             actionOnNotification: () => {},
@@ -456,9 +461,7 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                             ? 'https://secure.gravatar.com/avatar/c44f47e1f9bcc969d1b873aca4211c46?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60'
                             : '',
                         name: 'Christopher Wright',
-                        siteName: SITE_NAME[exampleState.siteName]
-                            ? SITE_NAME[exampleState.siteName]
-                            : 'Campaign Monitor',
+                        siteName: SITE_NAME[exampleState.siteName] ? SITE_NAME[exampleState.siteName] : 'Campaign Monitor',
                     }}
                 />
             </div>
@@ -473,9 +476,8 @@ const addControlSetup = (example) => {
             controls: [],
             defaultState: {},
         },
-    }
-}
-
+    };
+};
 
 const examples = [
     {
