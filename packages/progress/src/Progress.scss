@@ -7,6 +7,8 @@
     --cmds-interface-progress-background-color-secondary: $cmds-progress-secondary-background-color;
     --cmds-interface-progress-heading-text-color: inherit;
     --cmds-interface-progress-description-text-color: $cmds-g-color-text-secondary-medium;
+    --cmds-interface-progress-bar-height: rem(10);
+    --cmds-interface-progress-bar-border-radius:  rem($cmds-progress-svg-border-radius);
 }
 
 
@@ -38,9 +40,9 @@
 }
 
 .cmds-progress__bar-inner {
-    border-radius: rem($cmds-progress-svg-border-radius);
+    border-radius: var(--cmds-interface-progress-bar-border-radius);
     display: block;
-    height: 10px;
+    height: var(--cmds-interface-progress-bar-height);
     width: 100%;
     position: relative;
 }

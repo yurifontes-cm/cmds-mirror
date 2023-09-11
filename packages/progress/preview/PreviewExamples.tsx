@@ -9,7 +9,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const customTheme = theme === 'custom'
         ? {
               trackColor: 'peachpuff',
-              backgroundColor: 'black',
+              backgroundColor: '#f0f',
               strokeWidth: '2px',
               borderRadius: '10px',
           }
@@ -76,7 +76,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 descriptionSlot={exampleState.hasDescriptionSlot && getDescription[exampleState.type]}
                 percentSlot={exampleState.hasPercentSlot && getPercentSlot[exampleState.type]}
                 percent={progPercent}
-                theme={theme}
+                theme={customTheme}
                 stepMax={totalStep}
                 stepNow={currentStep}
                 {...{

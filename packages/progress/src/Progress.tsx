@@ -1,7 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
 import './Progress.scss';
-import {PulsingBar} from './PulsingBar';
 
 interface ProgressTheme {
     trackColor: string;
@@ -25,8 +24,6 @@ interface Props {
     id?: string;
     /** Add a pulsing animation to the bar. */
     isPulsing?: boolean;
-    /** Alternate pulse for testing */
-    isPumping?: boolean;
     /** Specifies the percentage of the progress bar, out of 100%. */
     percent: number;
     /** Content that displays percent related text on the left side underneath the progress bar */
@@ -53,7 +50,6 @@ const Progress = ({
     descriptionSlot,
     id,
     isPulsing,
-    isPumping,
     percent = 0,
     percentSlot,
     qaOverride,
@@ -80,20 +76,15 @@ const Progress = ({
 
     const {trackColor, backgroundColor, strokeWidth, borderRadius} = theme as ProgressTheme;
 
-    const customThemeStroke = trackColor
-        ? {
-              stroke: trackColor,
-              strokeWidth,
-          }
-        : {};
-
-    const progressStyle = {
-        ...customThemeStroke,
-    };
-
     const scaleAmount = percent / 100;
 
     const isLoadingType = type === 'loading';
+
+    const progressThemeStyles = {
+        '--cmds-interface-progress-bar-height': strokeWidth,
+        '--cmds-interface-progress-bar-border-radius': borderRadius,
+        '--cmds-interface-progress-background-color-primary': trackColor,
+    } as React.CSSProperties;
 
     return (
         <div
@@ -103,7 +94,7 @@ const Progress = ({
             [`cmds-progress--${appearanceType}`]: appearanceType,
             [`cmds-progress--${color}`]: colorType,
             'cmds-progress--is-pulsing': isPulsing,
-        })}>
+        })} style={progressThemeStyles}>
             {descriptionSlot && appearance !== 'line-top' && (
                 <div aria-live="polite" className="cmds-progress__heading">
                     {descriptionSlot}
@@ -128,7 +119,7 @@ const Progress = ({
                                 transform: `scaleX(${scaleAmount})`,
                             }} />
                         </div>
-                        <div className="cmds-progress__background" />
+                        <div className="cmds-progress__background" style={{backgroundColor}} />
                     </div>
             </div>
             {(percentSlot || actionSlot) && appearance !== 'line-top' && (
