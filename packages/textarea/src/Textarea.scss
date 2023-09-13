@@ -2,6 +2,8 @@
 @import './ComponentVariables.scss';
 
 .cmds-textarea {
+    position: relative;
+
     --solar-interface-textarea-background-color: var(--cmds-g-form-background-color, $cmds-textarea-background-color);
     --solar-interface-textarea-text-color: var(--cmds-g-form-text-color, $cmds-textarea-text-color);
 
@@ -47,6 +49,12 @@
 .cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner {
     position: relative; // [1]
     z-index: 1; // [1]
+}
+
+.cmds-textarea.cmds-textarea--counter-position-top .cmds-textarea__counter {
+    position: absolute;
+    right: 0;
+    top: 0;
 }
 
 /**

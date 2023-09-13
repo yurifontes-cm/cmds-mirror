@@ -26,6 +26,21 @@ const controls = [
         ],
     },
     {
+        name: 'Counter position',
+        id: 'counterPosition',
+        type: 'union',
+        values: [
+            {
+                name: 'Top',
+                id: 'top',
+            },
+            {
+                name: 'Bottom',
+                id: 'bottom',
+            },
+        ],
+    },
+    {
         name: 'Height',
         id: 'height',
         type: 'union',
@@ -137,7 +152,7 @@ const controls = [
                 id: 'hasTheme',
             },
         ],
-    }
+    },
 ];
 
 const controlSetup = {
@@ -153,6 +168,7 @@ const controlSetup = {
         hasDescription: true,
         hasToolbar: false,
         resize: 'vertical',
+        counterPosition: 'bottom',
     },
 }
 
@@ -242,6 +258,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     const textareaState = {
+        counterPosition: exampleState.counterPosition,
         autoFocus: exampleState.autoFocus ? true : false,
         required: exampleState.required,
         hideLabel: !exampleState.hasLabel,
