@@ -62,6 +62,21 @@ const controls = [
         ],
     },
     {
+        name: 'Counter position',
+        id: 'counterPosition',
+        type: 'union',
+        values: [
+            {
+                name: 'Top',
+                id: 'top',
+            },
+            {
+                name: 'Bottom',
+                id: 'bottom',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -129,6 +144,7 @@ const TextareaExamples = () => {
         hasPlaceholder: true,
         hasDescription: true,
         resize: 'vertical',
+        counterPosition: 'bottom',
     });
 
     useEffect(() => {
@@ -279,6 +295,7 @@ const TextareaExamples = () => {
                                         maxLength: exampleState.isCounterVisible && 500,
                                         height: exampleState.height,
                                         resize: exampleState.resize,
+                                        counterPosition: exampleState.counterPosition,
                                     }}
                                     toolbarSlot={exampleState.hasToolbar && showToolbar}
                                 />
@@ -368,7 +385,8 @@ const Example = () => {
             counterSlot={<React.Fragment>191 characters - 2 SMS
                         </React.Fragment>}` : ``
                 }
-            value={textValue}
+            value={textValue}${exampleState.counterPosition === 'top' ? `
+            counterPosition="top"` : ``}
             onChange={(event) => {
                 setTextValue(event.currentTarget.value);
             }} ${exampleState.hasToolbar ? `

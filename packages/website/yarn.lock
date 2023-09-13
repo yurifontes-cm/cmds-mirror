@@ -1759,10 +1759,12 @@
     "@cmds/css-internal" "^8.1.0"
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/textarea@^16.1.2":
-  version "16.1.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/textarea/-/textarea-16.1.2.tgz#614579df5fad96f2fe9ea06ce3b250fbbea89b95"
-  integrity sha512-tX7D2y9DIdOHEaUmFiZiMIc1kS4oM2tRSwr2qJHIdzW6/R1EERyjQAJbOM4Tqn/e6725w/8iyrdkHyfmuDDHAA==
+"@cmds/textarea@^16.2.0":
+  version "16.2.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/textarea/-/textarea-16.2.0.tgz#b8dd4f8e8560d642292c9cec022f22fd0bcf0728"
+  integrity sha512-5+eFWhIeVf3rNd++YSI+KpcYje2eZXwpLW88mWhvQGDmpPotM5cuS0lG6FDIKDe77UxysIQa8lUHhuoqi2vgnw==
+  dependencies:
+    "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/toast@^11.1.1":
   version "11.1.1"
