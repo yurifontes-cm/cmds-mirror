@@ -3,7 +3,7 @@
 exports[`Textarea should render focused 1`] = `
 <div>
   <div
-    class="cmds-textarea"
+    class="cmds-textarea cmds-textarea--counter-position-bottom"
   >
     <label
       class="cmds-label"
@@ -27,7 +27,7 @@ exports[`Textarea should render focused 1`] = `
 exports[`Textarea should render with a hidden label 1`] = `
 <div>
   <div
-    class="cmds-textarea"
+    class="cmds-textarea cmds-textarea--counter-position-bottom"
   >
     <label
       class="cmds-g-visuallyhidden cmds-label"
@@ -50,7 +50,7 @@ exports[`Textarea should render with a hidden label 1`] = `
 exports[`Textarea should render with a placeholder 1`] = `
 <div>
   <div
-    class="cmds-textarea"
+    class="cmds-textarea cmds-textarea--counter-position-bottom"
   >
     <label
       class="cmds-label"
@@ -74,7 +74,7 @@ exports[`Textarea should render with a placeholder 1`] = `
 exports[`Textarea should render with a placeholder and pre-filled text 1`] = `
 <div>
   <div
-    class="cmds-textarea"
+    class="cmds-textarea cmds-textarea--counter-position-bottom"
   >
     <label
       class="cmds-label"
