@@ -1,7 +1,5 @@
 #### 16.3.0 (13 Sep 2023)
 * Add: `counterPosition` to be able to position the counter at the top.
-
-#### 16.2.0 (25 Aug 2023)
 * Add: qa hooks based on disabled and invalid.
 
 #### 16.1.2 (10 Jul 2023)
