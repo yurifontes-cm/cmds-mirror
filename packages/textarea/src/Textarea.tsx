@@ -14,6 +14,10 @@ interface Props {
      */
     counterSlot?: React.ReactNode;
     /**
+     * Sets the position of the counter.
+     */
+    counterPosition?: 'bottom' | 'top';
+    /**
      * Allows you to add descriptive text below the Textarea.
      */
     description?: React.ReactNode | React.ReactNode[];
@@ -101,6 +105,7 @@ interface Props {
 
 const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTextAreaElement>>(({
     counterSlot,
+    counterPosition = 'bottom',
     description,
     disabled,
     errorMessage,
@@ -138,6 +143,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                 'cmds-textarea--has-toolbar': toolbarSlot,
                 [`cmds-textarea--resize-${resize}`]: resize,
                 [`cmds-textarea--${height}`]: height,
+                [`cmds-textarea--counter-position-${counterPosition}`]: counterPosition,
             })}>
             <label
                 className={classNames({
