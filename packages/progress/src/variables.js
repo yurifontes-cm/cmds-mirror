@@ -29,7 +29,7 @@ const variables = [
         displayProperty: 'padding',
 	},
 	{
-		'id': '$cmds-progress-svg-border-radius',
+		'id': '$cmds-progress-bar-border-radius',
 		'value': '15',
 		category: categories.border,
         displayProperty: 'border-radius',

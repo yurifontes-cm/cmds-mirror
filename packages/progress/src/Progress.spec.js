@@ -120,9 +120,15 @@ describe('Progress', () => {
         expect(container.querySelector('.cmds-progress__action-slot')).toBeTruthy();
     });
 
-    it('should render pulsing animation when isPulsing', () => {
-        const {container} = render(<Progress color="green" isPulsing={true} />);
+    it('should render pulsing animation when isAnimated is true', () => {
+        const {container} = render(<Progress color="green" isAnimated={true} />);
 
-        expect(container.querySelector('.cmds-progress--is-pulsing')).toBeTruthy();
+        expect(container.querySelector('.cmds-progress--animation-style-pulsing')).toBeTruthy();
+    });
+
+    it('should render infinite animation when animation style is infinite', () => {
+        const {container} = render(<Progress color="green" isAnimated={true} animationStyle="infinite" />);
+
+        expect(container.querySelector('.cmds-progress--animation-style-infinite')).toBeTruthy();
     });
 });

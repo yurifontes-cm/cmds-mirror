@@ -1,4 +1,5 @@
 import React, {Component, useState} from 'react';
+import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {Progress} from '../src';
 
@@ -8,7 +9,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const customTheme = theme === 'custom'
         ? {
               trackColor: 'peachpuff',
-              backgroundColor: 'black',
+              backgroundColor: '#f0f',
               strokeWidth: '2px',
               borderRadius: '10px',
           }
@@ -59,7 +60,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     return (
-        <div className={exampleState.theme === 'dark' && 'c-preview-progress-dark-theme'}>
+        <div
+            className={classNames({
+            'c-preview-progress-dark-theme': exampleState.theme === 'dark',
+        })}>
             <Progress
                 ariaLabel={getLabel[exampleState.type]}
                 actionSlot={
@@ -72,15 +76,16 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 descriptionSlot={exampleState.hasDescriptionSlot && getDescription[exampleState.type]}
                 percentSlot={exampleState.hasPercentSlot && getPercentSlot[exampleState.type]}
                 percent={progPercent}
-                theme={theme}
+                theme={customTheme}
                 stepMax={totalStep}
                 stepNow={currentStep}
+                animationStyle={exampleState.isInfinite ? 'infinite' : 'pulsing'}
                 {...{
                     color: exampleState.color,
                     type: exampleState.type,
                     appearance: exampleState.appearance,
                     speed: exampleState.speed,
-                    isPulsing: exampleState.isPulsing,
+                    isAnimated: exampleState.isAnimated,
                 }}
             />
             <div>
@@ -92,6 +97,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         </div>
     );
 };
+
 
 const controls = [
     {
@@ -181,7 +187,11 @@ const controls = [
             },
             {
                 name: 'Pulsing animation',
-                id: 'isPulsing',
+                id: 'isAnimated',
+            },
+            {
+                name: 'Infinite animation',
+                id: 'isInfinite',
             },
         ],
     },
@@ -217,7 +227,8 @@ const controlSetup = {
         hasDescriptionSlot: true,
         hasPercentSlot: true,
         hasActionSlot: true,
-        isPulsing: false,
+        isAnimated: false,
+        isInfinite: false,
     },
 };
 
