@@ -10,9 +10,11 @@ interface PromotionalDialogProps {
     isFocusLockDisabled?: boolean;
     id: string;
     width: string;
+    children: React.ReactNode;
+    displaySlot?: React.ReactNode;
 }
 
-const PromotionalDialog = ({id, width = '600px', children, title, onClose, isDismissibleOutside, isFocusLockDisabled}: PropsWithChildren<PromotionalDialogProps>) => {
+const PromotionalDialog = ({children, displaySlot, id, width = '800px', title, onClose, isDismissibleOutside, isFocusLockDisabled}: PromotionalDialogProps) => {
     return (
       <div
           className={classNames({
@@ -26,7 +28,12 @@ const PromotionalDialog = ({id, width = '600px', children, title, onClose, isDis
                 id={id}
                 isFocusLockDisabled={isFocusLockDisabled}
                 width={width}
-                contentSlot={<React.Fragment>{children}</React.Fragment>}
+                contentSlot={
+                    <div className="cmds-promotional-dialog__layout">
+                        {children ? <div className="cmds-promotional-dialog__layout-slot cmds-promotional-dialog__content-slot">{children}</div> : null}
+                        {displaySlot ? <div className="cmds-promotional-dialog__layout-slot cmds-promotional-dialog__promotional-slot">{displaySlot}</div> : null}
+                    </div>
+                }
                 />
       </div>
     );

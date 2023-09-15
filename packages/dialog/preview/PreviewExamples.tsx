@@ -14,6 +14,7 @@ import {choiceDialogExamples} from './ChoiceDialogExamples';
 import {contentDialogExamples} from './ContentDialogExamples';
 import {contentToChoiceDialogExamples} from './ContentToChoiceDialogExamples';
 import {PromotionalDialog} from '../src';
+import { NewCampaignIllustration } from './Illustration';
 
 const controls = [
     {
@@ -422,17 +423,32 @@ const InteractivePromotionalExample = () => {
                 Open dialog example
             </Button>
             {isDialogActive
-            ? <PromotionalDialog onClose={() => {}} title="promo" id="promo-example" width={'600px'}>
-                <div className="c-promotional">
-                    <div className="c-promotional__column c-promotional__column1">
-                        Column 1
-                    </div>
-                    <div className="c-promotional__column c-promotional__column2">
-                        Column 2
-                    </div>
-
-                </div>
-            </PromotionalDialog> : null}
+            ? <PromotionalDialog
+                    width="900px"
+                    displaySlot={<div className="c-promotional-image">
+                        <NewCampaignIllustration />
+                    </div>} onClose={() => {}} title="promo" id="promo-example">
+                        <Spacing inside="base" between="base">
+                            <h2 className="cmds-typography-title-2">Add engagement segments</h2>
+                            <div>
+                                You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers.
+                                This will not affect the same subscribers in any other lists, even if they use the same email. This
+                                action cannot be undone.
+                            </div>
+                            <div>Are you sure you want to do this?</div>
+                            <Checkbox
+                                label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
+                                id="remove"
+                                name="example-dialog-delete"
+                                onChange={() => {
+                                    console.log('Choice clicked');
+                                }}
+                            />
+                            <Button id="add" appearance="flat-primary" size="full">
+                                Add feature
+                            </Button>
+                        </Spacing>
+                    </PromotionalDialog> : null}
         </div>
     )
 }

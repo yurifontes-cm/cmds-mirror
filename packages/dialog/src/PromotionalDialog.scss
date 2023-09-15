@@ -9,10 +9,37 @@ $cmds-promotional-dialog-large-screen-breakpoint: 1010px;
 $cmds-promotional-dialog-small-screen-footer-buffer: 64;
 $cmds-promotional-dialog-small-screen-footer-buffer-secondary-action: 80;
 
+:root {
+    --cmds-interface-dialog-promotional-layout: 1fr 1fr;
+}
+
 // 370
 .cmds-promotional-dialog .cmds-dialog {
     --cmds-g-icon-button-simple-icon-color: #fff;
     background: $cmds-g-color-white;
+}
+
+.cmds-promotional-dialog__layout {
+    display: grid;
+    grid-template-columns: var(--cmds-interface-dialog-promotional-layout);
+}
+
+.cmds-promotional-dialog__layout-slot {
+    display: flex;
+}
+
+.cmds-promotional-dialog__promotional-slot {
+    border-bottom-right-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.cmds-promotional-dialog__promotional-slot > * {
+    border-bottom-right-radius: inherit;
+    border-top-right-radius: inherit;
+}
+
+.cmds-promotional-dialog__layout-slot > * {
+   flex: 1 1 auto;
 }
 
 .cmds-promotional-dialog .cmds-dialog__position {
