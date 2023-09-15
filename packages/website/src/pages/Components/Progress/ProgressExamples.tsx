@@ -61,6 +61,9 @@ const controls = [
         name: 'Animation style',
         id: 'animationStyle',
         type: 'union',
+        hideGroup: (exampleState: any) => {
+            return exampleState.isAnimated === false;
+        },
         values: [
             {
                 name: 'Pulsing',
@@ -206,7 +209,7 @@ const ProgressExamples = () => {
                             <div style={{width: '100%'}}>
                                 <Progress
                                     isAnimated={exampleState.isAnimated}
-                                    animationStyle={exampleState.animationStyle}
+                                    animationStyle={exampleState.isAnimated && exampleState.animationStyle}
                                     actionSlot={
                                         exampleState.hasActionSlot && (
                                             <Button id="link-cancel" appearance="link-secondary">
