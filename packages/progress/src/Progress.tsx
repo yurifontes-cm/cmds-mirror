@@ -118,9 +118,9 @@ const Progress = ({
                     <div className="cmds-progress__bar-inner">
                         <div className="cmds-progress__foreground">
                             <div
-                                className="cmds-progress__foreground-color" style={animationStyle === 'pulsing' ? {
+                                className="cmds-progress__foreground-color" style={{
                                 transform: `scaleX(${scaleAmount})`,
-                            } : undefined} />
+                            }} />
                         </div>
                         <div className="cmds-progress__background" style={{backgroundColor}} />
                     </div>
