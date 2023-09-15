@@ -1,3 +1,7 @@
+#### 9.0.0 (15 Sep 2023)
+* Add: `--cmds-interface-progress-animation-speed-infinite` to give control to the speed of the inifinite animation in cases where the progress bar and speed scale oddly.
+* Change: naming convention on `animation` now correctly `--cmds-interface-progress-animation-speed-${name}`
+
 #### 8.0.0 (11 Sep 2023)
 * Change: rebuild `<Progress />` as pure html/css
 * Change: `isPulsing` is now `isAnimated`, as there are now more than one animation styles

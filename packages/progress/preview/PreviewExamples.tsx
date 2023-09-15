@@ -73,13 +73,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         </Button>
                     )
                 }
+                animationStyle={exampleState.animationStyle}
                 descriptionSlot={exampleState.hasDescriptionSlot && getDescription[exampleState.type]}
                 percentSlot={exampleState.hasPercentSlot && getPercentSlot[exampleState.type]}
                 percent={progPercent}
                 theme={customTheme}
                 stepMax={totalStep}
                 stepNow={currentStep}
-                animationStyle={exampleState.isInfinite ? 'infinite' : 'pulsing'}
                 {...{
                     color: exampleState.color,
                     type: exampleState.type,
@@ -169,6 +169,21 @@ const controls = [
         ],
     },
     {
+        name: 'Animation style',
+        id: 'animationStyle',
+        type: 'union',
+        values: [
+            {
+                name: 'Pusing',
+                id: 'pulsing',
+            },
+            {
+                name: 'Infinite',
+                id: 'infinite',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -186,12 +201,8 @@ const controls = [
                 id: 'hasActionSlot',
             },
             {
-                name: 'Pulsing animation',
+                name: 'Is animated',
                 id: 'isAnimated',
-            },
-            {
-                name: 'Infinite animation',
-                id: 'isInfinite',
             },
         ],
     },
@@ -228,7 +239,7 @@ const controlSetup = {
         hasPercentSlot: true,
         hasActionSlot: true,
         isAnimated: false,
-        isInfinite: false,
+        animationStyle: 'pulsing',
     },
 };
 

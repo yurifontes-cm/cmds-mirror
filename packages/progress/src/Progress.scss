@@ -9,8 +9,9 @@
     --cmds-interface-progress-description-text-color: $cmds-g-color-text-secondary-medium;
     --cmds-interface-progress-bar-height: rem(10);
     --cmds-interface-progress-bar-border-radius: rem($cmds-progress-bar-border-radius);
-    --cmds-interface-progress-pulsing-animation-name: CMDSProgressPulsing;
-    --cmds-interface-progress-pulsing-animation-speed: 1.25s;
+    --cmds-interface-progress-animation-name-pulsing: CMDSProgressPulsing;
+    --cmds-interface-progress-animation-speed-pulsing: 1.25s;
+    --cmds-interface-progress-animation-speed-infinite: 5s;
 }
 
 @keyframes CMDSProgressPulsing {
@@ -97,12 +98,12 @@
 }
 
 .cmds-progress.cmds-progress--is-animated.cmds-progress--animation-style-pulsing .cmds-progress__foreground-color {
-    animation: var(--cmds-interface-progress-pulsing-animation-name) linear
-        var(--cmds-interface-progress-pulsing-animation-speed) infinite forwards;
+    animation: var(--cmds-interface-progress-animation-name-pulsing) linear
+        var(--cmds-interface-progress-animation-speed-pulsing) infinite forwards;
 }
 
 .cmds-progress.cmds-progress--is-animated.cmds-progress--animation-style-infinite .cmds-progress__foreground-color {
-    animation: CMDSProgressInfinite linear 5s infinite forwards;
+    animation: CMDSProgressInfinite linear var(--cmds-interface-progress-animation-speed-infinite) infinite forwards;
 }
 
 .cmds-progress.cmds-progress--green .cmds-progress__foreground-color {
