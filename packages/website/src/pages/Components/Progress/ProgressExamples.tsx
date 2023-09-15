@@ -58,6 +58,21 @@ const controls = [
         ],
     },
     {
+        name: 'Animation style',
+        id: 'animationStyle',
+        type: 'union',
+        values: [
+            {
+                name: 'Pulsing',
+                id: 'pulsing',
+            },
+            {
+                name: 'Infinite',
+                id: 'infinite',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -77,6 +92,10 @@ const controls = [
             {
                 name: 'Custom theme',
                 id: 'hasCustomTheme',
+            },
+            {
+                name: 'Animated',
+                id: 'isAnimated',
             },
         ],
     },
@@ -100,6 +119,8 @@ const ProgressExamples = () => {
         hasDescriptionSlot: true,
         hasPercentSlot: true,
         hasActionSlot: true,
+        isAnimated: false,
+        animationStyle: 'pulsing',
     });
 
     useEffect(() => {
@@ -183,6 +204,7 @@ const ProgressExamples = () => {
                         isResizable={true}
                         componentSlot={
                             <Progress
+                                isAnimated={exampleState.isAnimated}
                                 actionSlot={
                                     exampleState.hasActionSlot && (
                                         <Button id="link-cancel" appearance="link-secondary">

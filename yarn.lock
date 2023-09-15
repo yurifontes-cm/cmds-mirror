@@ -1552,12 +1552,13 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/dialog@^8.0.0":
-  version "8.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-8.0.0.tgz#82d4ff314c791cbb0cf3cdbd4252cb7f0e34efb2"
-  integrity sha512-RrUEw1afOYLyo8uqu9lIgEjxmkTjWGgdCdwWv0U2T4QvL8jKD0HVR+VYSB8DN3cBC77XJ1e6s0+GMw27F4/GLQ==
+"@cmds/dialog@^9.0.0":
+  version "9.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-9.0.0.tgz#1be243bb9de74a4e613dab14c29af2fb6866a516"
+  integrity sha512-6NOyXNtrkkkOT7bomoNXCsQsobkhhtyhgTrSPVH8SQ0UlUkRKcgwjcYOEcwU6i3Xhzox6dnoOdbeUM3Rg99iVQ==
   dependencies:
     "@cmds/css-internal" "^8.2.0"
+    "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/divider@^4.1.0":
   version "4.1.0"
@@ -1714,12 +1715,13 @@
     es7-object-polyfill "^1.0.1"
     react-hotkeys "^2.0.0"
 
-"@cmds/progress@^7.2.0":
-  version "7.2.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/progress/-/progress-7.2.0.tgz#ee7b217d827fda5cbbdda5acbc14fd9bf5d3c272"
-  integrity sha512-r1yZiUa52lPXdJnYpxp2ooW9OYtW453Uc0tw3lJbMPOaUkfDttOi1Gla3R4PEVzV06kpGbEw0ruO/93GB6AqJg==
+"@cmds/progress@^7.3.0":
+  version "7.3.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/progress/-/progress-7.3.0.tgz#51d549cd014e22177fb440645435ce9953d9a5bd"
+  integrity sha512-RpvhGKJHJqEpWSfp0EgAnLh5ZkGMCaozf01YCcFtj8xLUISay5i/Lt2wKZg8CikrdLhnFxXhkXS1BYs/Py4QHA==
   dependencies:
     "@cmds/css-internal" "^8.2.0"
+    "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
 "@cmds/radio@^7.2.0":
