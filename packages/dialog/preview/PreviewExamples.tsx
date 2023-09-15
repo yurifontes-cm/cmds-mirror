@@ -13,6 +13,7 @@ import {alertDialogExamples} from './AlertDialogExamples';
 import {choiceDialogExamples} from './ChoiceDialogExamples';
 import {contentDialogExamples} from './ContentDialogExamples';
 import {contentToChoiceDialogExamples} from './ContentToChoiceDialogExamples';
+import {PromotionalDialog} from '../src';
 
 const controls = [
     {
@@ -196,7 +197,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const [isDialogActive, setDialogActive] = useState(false);
 
     const showContentScrollableExample = () =>
-        exampleState.hasDividers ? (
+        (exampleState.hasDividers ? (
             <Spacing inside="base" between="base">
                 <div>
                     You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers.
@@ -217,10 +218,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
             <Spacing inside="base">
                 The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
             </Spacing>
-        );
+        ));
 
     const showContentNotScrollableExample = (isDialogScrollable: boolean) =>
-        isDialogScrollable ? (
+        (isDialogScrollable ? (
             <Spacing inside="base">
                 <Spacing between="base" bottom="base">
                     <div>
@@ -317,7 +318,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             <Spacing inside="base">
                 <DialogTypeaheadExample />
             </Spacing>
-        );
+        ));
 
     return (
         <div>
@@ -325,7 +326,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 Open dialog example
             </Button>
             {isDialogActive && (
-                <div className={classNames({
+                <div
+                    className={classNames({
                     'c-custom-overlay': exampleState.hasCustomOverlayColor,
                     [`c-preview-dialog-${exampleState.theme}-theme`]: exampleState.theme,
                 })}>
@@ -411,6 +413,22 @@ const InteractiveExample = ({controlState: exampleState}) => {
     );
 };
 
+const InteractivePromotionalExample = () => {
+    const [isDialogActive, setDialogActive] = useState(false);
+
+    return (
+        <div>
+            <Button appearance="flat-primary" id="choice-dialog" onClick={() => setDialogActive(true)}>
+                Open dialog example
+            </Button>
+            {isDialogActive
+            ? <PromotionalDialog>
+                Hi
+            </PromotionalDialog> : null}
+        </div>
+    )
+}
+
 const addControlSetup = (example) => {
     return {
         ...example,
@@ -421,12 +439,43 @@ const addControlSetup = (example) => {
     }
 }
 
+const promotionalControls = [
+    {
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'Dialog (default)',
+                id: 'dialog',
+                default: true,
+            },
+            {
+                name: 'Takeover',
+                id: 'takeover',
+            },
+        ],
+    },
+];
+
+const promotionalControlSetup = {
+    controls: promotionalControls,
+    defaultState: {
+    },
+};
+
 const examples = [
     {
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
         controlSetup,
+    },
+    {
+        name: 'Promotional',
+        component: InteractivePromotionalExample,
+        category: 'Interactive',
+        controlSetup: promotionalControlSetup,
     },
     ...alertDialogExamples,
     ...choiceDialogExamples,
