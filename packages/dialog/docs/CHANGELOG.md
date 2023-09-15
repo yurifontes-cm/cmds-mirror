@@ -1,3 +1,6 @@
+#### 9.0.0 (11 Sep 2023)
+* Change: center `<ChoiceDialog />` vertically.
+
 #### 8.0.0 (9 Aug 2023)
 * Change: Remove “Close” tooltip from close button.
 * Add: CSS custom properties for global theming/customisation.
