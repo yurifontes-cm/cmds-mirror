@@ -28,12 +28,16 @@ const customProps = [
         description: 'Sets the border radius of the sides of the progress bar',
     },
     {
-        name: '--cmds-interface-progress-pulsing-animation-name',
+        name: '--cmds-interface-progress-animation-name-pulsing',
         description: 'Default animation name',
     },
     {
-        name: '--cmds-interface-progress-pulsing-animation-speed',
-        description: 'Default animation speed',
+        name: '--cmds-interface-progress-animation-speed-pulsing',
+        description: 'Default animation speed for pulsing',
+    },
+    {
+        name: '--cmds-interface-progress-animation-speed-infinite',
+        description: 'Default animation speed for infinite',
     },
 ];
 
