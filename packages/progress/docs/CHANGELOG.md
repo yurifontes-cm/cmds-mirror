@@ -1,9 +1,8 @@
-#### 9.0.1 (15 Sep 2023)
-* Fix: Defensive fix to stop a possible scenario where switching between `isAnimated` true and false could cause the `false` condition to fill the entire bar.
-
 #### 9.0.0 (15 Sep 2023)
 * Add: `--cmds-interface-progress-animation-speed-infinite` to give control to the speed of the inifinite animation in cases where the progress bar and speed scale oddly.
 * Change: naming convention on `animation` now correctly `--cmds-interface-progress-animation-speed-${name}`
+* Fix: Defensive fix to stop a possible scenario where switching between `isAnimated` true and false could cause the `false` condition to fill the entire bar.
+
 
 #### 8.0.0 (11 Sep 2023)
 * Change: rebuild `<Progress />` as pure html/css
