@@ -22,6 +22,7 @@ module.exports = {
                         console.log(chalk.red('Debug: ', debug));
                         process.exit(1);
                     }
+                    return value + 'px';
                 },
                 rem(value, debug) {
                     if (isNaN(value)) {
@@ -30,7 +31,7 @@ module.exports = {
                         console.log(chalk.red('Debug: ', debug));
                         process.exit(1);
                     }
-                    return pixel / 16 + 'rem';
+                    return value / 16 + 'rem';
                 },
                 em(value, debug) {
                     if (isNaN(value, debug)) {
@@ -39,7 +40,7 @@ module.exports = {
                         console.log(chalk.red('Debug: ', debug));
                         process.exit(1);
                     }
-                    return pixel / 16 + 'em';
+                    return value / 16 + 'em';
                 },
             },
         }),

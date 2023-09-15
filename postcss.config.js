@@ -15,32 +15,32 @@ module.exports = {
         postcssRgba(),
         postcssFunction({
             functions: {
-                rem(pixel, debug) {
-                    if (isNaN(pixel)) {
-                        console.log(chalk.red(pixel));
-                        console.log(chalk.red('Error: Broken rem function call'));
-                        console.log(chalk.red('Debug: ', debug));
-                        process.exit(1);
-                    }
-                    return pixel / 16 + 'rem';
-                },
-                px(pixel, debug) {
-                    if (isNaN(pixel)) {
-                        console.log(chalk.red(pixel));
+                px(value, debug) {
+                    if (isNaN(value)) {
                         console.log(chalk.red('Error: Broken px function call'));
+                        console.log(chalk.red('Value: ', value));
                         console.log(chalk.red('Debug: ', debug));
                         process.exit(1);
                     }
-                    return pixel + 'px';
+                    return value + 'px';
                 },
-                em(pixel, debug) {
-                    if (isNaN(pixel)) {
-                        console.log(chalk.red(pixel));
-                        console.log(chalk.red('Error: Broken em function call'));
+                rem(value, debug) {
+                    if (isNaN(value)) {
+                        console.log(chalk.red('Error: Broken rem function call'));
+                        console.log(chalk.red('Value: ', value));
                         console.log(chalk.red('Debug: ', debug));
                         process.exit(1);
                     }
-                    return pixel / 16 + 'em';
+                    return value / 16 + 'rem';
+                },
+                em(value, debug) {
+                    if (isNaN(value, debug)) {
+                        console.log(chalk.red('Error: Broken em function call'));
+                        console.log(chalk.red('Value: ', value));
+                        console.log(chalk.red('Debug: ', debug));
+                        process.exit(1);
+                    }
+                    return value / 16 + 'em';
                 },
             },
         }),
