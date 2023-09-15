@@ -2,8 +2,6 @@
 @import './ComponentVariables.scss';
 
 .cmds-textarea {
-    position: relative;
-
     --solar-interface-textarea-background-color: var(--cmds-g-form-background-color, $cmds-textarea-background-color);
     --solar-interface-textarea-text-color: var(--cmds-g-form-text-color, $cmds-textarea-text-color);
 
@@ -27,6 +25,7 @@
         --cmds-g-form-focus-outer-ring-color,
         $cmds-textarea-focus-outer-ring-color
     );
+    position: relative;
 }
 
 .cmds-textarea:focus-within {
