@@ -422,8 +422,16 @@ const InteractivePromotionalExample = () => {
                 Open dialog example
             </Button>
             {isDialogActive
-            ? <PromotionalDialog>
-                Hi
+            ? <PromotionalDialog onClose={() => {}} title="promo" id="promo-example" width={'600px'}>
+                <div className="c-promotional">
+                    <div className="c-promotional__column c-promotional__column1">
+                        Column 1
+                    </div>
+                    <div className="c-promotional__column c-promotional__column2">
+                        Column 2
+                    </div>
+
+                </div>
             </PromotionalDialog> : null}
         </div>
     )

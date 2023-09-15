@@ -123,3 +123,20 @@ code {
     --cmds-interface-create-dialog-panel-border-color: #999;
     --cmds-interface-create-dialog-panel-focus-ring-color: var(--cmds-g-color-focus);
 }
+
+
+.c-promotional {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.c-promotional__column {
+    padding: 1rem;
+}
+
+.c-promotional__column2 {
+    border-bottom-right-radius: 8px;
+    border-top-right-radius: 8px;
+    background: #2a2941;
+    color: #fff;
+}
