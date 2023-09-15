@@ -204,25 +204,25 @@ const ProgressExamples = () => {
                         isResizable={true}
                         componentSlot={
                             <div style={{width: '100%'}}>
-                            <Progress
-                                isAnimated={exampleState.isAnimated}
-                                animationStyle={exampleState.animationStyle}
-                                actionSlot={
-                                    exampleState.hasActionSlot && (
-                                        <Button id="link-cancel" appearance="link-secondary">
-                                            Cancel
-                                        </Button>
-                                    )
-                                }
-                                descriptionSlot={exampleState.hasDescriptionSlot && showDescription[exampleState.type]}
-                                percentSlot={exampleState.hasPercentSlot && getPercentSlot[exampleState.type]}
-                                percent={50}
-                                {...{
-                                    color: exampleState.color,
-                                    type: exampleState.type,
-                                    appearance: exampleState.appearance,
-                                    theme,
-                                }}
+                                <Progress
+                                    isAnimated={exampleState.isAnimated}
+                                    animationStyle={exampleState.animationStyle}
+                                    actionSlot={
+                                        exampleState.hasActionSlot && (
+                                            <Button id="link-cancel" appearance="link-secondary">
+                                                Cancel
+                                            </Button>
+                                        )
+                                    }
+                                    descriptionSlot={exampleState.hasDescriptionSlot && showDescription[exampleState.type]}
+                                    percentSlot={exampleState.hasPercentSlot && getPercentSlot[exampleState.type]}
+                                    percent={50}
+                                    {...{
+                                        color: exampleState.color,
+                                        type: exampleState.type,
+                                        appearance: exampleState.appearance,
+                                        theme,
+                                    }}
                             />
                             </div>
                         }
@@ -268,7 +268,9 @@ const Example = () => {${exampleState.type === 'steps' ? `
                 ? `
             appearance="${exampleState.appearance}"`
                 : ``
-        }${exampleState.color
+        }${exampleState.isAnimated ? `
+            isAnimated={${exampleState.isAnimated}}
+            animationStyle="${exampleState.animationStyle}"` : ``}${exampleState.color
                 ? `
             color="${exampleState.color}"`
                 : ``
