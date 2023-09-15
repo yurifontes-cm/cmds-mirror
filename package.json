@@ -83,7 +83,7 @@
     "@cmds/meter": "^0.3.6",
     "@cmds/modal": "^16.2.1",
     "@cmds/overflow-menu": "^10.2.1",
-    "@cmds/progress": "^7.3.0",
+    "@cmds/progress": "^8.0.0",
     "@cmds/radio": "^7.2.0",
     "@cmds/search": "^4.0.1",
     "@cmds/select": "^15.1.0",
