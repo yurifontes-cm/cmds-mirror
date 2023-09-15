@@ -18,21 +18,24 @@ module.exports = {
                 px(value, debug) {
                     if (isNaN(value)) {
                         console.log(chalk.red('Error: Broken px function call'));
+                        console.log(chalk.red('Value: ', value));
                         console.log(chalk.red('Debug: ', debug));
                         process.exit(1);
                     }
                 },
-                rem(pixel, debug) {
-                    if (isNaN(pixel)) {
+                rem(value, debug) {
+                    if (isNaN(value)) {
                         console.log(chalk.red('Error: Broken rem function call'));
+                        console.log(chalk.red('Value: ', value));
                         console.log(chalk.red('Debug: ', debug));
                         process.exit(1);
                     }
                     return pixel / 16 + 'rem';
                 },
-                em(pixel) {
-                    if (isNaN(pixel, debug)) {
+                em(value, debug) {
+                    if (isNaN(value, debug)) {
                         console.log(chalk.red('Error: Broken em function call'));
+                        console.log(chalk.red('Value: ', value));
                         console.log(chalk.red('Debug: ', debug));
                         process.exit(1);
                     }
