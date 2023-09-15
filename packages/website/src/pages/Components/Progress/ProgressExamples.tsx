@@ -205,6 +205,7 @@ const ProgressExamples = () => {
                         componentSlot={
                             <Progress
                                 isAnimated={exampleState.isAnimated}
+                                animationStyle={exampleState.animationStyle}
                                 actionSlot={
                                     exampleState.hasActionSlot && (
                                         <Button id="link-cancel" appearance="link-secondary">
