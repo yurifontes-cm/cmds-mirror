@@ -203,6 +203,7 @@ const ProgressExamples = () => {
                     <ExampleRender
                         isResizable={true}
                         componentSlot={
+                            <div style={{width: '100%'}}>
                             <Progress
                                 isAnimated={exampleState.isAnimated}
                                 animationStyle={exampleState.animationStyle}
@@ -223,6 +224,7 @@ const ProgressExamples = () => {
                                     theme,
                                 }}
                             />
+                            </div>
                         }
                     />
                     <ExampleControls
