@@ -238,6 +238,24 @@ const InteractiveSimpleExample = ({controlState: exampleState}) => {
     )
 }
 
+const MultipleInteractiveSimpleExample = () => {
+    const [isOneOpen, setIsOneOpen] = useState(false);
+    const [isTwoOpen, setIsTwoOpen] = useState(false);
+
+    return (
+        <div>
+            <button type="button" onClick={() => setIsOneOpen(true)}>Trigger drinks menu one</button>
+            <button type="button" onClick={() => setIsTwoOpen(true)}>Trigger drinks menu two</button>
+            <SimpleDrinksMenu size="large" onClose={() => setIsOneOpen(false)} id="one" heading="First" isOpen={isOneOpen}>
+                Hi from number 1
+            </SimpleDrinksMenu>
+            <SimpleDrinksMenu size="large" onClose={() => setIsTwoOpen(false)} id="two" heading="Second" isOpen={isTwoOpen}>
+                Hi from number 2
+            </SimpleDrinksMenu>
+        </div>
+    )
+}
+
 const examples = [
     {
         name: 'Interactive',
@@ -249,6 +267,12 @@ const examples = [
         name: 'Simple DrinksMenu',
         category: 'Interactive',
         component: InteractiveSimpleExample,
+        controlSetup: simpleControlSetup,
+    },
+    {
+        name: 'Multiple Simple DrinksMenu',
+        category: 'Interactive',
+        component: MultipleInteractiveSimpleExample,
         controlSetup: simpleControlSetup,
     },
     ...staticExamples,
