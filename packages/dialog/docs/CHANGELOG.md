@@ -1,3 +1,6 @@
+#### 9.1.0 (15 Sep 2023)
+* Add: `<PromotionalDialog />` variant.
+
 #### 9.0.0 (11 Sep 2023)
 * Change: center `<ChoiceDialog />` vertically.
 
