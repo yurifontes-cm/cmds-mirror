@@ -5,12 +5,16 @@ const globalTokens = rawGlobaltokens;
 
 const generateProp = ({name, id, value}) => {
 
+  // grab the id and split by `-` to get the prefix
+
+  const prefix = name.split('-');
+
   return {
     [`${name}`] :{
-      prefix: '--cmds-g',
+      prefix: `--${name}`,
       scope: 'scss',
       description: `${value}`,
-      body: [`${id}`],
+      body: [`/* Default: ${value} /*`, `${id}`],
     },
   }
 }
@@ -25,9 +29,11 @@ const createSnippetsFile = () => {
             return acc;
         }
 
-        const customPropId = `--${id.slice(1)}`;
+        const rawId = id.slice(1);
 
-        const generatedSnippetCode = generateProp({name: customPropId, id: customPropId, value: actualvalue});
+        const customPropId = `--${rawId}`;
+
+        const generatedSnippetCode = generateProp({name: rawId, id: customPropId, value: actualvalue});
 
         return {
             ...acc,
