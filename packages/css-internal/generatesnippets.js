@@ -12,7 +12,7 @@ const generateProp = ({name, id, value}) => {
       },`;
 }
 
-const createTokenMapFile = () => {
+const createSnippetsFile = () => {
     const targetFile = './cmds-custom-props.code-snippets';
 
     const tokenMap = globalTokens.reduce((acc, curr) => {
@@ -41,5 +41,5 @@ const createTokenMapFile = () => {
 
 }
 
-createTokenMapFile();
+createSnippetsFile();
 
