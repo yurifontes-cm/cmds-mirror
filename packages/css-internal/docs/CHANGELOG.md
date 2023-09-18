@@ -1,3 +1,6 @@
+#### 8.3.0 (18 Sep 2023)
+* Add: Automatically generated custom property snippets for VS Code `cmds-custom-props.code-snippets`.
+
 #### 8.2.0 (17 Jul 2023)
 * Add: Form control-related global tokens for checkbox and radio elements.
 
