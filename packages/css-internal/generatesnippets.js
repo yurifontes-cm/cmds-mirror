@@ -14,7 +14,7 @@ const generateProp = ({name, id, value}) => {
       prefix: `--${name}`,
       scope: 'scss',
       description: `${value}`,
-      body: [`/* Default: ${value} /*`, `${id}`],
+      body: [`/* Default: ${value} */`, `${id}`],
     },
   }
 }
