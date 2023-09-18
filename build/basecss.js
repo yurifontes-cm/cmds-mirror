@@ -97,6 +97,13 @@ module.exports = function(env = 'dev') {
                     },
                     to: 'grid.scss',
                 },
+                {
+                    from: {
+                        glob: `${process.cwd()}/cmds-csslibrary.code-snippets`,
+                        dot: true,
+                    },
+                    to: 'cmds-csslibrary.code-snippets'
+                }
             ]),
             new MiniCssExtractPlugin({
                 filename: `cmds.css`,

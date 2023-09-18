@@ -1,0 +1,3130 @@
+{
+	"className cmds-g-block": {
+		"prefix": [
+			"className=\"cmds-g-block\"",
+			"\"cmds-g-block\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-block"
+		]
+	},
+	"cmds-g-block": {
+		"prefix": [
+			"cmds-g-block",
+			" cmds-g-block",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-block"
+		]
+	},
+	"className cmds-g-visuallyhidden": {
+		"prefix": [
+			"className=\"cmds-g-visuallyhidden\"",
+			"\"cmds-g-visuallyhidden\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-visuallyhidden"
+		]
+	},
+	"cmds-g-visuallyhidden": {
+		"prefix": [
+			"cmds-g-visuallyhidden",
+			" cmds-g-visuallyhidden",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-visuallyhidden"
+		]
+	},
+	"className cmds-g-hidden": {
+		"prefix": [
+			"className=\"cmds-g-hidden\"",
+			"\"cmds-g-hidden\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-hidden"
+		]
+	},
+	"cmds-g-hidden": {
+		"prefix": [
+			"cmds-g-hidden",
+			" cmds-g-hidden",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-hidden"
+		]
+	},
+	"className cmds-g-invisible": {
+		"prefix": [
+			"className=\"cmds-g-invisible\"",
+			"\"cmds-g-invisible\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-invisible"
+		]
+	},
+	"cmds-g-invisible": {
+		"prefix": [
+			"cmds-g-invisible",
+			" cmds-g-invisible",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-invisible"
+		]
+	},
+	"className cmds-g-clearfix": {
+		"prefix": [
+			"className=\"cmds-g-clearfix\"",
+			"\"cmds-g-clearfix\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-clearfix"
+		]
+	},
+	"cmds-g-clearfix": {
+		"prefix": [
+			"cmds-g-clearfix",
+			" cmds-g-clearfix",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-clearfix"
+		]
+	},
+	"className cmds-g-reveal__target": {
+		"prefix": [
+			"className=\"cmds-g-reveal__target\"",
+			"\"cmds-g-reveal__target\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-reveal__target"
+		]
+	},
+	"cmds-g-reveal__target": {
+		"prefix": [
+			"cmds-g-reveal__target",
+			" cmds-g-reveal__target",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-reveal__target"
+		]
+	},
+	"className cmds-g-break-word": {
+		"prefix": [
+			"className=\"cmds-g-break-word\"",
+			"\"cmds-g-break-word\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-break-word"
+		]
+	},
+	"cmds-g-break-word": {
+		"prefix": [
+			"cmds-g-break-word",
+			" cmds-g-break-word",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-break-word"
+		]
+	},
+	"className cmds-g-line-clamp": {
+		"prefix": [
+			"className=\"cmds-g-line-clamp\"",
+			"\"cmds-g-line-clamp\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-line-clamp"
+		]
+	},
+	"cmds-g-line-clamp": {
+		"prefix": [
+			"cmds-g-line-clamp",
+			" cmds-g-line-clamp",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-line-clamp"
+		]
+	},
+	"className cmds-g-single-line-clamp": {
+		"prefix": [
+			"className=\"cmds-g-single-line-clamp\"",
+			"\"cmds-g-single-line-clamp\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-single-line-clamp"
+		]
+	},
+	"cmds-g-single-line-clamp": {
+		"prefix": [
+			"cmds-g-single-line-clamp",
+			" cmds-g-single-line-clamp",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-single-line-clamp"
+		]
+	},
+	"className cmds-g-truncate": {
+		"prefix": [
+			"className=\"cmds-g-truncate\"",
+			"\"cmds-g-truncate\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-truncate"
+		]
+	},
+	"cmds-g-truncate": {
+		"prefix": [
+			"cmds-g-truncate",
+			" cmds-g-truncate",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-truncate"
+		]
+	},
+	"className cmds-g-layout-pinned": {
+		"prefix": [
+			"className=\"cmds-g-layout-pinned\"",
+			"\"cmds-g-layout-pinned\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-pinned"
+		]
+	},
+	"cmds-g-layout-pinned": {
+		"prefix": [
+			"cmds-g-layout-pinned",
+			" cmds-g-layout-pinned",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-pinned"
+		]
+	},
+	"className cmds-g-layout-vertical-center": {
+		"prefix": [
+			"className=\"cmds-g-layout-vertical-center\"",
+			"\"cmds-g-layout-vertical-center\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-vertical-center"
+		]
+	},
+	"cmds-g-layout-vertical-center": {
+		"prefix": [
+			"cmds-g-layout-vertical-center",
+			" cmds-g-layout-vertical-center",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-vertical-center"
+		]
+	},
+	"className cmds-g-layout-horizontal-center": {
+		"prefix": [
+			"className=\"cmds-g-layout-horizontal-center\"",
+			"\"cmds-g-layout-horizontal-center\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-horizontal-center"
+		]
+	},
+	"cmds-g-layout-horizontal-center": {
+		"prefix": [
+			"cmds-g-layout-horizontal-center",
+			" cmds-g-layout-horizontal-center",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-horizontal-center"
+		]
+	},
+	"className cmds-g-layout-grouping": {
+		"prefix": [
+			"className=\"cmds-g-layout-grouping\"",
+			"\"cmds-g-layout-grouping\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-grouping"
+		]
+	},
+	"cmds-g-layout-grouping": {
+		"prefix": [
+			"cmds-g-layout-grouping",
+			" cmds-g-layout-grouping",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-grouping"
+		]
+	},
+	"className cmds-g-layout-grouping--small": {
+		"prefix": [
+			"className=\"cmds-g-layout-grouping--small\"",
+			"\"cmds-g-layout-grouping--small\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-grouping--small"
+		]
+	},
+	"cmds-g-layout-grouping--small": {
+		"prefix": [
+			"cmds-g-layout-grouping--small",
+			" cmds-g-layout-grouping--small",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-grouping--small"
+		]
+	},
+	"className cmds-g-layout-grouping--tiny": {
+		"prefix": [
+			"className=\"cmds-g-layout-grouping--tiny\"",
+			"\"cmds-g-layout-grouping--tiny\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-grouping--tiny"
+		]
+	},
+	"cmds-g-layout-grouping--tiny": {
+		"prefix": [
+			"cmds-g-layout-grouping--tiny",
+			" cmds-g-layout-grouping--tiny",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-grouping--tiny"
+		]
+	},
+	"className cmds-g-layout-grouping--wrap": {
+		"prefix": [
+			"className=\"cmds-g-layout-grouping--wrap\"",
+			"\"cmds-g-layout-grouping--wrap\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-grouping--wrap"
+		]
+	},
+	"cmds-g-layout-grouping--wrap": {
+		"prefix": [
+			"cmds-g-layout-grouping--wrap",
+			" cmds-g-layout-grouping--wrap",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-grouping--wrap"
+		]
+	},
+	"className cmds-g-layout-contain-192": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-192\"",
+			"\"cmds-g-layout-contain-192\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-192"
+		]
+	},
+	"cmds-g-layout-contain-192": {
+		"prefix": [
+			"cmds-g-layout-contain-192",
+			" cmds-g-layout-contain-192",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-192"
+		]
+	},
+	"className cmds-g-layout-contain-232": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-232\"",
+			"\"cmds-g-layout-contain-232\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-232"
+		]
+	},
+	"cmds-g-layout-contain-232": {
+		"prefix": [
+			"cmds-g-layout-contain-232",
+			" cmds-g-layout-contain-232",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-232"
+		]
+	},
+	"className cmds-g-layout-contain-304": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-304\"",
+			"\"cmds-g-layout-contain-304\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-304"
+		]
+	},
+	"cmds-g-layout-contain-304": {
+		"prefix": [
+			"cmds-g-layout-contain-304",
+			" cmds-g-layout-contain-304",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-304"
+		]
+	},
+	"className cmds-g-layout-contain-320": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-320\"",
+			"\"cmds-g-layout-contain-320\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-320"
+		]
+	},
+	"cmds-g-layout-contain-320": {
+		"prefix": [
+			"cmds-g-layout-contain-320",
+			" cmds-g-layout-contain-320",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-320"
+		]
+	},
+	"className cmds-g-layout-contain-400": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-400\"",
+			"\"cmds-g-layout-contain-400\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-400"
+		]
+	},
+	"cmds-g-layout-contain-400": {
+		"prefix": [
+			"cmds-g-layout-contain-400",
+			" cmds-g-layout-contain-400",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-400"
+		]
+	},
+	"className cmds-g-layout-contain-480": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-480\"",
+			"\"cmds-g-layout-contain-480\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-480"
+		]
+	},
+	"cmds-g-layout-contain-480": {
+		"prefix": [
+			"cmds-g-layout-contain-480",
+			" cmds-g-layout-contain-480",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-480"
+		]
+	},
+	"className cmds-g-layout-contain-560": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-560\"",
+			"\"cmds-g-layout-contain-560\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-560"
+		]
+	},
+	"cmds-g-layout-contain-560": {
+		"prefix": [
+			"cmds-g-layout-contain-560",
+			" cmds-g-layout-contain-560",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-560"
+		]
+	},
+	"className cmds-g-layout-contain-664": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-664\"",
+			"\"cmds-g-layout-contain-664\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-664"
+		]
+	},
+	"cmds-g-layout-contain-664": {
+		"prefix": [
+			"cmds-g-layout-contain-664",
+			" cmds-g-layout-contain-664",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-664"
+		]
+	},
+	"className cmds-g-layout-contain-768": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-768\"",
+			"\"cmds-g-layout-contain-768\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-768"
+		]
+	},
+	"cmds-g-layout-contain-768": {
+		"prefix": [
+			"cmds-g-layout-contain-768",
+			" cmds-g-layout-contain-768",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-768"
+		]
+	},
+	"className cmds-g-layout-contain-800": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-800\"",
+			"\"cmds-g-layout-contain-800\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-800"
+		]
+	},
+	"cmds-g-layout-contain-800": {
+		"prefix": [
+			"cmds-g-layout-contain-800",
+			" cmds-g-layout-contain-800",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-800"
+		]
+	},
+	"className cmds-g-layout-contain-896": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-896\"",
+			"\"cmds-g-layout-contain-896\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-896"
+		]
+	},
+	"cmds-g-layout-contain-896": {
+		"prefix": [
+			"cmds-g-layout-contain-896",
+			" cmds-g-layout-contain-896",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-896"
+		]
+	},
+	"className cmds-g-layout-contain-960": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-960\"",
+			"\"cmds-g-layout-contain-960\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-960"
+		]
+	},
+	"cmds-g-layout-contain-960": {
+		"prefix": [
+			"cmds-g-layout-contain-960",
+			" cmds-g-layout-contain-960",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-960"
+		]
+	},
+	"className cmds-g-layout-contain-1200": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-1200\"",
+			"\"cmds-g-layout-contain-1200\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-1200"
+		]
+	},
+	"cmds-g-layout-contain-1200": {
+		"prefix": [
+			"cmds-g-layout-contain-1200",
+			" cmds-g-layout-contain-1200",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-1200"
+		]
+	},
+	"className cmds-g-layout-contain-1600": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-1600\"",
+			"\"cmds-g-layout-contain-1600\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-1600"
+		]
+	},
+	"cmds-g-layout-contain-1600": {
+		"prefix": [
+			"cmds-g-layout-contain-1600",
+			" cmds-g-layout-contain-1600",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-1600"
+		]
+	},
+	"className cmds-g-layout-contain-center": {
+		"prefix": [
+			"className=\"cmds-g-layout-contain-center\"",
+			"\"cmds-g-layout-contain-center\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-layout-contain-center"
+		]
+	},
+	"cmds-g-layout-contain-center": {
+		"prefix": [
+			"cmds-g-layout-contain-center",
+			" cmds-g-layout-contain-center",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-layout-contain-center"
+		]
+	},
+	"className cmds-g-position-bottom-center": {
+		"prefix": [
+			"className=\"cmds-g-position-bottom-center\"",
+			"\"cmds-g-position-bottom-center\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-position-bottom-center"
+		]
+	},
+	"cmds-g-position-bottom-center": {
+		"prefix": [
+			"cmds-g-position-bottom-center",
+			" cmds-g-position-bottom-center",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-position-bottom-center"
+		]
+	},
+	"className cmds-g-position-bottom-left": {
+		"prefix": [
+			"className=\"cmds-g-position-bottom-left\"",
+			"\"cmds-g-position-bottom-left\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-position-bottom-left"
+		]
+	},
+	"cmds-g-position-bottom-left": {
+		"prefix": [
+			"cmds-g-position-bottom-left",
+			" cmds-g-position-bottom-left",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-position-bottom-left"
+		]
+	},
+	"className cmds-g-position-bottom-right": {
+		"prefix": [
+			"className=\"cmds-g-position-bottom-right\"",
+			"\"cmds-g-position-bottom-right\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-position-bottom-right"
+		]
+	},
+	"cmds-g-position-bottom-right": {
+		"prefix": [
+			"cmds-g-position-bottom-right",
+			" cmds-g-position-bottom-right",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-position-bottom-right"
+		]
+	},
+	"className cmds-g-position-center-left": {
+		"prefix": [
+			"className=\"cmds-g-position-center-left\"",
+			"\"cmds-g-position-center-left\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-position-center-left"
+		]
+	},
+	"cmds-g-position-center-left": {
+		"prefix": [
+			"cmds-g-position-center-left",
+			" cmds-g-position-center-left",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-position-center-left"
+		]
+	},
+	"className cmds-g-position-center-right": {
+		"prefix": [
+			"className=\"cmds-g-position-center-right\"",
+			"\"cmds-g-position-center-right\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-position-center-right"
+		]
+	},
+	"cmds-g-position-center-right": {
+		"prefix": [
+			"cmds-g-position-center-right",
+			" cmds-g-position-center-right",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-position-center-right"
+		]
+	},
+	"className cmds-g-position-top-center": {
+		"prefix": [
+			"className=\"cmds-g-position-top-center\"",
+			"\"cmds-g-position-top-center\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-position-top-center"
+		]
+	},
+	"cmds-g-position-top-center": {
+		"prefix": [
+			"cmds-g-position-top-center",
+			" cmds-g-position-top-center",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-position-top-center"
+		]
+	},
+	"className cmds-g-position-top-left": {
+		"prefix": [
+			"className=\"cmds-g-position-top-left\"",
+			"\"cmds-g-position-top-left\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-position-top-left"
+		]
+	},
+	"cmds-g-position-top-left": {
+		"prefix": [
+			"cmds-g-position-top-left",
+			" cmds-g-position-top-left",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-position-top-left"
+		]
+	},
+	"className cmds-g-position-top-right": {
+		"prefix": [
+			"className=\"cmds-g-position-top-right\"",
+			"\"cmds-g-position-top-right\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-position-top-right"
+		]
+	},
+	"cmds-g-position-top-right": {
+		"prefix": [
+			"cmds-g-position-top-right",
+			" cmds-g-position-top-right",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-position-top-right"
+		]
+	},
+	"className cmds-elevation-level-0": {
+		"prefix": [
+			"className=\"cmds-elevation-level-0\"",
+			"\"cmds-elevation-level-0\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-elevation-level-0"
+		]
+	},
+	"cmds-elevation-level-0": {
+		"prefix": [
+			"cmds-elevation-level-0",
+			" cmds-elevation-level-0",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-elevation-level-0"
+		]
+	},
+	"className cmds-elevation-level-1": {
+		"prefix": [
+			"className=\"cmds-elevation-level-1\"",
+			"\"cmds-elevation-level-1\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-elevation-level-1"
+		]
+	},
+	"cmds-elevation-level-1": {
+		"prefix": [
+			"cmds-elevation-level-1",
+			" cmds-elevation-level-1",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-elevation-level-1"
+		]
+	},
+	"className cmds-elevation-level-2": {
+		"prefix": [
+			"className=\"cmds-elevation-level-2\"",
+			"\"cmds-elevation-level-2\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-elevation-level-2"
+		]
+	},
+	"cmds-elevation-level-2": {
+		"prefix": [
+			"cmds-elevation-level-2",
+			" cmds-elevation-level-2",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-elevation-level-2"
+		]
+	},
+	"className cmds-elevation-level-3": {
+		"prefix": [
+			"className=\"cmds-elevation-level-3\"",
+			"\"cmds-elevation-level-3\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-elevation-level-3"
+		]
+	},
+	"cmds-elevation-level-3": {
+		"prefix": [
+			"cmds-elevation-level-3",
+			" cmds-elevation-level-3",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-elevation-level-3"
+		]
+	},
+	"className cmds-focus-button": {
+		"prefix": [
+			"className=\"cmds-focus-button\"",
+			"\"cmds-focus-button\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-focus-button"
+		]
+	},
+	"cmds-focus-button": {
+		"prefix": [
+			"cmds-focus-button",
+			" cmds-focus-button",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-focus-button"
+		]
+	},
+	"className cmds-focus-anchor": {
+		"prefix": [
+			"className=\"cmds-focus-anchor\"",
+			"\"cmds-focus-anchor\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-focus-anchor"
+		]
+	},
+	"cmds-focus-anchor": {
+		"prefix": [
+			"cmds-focus-anchor",
+			" cmds-focus-anchor",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-focus-anchor"
+		]
+	},
+	"className cmds-l-container": {
+		"prefix": [
+			"className=\"cmds-l-container\"",
+			"\"cmds-l-container\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-l-container"
+		]
+	},
+	"cmds-l-container": {
+		"prefix": [
+			"cmds-l-container",
+			" cmds-l-container",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-l-container"
+		]
+	},
+	"className cmds-l-fixed-header": {
+		"prefix": [
+			"className=\"cmds-l-fixed-header\"",
+			"\"cmds-l-fixed-header\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-l-fixed-header"
+		]
+	},
+	"cmds-l-fixed-header": {
+		"prefix": [
+			"cmds-l-fixed-header",
+			" cmds-l-fixed-header",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-l-fixed-header"
+		]
+	},
+	"className cmds-l-fixed-header__header": {
+		"prefix": [
+			"className=\"cmds-l-fixed-header__header\"",
+			"\"cmds-l-fixed-header__header\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-l-fixed-header__header"
+		]
+	},
+	"cmds-l-fixed-header__header": {
+		"prefix": [
+			"cmds-l-fixed-header__header",
+			" cmds-l-fixed-header__header",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-l-fixed-header__header"
+		]
+	},
+	"className cmds-l-fixed-header__main": {
+		"prefix": [
+			"className=\"cmds-l-fixed-header__main\"",
+			"\"cmds-l-fixed-header__main\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-l-fixed-header__main"
+		]
+	},
+	"cmds-l-fixed-header__main": {
+		"prefix": [
+			"cmds-l-fixed-header__main",
+			" cmds-l-fixed-header__main",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-l-fixed-header__main"
+		]
+	},
+	"className cmds-g-spacing--inner-2x-small": {
+		"prefix": [
+			"className=\"cmds-g-spacing--inner-2x-small\"",
+			"\"cmds-g-spacing--inner-2x-small\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-spacing--inner-2x-small"
+		]
+	},
+	"cmds-g-spacing--inner-2x-small": {
+		"prefix": [
+			"cmds-g-spacing--inner-2x-small",
+			" cmds-g-spacing--inner-2x-small",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-spacing--inner-2x-small"
+		]
+	},
+	"className cmds-spacing--inner-2x-small": {
+		"prefix": [
+			"className=\"cmds-spacing--inner-2x-small\"",
+			"\"cmds-spacing--inner-2x-small\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--inner-2x-small"
+		]
+	},
+	"cmds-spacing--inner-2x-small": {
+		"prefix": [
+			"cmds-spacing--inner-2x-small",
+			" cmds-spacing--inner-2x-small",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--inner-2x-small"
+		]
+	},
+	"className cmds-g-spacing--inner-x-small": {
+		"prefix": [
+			"className=\"cmds-g-spacing--inner-x-small\"",
+			"\"cmds-g-spacing--inner-x-small\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-spacing--inner-x-small"
+		]
+	},
+	"cmds-g-spacing--inner-x-small": {
+		"prefix": [
+			"cmds-g-spacing--inner-x-small",
+			" cmds-g-spacing--inner-x-small",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-spacing--inner-x-small"
+		]
+	},
+	"className cmds-spacing--inner-x-small": {
+		"prefix": [
+			"className=\"cmds-spacing--inner-x-small\"",
+			"\"cmds-spacing--inner-x-small\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--inner-x-small"
+		]
+	},
+	"cmds-spacing--inner-x-small": {
+		"prefix": [
+			"cmds-spacing--inner-x-small",
+			" cmds-spacing--inner-x-small",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--inner-x-small"
+		]
+	},
+	"className cmds-g-spacing--inner-small": {
+		"prefix": [
+			"className=\"cmds-g-spacing--inner-small\"",
+			"\"cmds-g-spacing--inner-small\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-spacing--inner-small"
+		]
+	},
+	"cmds-g-spacing--inner-small": {
+		"prefix": [
+			"cmds-g-spacing--inner-small",
+			" cmds-g-spacing--inner-small",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-spacing--inner-small"
+		]
+	},
+	"className cmds-spacing--inner-small": {
+		"prefix": [
+			"className=\"cmds-spacing--inner-small\"",
+			"\"cmds-spacing--inner-small\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--inner-small"
+		]
+	},
+	"cmds-spacing--inner-small": {
+		"prefix": [
+			"cmds-spacing--inner-small",
+			" cmds-spacing--inner-small",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--inner-small"
+		]
+	},
+	"className cmds-g-spacing--inner": {
+		"prefix": [
+			"className=\"cmds-g-spacing--inner\"",
+			"\"cmds-g-spacing--inner\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-spacing--inner"
+		]
+	},
+	"cmds-g-spacing--inner": {
+		"prefix": [
+			"cmds-g-spacing--inner",
+			" cmds-g-spacing--inner",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-spacing--inner"
+		]
+	},
+	"className cmds-spacing--inner": {
+		"prefix": [
+			"className=\"cmds-spacing--inner\"",
+			"\"cmds-spacing--inner\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--inner"
+		]
+	},
+	"cmds-spacing--inner": {
+		"prefix": [
+			"cmds-spacing--inner",
+			" cmds-spacing--inner",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--inner"
+		]
+	},
+	"className cmds-g-spacing--inner-large": {
+		"prefix": [
+			"className=\"cmds-g-spacing--inner-large\"",
+			"\"cmds-g-spacing--inner-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-spacing--inner-large"
+		]
+	},
+	"cmds-g-spacing--inner-large": {
+		"prefix": [
+			"cmds-g-spacing--inner-large",
+			" cmds-g-spacing--inner-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-spacing--inner-large"
+		]
+	},
+	"className cmds-spacing--inner-large": {
+		"prefix": [
+			"className=\"cmds-spacing--inner-large\"",
+			"\"cmds-spacing--inner-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--inner-large"
+		]
+	},
+	"cmds-spacing--inner-large": {
+		"prefix": [
+			"cmds-spacing--inner-large",
+			" cmds-spacing--inner-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--inner-large"
+		]
+	},
+	"className cmds-g-spacing--inner-x-large": {
+		"prefix": [
+			"className=\"cmds-g-spacing--inner-x-large\"",
+			"\"cmds-g-spacing--inner-x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-spacing--inner-x-large"
+		]
+	},
+	"cmds-g-spacing--inner-x-large": {
+		"prefix": [
+			"cmds-g-spacing--inner-x-large",
+			" cmds-g-spacing--inner-x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-spacing--inner-x-large"
+		]
+	},
+	"className cmds-spacing--inner-x-large": {
+		"prefix": [
+			"className=\"cmds-spacing--inner-x-large\"",
+			"\"cmds-spacing--inner-x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--inner-x-large"
+		]
+	},
+	"cmds-spacing--inner-x-large": {
+		"prefix": [
+			"cmds-spacing--inner-x-large",
+			" cmds-spacing--inner-x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--inner-x-large"
+		]
+	},
+	"className cmds-g-spacing--inner-2x-large": {
+		"prefix": [
+			"className=\"cmds-g-spacing--inner-2x-large\"",
+			"\"cmds-g-spacing--inner-2x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-spacing--inner-2x-large"
+		]
+	},
+	"cmds-g-spacing--inner-2x-large": {
+		"prefix": [
+			"cmds-g-spacing--inner-2x-large",
+			" cmds-g-spacing--inner-2x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-spacing--inner-2x-large"
+		]
+	},
+	"className cmds-spacing--inner-2x-large": {
+		"prefix": [
+			"className=\"cmds-spacing--inner-2x-large\"",
+			"\"cmds-spacing--inner-2x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--inner-2x-large"
+		]
+	},
+	"cmds-spacing--inner-2x-large": {
+		"prefix": [
+			"cmds-spacing--inner-2x-large",
+			" cmds-spacing--inner-2x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--inner-2x-large"
+		]
+	},
+	"className cmds-g-spacing--inner-3x-large": {
+		"prefix": [
+			"className=\"cmds-g-spacing--inner-3x-large\"",
+			"\"cmds-g-spacing--inner-3x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-spacing--inner-3x-large"
+		]
+	},
+	"cmds-g-spacing--inner-3x-large": {
+		"prefix": [
+			"cmds-g-spacing--inner-3x-large",
+			" cmds-g-spacing--inner-3x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-spacing--inner-3x-large"
+		]
+	},
+	"className cmds-spacing--inner-3x-large": {
+		"prefix": [
+			"className=\"cmds-spacing--inner-3x-large\"",
+			"\"cmds-spacing--inner-3x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--inner-3x-large"
+		]
+	},
+	"cmds-spacing--inner-3x-large": {
+		"prefix": [
+			"cmds-spacing--inner-3x-large",
+			" cmds-spacing--inner-3x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--inner-3x-large"
+		]
+	},
+	"className cmds-g-spacing--inner-4x-large": {
+		"prefix": [
+			"className=\"cmds-g-spacing--inner-4x-large\"",
+			"\"cmds-g-spacing--inner-4x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-spacing--inner-4x-large"
+		]
+	},
+	"cmds-g-spacing--inner-4x-large": {
+		"prefix": [
+			"cmds-g-spacing--inner-4x-large",
+			" cmds-g-spacing--inner-4x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-spacing--inner-4x-large"
+		]
+	},
+	"className cmds-spacing--inner-4x-large": {
+		"prefix": [
+			"className=\"cmds-spacing--inner-4x-large\"",
+			"\"cmds-spacing--inner-4x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--inner-4x-large"
+		]
+	},
+	"cmds-spacing--inner-4x-large": {
+		"prefix": [
+			"cmds-spacing--inner-4x-large",
+			" cmds-spacing--inner-4x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--inner-4x-large"
+		]
+	},
+	"className cmds-g-spacing--inner-5x-large": {
+		"prefix": [
+			"className=\"cmds-g-spacing--inner-5x-large\"",
+			"\"cmds-g-spacing--inner-5x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-spacing--inner-5x-large"
+		]
+	},
+	"cmds-g-spacing--inner-5x-large": {
+		"prefix": [
+			"cmds-g-spacing--inner-5x-large",
+			" cmds-g-spacing--inner-5x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-spacing--inner-5x-large"
+		]
+	},
+	"className cmds-spacing--inner-5x-large": {
+		"prefix": [
+			"className=\"cmds-spacing--inner-5x-large\"",
+			"\"cmds-spacing--inner-5x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--inner-5x-large"
+		]
+	},
+	"cmds-spacing--inner-5x-large": {
+		"prefix": [
+			"cmds-spacing--inner-5x-large",
+			" cmds-spacing--inner-5x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--inner-5x-large"
+		]
+	},
+	"className cmds-g-spacing--inner-6x-large": {
+		"prefix": [
+			"className=\"cmds-g-spacing--inner-6x-large\"",
+			"\"cmds-g-spacing--inner-6x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-spacing--inner-6x-large"
+		]
+	},
+	"cmds-g-spacing--inner-6x-large": {
+		"prefix": [
+			"cmds-g-spacing--inner-6x-large",
+			" cmds-g-spacing--inner-6x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-spacing--inner-6x-large"
+		]
+	},
+	"className cmds-spacing--inner-6x-large": {
+		"prefix": [
+			"className=\"cmds-spacing--inner-6x-large\"",
+			"\"cmds-spacing--inner-6x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--inner-6x-large"
+		]
+	},
+	"cmds-spacing--inner-6x-large": {
+		"prefix": [
+			"cmds-spacing--inner-6x-large",
+			" cmds-spacing--inner-6x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--inner-6x-large"
+		]
+	},
+	"className cmds-spacing--outer-2x-small": {
+		"prefix": [
+			"className=\"cmds-spacing--outer-2x-small\"",
+			"\"cmds-spacing--outer-2x-small\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--outer-2x-small"
+		]
+	},
+	"cmds-spacing--outer-2x-small": {
+		"prefix": [
+			"cmds-spacing--outer-2x-small",
+			" cmds-spacing--outer-2x-small",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--outer-2x-small"
+		]
+	},
+	"className cmds-spacing--outer-x-small": {
+		"prefix": [
+			"className=\"cmds-spacing--outer-x-small\"",
+			"\"cmds-spacing--outer-x-small\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--outer-x-small"
+		]
+	},
+	"cmds-spacing--outer-x-small": {
+		"prefix": [
+			"cmds-spacing--outer-x-small",
+			" cmds-spacing--outer-x-small",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--outer-x-small"
+		]
+	},
+	"className cmds-spacing--outer-small": {
+		"prefix": [
+			"className=\"cmds-spacing--outer-small\"",
+			"\"cmds-spacing--outer-small\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--outer-small"
+		]
+	},
+	"cmds-spacing--outer-small": {
+		"prefix": [
+			"cmds-spacing--outer-small",
+			" cmds-spacing--outer-small",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--outer-small"
+		]
+	},
+	"className cmds-spacing--outer": {
+		"prefix": [
+			"className=\"cmds-spacing--outer\"",
+			"\"cmds-spacing--outer\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--outer"
+		]
+	},
+	"cmds-spacing--outer": {
+		"prefix": [
+			"cmds-spacing--outer",
+			" cmds-spacing--outer",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--outer"
+		]
+	},
+	"className cmds-spacing--outer-large": {
+		"prefix": [
+			"className=\"cmds-spacing--outer-large\"",
+			"\"cmds-spacing--outer-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--outer-large"
+		]
+	},
+	"cmds-spacing--outer-large": {
+		"prefix": [
+			"cmds-spacing--outer-large",
+			" cmds-spacing--outer-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--outer-large"
+		]
+	},
+	"className cmds-spacing--outer-x-large": {
+		"prefix": [
+			"className=\"cmds-spacing--outer-x-large\"",
+			"\"cmds-spacing--outer-x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--outer-x-large"
+		]
+	},
+	"cmds-spacing--outer-x-large": {
+		"prefix": [
+			"cmds-spacing--outer-x-large",
+			" cmds-spacing--outer-x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--outer-x-large"
+		]
+	},
+	"className cmds-spacing--outer-2x-large": {
+		"prefix": [
+			"className=\"cmds-spacing--outer-2x-large\"",
+			"\"cmds-spacing--outer-2x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--outer-2x-large"
+		]
+	},
+	"cmds-spacing--outer-2x-large": {
+		"prefix": [
+			"cmds-spacing--outer-2x-large",
+			" cmds-spacing--outer-2x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--outer-2x-large"
+		]
+	},
+	"className cmds-spacing--outer-3x-large": {
+		"prefix": [
+			"className=\"cmds-spacing--outer-3x-large\"",
+			"\"cmds-spacing--outer-3x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--outer-3x-large"
+		]
+	},
+	"cmds-spacing--outer-3x-large": {
+		"prefix": [
+			"cmds-spacing--outer-3x-large",
+			" cmds-spacing--outer-3x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--outer-3x-large"
+		]
+	},
+	"className cmds-spacing--outer-4x-large": {
+		"prefix": [
+			"className=\"cmds-spacing--outer-4x-large\"",
+			"\"cmds-spacing--outer-4x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--outer-4x-large"
+		]
+	},
+	"cmds-spacing--outer-4x-large": {
+		"prefix": [
+			"cmds-spacing--outer-4x-large",
+			" cmds-spacing--outer-4x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--outer-4x-large"
+		]
+	},
+	"className cmds-spacing--outer-5x-large": {
+		"prefix": [
+			"className=\"cmds-spacing--outer-5x-large\"",
+			"\"cmds-spacing--outer-5x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--outer-5x-large"
+		]
+	},
+	"cmds-spacing--outer-5x-large": {
+		"prefix": [
+			"cmds-spacing--outer-5x-large",
+			" cmds-spacing--outer-5x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--outer-5x-large"
+		]
+	},
+	"className cmds-spacing--outer-6x-large": {
+		"prefix": [
+			"className=\"cmds-spacing--outer-6x-large\"",
+			"\"cmds-spacing--outer-6x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--outer-6x-large"
+		]
+	},
+	"cmds-spacing--outer-6x-large": {
+		"prefix": [
+			"cmds-spacing--outer-6x-large",
+			" cmds-spacing--outer-6x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--outer-6x-large"
+		]
+	},
+	"className cmds-spacing--horizontal-only": {
+		"prefix": [
+			"className=\"cmds-spacing--horizontal-only\"",
+			"\"cmds-spacing--horizontal-only\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--horizontal-only"
+		]
+	},
+	"cmds-spacing--horizontal-only": {
+		"prefix": [
+			"cmds-spacing--horizontal-only",
+			" cmds-spacing--horizontal-only",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--horizontal-only"
+		]
+	},
+	"className cmds-spacing--vertical-only": {
+		"prefix": [
+			"className=\"cmds-spacing--vertical-only\"",
+			"\"cmds-spacing--vertical-only\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-spacing--vertical-only"
+		]
+	},
+	"cmds-spacing--vertical-only": {
+		"prefix": [
+			"cmds-spacing--vertical-only",
+			" cmds-spacing--vertical-only",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-spacing--vertical-only"
+		]
+	},
+	"className cmds-typography-subtitle": {
+		"prefix": [
+			"className=\"cmds-typography-subtitle\"",
+			"\"cmds-typography-subtitle\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-typography-subtitle"
+		]
+	},
+	"cmds-typography-subtitle": {
+		"prefix": [
+			"cmds-typography-subtitle",
+			" cmds-typography-subtitle",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-typography-subtitle"
+		]
+	},
+	"className cmds-typography-title-1": {
+		"prefix": [
+			"className=\"cmds-typography-title-1\"",
+			"\"cmds-typography-title-1\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-typography-title-1"
+		]
+	},
+	"cmds-typography-title-1": {
+		"prefix": [
+			"cmds-typography-title-1",
+			" cmds-typography-title-1",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-typography-title-1"
+		]
+	},
+	"className cmds-typography-title-2": {
+		"prefix": [
+			"className=\"cmds-typography-title-2\"",
+			"\"cmds-typography-title-2\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-typography-title-2"
+		]
+	},
+	"cmds-typography-title-2": {
+		"prefix": [
+			"cmds-typography-title-2",
+			" cmds-typography-title-2",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-typography-title-2"
+		]
+	},
+	"className cmds-typography-title-xl": {
+		"prefix": [
+			"className=\"cmds-typography-title-xl\"",
+			"\"cmds-typography-title-xl\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-typography-title-xl"
+		]
+	},
+	"cmds-typography-title-xl": {
+		"prefix": [
+			"cmds-typography-title-xl",
+			" cmds-typography-title-xl",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-typography-title-xl"
+		]
+	},
+	"className cmds-typography-body": {
+		"prefix": [
+			"className=\"cmds-typography-body\"",
+			"\"cmds-typography-body\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-typography-body"
+		]
+	},
+	"cmds-typography-body": {
+		"prefix": [
+			"cmds-typography-body",
+			" cmds-typography-body",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-typography-body"
+		]
+	},
+	"className cmds-typography-mini": {
+		"prefix": [
+			"className=\"cmds-typography-mini\"",
+			"\"cmds-typography-mini\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-typography-mini"
+		]
+	},
+	"cmds-typography-mini": {
+		"prefix": [
+			"cmds-typography-mini",
+			" cmds-typography-mini",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-typography-mini"
+		]
+	},
+	"className cmds-typography-small": {
+		"prefix": [
+			"className=\"cmds-typography-small\"",
+			"\"cmds-typography-small\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-typography-small"
+		]
+	},
+	"cmds-typography-small": {
+		"prefix": [
+			"cmds-typography-small",
+			" cmds-typography-small",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-typography-small"
+		]
+	},
+	"className cmds-typography-code": {
+		"prefix": [
+			"className=\"cmds-typography-code\"",
+			"\"cmds-typography-code\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-typography-code"
+		]
+	},
+	"cmds-typography-code": {
+		"prefix": [
+			"cmds-typography-code",
+			" cmds-typography-code",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-typography-code"
+		]
+	},
+	"className cmds-font-weight--normal": {
+		"prefix": [
+			"className=\"cmds-font-weight--normal\"",
+			"\"cmds-font-weight--normal\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-font-weight--normal"
+		]
+	},
+	"cmds-font-weight--normal": {
+		"prefix": [
+			"cmds-font-weight--normal",
+			" cmds-font-weight--normal",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-font-weight--normal"
+		]
+	},
+	"className cmds-font-weight--medium": {
+		"prefix": [
+			"className=\"cmds-font-weight--medium\"",
+			"\"cmds-font-weight--medium\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-font-weight--medium"
+		]
+	},
+	"cmds-font-weight--medium": {
+		"prefix": [
+			"cmds-font-weight--medium",
+			" cmds-font-weight--medium",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-font-weight--medium"
+		]
+	},
+	"className cmds-list": {
+		"prefix": [
+			"className=\"cmds-list\"",
+			"\"cmds-list\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-list"
+		]
+	},
+	"cmds-list": {
+		"prefix": [
+			"cmds-list",
+			" cmds-list",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-list"
+		]
+	},
+	"className cmds-numbered-list": {
+		"prefix": [
+			"className=\"cmds-numbered-list\"",
+			"\"cmds-numbered-list\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-numbered-list"
+		]
+	},
+	"cmds-numbered-list": {
+		"prefix": [
+			"cmds-numbered-list",
+			" cmds-numbered-list",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-numbered-list"
+		]
+	},
+	"className cmds-label": {
+		"prefix": [
+			"className=\"cmds-label\"",
+			"\"cmds-label\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-label"
+		]
+	},
+	"cmds-label": {
+		"prefix": [
+			"cmds-label",
+			" cmds-label",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-label"
+		]
+	},
+	"className cmds-label--hidden": {
+		"prefix": [
+			"className=\"cmds-label--hidden\"",
+			"\"cmds-label--hidden\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-label--hidden"
+		]
+	},
+	"cmds-label--hidden": {
+		"prefix": [
+			"cmds-label--hidden",
+			" cmds-label--hidden",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-label--hidden"
+		]
+	},
+	"className cmds-header": {
+		"prefix": [
+			"className=\"cmds-header\"",
+			"\"cmds-header\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-header"
+		]
+	},
+	"cmds-header": {
+		"prefix": [
+			"cmds-header",
+			" cmds-header",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-header"
+		]
+	},
+	"className cmds-link--secondary": {
+		"prefix": [
+			"className=\"cmds-link--secondary\"",
+			"\"cmds-link--secondary\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-link--secondary"
+		]
+	},
+	"cmds-link--secondary": {
+		"prefix": [
+			"cmds-link--secondary",
+			" cmds-link--secondary",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-link--secondary"
+		]
+	},
+	"className cmds-g-icon": {
+		"prefix": [
+			"className=\"cmds-g-icon\"",
+			"\"cmds-g-icon\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon"
+		]
+	},
+	"cmds-g-icon": {
+		"prefix": [
+			"cmds-g-icon",
+			" cmds-g-icon",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon"
+		]
+	},
+	"className cmds-g-icon--block": {
+		"prefix": [
+			"className=\"cmds-g-icon--block\"",
+			"\"cmds-g-icon--block\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon--block"
+		]
+	},
+	"cmds-g-icon--block": {
+		"prefix": [
+			"cmds-g-icon--block",
+			" cmds-g-icon--block",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon--block"
+		]
+	},
+	"className cmds-g-icon--size-8": {
+		"prefix": [
+			"className=\"cmds-g-icon--size-8\"",
+			"\"cmds-g-icon--size-8\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon--size-8"
+		]
+	},
+	"cmds-g-icon--size-8": {
+		"prefix": [
+			"cmds-g-icon--size-8",
+			" cmds-g-icon--size-8",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon--size-8"
+		]
+	},
+	"className cmds-g-icon--size-tiny": {
+		"prefix": [
+			"className=\"cmds-g-icon--size-tiny\"",
+			"\"cmds-g-icon--size-tiny\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon--size-tiny"
+		]
+	},
+	"cmds-g-icon--size-tiny": {
+		"prefix": [
+			"cmds-g-icon--size-tiny",
+			" cmds-g-icon--size-tiny",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon--size-tiny"
+		]
+	},
+	"className cmds-g-icon--size-16": {
+		"prefix": [
+			"className=\"cmds-g-icon--size-16\"",
+			"\"cmds-g-icon--size-16\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon--size-16"
+		]
+	},
+	"cmds-g-icon--size-16": {
+		"prefix": [
+			"cmds-g-icon--size-16",
+			" cmds-g-icon--size-16",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon--size-16"
+		]
+	},
+	"className cmds-g-icon--size-small": {
+		"prefix": [
+			"className=\"cmds-g-icon--size-small\"",
+			"\"cmds-g-icon--size-small\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon--size-small"
+		]
+	},
+	"cmds-g-icon--size-small": {
+		"prefix": [
+			"cmds-g-icon--size-small",
+			" cmds-g-icon--size-small",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon--size-small"
+		]
+	},
+	"className cmds-g-icon--size-24": {
+		"prefix": [
+			"className=\"cmds-g-icon--size-24\"",
+			"\"cmds-g-icon--size-24\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon--size-24"
+		]
+	},
+	"cmds-g-icon--size-24": {
+		"prefix": [
+			"cmds-g-icon--size-24",
+			" cmds-g-icon--size-24",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon--size-24"
+		]
+	},
+	"className cmds-g-icon--size-base": {
+		"prefix": [
+			"className=\"cmds-g-icon--size-base\"",
+			"\"cmds-g-icon--size-base\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon--size-base"
+		]
+	},
+	"cmds-g-icon--size-base": {
+		"prefix": [
+			"cmds-g-icon--size-base",
+			" cmds-g-icon--size-base",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon--size-base"
+		]
+	},
+	"className cmds-g-icon--size-20": {
+		"prefix": [
+			"className=\"cmds-g-icon--size-20\"",
+			"\"cmds-g-icon--size-20\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon--size-20"
+		]
+	},
+	"cmds-g-icon--size-20": {
+		"prefix": [
+			"cmds-g-icon--size-20",
+			" cmds-g-icon--size-20",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon--size-20"
+		]
+	},
+	"className cmds-g-icon--size-28": {
+		"prefix": [
+			"className=\"cmds-g-icon--size-28\"",
+			"\"cmds-g-icon--size-28\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon--size-28"
+		]
+	},
+	"cmds-g-icon--size-28": {
+		"prefix": [
+			"cmds-g-icon--size-28",
+			" cmds-g-icon--size-28",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon--size-28"
+		]
+	},
+	"className cmds-g-icon--size-32": {
+		"prefix": [
+			"className=\"cmds-g-icon--size-32\"",
+			"\"cmds-g-icon--size-32\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon--size-32"
+		]
+	},
+	"cmds-g-icon--size-32": {
+		"prefix": [
+			"cmds-g-icon--size-32",
+			" cmds-g-icon--size-32",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon--size-32"
+		]
+	},
+	"className cmds-g-icon--size-medium": {
+		"prefix": [
+			"className=\"cmds-g-icon--size-medium\"",
+			"\"cmds-g-icon--size-medium\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon--size-medium"
+		]
+	},
+	"cmds-g-icon--size-medium": {
+		"prefix": [
+			"cmds-g-icon--size-medium",
+			" cmds-g-icon--size-medium",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon--size-medium"
+		]
+	},
+	"className cmds-g-icon--size-64": {
+		"prefix": [
+			"className=\"cmds-g-icon--size-64\"",
+			"\"cmds-g-icon--size-64\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon--size-64"
+		]
+	},
+	"cmds-g-icon--size-64": {
+		"prefix": [
+			"cmds-g-icon--size-64",
+			" cmds-g-icon--size-64",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon--size-64"
+		]
+	},
+	"className cmds-g-icon--size-x-large": {
+		"prefix": [
+			"className=\"cmds-g-icon--size-x-large\"",
+			"\"cmds-g-icon--size-x-large\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon--size-x-large"
+		]
+	},
+	"cmds-g-icon--size-x-large": {
+		"prefix": [
+			"cmds-g-icon--size-x-large",
+			" cmds-g-icon--size-x-large",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon--size-x-large"
+		]
+	},
+	"className cmds-g-icon-wrapper--left": {
+		"prefix": [
+			"className=\"cmds-g-icon-wrapper--left\"",
+			"\"cmds-g-icon-wrapper--left\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-icon-wrapper--left"
+		]
+	},
+	"cmds-g-icon-wrapper--left": {
+		"prefix": [
+			"cmds-g-icon-wrapper--left",
+			" cmds-g-icon-wrapper--left",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-icon-wrapper--left"
+		]
+	},
+	"className cmds-g-button": {
+		"prefix": [
+			"className=\"cmds-g-button\"",
+			"\"cmds-g-button\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-button"
+		]
+	},
+	"cmds-g-button": {
+		"prefix": [
+			"cmds-g-button",
+			" cmds-g-button",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-button"
+		]
+	},
+	"className cmds-g-button--primary": {
+		"prefix": [
+			"className=\"cmds-g-button--primary\"",
+			"\"cmds-g-button--primary\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-button--primary"
+		]
+	},
+	"cmds-g-button--primary": {
+		"prefix": [
+			"cmds-g-button--primary",
+			" cmds-g-button--primary",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-button--primary"
+		]
+	},
+	"className cmds-g-button--secondary": {
+		"prefix": [
+			"className=\"cmds-g-button--secondary\"",
+			"\"cmds-g-button--secondary\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-button--secondary"
+		]
+	},
+	"cmds-g-button--secondary": {
+		"prefix": [
+			"cmds-g-button--secondary",
+			" cmds-g-button--secondary",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-button--secondary"
+		]
+	},
+	"className cmds-g-button--small": {
+		"prefix": [
+			"className=\"cmds-g-button--small\"",
+			"\"cmds-g-button--small\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-button--small"
+		]
+	},
+	"cmds-g-button--small": {
+		"prefix": [
+			"cmds-g-button--small",
+			" cmds-g-button--small",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-button--small"
+		]
+	},
+	"className cmds-g-button--full": {
+		"prefix": [
+			"className=\"cmds-g-button--full\"",
+			"\"cmds-g-button--full\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-button--full"
+		]
+	},
+	"cmds-g-button--full": {
+		"prefix": [
+			"cmds-g-button--full",
+			" cmds-g-button--full",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-button--full"
+		]
+	},
+	"className cmds-g-button__inner": {
+		"prefix": [
+			"className=\"cmds-g-button__inner\"",
+			"\"cmds-g-button__inner\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-button__inner"
+		]
+	},
+	"cmds-g-button__inner": {
+		"prefix": [
+			"cmds-g-button__inner",
+			" cmds-g-button__inner",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-button__inner"
+		]
+	},
+	"className is-disabled": {
+		"prefix": [
+			"className=\"is-disabled\"",
+			"\"is-disabled\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"is-disabled"
+		]
+	},
+	"is-disabled": {
+		"prefix": [
+			"is-disabled",
+			" is-disabled",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" is-disabled"
+		]
+	},
+	"className cmds-g-link-button": {
+		"prefix": [
+			"className=\"cmds-g-link-button\"",
+			"\"cmds-g-link-button\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-link-button"
+		]
+	},
+	"cmds-g-link-button": {
+		"prefix": [
+			"cmds-g-link-button",
+			" cmds-g-link-button",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-link-button"
+		]
+	},
+	"className cmds-g-select": {
+		"prefix": [
+			"className=\"cmds-g-select\"",
+			"\"cmds-g-select\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-select"
+		]
+	},
+	"cmds-g-select": {
+		"prefix": [
+			"cmds-g-select",
+			" cmds-g-select",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-select"
+		]
+	},
+	"className cmds-g-select__inner": {
+		"prefix": [
+			"className=\"cmds-g-select__inner\"",
+			"\"cmds-g-select__inner\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-select__inner"
+		]
+	},
+	"cmds-g-select__inner": {
+		"prefix": [
+			"cmds-g-select__inner",
+			" cmds-g-select__inner",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-select__inner"
+		]
+	},
+	"className cmds-g-checkbox": {
+		"prefix": [
+			"className=\"cmds-g-checkbox\"",
+			"\"cmds-g-checkbox\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-checkbox"
+		]
+	},
+	"cmds-g-checkbox": {
+		"prefix": [
+			"cmds-g-checkbox",
+			" cmds-g-checkbox",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-checkbox"
+		]
+	},
+	"className cmds-g-radio": {
+		"prefix": [
+			"className=\"cmds-g-radio\"",
+			"\"cmds-g-radio\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-radio"
+		]
+	},
+	"cmds-g-radio": {
+		"prefix": [
+			"cmds-g-radio",
+			" cmds-g-radio",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-radio"
+		]
+	},
+	"className cmds-g-toggle": {
+		"prefix": [
+			"className=\"cmds-g-toggle\"",
+			"\"cmds-g-toggle\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-toggle"
+		]
+	},
+	"cmds-g-toggle": {
+		"prefix": [
+			"cmds-g-toggle",
+			" cmds-g-toggle",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-toggle"
+		]
+	},
+	"className cmds-g-toggle__track": {
+		"prefix": [
+			"className=\"cmds-g-toggle__track\"",
+			"\"cmds-g-toggle__track\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-toggle__track"
+		]
+	},
+	"cmds-g-toggle__track": {
+		"prefix": [
+			"cmds-g-toggle__track",
+			" cmds-g-toggle__track",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-toggle__track"
+		]
+	},
+	"className cmds-g-toggle__label": {
+		"prefix": [
+			"className=\"cmds-g-toggle__label\"",
+			"\"cmds-g-toggle__label\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-toggle__label"
+		]
+	},
+	"cmds-g-toggle__label": {
+		"prefix": [
+			"cmds-g-toggle__label",
+			" cmds-g-toggle__label",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-toggle__label"
+		]
+	},
+	"className cmds-g-file-input": {
+		"prefix": [
+			"className=\"cmds-g-file-input\"",
+			"\"cmds-g-file-input\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-file-input"
+		]
+	},
+	"cmds-g-file-input": {
+		"prefix": [
+			"cmds-g-file-input",
+			" cmds-g-file-input",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-file-input"
+		]
+	},
+	"className cmds-g-file-input__inner": {
+		"prefix": [
+			"className=\"cmds-g-file-input__inner\"",
+			"\"cmds-g-file-input__inner\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-file-input__inner"
+		]
+	},
+	"cmds-g-file-input__inner": {
+		"prefix": [
+			"cmds-g-file-input__inner",
+			" cmds-g-file-input__inner",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-file-input__inner"
+		]
+	},
+	"className cmds-g-file-input__visual": {
+		"prefix": [
+			"className=\"cmds-g-file-input__visual\"",
+			"\"cmds-g-file-input__visual\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-file-input__visual"
+		]
+	},
+	"cmds-g-file-input__visual": {
+		"prefix": [
+			"cmds-g-file-input__visual",
+			" cmds-g-file-input__visual",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-file-input__visual"
+		]
+	},
+	"className cmds-g-file-input__visual-button": {
+		"prefix": [
+			"className=\"cmds-g-file-input__visual-button\"",
+			"\"cmds-g-file-input__visual-button\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-file-input__visual-button"
+		]
+	},
+	"cmds-g-file-input__visual-button": {
+		"prefix": [
+			"cmds-g-file-input__visual-button",
+			" cmds-g-file-input__visual-button",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-file-input__visual-button"
+		]
+	},
+	"className cmds-g-file-input__visual-file-name": {
+		"prefix": [
+			"className=\"cmds-g-file-input__visual-file-name\"",
+			"\"cmds-g-file-input__visual-file-name\""
+		],
+		"description": "CMDS Library class injected into className",
+		"body": [
+			"\"cmds-g-file-input__visual-file-name"
+		]
+	},
+	"cmds-g-file-input__visual-file-name": {
+		"prefix": [
+			"cmds-g-file-input__visual-file-name",
+			" cmds-g-file-input__visual-file-name",
+			" \"",
+			" c",
+			" c\""
+		],
+		"description": "CMDS Library class",
+		"body": [
+			" cmds-g-file-input__visual-file-name"
+		]
+	}
+}
