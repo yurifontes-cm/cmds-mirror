@@ -4,19 +4,22 @@ import {globalTokens as rawGlobaltokens} from './globaltokens-build';
 const globalTokens = rawGlobaltokens;
 
 const generateProp = ({name, id, value}) => {
-  return `"${name}": {
-          "prefix": "--cmds-g",
-          "scope": "scss",
-          "description: "${value}",
-          "body": ["${id}"],
-      },`;
+
+  return {
+    [`${name}`] :{
+      prefix: '--cmds-g',
+      scope: 'scss',
+      description: `${value}`,
+      body: [`${id}`],
+    },
+  }
 }
 
 const createSnippetsFile = () => {
     const targetFile = './cmds-custom-props.code-snippets';
 
     const tokenMap = globalTokens.reduce((acc, curr) => {
-        const {id, actualvalue, displayProperty} = curr;
+        const {id, actualvalue} = curr;
 
         if (actualvalue === '') {
             return acc;
@@ -28,7 +31,7 @@ const createSnippetsFile = () => {
 
         return {
             ...acc,
-            ...generatedSnippetCode,
+            generatedSnippetCode,
         }
     }, {});
 
