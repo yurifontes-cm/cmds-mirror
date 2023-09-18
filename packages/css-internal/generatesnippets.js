@@ -31,13 +31,13 @@ const createSnippetsFile = () => {
 
         return {
             ...acc,
-            generatedSnippetCode,
+            ...generatedSnippetCode,
         }
     }, {});
 
     const tokenMapString = JSON.stringify(tokenMap, null, '\t');
 
-    const tokenFileString = `{${tokenMapString}}`;
+    const tokenFileString = `${tokenMapString}`;
 
     fs.writeFileSync(targetFile, tokenFileString);
     console.log('Snippets file created');
