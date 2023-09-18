@@ -1,3 +1,6 @@
+#### 18.1.0 (19 Sep 2023)
+* Add: vscode snippets for the library classes under `cmds-csslibrary.code-snippets`
+
 #### 18.0.0 (18 Aug 2023)
 * Add: Open up global component markup to theming with custom props.
 * Change: Update colour of label for checkbox and radio.
