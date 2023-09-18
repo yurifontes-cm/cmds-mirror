@@ -13,8 +13,8 @@ const generateProp = ({name, id, value}) => {
     [`${name}`] :{
       prefix: `--${name}`,
       scope: 'scss',
-      description: `${value}`,
-      body: [`/* Default: ${value} */`, `${id}`],
+      description: `Global custom property interface. Default value ${value}`,
+      body: [`${id}`],
     },
   }
 }

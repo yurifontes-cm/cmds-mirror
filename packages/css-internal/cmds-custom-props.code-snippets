@@ -2,846 +2,752 @@
 	"cmds-g-color-text-primary": {
 		"prefix": "--cmds-g-color-text-primary",
 		"scope": "scss",
-		"description": "#434d5d",
+		"description": "Global custom property interface. Default value #434d5d",
 		"body": [
-			"/* Default: #434d5d */",
 			"--cmds-g-color-text-primary"
 		]
 	},
 	"cmds-g-color-text-secondary-dark": {
 		"prefix": "--cmds-g-color-text-secondary-dark",
 		"scope": "scss",
-		"description": "#717a8a",
+		"description": "Global custom property interface. Default value #717a8a",
 		"body": [
-			"/* Default: #717a8a */",
 			"--cmds-g-color-text-secondary-dark"
 		]
 	},
 	"cmds-g-color-text-secondary-medium": {
 		"prefix": "--cmds-g-color-text-secondary-medium",
 		"scope": "scss",
-		"description": "#8e9aad",
+		"description": "Global custom property interface. Default value #8e9aad",
 		"body": [
-			"/* Default: #8e9aad */",
 			"--cmds-g-color-text-secondary-medium"
 		]
 	},
 	"cmds-g-color-text-secondary-light": {
 		"prefix": "--cmds-g-color-text-secondary-light",
 		"scope": "scss",
-		"description": "#a5afbe",
+		"description": "Global custom property interface. Default value #a5afbe",
 		"body": [
-			"/* Default: #a5afbe */",
 			"--cmds-g-color-text-secondary-light"
 		]
 	},
 	"cmds-g-color-text-inactive": {
 		"prefix": "--cmds-g-color-text-inactive",
 		"scope": "scss",
-		"description": "#bcc3ce",
+		"description": "Global custom property interface. Default value #bcc3ce",
 		"body": [
-			"/* Default: #bcc3ce */",
 			"--cmds-g-color-text-inactive"
 		]
 	},
 	"cmds-g-color-text-error": {
 		"prefix": "--cmds-g-color-text-error",
 		"scope": "scss",
-		"description": "#ad0201",
+		"description": "Global custom property interface. Default value #ad0201",
 		"body": [
-			"/* Default: #ad0201 */",
 			"--cmds-g-color-text-error"
 		]
 	},
 	"cmds-g-label-color": {
 		"prefix": "--cmds-g-label-color",
 		"scope": "scss",
-		"description": "#434d5d",
+		"description": "Global custom property interface. Default value #434d5d",
 		"body": [
-			"/* Default: #434d5d */",
 			"--cmds-g-label-color"
 		]
 	},
 	"cmds-g-color-link": {
 		"prefix": "--cmds-g-color-link",
 		"scope": "scss",
-		"description": "#428cf4",
+		"description": "Global custom property interface. Default value #428cf4",
 		"body": [
-			"/* Default: #428cf4 */",
 			"--cmds-g-color-link"
 		]
 	},
 	"cmds-g-color-link-destructive": {
 		"prefix": "--cmds-g-color-link-destructive",
 		"scope": "scss",
-		"description": "#dd362a",
+		"description": "Global custom property interface. Default value #dd362a",
 		"body": [
-			"/* Default: #dd362a */",
 			"--cmds-g-color-link-destructive"
 		]
 	},
 	"cmds-g-color-link-secondary": {
 		"prefix": "--cmds-g-color-link-secondary",
 		"scope": "scss",
-		"description": "#717a8a",
+		"description": "Global custom property interface. Default value #717a8a",
 		"body": [
-			"/* Default: #717a8a */",
 			"--cmds-g-color-link-secondary"
 		]
 	},
 	"cmds-g-color-text-status-badge-positive": {
 		"prefix": "--cmds-g-color-text-status-badge-positive",
 		"scope": "scss",
-		"description": "#016a19",
+		"description": "Global custom property interface. Default value #016a19",
 		"body": [
-			"/* Default: #016a19 */",
 			"--cmds-g-color-text-status-badge-positive"
 		]
 	},
 	"cmds-g-color-text-status-badge-negative": {
 		"prefix": "--cmds-g-color-text-status-badge-negative",
 		"scope": "scss",
-		"description": "#ad0201",
+		"description": "Global custom property interface. Default value #ad0201",
 		"body": [
-			"/* Default: #ad0201 */",
 			"--cmds-g-color-text-status-badge-negative"
 		]
 	},
 	"cmds-g-color-bg-light": {
 		"prefix": "--cmds-g-color-bg-light",
 		"scope": "scss",
-		"description": "#f5f6f8",
+		"description": "Global custom property interface. Default value #f5f6f8",
 		"body": [
-			"/* Default: #f5f6f8 */",
 			"--cmds-g-color-bg-light"
 		]
 	},
 	"cmds-g-color-bg-medium": {
 		"prefix": "--cmds-g-color-bg-medium",
 		"scope": "scss",
-		"description": "#e9ebef",
+		"description": "Global custom property interface. Default value #e9ebef",
 		"body": [
-			"/* Default: #e9ebef */",
 			"--cmds-g-color-bg-medium"
 		]
 	},
 	"cmds-g-color-bg-dark": {
 		"prefix": "--cmds-g-color-bg-dark",
 		"scope": "scss",
-		"description": "#434d5d",
+		"description": "Global custom property interface. Default value #434d5d",
 		"body": [
-			"/* Default: #434d5d */",
 			"--cmds-g-color-bg-dark"
 		]
 	},
 	"cmds-g-color-background-primary": {
 		"prefix": "--cmds-g-color-background-primary",
 		"scope": "scss",
-		"description": "#fff",
+		"description": "Global custom property interface. Default value #fff",
 		"body": [
-			"/* Default: #fff */",
 			"--cmds-g-color-background-primary"
 		]
 	},
 	"cmds-g-color-focus": {
 		"prefix": "--cmds-g-color-focus",
 		"scope": "scss",
-		"description": "#63b1f9",
+		"description": "Global custom property interface. Default value #63b1f9",
 		"body": [
-			"/* Default: #63b1f9 */",
 			"--cmds-g-color-focus"
 		]
 	},
 	"cmds-g-color-bg-status-success": {
 		"prefix": "--cmds-g-color-bg-status-success",
 		"scope": "scss",
-		"description": "#61962b",
+		"description": "Global custom property interface. Default value #61962b",
 		"body": [
-			"/* Default: #61962b */",
 			"--cmds-g-color-bg-status-success"
 		]
 	},
 	"cmds-g-color-bg-status-info": {
 		"prefix": "--cmds-g-color-bg-status-info",
 		"scope": "scss",
-		"description": "#104ce8",
+		"description": "Global custom property interface. Default value #104ce8",
 		"body": [
-			"/* Default: #104ce8 */",
 			"--cmds-g-color-bg-status-info"
 		]
 	},
 	"cmds-g-color-bg-status-error": {
 		"prefix": "--cmds-g-color-bg-status-error",
 		"scope": "scss",
-		"description": "#e24437",
+		"description": "Global custom property interface. Default value #e24437",
 		"body": [
-			"/* Default: #e24437 */",
 			"--cmds-g-color-bg-status-error"
 		]
 	},
 	"cmds-g-color-bg-status-warning": {
 		"prefix": "--cmds-g-color-bg-status-warning",
 		"scope": "scss",
-		"description": "#fb911b",
+		"description": "Global custom property interface. Default value #fb911b",
 		"body": [
-			"/* Default: #fb911b */",
 			"--cmds-g-color-bg-status-warning"
 		]
 	},
 	"cmds-g-color-border-primary": {
 		"prefix": "--cmds-g-color-border-primary",
 		"scope": "scss",
-		"description": "#d2d7df",
+		"description": "Global custom property interface. Default value #d2d7df",
 		"body": [
-			"/* Default: #d2d7df */",
 			"--cmds-g-color-border-primary"
 		]
 	},
 	"cmds-g-color-border-primary-dark": {
 		"prefix": "--cmds-g-color-border-primary-dark",
 		"scope": "scss",
-		"description": "#c7cdd6",
+		"description": "Global custom property interface. Default value #c7cdd6",
 		"body": [
-			"/* Default: #c7cdd6 */",
 			"--cmds-g-color-border-primary-dark"
 		]
 	},
 	"cmds-g-color-border-primary-light": {
 		"prefix": "--cmds-g-color-border-primary-light",
 		"scope": "scss",
-		"description": "#e9ebef",
+		"description": "Global custom property interface. Default value #e9ebef",
 		"body": [
-			"/* Default: #e9ebef */",
 			"--cmds-g-color-border-primary-light"
 		]
 	},
 	"cmds-g-button-primary-background-color": {
 		"prefix": "--cmds-g-button-primary-background-color",
 		"scope": "scss",
-		"description": "#61962b",
+		"description": "Global custom property interface. Default value #61962b",
 		"body": [
-			"/* Default: #61962b */",
 			"--cmds-g-button-primary-background-color"
 		]
 	},
 	"cmds-g-button-primary-border-color": {
 		"prefix": "--cmds-g-button-primary-border-color",
 		"scope": "scss",
-		"description": "#61962b",
+		"description": "Global custom property interface. Default value #61962b",
 		"body": [
-			"/* Default: #61962b */",
 			"--cmds-g-button-primary-border-color"
 		]
 	},
 	"cmds-g-button-primary-text-color": {
 		"prefix": "--cmds-g-button-primary-text-color",
 		"scope": "scss",
-		"description": "#fff",
+		"description": "Global custom property interface. Default value #fff",
 		"body": [
-			"/* Default: #fff */",
 			"--cmds-g-button-primary-text-color"
 		]
 	},
 	"cmds-g-button-primary-hover-background-color": {
 		"prefix": "--cmds-g-button-primary-hover-background-color",
 		"scope": "scss",
-		"description": "#61962b",
+		"description": "Global custom property interface. Default value #61962b",
 		"body": [
-			"/* Default: #61962b */",
 			"--cmds-g-button-primary-hover-background-color"
 		]
 	},
 	"cmds-g-button-primary-disabled-background-color": {
 		"prefix": "--cmds-g-button-primary-disabled-background-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-light-grey",
+		"description": "Global custom property interface. Default value $cmds-g-color-light-grey",
 		"body": [
-			"/* Default: $cmds-g-color-light-grey */",
 			"--cmds-g-button-primary-disabled-background-color"
 		]
 	},
 	"cmds-g-button-primary-disabled-border-color": {
 		"prefix": "--cmds-g-button-primary-disabled-border-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-light-grey",
+		"description": "Global custom property interface. Default value $cmds-g-color-light-grey",
 		"body": [
-			"/* Default: $cmds-g-color-light-grey */",
 			"--cmds-g-button-primary-disabled-border-color"
 		]
 	},
 	"cmds-g-button-primary-disabled-text-color": {
 		"prefix": "--cmds-g-button-primary-disabled-text-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-medium-grey",
+		"description": "Global custom property interface. Default value $cmds-g-color-medium-grey",
 		"body": [
-			"/* Default: $cmds-g-color-medium-grey */",
 			"--cmds-g-button-primary-disabled-text-color"
 		]
 	},
 	"cmds-g-button-secondary-background-color": {
 		"prefix": "--cmds-g-button-secondary-background-color",
 		"scope": "scss",
-		"description": "#fff",
+		"description": "Global custom property interface. Default value #fff",
 		"body": [
-			"/* Default: #fff */",
 			"--cmds-g-button-secondary-background-color"
 		]
 	},
 	"cmds-g-button-secondary-border-color": {
 		"prefix": "--cmds-g-button-secondary-border-color",
 		"scope": "scss",
-		"description": "#d2d7df",
+		"description": "Global custom property interface. Default value #d2d7df",
 		"body": [
-			"/* Default: #d2d7df */",
 			"--cmds-g-button-secondary-border-color"
 		]
 	},
 	"cmds-g-button-secondary-text-color": {
 		"prefix": "--cmds-g-button-secondary-text-color",
 		"scope": "scss",
-		"description": "#434d5d",
+		"description": "Global custom property interface. Default value #434d5d",
 		"body": [
-			"/* Default: #434d5d */",
 			"--cmds-g-button-secondary-text-color"
 		]
 	},
 	"cmds-g-button-secondary-hover-background-color": {
 		"prefix": "--cmds-g-button-secondary-hover-background-color",
 		"scope": "scss",
-		"description": "#f5f6f8",
+		"description": "Global custom property interface. Default value #f5f6f8",
 		"body": [
-			"/* Default: #f5f6f8 */",
 			"--cmds-g-button-secondary-hover-background-color"
 		]
 	},
 	"cmds-g-button-secondary-disabled-background-color": {
 		"prefix": "--cmds-g-button-secondary-disabled-background-color",
 		"scope": "scss",
-		"description": "#fff",
+		"description": "Global custom property interface. Default value #fff",
 		"body": [
-			"/* Default: #fff */",
 			"--cmds-g-button-secondary-disabled-background-color"
 		]
 	},
 	"cmds-g-button-secondary-disabled-border-color": {
 		"prefix": "--cmds-g-button-secondary-disabled-border-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-border-primary",
+		"description": "Global custom property interface. Default value $cmds-g-color-border-primary",
 		"body": [
-			"/* Default: $cmds-g-color-border-primary */",
 			"--cmds-g-button-secondary-disabled-border-color"
 		]
 	},
 	"cmds-g-button-secondary-disabled-text-color": {
 		"prefix": "--cmds-g-button-secondary-disabled-text-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-text-inactive",
+		"description": "Global custom property interface. Default value $cmds-g-color-text-inactive",
 		"body": [
-			"/* Default: $cmds-g-color-text-inactive */",
 			"--cmds-g-button-secondary-disabled-text-color"
 		]
 	},
 	"cmds-g-button-link-hover-text-color": {
 		"prefix": "--cmds-g-button-link-hover-text-color",
 		"scope": "scss",
-		"description": "#266ef0",
+		"description": "Global custom property interface. Default value #266ef0",
 		"body": [
-			"/* Default: #266ef0 */",
 			"--cmds-g-button-link-hover-text-color"
 		]
 	},
 	"cmds-g-button-link-secondary-hover-text-color": {
 		"prefix": "--cmds-g-button-link-secondary-hover-text-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-text-primary",
+		"description": "Global custom property interface. Default value $cmds-g-color-text-primary",
 		"body": [
-			"/* Default: $cmds-g-color-text-primary */",
 			"--cmds-g-button-link-secondary-hover-text-color"
 		]
 	},
 	"cmds-g-button-outline-background-color": {
 		"prefix": "--cmds-g-button-outline-background-color",
 		"scope": "scss",
-		"description": "#fff",
+		"description": "Global custom property interface. Default value #fff",
 		"body": [
-			"/* Default: #fff */",
 			"--cmds-g-button-outline-background-color"
 		]
 	},
 	"cmds-g-button-outline-border-color": {
 		"prefix": "--cmds-g-button-outline-border-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-border-primary-light",
+		"description": "Global custom property interface. Default value $cmds-g-color-border-primary-light",
 		"body": [
-			"/* Default: $cmds-g-color-border-primary-light */",
 			"--cmds-g-button-outline-border-color"
 		]
 	},
 	"cmds-g-button-outline-text-color": {
 		"prefix": "--cmds-g-button-outline-text-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-text-primary",
+		"description": "Global custom property interface. Default value $cmds-g-color-text-primary",
 		"body": [
-			"/* Default: $cmds-g-color-text-primary */",
 			"--cmds-g-button-outline-text-color"
 		]
 	},
 	"cmds-g-button-outline-hover-border-color": {
 		"prefix": "--cmds-g-button-outline-hover-border-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-border-primary",
+		"description": "Global custom property interface. Default value $cmds-g-color-border-primary",
 		"body": [
-			"/* Default: $cmds-g-color-border-primary */",
 			"--cmds-g-button-outline-hover-border-color"
 		]
 	},
 	"cmds-g-button-outline-focus-border-color": {
 		"prefix": "--cmds-g-button-outline-focus-border-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-text-secondary-dark",
+		"description": "Global custom property interface. Default value $cmds-g-color-text-secondary-dark",
 		"body": [
-			"/* Default: $cmds-g-color-text-secondary-dark */",
 			"--cmds-g-button-outline-focus-border-color"
 		]
 	},
 	"cmds-g-button-outline-disabled-border-color": {
 		"prefix": "--cmds-g-button-outline-disabled-border-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-light-grey",
+		"description": "Global custom property interface. Default value $cmds-g-color-light-grey",
 		"body": [
-			"/* Default: $cmds-g-color-light-grey */",
 			"--cmds-g-button-outline-disabled-border-color"
 		]
 	},
 	"cmds-g-button-outline-disabled-text-color": {
 		"prefix": "--cmds-g-button-outline-disabled-text-color",
 		"scope": "scss",
-		"description": "#8a8b93",
+		"description": "Global custom property interface. Default value #8a8b93",
 		"body": [
-			"/* Default: #8a8b93 */",
 			"--cmds-g-button-outline-disabled-text-color"
 		]
 	},
 	"cmds-g-button-text-background-color": {
 		"prefix": "--cmds-g-button-text-background-color",
 		"scope": "scss",
-		"description": "#fff",
+		"description": "Global custom property interface. Default value #fff",
 		"body": [
-			"/* Default: #fff */",
 			"--cmds-g-button-text-background-color"
 		]
 	},
 	"cmds-g-button-text-text-color": {
 		"prefix": "--cmds-g-button-text-text-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-text-primary",
+		"description": "Global custom property interface. Default value $cmds-g-color-text-primary",
 		"body": [
-			"/* Default: $cmds-g-color-text-primary */",
 			"--cmds-g-button-text-text-color"
 		]
 	},
 	"cmds-g-button-text-hover-background-color": {
 		"prefix": "--cmds-g-button-text-hover-background-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-bg-light",
+		"description": "Global custom property interface. Default value $cmds-g-color-bg-light",
 		"body": [
-			"/* Default: $cmds-g-color-bg-light */",
 			"--cmds-g-button-text-hover-background-color"
 		]
 	},
 	"cmds-g-button-text-hover-text-color": {
 		"prefix": "--cmds-g-button-text-hover-text-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-text-primary",
+		"description": "Global custom property interface. Default value $cmds-g-color-text-primary",
 		"body": [
-			"/* Default: $cmds-g-color-text-primary */",
 			"--cmds-g-button-text-hover-text-color"
 		]
 	},
 	"cmds-g-button-text-focus-background-color": {
 		"prefix": "--cmds-g-button-text-focus-background-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-bg-medium",
+		"description": "Global custom property interface. Default value $cmds-g-color-bg-medium",
 		"body": [
-			"/* Default: $cmds-g-color-bg-medium */",
 			"--cmds-g-button-text-focus-background-color"
 		]
 	},
 	"cmds-g-button-text-disabled-background-color": {
 		"prefix": "--cmds-g-button-text-disabled-background-color",
 		"scope": "scss",
-		"description": "#fff",
+		"description": "Global custom property interface. Default value #fff",
 		"body": [
-			"/* Default: #fff */",
 			"--cmds-g-button-text-disabled-background-color"
 		]
 	},
 	"cmds-g-button-text-disabled-text-color": {
 		"prefix": "--cmds-g-button-text-disabled-text-color",
 		"scope": "scss",
-		"description": "#8a8b93",
+		"description": "Global custom property interface. Default value #8a8b93",
 		"body": [
-			"/* Default: #8a8b93 */",
 			"--cmds-g-button-text-disabled-text-color"
 		]
 	},
 	"cmds-g-icon-button-none-icon-color": {
 		"prefix": "--cmds-g-icon-button-none-icon-color",
 		"scope": "scss",
-		"description": "#8e9aad",
+		"description": "Global custom property interface. Default value #8e9aad",
 		"body": [
-			"/* Default: #8e9aad */",
 			"--cmds-g-icon-button-none-icon-color"
 		]
 	},
 	"cmds-g-icon-button-none-hover-icon-color": {
 		"prefix": "--cmds-g-icon-button-none-hover-icon-color",
 		"scope": "scss",
-		"description": "#434d5d",
+		"description": "Global custom property interface. Default value #434d5d",
 		"body": [
-			"/* Default: #434d5d */",
 			"--cmds-g-icon-button-none-hover-icon-color"
 		]
 	},
 	"cmds-g-icon-button-simple-icon-color": {
 		"prefix": "--cmds-g-icon-button-simple-icon-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-text-primary",
+		"description": "Global custom property interface. Default value $cmds-g-color-text-primary",
 		"body": [
-			"/* Default: $cmds-g-color-text-primary */",
 			"--cmds-g-icon-button-simple-icon-color"
 		]
 	},
 	"cmds-g-icon-button-simple-hover-background-color": {
 		"prefix": "--cmds-g-icon-button-simple-hover-background-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-bg-light",
+		"description": "Global custom property interface. Default value $cmds-g-color-bg-light",
 		"body": [
-			"/* Default: $cmds-g-color-bg-light */",
 			"--cmds-g-icon-button-simple-hover-background-color"
 		]
 	},
 	"cmds-g-icon-button-simple-hover-icon-color": {
 		"prefix": "--cmds-g-icon-button-simple-hover-icon-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-text-primary",
+		"description": "Global custom property interface. Default value $cmds-g-color-text-primary",
 		"body": [
-			"/* Default: $cmds-g-color-text-primary */",
 			"--cmds-g-icon-button-simple-hover-icon-color"
 		]
 	},
 	"cmds-g-icon-button-simple-focus-background-color": {
 		"prefix": "--cmds-g-icon-button-simple-focus-background-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-bg-medium",
+		"description": "Global custom property interface. Default value $cmds-g-color-bg-medium",
 		"body": [
-			"/* Default: $cmds-g-color-bg-medium */",
 			"--cmds-g-icon-button-simple-focus-background-color"
 		]
 	},
 	"cmds-g-icon-button-simple-focus-icon-color": {
 		"prefix": "--cmds-g-icon-button-simple-focus-icon-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-text-primary",
+		"description": "Global custom property interface. Default value $cmds-g-color-text-primary",
 		"body": [
-			"/* Default: $cmds-g-color-text-primary */",
 			"--cmds-g-icon-button-simple-focus-icon-color"
 		]
 	},
 	"cmds-g-form-background-color": {
 		"prefix": "--cmds-g-form-background-color",
 		"scope": "scss",
-		"description": "#fff",
+		"description": "Global custom property interface. Default value #fff",
 		"body": [
-			"/* Default: #fff */",
 			"--cmds-g-form-background-color"
 		]
 	},
 	"cmds-g-form-border-color": {
 		"prefix": "--cmds-g-form-border-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-border-primary",
+		"description": "Global custom property interface. Default value $cmds-g-color-border-primary",
 		"body": [
-			"/* Default: $cmds-g-color-border-primary */",
 			"--cmds-g-form-border-color"
 		]
 	},
 	"cmds-g-form-text-color": {
 		"prefix": "--cmds-g-form-text-color",
 		"scope": "scss",
-		"description": "#434d5d",
+		"description": "Global custom property interface. Default value #434d5d",
 		"body": [
-			"/* Default: #434d5d */",
 			"--cmds-g-form-text-color"
 		]
 	},
 	"cmds-g-form-hover-border-color": {
 		"prefix": "--cmds-g-form-hover-border-color",
 		"scope": "scss",
-		"description": "#e9ebef",
+		"description": "Global custom property interface. Default value #e9ebef",
 		"body": [
-			"/* Default: #e9ebef */",
 			"--cmds-g-form-hover-border-color"
 		]
 	},
 	"cmds-g-form-hover-shadow-color": {
 		"prefix": "--cmds-g-form-hover-shadow-color",
 		"scope": "scss",
-		"description": "#f5f6f8",
+		"description": "Global custom property interface. Default value #f5f6f8",
 		"body": [
-			"/* Default: #f5f6f8 */",
 			"--cmds-g-form-hover-shadow-color"
 		]
 	},
 	"cmds-g-form-focus-border-color": {
 		"prefix": "--cmds-g-form-focus-border-color",
 		"scope": "scss",
-		"description": "#509cf6",
+		"description": "Global custom property interface. Default value #509cf6",
 		"body": [
-			"/* Default: #509cf6 */",
 			"--cmds-g-form-focus-border-color"
 		]
 	},
 	"cmds-g-form-focus-inner-ring-color": {
 		"prefix": "--cmds-g-form-focus-inner-ring-color",
 		"scope": "scss",
-		"description": "#fff",
+		"description": "Global custom property interface. Default value #fff",
 		"body": [
-			"/* Default: #fff */",
 			"--cmds-g-form-focus-inner-ring-color"
 		]
 	},
 	"cmds-g-form-focus-outer-ring-color": {
 		"prefix": "--cmds-g-form-focus-outer-ring-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-focus",
+		"description": "Global custom property interface. Default value $cmds-g-color-focus",
 		"body": [
-			"/* Default: $cmds-g-color-focus */",
 			"--cmds-g-form-focus-outer-ring-color"
 		]
 	},
 	"cmds-g-form-invalid-border-color": {
 		"prefix": "--cmds-g-form-invalid-border-color",
 		"scope": "scss",
-		"description": "#dd362a",
+		"description": "Global custom property interface. Default value #dd362a",
 		"body": [
-			"/* Default: #dd362a */",
 			"--cmds-g-form-invalid-border-color"
 		]
 	},
 	"cmds-g-form-invalid-hover-border-color": {
 		"prefix": "--cmds-g-form-invalid-hover-border-color",
 		"scope": "scss",
-		"description": "#dd362a",
+		"description": "Global custom property interface. Default value #dd362a",
 		"body": [
-			"/* Default: #dd362a */",
 			"--cmds-g-form-invalid-hover-border-color"
 		]
 	},
 	"cmds-g-form-invalid-hover-inner-ring-color": {
 		"prefix": "--cmds-g-form-invalid-hover-inner-ring-color",
 		"scope": "scss",
-		"description": "#f5f6f8",
+		"description": "Global custom property interface. Default value #f5f6f8",
 		"body": [
-			"/* Default: #f5f6f8 */",
 			"--cmds-g-form-invalid-hover-inner-ring-color"
 		]
 	},
 	"cmds-g-form-invalid-focus-border-color": {
 		"prefix": "--cmds-g-form-invalid-focus-border-color",
 		"scope": "scss",
-		"description": "#dd362a",
+		"description": "Global custom property interface. Default value #dd362a",
 		"body": [
-			"/* Default: #dd362a */",
 			"--cmds-g-form-invalid-focus-border-color"
 		]
 	},
 	"cmds-g-form-invalid-focus-inner-ring-color": {
 		"prefix": "--cmds-g-form-invalid-focus-inner-ring-color",
 		"scope": "scss",
-		"description": "#fff",
+		"description": "Global custom property interface. Default value #fff",
 		"body": [
-			"/* Default: #fff */",
 			"--cmds-g-form-invalid-focus-inner-ring-color"
 		]
 	},
 	"cmds-g-form-invalid-focus-outer-ring-color": {
 		"prefix": "--cmds-g-form-invalid-focus-outer-ring-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-focus",
+		"description": "Global custom property interface. Default value $cmds-g-color-focus",
 		"body": [
-			"/* Default: $cmds-g-color-focus */",
 			"--cmds-g-form-invalid-focus-outer-ring-color"
 		]
 	},
 	"cmds-g-form-font-size": {
 		"prefix": "--cmds-g-form-font-size",
 		"scope": "scss",
-		"description": "14px",
+		"description": "Global custom property interface. Default value 14px",
 		"body": [
-			"/* Default: 14px */",
 			"--cmds-g-form-font-size"
 		]
 	},
 	"cmds-g-form-label-font-size": {
 		"prefix": "--cmds-g-form-label-font-size",
 		"scope": "scss",
-		"description": "14px",
+		"description": "Global custom property interface. Default value 14px",
 		"body": [
-			"/* Default: 14px */",
 			"--cmds-g-form-label-font-size"
 		]
 	},
 	"cmds-g-form-label-font-weight": {
 		"prefix": "--cmds-g-form-label-font-weight",
 		"scope": "scss",
-		"description": "400",
+		"description": "Global custom property interface. Default value 400",
 		"body": [
-			"/* Default: 400 */",
 			"--cmds-g-form-label-font-weight"
 		]
 	},
 	"cmds-g-form-connect-right-spacing": {
 		"prefix": "--cmds-g-form-connect-right-spacing",
 		"scope": "scss",
-		"description": "8px",
+		"description": "Global custom property interface. Default value 8px",
 		"body": [
-			"/* Default: 8px */",
 			"--cmds-g-form-connect-right-spacing"
 		]
 	},
 	"cmds-g-form-label-spacing-below": {
 		"prefix": "--cmds-g-form-label-spacing-below",
 		"scope": "scss",
-		"description": "8px",
+		"description": "Global custom property interface. Default value 8px",
 		"body": [
-			"/* Default: 8px */",
 			"--cmds-g-form-label-spacing-below"
 		]
 	},
 	"cmds-g-form-min-height": {
 		"prefix": "--cmds-g-form-min-height",
 		"scope": "scss",
-		"description": "46",
+		"description": "Global custom property interface. Default value 46",
 		"body": [
-			"/* Default: 46 */",
 			"--cmds-g-form-min-height"
 		]
 	},
 	"cmds-g-form-control-background-color": {
 		"prefix": "--cmds-g-form-control-background-color",
 		"scope": "scss",
-		"description": "#fff",
+		"description": "Global custom property interface. Default value #fff",
 		"body": [
-			"/* Default: #fff */",
 			"--cmds-g-form-control-background-color"
 		]
 	},
 	"cmds-g-form-control-border-color": {
 		"prefix": "--cmds-g-form-control-border-color",
 		"scope": "scss",
-		"description": "#bebec2",
+		"description": "Global custom property interface. Default value #bebec2",
 		"body": [
-			"/* Default: #bebec2 */",
 			"--cmds-g-form-control-border-color"
 		]
 	},
 	"cmds-g-form-control-tick-color": {
 		"prefix": "--cmds-g-form-control-tick-color",
 		"scope": "scss",
-		"description": "#fff",
+		"description": "Global custom property interface. Default value #fff",
 		"body": [
-			"/* Default: #fff */",
 			"--cmds-g-form-control-tick-color"
 		]
 	},
 	"cmds-g-form-control-hover-border-color": {
 		"prefix": "--cmds-g-form-control-hover-border-color",
 		"scope": "scss",
-		"description": "#bcc3ce",
+		"description": "Global custom property interface. Default value #bcc3ce",
 		"body": [
-			"/* Default: #bcc3ce */",
 			"--cmds-g-form-control-hover-border-color"
 		]
 	},
 	"cmds-g-form-control-hover-shadow-color": {
 		"prefix": "--cmds-g-form-control-hover-shadow-color",
 		"scope": "scss",
-		"description": "rgba(240, 240, 240, 0.5)",
+		"description": "Global custom property interface. Default value rgba(240, 240, 240, 0.5)",
 		"body": [
-			"/* Default: rgba(240, 240, 240, 0.5) */",
 			"--cmds-g-form-control-hover-shadow-color"
 		]
 	},
 	"cmds-g-form-control-checked-color": {
 		"prefix": "--cmds-g-form-control-checked-color",
 		"scope": "scss",
-		"description": "$cmds-g-color-focus",
+		"description": "Global custom property interface. Default value $cmds-g-color-focus",
 		"body": [
-			"/* Default: $cmds-g-color-focus */",
 			"--cmds-g-form-control-checked-color"
 		]
 	},
 	"cmds-g-layer-loader": {
 		"prefix": "--cmds-g-layer-loader",
 		"scope": "scss",
-		"description": "2",
+		"description": "Global custom property interface. Default value 2",
 		"body": [
-			"/* Default: 2 */",
 			"--cmds-g-layer-loader"
 		]
 	},
 	"cmds-g-layer-sticky": {
 		"prefix": "--cmds-g-layer-sticky",
 		"scope": "scss",
-		"description": "3",
+		"description": "Global custom property interface. Default value 3",
 		"body": [
-			"/* Default: 3 */",
 			"--cmds-g-layer-sticky"
 		]
 	},
 	"cmds-g-layer-popover": {
 		"prefix": "--cmds-g-layer-popover",
 		"scope": "scss",
-		"description": "4",
+		"description": "Global custom property interface. Default value 4",
 		"body": [
-			"/* Default: 4 */",
 			"--cmds-g-layer-popover"
 		]
 	},
 	"cmds-g-layer-context-menu": {
 		"prefix": "--cmds-g-layer-context-menu",
 		"scope": "scss",
-		"description": "5",
+		"description": "Global custom property interface. Default value 5",
 		"body": [
-			"/* Default: 5 */",
 			"--cmds-g-layer-context-menu"
 		]
 	},
 	"cmds-g-layer-page-progress": {
 		"prefix": "--cmds-g-layer-page-progress",
 		"scope": "scss",
-		"description": "7",
+		"description": "Global custom property interface. Default value 7",
 		"body": [
-			"/* Default: 7 */",
 			"--cmds-g-layer-page-progress"
 		]
 	},
 	"cmds-g-layer-overlay": {
 		"prefix": "--cmds-g-layer-overlay",
 		"scope": "scss",
-		"description": "8",
+		"description": "Global custom property interface. Default value 8",
 		"body": [
-			"/* Default: 8 */",
 			"--cmds-g-layer-overlay"
 		]
 	},
 	"cmds-g-layer-notification": {
 		"prefix": "--cmds-g-layer-notification",
 		"scope": "scss",
-		"description": "9",
+		"description": "Global custom property interface. Default value 9",
 		"body": [
-			"/* Default: 9 */",
 			"--cmds-g-layer-notification"
 		]
 	}
