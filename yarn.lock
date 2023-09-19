@@ -1439,12 +1439,13 @@
   dependencies:
     "@cmds/css-internal" "^7.0.0"
 
-"@cmds/css-global@^18.0.0":
-  version "18.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-18.0.0.tgz#ba631830b3efcce995109df85cc1d303e1b2083b"
-  integrity sha512-JGbyS6ZEb/h04ejx3zDExAMZZOjAXWVOQJa/g5Qw+Ai7oyB2sK+4icIVG2HMUi+cU+SYpDAHBGPDqCDJ8l0FBw==
+"@cmds/css-global@^18.1.0":
+  version "18.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-18.1.0.tgz#9287bce399febc81947a2d9bf1a8be9ac3e757ee"
+  integrity sha512-qy0gb3YIOeaoIP1nrE1F15ibtjjHf49oxns67VlB+5OEHnTv0vIb+J/PO7wjcHxwt7qRjxiJx6SPwxtHQs7Oeg==
   dependencies:
     "@cmds/css-internal" "^8.2.0"
+    "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/css-internal@*", "@cmds/css-internal@^6.1.0", "@cmds/css-internal@^6.2.3", "@cmds/css-internal@^6.3.2":
   version "6.4.0"
@@ -1536,6 +1537,15 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
+"@cmds/css-internal@^8.4.1":
+  version "8.4.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-8.4.1.tgz#99519f9b546a66bf674113754b9eb746d9dfa197"
+  integrity sha512-x7SgWBFjmOKJN+sTcboqKRFIqnXjAeRwcHmECymr7HP2bLY/niT693F9pn5Qo8hCjsc+V6hXlKeDdfGc8mAIAA==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    "@solar/react-preview-app" "^1.1.2"
+    esm "^3.2.25"
+
 "@cmds/date-picker@^2.0.2":
   version "2.0.2"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/date-picker/-/date-picker-2.0.2.tgz#37185e0c6488b2772f637de421aff812b04eb474"
@@ -1552,10 +1562,10 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/dialog@^9.0.0":
-  version "9.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-9.0.0.tgz#1be243bb9de74a4e613dab14c29af2fb6866a516"
-  integrity sha512-6NOyXNtrkkkOT7bomoNXCsQsobkhhtyhgTrSPVH8SQ0UlUkRKcgwjcYOEcwU6i3Xhzox6dnoOdbeUM3Rg99iVQ==
+"@cmds/dialog@^9.1.0":
+  version "9.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-9.1.0.tgz#f880cf30c95bb79c9756233d1b7f9e67f5d2e820"
+  integrity sha512-eG8QE4f32GGfmOp5jj9oWkIjzyCo7qAT0w2b2WKXpnOZubaoDV8h23/CYZ5WBGj3AOKs3WhxN23+7l3FNyccUA==
   dependencies:
     "@cmds/css-internal" "^8.2.0"
     "@solar/react-preview-app" "^1.1.2"
