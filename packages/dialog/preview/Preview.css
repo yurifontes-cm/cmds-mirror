@@ -123,3 +123,11 @@ code {
     --cmds-interface-create-dialog-panel-border-color: #999;
     --cmds-interface-create-dialog-panel-focus-ring-color: var(--cmds-g-color-focus);
 }
+
+.c-promotional-image {
+    background: #2a2941;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

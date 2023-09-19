@@ -1,0 +1,132 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+// breakpoints
+$cmds-promotional-dialog-small-screen-breakpoint: 370px;
+$cmds-promotional-dialog-medium-screen-breakpoint: 550px;
+$cmds-promotional-dialog-large-screen-breakpoint: 1010px;
+
+$cmds-promotional-dialog-small-screen-footer-buffer: 64;
+$cmds-promotional-dialog-small-screen-footer-buffer-secondary-action: 80;
+
+:root {
+    --cmds-interface-dialog-promotional-layout: 1fr 1fr;
+    --cmds-interface-dialog-promotional-close-button-color: #fff;
+}
+
+// 370
+
+.cmds-promotional-dialog {
+    --cmds-g-icon-button-simple-icon-color: var(--cmds-interface-dialog-promotional-close-button-color);
+}
+
+.cmds-promotional-dialog .cmds-dialog {
+    background: $cmds-g-color-white;
+}
+
+.cmds-promotional-dialog__layout {
+    display: grid;
+    grid-template-columns: var(--cmds-interface-dialog-promotional-layout);
+}
+
+.cmds-promotional-dialog__layout-slot {
+    display: flex;
+}
+
+.cmds-promotional-dialog__promotional-slot {
+    border-bottom-right-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.cmds-promotional-dialog__promotional-slot > * {
+    border-bottom-right-radius: inherit;
+    border-top-right-radius: inherit;
+}
+
+.cmds-promotional-dialog__layout-slot > * {
+   flex: 1 1 auto;
+}
+
+.cmds-promotional-dialog .cmds-dialog__position {
+    align-items: flex-start;
+    height: auto;
+    min-height: 100vh;
+    padding: 0;
+}
+
+.cmds-promotional-dialog .cmds-dialog__inner-wrapper {
+    border-radius: none;
+    box-shadow: none;
+    max-height: initial;
+    overflow-y: initial;
+    width: 100%;
+}
+
+.cmds-promotional-dialog .cmds-dialog__footer {
+    background: $cmds-g-color-white;
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    width: 100%;
+}
+
+.cmds-promotional-dialog .cmds-dialog__content {
+    padding-bottom: rem($cmds-promotional-dialog-small-screen-footer-buffer);
+}
+
+.cmds-promotional-dialog.cmds-promotional-dialog--has-secondary-action .cmds-dialog__content {
+    padding-bottom: rem($cmds-promotional-dialog-small-screen-footer-buffer-secondary-action);
+}
+
+.cmds-promotional-dialog .cmds-promotional-dialog__actions > * {
+    width: 100%;
+}
+
+.cmds-promotional-dialog .cmds-promotional-dialog__actions > * + * {
+    margin-top: rem($cmds-g-space-small);
+}
+
+// 550
+@media (min-width: $cmds-promotional-dialog-medium-screen-breakpoint) {
+    .cmds-promotional-dialog .cmds-dialog {
+        background: $cmds-dialog-overlay-background-color;
+    }
+
+    .cmds-promotional-dialog .cmds-promotional-dialog__actions {
+        align-items: center;
+        display: flex;
+    }
+
+    .cmds-promotional-dialog .cmds-promotional-dialog__actions > * {
+        width: auto;
+    }
+
+    .cmds-promotional-dialog .cmds-promotional-dialog__actions > * + * {
+        margin-left: rem($cmds-g-space-base);
+        margin-top: initial;
+    }
+
+    .cmds-promotional-dialog .cmds-dialog__footer {
+        background: initial;
+        position: relative;
+    }
+
+    .cmds-promotional-dialog.cmds-promotional-dialog--has-secondary-action .cmds-dialog__content,
+    .cmds-promotional-dialog .cmds-dialog__content {
+        padding-bottom: initial;
+    }
+
+    .cmds-promotional-dialog .cmds-dialog {
+        background: $cmds-dialog-overlay-background-color;
+    }
+
+    .cmds-promotional-dialog .cmds-dialog__position {
+        align-items: center;
+        overflow: initial;
+        padding: rem($cmds-g-space-large);
+    }
+
+    .cmds-promotional-dialog .cmds-dialog__inner-wrapper {
+        box-shadow: $cmds-g-elevation-2;
+    }
+}
