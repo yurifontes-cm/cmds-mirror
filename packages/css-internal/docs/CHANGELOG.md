@@ -1,3 +1,6 @@
+#### 8.4.0 (19 Sep 2023)
+* Add: new colors in preparation for replacement of primary colors. `#64748d` will become `$cmds-g-color-text-secondary-medium` and `#1a6ee4` will become the new `$cmds-g-color-link`. Current names for these are `cmds-g-color-grey-distinct`, and `cmds-g-color-blue-darker`.
+
 #### 8.3.0 (18 Sep 2023)
 * Add: Automatically generated custom property snippets for VS Code `cmds-custom-props.code-snippets`.
 
