@@ -1,4 +1,4 @@
-import React, {PropsWithChildren} from 'react';
+import React from 'react';
 import {Dialog} from './Dialog';
 import classNames from 'classnames';
 import './PromotionalDialog.scss';
@@ -14,7 +14,16 @@ interface PromotionalDialogProps {
     displaySlot?: React.ReactNode;
 }
 
-const PromotionalDialog = ({children, displaySlot, id, width = '800px', title, onClose, isDismissibleOutside, isFocusLockDisabled}: PromotionalDialogProps) => {
+const PromotionalDialog = ({
+    children,
+    displaySlot,
+    id,
+    width = '800px',
+    title,
+    onClose,
+    isDismissibleOutside,
+    isFocusLockDisabled,
+}: PromotionalDialogProps) => {
     return (
       <div
           className={classNames({

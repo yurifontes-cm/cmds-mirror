@@ -11,11 +11,16 @@ $cmds-promotional-dialog-small-screen-footer-buffer-secondary-action: 80;
 
 :root {
     --cmds-interface-dialog-promotional-layout: 1fr 1fr;
+    --cmds-interface-dialog-promotional-close-button-color: #fff;
 }
 
 // 370
+
+.cmds-promotional-dialog {
+    --cmds-g-icon-button-simple-icon-color: var(--cmds-interface-dialog-promotional-close-button-color);
+}
+
 .cmds-promotional-dialog .cmds-dialog {
-    --cmds-g-icon-button-simple-icon-color: #fff;
     background: $cmds-g-color-white;
 }
 

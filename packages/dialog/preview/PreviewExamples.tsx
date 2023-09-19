@@ -425,9 +425,9 @@ const InteractivePromotionalExample = () => {
             {isDialogActive
             ? <PromotionalDialog
                     width="900px"
-                    displaySlot={<div className="c-promotional-image">
-                        <NewCampaignIllustration />
-                    </div>} onClose={() => {}} title="promo" id="promo-example">
+                    displaySlot={<div className="c-promotional-image"><NewCampaignIllustration /></div>} onClose={() => {
+                        setDialogActive(false);
+                    }} title="promo" id="promo-example">
                         <Spacing inside="base" between="base">
                             <h2 className="cmds-typography-title-2">Add engagement segments</h2>
                             <div>
@@ -444,7 +444,7 @@ const InteractivePromotionalExample = () => {
                                     console.log('Choice clicked');
                                 }}
                             />
-                            <Button id="add" appearance="flat-primary" size="full">
+                            <Button id="add" appearance="flat-primary" size="full" onClick={() => setDialogActive(false)}>
                                 Add feature
                             </Button>
                         </Spacing>
