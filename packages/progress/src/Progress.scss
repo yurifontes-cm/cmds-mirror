@@ -111,7 +111,7 @@
 }
 
 .cmds-progress.cmds-progress--yellow .cmds-progress__foreground {
-    stroke: var(--cmds-interface-progress-background-color-secondary);
+    color: var(--cmds-interface-progress-background-color-secondary);
 }
 
 .cmds-progress.cmds-progress--yellow .cmds-progress__foreground-color {
