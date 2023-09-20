@@ -8,7 +8,7 @@ const example = [{
             setColor(newColor);
         }}
         label="Favorite color"
-    />`;
+    />`,
 }];
 
 module.exports = example;
