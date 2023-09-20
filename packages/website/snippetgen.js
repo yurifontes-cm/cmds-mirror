@@ -20,99 +20,67 @@ const packages = fs.readdirSync('..').map((key) => {
         return false;
     }
 
-    const name = packageFile['cmds:component'] || key;
-    const status = packageFile['cmds:status'] || status;
-    const menuName = packageFile['cmds:menuname'] || name;
-    const shortdesc = packageFile['cmds:shortdesc'];
-    const keywords = packageFile.keywords || [];
-    const {category} = packageFile;
-    const imports = packageFile['cmds:imports'] ? packageFile['cmds:imports'] || imports : null;
-    const {version} = packageFile;
-    // if any @cmds peer dependencies are declared, we'll include these in documentation
-    const cssDependencies = packageFile.peerDependencies
-        ? Object.keys(packageFile.peerDependencies).filter((dependency) => dependency.includes('@cmds'))
-        : null;
-    const folderName = key;
     const docPath = path.resolve(__dirname, '../../packages/', key, 'docs');
-    const srcPath = path.resolve(__dirname, '../../packages/', key, 'src');
     const sources = path.join(docPath, 'sources.js');
-    const customPropsFile = path.join(docPath, 'customProps.js');
     // what will happen if it doesn't find one
-    
+
     const snippetsFile = path.join(docPath, 'snippetExample.js');
 
     const snippet = fs.existsSync(snippetsFile) && fs.statSync(snippetsFile).isFile();
-   
 
     const requiredSources = require(sources);
-    // sources come as an array, we'll map over what we have
-    const docs = requiredSources.map((src) => {
-        const {file, child, type, name: docName} = src;
 
+    const docs = requiredSources.reduce((acc, curr) => {
         const snippetData = snippet ? require(snippetsFile) : [];
 
-        const isChildComponent = !!child;
-
-        const isTypeDefinition = type === 'definition';
-
-        const currentChildComponents = requiredSources.filter((source) => {
-            return source.child || source.type === 'child';
-        }).map((source) => {
-            return source.id;
-        });
-
-        const typeDefinitions = requiredSources.filter((source) => {
-            return source.type === 'definition';
-        }).map((source) => {
-            return source.id;
-        });
-
-        return {
-            name: isChildComponent || isTypeDefinition ? src.id : menuName,
-            docName,
-            category,
-            snippetData,
-        };
-    });
+        return [...acc, ...snippetData];
+    }, []);
 
     return docs;
 });
 
 
-const sortByName = (a, b) => {
-    const nameA = a.name.toLowerCase();
-    const nameB = b.name.toLowerCase();
-
-    if (nameA < nameB) {
-        return -1;
-    }
-    if (nameA > nameB) {
-        return 1;
-    }
-    return 0;
-};
-
-const groupBy = (key) => (arr) => {
-    return arr.reduce((acc, curr) => {
-        const keyVal = curr[key];
-
-        const existsInObject = Boolean(acc[keyVal]);
-
-        const result = {
-            ...acc,
-            [keyVal]: existsInObject ? [...acc[keyVal], curr] : [curr],
-        };
-
-        return result;
-    }, {});
-};
-
 const flattenedPackages = [].concat
     .apply([], packages)
-    .filter(Boolean)
-    .sort(sortByName);
+    .filter(Boolean);
 
-console.log(flattenedPackages);
+// console.log(flattenedPackages);
+
+const snippetMap = flattenedPackages.map((snip) => {
+    const {name, snippet: snippetString} = snip;
+
+    return {
+        [`${name}`]: {
+            prefix: `cmds:${name}`,
+            scope: 'typescriptreact',
+            body: snippetString.split(/\r?\n/),
+        },
+    }
+});
+
+/**
+ * "LayoutComponent": {
+		"prefix": "lay",
+		"scope": "typescriptreact",
+		"body": [
+			"import React, {PropsWithChildren} from 'react';",
+			"import './${1}.scss';",
+			"",
+			"interface ${1:Name}Props {",
+			"}",
+			"",
+			"const ${1:} = ({children}: PropsWithChildren<${1:}Props>) => {",
+			"    return (",
+			"      <div className=\"c-${2:name}\">{children}</div>",
+			"    );",
+			"}",
+			"",
+			"export {${1:}};",
+			""
+		],
+		"description": "Create a React Component with typescript."
+	},
+ */
 
 
 // fs.writeFileSync(
