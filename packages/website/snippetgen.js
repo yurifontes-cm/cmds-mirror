@@ -70,7 +70,7 @@ const snippetObject = snippetMap.reduce((acc, curr) => {
 }, {})
 
 fs.writeFileSync(
-    path.resolve('src/', 'cmds-examples.code-snippets'),
+    path.resolve('public/', 'cmds-examples.code-snippets'),
     `${JSON.stringify(snippetObject)}`,
     'utf8'
 );
