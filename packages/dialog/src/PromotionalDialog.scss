@@ -10,7 +10,7 @@ $cmds-promotional-dialog-small-screen-footer-buffer: 64;
 $cmds-promotional-dialog-small-screen-footer-buffer-secondary-action: 80;
 
 :root {
-    --cmds-interface-dialog-promotional-layout: 1fr 1fr;
+    --cmds-interface-dialog-promotional-layout: repeat(auto-fit, minmax(250px, 1fr));
     --cmds-interface-dialog-promotional-close-button-color: #fff;
 }
 

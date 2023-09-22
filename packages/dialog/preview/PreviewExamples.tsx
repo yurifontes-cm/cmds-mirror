@@ -414,7 +414,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     );
 };
 
-const InteractivePromotionalExample = () => {
+const InteractivePromotionalExample = ({controlState}) => {
     const [isDialogActive, setDialogActive] = useState(false);
 
     return (
@@ -425,7 +425,7 @@ const InteractivePromotionalExample = () => {
             {isDialogActive
             ? <PromotionalDialog
                     width="900px"
-                    displaySlot={<div className="c-promotional-image"><NewCampaignIllustration /></div>} onClose={() => {
+                    displaySlot={controlState.columns === 'two' ? <div className="c-promotional-image"><NewCampaignIllustration /></div> : undefined} onClose={() => {
                         setDialogActive(false);
                     }} title="promo" id="promo-example">
                         <Spacing inside="base" between="base">
@@ -465,18 +465,17 @@ const addControlSetup = (example) => {
 
 const promotionalControls = [
     {
-        name: 'Appearance',
-        id: 'appearance',
+        name: 'Columns',
+        id: 'columns',
         type: 'union',
         values: [
             {
-                name: 'Dialog (default)',
-                id: 'dialog',
-                default: true,
+                name: 'One',
+                id: 'one',
             },
             {
-                name: 'Takeover',
-                id: 'takeover',
+                name: 'Two',
+                id: 'two',
             },
         ],
     },
@@ -485,6 +484,7 @@ const promotionalControls = [
 const promotionalControlSetup = {
     controls: promotionalControls,
     defaultState: {
+        columns: 'two',
     },
 };
 
