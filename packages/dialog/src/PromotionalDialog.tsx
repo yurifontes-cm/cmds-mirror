@@ -9,7 +9,7 @@ interface PromotionalDialogProps {
     isDismissibleOutside?: boolean;
     isFocusLockDisabled?: boolean;
     id: string;
-    width: string;
+    width?: string;
     children: React.ReactNode;
     displaySlot?: React.ReactNode;
 }
@@ -21,7 +21,7 @@ const PromotionalDialog = ({
     width = '800px',
     title,
     onClose,
-    isDismissibleOutside,
+    isDismissibleOutside = true,
     isFocusLockDisabled,
 }: PromotionalDialogProps) => {
     return (

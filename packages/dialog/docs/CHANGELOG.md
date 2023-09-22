@@ -1,3 +1,6 @@
+#### 9.1.1 (22 Sep 2023)
+* Fix: `PromotionalDialog` defaults `width` no longer required. `isDismissibleOutside` correctly set to true.
+
 #### 9.1.0 (15 Sep 2023)
 * Add: `<PromotionalDialog />` variant.
 
