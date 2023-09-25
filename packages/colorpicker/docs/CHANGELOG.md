@@ -1,3 +1,6 @@
+#### 7.0.0 (25 Sep 2023)
+* Change: The input will now span the full width of its parent.
+
 #### 6.2.0 (30 May 2023)
 * Add: Viewport detection to `<SwatchPicker />` and `<ColorPicker />`.
 
