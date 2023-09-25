@@ -31,13 +31,13 @@
 
 .cmds-colorpicker-swatch-input__text {
     appearance: none;
-    background: $cmds-g-color-white;
+    background: transparent;
     border: 0;
     color: $cmds-colorpicker-preview-text-color;
     line-height: 1.5;
     padding: px(6) px(6) px(6) 0;
     transition: box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
-    width: px($cmds-colorpicker-preview-text-width);
+    width: 100%;
 }
 
 .cmds-colorpicker-swatch-input__text:focus {
