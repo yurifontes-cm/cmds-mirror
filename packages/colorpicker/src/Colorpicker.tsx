@@ -70,7 +70,7 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicke
     const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
 
     const isColorValid = (colorString: string) => {
-        return colorString.startsWith('#') && colorString.length === 7;
+        return colorString.startsWith('#') && (colorString.length === 7 || colorString.length === 4);
     }
 
     useEffect(() => {

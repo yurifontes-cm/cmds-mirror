@@ -1,3 +1,6 @@
+#### 7.0.1 (25 Sep 2023)
+* Fix: allow for hex shorthand.
+
 #### 7.0.0 (25 Sep 2023)
 * Change: The input will now span the full width of its parent.
 
