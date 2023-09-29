@@ -2,7 +2,7 @@
 	"cmds-g-color-text-primary": {
 		"prefix": "--cmds-g-color-text-primary",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #434d5d",
+		"description": "Global custom property interface. Default value #2a2941",
 		"body": [
 			"--cmds-g-color-text-primary"
 		]
@@ -10,7 +10,7 @@
 	"cmds-g-color-text-secondary-dark": {
 		"prefix": "--cmds-g-color-text-secondary-dark",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #717a8a",
+		"description": "Global custom property interface. Default value #64748d",
 		"body": [
 			"--cmds-g-color-text-secondary-dark"
 		]
@@ -18,7 +18,7 @@
 	"cmds-g-color-text-secondary-medium": {
 		"prefix": "--cmds-g-color-text-secondary-medium",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #8e9aad",
+		"description": "Global custom property interface. Default value #64748d",
 		"body": [
 			"--cmds-g-color-text-secondary-medium"
 		]
@@ -50,7 +50,7 @@
 	"cmds-g-label-color": {
 		"prefix": "--cmds-g-label-color",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #434d5d",
+		"description": "Global custom property interface. Default value #2a2941",
 		"body": [
 			"--cmds-g-label-color"
 		]
@@ -58,7 +58,7 @@
 	"cmds-g-color-link": {
 		"prefix": "--cmds-g-color-link",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #428cf4",
+		"description": "Global custom property interface. Default value #1a6ee4",
 		"body": [
 			"--cmds-g-color-link"
 		]
@@ -74,7 +74,7 @@
 	"cmds-g-color-link-secondary": {
 		"prefix": "--cmds-g-color-link-secondary",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #717a8a",
+		"description": "Global custom property interface. Default value #64748d",
 		"body": [
 			"--cmds-g-color-link-secondary"
 		]
@@ -114,7 +114,7 @@
 	"cmds-g-color-bg-dark": {
 		"prefix": "--cmds-g-color-bg-dark",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #434d5d",
+		"description": "Global custom property interface. Default value #2a2941",
 		"body": [
 			"--cmds-g-color-bg-dark"
 		]
@@ -266,7 +266,7 @@
 	"cmds-g-button-secondary-text-color": {
 		"prefix": "--cmds-g-button-secondary-text-color",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #434d5d",
+		"description": "Global custom property interface. Default value #2a2941",
 		"body": [
 			"--cmds-g-button-secondary-text-color"
 		]
@@ -434,7 +434,7 @@
 	"cmds-g-icon-button-none-icon-color": {
 		"prefix": "--cmds-g-icon-button-none-icon-color",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #8e9aad",
+		"description": "Global custom property interface. Default value #64748d",
 		"body": [
 			"--cmds-g-icon-button-none-icon-color"
 		]
@@ -442,7 +442,7 @@
 	"cmds-g-icon-button-none-hover-icon-color": {
 		"prefix": "--cmds-g-icon-button-none-hover-icon-color",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #434d5d",
+		"description": "Global custom property interface. Default value #2a2941",
 		"body": [
 			"--cmds-g-icon-button-none-hover-icon-color"
 		]
@@ -506,7 +506,7 @@
 	"cmds-g-form-text-color": {
 		"prefix": "--cmds-g-form-text-color",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #434d5d",
+		"description": "Global custom property interface. Default value #2a2941",
 		"body": [
 			"--cmds-g-form-text-color"
 		]

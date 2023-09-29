@@ -192,7 +192,7 @@ const textTokens = [
         id: '$cmds-g-label-color',
         // should map to $cmds-g-color-text-primary
         // once we fix the code that reads this
-        value: '#434d5d',
+        value: '#2a2941',
         description: 'Form label color',
         keywords: ['form'],
         category: categories.color,

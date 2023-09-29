@@ -20,7 +20,7 @@ const globalTokens = [
 			"grays",
 			"form"
 		],
-		"actualvalue": "#434d5d"
+		"actualvalue": "#2a2941"
 	},
 	{
 		"aliasIds": [],
@@ -40,7 +40,7 @@ const globalTokens = [
 			"gray",
 			"grays"
 		],
-		"actualvalue": "#717a8a"
+		"actualvalue": "#64748d"
 	},
 	{
 		"aliasIds": [],
@@ -60,7 +60,7 @@ const globalTokens = [
 			"gray",
 			"grays"
 		],
-		"actualvalue": "#8e9aad"
+		"actualvalue": "#64748d"
 	},
 	{
 		"aliasIds": [],
@@ -121,12 +121,12 @@ const globalTokens = [
 		"hidden": false,
 		"type": "global-token",
 		"category": "Color",
-		"value": "#434d5d",
+		"value": "#2a2941",
 		"description": "Form label color",
 		"keywords": [
 			"form"
 		],
-		"actualvalue": "#434d5d"
+		"actualvalue": "#2a2941"
 	},
 	{
 		"aliasIds": [],
@@ -144,7 +144,7 @@ const globalTokens = [
 			"blue",
 			"blues"
 		],
-		"actualvalue": "#428cf4"
+		"actualvalue": "#1a6ee4"
 	},
 	{
 		"aliasIds": [],
@@ -182,7 +182,7 @@ const globalTokens = [
 			"gray",
 			"grays"
 		],
-		"actualvalue": "#717a8a"
+		"actualvalue": "#64748d"
 	},
 	{
 		"aliasIds": [],
@@ -278,7 +278,7 @@ const globalTokens = [
 			"gray",
 			"grays"
 		],
-		"actualvalue": "#434d5d"
+		"actualvalue": "#2a2941"
 	},
 	{
 		"aliasIds": [],
@@ -628,7 +628,7 @@ const globalTokens = [
 			"button",
 			"form"
 		],
-		"actualvalue": "#434d5d"
+		"actualvalue": "#2a2941"
 	},
 	{
 		"aliasIds": [],
@@ -997,7 +997,7 @@ const globalTokens = [
 			"form",
 			"icon"
 		],
-		"actualvalue": "#8e9aad"
+		"actualvalue": "#64748d"
 	},
 	{
 		"aliasIds": [],
@@ -1021,7 +1021,7 @@ const globalTokens = [
 			"form-hover",
 			"icon"
 		],
-		"actualvalue": "#434d5d"
+		"actualvalue": "#2a2941"
 	},
 	{
 		"aliasIds": [],
@@ -1157,7 +1157,7 @@ const globalTokens = [
 			"grays",
 			"form"
 		],
-		"actualvalue": "#434d5d"
+		"actualvalue": "#2a2941"
 	},
 	{
 		"aliasIds": [],
