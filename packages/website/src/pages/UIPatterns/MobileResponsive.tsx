@@ -58,6 +58,10 @@ const MobileResponsive = () => {
                         assumed to contain the actions that appear next to the primary action in a{' '}
                         <Link to="/ui-patterns/layout#focus-task-layout">focus task layout</Link> on a desktop.
                     </p>
+                    <p>
+                        For more details on how we implement media queries, visit
+                        the <a href="https://cssguide.campmon.com/#/media-queries">CSS Guide</a>.
+                    </p>
                     <Spacing below="16">
                         <HeadingWithLink
                             component={
