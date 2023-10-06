@@ -7,16 +7,15 @@
 - [ ] **Short description** of the change
 - [ ] **Changelog** updated with relevant semantic versioning change (breaking/addition/fix)
 - [ ] **Screenshot** of the new component or changes in the PR
+- [ ] **Upgrade guide** written (if breaking change)
 
 ### Testing
 - [ ] Published pre-release version
 - [ ] Tested `pre-release` in an environment like `prototypes-build` or `createsend`
 - [ ] Cross browser tested
-- [ ] Written tests to cover the expected behaviour of the component and/or you've created permutations in the preview app
 
 ### Documentation
-- [ ] Ensure any relevant documentation files are updated such as `customProps`
-- [ ] If you changed a variable, did you update the `variables.js` file?
+- [ ] Up to date `variables.js`, `theming.js`, `qaHooks.js`, `customProps.js` files
 - [ ] Website documentation update for examples with `pre-release`
 
 ### Post release reminders
