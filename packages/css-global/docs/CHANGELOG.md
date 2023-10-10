@@ -1,3 +1,6 @@
+#### 19.0.0 (10 Oct 2023)
+* Update: `css-internal` package.
+
 #### 18.1.0 (19 Sep 2023)
 * Add: vscode snippets for the library classes under `cmds-csslibrary.code-snippets`
 
