@@ -492,9 +492,9 @@ export const color = [
     },
     {
         aliasIds: ['$cmds-g-color-text'],
-        id: '$cmds-g-color-grey-900',
+        id: '$cmds-g-color-almost-black',
         type: 'color',
-        value: '#434d5d',
+        value: '#2a2941',
         groupName: 'Greys',
         category: 'Color',
         keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
