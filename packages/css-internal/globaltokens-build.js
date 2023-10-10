@@ -258,7 +258,7 @@ const primaryBackgrounds = [
 
     createGlobalToken({
         id: '$cmds-g-color-bg-dark',
-        value: '$cmds-g-color-text-primary',
+        value: '$cmds-g-color-grey-900',
         description: 'Dark background colour',
         category: categories.background,
     }),
@@ -594,7 +594,7 @@ const iconButtons = [
 
     createGlobalToken({
         id: '$cmds-g-icon-button-none-hover-icon-color',
-        value: '$cmds-g-color-grey-900',
+        value: '$cmds-g-color-text-primary',
         category: categories.background,
         keywords: ['button', 'form', 'form-hover', 'icon'],
         description: 'Color of icon button on hover',
