@@ -258,7 +258,7 @@ const primaryBackgrounds = [
 
     createGlobalToken({
         id: '$cmds-g-color-bg-dark',
-        value: '$cmds-g-color-grey-900',
+        value: '$cmds-g-color-text-primary',
         description: 'Dark background colour',
         category: categories.background,
     }),
@@ -412,7 +412,7 @@ const buttons = [
 
     createGlobalToken({
         id: '$cmds-g-button-secondary-text-color',
-        value: '$cmds-g-color-grey-900',
+        value: '$cmds-g-color-text-primary',
         category: categories.color,
         keywords: ['button', 'form'],
         description: 'Text colour of secondary button',
@@ -664,7 +664,7 @@ const formBase = [
     // font
     createGlobalToken({
         id: '$cmds-g-form-text-color',
-        value: '$cmds-g-color-grey-900',
+        value: '$cmds-g-color-text-primary',
         keywords: ['form'],
         description: 'Default text colour on all form elements',
         category: categories.color,

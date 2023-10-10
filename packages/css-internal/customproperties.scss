@@ -234,7 +234,7 @@
 --cmds-g-color-text-status-badge-negative: var(--cmds-g-color-red-900); 
 --cmds-g-color-bg-light: var(--cmds-g-color-grey-100); 
 --cmds-g-color-bg-medium: var(--cmds-g-color-grey-200); 
---cmds-g-color-bg-dark: var(--cmds-g-color-grey-900); 
+--cmds-g-color-bg-dark: var(--cmds-g-color-text-primary); 
 --cmds-g-color-background-primary: #fff; 
 --cmds-g-color-focus: #63b1f9; 
 --cmds-g-color-bg-status-success: var(--cmds-g-legacy-color-green-700); 
@@ -253,7 +253,7 @@
 --cmds-g-button-primary-disabled-text-color: var(--cmds-g-color-medium-grey); 
 --cmds-g-button-secondary-background-color: var(--cmds-g-color-white); 
 --cmds-g-button-secondary-border-color: var(--cmds-g-color-grey-300); 
---cmds-g-button-secondary-text-color: var(--cmds-g-color-grey-900); 
+--cmds-g-button-secondary-text-color: var(--cmds-g-color-text-primary); 
 --cmds-g-button-secondary-hover-background-color: var(--cmds-g-color-grey-100); 
 --cmds-g-button-secondary-disabled-background-color: var(--cmds-g-color-white); 
 --cmds-g-button-secondary-disabled-border-color: var(--cmds-g-color-border-primary); 
@@ -283,7 +283,7 @@
 --cmds-g-icon-button-simple-focus-icon-color: var(--cmds-g-color-text-primary); 
 --cmds-g-form-background-color: var(--cmds-g-color-white); 
 --cmds-g-form-border-color: var(--cmds-g-color-border-primary); 
---cmds-g-form-text-color: var(--cmds-g-color-grey-900); 
+--cmds-g-form-text-color: var(--cmds-g-color-text-primary); 
 --cmds-g-form-hover-border-color: var(--cmds-g-color-grey-200); 
 --cmds-g-form-hover-shadow-color: var(--cmds-g-color-grey-100); 
 --cmds-g-form-focus-border-color: var(--cmds-g-color-blue-500); 
