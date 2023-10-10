@@ -1,3 +1,6 @@
+#### 9.0.0 (10 Oct 2023)
+* Change: Update `$cmds-g-color-text-primary` to map to `$cmds-g-color-almost-black` (`#2a2941`). This will also apply to `$cmds-g-label-color`.
+
 #### 8.4.0 (19 Sep 2023)
 * Add: new colors in preparation for replacement of primary colors. `#64748d` will become `$cmds-g-color-text-secondary-medium` and `#1a6ee4` will become the new `$cmds-g-color-link`. Current names for these are `cmds-g-color-grey-distinct`, and `cmds-g-color-blue-darker`.
 
