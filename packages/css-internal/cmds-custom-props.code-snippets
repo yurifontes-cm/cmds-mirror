@@ -2,7 +2,7 @@
 	"cmds-g-color-text-primary": {
 		"prefix": "--cmds-g-color-text-primary",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #434d5d",
+		"description": "Global custom property interface. Default value #2a2941",
 		"body": [
 			"--cmds-g-color-text-primary"
 		]
@@ -50,7 +50,7 @@
 	"cmds-g-label-color": {
 		"prefix": "--cmds-g-label-color",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #434d5d",
+		"description": "Global custom property interface. Default value #2a2941",
 		"body": [
 			"--cmds-g-label-color"
 		]
@@ -266,7 +266,7 @@
 	"cmds-g-button-secondary-text-color": {
 		"prefix": "--cmds-g-button-secondary-text-color",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #434d5d",
+		"description": "Global custom property interface. Default value $cmds-g-color-text-primary",
 		"body": [
 			"--cmds-g-button-secondary-text-color"
 		]
@@ -442,7 +442,7 @@
 	"cmds-g-icon-button-none-hover-icon-color": {
 		"prefix": "--cmds-g-icon-button-none-hover-icon-color",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #434d5d",
+		"description": "Global custom property interface. Default value $cmds-g-color-text-primary",
 		"body": [
 			"--cmds-g-icon-button-none-hover-icon-color"
 		]
@@ -506,7 +506,7 @@
 	"cmds-g-form-text-color": {
 		"prefix": "--cmds-g-form-text-color",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #434d5d",
+		"description": "Global custom property interface. Default value $cmds-g-color-text-primary",
 		"body": [
 			"--cmds-g-form-text-color"
 		]

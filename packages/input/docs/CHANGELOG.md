@@ -1,3 +1,6 @@
+#### 19.0.0 (10 Oct 2023)
+* Update: `css-internal` package.
+
 #### 18.3.0 (7 Sep 2023)
 * Add: custom property `--cmds-interface-input-icon-position-horizontal-offset` for the iconOffset for `iconSlotLeft` and `iconSlotRight`.
 

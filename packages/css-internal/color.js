@@ -73,7 +73,7 @@ export const color = [
         keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
     {
-        aliasIds: [],
+        aliasIds: ['$cmds-g-color-text-primary'],
         id: '$cmds-g-color-almost-black',
         type: 'color',
         value: '#2a2941',

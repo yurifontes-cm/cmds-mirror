@@ -3,7 +3,7 @@
 const globalTokenMap = {
 	"$cmds-g-color-text-primary": {
 		"id": "$cmds-g-color-text-primary",
-		"actualvalue": "#434d5d",
+		"actualvalue": "#2a2941",
 		"displayProperty": "background"
 	},
 	"$cmds-g-color-text-secondary-dark": {
@@ -33,7 +33,7 @@ const globalTokenMap = {
 	},
 	"$cmds-g-label-color": {
 		"id": "$cmds-g-label-color",
-		"actualvalue": "#434d5d",
+		"actualvalue": "#2a2941",
 		"displayProperty": "background"
 	},
 	"$cmds-g-color-link": {
@@ -168,7 +168,7 @@ const globalTokenMap = {
 	},
 	"$cmds-g-button-secondary-text-color": {
 		"id": "$cmds-g-button-secondary-text-color",
-		"actualvalue": "#434d5d",
+		"actualvalue": "$cmds-g-color-text-primary",
 		"displayProperty": "background"
 	},
 	"$cmds-g-button-secondary-hover-background-color": {
@@ -278,7 +278,7 @@ const globalTokenMap = {
 	},
 	"$cmds-g-icon-button-none-hover-icon-color": {
 		"id": "$cmds-g-icon-button-none-hover-icon-color",
-		"actualvalue": "#434d5d",
+		"actualvalue": "$cmds-g-color-text-primary",
 		"displayProperty": "background"
 	},
 	"$cmds-g-icon-button-simple-icon-color": {
@@ -318,7 +318,7 @@ const globalTokenMap = {
 	},
 	"$cmds-g-form-text-color": {
 		"id": "$cmds-g-form-text-color",
-		"actualvalue": "#434d5d",
+		"actualvalue": "$cmds-g-color-text-primary",
 		"displayProperty": "background"
 	},
 	"$cmds-g-form-hover-border-color": {

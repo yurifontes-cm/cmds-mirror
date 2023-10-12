@@ -8,19 +8,16 @@ const globalTokens = [
 		"hidden": false,
 		"type": "global-token",
 		"category": "Color",
-		"value": "$cmds-g-color-grey-900",
+		"value": "$cmds-g-color-almost-black",
 		"description": "Default text colour used everywhere in our application",
 		"keywords": [
+			"envelope",
 			"colors",
 			"colours",
-			"legacy",
-			"grey",
-			"greys",
-			"gray",
-			"grays",
+			"primary",
 			"form"
 		],
-		"actualvalue": "#434d5d"
+		"actualvalue": "#2a2941"
 	},
 	{
 		"aliasIds": [],
@@ -121,12 +118,12 @@ const globalTokens = [
 		"hidden": false,
 		"type": "global-token",
 		"category": "Color",
-		"value": "#434d5d",
+		"value": "#2a2941",
 		"description": "Form label color",
 		"keywords": [
 			"form"
 		],
-		"actualvalue": "#434d5d"
+		"actualvalue": "#2a2941"
 	},
 	{
 		"aliasIds": [],
@@ -615,20 +612,13 @@ const globalTokens = [
 		"hidden": false,
 		"type": "global-token",
 		"category": "Color",
-		"value": "$cmds-g-color-grey-900",
+		"value": "$cmds-g-color-text-primary",
 		"description": "Text colour of secondary button",
 		"keywords": [
-			"colors",
-			"colours",
-			"legacy",
-			"grey",
-			"greys",
-			"gray",
-			"grays",
 			"button",
 			"form"
 		],
-		"actualvalue": "#434d5d"
+		"actualvalue": "$cmds-g-color-text-primary"
 	},
 	{
 		"aliasIds": [],
@@ -1006,22 +996,15 @@ const globalTokens = [
 		"hidden": false,
 		"type": "global-token",
 		"category": "Background",
-		"value": "$cmds-g-color-grey-900",
+		"value": "$cmds-g-color-text-primary",
 		"description": "Color of icon button on hover",
 		"keywords": [
-			"colors",
-			"colours",
-			"legacy",
-			"grey",
-			"greys",
-			"gray",
-			"grays",
 			"button",
 			"form",
 			"form-hover",
 			"icon"
 		],
-		"actualvalue": "#434d5d"
+		"actualvalue": "$cmds-g-color-text-primary"
 	},
 	{
 		"aliasIds": [],
@@ -1145,19 +1128,12 @@ const globalTokens = [
 		"hidden": false,
 		"type": "global-token",
 		"category": "Color",
-		"value": "$cmds-g-color-grey-900",
+		"value": "$cmds-g-color-text-primary",
 		"description": "Default text colour on all form elements",
 		"keywords": [
-			"colors",
-			"colours",
-			"legacy",
-			"grey",
-			"greys",
-			"gray",
-			"grays",
 			"form"
 		],
-		"actualvalue": "#434d5d"
+		"actualvalue": "$cmds-g-color-text-primary"
 	},
 	{
 		"aliasIds": [],

@@ -40,6 +40,7 @@
 --cmds-g-color-grey-lighter: #f6f6f6; 
 --cmds-g-color-black: #111324; 
 --cmds-g-color-almost-black: #2a2941; 
+--cmds-g-color-text-primary: var(--cmds-g-color-almost-black); 
 --cmds-g-color-purple: #7856ff; 
 --cmds-g-color-purple-light: #ccc0ff; 
 --cmds-g-color-purple-lighter: #eeeaff; 
@@ -219,13 +220,13 @@
 --cmds-g-elevation-1: 0 2px 8px rgba(17, 19, 36, 0.18); 
 --cmds-g-elevation-2: 0 4px 16px rgba(17, 19, 36, 0.18); 
 --cmds-g-elevation-3: 0 8px 24px rgba(17, 19, 36, 0.18); 
---cmds-g-color-text-primary: var(--cmds-g-color-grey-900); 
+--cmds-g-color-text-primary: var(--cmds-g-color-almost-black); 
 --cmds-g-color-text-secondary-dark: var(--cmds-g-color-grey-800); 
 --cmds-g-color-text-secondary-medium: var(--cmds-g-color-grey-700); 
 --cmds-g-color-text-secondary-light: var(--cmds-g-color-grey-600); 
 --cmds-g-color-text-inactive: var(--cmds-g-color-grey-500); 
 --cmds-g-color-text-error: #ad0201; 
---cmds-g-label-color: #434d5d; 
+--cmds-g-label-color: #2a2941; 
 --cmds-g-color-link: var(--cmds-g-color-blue-600); 
 --cmds-g-color-link-destructive: var(--cmds-g-color-red-700); 
 --cmds-g-color-link-secondary: var(--cmds-g-color-grey-800); 
@@ -252,7 +253,7 @@
 --cmds-g-button-primary-disabled-text-color: var(--cmds-g-color-medium-grey); 
 --cmds-g-button-secondary-background-color: var(--cmds-g-color-white); 
 --cmds-g-button-secondary-border-color: var(--cmds-g-color-grey-300); 
---cmds-g-button-secondary-text-color: var(--cmds-g-color-grey-900); 
+--cmds-g-button-secondary-text-color: var(--cmds-g-color-text-primary); 
 --cmds-g-button-secondary-hover-background-color: var(--cmds-g-color-grey-100); 
 --cmds-g-button-secondary-disabled-background-color: var(--cmds-g-color-white); 
 --cmds-g-button-secondary-disabled-border-color: var(--cmds-g-color-border-primary); 
@@ -274,7 +275,7 @@
 --cmds-g-button-text-disabled-background-color: var(--cmds-g-color-white); 
 --cmds-g-button-text-disabled-text-color: var(--cmds-g-color-grey); 
 --cmds-g-icon-button-none-icon-color: var(--cmds-g-color-grey-700); 
---cmds-g-icon-button-none-hover-icon-color: var(--cmds-g-color-grey-900); 
+--cmds-g-icon-button-none-hover-icon-color: var(--cmds-g-color-text-primary); 
 --cmds-g-icon-button-simple-icon-color: var(--cmds-g-color-text-primary); 
 --cmds-g-icon-button-simple-hover-background-color: var(--cmds-g-color-bg-light); 
 --cmds-g-icon-button-simple-hover-icon-color: var(--cmds-g-color-text-primary); 
@@ -282,7 +283,7 @@
 --cmds-g-icon-button-simple-focus-icon-color: var(--cmds-g-color-text-primary); 
 --cmds-g-form-background-color: var(--cmds-g-color-white); 
 --cmds-g-form-border-color: var(--cmds-g-color-border-primary); 
---cmds-g-form-text-color: var(--cmds-g-color-grey-900); 
+--cmds-g-form-text-color: var(--cmds-g-color-text-primary); 
 --cmds-g-form-hover-border-color: var(--cmds-g-color-grey-200); 
 --cmds-g-form-hover-shadow-color: var(--cmds-g-color-grey-100); 
 --cmds-g-form-focus-border-color: var(--cmds-g-color-blue-500); 

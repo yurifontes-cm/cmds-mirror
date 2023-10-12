@@ -149,7 +149,7 @@ const textTokens = [
     // default grey
     createGlobalToken({
         id: '$cmds-g-color-text-primary',
-        value: '$cmds-g-color-grey-900',
+        value: '$cmds-g-color-almost-black',
         keywords: ['form'],
         description: 'Default text colour used everywhere in our application',
         category: categories.color,
@@ -192,7 +192,7 @@ const textTokens = [
         id: '$cmds-g-label-color',
         // should map to $cmds-g-color-text-primary
         // once we fix the code that reads this
-        value: '#434d5d',
+        value: '#2a2941',
         description: 'Form label color',
         keywords: ['form'],
         category: categories.color,
@@ -412,7 +412,7 @@ const buttons = [
 
     createGlobalToken({
         id: '$cmds-g-button-secondary-text-color',
-        value: '$cmds-g-color-grey-900',
+        value: '$cmds-g-color-text-primary',
         category: categories.color,
         keywords: ['button', 'form'],
         description: 'Text colour of secondary button',
@@ -594,7 +594,7 @@ const iconButtons = [
 
     createGlobalToken({
         id: '$cmds-g-icon-button-none-hover-icon-color',
-        value: '$cmds-g-color-grey-900',
+        value: '$cmds-g-color-text-primary',
         category: categories.background,
         keywords: ['button', 'form', 'form-hover', 'icon'],
         description: 'Color of icon button on hover',
@@ -664,7 +664,7 @@ const formBase = [
     // font
     createGlobalToken({
         id: '$cmds-g-form-text-color',
-        value: '$cmds-g-color-grey-900',
+        value: '$cmds-g-color-text-primary',
         keywords: ['form'],
         description: 'Default text colour on all form elements',
         category: categories.color,
