@@ -5,7 +5,7 @@
 .cmds-g-radio {
     align-items: flex-start;
     box-sizing: border-box;
-    color: var(--cmds-g-color-text-primary, #434d5d);
+    color: var(--cmds-g-color-text-primary, #2a2941);
     display: flex;
     font-size: 14px;
     position: relative;

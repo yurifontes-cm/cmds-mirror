@@ -1,5 +1,6 @@
-#### 19.0.0 (10 Oct 2023)
+#### 19.0.0 (12 Oct 2023)
 * Update: `css-internal` package.
+* Update: Primary text colour of global component markup from `#434d5d` to `#2a2941`.
 
 #### 18.1.0 (19 Sep 2023)
 * Add: vscode snippets for the library classes under `cmds-csslibrary.code-snippets`

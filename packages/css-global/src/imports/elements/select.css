@@ -41,7 +41,7 @@
 }
 
 .cmds-g-select > label {
-    color: var(--cmds-g-label-color, #434d5d);
+    color: var(--cmds-g-label-color, #2a2941);
     display: block;
     font-size: 14px;
     font-weight: 400;
@@ -49,7 +49,7 @@
 }
 
 .cmds-g-select__inner > svg {
-    color: #434d5d;
+    color: #2a2941;
     display: block;
     pointer-events: none;
     position: absolute;

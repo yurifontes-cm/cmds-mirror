@@ -33,7 +33,7 @@
 }
 
 .cmds-g-textarea > label {
-    color: var(--cmds-g-label-color, #434d5d);
+    color: var(--cmds-g-label-color, #2a2941);
     display: block;
     font-size: 14px;
     font-weight: 400;
