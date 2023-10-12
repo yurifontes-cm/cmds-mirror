@@ -1,3 +1,6 @@
+#### 9.0.1 (12 Oct 2023)
+* Fix: Remove `#434d5d` declared in `CautionIcon` and `CloseCircleIcon` and change to `currentColor`
+
 #### 9.0.0 (15 Sep 2023)
 * Add: `--cmds-interface-progress-animation-speed-infinite` to give control to the speed of the inifinite animation in cases where the progress bar and speed scale oddly.
 * Change: naming convention on `animation` now correctly `--cmds-interface-progress-animation-speed-${name}`

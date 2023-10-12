@@ -29,7 +29,7 @@ const CautionIcon = ({color = 'currentColor', ...rest}: Props) => {
                         <mask fill="#fff" id="caution-d">
                             <use xlinkHref="#caution-c" />
                         </mask>
-                        <use fill="#434D5D" fillRule="nonzero" xlinkHref="#caution-c" />
+                        <use fill="currentColor" fillRule="nonzero" xlinkHref="#caution-c" />
                         <g mask="url(#caution-d)">
                             <path d="M0 0h16v16H0z" fill={color} />
                         </g>

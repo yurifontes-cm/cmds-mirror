@@ -27,7 +27,7 @@ const CloseCircleIcon = ({color = 'currentColor', ...rest}: Props) => {
                         <mask fill="#fff" id="close-circle-d">
                             <use xlinkHref="#close-circle-c" />
                         </mask>
-                        <use fill="#434D5D" fillRule="nonzero" xlinkHref="#c" />
+                        <use fill="currentColor" fillRule="nonzero" xlinkHref="#c" />
                         <g mask="url(#close-circle-d)">
                             <path d="M0 0h16v16H0z" fill={color} />
                         </g>
