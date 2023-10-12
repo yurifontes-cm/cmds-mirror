@@ -1,6 +1,6 @@
 {
   "name": "@cmds/css-internal",
-  "version": "8.4.3-2",
+  "version": "9.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
