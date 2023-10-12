@@ -1,3 +1,6 @@
+#### 12.10.1 (12 Oct 2023)
+* Fix: Remove `#434d5d` declared in `CautionIcon` and `CloseCircleIcon` and change to `currentColor`
+
 #### 12.10.0 (11 Sep 2023)
 * Add: `40` to icon size.
 
