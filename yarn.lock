@@ -1627,6 +1627,15 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
+"@cmds/icon@^12.10.1":
+  version "12.10.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.10.1.tgz#65b104a4a3f864427f4524e9424dc43005b41a59"
+  integrity sha512-/wl5qeIn+sDSaq7Gx+hrJm3K8Co/zdSM1Ttj8ZFB+372+QcUiV2fqsh/W/xFxHHxkzFQlSkb4sGMRNnD6Jd3bw==
+  dependencies:
+    "@cmds/css-internal" "^6.1.0"
+    "@solar/react-preview-app" "^1.1.2"
+    prop-types "^15.7.2"
+
 "@cmds/icon@^12.5.0":
   version "12.5.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.5.0.tgz#f007eb9923536c8f97f86ecb81d9a009bcefc5b5"
@@ -1647,14 +1656,6 @@
   version "12.7.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.7.1.tgz#28488198e6954cefbd7913429140de825183c6a0"
   integrity sha512-K+CHnSWKs5LUtX5B0kXcU7d3xGOQy9YpHH3aVrGwPNwXe1yJiZG9+jomYKcNiauJ3hR8Oyrs/99s79bfKC5cKA==
-  dependencies:
-    "@cmds/css-internal" "^6.1.0"
-    prop-types "^15.7.2"
-
-"@cmds/icon@^12.8.0":
-  version "12.8.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.8.0.tgz#516858bf69c4aaf61c9bac9f0ac3754bef061efb"
-  integrity sha512-cDutu06Q6yM3TCMgXCQPYp/Ds9tNJCg1+IHzsTypijcK3ZXkdP0yN0EYYKkMAPc5ASL5Na/pwmidkTCfNtbJpw==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
