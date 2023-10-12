@@ -186,7 +186,7 @@ exports[`Icon should render CautionIcon 1`] = `
             />
           </mask>
           <use
-            fill="#434D5D"
+            fill="currentColor"
             fill-rule="nonzero"
             xlink:href="#caution-c"
           />
@@ -278,7 +278,7 @@ exports[`Icon should render CloseCircleIcon 1`] = `
             />
           </mask>
           <use
-            fill="#434D5D"
+            fill="currentColor"
             fill-rule="nonzero"
             xlink:href="#c"
           />
