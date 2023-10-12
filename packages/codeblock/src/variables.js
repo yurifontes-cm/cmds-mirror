@@ -90,7 +90,7 @@ const variables = [
     },
     {
         'id': '$cmds-codeblock-no-syntax-color',
-        'value': '$cmds-g-color-grey-900',
+        'value': '$cmds-g-color-text-primary',
         category: categories.color,
         displayProperty: 'background',
     },

@@ -1,3 +1,6 @@
+#### 11.0.0 (12 Oct 2023)
+* Change: default text color from `#434d5d` to `#2a2941`
+
 #### 10.0.0 (13 Jan 2023)
 * Change: Deprecate `bright` appearance.
 * Update: Improve screen reader experience.

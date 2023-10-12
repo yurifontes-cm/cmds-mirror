@@ -1,5 +1,7 @@
+#### 6.0.0 (12 Oct 2023)
+* Update default color for the no-syntax version of Codeblock.
+
 #### 5.0.0 (23 Aug 2023)
-* Update: `OverflowMenu` package.
 * Add: CSS custom properties for global theming/customisation.
 
 #### 4.0.1 (12 Jan 2023)
