@@ -1,3 +1,6 @@
+#### 22.0.0 (12 Oct 2023)
+* Change: default color of favourite row hover from `#434d5d` to `#2a2941`.
+
 #### 21.0.1 (23 Aug 2023)
 * Fix: Set table header colour to be supplementary text colour instead of primary text colour.
 
