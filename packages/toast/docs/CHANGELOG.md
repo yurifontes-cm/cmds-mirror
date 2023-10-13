@@ -1,3 +1,6 @@
+#### 12.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 11.1.1 (18 Aug 2023)
 * Fix: Make Toast `appearance` property optional and Toaster `position` optional.
 

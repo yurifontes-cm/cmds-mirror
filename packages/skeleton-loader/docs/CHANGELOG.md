@@ -1,3 +1,6 @@
+#### 5.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 4.1.0 (14 Jul 2023)
 * Change: Open component up to global theming with custom props.
 * Update: `css-internal` package.

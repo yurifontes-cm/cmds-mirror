@@ -1,3 +1,6 @@
+#### 3.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 2.0.0 (30 Nov 2021)
 * Change: type definition for status bar now is more appropriately a union of the available numbers, instead of `number`
 

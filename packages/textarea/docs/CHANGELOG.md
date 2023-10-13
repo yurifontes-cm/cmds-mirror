@@ -1,3 +1,6 @@
+#### 17.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 16.2.0 (13 Sep 2023)
 * Add: `counterPosition` to be able to position the counter at the top.
 * Add: qa hooks based on disabled and invalid.

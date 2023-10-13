@@ -1,3 +1,6 @@
+#### 6.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 5.0.0 (26 Oct 2020)
 * Change: Deprecate `badgeValue`, `result` and `status` props. Use a `data` array with `value`, `result` and `status` instead.
 

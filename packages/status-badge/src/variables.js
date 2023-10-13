@@ -54,7 +54,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-status-badge-text-color',
-		'value': '$cmds-g-color-grey-900',
+		'value': '$cmds-g-color-text-primary',
 		category: categories.color,
 		displayProperty: 'background',
 	},

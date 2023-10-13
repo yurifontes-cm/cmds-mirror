@@ -36,7 +36,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-tooltip-text-color',
-		'value': '$cmds-g-color-grey-900',
+		'value': '$cmds-g-color-text-primary',
 		category: categories.color,
 		displayProperty: 'background',
 	},

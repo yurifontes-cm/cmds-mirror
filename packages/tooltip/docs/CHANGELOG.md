@@ -1,3 +1,6 @@
+#### 12.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 11.0.1 (10 Aug 2023)
 * Fix: Update source order of TooltipControlled to render button first, then tooltip popover bubble.
 

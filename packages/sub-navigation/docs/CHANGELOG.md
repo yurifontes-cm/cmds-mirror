@@ -1,3 +1,6 @@
+#### 2.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 1.5.0 (28 Aug 2023)
 * Add: design specs to website for sub-navigation.
 

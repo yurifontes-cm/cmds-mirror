@@ -1,3 +1,6 @@
+#### 1.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 0.1.2 (25 Nov 2021)
 * Fix: Update default icon sizing to be `24`.
 * Fix: Update left and right spacing.

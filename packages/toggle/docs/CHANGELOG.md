@@ -1,3 +1,7 @@
+#### 10.0.0 (13 Oct 2023)
+* Update: Label text colour from `#5d5d65` to `#2a2941`.
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 9.2.0 (25 Aug 2023)
 * Add: qa hooks for disabled and checked.
 

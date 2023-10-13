@@ -1,3 +1,6 @@
+#### 7.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 6.0.0 (25 Aug 2023)
 * Remove: hidden 'loading please wait' on the spinner.
 
