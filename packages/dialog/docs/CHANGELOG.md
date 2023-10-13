@@ -1,3 +1,6 @@
+#### 10.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 9.1.1 (22 Sep 2023)
 * Fix: `PromotionalDialog` defaults `width` no longer required. `isDismissibleOutside` correctly set to true.
 

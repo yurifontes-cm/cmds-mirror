@@ -1,3 +1,6 @@
+#### 11.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 10.2.2 (21 Aug 2023)
 * Fix: click outside now recognizes the non-custom button as something that should be excluded. Restoring toggle behaviour lost in `10.2.1`.
 

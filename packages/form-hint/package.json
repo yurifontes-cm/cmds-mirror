@@ -39,7 +39,7 @@
   "private": false,
   "license": "ISC",
   "devDependencies": {
-    "@cmds/css-internal": "^6.1.0",
+    "@cmds/css-internal": "^9.0.0",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {

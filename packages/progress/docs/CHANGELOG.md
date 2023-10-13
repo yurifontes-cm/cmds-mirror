@@ -1,3 +1,6 @@
+#### 10.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 9.0.0 (15 Sep 2023)
 * Add: `--cmds-interface-progress-animation-speed-infinite` to give control to the speed of the inifinite animation in cases where the progress bar and speed scale oddly.
 * Change: naming convention on `animation` now correctly `--cmds-interface-progress-animation-speed-${name}`

@@ -42,7 +42,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-inline-dialog-box-text-color',
-		'value': '$cmds-g-color-grey-900',
+		'value': '$cmds-g-color-text-primary',
 		category: categories.color,
 		displayProperty: 'background',
 	},

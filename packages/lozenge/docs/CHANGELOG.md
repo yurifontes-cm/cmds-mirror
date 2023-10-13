@@ -1,3 +1,6 @@
+#### 5.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 4.2.0 (31 Jul 2023)
 * Add: new custom prop to control `padding` : `--cmds-interface-lozenge-padding`.
 * Add new custom prop to control `line-height` : `--cmds-interface-lozenge-line-height`.

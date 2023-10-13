@@ -58,12 +58,13 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/use-event-callback/-/use-event-callback-0.0.2.tgz#5428d56081a1b421033ba614e009148c064eb5a7"
   integrity sha512-aoEStLnuBgdz0Z/WKYSE8QVL7fcvrawgdNF7l/FojODqilB3bSml4Ijwhb3Xd5bg5yMgI43wG4lx88DPdi29MQ==
 
-"@cmds/css-internal@^7.1.0":
-  version "7.1.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-7.1.0.tgz#cd96ed4c92245f03cfdcb3b3e02cbf960c41fc32"
-  integrity sha512-7laRfk5Brj3Tq3kf7JhIXYIG4aX4NStRhG66x8Zh5dbHPzegy6OkcNZMzWeO9JdQN+6TA6y9zNBwIqrG4DQ/VQ==
+"@cmds/css-internal@^9.0.0":
+  version "9.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-9.0.0.tgz#09d387cf58a59595a5a567282089051da6ea16c0"
+  integrity sha512-VatqkpqdgDtVCrZ3TviRH9iG1ONo2kPje/jcPJyYOQ4ebl65sIf62deHQsBhpXJowrtOId9UeHEMlptLoy32pA==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
+    "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
 "@solar/react-preview-app@^1.1.2":

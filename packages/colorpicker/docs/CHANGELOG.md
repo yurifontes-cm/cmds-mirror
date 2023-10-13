@@ -1,3 +1,6 @@
+#### 7.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 6.2.0 (30 May 2023)
 * Add: Viewport detection to `<SwatchPicker />` and `<ColorPicker />`.
 
@@ -57,97 +60,48 @@
 #### 2.1.3 (24 Feb 2020)
 * Fix: leaky styles.
 
-#### 2.1.2 - (19 Nov 2019)
+#### 2.1.2 (19 Nov 2019)
 * Fix: versioning issue.
 
-## [2.1.1] - 2019-11-18
+#### 2.1.1 (18 Nov 2019)
+* Fix correctly updating the input field when selecting color from the colorpicker palette for the first render.
 
-### 🐛 Bug Fix
+#### 2.1.0 (8 Nov 2019)
+* Add new prop, `id`, `label` and `hideLabel` to display the label.
+* Reduce the padding top and bottom to match the design.
 
--   Fix correctly updating the input field when selecting color from the colorpicker palette for the first render.
+#### 2.0.3 (17 Oct 2019)
+* Spellcheck is set to false now so hex codes don't look like a spelling mistake
+* Types are now up to date and don't use SFC
 
-## [2.1.0] - 2019-11-08
+#### 2.0.2 (3 Oct 2019)
+* Add the focus outline when focused in the input field.
 
-### 💅 Enhancement
+#### 2.0.1 (30 Sep 2019)
+* Add the border around the colorpicker box so it's visible when the white color is selected.
 
--   Add new prop, `id`, `label` and `hideLabel` to display the label.
+#### 2.0.0 (17 Sep 2019)
+* Fix updating the color by typing the color value inside the input field.
 
-### 🐛 Bug Fix
+#### 2.0.0 (17 Sep 2019)
+* Update JSX/JS to TSX/TS
+* Fix the input field not able to type in.
+* Add a doc page for Colorpicker.
 
--   Reduce the padding top and bottom to match the design.
+#### 1.0.4 (9 Sep 2019)
+* Update the defaultColor state when re-rendered.
+* Fix the click handler which allows to click on the color box too.
+* Fix the initial color selected in the color picker.
 
-## [2.0.3] - 2019-10-17
+#### 1.0.3 (5 Sep 2019)
+* Return `rgb` instead of `rgba` which doesn't work on IE browsers.
 
-### 🐛 Bug Fix
+#### 1.0.2 (3 Sep 2019)
+* Update the z-index of `.colorpicker`
 
--   Spellcheck is set to false now so hex codes don't look like a spelling mistake
--   Types are now up to date and don't use SFC
+#### 1.0.1 (3 Sep 2019)
+* Fix prepublish issue
+* Change TS(X) to JS(X) to pass the test for now. Will change back to TS(X) in the near future version.
 
-## [2.0.2] - 2019-10-03
-
-### 💅 Enhancement
-
--   Add the focus outline when focused in the input field.
-
-## [2.0.1] - 2019-09-30
-
-### 💅 Enhancement
-
--   Add the border around the colorpicker box so it's visible when the white color is selected.
-
-## [2.0.0] - 2019-09-17
-
-### 🐛 Bug Fix
-
--   Fix updating the color by typing the color value inside the input field.
-
-## [2.0.0] - 2019-09-17
-
-### 💥 Breaking Change
-
--   Update JSX/JS to TSX/TS
-
-### 🐛 Bug Fix
-
--   Fix the input field not able to type in.
-
-### 📝 Documentation
-
--   Add a doc page for Colorpicker.
-
-## [1.0.4] - 2019-09-06
-
-### 🐛 Bug Fix
-
--   Update the defaultColor state when re-rendered.
--   Fix the click handler which allows to click on the color box too.
--   Fix the initial color selected in the color picker.
-
-### 💅 Enhancement
-
--   Update Changelog format.
-
-## [1.0.3] - 2019-09-05
-
-### 🐛 Bug Fix
-
--   Return `rgb` instead of `rgba` which doesn't work on IE browsers.
-
-## [1.0.2] - 2019-09-03
-
-### 🐛 Bug Fix
-
--   Update the z-index of `.colorpicker`
-
-## [1.0.1] - 2019-09-03
-
-### 🐛 Bug Fix
-
--   Fix prepublish issue
--   Change TS(X) to JS(X) to pass the test for now. Will change back to TS(X) in the near future version.
-
-## [1.0.0] - 2019-09-02
-
-### 🚀 Initial Launch
-
--   Complete Colorpicker component
+#### 1.0.0 (2 Sep 2019)
+🚀 Initial Launch

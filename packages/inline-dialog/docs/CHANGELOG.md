@@ -1,3 +1,6 @@
+#### 4.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 3.0.0 (25 Nov 2022)
 * Change: remove all external viewport functionality and bring it into the `InlineDialog` component to manage. 
 * Add: management of left and right viewport, automatic offsets are applied that will keep the inline-dialog vertically `4px` from the trigger button vertically.

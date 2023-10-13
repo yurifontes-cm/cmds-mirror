@@ -1,3 +1,6 @@
+#### 3.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 2.2.0 (25 Aug 2023)
 * Add: state based qa hooks.
 

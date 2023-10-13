@@ -1,51 +1,54 @@
-### 17.2.4 (8 September 2023)
+#### 18.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
+#### 17.2.4 (8 September 2023)
 * Add support for managefeatures (new agency sub-menu of client settings)
 
-### 17.2.3 (3 August 2023)
+#### 17.2.3 (3 August 2023)
 * Change: Insights tab of the client navigation is switched between `/insights/{clientId}/` and `/analytics/{clientId}/` depending on feature flag check (525)
 
-### 17.2.0 (27 Jul 2023)
+#### 17.2.0 (27 Jul 2023)
 * Add: Flag for search path in member navigation, and link to search path.
 
-### 17.1.5 (23 Jun 2023)
+#### 17.1.5 (23 Jun 2023)
 * Add: Add instrumentation and autofocus to cmHeader client switcher (Agency)
 
-### 17.1.3 (19 Jun 2023)
+#### 17.1.3 (19 Jun 2023)
 * Change: make media queries REM-based to better accomodate text zooming.
 
-### 17.1.2 (4 Apr 2023)
+#### 17.1.2 (4 Apr 2023)
 * Fix: Behavior of cmHeader on TabsMode is not different.
 
-### 17.1.1 (29 Mar 2023)
+#### 17.1.1 (29 Mar 2023)
 * Fix: AccountType check in Member Navigation now treats MultiTeam and Agency as the same for what links should appear.
 
-### 17.1.0 (18 Jan 2023)
+#### 17.1.0 (18 Jan 2023)
 * Add: "SMS setup" menu item under `smsSettingsPage` flag as a link to Compose team's new sms settings page.
 
-### 17.0.0 (29 Sep 2022)
+#### 17.0.0 (29 Sep 2022)
 * Update: CMDS Input dependency version.
 * Fix: Remove unneeded CSS import.
 
-### 16.1.12 (01 Jul 2022)
+#### 16.1.12 (01 Jul 2022)
 * Change: SettingMenu removed `API` from `Analytics & API` to `Analytics`
 * Change: SettingMenu add new menu item `API & integrations`
 
-### 16.1.11 (26 Apr 2022)
+#### 16.1.11 (26 Apr 2022)
 * Change: SettingMenu now displays an underscore when active page is `client-settings` or `templates`
 * Change: Letter spacing for Settings button text
 * Change: Settings menu is displayed a little bit up and right
 
-### 16.1.10 (31 Mar 2022)
+#### 16.1.10 (31 Mar 2022)
 * Change: `Users` link was renamed to `People` in our cm-header SettingMenu
 * Change: `Settings` replaces `My Templates` and `Client settings` in the Small Screen responsive menu when `clientsettingsrefresh` flag is enabled
 
-### 16.1.8 (24 Mar 2022)
+#### 16.1.8 (24 Mar 2022)
 * Change: `/client/` was removed from SettingMenu url because we support a new url format in the backend
 
-### 16.1.1 (11 Mar 2022)
+#### 16.1.1 (11 Mar 2022)
 * Fix: view plans hides on small screens
 
-### 16.1.0 (7 Mar 2022)
+#### 16.1.0 (7 Mar 2022)
 * Add: SettingsMenu under `clientsettingsrefresh` flag as an alternate display option for 'My templates / client settings' tied to Elevate team's Client settings / admin overview refresh work.
 * Add: responsive mode for the notification inbox. Previously it would jump outside the screen when opened.
 * Fix: Notification inbox button would re-open the popup when clicked again.
@@ -55,155 +58,155 @@
 * Add: Better emphasis on 'Clients' with a bolder heading for the responsive agency client navigation
 * Change: colour of the border in the `CollapsedMenuList` that divides navigation items to an envelope colour (#5D5D65) in response to design feedback.
 
-### 16.0.7 (3 Mar 2022)
+#### 16.0.7 (3 Mar 2022)
 * Fix: Change hiding of person name to small breakpoint to avoid breaking regression tests
 
-### 16.0.6 (3 Mar 2022)
+#### 16.0.6 (3 Mar 2022)
 * Change: replace `<Divider />` component with `::before` pseudo element so that the list items are valid html.
 
-### 16.0.5 (3 Mar 2022)
+#### 16.0.5 (3 Mar 2022)
 * Add: defensive width on menu for agency due to long client names.
 
-### 16.0.4 (1 Mar 2022)
+#### 16.0.4 (1 Mar 2022)
 * Change: Update agency CollapsedMenuList to have dark/light versions of the navigation
 * Change: Update cascade animation to include agency, and have limit of 10 or below links for the cascade
 * Change: Update CollapsedMenuList focus and active link states
 
-### 16.0.3 (28 Feb 2022)
+#### 16.0.3 (28 Feb 2022)
 * Change: Update breakpoints to collapse below 1024px, and have spacing changes between 1024px and 1132px
 
-### 16.0.2 (25 Feb 2022)
+#### 16.0.2 (25 Feb 2022)
 * Fix: Ensure qahooks in dropdown menu match the ones in the menu list on desktop.
 
-### 16.0.1 (24 Feb 2022)
+#### 16.0.1 (24 Feb 2022)
 * Fix: Rename root variable to `--cmds-agency-background-color`
 
-### 16.0.0 (24 Feb 2022)
+#### 16.0.0 (24 Feb 2022)
 * Change: Add small-screen-friendly menu to agency account type.
 * Change: Add focus states to agency avatar.
 * Fix: Align the client caret and dropdown icons with text in large screen mode.
 
-### 15.2.0 (16 Feb 2022)
+#### 15.2.0 (16 Feb 2022)
 * Add: better breakpoint handling between 1024px and 1280px.
 
-### 15.1.3 (2 Feb 2022)
+#### 15.1.3 (2 Feb 2022)
 * Fix: missing type for `admin` in active pages.
 
-### 15.1.2 (2 Feb 2022)
+#### 15.1.2 (2 Feb 2022)
 * Fix: missing type for `customize` in active pages.
 
-### 15.1.1 (12 Jan 2022)
+#### 15.1.1 (12 Jan 2022)
 * Fix: takeover menu needs scroll for small height
 
-### 15.1.0 (12 Jan 2022)
+#### 15.1.0 (12 Jan 2022)
 * Change: Change location of View plans call to Member Navigation action when in small screen
 
-### 15.0.0 (10 Jan 2022)
+#### 15.0.0 (10 Jan 2022)
 * Change: Add small-screen-friendly menu to direct account type.
 * Change: Add focus states to navigation items.
 
-### 14.2.0 (16 Dec 2021)
+#### 14.2.0 (16 Dec 2021)
 * Change: remove hasHeaderHelpLink permission and remove help link
 
-### 14.1.0 (25 Aug 2021)
+#### 14.1.0 (25 Aug 2021)
 * Change: added hasHeaderHelpLink permission to the permissions to show and hide the help link
 
-### 14.0.7 (30 Jul 2021)
+#### 14.0.7 (30 Jul 2021)
 * Change: overview link no longer checks for FF 525 and permanently uses the modern `/overview/{clientId}` url
 
-### 14.0.4 (25 Jun 2021)
+#### 14.0.4 (25 Jun 2021)
 * Change: lists & subscribers link now uses the modern `/audience/{clientId}` url
 
-### 14.0.3 (1 Jun 2021)
+#### 14.0.3 (1 Jun 2021)
 * Fix: client billing link needs a '/' at the end to work in deploy environment
 
-### 14.0.2 (28 May 2021)
+#### 14.0.2 (28 May 2021)
 * Add: new member link to billing page for pay-as-you-go clients
 
-### 14.0.1 (20 May 2021)
+#### 14.0.1 (20 May 2021)
 * Add: QA hook `qa-logged-in-member-name` at AvatarMenuButton
 
-### 14.0.0 (20 May 2021)
+#### 14.0.0 (20 May 2021)
 * Remove: Browser unsupported banner as it's now a standalone package.
 
-### 13.0.2 (17 Mar 2021)
+#### 13.0.2 (17 Mar 2021)
 * Change: Overview tab of the client navigation is switched between `/` and `/overview/{clientId}` depending on feature flag check (525)
 
-### 13.0.0 (17 Mar 2021)
+#### 13.0.0 (17 Mar 2021)
 * Change: QA hook for Lists & subscribers navigation tab is now `qa-nav-main-link-lists-and-subscriber` (matching existing)
 
-### 12..0.1 (15 Mar 2021)
+#### 12..0.1 (15 Mar 2021)
 * Change: `CM Commerce` to `Commerce`
 * Fix: `Commerce` header item link opens is new tab based on config
 
-### 12.0.0 (3 Mar 2021)
+#### 12.0.0 (3 Mar 2021)
 * Add: `CM Commerce` header item, with the tab button linking to the CM Commerce login portal.
 
-### 11.0.1 (2 Mar 2021)
+#### 11.0.1 (2 Mar 2021)
 * Fix: Browser support criteria to better match our current supported browsers.
 
-### 11.0.0 (21 Feb 2021)
+#### 11.0.0 (21 Feb 2021)
 * Change: update `forwardRef` types.
 
-### 10.0.0 (13 Nov 2020)
+#### 10.0.0 (13 Nov 2020)
 * Change: Change 'update' to 'View plans' in pricing pill.
 
-### 9.0.1 (11 Nov 2020)
+#### 9.0.1 (11 Nov 2020)
 * Change: Remove feature flag check (486) for switching in-app notification fetch URLs between CmAPI (Monolith) and CmAPI.AccountManagement. Always use CmAPI.AccountManagement.
 
-### 9.0.0 (24 Sep 2020)
+#### 9.0.0 (24 Sep 2020)
 * Change: For the integrations tab, to use the name 'Integrations' instead of 'App Store'
 
-### 8.1.0 (25 Sep 2020)
+#### 8.1.0 (25 Sep 2020)
 * Add: ability to use `templates` and `client-settings` as active pages in the header component.
 
-### 8.0.4 (24 Sep 2020)
+#### 8.0.4 (24 Sep 2020)
 * Fix: ClientId's missing in site navigation links for Automation/Transactional/Campaigns/Subscribers.
 
-### 8.0.3 (9 Sep 2020)
+#### 8.0.3 (9 Sep 2020)
 * Change: Use feature flag check (486) to switch in-app notification fetch URLs to CmAPI.AccountManagement.
 * Fix: Local storage cache signaling there are no in-app notifications to show now implements correct expiry period of 24 hours.
 
-### 8.0.2 (3 Jul 2020)
+#### 8.0.2 (3 Jul 2020)
 * Fix: properly cater for localcreatesend.com for logo by returning origin as baseurl
 
-### 8.0.1 (3 Jul 2020)
+#### 8.0.1 (3 Jul 2020)
 * Fix: localdev proxy version of the Agency header to be able to render the logo
 
-### 8.0.0 (22 Jun 2020)
+#### 8.0.0 (22 Jun 2020)
 * Change: Bring the `GettingStarted` request logic into the CmHeader `Indicator` component.
 
-### 7.8.2 (22 Jun 2020)
+#### 7.8.2 (22 Jun 2020)
 * Fix: Client agency search is now no longer case sensitive as expected.
 
-### 7.8.1 (5 Jun 2020)
+#### 7.8.1 (5 Jun 2020)
 * Fix: Make the 'setup guide indicator' display none by default like with header.ascx so it can be treated similarly. We may want to later add the call to check the microservice into the header, but for now this gives us some level of parity.
 
-### 7.8.0 (4 Jun 2020)
+#### 7.8.0 (4 Jun 2020)
 * Add: Browser warning for unsupported browsers
 
-### 7.7.1 (2 Jun 2020)
+#### 7.7.1 (2 Jun 2020)
 * Fix: Ensure that client switcher is not shown if the person has only one client and is not an admin
 
-### 7.7.0 (20 May 2020)
+#### 7.7.0 (20 May 2020)
 * Add: `isHeaderReady` render prop to `<HeaderDataProvider>` this is intended to be a simpler way to let the app know when the Header component is ready to render so it doesn't render default options first.
 
-### 7.6.0 (18 May 2020)
+#### 7.6.0 (18 May 2020)
 * Add: QA hook for selected client in header menu. Allows for retrieving the selected client name from the menu in regression tests. Consistent with selector provided in the header.ascx user control - see https://git.campmon.com/Freshview/createsend.com/pull/6818/files. Used by test helper in Freshview/TestingCore#93 This change is required because Regression tests are failing for lists and subscribers when the Feature Flag ManageSubscribersPageUsingFrontEndDeploy is turned on. The reason is that the new page uses the React CmHeader which does not have the same DOM header classes.
 
-### 7.5.0 (15 May 2020)
+#### 7.5.0 (15 May 2020)
 * Add: Feature to manage z-index dynamically internally in the Cm-Header. This will now elevate the cm-header to z-index 10 while any menu is open, and 2 when it is not.
 
-### 7.4.6 (31 Mar 2020)
+#### 7.4.6 (31 Mar 2020)
 * Fix: Recent Safari issue with a client unable to view Insights, we made the header data provider trigger that the navigation had loaded if it ran into a problem inside of the IndexedDb promise.
 
-### 7.4.0 (26 Nov 2019)
+#### 7.4.0 (26 Nov 2019)
 * Add: keyboard controls to avatar menu
 
-### 7.3.3 (4 Nov 2019)
+#### 7.3.3 (4 Nov 2019)
 * Fix: Refactor NotificationInboxProvider into HeaderDataProvider
 
-### 7.3.2 (1 Nov 2019)
+#### 7.3.2 (1 Nov 2019)
 * Fix: Update actioned notification state pt. 2
 
 #### 7.3.1 (31 Oct 2019)

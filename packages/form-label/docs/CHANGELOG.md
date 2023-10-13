@@ -1,11 +1,11 @@
-#### 1.0.2 (11 May 2020)
+#### 2.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
 
--   (Fix) Add the description for website.
+#### 1.0.2 (11 May 2020)
+- Add: Description for website.
 
 #### 1.0.1 (11 May 2020)
-
--   (Fix) Fix the Component API not appearing in website.
+- Fix: Component API not appearing in website.
 
 #### 1.0.0 (05 May 2020)
-
 -   🎉 Initial Release

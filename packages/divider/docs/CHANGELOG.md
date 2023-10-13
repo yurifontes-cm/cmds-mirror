@@ -1,3 +1,6 @@
+#### 5.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 4.1.0 (2 Aug 2023)
 * Add: `--cmds-interface-divider-color` custom property to allow changing divider colour.
 

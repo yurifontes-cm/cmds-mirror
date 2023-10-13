@@ -1,3 +1,6 @@
+#### 2.0.0 (13 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 1.4.0 (7 Sep 2023)
 * Add: open up `--cmds-interface-simple-drinks-menu-panel-scrollable-height` custom property to allow flexibility over the height of the scrollable region.
 

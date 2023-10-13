@@ -45,7 +45,7 @@
   "dependencies": {
     "@cm-utils/react-click-outside": "^2.3.0",
     "@cm-utils/use-previous": "^1.0.1",
-    "@cmds/css-internal": "^6.1.0",
+    "@cmds/css-internal": "^9.0.0",
     "@solar/react-preview-app": "^1.1.2",
     "react-focus-lock": "^2.5.0"
   },
