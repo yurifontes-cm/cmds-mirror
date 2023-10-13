@@ -1,6 +1,6 @@
 {
   "name": "@cmds/bar-chart",
-  "version": "5.0.1",
+  "version": "6.0.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
