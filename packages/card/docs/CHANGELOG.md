@@ -1,3 +1,6 @@
+#### 13.0.0 (12 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 12.1.0 (25 Aug 2023)
 * Add: State based QA hook for loading `qa-card-is-loading`.
 

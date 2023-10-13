@@ -1,3 +1,6 @@
+#### 4.0.0 (12 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 3.1.0 (2 Dec 2022)
 * Update: Action bar responsive triggers earlier when there are 4 or more action bar buttons
 

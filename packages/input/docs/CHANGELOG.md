@@ -1,5 +1,5 @@
 #### 19.0.0 (12 Oct 2023)
-* Update: `css-internal` package.
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
 
 #### 18.3.0 (7 Sep 2023)
 * Add: custom property `--cmds-interface-input-icon-position-horizontal-offset` for the iconOffset for `iconSlotLeft` and `iconSlotRight`.

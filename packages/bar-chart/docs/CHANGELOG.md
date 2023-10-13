@@ -1,3 +1,6 @@
+#### 6.0.0 (12 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 5.0.0 (26 Sep 2022)
 * Remove: `version` property.
 

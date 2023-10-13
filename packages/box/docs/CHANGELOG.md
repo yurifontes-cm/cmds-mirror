@@ -1,3 +1,6 @@
+#### 8.0.0 (12 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 7.0.1 (16 Jun 2023)
 * Change: from PureComponent to Function component.
 

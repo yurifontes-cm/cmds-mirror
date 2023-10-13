@@ -1,3 +1,6 @@
+#### 3.0.0 (12 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 2.0.2 (13 Feb 2023)
 * Dependency update to improve the Avatar by defensively making it unable to shrink.
 

@@ -1,3 +1,6 @@
+#### 7.0.0 (12 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 6.0.1 (16 Jun 2023)
 * Fix: Make activity gauge handle text scaling better.
 

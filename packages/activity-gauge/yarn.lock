@@ -34,6 +34,15 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
+"@cmds/css-internal@^9.0.0":
+  version "9.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-9.0.0.tgz#09d387cf58a59595a5a567282089051da6ea16c0"
+  integrity sha512-VatqkpqdgDtVCrZ3TviRH9iG1ONo2kPje/jcPJyYOQ4ebl65sIf62deHQsBhpXJowrtOId9UeHEMlptLoy32pA==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    "@solar/react-preview-app" "^1.1.2"
+    esm "^3.2.25"
+
 "@cmds/divider@^3.2.0":
   version "3.4.4"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/divider/-/divider-3.4.4.tgz#25bfecae27dfa0ec63cb0bc257fe16557370a7e9"

@@ -1,3 +1,6 @@
+#### 15.0.0 (12 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 14.1.3 (8 Sep 2023)
 * Fix: update references for better tree-shaking.
 

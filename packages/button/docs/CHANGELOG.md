@@ -1,5 +1,5 @@
 #### 24.0.0 (12 Oct 2023)
-* Update: `css-internal` package.
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
 
 #### 23.1.0 (25 Aug 2023)
 * Add: `qa hooks` for `loading` and `disabled` states.

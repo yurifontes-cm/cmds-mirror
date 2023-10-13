@@ -1,3 +1,6 @@
+#### 8.0.0 (12 Oct 2023)
+* Update: Primary text colour from `#434d5d` to `#2a2941`.
+
 #### 7.1.1 (25 Aug 2023)
 * Fix: qa hooks were missing `is` and now have correctly have them.
 
