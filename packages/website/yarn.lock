@@ -1250,13 +1250,12 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/banner@^14.1.4":
-  version "14.1.4"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-14.1.4.tgz#21dfb16ceba1c30c8e736d336a00d682a2155b4a"
-  integrity sha512-3ROa06onR6vr7TR0M6iEPU8o+iTWAWObT/DJG7wyRhM74QQiNlqWsNnOKlml4SLC6CsnNuGIEYd1/8Ru3aitCA==
+"@cmds/banner@^15.0.1":
+  version "15.0.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-15.0.1.tgz#dbb53a29f421ebc243adf23a06b64a0c32aa8358"
+  integrity sha512-QO20T6EvmV2BgByY3yIPt5qEupGXlsnF5G2elkTRbmeZuOLlg9E6sGi3S0TBRMSWP87V3IMy2hgZkxrk0FrqCQ==
   dependencies:
-    "@cmds/css-internal" "^6.1.0"
-    prop-types "^15.7.2"
+    "@cmds/css-internal" "^9.0.0"
 
 "@cmds/bar-chart@^5.0.1":
   version "5.0.1"
@@ -1488,6 +1487,15 @@
   version "8.4.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-8.4.1.tgz#99519f9b546a66bf674113754b9eb746d9dfa197"
   integrity sha512-x7SgWBFjmOKJN+sTcboqKRFIqnXjAeRwcHmECymr7HP2bLY/niT693F9pn5Qo8hCjsc+V6hXlKeDdfGc8mAIAA==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    "@solar/react-preview-app" "^1.1.2"
+    esm "^3.2.25"
+
+"@cmds/css-internal@^9.0.0":
+  version "9.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-9.0.0.tgz#09d387cf58a59595a5a567282089051da6ea16c0"
+  integrity sha512-VatqkpqdgDtVCrZ3TviRH9iG1ONo2kPje/jcPJyYOQ4ebl65sIf62deHQsBhpXJowrtOId9UeHEMlptLoy32pA==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     "@solar/react-preview-app" "^1.1.2"
