@@ -1,3 +1,6 @@
+#### 13.0.0 (17 Oct 2023)
+* Change: restore old interface to `8.x` to prepare the component for its exit from CMDS.
+
 #### 12.0.0 (13 Oct 2023)
 * Update: Primary text colour from `#434d5d` to `#2a2941`.
 

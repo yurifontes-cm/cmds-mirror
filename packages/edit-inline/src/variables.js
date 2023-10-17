@@ -48,7 +48,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-edit-inline-button-text-color',
-		'value': '$cmds-g-color-grey-700',
+		'value': '$cmds-g-color-almost-black',
 		category: categories.color,
 		displayProperty: 'background',
 	},
@@ -96,7 +96,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-edit-inline-cancel-inline-text-color',
-		'value': '$cmds-g-color-grey-700',
+		'value': '$cmds-g-color-almost-black',
 		category: categories.color,
 		displayProperty: 'background',
 	},
