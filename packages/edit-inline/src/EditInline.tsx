@@ -20,12 +20,12 @@ type SimulatedChangeEvent = {
 
 interface EditInlineProps {
     label: string;
-    isInvalid: boolean;
+    isInvalid?: boolean;
     id: string;
     onChange: (event: React.FormEvent<HTMLInputElement> | SimulatedChangeEvent) => void;
     onEditableChange: (arg: EditableChange) => void;
     children?: React.ReactNode | React.ReactNode[];
-    type: 'text' | 'number';
+    type?: 'text' | 'number';
     editButtonText: string;
     required?: boolean;
     value: string;
