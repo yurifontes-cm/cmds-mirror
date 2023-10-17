@@ -1,86 +1,106 @@
-import React, {Component, useState} from 'react';
+import React, {Component} from 'react';
 
 import {EditInline} from '../src';
-import {staticExamples} from './StaticExamples';
 
-const InteractiveExample = ({controlState: exampleState}) => {
-
-    const {type, hasButtonText} = exampleState;
-
-    const [inputState, setInputState] = useState('My first campaign');
-    const [isTextPrinted, setTextPrinted] = useState(false);
-
-    const onExampleExit = () => {
-        setTextPrinted(true);
-    }
-
-    const showMessage = {
-        'basic': <p>Before exiting, you typed: <span style={{color: 'dodgerblue'}}>
-                {inputState}
-            </span></p>,
-        'confirm': <p>You edited the field, but then escaped. 🏰 Your change was not saved.</p>
-    }
-
-    return (
-        <div>
-            <EditInline
-                buttonText={hasButtonText ? 'Rename' : undefined}
-                id="default"
-                ariaLabel="Name your campaign"
-                onSave={(text: string) => {
-                    setTextPrinted(false);
-                    setInputState(text);
-                }}
-                onExit={exampleState.shouldPrintOnExit ? () => onExampleExit() : undefined}
-                type={type}
-                value={inputState}
-                isInvalid={exampleState.isInvalid}
-            />
-            {(exampleState.shouldPrintOnExit && isTextPrinted) && (
-                <div style={{paddingTop: '16px'}}>
-                    {showMessage[type]}
-                </div>
-            )}
-        </div>
-    )
+interface RenderProps {
+    textValue: string;
+    isEditable: boolean;
+    editTextValue: (event: React.FormEvent<HTMLInputElement>) => void;
+    enterEditMode: () => void;
+    exitEditMode: () => void;
 }
 
-const controls = [
-    {
-        name: 'Type',
-        id: 'type',
-        type: 'union',
-        values: [
-            {
-                id: 'basic',
-                name:' Basic',
-            },
-            {
-                id: 'confirm',
-                name: 'Confirm',
-            },
-        ]
-    },
-    {
-        name: 'Variants',
-        id: 'variants',
-        type: 'options',
-        values: [
-            {
-                name: 'Invalid state',
-                id: 'isInvalid',
-            },
-            {
-                name: 'Rename button',
-                id: 'hasButtonText',
-            },
-            {
-                name: 'Action on exit (click out or Esc)',
-                id: 'shouldPrintOnExit',
-            }
-        ],
-    },
-];
+type RenderCallback = (args: RenderProps) => JSX.Element;
+
+type State = {
+    textValue: string;
+    isEditable: boolean;
+};
+
+interface Props {
+    children: RenderCallback;
+}
+
+class StateContainer extends Component<Props, State> {
+    constructor(props) {
+        super(props);
+        this.state = {
+            textValue: 'bob',
+            isEditable: false,
+        };
+    }
+
+    editTextValue = (event: React.FormEvent<HTMLInputElement>) => {
+        const {target} = event;
+        const domTarget = target as HTMLInputElement;
+
+        const {value} = domTarget;
+
+        this.setState(() => {
+            return {
+                textValue: value,
+            };
+        });
+    };
+
+    enterEditMode = () => {
+        this.setState(() => {
+            return {
+                isEditable: true,
+            };
+        });
+    };
+
+    exitEditMode = () => {
+        this.setState(() => {
+            return {
+                isEditable: false,
+            };
+        });
+    };
+
+    render() {
+        const {children: render} = this.props;
+        const {textValue, isEditable} = this.state;
+
+        return render({
+            textValue,
+            isEditable,
+            editTextValue: this.editTextValue,
+            enterEditMode: this.enterEditMode,
+            exitEditMode: this.exitEditMode,
+        });
+    }
+}
+
+const DoubleEdit = () => (
+    <div style={{padding: '2rem', display: 'flex', alignItems: 'flex-start', border: '1px solid #000'}}>
+        <StateContainer>
+            {({textValue, editTextValue}) => (
+                <EditInline
+                    label="editable text"
+                    editButtonText="Rename"
+                    id="default"
+                    onChange={editTextValue}
+                    value={textValue}
+                />
+            )}
+        </StateContainer>
+        <EditInline label="editable text" editButtonText="Rename" id="default" onChange={() => {}} value={'bob'} />
+    </div>
+);
+
+interface InlineChild {
+    onCommitEditable?: () => {};
+}
+
+const EditInlineChild = ({onCommitEditable}: InlineChild) => (
+    <div>
+        <button onClick={onCommitEditable}>Save</button>
+    </div>
+);
+
+const controls = [];
 
 const controlSetup = {
     controls,
@@ -91,14 +111,77 @@ const controlSetup = {
     },
 }
 
+
+const DefaultEdit = () => (
+    <div style={{padding: '2rem'}}>
+        <StateContainer>
+            {({textValue, editTextValue}) => (
+                <EditInline
+                    label="editable text"
+                    editButtonText="Rename"
+                    id="default"
+                    onChange={editTextValue}
+                    value={textValue}
+                />
+            )}
+        </StateContainer>
+    </div>
+);
+
+const ConsoleChanges = () => (
+    <EditInline
+        label="editable text"
+        editButtonText="Rename"
+        id="default"
+        onEditableChange={(changeObj) => {
+            console.log('change: ', changeObj);
+        }}
+        onChange={() => {}}
+        value={'Click the button'}
+    />
+);
+
+const WithChildren = () => (
+    <div>
+        <EditInline
+            label="editable text"
+            editButtonText="Rename"
+            id="default"
+            onEditableChange={(changeObj) => {
+                console.log('change: ', changeObj);
+            }}
+            onChange={() => {}}
+            value={'Click the button'}>
+            <EditInlineChild />
+        </EditInline>
+    </div>
+);
+
 const examples = [
     {
-        name: 'Interactive',
-        category: 'Interactive',
-        component: InteractiveExample,
+        name: 'Default',
+        category: 'Default',
+        component: DefaultEdit,
         controlSetup,
     },
-    ...staticExamples,
+    {
+        name: 'DoubleEdit',
+        category: 'Default',
+        component: DoubleEdit,
+        controlSetup,
+    },
+    {
+        name: 'Consolechanges',
+        category: 'Default',
+        component: ConsoleChanges,
+        controlSetup,
+    },
+    {
+        name: 'WithChildren',
+        category: 'Default',
+        component: WithChildren,
+        controlSetup,
+    },
 ];
 
 export {examples};
