@@ -1778,10 +1778,10 @@
     "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
-"@cmds/spinner@^7.0.0":
-  version "7.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/spinner/-/spinner-7.0.0.tgz#cf34f15d2b9db8a719fdb21c5f689d2072183fb0"
-  integrity sha512-MK4xoFq1rsc0KnIs+NYVMGH9dhkYl1+sWgPYxw0jAUoE2eZcnPh3J9ox0oFEkitsfXt7mlqTBJJz5G8bjCbWvA==
+"@cmds/spinner@^7.1.0":
+  version "7.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/spinner/-/spinner-7.1.0.tgz#096e6363676b3a740244d65a53ab0886dde060eb"
+  integrity sha512-1HtvzGnu7LtyWRrSmflMpbxAfL+Dt/30s0luYUx5O8qAmALKDZfrrarvNGa4iStkq3boMdP9Zul5LG8i+w1Law==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
