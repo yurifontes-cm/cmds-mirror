@@ -11,6 +11,7 @@ const Spinner = ({size = 'small'}: SpinnerProps) => {
             className={classNames(
                 {
                     'cmds-spinner': true,
+                    'qa-spinner': true,
                     [`cmds-spinner--${size}`]: size,
                 }
             )}

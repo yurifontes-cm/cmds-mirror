@@ -3,7 +3,7 @@
 exports[`Spinner render correctly 1`] = `
 <div>
   <div
-    class="cmds-spinner cmds-spinner--small"
+    class="cmds-spinner qa-spinner cmds-spinner--small"
   >
     <div
       aria-hidden="true"
@@ -16,7 +16,7 @@ exports[`Spinner render correctly 1`] = `
 exports[`Spinner should accept center alignment 1`] = `
 <div>
   <div
-    class="cmds-spinner cmds-spinner--large"
+    class="cmds-spinner qa-spinner cmds-spinner--large"
   >
     <div
       aria-hidden="true"
@@ -29,7 +29,7 @@ exports[`Spinner should accept center alignment 1`] = `
 exports[`Spinner should render size large 1`] = `
 <div>
   <div
-    class="cmds-spinner cmds-spinner--large"
+    class="cmds-spinner qa-spinner cmds-spinner--large"
   >
     <div
       aria-hidden="true"
@@ -42,7 +42,7 @@ exports[`Spinner should render size large 1`] = `
 exports[`Spinner should render size small 1`] = `
 <div>
   <div
-    class="cmds-spinner cmds-spinner--small"
+    class="cmds-spinner qa-spinner cmds-spinner--small"
   >
     <div
       aria-hidden="true"
