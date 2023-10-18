@@ -1,3 +1,6 @@
+#### 15.0.1 (17 Oct 2023)
+* Fix: Add explicit `default` value to `type` and set as default.
+
 #### 15.0.0 (12 Oct 2023)
 * Update: Primary text colour from `#434d5d` to `#2a2941`.
 

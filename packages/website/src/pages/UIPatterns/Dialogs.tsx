@@ -416,7 +416,6 @@ const Dialogs = () => {
                         component={<h2 className="cmds-docs-heading-size-large">Choice dialog</h2>}
                         id="confirmation-dialog"
                     />
-                    <p>Should use the ContentDialog instead as it handles large amounts of content better.</p>
                     <p>
                         Choice dialogs give users the ability to confirm a choice before committing to it, so they have
                         a chance to change their mind if necessary.

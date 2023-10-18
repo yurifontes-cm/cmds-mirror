@@ -34,66 +34,74 @@ export interface BannerProps {
     /**
      * Specifies the type of Banner.
      */
-    type?: 'simple';
+    type?: 'default' | 'simple';
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
 }
 
-const Banner = ({appearance = 'info', hasIcon = true, children, heading, id, onClose, type = 'simple', qaOverride}: BannerProps) => {
+const Banner = ({
+    appearance = 'info',
+    hasIcon = true,
+    children,
+    heading,
+    id,
+    onClose,
+    type = 'default',
+    qaOverride,
+}: BannerProps) => {
 
+    const classList = classNames({
+        'cmds-banner': true,
+        'cmds-banner--has-close-button': onClose,
+        [`cmds-banner--${appearance}`]: appearance,
+        [`cmds-banner--${type}`]: type,
+        [`qa-banner-${id}`]: !qaOverride,
+        [`qa-${qaOverride}`]: qaOverride,
+    });
 
-        const classList = classNames({
-            'cmds-banner': true,
-            'cmds-banner--has-close-button': onClose,
-            [`cmds-banner--${appearance}`]: appearance,
-            [`cmds-banner--${type}`]: type,
-            [`qa-banner-${id}`]: !qaOverride,
-            [`qa-${qaOverride}`]: qaOverride,
-        });
+    const iconAppearanceTypes: Record<string, React.ReactNode> = {
+        info: InfoIcon,
+        success: TickIcon,
+        error: CloseCircleIcon,
+        caution: CautionIcon,
+    };
 
-        const iconAppearanceTypes: Record<string, React.ReactNode> = {
-            info: InfoIcon,
-            success: TickIcon,
-            error: CloseCircleIcon,
-            caution: CautionIcon,
-        };
+    const AppearanceIcon = iconAppearanceTypes[appearance] as any || InfoIcon;
 
-        const AppearanceIcon = iconAppearanceTypes[appearance] as any || InfoIcon;
-
-        const isAlertBanner = appearance === 'error';
+    const isAlertBanner = appearance === 'error';
 
     return (
         <div
             className={classList}
             role={isAlertBanner ? 'alert' : undefined}
-            >
-                <div className="cmds-banner__inner">
-                    {appearance && hasIcon && (
-                        <div className="cmds-banner__icon">
-                            <AppearanceIcon size="28" />
-                        </div>
-                    )}
-                    <div className="cmds-banner__content cmds-g-break-word">
-                        {heading && <h2 className="cmds-banner__heading">{heading}</h2>}
-                        {children && <div className="cmds-banner__text">{children}</div>}
-                    </div>
-                </div>
-                {Boolean(onClose) && (
-                    <div className="cmds-banner__close">
-                        <IconButton
-                            id={`banner-close-${id}`}
-                            appearance="simple"
-                            onClick={onClose}
-                            iconTitle="Close the banner"
-                        >
-                            <CloseIcon size="small" />
-                        </IconButton>
+        >
+            <div className="cmds-banner__inner">
+                {appearance && hasIcon && (
+                    <div className="cmds-banner__icon">
+                        <AppearanceIcon size="28" />
                     </div>
                 )}
+                <div className="cmds-banner__content cmds-g-break-word">
+                    {heading && <h2 className="cmds-banner__heading">{heading}</h2>}
+                    {children && <div className="cmds-banner__text">{children}</div>}
+                </div>
             </div>
-    )
+            {Boolean(onClose) && (
+                <div className="cmds-banner__close">
+                    <IconButton
+                        id={`banner-close-${id}`}
+                        appearance="simple"
+                        onClick={onClose}
+                        iconTitle="Close the banner"
+                    >
+                        <CloseIcon size="small" />
+                    </IconButton>
+                </div>
+            )}
+        </div>
+    );
 }
 
 export {Banner};

@@ -1,5 +1,6 @@
-#### 4.0.0 (13 Oct 2023)
+#### 4.0.0 (18 Oct 2023)
 * Update: Primary text colour from `#434d5d` to `#2a2941`.
+* Fix: type error internally with dateinput.
 
 #### 3.0.1 (15 Jun 2023)
 * Fix: issue with text zoom breaking datepicker calendar.

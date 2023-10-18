@@ -187,7 +187,7 @@ const variables = [
     },
     {
         'id': '$cmds-table-td-text-color',
-        'value': '$cmds-g-color-grey-900',
+        'value': '$cmds-g-color-text-primary',
         category: categories.color,
         displayProperty: 'background',
     },

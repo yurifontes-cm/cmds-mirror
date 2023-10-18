@@ -1256,10 +1256,10 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/banner@^15.0.0":
-  version "15.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-15.0.0.tgz#c45ebb2ccbdbe2027a32c00d1d6527d17a7f0c9b"
-  integrity sha512-QzSRlJl6ZYUcwAnBOr0L2iqpoa/GIG8ibUgzCUvAnRgvpOupoU8u0pw3gYlln9zeE0Kha7Y2/9SPYSZdSvUk5Q==
+"@cmds/banner@^15.0.1":
+  version "15.0.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-15.0.1.tgz#dbb53a29f421ebc243adf23a06b64a0c32aa8358"
+  integrity sha512-QO20T6EvmV2BgByY3yIPt5qEupGXlsnF5G2elkTRbmeZuOLlg9E6sGi3S0TBRMSWP87V3IMy2hgZkxrk0FrqCQ==
   dependencies:
     "@cmds/css-internal" "^9.0.0"
 
@@ -1827,10 +1827,10 @@
     "@solar/react-preview-app" "^1.1.2"
     react-router-dom "5.2.0"
 
-"@cmds/table@^22.0.0":
-  version "22.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/table/-/table-22.0.0.tgz#7536252fa6d091e6e21dab6c58a183d3e0e7ebdf"
-  integrity sha512-16Y4qD1m2s1QG9x/Z9Y4AK8bOxdQ5pB7axsOM4KtrTIlQ9+1vi2bLpEdx/oL6+jN8S6k9nQyqvtd4T3X0jOX6A==
+"@cmds/table@^23.0.0":
+  version "23.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/table/-/table-23.0.0.tgz#c240d9e2eccf3a20a1b723efcceae3b2637b3bc9"
+  integrity sha512-5WOMKSg6PcYRnMAJk/2Wl7QnzLIlFg9Kf0esam2e2fFM1qw19zapAAbpex6/CJm9MNaEz1L1hmPP9OBn9vFb5g==
   dependencies:
     "@cmds/css-internal" "^9.0.0"
     "@solar/react-preview-app" "^1.1.2"
