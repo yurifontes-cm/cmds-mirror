@@ -17,6 +17,18 @@ const variables = [
 		displayProperty: 'padding',
 	},
 	{
+		'id': '$cmds-edit-inline-value-min-height',
+		'value': '27',
+		category: categories.size,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-edit-inline-input-shadow',
+		'value': '0 1px 0 rgba($cmds-g-color-grey-700, 0.3)',
+		category: categories.shadow,
+		displayProperty: 'box-shadow',
+	},
+	{
 		'id': '$cmds-edit-inline-underline-weight',
 		'value': '1px',
 		category: categories.size,

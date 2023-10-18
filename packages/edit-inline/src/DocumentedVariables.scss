@@ -4,6 +4,8 @@
 :root {
 
 --cmds-edit-inline-spacing: $cmds-g-spacing-small;
+--cmds-edit-inline-value-min-height: 27;
+--cmds-edit-inline-input-shadow: 0 1px 0 rgba($cmds-g-color-grey-700, 0.3);
 --cmds-edit-inline-underline-weight: 1px;
 --cmds-edit-inline-height: 27;
 --cmds-edit-inline-border-color: $cmds-g-color-border-primary;
