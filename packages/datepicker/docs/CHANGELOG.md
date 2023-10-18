@@ -1,3 +1,6 @@
+#### 4.0.1 (17 Oct 2023)
+* Fix: type error internally with dateinput.
+
 #### 4.0.0 (13 Oct 2023)
 * Update: Primary text colour from `#434d5d` to `#2a2941`.
 

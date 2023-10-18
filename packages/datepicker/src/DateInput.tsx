@@ -48,21 +48,19 @@ export const DateInput = ({
     const [inputVal, setInputVal] = useState(dateValue);
     const [errorMessage, setErrorMessage] = useState(validateErrorMessage);
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleChange = (e: React.FormEvent<HTMLInputElement>) => {
 
         const {currentTarget} = e;
         const {value} = currentTarget;
 
         onInputChange(value);
 
-        const inputValue = e.target.value;
-
-        if (inputValue.length !== 10) {
-            setInputVal(inputValue);
+        if (value.length !== 10) {
+            setInputVal(value);
             return;
         }
 
-        const [year, month, day] = inputValue.split(/-|\//g);
+        const [year, month, day] = value.split(/-|\//g);
 
         const currentDate = new Date(`${year}-${month}-${day}`);
         const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
@@ -76,7 +74,7 @@ export const DateInput = ({
                 const futureDate = new Date(`${future.year}-${future.month}-${future.day}`);
 
                 if (currentDate > futureDate) {
-                    setInputVal(inputValue);
+                    setInputVal(value);
                     setErrorMessage(validateErrorMessage);
                     setIsError(true);
 
@@ -94,7 +92,7 @@ export const DateInput = ({
                 const pastDate = new Date(`${past.year}-${past.month}-${past.day}`);
 
                 if (currentDate < pastDate) {
-                    setInputVal(inputValue);
+                    setInputVal(value);
                     setErrorMessage(validateErrorMessage);
                     setIsError(true);
 
@@ -124,7 +122,7 @@ export const DateInput = ({
             setIsError(false);
             onChangeDate(sendDate, true);
         } catch (error) {
-            if (inputValue !== '') {
+            if (value !== '') {
                 setErrorMessage(validateErrorMessage);
                 setIsError(true);
 
@@ -135,7 +133,7 @@ export const DateInput = ({
             }
         }
 
-        setInputVal(inputValue);
+        setInputVal(value);
     };
 
     const handleBlur = (event?: string | null) => {
