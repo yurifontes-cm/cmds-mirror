@@ -72,23 +72,23 @@
     margin-top: rem(-1);
     outline: 0;
     width: 100%;
+}
 
-    &:focus {
-        box-shadow: 0;
-    }
+.cmds-edit-inline__input:focus {
+    box-shadow: 0;
+}
 
-    &:focus + .cmds-edit-inline__underline {
-        background-color: $cmds-edit-inline-underline-background-color;
-        box-shadow: $cmds-edit-inline-underline-shadow;
-        transform: scale(1);
-    }
+.cmds-edit-inline__input:focus + .cmds-edit-inline__underline {
+    background-color: $cmds-edit-inline-underline-background-color;
+    box-shadow: $cmds-edit-inline-underline-shadow;
+    transform: scale(1);
+}
 
-    &.is-invalid + .cmds-edit-inline__underline,
-    &.is-invalid:focus + .cmds-edit-inline__underline {
-        background-color: $cmds-edit-inline-underline-invalid-background-color;
-        box-shadow: $cmds-edit-inline-underline-invalid-shadow;
-        transform: scale(1);
-    }
+.cmds-edit-inline__input.is-invalid + .cmds-edit-inline__underline,
+.cmds-edit-inline__input.is-invalid:focus + .cmds-edit-inline__underline {
+    background-color: $cmds-edit-inline-underline-invalid-background-color;
+    box-shadow: $cmds-edit-inline-underline-invalid-shadow;
+    transform: scale(1);
 }
 
 .cmds-cancel-inline {
