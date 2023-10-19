@@ -1,7 +1,7 @@
 export const typographyColours = [
     {
         id: 'primary-text',
-        color: '#434d5d',
+        color: '#2a2941',
         textColor: 'rgba(255, 255, 255, 0.8)',
         description: 'Default text color used everywhere in our application',
         title: 'Primary',
