@@ -3,7 +3,7 @@
 @import 'components/utilities.scss';
 
 :root {
-    --cmds-g-header-zindex: 2;
+    --cmds-interface-cm-header-zindex: 2;
 }
 
 .cmds-cm-header {
@@ -12,11 +12,11 @@
     font-size: $cm-brand-header-base-font-size;
     font-weight: 400;
     position: relative;
-    z-index: var(--cmds-g-header-zindex);
+    z-index: var(--cmds-interface-cm-header-zindex);
 }
 
 .cmds-cm-header.is-layer-active {
-    --cmds-g-header-zindex: 10;
+    --cmds-interface-cm-header-zindex: 10;
 }
 
 .cmds-cm-header.cmds-header--theme-purple {

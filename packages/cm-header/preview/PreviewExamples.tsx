@@ -307,6 +307,10 @@ const controls = [
                 name: 'Long client name',
                 id: 'hasLongName',
             },
+            {
+                name: 'Custom z-index',
+                id: 'hasCustomZIndex',
+            },
         ],
     },
 ];
@@ -340,6 +344,7 @@ const controlSetup = {
         managefeatures: false,
         admin: false,
         search: false,
+        hasCustomZIndex: false,
     },
 };
 
@@ -370,10 +375,16 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const notification = notificationSettings[exampleState.notificationOption];
 
+    const {hasCustomZIndex} = exampleState;
+
+    const layerObject = hasCustomZIndex ? {
+        '--cmds-g-header-zindex': 3,
+    } : {};
+
 
     return (
         <div style={{maxWidth: '770px', overflowX: 'scroll'}}>
-            <div style={{width: '1600px', height: '30rem'}}>
+            <div style={{width: '1600px', height: '30rem', ...layerObject}}>
                 <CmHeader
                     {...{
                         permissions: {
