@@ -53,7 +53,11 @@ const getNormalizedAccountType = (accountType: string) => {
     return accountType !== 'Direct' ? 'Agency' : 'Direct';
 }
 
-const MemberNavigation = () => {
+interface MemberNavigation {
+    customSlot?: React.ReactNode;
+}
+
+const MemberNavigation = ({customSlot}: MemberNavigation) => {
     const {notifications, notificationsActions} = useContext(NotificationsContext);
     const {setHeaderLayer} = useContext(ActiveLayerContext);
     const {permissions, billingPlanSelected, billingPlanSource, accountType, clientId, siteName} = useContext(
@@ -143,6 +147,11 @@ const MemberNavigation = () => {
                         <NotificationInbox actions={notificationsActions} notifications={notifications} />
                     </li>
                 )}
+                {customSlot
+                    ? <li className="cmds-member-navigation__custom-slot">
+                        {customSlot}
+                    </li>
+                : null}
                 <li>
                     <div className="cmds-member-navigation__drop-down-menu-container" id={MEMBER_MENU_ID[accountType!]}>
                         <HotKeys keyMap={{OPEN: ['ArrowDown', 'Enter', 'Space'], CLOSE: ['Tab', 'Shift+Tab', 'Escape']}} handlers={{OPEN: enterMenu, CLOSE: closeMenu}}>

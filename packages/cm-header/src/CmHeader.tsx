@@ -30,6 +30,8 @@ export interface CmHeaderProps {
     clientId: string;
     /** Shows the client name - handled by the request */
     clientName: string;
+    /** Custom slot for added content next to the member navigation */
+    customSlot?: React.ReactNode;
     /** Email address - handled by the request */
     email: string;
     /** client list - handled by the request */
@@ -63,6 +65,7 @@ const CmHeader = ({
     actions,
     active = 'overview',
     clientId,
+    customSlot,
     billingPlanSource,
     backgroundColor,
     billingPlanSelected = true,
@@ -130,6 +133,7 @@ const CmHeader = ({
     const headerProps = {
         backgroundColor: backgroundHexColor,
         hasErrors,
+        customSlot,
     };
 
     return (

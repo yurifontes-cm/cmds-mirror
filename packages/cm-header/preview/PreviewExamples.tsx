@@ -292,6 +292,10 @@ const controls = [
         type: 'options',
         values: [
             {
+                name: 'Has custom slot',
+                id: 'hasCustomSlot',
+            },
+            {
                 name: 'Has View Plans',
                 id: 'hasViewPlans',
             },
@@ -351,12 +355,21 @@ const backgroundSettings: {[key: string]: string | undefined} = {
     dark: '111111',
 };
 
+const Waffle = () => {
+    return (
+        <div style={{display: 'block', width: '24px', height: '24px', background: '#f0f'}} />
+    )
+}
+
 const InteractiveExample = ({controlState: exampleState}) => {
     const backgroundColor = backgroundSettings[exampleState.backgroundSetting];
 
     const clients = clientSetups[exampleState.clients];
 
+    const {hasCustomSlot} = exampleState;
+
     const notification = notificationSettings[exampleState.notificationOption];
+
 
     return (
         <div style={{maxWidth: '770px', overflowX: 'scroll'}}>
@@ -387,7 +400,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         actions: {
                             actionOnNotification: () => {},
                         },
-
+                        customSlot: hasCustomSlot ? <Waffle /> : undefined,
                         notifications: notification,
                         accountId: '123',
                         active: exampleState.active,
@@ -415,6 +428,8 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
     const backgroundColor = backgroundSettings[exampleState.backgroundSetting];
 
     const clients = clientSetups[exampleState.clients];
+
+    const {hasCustomSlot} = exampleState;
 
     const notification = notificationSettings[exampleState.notificationOption];
 
@@ -445,7 +460,7 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                         actions: {
                             actionOnNotification: () => {},
                         },
-
+                        customSlot: hasCustomSlot ? <Waffle /> : undefined,
                         notifications: notification,
                         accountId: '123',
                         active: exampleState.active,

@@ -20,9 +20,10 @@ const isLightHeader = (backgroundColor: string) => {
 
 interface AgencyHeaderProps {
     backgroundColor: string;
+    customSlot?: React.ReactNode;
 }
 
-const AgencyHeader = ({backgroundColor}: AgencyHeaderProps) => {
+const AgencyHeader = ({backgroundColor, customSlot}: AgencyHeaderProps) => {
     const {isHeaderLayerActive} = useContext(ActiveLayerContext);
     const {isTabsMode} = useContext(HeaderUserDataContext);
 
@@ -38,7 +39,7 @@ const AgencyHeader = ({backgroundColor}: AgencyHeaderProps) => {
                 'cmds-cm-header--agency': true,
             })}
             role="banner">
-            {!isTabsMode && <AgencyPanel backgroundColor={backgroundColor} />}
+            {!isTabsMode && <AgencyPanel customSlot={customSlot} backgroundColor={backgroundColor} />}
             {!isAgencyAdminPageActive && (
                 <SiteNavigationPanel isAgencyClient={true}>
                     <SiteNavigation />

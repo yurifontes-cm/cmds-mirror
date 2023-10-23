@@ -6,9 +6,10 @@ import {ActiveLayerContext} from '../../ActiveLayerContext';
 
 interface DirectHeaderProps {
     hasErrors?: boolean;
+    customSlot?: React.ReactNode;
 }
 
-const DirectHeader = ({hasErrors}: DirectHeaderProps) => {
+const DirectHeader = ({hasErrors, customSlot}: DirectHeaderProps) => {
     const {isHeaderLayerActive} = useContext(ActiveLayerContext);
 
     return (
@@ -24,7 +25,7 @@ const DirectHeader = ({hasErrors}: DirectHeaderProps) => {
             role="banner">
             <SiteNavigationPanel isAgencyClient={false}>
                 <SiteNavigation hasErrors={hasErrors} />
-                <MemberNavigation />
+                <MemberNavigation customSlot={customSlot} />
             </SiteNavigationPanel>
         </header>
     );

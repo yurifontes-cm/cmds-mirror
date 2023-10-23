@@ -1,8 +1,11 @@
+#### 18.1.0 (23 Oct 2023)
+* Add: `customSlot` to open up a custom React node between the notification bell and the member navigation.
+
 #### 18.0.0 (13 Oct 2023)
 * Update: Primary text colour from `#434d5d` to `#2a2941`.
 
 #### 17.2.4 (8 September 2023)
-* Add support for managefeatures (new agency sub-menu of client settings)
+* Add: support for managefeatures (new agency sub-menu of client settings)
 
 #### 17.2.3 (3 August 2023)
 * Change: Insights tab of the client navigation is switched between `/insights/{clientId}/` and `/analytics/{clientId}/` depending on feature flag check (525)

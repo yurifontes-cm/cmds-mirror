@@ -11,9 +11,10 @@ const appendHashToHex = (color: string): string => (color.startsWith('#') ? colo
 
 interface AgencyPanelProps {
     backgroundColor: string;
+    customSlot?: React.ReactNode;
 }
 
-const AgencyPanel = ({backgroundColor}: AgencyPanelProps) => {
+const AgencyPanel = ({backgroundColor, customSlot}: AgencyPanelProps) => {
     const {permissions} = useContext(HeaderUserDataContext);
     const {isAgencyAdminPageActive} = useContext(ActivePageContext);
 
@@ -37,7 +38,7 @@ const AgencyPanel = ({backgroundColor}: AgencyPanelProps) => {
             <div className="cmds-header__inner">
                 <div className="cmds-header__agency-panel-inner">
                     <nav>{isAgencyPanelActive ? <AgencyAdminNavigation /> : <AgencyClientNavigation />}</nav>
-                    <MemberNavigation />
+                    <MemberNavigation customSlot={customSlot} />
                 </div>
             </div>
         </div>
