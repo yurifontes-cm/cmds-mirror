@@ -1,5 +1,5 @@
 import React, {PropsWithChildren, useContext} from 'react';
-import {ActiveLayerContext} from '../ActiveLayerContext';
+import {ActiveLayerContext} from '../../ActiveLayerContext';
 import classNames from 'classnames';
 
 interface ActiveLayerManagerProps {
