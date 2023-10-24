@@ -8,8 +8,10 @@ import {ActivePage} from './CmHeader.types';
 import {ActiveLayerContextProvider} from './ActiveLayerContext';
 import {HeaderUserDataProvider} from './HeaderUserDataContext';
 import {ActivePageContextProvider} from './ActivePageContext';
+import {ExternalActiveLayerContextProvider} from './ExternalActiveLayerContext';
 import {NotificationsContextProvider} from './components/Notifications/NotificationsContext';
 import {SkipLinks} from './components/SkipLinks/SkipLinks';
+import {ExternalLayer} from './components/ExternalLayer';
 
 export interface CmHeaderProps {
      /** accountType - handled by the request  */
@@ -139,23 +141,27 @@ const CmHeader = ({
     return (
         <HeaderUserDataProvider headerUserData={headerUserData}>
             <ActivePageContextProvider activePage={active}>
-                <ActiveLayerContextProvider>
-                    <NotificationsContextProvider notifications={notifications} notificationsActions={actions}>
-                        <div className="cmds-site-header">
-                            {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
-                                <div>
-                                    <SkipLinks />
+                <ExternalActiveLayerContextProvider>
+                    <ExternalLayer>
+                        <ActiveLayerContextProvider>
+                            <NotificationsContextProvider notifications={notifications} notificationsActions={actions}>
+                                <div className="cmds-site-header">
+                                    {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
+                                        <div>
+                                            <SkipLinks />
 
-                                    {accountType === ACCOUNT_TYPES.direct ? (
-                                        <DirectHeader {...headerProps} />
-                                    ) : (
-                                        <AgencyHeader {...headerProps} />
+                                            {accountType === ACCOUNT_TYPES.direct ? (
+                                                <DirectHeader {...headerProps} />
+                                            ) : (
+                                                <AgencyHeader {...headerProps} />
+                                            )}
+                                        </div>
                                     )}
                                 </div>
-                            )}
-                        </div>
-                    </NotificationsContextProvider>
-                </ActiveLayerContextProvider>
+                            </NotificationsContextProvider>
+                        </ActiveLayerContextProvider>
+                    </ExternalLayer>
+                </ExternalActiveLayerContextProvider>
             </ActivePageContextProvider>
         </HeaderUserDataProvider>
     );
