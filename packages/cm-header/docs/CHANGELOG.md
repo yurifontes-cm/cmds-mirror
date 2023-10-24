@@ -1,4 +1,5 @@
 #### 18.2.0 (24 Oct 2023)
+* Add: export for `ActiveLayerContext` which can trigger the header's active state to manage z-index.
 * Add: custom property for z-index `--cmds-interface-cm-header-zindex` for controlling active layer externally.
 
 #### 18.1.0 (23 Oct 2023)
