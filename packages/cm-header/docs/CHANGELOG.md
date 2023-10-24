@@ -1,3 +1,6 @@
+#### 18.2.1 (24 Oct 2023)
+* Fix: `ActiveLayerContext` broke the header, replaced with `ExternalActiveLayerContext`
+
 #### 18.2.0 (24 Oct 2023)
 * Add: export for `ActiveLayerContext` which can trigger the header's active state to manage z-index.
 * Add: custom property for z-index `--cmds-interface-cm-header-zindex` for controlling active layer externally.
