@@ -284,6 +284,10 @@ const controls = [
                 id: 'search',
                 name: 'Search',
             },
+            {
+                id: 'appSwitcher',
+                name: 'AppSwitcher',
+            },
         ],
     },
     {
@@ -407,6 +411,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             search: exampleState.search,
                             useInsightsMonolith: true,
                             managefeatures: exampleState.managefeatures,
+                            appSwitcher: exampleState.appSwitcher,
                         },
                         actions: {
                             actionOnNotification: () => {},
@@ -467,6 +472,7 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                             isCommerceInNewTab: true,
                             admin: exampleState.admin,
                             managefeatures: exampleState.managefeatures,
+                            appSwitcher: exampleState.appSwitcher,
                         },
                         actions: {
                             actionOnNotification: () => {},
