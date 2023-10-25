@@ -43,6 +43,7 @@ export type Permissions = {
     managefeatures: boolean;
     [key: string]: string | boolean | ChromeOptions;
     useInsightsMonolith: boolean;
+    appSwitcher: boolean;
 };
 
 export interface CmHeaderProps {

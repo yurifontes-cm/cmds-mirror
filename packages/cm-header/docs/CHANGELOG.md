@@ -1,3 +1,6 @@
+#### 18.3.0 (26 Oct 2023)
+* Add: `appSwitcher` property to `CmHeader` permissions.
+
 #### 18.2.1 (24 Oct 2023)
 * Fix: `ActiveLayerContext` broke the header, replaced with `ExternalActiveLayerContext`
 

@@ -1393,10 +1393,10 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/cm-header@^18.2.0":
-  version "18.2.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/cm-header/-/cm-header-18.2.0.tgz#cccd724661689f00286cd96705d77455b346e564"
-  integrity sha512-5s1NBOIVKqY3KknCyba5sKd97lE5RmGAHe/gR+qsxEk2NZdqpZcIjPqw1w5hxHWc9o38aZMvIQvNgzkf3v5yew==
+"@cmds/cm-header@^18.2.1":
+  version "18.2.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/cm-header/-/cm-header-18.2.1.tgz#72be725fdb39504639bc998baac84a2d06c8fbab"
+  integrity sha512-GOvM0/ahGAyIvcj+ouSlzM1F3PYVRFl31PW9wn9kfTTXjtM194l5BBtTR6/HJ4j1XQYoC4WHvEHJbjVXvhHYiw==
   dependencies:
     "@cm-utils/hex-to-rgb" "^3.2.0"
     "@cm-utils/is-color-dark" "^3.2.0"
