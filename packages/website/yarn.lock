@@ -1384,10 +1384,10 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/cm-header@^18.2.1":
-  version "18.2.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/cm-header/-/cm-header-18.2.1.tgz#72be725fdb39504639bc998baac84a2d06c8fbab"
-  integrity sha512-GOvM0/ahGAyIvcj+ouSlzM1F3PYVRFl31PW9wn9kfTTXjtM194l5BBtTR6/HJ4j1XQYoC4WHvEHJbjVXvhHYiw==
+"@cmds/cm-header@^18.3.1":
+  version "18.3.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/cm-header/-/cm-header-18.3.1.tgz#0c3c163ba2a384a48ed7af459db831ea87fe2a77"
+  integrity sha512-s8PIyr4LpdQ0V9SSxgM+go3HZWo+3KbXxb7KegWuzeW/c+zSMYoe3vYpiRIkHcUzTMnWk/Kv0fuLTlD2GfgItA==
   dependencies:
     "@cm-utils/hex-to-rgb" "^3.2.0"
     "@cm-utils/is-color-dark" "^3.2.0"
@@ -1515,10 +1515,10 @@
     "@cmds/css-internal" "^9.0.0"
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/dialog@^10.0.0":
-  version "10.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-10.0.0.tgz#4e92d9fccadb41ed0242b74862641e6e0414f92f"
-  integrity sha512-3XSTEg6O8T6Nt4UEbx7Wmf8AW8zHXBVsDqPg2teLxeIFRw/j7j+nnABR2V66qNdHLj0mdxh5X9Neoz4H32JOcg==
+"@cmds/dialog@^10.0.1":
+  version "10.0.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-10.0.1.tgz#9c712b25b301b005beed973883a4bd15183568f1"
+  integrity sha512-JfOi4hTfOygYJkZwccNzKWaZw4GivWEZOvh1S8QrISaMhDFtansy9LR7cbxljgYo36AeCjIFj12wrzytCrJuFw==
   dependencies:
     "@cmds/css-internal" "^9.0.0"
     "@solar/react-preview-app" "^1.1.2"
