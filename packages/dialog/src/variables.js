@@ -18,7 +18,7 @@ const variables = [
     },
     {
         id: '$cmds-dialog-spacing-double-px',
-        value: '32px',
+        value: '32',
         category: categories.spacing,
         displayProperty: 'padding',
     },
