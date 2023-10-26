@@ -22,6 +22,7 @@ export type Permissions = {
     managefeatures: boolean;
     [key: string]: string | boolean | ChromeOptions;
     useInsightsMonolith: boolean;
+    appSwitcher: boolean;
 };
 
 type HeaderUserData = {
