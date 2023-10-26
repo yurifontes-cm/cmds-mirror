@@ -1,3 +1,6 @@
+#### 10.0.1 (26 Oct 2023)
+* Fix: scaling when zooming in on the dialog (switching from px to rem).
+
 #### 10.0.0 (13 Oct 2023)
 * Update: Primary text colour from `#434d5d` to `#2a2941`.
 
