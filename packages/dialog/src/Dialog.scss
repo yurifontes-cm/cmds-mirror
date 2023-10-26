@@ -111,7 +111,7 @@
 .cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__inner {
     display: flex;
     flex-direction: column;
-    max-height: calc(100vh - $cmds-dialog-spacing-double-px); // [1]
+    max-height: calc(100vh - rem($cmds-dialog-spacing-double-px)); // [1]
 }
 
 .cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__header {
@@ -152,7 +152,7 @@
 .cmds-dialog.cmds-dialog--full-screen-height .cmds-dialog__inner {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - $cmds-dialog-spacing-double-px); // [1]
+    height: calc(100vh - rem($cmds-dialog-spacing-double-px)); // [1]
     max-height: none;
 }
 
