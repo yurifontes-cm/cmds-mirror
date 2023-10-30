@@ -1,3 +1,13 @@
+#### 20.0.0 (30 Oct 2023)
+* Change: Font stack from Graphik to Open Sans in:
+    * `.cmds-typography-title-xl`
+    * `.cmds-typography-title-1`
+    * `.cmds-typography-title-2`
+    * `.cmds-typography-subtitle`
+    * `.cmds-typography-body`
+    * `.cmds-typography-small`
+    * `.cmds-typography-mini`
+
 #### 19.0.0 (12 Oct 2023)
 * Update: `css-internal` package.
 * Update: Primary text colour of global component markup from `#434d5d` to `#2a2941`.
