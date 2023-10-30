@@ -7,6 +7,7 @@
     * `$cmds-g-typography-font-subtitle`
     * `$cmds-g-typography-font-body`
     * `$cmds-g-typography-font-small`
+* Change: `$cmds-g-font-weight-semi-bold` and `$cmds-g-font-weight--medium` value from 500 to 600.
 
 #### 9.0.0 (10 Oct 2023)
 * Change: Update `$cmds-g-color-text-primary` to `$cmds-g-color-almost-black` (`#2a2941`).

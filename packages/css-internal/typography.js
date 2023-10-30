@@ -267,7 +267,7 @@ export const fontWeight = [
                 aliasIds: [],
                 id: '$cmds-g-font-weight-semi-bold',
                 hidden: true,
-                value: '500',
+                value: '600',
                 type: 'font',
                 category: 'Typography',
                 keywords: ['font', 'fonts', 'font weight', 'legacy'],
@@ -275,7 +275,7 @@ export const fontWeight = [
            {
                aliasIds: [],
                id: '$cmds-g-font-weight--medium',
-               value: '500',
+               value: '600',
                type: 'font',
                category: 'Typography',
                keywords: ['font', 'fonts', 'font weight'],
