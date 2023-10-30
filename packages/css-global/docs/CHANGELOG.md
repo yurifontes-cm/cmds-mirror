@@ -1,5 +1,5 @@
 #### 20.0.0 (30 Oct 2023)
-* Change: Font stack from Graphik to Open Sans in:
+* Change: Font stack from Graphik to Open Sans and font weight from 500 to 600 in:
     * `.cmds-typography-title-xl`
     * `.cmds-typography-title-1`
     * `.cmds-typography-title-2`
