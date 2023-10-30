@@ -24,6 +24,14 @@ export const fontFamily = [
                keywords: ['font', 'fonts', 'font family'],
            },
            {
+               category: 'Typography',
+               aliasIds: [],
+               type: 'font',
+               id: '$cmds-g-font-family-open-sans',
+               value: `'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif`,
+               keywords: ['font', 'fonts', 'font family'],
+           },
+           {
                 category: 'Typography',
                 aliasIds: [],
                 type: 'font',

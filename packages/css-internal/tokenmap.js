@@ -110,6 +110,7 @@ const tokenMap = {
 	"$cmds-g-font-family": "'Helvetica Neue', sans-serif",
 	"$cmds-g-font-family-monospace": "monospace, monospace",
 	"$cmds-g-font-family-graphik": "Graphik, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+	"$cmds-g-font-family-open-sans": "'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
 	"$cmds-g-font-family-code": "Courier, monospace",
 	"$cmds-g-line-height": "1.5",
 	"$cmds-g-font-weight-light": "300",
