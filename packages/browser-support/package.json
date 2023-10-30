@@ -21,7 +21,7 @@
     "files": [
         "dist"
     ],
-    "cmds:status": "under-review",
+    "cmds:status": "deprecated",
     "category": "structure",
     "cmds:component": "browser-support",
     "cmds:menuname": "BrowserSupport",

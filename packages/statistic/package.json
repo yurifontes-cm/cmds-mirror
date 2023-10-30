@@ -23,7 +23,7 @@
     "dist"
   ],
   "category": "data-visualization",
-  "cmds:status": "under-review",
+  "cmds:status": "deprecated",
   "cmds:component": "statistic",
   "cmds:menuname": "Statistic",
   "cmds:shortdesc": "The Statistic component displays a statistic with a label, optional subtext, and optional inclusion of the Status badge component.",
