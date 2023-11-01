@@ -1281,12 +1281,12 @@
     "@cmds/css-internal" "^8.2.0"
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/button@^24.0.0":
-  version "24.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-24.0.0.tgz#9e2112300c0f50222c7a4dcecb2ffca20d366b77"
-  integrity sha512-6Kz8299p7hMUsc4r7itfj9KUG0xIljGujSvu9L1ZXEndguBT5Fvdhk2s63g5F6Ce0FsUYaNH1htE5oMkPXZXLg==
+"@cmds/button@^24.0.1":
+  version "24.0.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-24.0.1.tgz#0226ffe8f06feaab239bc7c7f66e3b5c421db135"
+  integrity sha512-QOW5+lZYBg8Hj52PHOOK3S+4jdbvAAHGrAKwcDBFwrfbKsp4AByJddHPIX30W5S6MgiXPXDsVwWKo6gwLEqPHA==
   dependencies:
-    "@cmds/css-internal" "^9.0.0"
+    "@cmds/css-internal" "^10.0.0"
     "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/calendar@^5.0.0":
@@ -1398,12 +1398,12 @@
   dependencies:
     "@cmds/css-internal" "^7.0.0"
 
-"@cmds/css-global@^19.0.0":
-  version "19.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-19.0.0.tgz#04fa27e874bf987907400ea11167275f40b5caff"
-  integrity sha512-8B5XSFuZ51N5DZsisfQaQ6rvbM8fHqW8T5sXhHpkufDTLhgHnF/jo3SFpQHLH5ir9MBMlTTuSbIaupRiEy/scg==
+"@cmds/css-global@^20.0.0":
+  version "20.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-20.0.0.tgz#6301e486dfa928cad3cb5c39d73c89b349ab42d2"
+  integrity sha512-DRcG5JuC6N0cnR14aq5QiORfPdAajpl4bjITVjH2v2YFyPxS9BPHT1IjYIfZ9qOm2qGWlMMexCdtk+wkJgGqbw==
   dependencies:
-    "@cmds/css-internal" "^9.0.0"
+    "@cmds/css-internal" "^10.0.0"
     "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/css-internal@6.3.2":
@@ -1412,6 +1412,15 @@
   integrity sha512-UpdyVYkCZskzYUSEUbsYLm8GM4pjJ7jhSQn4e0Q32eM/27zgNFXb1QZjkrpt3CC8aj9BjGky31JLOsmZ9V4clg==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
+    esm "^3.2.25"
+
+"@cmds/css-internal@^10.0.0":
+  version "10.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-10.0.0.tgz#d67b04e1baed35a7ce290a3a9f9acda45d1394ac"
+  integrity sha512-FUs9xd2Uy8mE5yQuJukGKkK4mLjzVWkyRZCYHehpYzR+6QPNiBsySCMqRFItP24Uh5qth0Jq/GsuC3X94QKSKQ==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
 "@cmds/css-internal@^6.1.0":

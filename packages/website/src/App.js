@@ -7,6 +7,7 @@ import './fonts/Graphik-Medium.ttf';
 import './fonts/Graphik-Semibold.ttf';
 import './fonts/Graphik-Regular.otf';
 import './fonts/Graphik-Bold.ttf';
+import './fonts/opensans-semibold.woff2';
 
 import {HashRouter as Router, Route, Switch, useParams, useLocation, useHistory, useRouteMatch} from 'react-router-dom';
 

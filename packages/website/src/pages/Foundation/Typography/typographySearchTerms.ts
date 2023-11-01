@@ -11,7 +11,7 @@ export const typographySearchTerms = [
         searchType: 'pages',
         name: 'typography',
         id: 'cmds-typography-title-xl',
-        keywords: ['cmds-typography-title-xl', 'typography', '42px', 'graphik', 'heading'],
+        keywords: ['cmds-typography-title-xl', 'typography', '42px', 'open sans', 'heading'],
         displayText: 'cmds-typography-title-xl',
         identifier: '/foundation/typography',
     },
@@ -21,7 +21,7 @@ export const typographySearchTerms = [
         identifier: '/foundation/typography',
         id: 'cmds-typography-title-1',
         displayText: 'cmds-typography-title-1',
-        keywords: ['cmds-typography-title-1', 'typography', '36px', 'graphik', 'heading'],
+        keywords: ['cmds-typography-title-1', 'typography', '36px', 'open sans', 'heading'],
     },
     {
         searchType: 'pages',
@@ -29,7 +29,7 @@ export const typographySearchTerms = [
         identifier: '/foundation/typography',
         id: 'cmds-typography-title-2',
         displayText: 'cmds-typography-title-2',
-        keywords: ['cmds-typography-title-2', 'typography', '24px', 'graphik', 'heading'],
+        keywords: ['cmds-typography-title-2', 'typography', '24px', 'open sans', 'heading'],
     },
     {
         searchType: 'pages',
@@ -37,7 +37,7 @@ export const typographySearchTerms = [
         identifier: '/foundation/typography',
         id: 'cmds-typography-subtitle',
         displayText: 'cmds-typography-subtitle',
-        keywords: ['cmds-typography-subtitle', 'typography', '18px', 'graphik', 'subheading'],
+        keywords: ['cmds-typography-subtitle', 'typography', '18px', 'open sans', 'subheading'],
     },
     {
         searchType: 'pages',
@@ -45,7 +45,7 @@ export const typographySearchTerms = [
         identifier: '/foundation/typography',
         id: 'cmds-typography-title-body',
         displayText: 'cmds-typography-title-body',
-        keywords: ['cmds-typography-body', 'typography', '16px', 'graphik'],
+        keywords: ['cmds-typography-body', 'typography', '16px', 'open sans'],
     },
     {
         searchType: 'pages',
@@ -53,7 +53,7 @@ export const typographySearchTerms = [
         identifier: '/foundation/typography',
         id: 'cmds-typography-small',
         displayText: 'cmds-typography-small',
-        keywords: ['cmds-typography-small', 'typography', '14px', 'graphik'],
+        keywords: ['cmds-typography-small', 'typography', '14px', 'open sans'],
     },
     {
         searchType: 'pages',
@@ -61,7 +61,7 @@ export const typographySearchTerms = [
         identifier: '/foundation/typography',
         id: 'cmds-typography-mini',
         displayText: 'cmds-typography-mini',
-        keywords: ['cmds-typography-mini', 'typography', '12px', 'graphik'],
+        keywords: ['cmds-typography-mini', 'typography', '12px', 'open sans'],
     },
     {
         searchType: 'pages',

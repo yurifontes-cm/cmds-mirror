@@ -35,13 +35,8 @@ const Typography = () => {
 
                     <div className="cmds-docs-fontfamily-section">
                         <FontFamily
-                            title="Graphik Regular"
-                            exampleStyle={{fontFamily: 'Graphik, Helvetica Neue, Arial', fontWeight: 400}}
-                        />
-
-                        <FontFamily
-                            title="Graphik Medium"
-                            exampleStyle={{fontFamily: 'Grpahik, Helvetica Neue, Arial', fontWeight: 500}}
+                            title="Open Sans Semi Bold"
+                            exampleStyle={{fontFamily: `'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif`, fontWeight: 600}}
                         />
                     </div>
                 </div>

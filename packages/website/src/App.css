@@ -22,6 +22,12 @@
     src: url(./Hack-Regular.ttf) format('truetype');
 }
 
+@font-face {
+    font-family: 'Open Sans';
+    font-weight: 600;
+    src: url(./opensans-semibold.woff2) format('woff2');
+}
+
 /**
  all variable name spaces
  --cmds-docs-{type}-{specifictype if necesary}-{specificname}
