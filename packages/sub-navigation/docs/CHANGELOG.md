@@ -1,3 +1,6 @@
+#### 3.0.0 (1 Nov 2023)
+* Change: Font stack from Graphik to Open Sans.
+
 #### 2.0.0 (13 Oct 2023)
 * Update: Primary text colour from `#434d5d` to `#2a2941`.
 

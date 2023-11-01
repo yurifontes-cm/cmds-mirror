@@ -75,7 +75,6 @@ const SubNavigationItem = ({
 
     const linkClassNames = classNames({
         'cmds-sub-navigation-item__href': true,
-        'envelope-font-graphik': true,
         [`qa-link-${qaClass}`]: qaClass !== undefined,
         'qa-link-external': linkType === 'external',
     });
