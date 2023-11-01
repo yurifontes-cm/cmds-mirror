@@ -48,7 +48,7 @@ const variables = [
     },
 	{
         id: '$cmds-sub-navigation-item-active-font-weight',
-        value: '$cmds-g-font-weight--medium',
+        value: '$cmds-g-font-weight-bold',
         category: categories.color,
         displayProperty: 'background',
     },
