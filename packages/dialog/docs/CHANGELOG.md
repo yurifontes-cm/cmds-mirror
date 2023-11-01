@@ -1,3 +1,6 @@
+#### 11.0.0 (1 Nov 2023)
+* Change: Font stack from Graphik to Open Sans and font weight from 500 to 600 in CreateDialog panel title.
+
 #### 10.0.1 (26 Oct 2023)
 * Fix: scaling when zooming in on the dialog (switching from px to rem).
 

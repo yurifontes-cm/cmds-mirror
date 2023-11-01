@@ -549,7 +549,6 @@ export const staticExamples = [
     ...fullHeightExamples,
     ...focusLockExamples,
     ...variants,
-    ...cmdsModalExamples,
     ...godModeExamples,
     ...interactiveExamples,
 ];
