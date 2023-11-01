@@ -1478,12 +1478,12 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/dialog@^10.0.1":
-  version "10.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-10.0.1.tgz#9c712b25b301b005beed973883a4bd15183568f1"
-  integrity sha512-JfOi4hTfOygYJkZwccNzKWaZw4GivWEZOvh1S8QrISaMhDFtansy9LR7cbxljgYo36AeCjIFj12wrzytCrJuFw==
+"@cmds/dialog@^11.0.0":
+  version "11.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-11.0.0.tgz#dfe3c7bbc9c7da87631ac2b92bde9015664e0a0d"
+  integrity sha512-4bflLoNxJBED99ZG1Pxn9QYCs6P28DjimL6xSchXjlKARZ6Btquv677ChENOEC472SK44RZULtqtzYgIhC1sxg==
   dependencies:
-    "@cmds/css-internal" "^9.0.0"
+    "@cmds/css-internal" "^10.0.0"
     "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/divider@^5.0.0":
@@ -1684,12 +1684,12 @@
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/sub-navigation@^2.0.0":
-  version "2.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/sub-navigation/-/sub-navigation-2.0.0.tgz#3add26431e022e9641431e50ddac57461c3f7b74"
-  integrity sha512-8Xd9NIy57JD8OEgXIRqpoMi1CHjopsLcNJgLRoCqRxWCTf9XyWt7MnHkhmHvdcVeU2Dbkvi8K5Fp1zIhkRFFzw==
+"@cmds/sub-navigation@^3.0.0":
+  version "3.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/sub-navigation/-/sub-navigation-3.0.0.tgz#3ce06704909619034cb334563099ccf5d491c0c9"
+  integrity sha512-xEoaNoe+zv5N5m0pAUWK+1s438PGdASyviGX7kalxes6IA+ZjOxA2Yngv8BGCrIkaqjqPN7bSGlhK01dFfileA==
   dependencies:
-    "@cmds/css-internal" "^9.0.0"
+    "@cmds/css-internal" "^10.0.0"
     "@solar/react-preview-app" "^1.1.2"
     react-router-dom "5.2.0"
 
