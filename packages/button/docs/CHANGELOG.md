@@ -1,4 +1,4 @@
-#### 24.0.1 (2 Nov 2023)
+#### 24.0.1 (1 Nov 2023)
 * Fix: Update font weight for primary button from medium to normal. This is to avoid incorrect font weight from updating the css-internal package and should not actually have any visual change.
 
 #### 24.0.0 (12 Oct 2023)
