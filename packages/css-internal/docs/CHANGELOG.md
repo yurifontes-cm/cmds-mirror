@@ -1,4 +1,4 @@
-#### 10.0.0 (30 Oct 2023)
+#### 10.0.0 (1 Nov 2023)
 * Add: `$cmds-g-font-family-open-sans` for a font stack using Open Sans and Helvetica Neue, Helvetica, Arial, and sans-serif as fallbacks.
 * Change: Font stack from Graphik to Open Sans and font weight from 500 to 600 in:
     * `$cmds-g-typography-font-title-xl`
