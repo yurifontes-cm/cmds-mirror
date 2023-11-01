@@ -1,1 +1,0 @@
-export {BarChartDocument} from './BarChartDocument';

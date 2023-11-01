@@ -1,1 +1,0 @@
-export {StatusBadgeDocument} from './StatusBadgeDocument';

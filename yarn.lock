@@ -1116,11 +1116,6 @@
     url-polyfill "^1.1.7"
     whatwg-fetch "^3.0.0"
 
-"@cm-utils/react-click-outside@^2.3.0":
-  version "2.3.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-click-outside/-/react-click-outside-2.3.0.tgz#7e46013e8acecd4d0d28831893f00d2d84e16741"
-  integrity sha512-reYsKJjjbNSY7RpZGj0lilpPq66iJzf5DI6R028SkGUM03YiyJG1G6ORO5GYlMhF8T95ql9HDHYeW2qrCT71sQ==
-
 "@cm-utils/react-click-outside@^3.0.1", "@cm-utils/react-click-outside@^3.0.2":
   version "3.0.2"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-click-outside/-/react-click-outside-3.0.2.tgz#6d0191b46cd5edc82e3c828cb7e1b0d8377e11d0"
@@ -1225,13 +1220,6 @@
     "@cmds/css-internal" "^9.0.0"
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/activity-gauge@^7.0.0":
-  version "7.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/activity-gauge/-/activity-gauge-7.0.0.tgz#756b0ca173ff7a391ab4aa7452b19b9da613d8a1"
-  integrity sha512-r+WHwPExidVOsXKpEwvZIw3h/xzmBJX3JzzzXgkag4J6R+onuLhDmSVE/xKJsQ5kl5a3a9I3yI78M49sKtl5EA==
-  dependencies:
-    "@solar/react-preview-app" "^1.1.2"
-
 "@cmds/avatar@^3.0.0":
   version "3.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/avatar/-/avatar-3.0.0.tgz#a2de42a340e5f9f385c5e49675102c2c48e91e67"
@@ -1263,15 +1251,6 @@
   dependencies:
     "@cmds/css-internal" "^9.0.0"
 
-"@cmds/bar-chart@^6.0.0":
-  version "6.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/bar-chart/-/bar-chart-6.0.0.tgz#80810c6db33a1aa850e8882d2faa7b2eb395dd05"
-  integrity sha512-VSdQRF7JYco5UMGeFxoZDQ5xaLDP9WGqvq4jnVDdTJaLhcBkrfAgUX3qQLgEEDbeD+iJzOUe/B/EcP3muriWGA==
-  dependencies:
-    "@cmds/css-internal" "^9.0.0"
-    "@solar/react-preview-app" "^1.1.2"
-    prop-types "^15.7.2"
-
 "@cmds/box@^8.0.0":
   version "8.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/box/-/box-8.0.0.tgz#46f555361d12822e7bc0d325ead02121c22ac727"
@@ -1281,21 +1260,6 @@
     "@solar/react-preview-app" "^1.1.2"
     cross-env "^7.0.2"
     prop-types "^15.7.2"
-
-"@cmds/breadcrumbs@^2.0.1":
-  version "2.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/breadcrumbs/-/breadcrumbs-2.0.1.tgz#e78c475d906f76faf64e14c5e1cd5be46704b25f"
-  integrity sha512-PFf8RAK8ijQAWp5wbFaDSDMtbA7yLqn1AK1V9r2W+rmEe+zI5bckXW8OVRaWKkIiExPKpCDidPkDgV2C4Hq+rw==
-  dependencies:
-    "@cmds/css-internal" "^2.0.1"
-    prop-types "^15.6.1"
-
-"@cmds/browser-support@^2.1.2":
-  version "2.1.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/browser-support/-/browser-support-2.1.2.tgz#e90537d0e4608703f720b45fe6db6f59160e7a04"
-  integrity sha512-L8zS3Wwhx52n/ZqgGBPCjjFcO2gFp5Uvu4ZpFfvArUm+Q+mixadwXOaQvEEhF4OKUm8lIfNslt1X72GV774D5A==
-  dependencies:
-    "@cmds/css-internal" "5.2.16"
 
 "@cmds/button@^23.1.0":
   version "23.1.0"
@@ -1331,13 +1295,6 @@
     "@solar/react-preview-app" "^1.1.2"
     luxon "^3.3.0"
 
-"@cmds/card-layout@^0.3.1":
-  version "0.3.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/card-layout/-/card-layout-0.3.1.tgz#ef055bef10adaaa52b27c857f891d25390279ab9"
-  integrity sha512-Zw3SM0kYW4f/WpE3vyqAseVyxuEPjjaVts07jClbYetJnI/QzAdEBcA9HWriSWfxYUnr9iWe+JZ4BInHYtVc/w==
-  dependencies:
-    "@cmds/css-internal" "^6.1.0"
-
 "@cmds/card@^13.0.0":
   version "13.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/card/-/card-13.0.0.tgz#93967e711373ea598e360cbf315b81d707b9fa6b"
@@ -1346,15 +1303,6 @@
     "@cmds/checkbox" "^10.1.5"
     "@cmds/css-internal" "^9.0.0"
     "@solar/react-preview-app" "^1.1.2"
-
-"@cmds/chart-legend@^5.0.0":
-  version "5.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/chart-legend/-/chart-legend-5.0.0.tgz#cd11ed52fabb41d28d3b901af92629b10eb76f66"
-  integrity sha512-EBHbwEgrzvQFLvl+79p4p9Rw9rHobPPM71c0iwvxlnfHQOAxYcu2nJ30Oo6guOWZN7MnP+V0VZ+nWu5K4ilgcQ==
-  dependencies:
-    "@cmds/css-internal" "^9.0.0"
-    "@solar/react-preview-app" "^1.1.2"
-    prop-types "^15.7.2"
 
 "@cmds/checkbox@^10.1.5":
   version "10.1.5"
@@ -1460,22 +1408,6 @@
     "@cmds/css-internal" "^9.0.0"
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/css-internal@*", "@cmds/css-internal@^6.1.0", "@cmds/css-internal@^6.2.3":
-  version "6.4.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.4.0.tgz#13fb96d2dc6af7433bd1713014cc7883737dd2bf"
-  integrity sha512-X+l4yf8cyIdNpi9dF5REP/zioTx6LgBMMSd/t1yQ5ZMNLaGuz5M82Vb+cbyAx2/EpotmxzEBJJl68UU+TL3neQ==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    esm "^3.2.25"
-
-"@cmds/css-internal@5.2.16":
-  version "5.2.16"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-5.2.16.tgz#6cc0c3a33cce82c3f47fa3a2adf356f3a9f12a99"
-  integrity sha512-kEkRYtnkzfPqCHWhkRbEvEnQG5ICDWaQzr5i2ctu4dUHiYNgQX2N4s1qBtcf0zhSTBJWyytg8GjYdZksfkFZyw==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    esm "^3.2.25"
-
 "@cmds/css-internal@6.3.2":
   version "6.3.2"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.3.2.tgz#a7dc777852a019399aac9a5eec6811d2a88092fb"
@@ -1483,11 +1415,6 @@
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
-
-"@cmds/css-internal@^2.0.1":
-  version "2.0.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-2.0.2.tgz#e05740105f117659c562dd31f21031be8b301230"
-  integrity sha512-FxqWh0cxt9EscGJYaWmUGOJBSnhsF9BVESXDJwxE3xOBJGmv3iYlyNgWX3Tk6qKQ3/+pGTDpUeN41pifi6Lv3w==
 
 "@cmds/css-internal@^3.0.0":
   version "3.4.0"
@@ -1498,6 +1425,14 @@
   version "5.6.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-5.6.1.tgz#d12c13a8773ecc292ad35698fa5b1aaeec9d803f"
   integrity sha512-zLznL/UhUvvvU2hboK8PURRsXHNN78oEoen7cjC8qLw1nLzXdd6zrdjbk1ThgkHPKT2lfhYZowrxpDwxoyg6AA==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    esm "^3.2.25"
+
+"@cmds/css-internal@^6.1.0", "@cmds/css-internal@^6.2.3":
+  version "6.4.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.4.0.tgz#13fb96d2dc6af7433bd1713014cc7883737dd2bf"
+  integrity sha512-X+l4yf8cyIdNpi9dF5REP/zioTx6LgBMMSd/t1yQ5ZMNLaGuz5M82Vb+cbyAx2/EpotmxzEBJJl68UU+TL3neQ==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
@@ -1526,15 +1461,6 @@
     "@cm-utils/string-replace" "^3.2.0"
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
-
-"@cmds/date-picker@^2.0.2":
-  version "2.0.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/date-picker/-/date-picker-2.0.2.tgz#37185e0c6488b2772f637de421aff812b04eb474"
-  integrity sha512-oFNl5NeW+CqtwnaufCoo3Yjw2O+4QBm6GAb8zDMC2GkuSYZ7Zgio/Qf9/Xr0t1KkODv7ETi89JwTSCHz0/yEcQ==
-  dependencies:
-    "@cmds/icon" "^3.5.0"
-    react-addons-shallow-compare "^15.6.0"
-    react-dates "^12.5.1"
 
 "@cmds/datepicker@^3.0.0":
   version "3.0.0"
@@ -1570,17 +1496,6 @@
     "@cmds/css-internal" "^9.0.0"
     "@cmds/lozenge" "^4.1.0"
     "@solar/react-preview-app" "^1.1.2"
-
-"@cmds/edit-inline@^12.0.0":
-  version "12.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/edit-inline/-/edit-inline-12.0.0.tgz#ad8e57fe044f38118175eecace2fb2f20c5d4e7a"
-  integrity sha512-1VAqrVsTtLa1ntHPc4Djd0Yk4GEBEN3rfF8m2Iv++P6CMml5DccY9/1k+CJhC4GfUo54CSPqgke0O+EwzCRAhw==
-  dependencies:
-    "@cm-utils/react-click-outside" "^2.3.0"
-    "@cm-utils/use-previous" "^1.0.1"
-    "@cmds/css-internal" "^9.0.0"
-    "@solar/react-preview-app" "^1.1.2"
-    react-focus-lock "^2.5.0"
 
 "@cmds/file-input@^3.0.0":
   version "3.0.0"
@@ -1648,14 +1563,6 @@
     "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
-"@cmds/icon@^3.5.0":
-  version "3.5.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-3.5.2.tgz#38fc3a552edf2efd9e6feeb7589331c0d911cc27"
-  integrity sha512-fhjXgrk4ZGFL9GUWCpaDuY/+CL1Ry3Fag9OCnIO8JNgAQx++GsUxQYypuDh1btuCTj+5fo1OHi4bwypb/AkCWw==
-  dependencies:
-    "@cmds/css-internal" "*"
-    prop-types "^15.6.1"
-
 "@cmds/inline-dialog@^4.0.0":
   version "4.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/inline-dialog/-/inline-dialog-4.0.0.tgz#afe4d15fc84fef1248adf84da2533cfa145a5ff7"
@@ -1690,23 +1597,6 @@
     "@cmds/css-internal" "^9.0.0"
     "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
-
-"@cmds/meter@^0.3.6":
-  version "0.3.6"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/meter/-/meter-0.3.6.tgz#752e3b520ad0cbd217782748f43e2e50eae0d3c8"
-  integrity sha512-L5af7fddKchnAFkNk5efMz2Ha5229PUdSLsxjRhF6JOm09vYCNkdU5l/YDv0IwvvVhJ/xIq+hpIisw/e5xZjDQ==
-  dependencies:
-    "@cmds/css-internal" "*"
-
-"@cmds/modal@^16.2.1":
-  version "16.2.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/modal/-/modal-16.2.1.tgz#8a324a5637598b0cd5406fe4cf17601b9239acea"
-  integrity sha512-Kc1XTPWU71iOTjyC/f6sAG0wH/gaVdcN9nFzpR3ll1X/gTvhdOadNMJiGTJi4Rp5u21uf6bBSAMt9TadWTiTLA==
-  dependencies:
-    "@cm-utils/react-click-outside" "^2.3.0"
-    focus-lock "0.6.6"
-    prop-types "^15.7.2"
-    react-focus-lock "1.17.0"
 
 "@cmds/overflow-menu@^11.0.0":
   version "11.0.0"
@@ -1784,39 +1674,6 @@
   integrity sha512-1HtvzGnu7LtyWRrSmflMpbxAfL+Dt/30s0luYUx5O8qAmALKDZfrrarvNGa4iStkq3boMdP9Zul5LG8i+w1Law==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
-
-"@cmds/statistic@^8.0.0":
-  version "8.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/statistic/-/statistic-8.0.0.tgz#b8fd30428846b5c95ba7f5527c8e8014fbbe0824"
-  integrity sha512-wNc3kck3vdT3blp71QQPMPGbU0522LtOGIiwK2URCkSFk1SrEAcPRaBvvbtAGCOMAeunjLOaADxNvj0/g8z7rA==
-  dependencies:
-    "@solar/react-preview-app" "^1.1.2"
-    prop-types "^15.7.2"
-
-"@cmds/status-badge@^6.0.0":
-  version "6.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/status-badge/-/status-badge-6.0.0.tgz#a21069b19d71917230a352657f59eed02f08783a"
-  integrity sha512-8rLC1Id0q7cZ6YbvWR03V4GH19zxPUpOaUNZ+3UJO6+KYBNTaS7q5O24nde7yw0W2TsQHFFDOim7sbNd/c3x5A==
-  dependencies:
-    "@cm-utils/is-nil" "^3.2.0"
-    "@cmds/css-internal" "^9.0.0"
-    "@solar/react-preview-app" "^1.1.2"
-    prop-types "^15.7.2"
-
-"@cmds/status-bar@^3.0.0":
-  version "3.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/status-bar/-/status-bar-3.0.0.tgz#e9f764b5c93a879087815985b879f3049ddd5126"
-  integrity sha512-QE56NQ6be4PeECZCX1wnNLFqw84wxuQMswXsVZOSP5dCGTwvFLu8HZYwSn61fvm0RTg/XFqJ/qdzP/mToPF2sA==
-  dependencies:
-    "@cmds/css-internal" "^9.0.0"
-    "@solar/react-preview-app" "^1.1.2"
-
-"@cmds/steps@^1.9.4":
-  version "1.9.4"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/steps/-/steps-1.9.4.tgz#5fd18275f3b9bb319ae8e89567fc78d3d148b8db"
-  integrity sha512-uLQKo6qrzVBC6UXRkPnOJ8PUm2mAStJOzESESgD3tNVAcbmRsYArzJsRkUsXzGRhbJXIW+n/fXMtY4qFbcBSSw==
-  dependencies:
-    "@cmds/css-internal" "^6.1.0"
 
 "@cmds/sub-navigation@^2.0.0":
   version "2.0.0"
@@ -3419,21 +3276,6 @@ aggregate-error@^3.0.0:
     clean-stack "^2.0.0"
     indent-string "^4.0.0"
 
-airbnb-prop-types@^2.8.1:
-  version "2.16.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/airbnb-prop-types/-/airbnb-prop-types-2.16.0.tgz#b96274cefa1abb14f623f804173ee97c13971dc2"
-  integrity sha512-7WHOFolP/6cS96PhKNrslCLMYAI8yB1Pp6u6XmxozQOiZbsI5ycglZr5cHhBFfuRcQQjzCMith5ZPZdYiJCxUg==
-  dependencies:
-    array.prototype.find "^2.1.1"
-    function.prototype.name "^1.1.2"
-    is-regex "^1.1.0"
-    object-is "^1.1.2"
-    object.assign "^4.1.0"
-    object.entries "^1.1.2"
-    prop-types "^15.7.2"
-    prop-types-exact "^1.2.0"
-    react-is "^16.13.1"
-
 ajv-errors@^1.0.0:
   version "1.0.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/ajv-errors/-/ajv-errors-1.0.1.tgz#f35986aceb91afadec4102fbd85014950cefa64d"
@@ -3672,15 +3514,6 @@ array-unique@^0.3.2:
   version "0.3.2"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/array-unique/-/array-unique-0.3.2.tgz#a894b75d4bc4f6cd679ef3244a9fd8f46ae2d428"
   integrity sha1-qJS3XUvE9s1nnvMkSp/Y9Gri1Cg=
-
-array.prototype.find@^2.1.1:
-  version "2.1.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/array.prototype.find/-/array.prototype.find-2.1.2.tgz#6abbd0c2573925d8094f7d23112306af8c16d534"
-  integrity sha512-00S1O4ewO95OmmJW7EesWfQlrCrLEL8kZ40w3+GkLX2yTt0m2ggcePPa2uHPJ9KUmJvwRq+lCV9bD8Yim23x/Q==
-  dependencies:
-    call-bind "^1.0.2"
-    define-properties "^1.1.3"
-    es-abstract "^1.19.0"
 
 array.prototype.flatmap@^1.2.5:
   version "1.2.5"
@@ -4726,7 +4559,7 @@ class-utils@^0.3.5:
     isobject "^3.0.0"
     static-extend "^0.1.1"
 
-classnames@*, classnames@^2.2.5, classnames@^2.2.6:
+classnames@*, classnames@^2.2.6:
   version "2.3.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/classnames/-/classnames-2.3.1.tgz#dfcfa3891e306ec1dad105d0e88f4417b8535e8e"
   integrity sha512-OlQdbZ7gLfGarSqxesMesDa5uz7KFbID8Kpq/SxIoNGDqY8lSYs0D+hhtBXhcdB3rcbXArFr7vlHheLk1voeNA==
@@ -5092,11 +4925,6 @@ console-control-strings@^1.0.0, console-control-strings@~1.1.0:
   version "1.1.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/console-control-strings/-/console-control-strings-1.1.0.tgz#3d7cf4464db6446ea644bf4b39507f9851008e8e"
   integrity sha1-PXz0Rk22RG6mRL9LOVB/mFEAjo4=
-
-consolidated-events@^1.1.0:
-  version "1.1.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/consolidated-events/-/consolidated-events-1.1.1.tgz#25395465b35e531395418b7bbecb5ecaf198d179"
-  integrity sha1-JTlUZbNeUxOVQYt7vsteyvGY0Xk=
 
 constants-browserify@^1.0.0, constants-browserify@~1.0.0:
   version "1.0.0"
@@ -6052,11 +5880,6 @@ detect-newline@^3.0.0:
   version "3.1.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/detect-newline/-/detect-newline-3.1.0.tgz#576f5dfc63ae1a192ff192d8ad3af6308991b651"
   integrity sha512-TLz+x/vEXm/Y7P7wn1EJFNLxYpUD4TgMosxY6fAVJUnJMbupHBOncxyWUG9OpTaH9EBD7uFI5LfEgmMOc54DsA==
-
-detect-node-es@^1.1.0:
-  version "1.1.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/detect-node-es/-/detect-node-es-1.1.0.tgz#163acdf643330caa0b4cd7c21e7ee7755d6fa493"
-  integrity sha512-ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ==
 
 detect-node@^2.0.4:
   version "2.1.0"
@@ -7276,23 +7099,6 @@ flush-write-stream@^1.0.0:
     inherits "^2.0.3"
     readable-stream "^2.3.6"
 
-focus-lock@0.6.6:
-  version "0.6.6"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/focus-lock/-/focus-lock-0.6.6.tgz#98119a755a38cfdbeda0280eaa77e307eee850c7"
-  integrity sha512-Dx69IXGCq1qsUExWuG+5wkiMqVM/zGx/reXSJSLogECwp3x6KeNQZ+NAetgxEFpnC41rD8U3+jRCW68+LNzdtw==
-
-focus-lock@^0.10.2:
-  version "0.10.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/focus-lock/-/focus-lock-0.10.2.tgz#561c62bae8387ecba1dd8e58a6df5ec29835c644"
-  integrity sha512-DSaI/UHZ/02sg1P616aIWgToQcrKKBmcCvomDZ1PZvcJFj350PnWhSJxJ76T3e5/GbtQEARIACtbrdlrF9C5kA==
-  dependencies:
-    tslib "^2.0.3"
-
-focus-lock@^0.5.1:
-  version "0.5.4"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/focus-lock/-/focus-lock-0.5.4.tgz#537644d61b9e90fd97075aa680b8add1de24e819"
-  integrity sha512-A9ngdb0NyI6UygBQ0eD+p8SpLWTkdEDn67I3EGUUcDUfxH694mLA/xBWwhWhoj/2YLtsv2EoQdAx9UOKs8d/ZQ==
-
 follow-redirects@^1.0.0:
   version "1.14.9"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/follow-redirects/-/follow-redirects-1.14.9.tgz#dd4ea157de7bfaf9ea9b3fbd85aa16951f78d8d7"
@@ -7415,25 +7221,10 @@ function-bind@^1.1.1:
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/function-bind/-/function-bind-1.1.1.tgz#a56899d3ea3c9bab874bb9773b7c5ede92f4895d"
   integrity sha512-yIovAzMX49sF8Yl58fSCWJ5svSLuaibPxXQJFLmBObTuCr0Mf1KiPopGM9NiFjiYBCbfaa2Fh6breQ6ANVTI0A==
 
-function.prototype.name@^1.1.2:
-  version "1.1.5"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/function.prototype.name/-/function.prototype.name-1.1.5.tgz#cce0505fe1ffb80503e6f9e46cc64e46a12a9621"
-  integrity sha512-uN7m/BzVKQnCUF/iW8jYea67v++2u7m5UgENbHRtdDVclOUP+FMPlCNdmk0h/ysGyo2tavMJEDqJAkJdRa1vMA==
-  dependencies:
-    call-bind "^1.0.2"
-    define-properties "^1.1.3"
-    es-abstract "^1.19.0"
-    functions-have-names "^1.2.2"
-
 functional-red-black-tree@^1.0.1:
   version "1.0.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/functional-red-black-tree/-/functional-red-black-tree-1.0.1.tgz#1b0ab3bd553b2a0d6399d29c0e3ea0b252078327"
   integrity sha1-GwqzvVU7Kg1jmdKcDj6gslIHgyc=
-
-functions-have-names@^1.2.2:
-  version "1.2.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/functions-have-names/-/functions-have-names-1.2.2.tgz#98d93991c39da9361f8e50b337c4f6e41f120e21"
-  integrity sha512-bLgc3asbWdwPbx2mNk2S49kmJCuQeu0nfmaOgbs8WIyzzkw3r4htszdIi9Q9EMezDPTYuJx2wvjZ/EwgAthpnA==
 
 gauge@~2.7.3:
   version "2.7.4"
@@ -8989,7 +8780,7 @@ is-reference@^1.2.1:
   dependencies:
     "@types/estree" "*"
 
-is-regex@^1.0.4, is-regex@^1.1.0, is-regex@^1.1.4:
+is-regex@^1.0.4, is-regex@^1.1.4:
   version "1.1.4"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/is-regex/-/is-regex-1.1.4.tgz#eef5663cd59fa4c0ae339505323df6854bb15958"
   integrity sha512-kvRdxDsxZjhzUX07ZnLydzS1TU/TJlTUHHY4YLL87e37oUA49DfkLqgy+VjFocowy29cKvcSiu+kIv728jTTVg==
@@ -9059,11 +8850,6 @@ is-text-path@^1.0.0:
   integrity sha1-Thqg+1G/vLPpJogAE5cgLBd1tm4=
   dependencies:
     text-extensions "^1.0.0"
-
-is-touch-device@^1.0.1:
-  version "1.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/is-touch-device/-/is-touch-device-1.0.1.tgz#9a2fd59f689e9a9bf6ae9a86924c4ba805a42eab"
-  integrity sha512-LAYzo9kMT1b2p19L/1ATGt2XcSilnzNlyvq6c0pbPRVisLbAPpLqr53tIJS00kvrTkj0HtR8U7+u8X0yR8lPSw==
 
 is-typedarray@^1.0.0:
   version "1.0.0"
@@ -10178,7 +9964,7 @@ lodash.uniq@^4.5.0:
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/lodash.uniq/-/lodash.uniq-4.5.0.tgz#d0225373aeb652adc1bc82e4945339a842754773"
   integrity sha1-0CJTc662Uq3BvILklFM5qEJ1R3M=
 
-lodash@4.17.21, "lodash@4.6.1 || ^4.16.1", lodash@^4.1.1, lodash@^4.17.11, lodash@^4.17.14, lodash@^4.17.15, lodash@^4.17.19, lodash@^4.17.20, lodash@^4.17.21, lodash@^4.17.4, lodash@^4.17.5, lodash@^4.2.1, lodash@^4.3.0, lodash@^4.7.0:
+lodash@4.17.21, "lodash@4.6.1 || ^4.16.1", lodash@^4.17.11, lodash@^4.17.14, lodash@^4.17.15, lodash@^4.17.19, lodash@^4.17.20, lodash@^4.17.21, lodash@^4.17.4, lodash@^4.17.5, lodash@^4.2.1, lodash@^4.3.0, lodash@^4.7.0:
   version "4.17.21"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/lodash/-/lodash-4.17.21.tgz#679591c564c3bffaae8454cf0b3df370c3d6911c"
   integrity sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==
@@ -10746,7 +10532,7 @@ module-deps@^6.2.3:
     through2 "^2.0.0"
     xtend "^4.0.0"
 
-moment@*, moment@>=1.6.0, moment@^2.6.0:
+moment@*, moment@^2.6.0:
   version "2.29.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/moment/-/moment-2.29.1.tgz#b2be769fa31940be9eeea6469c075e35006fa3d3"
   integrity sha512-kHmoybcPV8Sqy59DwNDY3Jefr64lK/by/da0ViFcuA4DH0vQg5Q6Ze5VimxkfQNSC+Mls/Kx53s7TjP1RhFEDQ==
@@ -11094,7 +10880,7 @@ object-inspect@^1.11.0, object-inspect@^1.9.0:
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/object-inspect/-/object-inspect-1.12.0.tgz#6e2c120e868fd1fd18cb4f18c31741d0d6e776f0"
   integrity sha512-Ho2z80bVIvJloH+YzRmpZVQe87+qASmBUKZDWgx9cu+KDrX2ZDH/3tMy+gXbZETVGs2M8YdxObOh7XAtim9Y0g==
 
-object-is@^1.0.1, object-is@^1.1.2:
+object-is@^1.0.1:
   version "1.1.5"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/object-is/-/object-is-1.1.5.tgz#b9deeaa5fc7f1846a0faecdceec138e5778f53ac"
   integrity sha512-3cyDsyHgtmi7I7DfSSI2LDp6SK2lwvtbg0p0R1e0RvTqF5ceGx+K2dfSjm1bKDMVCFEDAQvy+o8c6a7VujOddw==
@@ -11114,7 +10900,7 @@ object-visit@^1.0.0:
   dependencies:
     isobject "^3.0.0"
 
-object.assign@^4.0.4, object.assign@^4.1.0, object.assign@^4.1.2:
+object.assign@^4.1.0, object.assign@^4.1.2:
   version "4.1.2"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/object.assign/-/object.assign-4.1.2.tgz#0ed54a342eceb37b38ff76eb831a0e788cb63940"
   integrity sha512-ixT2L5THXsApyiUPYKmW+2EHpXXe5Ii3M+f4e+aJFAHao5amFRW6J0OO6c/LU8Be47utCx2GL89hxGB6XSmKuQ==
@@ -11124,7 +10910,7 @@ object.assign@^4.0.4, object.assign@^4.1.0, object.assign@^4.1.2:
     has-symbols "^1.0.1"
     object-keys "^1.1.1"
 
-object.entries@^1.1.2, object.entries@^1.1.5:
+object.entries@^1.1.5:
   version "1.1.5"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/object.entries/-/object.entries-1.1.5.tgz#e1acdd17c4de2cd96d5a08487cfb9db84d881861"
   integrity sha512-TyxmjUoZggd4OrrU1W66FMDG6CuqJxsFvymeyXI51+vQLN67zYfZseptRge703kKQdo4uccgAKebXFcRCzk4+g==
@@ -11166,7 +10952,7 @@ object.pick@^1.3.0:
   dependencies:
     isobject "^3.0.1"
 
-object.values@^1.0.4, object.values@^1.1.5:
+object.values@^1.1.5:
   version "1.1.5"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/object.values/-/object.values-1.1.5.tgz#959f63e3ce9ef108720333082131e4a459b716ac"
   integrity sha512-QUZRW0ilQ3PnPpbNtgdNV1PDbEqLIiSFB3l+EnGtBQ/8SUTLj1PZwtQHABZtLgwpJZTSZhuGLOGk57Drx2IvYg==
@@ -12675,16 +12461,7 @@ prompts@^2.0.1:
     kleur "^3.0.3"
     sisteransi "^1.0.5"
 
-prop-types-exact@^1.2.0:
-  version "1.2.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/prop-types-exact/-/prop-types-exact-1.2.0.tgz#825d6be46094663848237e3925a98c6e944e9869"
-  integrity sha512-K+Tk3Kd9V0odiXFP9fwDHUYRyvK3Nun3GVyPapSIs5OBkITAm15W0CPFD/YKTkMUAbc0b9CUwRQp2ybiBIq+eA==
-  dependencies:
-    has "^1.0.3"
-    object.assign "^4.1.0"
-    reflect.ownkeys "^0.2.0"
-
-prop-types@^15.5.10, prop-types@^15.5.8, prop-types@^15.6.0, prop-types@^15.6.1, prop-types@^15.6.2, prop-types@^15.7.2, prop-types@^15.8.1:
+prop-types@^15.5.8, prop-types@^15.6.0, prop-types@^15.6.1, prop-types@^15.6.2, prop-types@^15.7.2, prop-types@^15.8.1:
   version "15.8.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/prop-types/-/prop-types-15.8.1.tgz#67d87bf1a694f48435cf332c24af10214a3140b5"
   integrity sha512-oj87CgZICdulUohogVAR7AjlC0327U4el4L6eAvOqCeudMDVU0NThNaV+b9Df4dXgSP1gXMTnPdhfe/2qDH5cg==
@@ -12910,36 +12687,6 @@ re-resizable@^6.9.1:
   dependencies:
     fast-memoize "^2.5.1"
 
-react-addons-shallow-compare@^15.6.0:
-  version "15.6.3"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/react-addons-shallow-compare/-/react-addons-shallow-compare-15.6.3.tgz#28a94b0dfee71530852c66a69053d59a1baf04cb"
-  integrity sha512-EDJbgKTtGRLhr3wiGDXK/+AEJ59yqGS+tKE6mue0aNXT6ZMR7VJbbzIiT6akotmHg1BLj46ElJSb+NBMp80XBg==
-  dependencies:
-    object-assign "^4.1.0"
-
-react-clientside-effect@^1.0.0, react-clientside-effect@^1.2.5:
-  version "1.2.5"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/react-clientside-effect/-/react-clientside-effect-1.2.5.tgz#e2c4dc3c9ee109f642fac4f5b6e9bf5bcd2219a3"
-  integrity sha512-2bL8qFW1TGBHozGGbVeyvnggRpMjibeZM2536AKNENLECutp2yfs44IL8Hmpn8qjFQ2K7A9PnYf3vc7aQq/cPA==
-  dependencies:
-    "@babel/runtime" "^7.12.13"
-
-react-dates@^12.5.1:
-  version "12.7.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/react-dates/-/react-dates-12.7.1.tgz#e25dbe57368483020faa1b99af4f0c6633022fba"
-  integrity sha512-JkX+J5e3uvN+BVEj4kipCvmoBRofrepM9H0AmTAi31mZLWrIj/ZCXo+fBg918yuWOECz7zeNuhgjznOz95KofA==
-  dependencies:
-    airbnb-prop-types "^2.8.1"
-    classnames "^2.2.5"
-    consolidated-events "^1.1.0"
-    is-touch-device "^1.0.1"
-    lodash "^4.1.1"
-    object.assign "^4.0.4"
-    object.values "^1.0.4"
-    prop-types "^15.5.10"
-    react-moment-proptypes "^1.5.0"
-    react-portal "^3.1.0"
-
 react-dom@^17.0.2:
   version "17.0.2"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/react-dom/-/react-dom-17.0.2.tgz#ecffb6845e3ad8dbfcdc498f0d0a939736502c23"
@@ -12955,28 +12702,6 @@ react-error-boundary@^3.1.0:
   integrity sha512-uM9uPzZJTF6wRQORmSrvOIgt4lJ9MC1sNgEOj2XGsDTRE4kmpWxg7ENK9EWNKJRMAOY9z0MuF4yIfl6gp4sotA==
   dependencies:
     "@babel/runtime" "^7.12.5"
-
-react-focus-lock@1.17.0:
-  version "1.17.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/react-focus-lock/-/react-focus-lock-1.17.0.tgz#6fc9983bc816fd3a10c2850090f049d869df4cab"
-  integrity sha512-7jqOAafM2HDUJ5/dCr5jeLgk+GlkN8QzcxL3nqQfAfr+4ZI9kAgexSQn5yX8OeZf88MbgzhgtB4bh0Lzb1rouQ==
-  dependencies:
-    "@babel/runtime" "^7.0.0"
-    focus-lock "^0.5.1"
-    prop-types "^15.6.2"
-    react-clientside-effect "^1.0.0"
-
-react-focus-lock@^2.5.0:
-  version "2.8.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/react-focus-lock/-/react-focus-lock-2.8.1.tgz#a28f06a4ef5eab7d4ef0d859512772ec1331d529"
-  integrity sha512-4kb9I7JIiBm0EJ+CsIBQ+T1t5qtmwPRbFGYFQ0t2q2qIpbFbYTHDjnjJVFB7oMBtXityEOQehblJPjqSIf3Amg==
-  dependencies:
-    "@babel/runtime" "^7.0.0"
-    focus-lock "^0.10.2"
-    prop-types "^15.6.2"
-    react-clientside-effect "^1.2.5"
-    use-callback-ref "^1.2.5"
-    use-sidecar "^1.0.5"
 
 react-hot-keys@^2.7.2:
   version "2.7.2"
@@ -13028,20 +12753,6 @@ react-lifecycles-compat@^3.0.4:
   version "3.0.4"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/react-lifecycles-compat/-/react-lifecycles-compat-3.0.4.tgz#4f1a273afdfc8f3488a8c516bfda78f872352362"
   integrity sha512-fBASbA6LnOU9dOU2eW7aQ8xmYBSXUIWr+UmF9b1efZBazGNO+rcXT/icdKnYm2pTwcRylVUYwW7H1PHfLekVzA==
-
-react-moment-proptypes@^1.5.0:
-  version "1.8.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/react-moment-proptypes/-/react-moment-proptypes-1.8.1.tgz#7ba4076147f6b5998f0d4f51d302d6d8c62049fd"
-  integrity sha512-Er940DxWoObfIqPrZNfwXKugjxMIuk1LAuEzn23gytzV6hKS/sw108wibi9QubfMN4h+nrlje8eUCSbQRJo2fQ==
-  dependencies:
-    moment ">=1.6.0"
-
-react-portal@^3.1.0:
-  version "3.2.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/react-portal/-/react-portal-3.2.0.tgz#4224e19b2b05d5cbe730a7ba0e34ec7585de0043"
-  integrity sha512-avb1FreAZAVCvNNyS2dCpxZiPYPJnAasHYPxdVBTROgNFeI+KSb+OoMHNsC1GbDawESCriPwCX+qKua6WSPIFw==
-  dependencies:
-    prop-types "^15.5.8"
 
 react-router-dom@5.2.0:
   version "5.2.0"
@@ -15281,7 +14992,7 @@ tryer@^1.0.1:
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/tryer/-/tryer-1.0.1.tgz#f2c85406800b9b0f74c9f7465b81eaad241252f8"
   integrity sha512-c3zayb8/kWWpycWYg87P71E1S1ZL6b6IJxfb5fvsUgsf0S2MVGaDhDXXjDMpdCpfWXqptc+4mXwmiy1ypXqRAA==
 
-tslib@^1.8.1, tslib@^1.9.0, tslib@^1.9.3:
+tslib@^1.8.1, tslib@^1.9.0:
   version "1.14.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/tslib/-/tslib-1.14.1.tgz#cf2d38bdc34a134bcaf1091c41f6619e2f672d00"
   integrity sha512-Xni35NKzjgMrwevysHTCArtLDpPvye8zV/0E4EyYn43P7/7qvQwPh9BGkHewbMulVntbigmcT7rdX3BNo9wRJg==
@@ -15628,19 +15339,6 @@ url@^0.11.0, url@~0.11.0:
   dependencies:
     punycode "1.3.2"
     querystring "0.2.0"
-
-use-callback-ref@^1.2.5:
-  version "1.2.5"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/use-callback-ref/-/use-callback-ref-1.2.5.tgz#6115ed242cfbaed5915499c0a9842ca2912f38a5"
-  integrity sha512-gN3vgMISAgacF7sqsLPByqoePooY3n2emTH59Ur5d/M8eg4WTWu1xp8i8DHjohftIyEx0S08RiYxbffr4j8Peg==
-
-use-sidecar@^1.0.5:
-  version "1.0.5"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/use-sidecar/-/use-sidecar-1.0.5.tgz#ffff2a17c1df42e348624b699ba6e5c220527f2b"
-  integrity sha512-k9jnrjYNwN6xYLj1iaGhonDghfvmeTmYjAiGvOr7clwKfPjMXJf4/HOr7oT5tJwYafgp2tG2l3eZEOfoELiMcA==
-  dependencies:
-    detect-node-es "^1.1.0"
-    tslib "^1.9.3"
 
 use@^3.1.0:
   version "3.1.1"

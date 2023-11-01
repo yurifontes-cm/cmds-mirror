@@ -4,7 +4,6 @@ import React, {useEffect, useState} from 'react';
 import {Input} from '@cmds/input';
 import {Button} from '@cmds/button';
 import {Choice} from '@cmds/choice';
-import {EditInline} from '@cmds/edit-inline';
 import {Select} from '@cmds/select';
 import {Textarea} from '@cmds/textarea';
 import {Toggle} from '@cmds/toggle';
@@ -12,29 +11,19 @@ import {Typeahead} from '@cmds/typeahead';
 import {ColorPicker} from '@cmds/colorpicker';
 import {Datepicker} from '@cmds/datepicker';
 import {FormLabel} from '@cmds/form-label';
-import {StatusBar} from '@cmds/status-bar';
 import {Tag, TagGroup} from '@cmds/tag';
 import {Radio} from '@cmds/radio';
 import {Checkbox} from '@cmds/checkbox';
 import {FileInput} from '@cmds/file-input';
-import {BrowserSupport} from '@cmds/browser-support';
 
 // structure
 import {ActionBar, ActionBarButton} from '@cmds/action-bar';
 import {Box} from '@cmds/box';
 import {Card} from '@cmds/card';
-import {Steps} from '@cmds/steps';
 import {Table, Tr, Td, Th} from '@cmds/table';
 import {Codeblock} from '@cmds/codeblock';
 import {Divider} from '@cmds/divider';
 import {Tabs, Tab} from '@cmds/tabs';
-
-// data
-import {ActivityGauge} from '@cmds/activity-gauge';
-import {BarChart} from '@cmds/bar-chart';
-import {ChartLegend} from '@cmds/chart-legend';
-import {Statistic} from '@cmds/statistic';
-import {StatusBadge} from '@cmds/status-badge';
 
 // feedback
 import {Banner} from '@cmds/banner';
@@ -64,9 +53,6 @@ import {Calendar} from '@cmds/calendar';
 import {InlineDialog} from '@cmds/inline-dialog';
 
 import {
-    CloseIcon,
-    SearchIcon,
-    TickIcon,
     CopyIcon,
     CautionIcon,
     CloseCircleIcon,
@@ -206,11 +192,6 @@ export const componentThumbnails: ComponentThumbnailMap = {
             <FormLabel type="single" htmlFor="single-id">
                 Form label or legend
             </FormLabel>
-        </ComponentThumbnail>
-    ),
-    StatusBar: (href) => (
-        <ComponentThumbnail href={href} scale="1">
-            <StatusBar level={1} />
         </ComponentThumbnail>
     ),
     Input: (href) => (
@@ -354,16 +335,6 @@ export const componentThumbnails: ComponentThumbnailMap = {
             <p>A divider appears above this paragraph.</p>
         </ComponentThumbnail>
     ),
-    Steps: (href) => (
-        <ComponentThumbnail href={href} scale="0.7">
-            <Steps step={1} status="completed" title="Your domain">
-                <div>@ripcurl.com.au</div>
-            </Steps>
-            <Steps step={2} status="active" title="DNS settings">
-                <div>@ripcurl.com.au</div>
-            </Steps>
-        </ComponentThumbnail>
-    ),
     Table: (href) => (
         <ComponentThumbnail href={href} scale="0.7">
             <div style={{marginTop: '2rem'}}>
@@ -485,45 +456,6 @@ export const componentThumbnails: ComponentThumbnailMap = {
             </div>
         </ComponentThumbnail>
     ),
-    Modal: (href) => (
-        <ComponentThumbnail href={href} scale="0.5">
-            <div style={{pointerEvents: 'none', marginLeft: '-6rem', marginRight: '-6rem'}}>
-                <div
-                    className="cmds-dialog__inner-wrapper"
-                    style={{margin: '0 auto', width: 'min(100%, 666px)', position: 'static'}}>
-                    <div className="cmds-dialog__inner">
-                        <div className="cmds-dialog__content">
-                            <Spacing inside="medium" horizontal="large">
-                                <Spacing below="medium" top="small">
-                                    <h3 style={{fontSize: '28px', fontWeight: 500}}>Are you sure you want to skip?</h3>
-                                </Spacing>
-                                <Spacing below="tiny">
-                                    <p>
-                                        Completing these actions will help you to get a good start, and get the most out
-                                        of Campaign Monitor.
-                                    </p>
-                                </Spacing>
-                            </Spacing>
-                        </div>
-                        <div className="cmds-dialog__footer">
-                            <Spacing horizontal="small" bottom="base">
-                                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
-                                    <Spacing right="small">
-                                        <Button appearance="flat-primary" id="example-modal-action-1" onClick={() => {}}>
-                                            Skip
-                                        </Button>
-                                    </Spacing>
-                                    <Button id="example-modal-action-2" appearance="link" onClick={() => {}}>
-                                        No, cancel
-                                    </Button>
-                                </div>
-                            </Spacing>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </ComponentThumbnail>
-    ),
     OverflowMenu: (href) => (
         <ComponentThumbnail disabled={false} href={href} scale="0.9">
             <div className="c-browse__overflow-menu" style={{marginLeft: '3rem', marginTop: '-6rem'}}>
@@ -563,11 +495,6 @@ export const componentThumbnails: ComponentThumbnailMap = {
             </div>
         </ComponentThumbnail>
     ),
-    BrowserSupport: (href) => (<ComponentThumbnail href={href} scale="0.6">
-        <div style={{width: '1000px', marginLeft: '-200px'}}>
-            <BrowserSupport featureTests={[false]} />
-        </div>
-    </ComponentThumbnail>),
     DrinksMenu: (href) => (
         <ComponentThumbnail href={href} scale="0.6">
             <div className="c-browse__drinks-menu" style={{marginRight: '-5.65rem', marginTop: '-10.75rem', position: 'relative'}}>
@@ -603,135 +530,6 @@ export const componentThumbnails: ComponentThumbnailMap = {
         <ComponentThumbnail href={href} scale="0.9">
             <div style={{display: 'flex', justifyContent: 'center'}}>
                 <Lozenge appearance="dark">Advanced</Lozenge>
-            </div>
-        </ComponentThumbnail>
-    ),
-    ActivityGauge: (href) => (
-        <ComponentThumbnail href={href} scale="0.6">
-            <div style={{display: 'flex', justifyContent: 'center'}}>
-                <ActivityGauge
-                    heading="New subscribers"
-                    id="new-subscribers"
-                    periodOfTime="30 days"
-                    comparisonDataA={{value: 156608, percentage: 50}}
-                    comparisonDataB={{value: 160009, percentage: 40}}
-                    statusBadgeSlot={
-                        <StatusBadge
-                            id="activity-gauge-example-2"
-                            data={{
-                                value: 4.99,
-                                result: 'reduction',
-                                status: 'positive',
-                            }}
-                        />
-                    }
-                />
-            </div>
-        </ComponentThumbnail>
-    ),
-    BarChart: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
-            <BarChart
-                data={[
-                    {
-                        id: 'a',
-                        maxValue: 100,
-                        value: 90,
-                    },
-                    {
-                        id: 'b',
-                        maxValue: 1000,
-                        value: 800,
-                    },
-                    {
-                        id: 'c',
-                        maxValue: 100,
-                        value: 5,
-                    },
-                    {
-                        id: 'd',
-                        maxValue: 100,
-                        value: 23,
-                    },
-                ]}
-            />
-        </ComponentThumbnail>
-    ),
-    ChartLegend: (href) => (
-        <ComponentThumbnail href={href} scale="0.7">
-            <div style={{width: '400px'}}>
-                <ChartLegend
-                    data={[
-                        {
-                            displayValue: 'Item 1',
-                            id: 'a',
-                            shade: '100',
-                        },
-                        {
-                            displayValue: 'Item 2',
-                            id: 'b',
-                            shade: '300',
-                        },
-                        {
-                            displayValue: 'Item 3',
-                            id: 'c',
-                            shade: '500',
-                        },
-                        {
-                            displayValue: 'Item 4',
-                            id: 'd',
-                            shade: '700',
-                        },
-                        {
-                            displayValue: 'Item 5',
-                            id: 'e',
-                            shade: '900',
-                        },
-                    ]}
-                />
-            </div>
-        </ComponentThumbnail>
-    ),
-    Statistic: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
-            <div style={{display: 'flex', justifyContent: 'center'}}>
-                <Statistic id="whole-number-value" isValuePercentage={false} label="Emails sent" value={354855.9999} />
-            </div>
-        </ComponentThumbnail>
-    ),
-    StatusBadge: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
-            <div style={{display: 'flex', justifyContent: 'center'}}>
-                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
-
-
-                    <StatusBadge
-                        id="status-badge-positive-example"
-                        data={{
-                            value: 50,
-                            status: 'positive',
-                            result: 'growth',
-                        }}
-                    />
-
-                    <StatusBadge
-                        id="status-badge-neutral-example"
-                        data={{
-                                    value: 50,
-                                    status: 'neutral',
-                                    result: 'growth',
-                                }}
-                            />
-
-                    <StatusBadge
-                        id="status-badge-negative-example"
-                        data={{
-                                value: 50,
-                                status: 'negative',
-                                result: 'growth',
-                            }}
-                        />
-                </div>
             </div>
         </ComponentThumbnail>
     ),
@@ -799,65 +597,6 @@ export const componentThumbnails: ComponentThumbnailMap = {
 
                         siteName: 'Campaign Monitor',
                     }}
-                />
-            </div>
-        </ComponentThumbnail>
-    ),
-    CardLayout: (href) => (
-        <ComponentThumbnail href={href} scale="0.75">
-            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gridGap: '1rem'}}>
-                <div
-                    className="cmds-docs-spacing-bg-between"
-                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
-                    A
-                </div>
-                <div
-                    className="cmds-docs-spacing-bg-between"
-                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
-                    B
-                </div>
-                <div
-                    className="cmds-docs-spacing-bg-between"
-                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
-                    C
-                </div>
-                <div
-                    className="cmds-docs-spacing-bg-between"
-                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
-                    D
-                </div>
-                <div
-                    className="cmds-docs-spacing-bg-between"
-                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
-                    E
-                </div>
-                <div
-                    className="cmds-docs-spacing-bg-between"
-                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
-                    F
-                </div>
-                <div
-                    className="cmds-docs-spacing-bg-between"
-                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
-                    G
-                </div>
-                <div
-                    className="cmds-docs-spacing-bg-between"
-                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
-                    H
-                </div>
-            </div>
-        </ComponentThumbnail>
-    ),
-    EditInline: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
-            <div style={{marginLeft: '2rem'}}>
-                <EditInline
-                    label="Rename"
-                    editButtonText="Rename"
-                    id="default"
-                    onChange={() => {}}
-                    value={'Campaign name'}
                 />
             </div>
         </ComponentThumbnail>

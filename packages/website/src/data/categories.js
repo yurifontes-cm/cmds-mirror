@@ -1,1 +1,1 @@
-export const categories = ["structure","navigation","data-visualization","overlays","icons-labels","feedback-indicators","forms","templates","layout"];
+export const categories = ["structure","navigation","overlays","icons-labels","feedback-indicators","forms","layout"];

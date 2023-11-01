@@ -1,5 +1,6 @@
 import React from 'react';
 import {StatusBadge} from '@cmds/status-badge';
+import '@cmds/status-badge/dist/component.css';
 
 const StatusBadgeExample = () => {
     return (

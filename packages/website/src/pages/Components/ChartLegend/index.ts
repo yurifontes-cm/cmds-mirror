@@ -1,1 +1,0 @@
-export {ChartLegendDocument} from './ChartLegendDocument';

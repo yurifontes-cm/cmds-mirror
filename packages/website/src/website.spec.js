@@ -5,7 +5,7 @@ import {act} from 'react-dom/test-utils';
 import {Router} from 'react-router-dom';
 import {createMemoryHistory} from 'history';
 import {Browse} from './pages/Overview/Browse/Browse';
-import {Color, Typography, CSSLibrary, Layout, Variables, Accessibility} from './pages/Foundation';
+import {Variables} from './pages/Foundation';
 import 'whatwg-fetch';
 import {docsByName} from './data/docsByName';
 import {LoadingComponent} from './pages/Components';
@@ -28,7 +28,7 @@ describe('Variable search', () => {
 
 describe('Browse explorer', () => {
     it('should be able to run Browse explorer, check you have added the thumbnail', () => {
-        const NUM_COMPONENTS = 48;
+        const NUM_COMPONENTS = 39;
 
         const history = createMemoryHistory();
 

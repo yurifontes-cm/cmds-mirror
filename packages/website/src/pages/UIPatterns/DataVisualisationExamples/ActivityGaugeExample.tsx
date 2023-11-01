@@ -1,6 +1,7 @@
 import React from 'react';
 import {ActivityGauge} from '@cmds/activity-gauge';
 import {StatusBadge} from '@cmds/status-badge';
+import '@cmds/activity-gauge/dist/component.css';
 
 import './ActivityGaugeExample.scss';
 
