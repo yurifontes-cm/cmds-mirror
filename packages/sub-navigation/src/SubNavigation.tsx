@@ -63,7 +63,6 @@ const SubNavigation = ({children, qaClass, responsive, links}: SubNavigationProp
     const componentClassNames = classNames({
         'cmds-sub-navigation': true,
         'cmds-sub-navigation--is-open': isMenuOpen,
-        'envelope-font-graphik': true,
         [`qa-${qaClass}`]: qaClass !== undefined,
         'cmds-sub-navigation--responsive': responsive,
     });

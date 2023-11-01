@@ -174,9 +174,9 @@ $cmds-create-dialog-width-four-panels: 1200;
 }
 
 .cmds-create-dialog__panel-title {
-    font-family: Graphik, Helvetica Neue, sans-serif;
+    font-family: $cmds-g-font-family-open-sans;
     font-size: rem($cmds-g-font-size--large);
-    font-weight: $cmds-g-font-weight--medium;
+    font-weight: $cmds-g-font-weight-semi-bold;
     margin-bottom: rem($cmds-g-space-tiny);
     width: 100%;
 }

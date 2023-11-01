@@ -3,7 +3,6 @@ import {Dialog} from '../src';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
 import {Banner} from '@cmds/banner';
-import {Steps} from '@cmds/steps';
 import {Tabs, Tab} from '@cmds/tabs';
 import {Choice} from '@cmds/choice';
 import {Input} from '@cmds/input';

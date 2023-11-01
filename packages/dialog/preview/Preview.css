@@ -10,7 +10,6 @@
 @import '@cmds/button/dist/component.css';
 @import '@cmds/spacing/dist/component.css';
 @import '@cmds/banner/dist/component.css';
-@import '@cmds/steps/dist/component.css';
 @import '@cmds/input/dist/component.css';
 @import '@cmds/textarea/dist/component.css';
 @import '@cmds/codeblock/dist/component.css';
@@ -37,7 +36,13 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Open Sans';
+    font-weight: 600;
+    src: url(../../../fonts/opensans-semibold.woff2) format('woff2');
 }
 
 .c-custom-overlay {

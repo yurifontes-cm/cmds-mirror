@@ -30,7 +30,6 @@ const SubNavigationGroup = ({name, children, groupType, qaClass}: SubNavigationG
         'cmds-sub-navigation-group': true,
         [`cmds-sub-navigation-group--${groupType}`]: true,
         'cmds-sub-navigation-group--is-open': groupType === 'accordion' && isOpen,
-        'envelope-font-graphik': true,
         [`qa-link-${qaClass}`]: qaClass !== undefined,
     });
 
