@@ -15,7 +15,7 @@
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
     "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/datepicker",
-    "preview": "cd ../.. && npm run preview @cmds/datepicker react",
+    "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
     "vars": "node -r esm ../../scripts/createvariables.js"

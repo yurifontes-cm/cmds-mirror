@@ -15,7 +15,7 @@
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/button",
-    "preview": "cd ../.. && npm run preview @cmds/button react",
+    "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
     "vars": "node -r esm ../../scripts/createvariables.js"
