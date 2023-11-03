@@ -8,21 +8,9 @@
 @import '@cmds/button/dist/component.css';
 
 @font-face {
-    font-family: 'Graphik';
-    font-weight: 400;
-    src: url(../../../fonts/Graphik-Regular.otf) format('opentype');
-}
-
-@font-face {
-    font-family: 'Graphik';
-    font-weight: 500;
-    src: url(../../../fonts/Graphik-Medium.ttf) format('truetype');
-}
-
-@font-face {
-    font-family: 'Graphik';
+    font-family: 'Open Sans';
     font-weight: 600;
-    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/opensans-semibold.woff2) format('woff2');
 }
 
 .c-preview.c-preview--has-custom-properties {
