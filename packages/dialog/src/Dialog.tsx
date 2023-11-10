@@ -98,6 +98,10 @@ interface DialogProps {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+    /**
+     * Allows the usage of React refs.
+     */
+    ref?: string;
 }
 
 type DialogHandleType = ((instance: DialogHandle | null) => void) | React.MutableRefObject<DialogHandle | null> | null;

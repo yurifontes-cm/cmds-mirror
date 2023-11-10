@@ -1,0 +1,197 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+/**
+ * 1. Local override for inner ring colour on dismiss button (and any other buttons used).
+ *    This ensures that the colour matches the background of the dialog, and appears transparent.
+ */
+
+:root {
+    --cmds-interface-dialog-overlay-background-color: $cmds-dialog-overlay-background-color;
+    --cmds-interface-dialog-inner-wrapper-background-color: $cmds-dialog-inner-wrapper-background-color;
+    --cmds-interface-dialog-takeover-background-color: $cmds-dialog-takeover-background-color;
+    --cmds-interface-dialog-divider-border-color: $cmds-dialog-border-color;
+}
+
+.cmds-flat-dialog {
+    animation: dialog-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out; // don’t know if works
+    margin: auto; // resets the bloody reset
+
+    background-color: var(--cmds-interface-dialog-inner-wrapper-background-color);
+    border-radius: rem($cmds-dialog-inner-wrapper-border-radius);
+    box-shadow: $cmds-g-elevation-2;
+}
+
+.cmds-flat-dialog::backdrop {
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-dialog-inner-wrapper-background-color); // [1]
+
+    // background-color: var(--cmds-interface-dialog-overlay-background-color);
+    background-color: rgba($cmds-g-color-almost-black, 0.25); // needs to be hard coded
+}
+
+.cmds-flat-dialog__action + .cmds-flat-dialog__action {
+    margin-left: rem($cmds-dialog-action-between-spacing);
+}
+
+.cmds-flat-dialog__header {
+    padding: 0 rem($cmds-dialog-horizontal-spacing);
+    padding-top: rem($cmds-dialog-vertical-spacing);
+}
+
+.cmds-flat-dialog__content {
+    color: var(--cmds-g-color-text-primary, $cmds-dialog-content-text-color);
+}
+
+.cmds-flat-dialog__footer {
+    padding: 0 rem($cmds-dialog-horizontal-spacing);
+    padding-bottom: rem($cmds-dialog-vertical-spacing);
+}
+
+/**
+ * CMDS Button override.
+ *
+ * Fix for potential undesired font size inheritance, which can occur if the dialog is inside a table
+ * or other UI that has its font-size set. This was changed from the original value `initial` to use the
+ * actual button font sizes, because `initial` didn’t have the desired effect.
+ */
+
+.cmds-flat-dialog .cmds-button {
+    font-size: rem($cmds-g-font-size); // 16px
+}
+
+.cmds-flat-dialog .cmds-button.cmds-button--small {
+    font-size: rem($cmds-g-font-size-x-small); // 13px
+}
+
+/**
+ * Appearance: Takeover
+ */
+
+.cmds-flat-dialog.cmds-flat-dialog--appearance-takeover {
+    background: var(--cmds-interface-dialog-takeover-background-color);
+}
+
+.cmds-flat-dialog.cmds-flat-dialog--appearance-takeover .cmds-flat-dialog__inner-wrapper {
+    animation: dialog-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+    border: 0;
+    box-shadow: none;
+}
+
+/**
+ * Dialog with dividers.
+ *
+ * 1. Max height calculated based on viewport height minus spacing around dialog.
+ *    If the content exceeds this, it will scroll automatically.
+ *    Responsive to window changing size.
+ */
+
+.cmds-flat-dialog.cmds-flat-dialog--has-dividers .cmds-flat-dialog__inner {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - rem($cmds-dialog-spacing-double-px)); // [1]
+}
+
+.cmds-flat-dialog.cmds-flat-dialog--has-dividers .cmds-flat-dialog__header {
+    padding-bottom: rem($cmds-dialog-vertical-spacing);
+}
+
+.cmds-flat-dialog.cmds-flat-dialog--has-dividers .cmds-flat-dialog__footer {
+    padding-top: rem($cmds-dialog-vertical-spacing);
+}
+
+.cmds-flat-dialog.cmds-flat-dialog--has-dividers .cmds-flat-dialog__header + .cmds-flat-dialog__content,
+.cmds-flat-dialog.cmds-flat-dialog--has-dividers .cmds-flat-dialog__content + .cmds-flat-dialog__footer {
+    border-top: 1px solid var(--cmds-interface-dialog-divider-border-color);
+}
+
+.cmds-flat-dialog.cmds-flat-dialog--has-dividers .cmds-flat-dialog__content {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+/**
+ * Targets the footer class that is used when you have `footerSlot` and `hasDividers={true}`.
+ * Removes the padding so the slot is still fully custom.
+ */
+
+.cmds-flat-dialog.cmds-flat-dialog--has-dividers .cmds-flat-dialog__footer.cmds-flat-dialog__footer--footerslot {
+    padding: 0;
+}
+
+/**
+ * Dialog with height full screen.
+ *
+ * 1. Height calculated based on viewport height minus spacing around dialog.
+ *    This height will remain the same (based on vh) even if content does not fill the space.
+ *    Responsive to window changing size.
+ */
+
+.cmds-flat-dialog.cmds-flat-dialog--full-screen-height .cmds-flat-dialog__inner {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - rem($cmds-dialog-spacing-double-px)); // [1]
+    max-height: none;
+}
+
+.cmds-flat-dialog.cmds-flat-dialog--full-screen-height .cmds-flat-dialog__content {
+    flex-grow: 1;
+}
+
+/**
+ * Dialog with scrollable content turned off (`isContentScrollable={false}`).
+ */
+
+.cmds-flat-dialog.cmds-flat-dialog--is-overflow-disabled .cmds-flat-dialog__inner-wrapper {
+    overflow-y: initial;
+}
+
+/**
+ * Scrollable dialog (`isScrollable={true}`).
+ *
+ * Usually turned on if the contents of the dialog need to be accommodated
+ * after allowing overflowing content with `isContentScrollable={false}`).
+ *
+ * 1. Removes the default vertical alignment so that the top of the dialog is accessible when scrolling.
+ * 2. Removes default `overflow: hidden` so that the entire dialog box can scroll.
+ * 3. Removes default `max-height: 100%` so that the height of the dialog grows to the amount of content inside it.
+ */
+
+.cmds-flat-dialog.cmds-flat-dialog--is-scrollable .cmds-flat-dialog__position {
+    align-items: flex-start; // [1]
+    overflow-x: auto; // [2]
+    overflow-y: scroll; // [2]
+}
+
+.cmds-flat-dialog.cmds-flat-dialog--is-scrollable .cmds-flat-dialog__position--center {
+    align-items: center;
+}
+
+.cmds-flat-dialog.cmds-flat-dialog--is-scrollable .cmds-flat-dialog__inner-wrapper {
+    max-height: initial; // [3]
+}
+
+$cmds-dialog-header-action-offset: 18;
+
+.cmds-flat-dialog-header__actions {
+    align-items: center;
+    display: flex;
+    padding-right: rem($cmds-g-space-small);
+    position: absolute;
+    right: 0;
+    top: rem($cmds-dialog-header-action-offset);
+    z-index: $cmds-dialog-close-button-zindex-layer;
+}
+
+/**
+ * Dialog keyframe animations.
+ */
+
+@keyframes dialog-fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
