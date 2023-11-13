@@ -152,7 +152,7 @@
     "rollup-plugin-postcss": "^4.0.2",
     "rollup-plugin-terser": "^7.0.2",
     "rollup-plugin-visualizer": "^5.9.0",
-    "typescript": "^4.4.3"
+    "typescript": "^5.2.2"
   },
   "devDependencies": {
     "@cm-tools/package-audit": "^1.0.0",
