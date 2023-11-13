@@ -14,7 +14,9 @@
 }
 
 .cmds-flat-dialog {
-    animation: dialog-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out; // don’t know if works
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-dialog-inner-wrapper-background-color); // [1]
+
+    animation: dialog-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out; // does actually work
     margin: auto; // resets the bloody reset
 
     background-color: var(--cmds-interface-dialog-inner-wrapper-background-color);
@@ -23,10 +25,8 @@
 }
 
 .cmds-flat-dialog::backdrop {
-    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-dialog-inner-wrapper-background-color); // [1]
-
-    // background-color: var(--cmds-interface-dialog-overlay-background-color);
-    background-color: rgba($cmds-g-color-almost-black, 0.25); // needs to be hard coded
+    background-color: var(--cmds-interface-dialog-overlay-background-color);
+    background-color: rgba($cmds-g-color-almost-black, 0.25); // needs to be hard coded, CSS vars do not work
 }
 
 .cmds-flat-dialog__action + .cmds-flat-dialog__action {

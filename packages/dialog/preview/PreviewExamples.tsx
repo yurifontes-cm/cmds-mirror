@@ -28,7 +28,7 @@ const controls = [
             },
             {
                 name: 'Dialog element',
-                id: 'dialog',
+                id: 'element',
             },
         ],
     },
@@ -52,7 +52,7 @@ const controls = [
     {
         name: 'Dialog contents',
         id: 'contents',
-        viewCategories: ['component'],
+        viewCategories: ['component', 'element'],
         type: 'options',
         values: [
             {
@@ -78,7 +78,7 @@ const controls = [
     {
         name: 'Dialog footer',
         id: 'footer',
-        viewCategories: ['component'],
+        viewCategories: ['component', 'element'],
         type: 'union',
         values: [
             {
@@ -310,106 +310,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             </Spacing>
         ));
 
-
-
-    const [isDialogOpen, setDialogOpen] = useState(false);
-
-    const dialogExampleRef = React.useRef();
-
-    useEffect(() => {
-        if (isDialogOpen) {
-            dialogExampleRef.current.showModal();
-        } else {
-            dialogExampleRef.current?.close();
-        }
-      }, [isDialogOpen]);
-
-
-    const showDialogElementExample = (
-        <React.Fragment>
-            <Button id="alert-dialog" onClick={() => setDialogOpen(true)}>
-                Open dialog example
-            </Button>
-            {isDialogOpen && (
-                <FlatDialog
-                    ref={dialogExampleRef}
-                    id="flat-dialog-example"
-                    ariaLabel="The Flattening 🥞"
-                    headingSlot={
-                        <h1 className="cmds-typography-subtitle">
-                            {exampleState.isContentScrollable ? 'Delete list?' : 'Export list'}
-                        </h1>
-                    }
-                    contentSlot={
-                        exampleState.isContentScrollable
-                            ? showContentScrollableExample()
-                            : showContentNotScrollableExample(exampleState.isScrollable)
-                    }
-                    width="666px"
-                    onClose={() => setDialogOpen(false)}
-                    actionSlot={
-                        exampleState.footer === 'hasActions'
-                            ? [
-                                  {
-                                      appearance: 'flat-primary',
-                                      text: exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers',
-                                      onClick: () => {
-                                          setDialogOpen(false);
-                                      },
-                                      type: 'submit',
-                                  },
-                                  {
-                                      appearance: 'link',
-                                      text: exampleState.isContentScrollable ? 'No, cancel' : 'Cancel',
-                                      onClick: () => {
-                                          setDialogOpen(false);
-                                      },
-                                  },
-                              ]
-                            : undefined
-                    }
-                    footerSlot={
-                        exampleState.footer === 'hasFooterSlot' ? (
-                            <Spacing vertical="base" horizontal="base">
-                                <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
-                                    <div className="cmds-g-layout-grouping">
-                                        <Button
-                                            onClick={() => {
-                                                setDialogOpen(false);
-                                            }}
-                                            type="submit">
-                                            {exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
-                                        </Button>
-                                        <Button
-                                            appearance="link-secondary"
-                                            onClick={() => {
-                                                setDialogOpen(false);
-                                            }}>
-                                            Cancel
-                                        </Button>
-                                    </div>
-                                    <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
-                                </div>
-                            </Spacing>
-                        ) : (
-                            undefined
-                        )
-                    }
-                    {...{
-                        appearance: exampleState.appearance,
-                        hasCloseButton: exampleState.hasCloseButton,
-                        hasDividers: exampleState.hasDividers,
-                        isContentScrollable: exampleState.isContentScrollable,
-                        isDismissibleOutside: exampleState.isDismissibleOutside,
-                        isFullScreenHeight: exampleState.isFullScreenHeight,
-                        isScrollable: exampleState.isScrollable,
-                    }}
-                />
-            )}
-        </React.Fragment>
-    );
-
-    return exampleState.viewCategory === 'dialog' ? showDialogElementExample : (
+    const showDialogComponentExample = (
         <div>
             <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
                 Open dialog example
@@ -500,6 +401,110 @@ const InteractiveExample = ({controlState: exampleState}) => {
             )}
         </div>
     );
+
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+    const dialogExampleRef = React.useRef();
+
+    useEffect(() => {
+        if (isDialogOpen) {
+            dialogExampleRef.current.showModal();
+        } else {
+            dialogExampleRef.current?.close();
+        }
+      }, [isDialogOpen]);
+
+
+    const showDialogElementExample = (
+        <React.Fragment>
+            <Button id="alert-dialog" onClick={() => setDialogOpen(true)}>
+                Open dialog example
+            </Button>
+            {isDialogOpen && (
+                <FlatDialog
+                    ref={dialogExampleRef}
+                    id="flat-dialog-example"
+                    ariaLabel="The Flattening 🥞"
+                    headingSlot={
+                        <h1 className="cmds-typography-subtitle">
+                            The Flattening 🥞
+                        </h1>
+                    }
+                    contentSlot={
+                        exampleState.isContentScrollable
+                            ? showContentScrollableExample()
+                            : showContentNotScrollableExample(exampleState.isScrollable)
+                    }
+                    width="666px"
+                    onClose={() => setDialogOpen(false)}
+                    actionSlot={
+                        exampleState.footer === 'hasActions'
+                            ? [
+                                  {
+                                      appearance: 'flat-primary',
+                                      text: exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers',
+                                      onClick: () => {
+                                          setDialogOpen(false);
+                                      },
+                                      type: 'submit',
+                                  },
+                                  {
+                                      appearance: 'link',
+                                      text: exampleState.isContentScrollable ? 'No, cancel' : 'Cancel',
+                                      onClick: () => {
+                                          setDialogOpen(false);
+                                      },
+                                  },
+                              ]
+                            : undefined
+                    }
+                    footerSlot={
+                        exampleState.footer === 'hasFooterSlot' ? (
+                            <Spacing vertical="base" horizontal="base">
+                                <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                                    <div className="cmds-g-layout-grouping">
+                                        <Button
+                                            onClick={() => {
+                                                setDialogOpen(false);
+                                            }}
+                                            type="submit">
+                                            {exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
+                                        </Button>
+                                        <Button
+                                            appearance="link-secondary"
+                                            onClick={() => {
+                                                setDialogOpen(false);
+                                            }}>
+                                            Cancel
+                                        </Button>
+                                    </div>
+                                    <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
+                                </div>
+                            </Spacing>
+                        ) : (
+                            undefined
+                        )
+                    }
+                    {...{
+                        appearance: exampleState.appearance,
+                        hasCloseButton: exampleState.hasCloseButton,
+                        hasDividers: exampleState.hasDividers,
+                        isContentScrollable: exampleState.isContentScrollable,
+                        isDismissibleOutside: exampleState.isDismissibleOutside,
+                        isFullScreenHeight: exampleState.isFullScreenHeight,
+                        isScrollable: exampleState.isScrollable,
+                    }}
+                />
+            )}
+        </React.Fragment>
+    );
+
+    const showExample = {
+        'component': showDialogComponentExample,
+        'element': showDialogElementExample,
+    }
+
+    return showExample[exampleState.viewCategory];
 };
 
 const InteractivePromotionalExample = ({controlState}) => {

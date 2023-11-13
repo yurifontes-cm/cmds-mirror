@@ -101,13 +101,7 @@ interface FlatDialogProps {
     ref?: string;
 }
 
-type DialogHandleType = ((instance: DialogHandle | null) => void) | React.MutableRefObject<DialogHandle | null> | null;
-
-export type DialogHandle = {
-    dialogRef: React.RefObject<HTMLDialogElement>;
-};
-
-const FlatDialog = forwardRef<DialogHandle, FlatDialogProps>(
+const FlatDialog = forwardRef<HTMLDialogElement, FlatDialogProps>(
     (
         {
             actionSlot,
