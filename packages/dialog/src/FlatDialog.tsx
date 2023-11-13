@@ -158,7 +158,7 @@ const FlatDialog = forwardRef<HTMLDialogElement, FlatDialogProps>(
 
         const displayFooter = (displayDividers: boolean | undefined) => {
             if (displayDividers) {
-                return <footer className="cmds-flat-dialog__footer cmds-flat-dialog__footer--footerslot">{footerSlot}</footer>;
+                return <footer className="cmds-flat-dialog__footer cmds-flat-dialog__footer-slot">{footerSlot}</footer>;
             }
             return footerSlot;
         };
