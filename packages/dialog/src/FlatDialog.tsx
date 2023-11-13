@@ -129,13 +129,13 @@ const FlatDialog = forwardRef<HTMLDialogElement, FlatDialogProps>(
             ...props
         }: FlatDialogProps,
     ) => {
-        const dialogRef = React.useRef();
+        const dialogRef = useRef<HTMLDialogElement>(null);
 
         useEffect(() => {
-            if (isOpen) {
-                dialogRef!.current.showModal();
+            if (isOpen && dialogRef && dialogRef.current) {
+                (dialogRef.current as any).showModal();
             } else {
-                dialogRef!.current?.close();
+                (dialogRef!.current as any).close();
             }
           }, [isOpen]);
 

@@ -21,11 +21,12 @@
     --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-dialog-inner-wrapper-background-color); // [1]
 
     animation: dialog-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out; // does actually work
-    margin: auto; // resets the bloody reset
 
     background-color: var(--cmds-interface-dialog-inner-wrapper-background-color);
     border-radius: rem($cmds-dialog-inner-wrapper-border-radius);
     box-shadow: $cmds-g-elevation-2;
+
+    margin: auto; // resets the bloody reset
 }
 
 .cmds-flat-dialog::backdrop {
