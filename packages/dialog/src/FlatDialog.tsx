@@ -1,4 +1,4 @@
-import React, {useLayoutEffect, forwardRef, useImperativeHandle, useRef} from 'react';
+import React, {useEffect, forwardRef, useRef} from 'react';
 import classNames from 'classnames';
 import {Button, IconButton} from '@cmds/button';
 import {CloseIcon} from '@cmds/icon';
@@ -71,6 +71,10 @@ interface FlatDialogProps {
      */
     isHtmlBodyScrollable?: boolean;
     /**
+     * Signals if the dialog is open.
+     */
+    isOpen?: boolean;
+    /**
      * Enables the entire Dialog to be scrollable. May be desired if `isContentScrollable={false}` or if `hasDividers={false}`, or if
      * dialog has a large amount of content.
      */
@@ -95,10 +99,6 @@ interface FlatDialogProps {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
-    /**
-     * Allows the usage of React refs.
-     */
-    ref?: string;
 }
 
 const FlatDialog = forwardRef<HTMLDialogElement, FlatDialogProps>(
@@ -118,6 +118,7 @@ const FlatDialog = forwardRef<HTMLDialogElement, FlatDialogProps>(
             isDismissibleOutside,
             isHtmlBodyScrollable,
             isFullScreenHeight,
+            isOpen,
             isScrollable,
             maxHeight,
             onClose = () => {},
@@ -127,8 +128,16 @@ const FlatDialog = forwardRef<HTMLDialogElement, FlatDialogProps>(
             qaOverride,
             ...props
         }: FlatDialogProps,
-        ref
     ) => {
+        const dialogRef = React.useRef();
+
+        useEffect(() => {
+            if (isOpen) {
+                dialogRef!.current.showModal();
+            } else {
+                dialogRef!.current?.close();
+            }
+          }, [isOpen]);
 
         const dialogClassList = classNames({
             'cmds-flat-dialog': true,
@@ -157,7 +166,11 @@ const FlatDialog = forwardRef<HTMLDialogElement, FlatDialogProps>(
         const showActionSlot = actionSlot !== undefined && !footerSlot;
 
         return (
-            <dialog ref={ref} className={dialogClassList} style={dialogStyle}>
+            <dialog
+                ref={dialogRef}
+                className={dialogClassList}
+                style={dialogStyle}
+            >
                 <div className="cmds-flat-dialog__inner">
                     {headingSlot && <header className="cmds-flat-dialog__header">{headingSlot}</header>}
                     <div className="cmds-flat-dialog__content">{contentSlot}</div>

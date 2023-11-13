@@ -13,6 +13,10 @@
     --cmds-interface-dialog-divider-border-color: $cmds-dialog-border-color;
 }
 
+::backdrop {
+    --cmds-flat-dialog-backdrop-background-color: rgba($cmds-g-color-almost-black, 0.25);
+}
+
 .cmds-flat-dialog {
     --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-dialog-inner-wrapper-background-color); // [1]
 
@@ -25,8 +29,9 @@
 }
 
 .cmds-flat-dialog::backdrop {
-    background-color: var(--cmds-interface-dialog-overlay-background-color);
-    background-color: rgba($cmds-g-color-almost-black, 0.25); // needs to be hard coded, CSS vars do not work
+    // background-color: var(--cmds-interface-dialog-overlay-background-color);
+    // background-color: rgba($cmds-g-color-almost-black, 0.25); // needs to be hard coded, CSS vars do not work
+    background-color: var(--cmds-flat-dialog-backdrop-background-color);
 }
 
 .cmds-flat-dialog__action + .cmds-flat-dialog__action {
