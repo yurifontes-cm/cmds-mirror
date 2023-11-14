@@ -19,8 +19,8 @@
 .cmds-l-fixed-header {
     display: flex;
     flex-direction: column;
-    height: 100vh; // [1]
-    z-index: 1; // [2]
+    height: 100vh; /* [1] */
+    z-index: 1; /* [2] */
 }
 
 @supports (display: grid) {
@@ -31,11 +31,11 @@
 }
 
 .cmds-l-fixed-header__header {
-    z-index: 3; // [2]
+    z-index: 3; /* [2] */
 }
 
 .cmds-l-fixed-header__main {
-    flex: 1 0 0%; // [3]
+    flex: 1 0 0%; /* [3] */
     overflow-y: auto;
-    z-index: 2; // [2]
+    z-index: 2; /* [2] */
 }

@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-input-icon-color: $cmds-input-icon-color;
@@ -51,12 +51,12 @@
 .cmds-search-input-icon {
     color: var(--cmds-interface-input-icon-color);
     left: auto;
-    line-height: 0; // [1]
+    line-height: 0; /* [1] */
     position: absolute;
     right: rem($cmds-input-icon-position-offset);
     top: 50%;
     transform: translateY(-50%);
-    z-index: $cmds-input-icon-zindex-layer; // [2]
+    z-index: $cmds-input-icon-zindex-layer; /* [2] */
 }
 
 .cmds-search-input-icon.cmds-search-input-icon--is-button {
@@ -64,7 +64,7 @@
 }
 
 .cmds-search-input-icon svg {
-    display: block; // [3]
+    display: block; /* [3] */
     pointer-events: none;
 }
 

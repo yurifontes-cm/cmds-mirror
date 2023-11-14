@@ -1,5 +1,5 @@
 
-@import '@cmds/css-internal/index.scss';
+@import '@cmds/css-internal/index.pcss';
 @import '@solar/react-preview-app/dist/style.css';
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';

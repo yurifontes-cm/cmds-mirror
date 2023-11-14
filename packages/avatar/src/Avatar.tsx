@@ -1,7 +1,7 @@
 import React from 'react';
 import {Avatar as SolarAvatar} from '@solar/react-avatar';
 import classNames from 'classnames';
-import './Avatar.scss';
+import './Avatar.pcss';
 import {UserIcon} from '@cmds/icon';
 
 import {

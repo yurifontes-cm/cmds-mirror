@@ -87,7 +87,7 @@ module.exports = {
             }),
             ignoreImport({
                 // Ignore all .scss and .css file imports while building the bundle
-                extensions: ['.scss', '.css'],
+                extensions: ['.scss', '.pcss', '.css'],
                 body: 'export default undefined;'
             }),
             commonjs(),

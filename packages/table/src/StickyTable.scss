@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-table-sticky-offset: 0;
@@ -15,9 +15,9 @@
  * 3. Required so that `cmds-th__border-bottom` is positioned correctly in Safari.
  */
 
-// [1]
+/* [1] */
 @supports (not (-ms-ime-align: auto)) and (-webkit-appearance: none) {
-    // [2]
+    /* [2] */
     .cmds-table.cmds-table--is-sticky thead > tr,
     .cmds-table.cmds-table--is-sticky :not(tbody) tr:first-child {
         background-color: var(--cmds-g-color-background-primary, $cmds-g-color-background-primary);
@@ -28,7 +28,7 @@
 
     .cmds-table.cmds-table--is-sticky .cmds-th {
         height: rem($cmds-th-sticky-base-height);
-        position: relative; // [3]
+        position: relative; /* [3] */
         vertical-align: middle;
     }
 

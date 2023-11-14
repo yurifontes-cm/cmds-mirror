@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-base-card-border-radius: rem($cmds-card-border-radius);
@@ -23,7 +23,7 @@
  */
 
 .cmds-base-card {
-    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-base-card-background-color); // [1]
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-base-card-background-color); /* [1] */
 
     background-color: var(--cmds-interface-base-card-background-color);
     border: 1px solid var(--cmds-interface-base-card-border-color);

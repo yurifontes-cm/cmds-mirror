@@ -18,7 +18,7 @@ const sassVariables = variables.reduce((acc, curr) => {
     return `${acc}${id}: ${value};\n`;
 }, ``);
 
-const sassFileStart = `@import '@cmds/css-internal/index.scss';\n\n`;
+const sassFileStart = `@import '@cmds/css-internal/index.pcss';\n\n`;
 
 const cssCustomProperties = variables.reduce((acc, curr) => {
     const {id, value} = curr;

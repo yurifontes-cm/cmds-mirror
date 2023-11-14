@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 .cmds-select {
     --solar-interface-select-background: var(--cmds-g-form-background-color, $cmds-select-background);

@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-divider-color: $cmds-divider-border-color;

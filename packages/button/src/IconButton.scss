@@ -1,6 +1,6 @@
-@import '@cmds/css-internal/index.scss';
+@import '@cmds/css-internal/index.pcss';
 @import '@solar/react-button/dist/style.css';
-@import './ComponentVariables.scss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-icon-button-border-radius: rem($cmds-button-border-radius);
@@ -85,7 +85,7 @@
 
 .cmds-icon-button .cmds-icon,
 .cmds-icon-button svg {
-    display: block; // [1]
+    display: block; /* [1] */
 }
 
 .cmds-icon-button__svg-title {

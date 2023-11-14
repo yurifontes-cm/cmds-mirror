@@ -8,7 +8,7 @@ const chalk = require('chalk');
 
 module.exports = {
     ident: 'postcss',
-    parser: 'postcss-scss',
+    // parser: 'postcss-scss',
     plugins: [
         postcssImport({}),
         postcssVars(),

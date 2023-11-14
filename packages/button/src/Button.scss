@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-button-font-size: medium;
@@ -425,7 +425,7 @@
 }
 
 .cmds-button--icon-only .cmds-icon {
-    display: block; // [1]
+    display: block; /* [1] */
 }
 
 .cmds-button__svg-title {
@@ -481,10 +481,10 @@
 
 .cmds-button:not(.cmds-button--link, .cmds-button--link-secondary, .cmds-button--link-destructive)
     .cmds-button__loading-wrapper {
-    left: 50%; // [1]
+    left: 50%; /* [1] */
     position: absolute;
     top: 50%;
-    transform: translate(-50%, -50%); // [1]
+    transform: translate(-50%, -50%); /* [1] */
 }
 
 .cmds-button.is-loading:not(.cmds-button--link, .cmds-button--link-secondary, .cmds-button--link-destructive)

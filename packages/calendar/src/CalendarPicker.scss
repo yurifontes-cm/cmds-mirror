@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 .cmds-calendarpicker {
     --solar-interface-input-border-color: $cmds-g-color-border-primary;

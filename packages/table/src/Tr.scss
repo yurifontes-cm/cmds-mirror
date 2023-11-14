@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-tr-selected-background-color: $cmds-table-data-selected-td-background-color;
@@ -56,12 +56,12 @@
     display: none;
     height: 100%;
     position: absolute;
-    right: rem(40); // [1]
+    right: rem(40); /* [1] */
     top: 0;
 }
 
 .cmds-tr .cmds-td__actions-hidden {
-    min-height: rem($cmds-g-space-medium); // [2]
+    min-height: rem($cmds-g-space-medium); /* [2] */
 }
 
 /**
@@ -84,15 +84,15 @@
 
 .cmds-tr.is-selected .cmds-td {
     background-color: var(--cmds-interface-tr-selected-background-color);
-    transition: background-color 0ms linear; // [1]
+    transition: background-color 0ms linear; /* [1] */
 }
 
 .cmds-tr.is-selected .cmds-td.cmds-td--actions {
-    position: initial; // [2]
+    position: initial; /* [2] */
 }
 
 .cmds-tr.is-selected .cmds-td__custom-action-slot {
-    display: none; // [3]
+    display: none; /* [3] */
 }
 
 /**

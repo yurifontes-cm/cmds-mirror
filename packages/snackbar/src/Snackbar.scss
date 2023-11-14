@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-snackbar-padding-vertical: rem($cmds-snackbar-padding-vertical);
@@ -48,7 +48,7 @@
 }
 
 .cmds-snackbar__text {
-    min-width: 0; // [1]
+    min-width: 0; /* [1] */
 }
 
 .cmds-snackbar__button {

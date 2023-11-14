@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 // breakpoints
 $cmds-content-dialog-small-size-breakpoint: 684px;
@@ -20,7 +20,7 @@ $cmds-content-dialog-medium-size-breakpoint: 1010px;
 
 .cmds-content-dialog .cmds-dialog__header {
     padding: rem($cmds-dialog-vertical-spacing) calc(rem($cmds-dialog-horizontal-spacing) + 22px) 0
-        rem($cmds-dialog-horizontal-spacing); // [1]
+        rem($cmds-dialog-horizontal-spacing); /* [1] */
 }
 
 .cmds-content-dialog .cmds-dialog__inner.is-footer-sticky {

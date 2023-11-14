@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import '../ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import '../ComponentVariables.pcss';
 
 :root {
     --cmds-interface-icon-size-tiny: rem($cmds-icon-size-tiny);
@@ -81,7 +81,7 @@
     min-width: rem(20);
 }
 
-// [1]
+/* [1] */
 .cmds-icon--size-28 {
     height: rem(28);
     width: rem(28);

@@ -47,7 +47,7 @@ $cmds-button-transform-pressed: translateY(1px);
     box-shadow: none;
     display: inline-block;
     font-weight: $cmds-g-font-weight-bold;
-    line-height: 1; // [1]
+    line-height: 1; /* [1] */
     outline: 0;
     padding: px($cmds-button-padding-ends) px($cmds-button-padding-sides);
     text-decoration: none;
@@ -153,7 +153,7 @@ $cmds-button-transform-pressed: translateY(1px);
 .cmds-g-button:disabled,
 .cmds-g-button.is-disabled {
     background-image: none;
-    pointer-events: none; // [1]
+    pointer-events: none; /* [1] */
     user-select: none;
 }
 
@@ -181,7 +181,7 @@ $cmds-button-transform-pressed: translateY(1px);
     align-items: center;
     display: flex;
     gap: 8px;
-    pointer-events: none; // [1]
+    pointer-events: none; /* [1] */
     position: relative;
 }
 

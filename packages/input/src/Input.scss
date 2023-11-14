@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-input-icon-color: $cmds-input-icon-color;
@@ -82,7 +82,7 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    z-index: $cmds-input-icon-zindex-layer; // [1]
+    z-index: $cmds-input-icon-zindex-layer; /* [1] */
 }
 
 .cmds-input__icon.cmds-input-icon--position-right {
@@ -91,7 +91,7 @@
 }
 
 .cmds-input__icon svg {
-    display: block; // [2]
+    display: block; /* [2] */
     pointer-events: none;
 }
 

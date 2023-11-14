@@ -56,14 +56,14 @@ $cmds-normalise-reset-focus-outline-width: 2px !default;
  */
 
 html {
-    box-sizing: border-box; // [1]
+    box-sizing: border-box; /* [1] */
     /* stylelint-disable property-no-vendor-prefix */
-    -ms-text-size-adjust: 100%; // [2]
-    -webkit-text-size-adjust: 100%; // [2]
+    -ms-text-size-adjust: 100%; /* [2] */
+    -webkit-text-size-adjust: 100%; /* [2] */
     /* stylelint-enable */
 }
 
-// [1]
+/* [1] */
 /* stylelint-disable selector-no-universal */
 *,
 *::before,
@@ -169,13 +169,13 @@ ul {
 
 article,
 aside,
-details, // [1]
+details, /* [1] */
 figcaption,
 figure,
 footer,
 header,
 nav,
-main, // [2]
+main, /* [2] */
 menu,
 section {
     display: block;
@@ -196,8 +196,8 @@ summary {
  * 2. Add the correct display in IE 10-.
  */
 
-template, // [1]
-[hidden] { // [2]
+template, /* [1] */
+[hidden] { /* [2] */
     display: none;
 }
 
@@ -221,9 +221,9 @@ ol {
  */
 
 hr {
-    box-sizing: content-box; // [1]
-    height: 0; // [1]
-    overflow: visible; // [2]
+    box-sizing: content-box; /* [1] */
+    height: 0; /* [1] */
+    overflow: visible; /* [2] */
 }
 
 
@@ -250,9 +250,9 @@ video {
  */
 
 a {
-    background-color: transparent; // [1]
+    background-color: transparent; /* [1] */
     /* stylelint-disable-next-line property-no-vendor-prefix */
-    -webkit-text-decoration-skip: objects; // [2]
+    -webkit-text-decoration-skip: objects; /* [2] */
 }
 
 
@@ -273,10 +273,10 @@ a:hover {
  */
 
 abbr[title] {
-    border-bottom: none; // [1]
-    text-decoration: underline; // [2]
+    border-bottom: none; /* [1] */
+    text-decoration: underline; /* [2] */
     /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
-    text-decoration: underline dotted; // [2]
+    text-decoration: underline dotted; /* [2] */
 }
 
 
@@ -342,8 +342,8 @@ sub {
 kbd,
 pre,
 samp {
-    font-family: monospace; // [1]
-    font-size: 1em; // [2]
+    font-family: monospace; /* [1] */
+    font-size: 1em; /* [2] */
 }
 
 
@@ -386,8 +386,8 @@ input,
 optgroup,
 select,
 textarea {
-    font: inherit; // [1]
-    margin: 0; // [2]
+    font: inherit; /* [1] */
+    margin: 0; /* [2] */
 }
 
 /**
@@ -395,7 +395,7 @@ textarea {
  */
 
 button {
-    color: inherit; // [1]
+    color: inherit; /* [1] */
 }
 
 
@@ -406,7 +406,7 @@ button {
  */
 
 button,
-input { // [1]
+input { /* [1] */
     overflow: visible;
 }
 
@@ -418,7 +418,7 @@ input { // [1]
  */
 
 button,
-select { // [1]
+select { /* [1] */
     text-transform: none;
 }
 
@@ -445,12 +445,12 @@ button {
  */
 
 button,
-html [type='button'], // [1]
+html [type='button'], /* [1] */
 [type='reset'],
 [type='submit'] {
     /* stylelint-disable-next-line property-no-vendor-prefix */
-    -webkit-appearance: button; // [3]
-    cursor: pointer; // [2]
+    -webkit-appearance: button; /* [3] */
+    cursor: pointer; /* [2] */
 }
 
 
@@ -498,8 +498,8 @@ label {
  */
 
 textarea {
-    overflow: auto; // [1]
-    resize: vertical; // [2]
+    overflow: auto; /* [1] */
+    resize: vertical; /* [2] */
 }
 
 
@@ -575,8 +575,8 @@ progress {
 
 [type='search'] {
     /* stylelint-disable-next-line property-no-vendor-prefix */
-    -webkit-appearance: textfield; // [1]
-    outline-offset: -2px; // [2]
+    -webkit-appearance: textfield; /* [1] */
+    outline-offset: -2px; /* [2] */
 }
 
 
@@ -599,8 +599,8 @@ progress {
 /* stylelint-disable-next-line no-descending-specificity */
 ::-webkit-file-upload-button {
     /* stylelint-disable-next-line property-no-vendor-prefix */
-    -webkit-appearance: button; // [1]
-    font: inherit; // [2]
+    -webkit-appearance: button; /* [1] */
+    font: inherit; /* [2] */
 }
 
 

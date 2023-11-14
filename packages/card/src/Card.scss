@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-card-spacing: rem($cmds-card-content-spacing);
@@ -38,7 +38,7 @@
  */
 
 .cmds-card {
-    --cmds-g-form-focus-inner-ring-color: var(--cmds-g-color-background-primary); // [1]
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-g-color-background-primary); /* [1] */
 
     background-color: var(--cmds-interface-card-background-color);
     border: 1px solid var(--cmds-interface-card-border-color);
@@ -102,7 +102,7 @@
 }
 
 .cmds-card__title:only-child {
-    margin-bottom: 0; // [2]
+    margin-bottom: 0; /* [2] */
 }
 
 .cmds-card__thumbnail {
@@ -165,7 +165,7 @@
 
 .cmds-card__thumbnail img {
     height: auto;
-    max-width: var(--cmds-interface-card-width); // [1]
+    max-width: var(--cmds-interface-card-width); /* [1] */
     width: auto;
 }
 
@@ -190,7 +190,7 @@
 }
 
 .cmds-card__content {
-    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-card-background-color); // [4]
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-card-background-color); /* [4] */
 
     padding-left: var(--cmds-interface-card-spacing);
     padding-right: var(--cmds-interface-card-spacing);
@@ -206,7 +206,7 @@
 }
 
 .cmds-card__overflow-actions {
-    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-card-background-color); // [4]
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-card-background-color); /* [4] */
 
     display: flex;
     margin-top: auto;
@@ -215,11 +215,11 @@
 
 .cmds-card__overflow-actions-menu {
     margin-left: auto;
-    margin-top: auto; // [3]
+    margin-top: auto; /* [3] */
 }
 
 .cmds-card__actions-hidden {
-    min-height: rem($cmds-card-actions-hidden-offset-height); // [2]
+    min-height: rem($cmds-card-actions-hidden-offset-height); /* [2] */
 }
 
 /**
@@ -233,18 +233,18 @@
 
 .cmds-card__favourite-wrapper {
     align-self: center;
-    height: rem($cmds-card-favourite-icon-dimensions); // [1]
+    height: rem($cmds-card-favourite-icon-dimensions); /* [1] */
     margin-left: rem(4);
     position: relative;
-    width: rem($cmds-card-favourite-icon-dimensions); // [1]
+    width: rem($cmds-card-favourite-icon-dimensions); /* [1] */
 }
 
 .cmds-card__favourite-input {
-    height: rem($cmds-card-favourite-icon-dimensions); // [2]
+    height: rem($cmds-card-favourite-icon-dimensions); /* [2] */
     opacity: 0;
     position: relative;
-    width: rem($cmds-card-favourite-icon-dimensions); // [2]
-    z-index: 1; // [2]
+    width: rem($cmds-card-favourite-icon-dimensions); /* [2] */
+    z-index: 1; /* [2] */
 }
 
 .cmds-card__favourite-input:hover + .cmds-card__favourite-styled {
@@ -265,14 +265,14 @@
     height: rem($cmds-card-favourite-icon-dimensions);
     justify-content: center;
     position: absolute;
-    top: 0; // [3]
+    top: 0; /* [3] */
     transition: background-color 0.1s $cmds-g-transition-ease-in, color 0.1s $cmds-g-transition-ease-in,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
     width: rem($cmds-card-favourite-icon-dimensions);
 }
 
 .cmds-card__favourite-styled .cmds-icon-wrapper {
-    // [4]
+    /* [4] */
     font-size: 0;
 }
 
@@ -286,7 +286,7 @@
  */
 
 .cmds-card__checkbox {
-    --solar-interface-checkbox-box-background: transparent; // [1]
+    --solar-interface-checkbox-box-background: transparent; /* [1] */
     --solar-interface-checkbox-box-border-color: var(
         --cmds-g-form-control-border-color,
         $cmds-g-form-control-border-color

@@ -55,7 +55,7 @@ module.exports = function(env = 'dev') {
                     test: /\.(gif|png|jpg)$/,
                 },
                 {
-                    test: /\.scss$/,
+                    test: /\.(s|p)css$/,
                     use: [
                         'css-hot-loader',
                         MiniCssExtractPlugin.loader,
@@ -166,11 +166,11 @@ module.exports = function(env = 'dev') {
                     ignore: ['*.spec.js', '*.ts', '*.tsx', '*.jsx', '*.scss', '*.snap', '*.DS_Store'],
                 },
                 {
-                    from: `${paths.src}/DocumentedVariables.scss`,
+                    from: `${paths.src}/DocumentedVariables.pcss`,
                     to: paths.dist,
                 },
                 {
-                    from: `${paths.src}/ComponentVariables.scss`,
+                    from: `${paths.src}/ComponentVariables.pcss`,
                     to: paths.dist,
                 },
             ]),

@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import {CautionIcon, CloseCircleIcon, CloseIcon, InfoIcon, TickIcon} from '@cmds/icon';
 import {IconButton} from '@cmds/button';
-import './Banner.scss';
+import './Banner.pcss';
 
 export type BannerAppearance = 'error' | 'info' | 'caution' | 'success';
 

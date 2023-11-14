@@ -1,6 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
-import './ActionBar.scss';
+import './ActionBar.pcss';
 
 interface ActionBarProps {
     /** Adds actions in a group on the right side. The component will handle the spacing for multiple children elements. */

@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 /**
  * 1. Allows non-code text to wrap when it is really long (e.g. TXT records).
@@ -28,19 +28,19 @@
 }
 
 .cmds-codeblock {
-    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-codeblock-background-color); // [4]
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-codeblock-background-color); /* [4] */
     position: relative;
 
     .cmds-codeblock__inner {
-        align-items: center; // [3]
+        align-items: center; /* [3] */
         background-color: var(--cmds-interface-codeblock-background-color);
         border: 1px solid var(--cmds-interface-codeblock-border-color);
         border-radius: rem($cmds-codeblock-border-radius);
-        display: flex; // [3]
+        display: flex; /* [3] */
         font-family: $cmds-codeblock-font-family;
         margin: 0;
         padding: rem($cmds-g-space-base);
-        white-space: pre-wrap; // [1]
+        white-space: pre-wrap; /* [1] */
     }
 
     .cmds-codeblock__inner:focus-visible {
@@ -53,7 +53,7 @@
         background-color: var(--cmds-interface-codeblock-background-color);
         color: var(--cmds-interface-codeblock-text-color);
         font-size: rem($cmds-g-font-size);
-        line-height: $cmds-codeblock-line-height; // [2]
+        line-height: $cmds-codeblock-line-height; /* [2] */
         transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
     }
 
@@ -220,7 +220,7 @@
     }
 
     .cmds-codeblock__code {
-        font-size: rem($cmds-codeblock-button-compact-font-size); // [1]
+        font-size: rem($cmds-codeblock-button-compact-font-size); /* [1] */
     }
 
     .cmds-codeblock__suffix-text {
@@ -248,7 +248,7 @@
 .cmds-codeblock.cmds-codeblock--density-compact.cmds-codeblock--is-single-line {
     .cmds-codeblock__button-wrapper {
         right: rem($cmds-codeblock-button-compact-single-line-spacing);
-        transform: translateY(-50%); // [2]
-        top: 50%; // [2]
+        transform: translateY(-50%); /* [2] */
+        top: 50%; /* [2] */
     }
 }

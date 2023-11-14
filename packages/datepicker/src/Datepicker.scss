@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 .cmds-datepicker {
     position: relative;
@@ -78,7 +78,7 @@
     padding: rem($cmds-datepicker-calendar-inside-spacing);
     position: absolute;
     width: $cmds-datepicker-width;
-    z-index: $cmds-datepicker-calendar-zindex-layer; // [1]
+    z-index: $cmds-datepicker-calendar-zindex-layer; /* [1] */
 }
 
 .cmds-datepicker__calendars {

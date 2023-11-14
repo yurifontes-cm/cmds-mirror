@@ -50,7 +50,7 @@ module.exports = function(env = 'dev') {
                     ],
                 },
                 {
-                    test: /\.scss$/,
+                    test: /\.(p|s)css$/,
                     use: [
                         'css-hot-loader',
                         MiniCssExtractPlugin.loader,

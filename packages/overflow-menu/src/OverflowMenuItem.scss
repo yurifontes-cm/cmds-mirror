@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-overflow-menu-item-hover-background-color: $cmds-g-color-bg-light;
@@ -17,7 +17,7 @@
     display: block;
     padding: rem($cmds-overflow-menu-item-vertical-padding) rem($cmds-g-space-regular);
     position: relative;
-    text-align: left; // [1]
+    text-align: left; /* [1] */
     text-decoration: none;
     width: 100%;
 }
@@ -38,7 +38,7 @@
 }
 
 .cmds-overflow-menu__item-text {
-    line-height: 1.5; // [2]
+    line-height: 1.5; /* [2] */
     white-space: nowrap;
 }
 

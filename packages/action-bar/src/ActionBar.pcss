@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 /**
  * ActionBar
@@ -51,7 +51,7 @@
 */
 
 @media (min-width: 740px) {
-    .cmds-action-bar__actions > *:nth-last-child(-n + 3):first-child .cmds-action-bar__button-text, //[1]
+    .cmds-action-bar__actions > *:nth-last-child(-n + 3):first-child .cmds-action-bar__button-text, /* [1] */
     .cmds-action-bar__actions > *:nth-last-child(-n + 3):first-child
         ~ *
         .cmds-action-bar__button-text {
@@ -92,7 +92,7 @@
 }
 
 .cmds-action-bar__button-icon > svg {
-    display: block; // [1]
+    display: block; /* [1] */
 }
 
 /**
@@ -111,7 +111,7 @@
 .cmds-action-bar__button + .cmds-action-bar__button,
 .cmds-action-bar__button + .cmds-inline-dialog > .cmds-action-bar__button,
 .cmds-action-bar__actions > * + * {
-    margin-left: 2px; // [1]
+    margin-left: 2px; /* [1] */
 }
 
 .cmds-action-bar__button-icon {
@@ -119,7 +119,7 @@
 }
 
 .cmds-action-bar .cmds-inline-dialog {
-    margin-left: 0; // [1]
+    margin-left: 0; /* [1] */
 }
 
 /**

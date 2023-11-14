@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 /**
  * Table
@@ -11,7 +11,7 @@
  */
 
 .cmds-table {
-    --cmds-g-form-focus-inner-ring-color: var(--cmds-g-color-background-primary); // [1]
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-g-color-background-primary); /* [1] */
 
     border-collapse: collapse;
     table-layout: fixed;
@@ -22,7 +22,7 @@
 }
 
 .cmds-td--left-padding:not(:first-child):not(.cmds-td--actions) {
-    padding-left: rem($cmds-table-td-left-spacing); // [2]
+    padding-left: rem($cmds-table-td-left-spacing); /* [2] */
 }
 
 .cmds-table.cmds-table--cellspacing-none .cmds-td--left-padding,
@@ -49,7 +49,7 @@
 
 .cmds-th.cmds-th--cellspacing-none,
 .cmds-table .cmds-th.cmds-th--cellspacing-none {
-    // [2]
+    /* [2] */
     padding-left: 0;
 }
 
@@ -95,13 +95,13 @@
     border-bottom: 1px solid var(--cmds-g-color-border-primary-light, $cmds-table-td-border-color);
     color: var(--cmds-g-color-text-primary, $cmds-table-td-text-color);
     font-size: rem($cmds-table-td-font-size);
-    hyphens: auto; // [1]
+    hyphens: auto; /* [1] */
     line-height: $cmds-table-td-line-height;
-    overflow-wrap: break-word; // [1]
+    overflow-wrap: break-word; /* [1] */
     padding-bottom: rem($cmds-table-td-vertical-spacing);
     padding-top: rem($cmds-table-td-vertical-spacing);
     vertical-align: top;
-    word-wrap: break-word; // [1]
+    word-wrap: break-word; /* [1] */
 }
 
 .cmds-table.cmds-table--density-x-compact .cmds-td,

@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-toast-animation: cmds-slightfade $cmds-g-transition-slow;
@@ -35,7 +35,7 @@
  */
 
 .cmds-toast {
-    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-toast-background-color); // [1]
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-toast-background-color); /* [1] */
 
     animation: var(--cmds-interface-toast-animation);
     background: var(--cmds-interface-toast-background-color);
@@ -44,7 +44,7 @@
     box-shadow: var(--cmds-interface-toast-box-shadow);
     color: var(--cmds-g-color-text-primary, $cmds-toast-text-color);
     max-width: var(--cmds-interface-toast-max-width);
-    text-align: left; // [2]
+    text-align: left; /* [2] */
     width: 100%;
 }
 
@@ -103,8 +103,8 @@
 .cmds-toast__close {
     --cmds-interface-icon-button-simple-padding: rem(4);
     position: absolute;
-    right: rem(7); // [1]
-    top: rem(7); // [1]
+    right: rem(7); /* [1] */
+    top: rem(7); /* [1] */
 }
 
 /**

@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 .cmds-calendar {
     background: $cmds-calendar-background;
@@ -21,7 +21,7 @@
  */
 
 .cmds-calendar__nav {
-    pointer-events: initial; // [1]
+    pointer-events: initial; /* [1] */
     position: absolute;
     width: 100%;
 }
@@ -93,7 +93,7 @@
  */
 .cmds-calendar__months {
     display: flex;
-    transform: translateX(-21.125rem); // [1]
+    transform: translateX(-21.125rem); /* [1] */
 }
 
 /**
@@ -108,7 +108,7 @@
  * 1. Somewhat of a hack to handle the non visible months height not affecting the visible months height.
  */
 .is-month-hidden.cmds-calendar__display-month {
-    max-height: rem(300); // [1]
+    max-height: rem(300); /* [1] */
 }
 
 /**

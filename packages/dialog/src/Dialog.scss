@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 /**
  * 1. Local override for inner ring colour on dismiss button (and any other buttons used).
@@ -14,7 +14,7 @@
 }
 
 .cmds-dialog {
-    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-dialog-inner-wrapper-background-color); // [1]
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-dialog-inner-wrapper-background-color); /* [1] */
 
     background-color: var(--cmds-interface-dialog-overlay-background-color);
     bottom: 0;
@@ -111,7 +111,7 @@
 .cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__inner {
     display: flex;
     flex-direction: column;
-    max-height: calc(100vh - rem($cmds-dialog-spacing-double-px)); // [1]
+    max-height: calc(100vh - rem($cmds-dialog-spacing-double-px)); /* [1] */
 }
 
 .cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__header {
@@ -152,7 +152,7 @@
 .cmds-dialog.cmds-dialog--full-screen-height .cmds-dialog__inner {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - rem($cmds-dialog-spacing-double-px)); // [1]
+    height: calc(100vh - rem($cmds-dialog-spacing-double-px)); /* [1] */
     max-height: none;
 }
 
@@ -180,9 +180,9 @@
  */
 
 .cmds-dialog.cmds-dialog--is-scrollable .cmds-dialog__position {
-    align-items: flex-start; // [1]
-    overflow-x: auto; // [2]
-    overflow-y: scroll; // [2]
+    align-items: flex-start; /* [1] */
+    overflow-x: auto; /* [2] */
+    overflow-y: scroll; /* [2] */
 }
 
 .cmds-dialog.cmds-dialog--is-scrollable .cmds-dialog__position--center {
@@ -190,7 +190,7 @@
 }
 
 .cmds-dialog.cmds-dialog--is-scrollable .cmds-dialog__inner-wrapper {
-    max-height: initial; // [3]
+    max-height: initial; /* [3] */
 }
 
 $cmds-dialog-header-action-offset: 18;

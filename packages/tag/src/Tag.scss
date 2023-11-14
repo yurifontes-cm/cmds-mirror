@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-tag-group-gap: rem($cmds-tag-grid-spacing);
@@ -51,7 +51,7 @@
  * 1. Anchors (react router use case) and buttons follow the tag color
  */
 .cmds-tag a {
-    color: currentColor; // [1]
+    color: currentColor; /* [1] */
     text-decoration: none;
 }
 
@@ -60,7 +60,7 @@
 }
 
 .cmds-tag button {
-    color: currentColor; // [1]
+    color: currentColor; /* [1] */
     outline: 0;
 }
 
@@ -120,7 +120,7 @@
     border-top-left-radius: 0;
     color: currentColor;
     display: flex;
-    padding: var(--cmds-interface-tag-remove-button-padding); // [1]
+    padding: var(--cmds-interface-tag-remove-button-padding); /* [1] */
     transition: var(--cmds-interface-tag-remove-button-transition);
 }
 

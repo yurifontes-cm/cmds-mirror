@@ -1,4 +1,4 @@
-@import '@cmds/css-internal/index.scss';
+@import '@cmds/css-internal/index.pcss';
 
 .cmds-icon-step {
     align-items: center;
@@ -15,7 +15,7 @@
  */
 
 .cmds-icon-step--active {
-    background-color: #70a438; // [1]
-    border-color: #70a438; // [1]
+    background-color: #70a438; /* [1] */
+    border-color: #70a438; /* [1] */
     color: $cmds-g-color-white;
 }

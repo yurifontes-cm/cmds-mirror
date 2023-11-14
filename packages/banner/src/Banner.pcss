@@ -1,5 +1,5 @@
-@import '@cmds/css-internal/index.scss';
-@import './ComponentVariables.scss';
+@import '@cmds/css-internal/index.pcss';
+@import './ComponentVariables.pcss';
 
 :root {
     --cmds-interface-banner-spacing-vertical: rem($cmds-banner-padding-vertical);
@@ -40,7 +40,7 @@
  */
 
 .cmds-banner.cmds-banner--has-close-button {
-    padding-right: calc(var(--cmds-interface-banner-spacing-horizontal) + 4px); // [1]
+    padding-right: calc(var(--cmds-interface-banner-spacing-horizontal) + 4px); /* [1] */
 }
 
 .cmds-banner--success {
@@ -90,7 +90,7 @@
     font-size: var(--cmds-interface-banner-heading-font-size);
     font-weight: $cmds-banner-heading-font-weight;
     line-height: var(--cmds-interface-banner-heading-line-height);
-    margin: 0; // defensive margin for Approvals banner in monolith: app/js/src/app/global/approvalsbanner/app.scss
+    margin: 0; /* defensive margin for Approvals banner in monolith: app/js/src/app/global/approvalsbanner/app.scss */
     margin-top: var(--cmds-interface-banner-heading-margin-top);
 }
 
@@ -104,7 +104,7 @@
 }
 
 .cmds-banner__text p {
-    font-size: var(--cmds-interface-banner-font-size); // to have higher specificity than any legacy/monolith code
+    font-size: var(--cmds-interface-banner-font-size); /* to have higher specificity than any legacy/monolith code */
 }
 
 .cmds-banner__icon {
@@ -152,6 +152,6 @@
 .cmds-banner__close {
     --cmds-interface-icon-button-simple-padding: 4px;
     position: absolute;
-    right: 7px; // [1]
-    top: 7px; // [1]
+    right: 7px; /* [1] */
+    top: 7px; /* [1] */
 }

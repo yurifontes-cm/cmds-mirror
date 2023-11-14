@@ -1,6 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
-import './ActionBar.scss';
+import './ActionBar.pcss';
 
 interface ActionBarButonProps {
     /**
