@@ -1,6 +1,6 @@
 import React, {forwardRef, useRef} from 'react';
 import classNames from 'classnames';
-import './FilterButton.scss';
+import './FilterButton.pcss';
 import {IconButton} from './IconButton';
 import {CloseIcon} from '@cmds/icon';
 

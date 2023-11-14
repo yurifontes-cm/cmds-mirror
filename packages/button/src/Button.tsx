@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import {Spinner} from '@cmds/spinner';
 import {Button as SolarButton} from '@solar/react-button';
 import {Link as SolarLink} from '@solar/react-link';
-import './Button.scss';
+import './Button.pcss';
 
 export interface Props {
     /**

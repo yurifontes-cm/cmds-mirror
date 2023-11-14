@@ -48,7 +48,7 @@
   "peerDependencies": {
     "@cmds/close-button": "^1.0.1",
     "@cmds/icon": "^12.8.0",
-    "react": "^16.13.1"
+    "react": ">=16.0.0"
   },
   "devDependencies": {
     "@cmds/close-button": "^1.0.1",

@@ -1,7 +1,7 @@
 import React, {forwardRef} from 'react';
 import classNames from 'classnames';
 import {Button as SolarButton} from '@solar/react-button';
-import './IconButton.scss';
+import './IconButton.pcss';
 
 export interface Props {
     /**

@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import {CloseIcon} from '@cmds/icon';
 import {IconButton} from '@cmds/button';
-import './Box.scss';
+import './Box.pcss';
 
 type Appearance = 'dark' | 'light';
 
