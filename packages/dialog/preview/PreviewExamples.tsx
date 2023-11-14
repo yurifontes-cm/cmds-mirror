@@ -94,7 +94,7 @@ const controls = [
     {
         name: 'Attributes',
         id: 'attributes',
-        viewCategories: ['component'],
+        viewCategories: ['component', 'element'],
         type: 'options',
         values: [
             {
@@ -403,86 +403,93 @@ const InteractiveExample = ({controlState: exampleState}) => {
     );
 
     const [isDialogOpen, setDialogOpen] = useState(false);
+    const dialogExampleOnClose = () => {
+        console.log('let’s close this');
+        setDialogOpen(false);
+    };
 
     const showDialogElementExample = (
         <React.Fragment>
             <Button id="alert-dialog" onClick={() => setDialogOpen(true)}>
                 Open dialog example
             </Button>
-            <FlatDialog
-                isOpen={isDialogOpen}
-                id="flat-dialog-example"
-                ariaLabel="The Flattening 🥞"
-                headingSlot={
-                    <h1 className="cmds-typography-subtitle">
-                        The Flattening 🥞
-                    </h1>
-                }
-                contentSlot={
-                    exampleState.isContentScrollable
-                        ? showContentScrollableExample()
-                        : showContentNotScrollableExample(exampleState.isScrollable)
-                }
-                width="666px"
-                onClose={() => setDialogOpen(false)}
-                actionSlot={
-                    exampleState.footer === 'hasActions'
-                        ? [
-                              {
-                                  appearance: 'flat-primary',
-                                  text: exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers',
-                                  onClick: () => {
-                                      setDialogOpen(false);
+            <DialogForm onClose={() => setDialogActive(false)} isForm={exampleState.isFormSubmit}>
+                <FlatDialog
+                    isOpen={isDialogOpen}
+                    id="flat-dialog-example"
+                    ariaLabel="The Flattening 🥞"
+                    headingSlot={
+                        <h1 className="cmds-typography-subtitle">
+                            The Flattening 🥞
+                        </h1>
+                    }
+                    contentSlot={
+                        exampleState.isContentScrollable
+                            ? showContentScrollableExample()
+                            : showContentNotScrollableExample(exampleState.isScrollable)
+                    }
+                    width="666px"
+                    onClose={dialogExampleOnClose}
+                    actionSlot={
+                        exampleState.footer === 'hasActions'
+                            ? [
+                                  {
+                                      appearance: 'flat-primary',
+                                      text: exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers',
+                                      onClick: () => {
+                                          setDialogOpen(false);
+                                      },
+                                      type: 'submit',
                                   },
-                                  type: 'submit',
-                              },
-                              {
-                                  appearance: 'link',
-                                  text: exampleState.isContentScrollable ? 'No, cancel' : 'Cancel',
-                                  onClick: () => {
-                                      setDialogOpen(false);
+                                  {
+                                      appearance: 'link',
+                                      text: exampleState.isContentScrollable ? 'No, cancel' : 'Cancel',
+                                      onClick: () => {
+                                          setDialogOpen(false);
+                                      },
                                   },
-                              },
-                          ]
-                        : undefined
-                }
-                footerSlot={
-                    exampleState.footer === 'hasFooterSlot' ? (
-                        <Spacing vertical="base" horizontal="base">
-                            <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
-                                <div className="cmds-g-layout-grouping">
-                                    <Button
-                                        onClick={() => {
-                                            setDialogOpen(false);
-                                        }}
-                                        type="submit">
-                                        {exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
-                                    </Button>
-                                    <Button
-                                        appearance="link-secondary"
-                                        onClick={() => {
-                                            setDialogOpen(false);
-                                        }}>
-                                        Cancel
-                                    </Button>
+                              ]
+                            : undefined
+                    }
+                    footerSlot={
+                        exampleState.footer === 'hasFooterSlot' ? (
+                            <Spacing vertical="base" horizontal="base">
+                                <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                                    <div className="cmds-g-layout-grouping">
+                                        <Button
+                                            onClick={() => {
+                                                setDialogOpen(false);
+                                            }}
+                                            type="submit">
+                                            {exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
+                                        </Button>
+                                        <Button
+                                            appearance="link-secondary"
+                                            onClick={() => {
+                                                setDialogOpen(false);
+                                            }}>
+                                            Cancel
+                                        </Button>
+                                    </div>
+                                    <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
                                 </div>
-                                <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
-                            </div>
-                        </Spacing>
-                    ) : (
-                        undefined
-                    )
-                }
-                {...{
-                    appearance: exampleState.appearance,
-                    hasCloseButton: exampleState.hasCloseButton,
-                    hasDividers: exampleState.hasDividers,
-                    isContentScrollable: exampleState.isContentScrollable,
-                    isDismissibleOutside: exampleState.isDismissibleOutside,
-                    isFullScreenHeight: exampleState.isFullScreenHeight,
-                    isScrollable: exampleState.isScrollable,
-                }}
-            />
+                            </Spacing>
+                        ) : (
+                            undefined
+                        )
+                    }
+                    maxHeight={exampleState.hasCustomMaxHeight ? 'min(80vh, 300px)' : undefined}
+                    {...{
+                        appearance: exampleState.appearance,
+                        hasCloseButton: exampleState.hasCloseButton,
+                        hasDividers: exampleState.hasDividers,
+                        isContentScrollable: exampleState.isContentScrollable,
+                        isDismissibleOutside: exampleState.isDismissibleOutside,
+                        isFullScreenHeight: exampleState.isFullScreenHeight,
+                        isScrollable: exampleState.isScrollable,
+                    }}
+                />
+            </DialogForm>
         </React.Fragment>
     );
 

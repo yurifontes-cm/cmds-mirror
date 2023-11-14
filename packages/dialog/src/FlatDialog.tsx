@@ -132,15 +132,37 @@ const FlatDialog = forwardRef<HTMLDialogElement, FlatDialogProps>(
         const dialogRef = useRef<HTMLDialogElement>(null);
 
         useEffect(() => {
+            const isDialogOpen = isOpen && dialogRef.current !== null;
+            const isDialogBackdropDismissible = isDismissibleOutside && isDialogOpen;
 
-            if (isOpen && dialogRef.current !== null) {
+            if (isDialogOpen) {
                 dialogRef.current.showModal();
             }
 
             if (!isOpen && dialogRef.current !== null) {
                 dialogRef.current.close();
             }
-          }, [isOpen]);
+
+            if (isDialogBackdropDismissible) {
+                const dialog = dialogRef.current;
+
+                dialog.addEventListener('click', (event) => {
+                    const rect = dialog.getBoundingClientRect();
+                    const isInDialog = (
+                        (rect.top <= event.clientY) &&
+                        (event.clientY <= rect.top + rect.height) &&
+                        (rect.left <= event.clientX) &&
+                        (event.clientX <= rect.left + rect.width)
+                    );
+
+                    if (!isInDialog) {
+                        // this has an issue where it thinks a choice inside the dialog should close it... whaaaa
+                        onClose();
+                        dialog.close();
+                    }
+                });
+            }
+        }, [isOpen]);
 
         const dialogClassList = classNames({
             'cmds-flat-dialog': true,
@@ -174,7 +196,7 @@ const FlatDialog = forwardRef<HTMLDialogElement, FlatDialogProps>(
                 className={dialogClassList}
                 style={dialogStyle}
             >
-                <div className="cmds-flat-dialog__inner">
+                <div className="cmds-flat-dialog__inner" style={{maxHeight}}>
                     {headingSlot && <header className="cmds-flat-dialog__header">{headingSlot}</header>}
                     <div className="cmds-flat-dialog__content">{contentSlot}</div>
                     {showFooterSlot && displayFooter(hasDividers)}
