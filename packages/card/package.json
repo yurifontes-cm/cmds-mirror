@@ -66,6 +66,6 @@
     "@cmds/icon": "^10.0.0",
     "@cmds/overflow-menu": "6.1.0",
     "@cmds/spinner": "^5.1.0",
-    "react": "^16.13.1"
+    "react": ">=16.0.0"
   }
 }

@@ -1,7 +1,7 @@
 import React, {forwardRef} from 'react';
 import classNames from 'classnames';
 import {Checkbox as SolarCheckbox} from '@solar/react-checkbox';
-import './Checkbox.scss';
+import './Checkbox.pcss';
 
 interface CheckboxProps {
     /**

@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import {Spinner} from '@cmds/spinner';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
-import './BaseCard.scss';
+import './BaseCard.pcss';
 
 interface BaseCardProps {
     /**

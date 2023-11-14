@@ -6,7 +6,7 @@ import {Spinner} from '@cmds/spinner';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
 import {Checkbox as SolarCheckbox} from '@solar/react-checkbox';
 import {StarIcon, StarFilledIcon} from '@cmds/icon';
-import './Card.scss';
+import './Card.pcss';
 
 interface CardProps {
     /**
