@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, forwardRef} from 'react';
-import './CalendarPopup.scss';
+import './CalendarPopup.pcss';
 
 /**
  * Takes a domNode and returns an array of focusable elements. Excludes disabled, and anything with a negative tabIndex

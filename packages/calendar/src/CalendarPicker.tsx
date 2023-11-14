@@ -8,7 +8,7 @@ import {FormHint} from '@cmds/form-hint';
 import {convertDateObjectToISOString, convertISOStringToDateObject, getDefaultDate, isISOStringValid, isDateDisabled, getViewportDirection, getViewportData} from './CalendarUtils';
 import {CalendarPopup} from './CalendarPopup';
 import {Input} from '@solar/react-input';
-import './CalendarPicker.scss';
+import './CalendarPicker.pcss';
 
 export interface ValidationMessage {
     isValid: boolean;

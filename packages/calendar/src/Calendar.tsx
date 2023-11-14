@@ -17,7 +17,7 @@ import {
 } from './CalendarUtils';
 import {ArrowRightIcon} from '@cmds/icon';
 
-import './Calendar.scss';
+import './Calendar.pcss';
 
 export interface DateType {
     year: number;
