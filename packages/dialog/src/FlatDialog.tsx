@@ -143,25 +143,25 @@ const FlatDialog = forwardRef<HTMLDialogElement, FlatDialogProps>(
                 dialogRef.current.close();
             }
 
-            if (isDialogBackdropDismissible) {
-                const dialog = dialogRef.current;
+            // if (isDialogBackdropDismissible) {
+            //     const dialog = dialogRef.current;
 
-                dialog.addEventListener('click', (event) => {
-                    const rect = dialog.getBoundingClientRect();
-                    const isInDialog = (
-                        (rect.top <= event.clientY) &&
-                        (event.clientY <= rect.top + rect.height) &&
-                        (rect.left <= event.clientX) &&
-                        (event.clientX <= rect.left + rect.width)
-                    );
+            //     dialog.addEventListener('click', (event) => {
+            //         const rect = dialog.getBoundingClientRect();
+            //         const isInDialog = (
+            //             (rect.top <= event.clientY) &&
+            //             (event.clientY <= rect.top + rect.height) &&
+            //             (rect.left <= event.clientX) &&
+            //             (event.clientX <= rect.left + rect.width)
+            //         );
 
-                    if (!isInDialog) {
-                        // this has an issue where it thinks a choice inside the dialog should close it... whaaaa
-                        onClose();
-                        dialog.close();
-                    }
-                });
-            }
+            //         if (!isInDialog) {
+            //             // this has an issue where it thinks a choice inside the dialog should close it... whaaaa
+            //             onClose();
+            //             dialog.close();
+            //         }
+            //     });
+            // }
         }, [isOpen]);
 
         const dialogClassList = classNames({
@@ -190,13 +190,32 @@ const FlatDialog = forwardRef<HTMLDialogElement, FlatDialogProps>(
 
         const showActionSlot = actionSlot !== undefined && !footerSlot;
 
+        const handleClickOutside = (event: React.MouseEvent<HTMLDialogElement>) => {
+
+            const {target} = event;
+
+            if (!(target as HTMLElement).closest('.js-flat-dialog-inner')) {
+                onClose();
+            }
+        }
+
+        const handleCancel = (event: React.KeyboardEvent) => {
+            const {key} = event;
+
+            if (key === 'Escape') {
+                onClose();
+            }
+        }
+
         return (
             <dialog
                 ref={dialogRef}
+                onClick={handleClickOutside}
+                onKeyDown={handleCancel}
                 className={dialogClassList}
                 style={dialogStyle}
             >
-                <div className="cmds-flat-dialog__inner" style={{maxHeight}}>
+                <div className="cmds-flat-dialog__inner js-flat-dialog-inner" style={{maxHeight}}>
                     {headingSlot && <header className="cmds-flat-dialog__header">{headingSlot}</header>}
                     <div className="cmds-flat-dialog__content">{contentSlot}</div>
                     {showFooterSlot && displayFooter(hasDividers)}
