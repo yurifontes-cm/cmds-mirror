@@ -210,7 +210,7 @@ const FlatDialog = forwardRef<HTMLDialogElement, FlatDialogProps>(
         return (
             <dialog
                 ref={dialogRef}
-                onClick={handleClickOutside}
+                onClick={isDismissibleOutside ? handleClickOutside : undefined}
                 onKeyDown={handleCancel}
                 className={dialogClassList}
                 style={dialogStyle}
