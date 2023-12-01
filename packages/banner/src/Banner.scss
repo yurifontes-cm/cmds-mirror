@@ -75,6 +75,34 @@
     background-color: $cmds-banner-appearance-caution-color;
 }
 
+.cmds-banner.cmds-banner--nested {
+    border: none;
+}
+
+.cmds-banner.cmds-banner--nested::before {
+    content: none;
+}
+
+.cmds-banner--nested.cmds-banner--info {
+    background: #eaeefb;
+    color: #1f2a4e;
+}
+
+.cmds-banner--nested.cmds-banner--error {
+    background: #fae6e6;
+    color: #431212;
+}
+
+.cmds-banner--nested.cmds-banner--caution {
+    background: #fbf7ea;
+    color: #443b1b;
+}
+
+.cmds-banner--nested.cmds-banner--success {
+    background: #f4fbea;
+    color: #32431a;
+}
+
 .cmds-banner__inner {
     display: flex;
     max-width: none;
@@ -86,12 +114,21 @@
     padding-left: calc(0.75 * var(--cmds-interface-banner-spacing-horizontal));
 }
 
+.cmds-banner--nested .cmds-banner__content {
+    padding-left: rem(12);
+}
+
 .cmds-banner__heading {
     font-size: var(--cmds-interface-banner-heading-font-size);
     font-weight: $cmds-banner-heading-font-weight;
     line-height: var(--cmds-interface-banner-heading-line-height);
     margin: 0; // defensive margin for Approvals banner in monolith: app/js/src/app/global/approvalsbanner/app.scss
     margin-top: var(--cmds-interface-banner-heading-margin-top);
+}
+
+.cmds-banner--nested .cmds-banner__heading {
+    line-height: 1.2;
+    margin-top: 0;
 }
 
 .cmds-banner__text {
@@ -111,19 +148,23 @@
     min-width: var(--cmds-interface-banner-icon-dimensions);
 }
 
-.cmds-banner--success .cmds-banner__icon {
+.cmds-banner--nested .cmds-banner__icon svg {
+    --cmds-interface-banner-icon-dimensions: rem(24);
+}
+
+.cmds-banner--success:not(.cmds-banner--nested) .cmds-banner__icon {
     color: $cmds-banner-appearance-success-color;
 }
 
-.cmds-banner--error .cmds-banner__icon {
+.cmds-banner--error:not(.cmds-banner--nested) .cmds-banner__icon {
     color: $cmds-banner-appearance-error-color;
 }
 
-.cmds-banner--info .cmds-banner__icon {
+.cmds-banner--info:not(.cmds-banner--nested) .cmds-banner__icon {
     color: $cmds-banner-appearance-info-color;
 }
 
-.cmds-banner--caution .cmds-banner__icon {
+.cmds-banner--caution:not(.cmds-banner--nested) .cmds-banner__icon {
     color: $cmds-banner-appearance-caution-color;
 }
 
