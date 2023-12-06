@@ -77,6 +77,7 @@
 
 .cmds-banner.cmds-banner--nested {
     border: none;
+    padding: calc(var(--cmds-interface-banner-spacing-vertical) * 0.75) calc(var(--cmds-interface-banner-spacing-horizontal) * 0.75);
 }
 
 .cmds-banner.cmds-banner--nested::before {
