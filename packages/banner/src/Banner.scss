@@ -88,6 +88,10 @@
     color: #1f2a4e;
 }
 
+.cmds-banner.cmds-banner--nested .cmds-banner__icon {
+    color: inherit;
+}
+
 .cmds-banner--nested.cmds-banner--error {
     background: #fae6e6;
     color: #431212;
@@ -127,6 +131,7 @@
 }
 
 .cmds-banner--nested .cmds-banner__heading {
+    color: currentColor;
     line-height: 1.2;
     margin-top: 0;
 }
@@ -152,19 +157,19 @@
     --cmds-interface-banner-icon-dimensions: rem(24);
 }
 
-.cmds-banner--success:not(.cmds-banner--nested) .cmds-banner__icon {
+.cmds-banner--success .cmds-banner__icon {
     color: $cmds-banner-appearance-success-color;
 }
 
-.cmds-banner--error:not(.cmds-banner--nested) .cmds-banner__icon {
+.cmds-banner--error .cmds-banner__icon {
     color: $cmds-banner-appearance-error-color;
 }
 
-.cmds-banner--info:not(.cmds-banner--nested) .cmds-banner__icon {
+.cmds-banner--info .cmds-banner__icon {
     color: $cmds-banner-appearance-info-color;
 }
 
-.cmds-banner--caution:not(.cmds-banner--nested) .cmds-banner__icon {
+.cmds-banner--caution .cmds-banner__icon {
     color: $cmds-banner-appearance-caution-color;
 }
 
