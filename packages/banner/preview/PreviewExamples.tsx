@@ -40,6 +40,10 @@ const controls = [
                 name: 'Simple',
                 id: 'simple',
             },
+            {
+                name: 'Enclosed',
+                id: 'enclosed',
+            },
         ],
     },
     {

@@ -53,6 +53,64 @@ const variables = [
 		category: categories.color,
 		displayProperty: 'background',
 	},
+
+	// enclosed backgrounds
+	{
+		'id': '$cmds-banner-enclosed-appearance-info-background-color',
+		'value': '#eaeefb',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+
+	{
+		'id': '$cmds-banner-enclosed-appearance-error-background-color',
+		'value': '#fae6e6',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+
+	{
+		'id': '$cmds-banner-enclosed-appearance-caution-background-color',
+		'value': '#fbf7ea',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+
+	{
+		'id': '$cmds-banner-enclosed-appearance-success-background-color',
+		'value': '#f4fbea',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	// enclosed foregrounds
+	{
+		'id': '$cmds-banner-enclosed-appearance-info-color',
+		'value': '#1f2a4e',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+
+	{
+		'id': '$cmds-banner-enclosed-appearance-error-color',
+		'value': '#431212',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+
+	{
+		'id': '$cmds-banner-enclosed-appearance-caution-color',
+		'value': '#443b1b',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+
+	{
+		'id': '$cmds-banner-enclosed-appearance-success-color',
+		'value': '#32431a',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+
 	{
 		'id': '$cmds-banner-appearance-info-color',
 		'value': '$cmds-g-color-bg-status-info',

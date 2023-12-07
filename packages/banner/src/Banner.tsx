@@ -34,7 +34,7 @@ export interface BannerProps {
     /**
      * Specifies the type of Banner.
      */
-    type?: 'default' | 'simple';
+    type?: 'default' | 'simple' | 'enclosed';
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
