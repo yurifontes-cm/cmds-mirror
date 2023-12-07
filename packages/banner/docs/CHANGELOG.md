@@ -1,3 +1,6 @@
+#### 15.1.0 (8 Dec 2023)
+* Add: `enclosed` banner type for situations where the `<Banner>` needs to live in smaller spaces, within boxes, or dialogs.
+
 #### 15.0.1 (17 Oct 2023)
 * Fix: Add explicit `default` value to `type` and set as default.
 
