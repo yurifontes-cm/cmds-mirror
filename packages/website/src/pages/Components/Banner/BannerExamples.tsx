@@ -45,6 +45,10 @@ const controls = [
                 id: 'default',
             },
             {
+                name: 'Enclosed',
+                id: 'enclosed',
+            },
+            {
                 name: 'Simple',
                 id: 'simple',
             },

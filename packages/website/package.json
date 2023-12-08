@@ -27,7 +27,7 @@
     "@cmds/action-bar": "^4.0.0",
     "@cmds/activity-gauge": "^7.0.0",
     "@cmds/avatar": "^3.0.0",
-    "@cmds/banner": "^15.0.1",
+    "@cmds/banner": "^15.1.0",
     "@cmds/box": "^8.0.0",
     "@cmds/button": "^24.0.1",
     "@cmds/calendar": "^5.0.0",
