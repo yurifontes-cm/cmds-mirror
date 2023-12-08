@@ -6,6 +6,20 @@
     --cmds-interface-input-icon-position-horizontal-offset: rem($cmds-input-icon-position-offset);
 }
 
+/**
+ * The top level element is not `cmds-input`, this is a temporary name to avoid introducing
+ * a breaking change.
+ */
+.cmds-input-outer {
+    position: relative;
+}
+
+.cmds-input-outer.cmds-input--counter-position-top .cmds-input__counter {
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
 .cmds-input {
     --solar-interface-input-background-color: var(--cmds-g-form-background-color, $cmds-input-background-color);
     --solar-interface-input-text-color: var(--cmds-g-form-text-color, $cmds-input-text-color);
