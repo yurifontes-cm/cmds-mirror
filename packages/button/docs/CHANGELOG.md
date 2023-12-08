@@ -1,3 +1,6 @@
+#### 24.0.2 (8 Dec 2023)
+* Fix: Use `span` element instead of `div` for button internals.
+
 #### 24.0.1 (1 Nov 2023)
 * Fix: Update font weight for primary button from medium to normal. This is to avoid incorrect font weight from updating the css-internal package and should not actually have any visual change.
 

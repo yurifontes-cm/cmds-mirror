@@ -171,9 +171,9 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
                             </span>
                         </span>
                     )}
-                    {iconSlotLeft && <div className="cmds-button__icon-slot">{iconSlotLeft}</div>}
+                    {iconSlotLeft && <span className="cmds-button__icon-slot">{iconSlotLeft}</span>}
                     <span className="cmds-button__text">{children}</span>
-                    {iconSlotRight && <div className="cmds-button__icon-slot">{iconSlotRight}</div>}
+                    {iconSlotRight && <span className="cmds-button__icon-slot">{iconSlotRight}</span>}
                 </SolarLink>
             );
         }
@@ -199,9 +199,9 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
                         <Spinner />
                     </span>
                 )}
-                {iconSlotLeft && <div className="cmds-button__icon-slot">{iconSlotLeft}</div>}
+                {iconSlotLeft && <span className="cmds-button__icon-slot">{iconSlotLeft}</span>}
                 <span className="cmds-button__text">{children}</span>
-                {iconSlotRight && <div className="cmds-button__icon-slot">{iconSlotRight}</div>}
+                {iconSlotRight && <span className="cmds-button__icon-slot">{iconSlotRight}</span>}
             </SolarButton>
         );
     }

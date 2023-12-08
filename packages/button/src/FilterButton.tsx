@@ -90,10 +90,10 @@ const FilterButton = forwardRef<HTMLButtonElement, Props>(
                     onClick={onClick}
                     onKeyDown={onKeyDown}
                     ref={ref}>
-                    <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
-                        {iconSlot && <div className="cmds-filter-button__icon">{iconSlot}</div>}
+                    <span className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                        {iconSlot && <span className="cmds-filter-button__icon">{iconSlot}</span>}
                         <span>{children}</span>
-                    </div>
+                    </span>
                 </button>
                 {isFilterActive && (
                     <div className="cmds-filter-button__clear-btn">
