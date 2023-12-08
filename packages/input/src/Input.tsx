@@ -58,6 +58,10 @@ interface Props {
      */
     isCounterVisible?: boolean;
     /**
+     * Allows positioning the counter at the top or bottom of the input
+     */
+    counterPosition?: 'bottom' | 'top';
+    /**
      * Signals that the component is in an invalid state.
      */
     isInvalid?: boolean;
@@ -110,6 +114,7 @@ interface Props {
 const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
     autoFocus,
     connectRight,
+    counterPosition = 'bottom',
     defaultValue,
     description,
     descriptionAction,
@@ -154,7 +159,11 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
     const shouldShowBelowInputDiv = shouldShowFormHint || shouldShowActionsBelowInput;
 
     return (
-        <div>
+        <div
+            className={classNames({
+            'cmds-input-outer': true,
+            [`cmds-input--counter-position-${counterPosition}`]: counterPosition,
+        })}>
             <label
                 className={classNames({
                     'cmds-g-visuallyhidden': hideLabel,

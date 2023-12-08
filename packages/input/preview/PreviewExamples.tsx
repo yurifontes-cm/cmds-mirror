@@ -88,6 +88,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             label="Full name"
             onChange={() => {}}
             {...{
+                counterPosition: exampleState.counterPosition,
                 connectRight: displayConnectRight[exampleState.connectRight],
                 required: exampleState.required,
                 hideLabel: !exampleState.hasLabel,
@@ -112,6 +113,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             label="Full name"
             onChange={() => {}}
             {...{
+                counterPosition: exampleState.counterPosition,
                 connectRight: displayConnectRight[exampleState.connectRight],
                 required: exampleState.required,
                 hideLabel: true,
@@ -205,6 +207,21 @@ const controls = [
             {
                 name: 'Input with ref',
                 id: 'input-ref',
+            },
+        ],
+    },
+    {
+        name: 'Counter position',
+        id: 'counterPosition',
+        type: 'union',
+        values: [
+            {
+                name: 'Top',
+                id: 'top',
+            },
+            {
+                name: 'Bottom',
+                id: 'bottom',
             },
         ],
     },
@@ -390,6 +407,7 @@ const controlSetup = {
         hasDescriptionAction: false,
         hasAutoComplete: false,
         hasCustomRef: false,
+        counterPosition: 'bottom',
     }
 }
 

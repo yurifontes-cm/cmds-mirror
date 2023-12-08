@@ -1,3 +1,6 @@
+#### 19.1.0 (8 Dec 2023)
+* Add: ability to set the counter position of the input with `counterPosition`.
+
 #### 19.0.0 (12 Oct 2023)
 * Update: Primary text colour from `#434d5d` to `#2a2941`.
 
