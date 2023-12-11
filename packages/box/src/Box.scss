@@ -22,14 +22,21 @@
 
 .cmds-box {
     background-color: var(--cmds-interface-box-background-color);
-    border: 1px solid var(--cmds-interface-box-border-color);
     border-radius: var(--cmds-interface-box-border-radius);
     box-shadow: var(--cmds-interface-box-box-shadow);
     position: relative;
 }
 
+.cmds-box.cmds-box--default {
+    border: 1px solid var(--cmds-interface-box-border-color);
+}
+
 .cmds-box.cmds-box--dark {
     background-color: $cmds-box-dark-background-color;
+    box-shadow: none;
+}
+
+.cmds-box.cmds-box--enclosed.cmds-box--light {
     box-shadow: none;
 }
 

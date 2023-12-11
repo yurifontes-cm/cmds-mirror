@@ -1,3 +1,6 @@
+#### 8.1.0 (11 Dec 2023)
+* Add: New property `type` with new `enclosed` value for use in areas with dark backgrounds or inside of already bordered areas.
+
 #### 8.0.0 (12 Oct 2023)
 * Update: Primary text colour from `#434d5d` to `#2a2941`.
 

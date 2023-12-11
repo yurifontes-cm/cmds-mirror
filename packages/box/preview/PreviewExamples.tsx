@@ -60,6 +60,21 @@ const controls = [
         ],
     },
     {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (bordered)',
+                id: 'default',
+            },
+            {
+                name: 'Enclosed',
+                id: 'enclosed',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -177,11 +192,15 @@ const interactiveBox = ({controlState: exampleState}) => {
             'c-preview': true,
             'c-preview--has-custom-properties': exampleState.hasCustomProps,
             [`c-preview--custom-box-${exampleState.custom}`]: exampleState.custom !== 'none',
+            [`c-preview--type-${exampleState.type}`]: exampleState.type === 'enclosed',
+            [`c-preview--appearance-${exampleState.appearance}`]: exampleState.appearance,
         })}>
+            <p>To complete the sign-up process, click the link in the email we sent you.</p>
             <Box
                 id="interactive-example-box"
                 {...{
                     appearance: exampleState.appearance,
+                    type: exampleState.type,
                     spacing: exampleState.spacing,
                     topSpacing: exampleState.topSpacing,
                     rightSpacing: exampleState.rightSpacing,
@@ -193,6 +212,7 @@ const interactiveBox = ({controlState: exampleState}) => {
                     {exampleState.appearance === 'light' ? <LightContent /> : <DarkContent />}
                 </Spacing>
             </Box>
+            <p>To complete the sign-up process, click the link in the email we sent you.</p>
         </div>
     )
 }

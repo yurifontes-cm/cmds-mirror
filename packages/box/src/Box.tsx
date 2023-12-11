@@ -50,6 +50,10 @@ export interface BoxProps {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+    /**
+     * Specifies the type of Box.
+     */
+    type?: 'default' | 'enclosed';
 }
 
 const Box = ({
@@ -62,7 +66,9 @@ const Box = ({
     topSpacing,
     leftSpacing,
     rightSpacing,
-    qaOverride}: BoxProps) => {
+    qaOverride,
+    type = 'default',
+}: BoxProps) => {
 
     const appearanceTypes = {
         light: 'light',
@@ -76,6 +82,7 @@ const Box = ({
             'cmds-box': true,
             [`qa-${qaOverride}`]: qaOverride,
             [`cmds-box--${appearanceType}`]: appearanceType,
+            [`cmds-box--${type}`]: type,
             [`cmds-box--spacing-${spacing}`]: spacing,
             [`cmds-box--spacing-top-${topSpacing}`]: topSpacing,
             [`cmds-box--spacing-right-${rightSpacing}`]: rightSpacing,
