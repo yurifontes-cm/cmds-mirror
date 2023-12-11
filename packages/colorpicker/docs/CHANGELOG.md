@@ -1,3 +1,6 @@
+#### 8.0.1 (11 Dec 2023)
+* Fix: casing of `Swatchpicker` file.
+
 #### 8.0.0 (11 Dec 2023)
 * Change: The input will now span the full width of its parent.
 * Fix: allow for hex shorthand.
