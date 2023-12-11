@@ -26,10 +26,6 @@ interface CardProps {
      */
     customActionSlot?: React.ReactNode;
     /**
-     * Allows customising what direction the overflow menu will open.
-     */
-    defaultMenuPosition?: 'right' | 'left',
-    /**
      * A `href` value for the location the component links to.
      */
     href?: string;
@@ -125,7 +121,6 @@ const Card = ({
     actions,
     children,
     customActionSlot,
-    defaultMenuPosition = 'right',
     href,
     id,
     isActionsHidden,
@@ -275,7 +270,7 @@ const Card = ({
                         actions.length >= 0 &&
                         (!isActionsHidden ? (
                             <div className="cmds-card__overflow-actions-menu">
-                                <OverflowMenu id={id} position={defaultMenuPosition}>
+                                <OverflowMenu id={id} position="right">
                                     {actions.map((actionItem, index) => (
                                         <OverflowMenuItem
                                             key={`${id}-menu-item-${index}`}

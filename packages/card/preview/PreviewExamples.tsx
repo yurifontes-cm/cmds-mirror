@@ -316,7 +316,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 titleContent={exampleState.hasCustomTitle && <h3 className="cmds-typography-subtitle">I’m cryyyyyin’ ’cause I loooooove you</h3>}
                 title={!exampleState.hasCustomTitle && `Blame it on my juice baby`}
                 titleIcon={showTitleIcon[exampleState.titleIcon]}
-                defaultMenuPosition={exampleState.isMenuPositionChanged ? 'right' : undefined}
                 subtitle={showSubtitle[exampleState.subtitle]}
                 href="https://cmds.campmon.com/"
                 label="Juice"

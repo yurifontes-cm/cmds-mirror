@@ -88,13 +88,14 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/overflow-menu@^10.1.1":
-  version "10.1.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-10.1.1.tgz#0bce9873144acfbbcc034dac19f85b9018bb7805"
-  integrity sha512-h3kcDcChmaSfgY6htqdctagEHxxS9RlCO6CoIPtEaxHtPlgZZN+4WZ+mW62IIMLHDjgr9opILVgSQgn4uC7MUw==
+"@cmds/overflow-menu@^11.0.0":
+  version "11.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-11.0.0.tgz#b2c8c0caae20166ac56acb0fd14a859d7f766606"
+  integrity sha512-zS/az26tGKGrqIcK/v43lRyFg17ogLuBxbrYlNwcN7SvB8ND6Wak5V5/3p/s+n8Avsw2MCcZgkxw/HW4vlQf7Q==
   dependencies:
     "@cm-utils/dom-click-outside" "^2.2.0"
     "@cm-utils/react-click-outside" "^3.0.2"
+    "@solar/react-preview-app" "^1.1.2"
     es7-object-polyfill "^1.0.1"
     react-hotkeys "^2.0.0"
 
