@@ -1,2 +1,2 @@
 export {ColorPicker} from './Colorpicker';
-export {SwatchPicker} from './SwatchPicker';
+export {SwatchPicker} from './Swatchpicker';
