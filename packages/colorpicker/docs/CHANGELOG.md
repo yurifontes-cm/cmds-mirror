@@ -1,3 +1,7 @@
+#### 8.0.0 (11 Dec 2023)
+* Change: The input will now span the full width of its parent.
+* Fix: allow for hex shorthand.
+
 #### 7.0.0 (13 Oct 2023)
 * Update: Primary text colour from `#434d5d` to `#2a2941`.
 

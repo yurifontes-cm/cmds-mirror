@@ -59,12 +59,6 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
-		'id': '$cmds-colorpicker-preview-text-width',
-		'value': '84',
-		category: categories.size,
-		displayProperty: 'padding',
-	},
-	{
 		'id': '$cmds-colorpicker-output-size',
 		'value': '32',
 		category: categories.size,
