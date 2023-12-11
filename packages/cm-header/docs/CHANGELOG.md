@@ -1,3 +1,6 @@
+#### 18.3.1 (11 Dec 2023)
+* Fix: Agency active color from `#19a9e5` to `#428cf4`
+
 #### 18.3.0 (26 Oct 2023)
 * Add: `appSwitcher` property to `CmHeader` permissions.
 
