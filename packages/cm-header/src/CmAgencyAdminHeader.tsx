@@ -36,7 +36,7 @@ export interface CmAgencyAdminHeaderProps {
     /** Email address - handled by the request */
     email: string;
     /** client list - handled by the request */
-    clients: Client[];
+    clients?: Client[];
     /** logoUrl - handled by the request */
     logoUrl: string;
     /** name - handled by the request */
