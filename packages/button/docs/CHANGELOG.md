@@ -1,3 +1,6 @@
+#### 24.0.3 (12 Dec 2023)
+Fix: Add `type="button"` to FilterButton.
+
 #### 24.0.2 (8 Dec 2023)
 * Fix: Use `span` element instead of `div` for button internals.
 

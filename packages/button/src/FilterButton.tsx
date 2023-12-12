@@ -89,7 +89,8 @@ const FilterButton = forwardRef<HTMLButtonElement, Props>(
                     className="cmds-filter-button__text-btn js-cmds-filter-button"
                     onClick={onClick}
                     onKeyDown={onKeyDown}
-                    ref={ref}>
+                    ref={ref}
+                    type="button">
                     <span className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                         {iconSlot && <span className="cmds-filter-button__icon">{iconSlot}</span>}
                         <span>{children}</span>
