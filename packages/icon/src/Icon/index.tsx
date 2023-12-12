@@ -4,9 +4,11 @@ import './Icon.scss';
 
 export type IconSize = '8' | '16' | '20' | '24' | '28' | '32' | '40' | '64' | 'tiny' | 'small' | 'base' | 'medium' | 'x-large';
 
+export type IconPresetColors = 'status-success' | 'status-error' | 'status-warning' | 'status-info';
+
 export interface BaseIconProps {
     /** Allows you to override the existing behaviour of currentColor. */
-    color?: string;
+    color?: IconPresetColors | string;
     /** A label to describe the Icon. */
     label?: string;
     /** Signals if the icon’s SVG is an inline element. */
@@ -14,7 +16,7 @@ export interface BaseIconProps {
     /** Ensures the icon can not be smaller than the dimensions given */
     isExactSize?: boolean;
     /** Allows you to choose from a number of standard sizes. */
-    size?: '8' | '16' | '20' | '24' | '28' | '32' | '40' | '64' | 'tiny' | 'small' | 'base' | 'medium' | 'x-large' | string;
+    size?: IconSize | string;
 }
 
 interface IconProps extends BaseIconProps {
