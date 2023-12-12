@@ -1,6 +1,7 @@
 import React from 'react';
 import './Preview.css';
 import {CmHeader} from '../src';
+import {CmAgencyAdminHeader} from '../src/CmAgencyAdminHeader'
 import '../src/CmHeader.scss';
 import {staticExamples} from './StaticExamples';
 
@@ -136,6 +137,14 @@ const controls = [
             {
                 name: 'Client settings',
                 id: 'client-settings',
+            },
+            {
+                name: 'Clients (admin)',
+                id: 'admin',
+            },
+            {
+                name: 'Customize (admin)',
+                id: 'customize',
             },
         ],
     },
@@ -511,12 +520,110 @@ const addControlSetup = (example) => {
     };
 };
 
+const InteractiveAgencyAdminExample = ({controlState: exampleState}) => {
+
+    const backgroundColor = backgroundSettings[exampleState.backgroundSetting];
+
+    const clients = clientSetups[exampleState.clients];
+
+    const {hasCustomSlot} = exampleState;
+
+    const notification = notificationSettings[exampleState.notificationOption];
+
+    return (
+        <CmAgencyAdminHeader
+            {...{
+            permissions: {
+                automation: exampleState.automation,
+                campaigns: exampleState.campaigns,
+                insights: exampleState.insights,
+                integrations: exampleState.insights,
+                overview: exampleState.overview,
+                subscribers: exampleState.subscribers,
+                transactional: exampleState.transactional,
+                commerce: exampleState.commerce,
+                notificationCenter: exampleState.notificationCenter,
+                setupguide: exampleState.setupguide,
+                templates: exampleState.templates,
+                clientsettingsrefresh: exampleState.clientsettingsrefresh,
+                smssettingspage: exampleState.smssettingspage,
+                chromeOptions: exampleState.chromeOptions,
+                isCommerceInNewTab: true,
+                admin: true,
+                managefeatures: exampleState.managefeatures,
+                appSwitcher: exampleState.appSwitcher,
+            },
+            actions: {
+                actionOnNotification: () => {},
+            },
+            customSlot: hasCustomSlot ? <Waffle /> : undefined,
+            notifications: notification,
+            accountId: '123',
+            active: exampleState.active,
+            clients,
+            accountType: exampleState.accountType,
+            backgroundColor,
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: !exampleState.hasViewPlans,
+            clientName: exampleState.hasLongName ? 'chrisw+agencytest@campaignmonitor.com' : 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: exampleState.hasLogo
+                ? 'https://secure.gravatar.com/avatar/c44f47e1f9bcc969d1b873aca4211c46?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60'
+                : '',
+            name: 'Christopher Wright',
+            siteName: SITE_NAME[exampleState.siteName] ? SITE_NAME[exampleState.siteName] : 'Campaign Monitor',
+        }} />
+    );
+}
+
+
+const adminAgencyControlSetup = {
+    controls,
+    defaultState: {
+        hasLongName: false,
+        accountType: 'Agency',
+        clients: 'none',
+        active: 'billing',
+        backgroundSetting: 'default',
+        chromeOptions: 'all',
+        notificationOption: 'none',
+        hasViewPlans: false,
+        hasLogo: false,
+        siteName: 'medium',
+        automation: true,
+        campaigns: true,
+        insights: true,
+        integrations: true,
+        overview: true,
+        subscribers: true,
+        transactional: true,
+        commerce: false,
+        notificationCenter: true,
+        setupguide: false,
+        templates: true,
+        clientsettingsrefresh: false,
+        smssettingspage: false,
+        managefeatures: false,
+        admin: false,
+        search: false,
+        hasCustomZIndex: false,
+    },
+};
+
+
 const examples = [
     {
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
         controlSetup,
+    },
+    {
+        name: 'Agency Admin',
+        component: InteractiveAgencyAdminExample,
+        category: 'Interactive',
+        controlSetup: adminAgencyControlSetup,
     },
     {
         name: 'Responsive',
