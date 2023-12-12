@@ -10,6 +10,7 @@ export type IconPresetColors = 'status-success' | 'status-error' | 'status-warni
 export interface BaseIconProps {
     /** Allows you to override the existing behaviour of currentColor. */
     color?: string;
+    /** Setting this will use one of our preset colours instead of the color provided in `color` */
     colorPreset?: 'status-success' | 'status-error' | 'status-warning' | 'status-info';
     /** A label to describe the Icon. */
     label?: string;

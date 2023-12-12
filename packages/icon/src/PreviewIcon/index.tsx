@@ -1,4 +1,5 @@
-import React, {PureComponent} from 'react';
+import React from 'react';
+import {colorPresetMapping} from '../Icon/colorPresetMapping';
 import {Icon, IconSize} from '../Icon';
 import {BaseIconProps} from '../Icon';
 
@@ -6,7 +7,10 @@ interface Props extends BaseIconProps {
     size: IconSize;
 }
 
-const PreviewIcon = ({color = 'currentColor', ...rest}: Props) => {
+const PreviewIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
+
+    const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
+
     return (
         <Icon fill="none" viewBox="0 0 24 24" {...rest}>
             <rect
@@ -16,14 +20,14 @@ const PreviewIcon = ({color = 'currentColor', ...rest}: Props) => {
                 height="14"
                 rx="2"
                 ry="2"
-                stroke={color}
+                stroke={parsedColor}
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
             />
             <path
                 d="M8 21h8M12 17v4"
-                stroke={color}
+                stroke={parsedColor}
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
