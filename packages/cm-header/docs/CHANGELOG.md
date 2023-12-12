@@ -1,3 +1,6 @@
+#### 18.4.0 (12 Dec 2023)
+* Add: standalone `<CmAgencyAdminHeader />` component specifically for rendering the Agency admin panel which requires no `clientId`, no `clientName` and no `clients` to render.
+
 #### 18.3.2 (11 Dec 2023)
 * Fix: Agency active color from `#19a9e5` to `#428cf4`
 

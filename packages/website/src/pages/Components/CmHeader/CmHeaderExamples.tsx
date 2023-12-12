@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {CmHeader} from '@cmds/cm-header';
+import {CmHeader, CmAgencyAdminHeader} from '@cmds/cm-header';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -10,6 +10,21 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
 const controls = [
+    {
+        name: 'Component',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'CmHeader',
+                id: 'cmheader',
+            },
+            {
+                name: 'CmAgencyAdminHeader',
+                id: 'cmagencyadminheader',
+            },
+        ],
+    },
     {
         name: 'View',
         id: 'view',
@@ -29,6 +44,7 @@ const controls = [
         name: 'Account type',
         id: 'accountType',
         type: 'select',
+        viewCategories: ['cmheader'],
         values: [
             {
                 name: 'Agency',
@@ -48,6 +64,7 @@ const controls = [
         name: 'Clients',
         id: 'clients',
         type: 'select',
+        viewCategories: ['cmheader'],
         values: [
             {
                 name: 'None',
@@ -66,6 +83,7 @@ const controls = [
     {
         name: 'Active page',
         type: 'select',
+        viewCategories: ['cmheader'],
         id: 'active',
         values: [
             {
@@ -120,7 +138,7 @@ const controls = [
                 name: 'Customize (admin)',
                 id: 'customize',
             },
-            
+
         ],
     },
     {
@@ -334,6 +352,7 @@ const CmHeaderExamples = () => {
         setupguide: false,
         overview: true,
         notificationCenter: true,
+        viewCategory: 'cmheader',
     });
 
     useEffect(() => {
@@ -354,6 +373,7 @@ const CmHeaderExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -404,7 +424,7 @@ const CmHeaderExamples = () => {
 
     const renderedNotifications = `\n\tnotifications={${JSON.stringify(notification)}}`;
 
-    const displayHeader = (
+    const displayHeader = exampleState.viewCategory === 'cmheader' ? (
         <CmHeader
             {...{
                 permissions: {
@@ -446,7 +466,47 @@ const CmHeaderExamples = () => {
                 siteName: 'Campaign Monitor',
             }}
         />
-    );
+    ) : (<CmAgencyAdminHeader
+        {...{
+        permissions: {
+            automation: exampleState.automation,
+            campaigns: exampleState.campaigns,
+            insights: exampleState.insights,
+            integrations: exampleState.integrations,
+            overview: exampleState.overview,
+            subscribers: exampleState.subscribers,
+            transactional: exampleState.transactional,
+            notificationCenter: exampleState.notificationCenter,
+            setupguide: exampleState.setupguide,
+            admin: exampleState.admin,
+            isCommerceInNewTab: false,
+            commerce: exampleState.commerce,
+            templates: exampleState.templates,
+            clientsettingsrefresh: exampleState.clientsettingsrefresh,
+            smssettingspage: exampleState.smssettingspage,
+            chromeOptions: exampleState.chromeOptions,
+        },
+        actions: {
+            actionOnNotification: () => {},
+        },
+
+        notifications: notification,
+        accountId: '123',
+        active: 'admin',
+        clients: [],
+        accountType: 'Agency',
+        backgroundColor,
+        billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+        billingPlanSelected: exampleState.hasBillingPlanDirect,
+        clientName: 'chrisw',
+        clientId: '7A9C2FC7378FE3A5',
+        email: 'chrisw@campaignmonitor.com',
+        logoUrl: '',
+        name: 'Chris',
+
+        siteName: 'Campaign Monitor',
+    }}
+/>);
 
     return (
         <div>
@@ -483,7 +543,7 @@ const CmHeaderExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`
 import React, {useState, useEffect} from 'react';
-import {HeaderDataProvider, NotificationInboxProvider, CmHeader} from '@cmds/cm-header';
+import {HeaderDataProvider, NotificationInboxProvider, CmHeader, CmAgencyAdminHeader} from '@cmds/cm-header';
 
 // as most data here is handled by the provider, you only need to provide the active page
 const Example = () => (
@@ -492,13 +552,19 @@ const Example = () => (
                 <React.Fragment>
                     {isHeaderReady && (
                         <React.Fragment>
-                            <CmHeader
+                            ${exampleState.viewCategory === 'cmheader' ? `<CmHeader
                                 {...headerData}
                                 actions={actions}
                                 clientData={clientData}
                                 active="${exampleState.active}"
                                 hasErrors={hasErrors}
-                                notifications={notifications} />
+                                notifications={notifications} />` : `<CmAgencyAdminHeader
+                                {...headerData}
+                                actions={actions}
+                                clientData={clientData}
+                                active="admin"
+                                hasErrors={hasErrors}
+                                notifications={notifications} />`}
                             <div>
                                 <h1>The rest of my app</h1>
                                 <p>Weeeeee</p>
