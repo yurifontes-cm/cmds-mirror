@@ -1,6 +1,5 @@
 import React from 'react';
 import {AgencyHeader} from './components/Agency/AgencyHeader';
-import {DirectHeader} from './components/Direct/DirectHeader';
 import './CmHeader.scss';
 import {CHROME_OPTIONS_TYPES, ACCOUNT_TYPES} from './CmHeader.constants';
 import {Notification, Permissions, NotificationInboxActions, AccountType, Client} from './CmHeader.types';
@@ -13,7 +12,7 @@ import {NotificationsContextProvider} from './components/Notifications/Notificat
 import {SkipLinks} from './components/SkipLinks/SkipLinks';
 import {ExternalLayer} from './components/ExternalLayer';
 
-export interface CmHeaderProps {
+export interface CmAgencyAdminHeaderProps {
      /** accountType - handled by the request  */
     accountType: AccountType;
     /** accountId - handled by the request  */
@@ -29,9 +28,9 @@ export interface CmHeaderProps {
     /** Billing plan source - handled by the request */
     billingPlanSource: string;
     /** clientId - handled by the request */
-    clientId: string;
+    clientId?: string;
     /** Shows the client name - handled by the request */
-    clientName: string;
+    clientName?: string;
     /** Custom slot for added content next to the member navigation */
     customSlot?: React.ReactNode;
     /** Email address - handled by the request */
@@ -74,7 +73,7 @@ const CmAgencyAdminHeader = ({
     clients = [],
     email = 'blackhole@myemail.com',
     name = '',
-    clientName,
+    clientName = '',
     logoUrl,
     notifications = [],
     permissions = {
@@ -101,7 +100,7 @@ const CmAgencyAdminHeader = ({
     },
     siteName = 'Site',
     hasErrors,
-}: CmHeaderProps) => {
+}: CmAgencyAdminHeaderProps) => {
     const backgroundHexColor = backgroundColor || '#19a9e5';
 
     const {chromeOptions, admin, isCommerceInNewTab} = permissions;
