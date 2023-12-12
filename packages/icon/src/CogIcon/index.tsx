@@ -1,4 +1,5 @@
 import React from 'react';
+import {colorPresetMapping} from '../Icon/colorPresetMapping';
 import {Icon, IconSize} from '../Icon';
 import {BaseIconProps} from '../Icon';
 
@@ -8,12 +9,16 @@ interface Props extends BaseIconProps {
 
 const CogIcon = ({
     color = 'currentColor',
+    colorPreset,
     ...props
 }: Props) => {
+
+    const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
+
     return (
         <Icon
             fill="none"
-            stroke={color}
+            stroke={parsedColor}
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"

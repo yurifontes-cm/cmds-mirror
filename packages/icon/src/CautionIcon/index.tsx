@@ -1,4 +1,5 @@
-import React, {PureComponent} from 'react';
+import React from 'react';
+import {colorPresetMapping} from '../Icon/colorPresetMapping';
 import {Icon, IconSize} from '../Icon';
 import {BaseIconProps} from '../Icon';
 
@@ -8,7 +9,9 @@ interface Props extends BaseIconProps {
 }
 
 
-const CautionIcon = ({color = 'currentColor', ...rest}: Props) => {
+const CautionIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
+
+    const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
         <Icon viewBox="0 0 28 28" {...rest}>
@@ -23,7 +26,7 @@ const CautionIcon = ({color = 'currentColor', ...rest}: Props) => {
                 <mask fill="#fff" id="caution-b">
                     <use xlinkHref="#caution-a" />
                 </mask>
-                <circle cx="14" cy="14" r="13" stroke={color} strokeWidth="2" />
+                <circle cx="14" cy="14" r="13" stroke={parsedColor} strokeWidth="2" />
                 <g mask="url(#caution-b)">
                     <g transform="translate(6 6)">
                         <mask fill="#fff" id="caution-d">
@@ -31,7 +34,7 @@ const CautionIcon = ({color = 'currentColor', ...rest}: Props) => {
                         </mask>
                         <use fill="currentColor" fillRule="nonzero" xlinkHref="#caution-c" />
                         <g mask="url(#caution-d)">
-                            <path d="M0 0h16v16H0z" fill={color} />
+                            <path d="M0 0h16v16H0z" fill={parsedColor} />
                         </g>
                     </g>
                 </g>
