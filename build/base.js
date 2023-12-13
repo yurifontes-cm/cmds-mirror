@@ -21,9 +21,9 @@ module.exports = function(env = 'dev') {
     };
 
     return {
-        entry: {
-            // Based on the cwd
-        },
+        // entry: {
+        //     // Based on the cwd
+        // },
 
         devtool: false,
 

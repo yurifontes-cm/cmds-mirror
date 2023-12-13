@@ -15,7 +15,7 @@
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
     "build:rollup": "npx rollup --config ../../build/rollup.config.js",
-    "build:webpack": "npx webpack -p --config ../../build/base.js --preset react",
+    "build:webpack": "npx webpack -p --config ../../build/base.js",
     "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/action-bar",
     "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
