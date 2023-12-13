@@ -385,6 +385,38 @@ const controls = [
         ],
     },
     {
+        name: 'Preset',
+        id: 'colorPreset',
+        viewCategories: ['component-icon'],
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Success',
+                id: 'status-success',
+            },
+            {
+                name: 'Error',
+                id: 'status-error',
+            },
+            {
+                name: 'Warning',
+                id: 'status-warning',
+            },
+            {
+                name: 'Info',
+                id: 'status-info',
+            },
+            {
+                name: 'Brand',
+                id: 'brand',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         viewCategories: ['component-icon', 'component-multi'],
@@ -437,6 +469,7 @@ const controlSetup = {
         symbol: 'star',
         state: 'active',
         isExactSize: false,
+        colorPreset: undefined,
     },
 }
 
@@ -498,6 +531,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
         ThumbsDownIcon,
     };
 
+    const {colorPreset} = exampleState;
+
+    const hasColorPreset = colorPreset !== 'none';
+
     const Tag = IconByType[exampleState.icon];
 
     const specialProps =
@@ -516,6 +553,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             {exampleState.viewCategory === 'component-icon'
                 ? <Tag
                         size={exampleState.size}
+                        colorPreset={hasColorPreset ? colorPreset : undefined}
                         color={exampleState.color}
                         isExactSize={exampleState.isExactSize}
                         {...specialProps}

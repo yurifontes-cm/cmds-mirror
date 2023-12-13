@@ -5,13 +5,13 @@ import './Icon.scss';
 
 export type IconSize = '8' | '16' | '20' | '24' | '28' | '32' | '40' | '64' | 'tiny' | 'small' | 'base' | 'medium' | 'x-large';
 
-export type IconPresetColors = 'status-success' | 'status-error' | 'status-warning' | 'status-info';
+export type IconPresetColors = 'status-success' | 'status-error' | 'status-warning' | 'status-info' | 'brand';
 
 export interface BaseIconProps {
     /** Allows you to override the existing behaviour of currentColor. */
     color?: string;
     /** Setting this will use one of our preset colours instead of the color provided in `color` */
-    colorPreset?: 'status-success' | 'status-error' | 'status-warning' | 'status-info';
+    colorPreset?: 'status-success' | 'status-error' | 'status-warning' | 'status-info' | 'brand';
     /** A label to describe the Icon. */
     label?: string;
     /** Signals if the icon’s SVG is an inline element. */
