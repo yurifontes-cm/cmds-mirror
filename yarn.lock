@@ -1746,10 +1746,10 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/icon@^13.0.0":
-  version "13.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-13.0.0.tgz#94e565d50b11d11717f7a604d4fb5239a306b5d1"
-  integrity sha512-joD/Q9SSs3PXN+olTE9hiJFK+WeNT/rj4MLhG1VBVHomfcYDLFv+WpXzyhmM/NT0U/7ldE8Yg1CL1ZbrsynfDQ==
+"@cmds/icon@^13.1.0":
+  version "13.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-13.1.0.tgz#33b4fbab2cbe0fed2fd431b87aa05c3f5edf7e47"
+  integrity sha512-zOQvX4WKn7eFsptbLpjf8Mb4U+Cga6n3+7fnuj7AnWityQSXEDWqF5foThc8Kx7UqPqWKO1fuxIvJ46u6h0E+g==
   dependencies:
     "@cmds/css-internal" "^9.0.0"
     "@solar/react-preview-app" "^1.1.2"
