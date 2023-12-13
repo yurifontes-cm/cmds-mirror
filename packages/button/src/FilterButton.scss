@@ -4,6 +4,7 @@
 :root {
     --cmds-interface-filter-button-active-text-color: $cmds-g-button-secondary-text-color;
     --cmds-interface-filter-button-active-background-color: $cmds-g-color-light-grey;
+    --cmds-interface-filter-button-padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
 }
 
 .cmds-filter-button {
@@ -23,7 +24,7 @@
     color: var(--cmds-g-button-secondary-text-color, $cmds-g-button-secondary-text-color);
     font-weight: $cmds-g-font-weight-bold;
     line-height: 1;
-    padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
+    padding: var(--cmds-interface-filter-button-padding);
 }
 
 .cmds-filter-button.is-active .cmds-filter-button__text-btn {
