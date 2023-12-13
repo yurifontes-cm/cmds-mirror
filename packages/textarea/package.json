@@ -45,8 +45,8 @@
     "@solar/react-preview-app": "^1.1.2"
   },
   "peerDependencies": {
-    "@cmds/form-hint": "^4.0.0",
-    "react": "^16.13.1"
+    "@cmds/form-hint": ">=4.0.0",
+    "react": ">=16.0.0"
   },
   "devDependencies": {
     "@cmds/css-internal": "^9.0.0",

@@ -53,6 +53,6 @@
     "postcss": "^7.0.18"
   },
   "peerDependencies": {
-    "react": "^16.13.1"
+    "react": ">=16.0.0"
   }
 }
