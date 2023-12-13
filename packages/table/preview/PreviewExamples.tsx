@@ -129,8 +129,12 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Bottom border',
+                name: 'Table has bottom border',
                 id: 'hasBorderBottom',
+            },
+            {
+                name: 'Table header has bottom border',
+                id: 'headerHasBorderBottom',
             },
             {
                 name: 'Sticky header',
@@ -247,6 +251,7 @@ const controlSetup = {
         textAlign: 'default',
         verticalAlign: 'middle',
         hasBorderBottom: false,
+        headerHasBorderBottom: false,
         isSticky: false,
         hasStickyOffset: false,
         isSelectable: false,
@@ -338,6 +343,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <TableHeader
                         id={tableId}
                         hasActions={exampleState.tableRow === 'component' ? true : false}
+                        hasBorderBottom={exampleState.headerHasBorderBottom}
                         isSelectAllIndeterminate={isIndeterminateSelected}
                         isSelectAllChecked={isAllSelected}
                         onSelectAllChange={showSelectAllCheckbox ? toggleSelectAll : null}

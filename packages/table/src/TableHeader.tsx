@@ -18,6 +18,10 @@ interface TableHeaderProps {
      */
     hasActions?: boolean;
     /**
+     * Signals if the table header has a bottom border. Will also apply spacing. Turned off by default.
+     */
+    hasBorderBottom?: boolean;
+    /**
      * A unique identifier for the component.
      */
     id: string;
@@ -39,6 +43,7 @@ const TableHeader = ({
     children,
     className,
     hasActions = true,
+    hasBorderBottom = false,
     id,
     isSelectAllIndeterminate,
     isSelectAllChecked,
@@ -65,6 +70,7 @@ const TableHeader = ({
             className={classNames({
                 'cmds-table-header': true,
                 'cmds-table-header--is-indeterminate': isSelectAllIndeterminate,
+                'cmds-table-header--has-border-bottom': hasBorderBottom,
             }, className)}
         >
             {onSelectAllChange && (

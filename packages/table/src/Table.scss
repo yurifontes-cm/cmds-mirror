@@ -78,6 +78,13 @@
     vertical-align: top;
 }
 
+.cmds-th__border-bottom {
+    border-bottom: 1px solid var(--cmds-g-color-border-primary-light, $cmds-table-sticky-th-border-color);
+    display: none;
+    height: 1px;
+    width: 100%;
+}
+
 /**
  * Table: Td.
  */
