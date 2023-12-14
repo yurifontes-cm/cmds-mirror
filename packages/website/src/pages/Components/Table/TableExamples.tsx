@@ -76,6 +76,17 @@ const controls = [
         ],
     },
     {
+        name: 'TableHeader options',
+        id: 'tableHeader',
+        type: 'options',
+        values: [
+            {
+                name: 'Has bottom border',
+                id: 'hasBorderBottom',
+            },
+        ],
+    },
+    {
         name: 'Th and Td options',
         id: 'td-th',
         type: 'options',
@@ -205,17 +216,20 @@ const TableExamples = () => {
                 isSelectAllIndeterminate={isIndeterminateSelected[dataSize]}
                 isSelectAllChecked={isAllSelected[dataSize]}
                 onSelectAllChange={exampleState.isSelectable ? toggleSelectAll[dataSize] : undefined}
+                hasBorderBottom={exampleState.hasBorderBottom}
             >
                 <Th
                     className="c-campaigns-table-name"
                     textAlign="left"
                     cellSpacing={exampleState.isSelectable ? 'none' : undefined}
+                    verticalAlign="middle"
                 >
                     Campaign
                 </Th>
                 <Th
                     className="c-campaigns-table-opened"
                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
+                    verticalAlign="middle"
                 >
                     <div className="c-campaigns-table-opened__inner">
                         <div className="c-campaigns-table-opened__text">Opened</div>
@@ -240,12 +254,14 @@ const TableExamples = () => {
                 <Th
                     className="c-campaigns-table-clicked"
                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
+                    verticalAlign="middle"
                 >
                     Clicked
                 </Th>
                 <Th
                     className="c-campaigns-table-recipients"
                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
+                    verticalAlign="middle"
                 >
                     Recipients
                 </Th>
@@ -255,6 +271,7 @@ const TableExamples = () => {
                         'c-campaigns-table-sent': true,
                         'c-campaigns-table-sent--has-custom-actions': exampleState.hasCustomActions,
                     })}
+                    verticalAlign="middle"
                 >
                     Sent
                 </Th>

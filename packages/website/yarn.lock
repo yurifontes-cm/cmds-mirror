@@ -1263,10 +1263,10 @@
   dependencies:
     "@cmds/css-internal" "^9.0.0"
 
-"@cmds/box@^8.0.0":
-  version "8.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/box/-/box-8.0.0.tgz#46f555361d12822e7bc0d325ead02121c22ac727"
-  integrity sha512-n1kjU3zTDcVLEXtB/tl0exQS7RH5OMsEWpqQP3qM5DtWVtZDerG5iCtJDKT+ZUTpoHfZVH1VbSo+3ZfKNUWGRg==
+"@cmds/box@^8.1.0":
+  version "8.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/box/-/box-8.1.0.tgz#d56cba39556ec99b83b3f69fe1127d8a34f1d08d"
+  integrity sha512-bdyC/JsyGW8lqkrkBRouoayeqITYTk7/Qb7zDOvbd6pgvyTxVTQSr/ThdiZPmG8X/FNGk/WCmHNNp+vAaTIGig==
   dependencies:
     "@cmds/css-internal" "^9.0.0"
     "@solar/react-preview-app" "^1.1.2"
@@ -1307,10 +1307,10 @@
     "@solar/react-preview-app" "^1.1.2"
     luxon "^3.3.0"
 
-"@cmds/card@^13.0.0":
-  version "13.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/card/-/card-13.0.0.tgz#93967e711373ea598e360cbf315b81d707b9fa6b"
-  integrity sha512-lerRCaD8YH+gvosmgCqhWFhyigWZWU72/DAoyt/dZ+Sh0lgrLnEqfTfRg3Pa3pEskHDvPZ9YqUeMeiTCiwwLpQ==
+"@cmds/card@^14.0.0":
+  version "14.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/card/-/card-14.0.0.tgz#7317ce8ad888f21c7fa6d4bf47e00e9bd8894317"
+  integrity sha512-mMxWOcpZB8ZPyhz9+88EAUaAtjSQKb+esRn+SXhzXkUULiAU5aHRtrk5pM0bTY7FhaloLTiTc7ZrsW2V7vg4DA==
   dependencies:
     "@cmds/checkbox" "^10.1.5"
     "@cmds/css-internal" "^9.0.0"
@@ -1534,10 +1534,10 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/icon@^13.0.0":
-  version "13.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-13.0.0.tgz#94e565d50b11d11717f7a604d4fb5239a306b5d1"
-  integrity sha512-joD/Q9SSs3PXN+olTE9hiJFK+WeNT/rj4MLhG1VBVHomfcYDLFv+WpXzyhmM/NT0U/7ldE8Yg1CL1ZbrsynfDQ==
+"@cmds/icon@^13.1.0":
+  version "13.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-13.1.0.tgz#33b4fbab2cbe0fed2fd431b87aa05c3f5edf7e47"
+  integrity sha512-zOQvX4WKn7eFsptbLpjf8Mb4U+Cga6n3+7fnuj7AnWityQSXEDWqF5foThc8Kx7UqPqWKO1fuxIvJ46u6h0E+g==
   dependencies:
     "@cmds/css-internal" "^9.0.0"
     "@solar/react-preview-app" "^1.1.2"
@@ -1665,10 +1665,10 @@
     "@solar/react-preview-app" "^1.1.2"
     react-router-dom "5.2.0"
 
-"@cmds/table@^23.0.0":
-  version "23.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/table/-/table-23.0.0.tgz#c240d9e2eccf3a20a1b723efcceae3b2637b3bc9"
-  integrity sha512-5WOMKSg6PcYRnMAJk/2Wl7QnzLIlFg9Kf0esam2e2fFM1qw19zapAAbpex6/CJm9MNaEz1L1hmPP9OBn9vFb5g==
+"@cmds/table@^23.1.0":
+  version "23.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/table/-/table-23.1.0.tgz#ef8dccf3358a4dfd38bd8cb5a668661f74a479bd"
+  integrity sha512-Tj8PI2iFpX1zIg2VIhEDD9p4xGwildFbNNsu+mKD2pxBoQd4liIlva4JljqHsYzLo1XGxFWeZwa5k9+kXbaVOQ==
   dependencies:
     "@cmds/css-internal" "^9.0.0"
     "@solar/react-preview-app" "^1.1.2"

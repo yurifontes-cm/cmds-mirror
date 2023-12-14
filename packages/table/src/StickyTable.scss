@@ -33,13 +33,14 @@
     }
 
     .cmds-table.cmds-table--is-sticky .cmds-th__border-bottom {
-        border-bottom: 1px solid var(--cmds-g-color-border-primary-light, $cmds-table-sticky-th-border-color);
         bottom: 0;
         display: inline-block;
-        height: 1px;
         left: 0;
         position: absolute;
-        width: 100%;
+    }
+
+    .cmds-table.cmds-table--is-sticky .cmds-table-header.cmds-table-header--has-border-bottom .cmds-th {
+        border-bottom: none;
     }
 
     // sticky + density x-compact
