@@ -1,6 +1,6 @@
 {
   "name": "@cmds/button",
-  "version": "24.0.3",
+  "version": "24.1.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",

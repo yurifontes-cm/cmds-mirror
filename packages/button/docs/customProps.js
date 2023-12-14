@@ -93,6 +93,18 @@ const customProps = [
         name: '--cmds-interface-icon-button-flat-primary-focus-ring-weight',
         description: 'Access to change the weight of the blue focus ring for IconButton appearance flat-primary',
     },
+    {
+        name: '--cmds-interface-filter-button-padding',
+        description: 'Access to the padding shorthand for the FilterButton',
+    },
+    {
+        name: '--cmds-interface-filter-button-active-text-color',
+        description: 'Access to the text colour of the FilterButton when active/filtered',
+    },
+    {
+        name: '--cmds-interface-filter-button-active-background-color',
+        description: 'Access to the background colour of the FilterButton when active/filtered',
+    },
 ];
 
 module.exports = customProps;

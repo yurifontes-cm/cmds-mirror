@@ -1281,10 +1281,10 @@
     "@cmds/css-internal" "^8.2.0"
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/button@^24.0.2":
-  version "24.0.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-24.0.2.tgz#378d898b5efc92a1a6e21fee0cbe87a5469de085"
-  integrity sha512-5Algps73OxM5qRC8gHA3P603bGzv4/rFqAYFjIEf2lTW5k2xOFQ5FkRU2vm5z7Jj2Jx0W7Q4EZK3nBqcE857AA==
+"@cmds/button@^24.1.0":
+  version "24.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-24.1.0.tgz#944693a5d443e1908103fb7d8ae997f0499f7ced"
+  integrity sha512-rg8CN2D6nYLdDnZS9vldR/ukoNVOUYr6a/WjAtV8qCEwn4Xdbnb5XQzihFge+0Kqwjj6g8WzVVJh28xIPqHMCQ==
   dependencies:
     "@cmds/css-internal" "^10.0.0"
     "@solar/react-preview-app" "^1.1.2"
@@ -1374,10 +1374,10 @@
     clipboard-copy "^3.1.0"
     prismjs "^1.20.0"
 
-"@cmds/colorpicker@^7.0.0":
-  version "7.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/colorpicker/-/colorpicker-7.0.0.tgz#e02cb08b69f54e1ca4a7455ab05894f5e77b93f1"
-  integrity sha512-3AsSP81tQTO/R1vkbkMjUv62U/tZVk92VqHS/I1FFx9/Vx2m5xIRQG7kzf5WVAF1+ddbFWhN6mRpnvzBA27jHA==
+"@cmds/colorpicker@^8.0.1":
+  version "8.0.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/colorpicker/-/colorpicker-8.0.1.tgz#08cb4f8ec42d636c90a1ee2ca09ee0f452e0a793"
+  integrity sha512-Iem08yv3ykmCoF6qErnJDUhhQp6OZ7PG45f0cmzdWO+PeegUPG+91+Jz9DwSMOs7rwsUwTvmPiP0oI1oGvVMhg==
   dependencies:
     "@cm-utils/clamp" "^3.2.0"
     "@cm-utils/color-string-to-rgb" "^3.2.0"
