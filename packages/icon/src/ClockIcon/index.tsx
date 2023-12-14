@@ -1,4 +1,5 @@
-import React, {PureComponent} from 'react';
+import React from 'react';
+import {colorPresetMapping} from '../Icon/colorPresetMapping';
 import {Icon, IconSize} from '../Icon';
 import {BaseIconProps} from '../Icon';
 
@@ -7,7 +8,10 @@ interface Props extends BaseIconProps {
     color?: string;
 }
 
-const ClockIcon = ({color = 'currentColor', ...rest}: Props) => {
+const ClockIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
+
+    const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
+
     return (
         <Icon
             viewBox="0 0 24 24"
@@ -16,7 +20,7 @@ const ClockIcon = ({color = 'currentColor', ...rest}: Props) => {
             strokeLinejoin="round"
             {...rest}
             fill="none"
-            stroke={color}
+            stroke={parsedColor}
         >
             <circle cx="12" cy="12" r="10" />
             <path d="M12 6v6l4 2" />

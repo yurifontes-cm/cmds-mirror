@@ -1,3 +1,6 @@
+#### 13.1.0 (13 Dec 2023)
+* Add: `colorPreset` to Icon to provide an alternative to looking up the correct colours for states and brand.
+
 #### 13.0.0 (13 Oct 2023)
 * Update: Primary text colour from `#434d5d` to `#2a2941`.
 
