@@ -1,3 +1,6 @@
+#### 24.1.0 (13 Dec 2023)
+* Add: `--cmds-interface-filter-button-padding` custom property for access to FilterButton padding.
+
 #### 24.0.3 (12 Dec 2023)
 Fix: Add `type="button"` to FilterButton.
 
