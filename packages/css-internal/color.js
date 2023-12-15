@@ -665,9 +665,9 @@ export const color = [
     },
     {
         aliasIds: ['$cmds-g-color-link'],
-        id: '$cmds-g-color-blue-600',
+        id: '$cmds-g-color-blue-darker',
         type: 'color',
-        value: '#428cf4',
+        value: '#1a6ee4',
         groupName: 'Blues',
         category: 'Color',
         keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
