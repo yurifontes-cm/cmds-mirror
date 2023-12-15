@@ -506,7 +506,7 @@ export const color = [
         value: '#64748d',
         groupName: 'Greys',
         category: 'Color',
-        keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
+        keywords: ['colors', 'colours', 'grey', 'greys', 'gray', 'grays'],
     },
 
     // legacy - green
