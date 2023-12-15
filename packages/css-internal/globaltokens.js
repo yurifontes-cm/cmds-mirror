@@ -996,6 +996,13 @@ const globalTokens = [
 		"value": "$cmds-g-color-grey-700",
 		"description": "Color of icon button",
 		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"grey",
+			"greys",
+			"gray",
+			"grays",
 			"button",
 			"form",
 			"icon"
