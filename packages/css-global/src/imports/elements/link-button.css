@@ -5,7 +5,7 @@
 .cmds-g-link-button {
     border: none;
     box-sizing: border-box;
-    color: var(--cmds-g-color-link, #428cf4);
+    color: var(--cmds-g-color-link, #1a6ee4);
     display: inline-block;
     font: inherit;
     line-height: 1;
@@ -28,6 +28,6 @@
 
 .cmds-g-link-button:disabled,
 .cmds-g-link-button.is-disabled {
-    color: var(--cmds-g-color-link, #428cf4);
+    color: var(--cmds-g-color-link, #1a6ee4);
     opacity: 0.5;
 }
