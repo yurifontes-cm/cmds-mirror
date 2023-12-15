@@ -39,7 +39,7 @@ import {Tooltip} from '@cmds/tooltip';
 import {DrinksMenu, SimpleDrinksMenu} from '@cmds/drinks-menu';
 
 // navigation
-import {CmHeader} from '@cmds/cm-header';
+import {CmHeader, CmAgencyAdminHeader} from '@cmds/cm-header';
 
 // icons and labels
 // icon
@@ -586,6 +586,62 @@ export const componentThumbnails: ComponentThumbnailMap = {
                         active: 'automation',
                         clients: [],
                         accountType: 'Direct',
+                        backgroundColor: 'ffffff',
+                        billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                        billingPlanSelected: true,
+                        clientName: 'chrisw',
+                        clientId: '7A9C2FC7378FE3A5',
+                        email: 'chrisw@campaignmonitor.com',
+                        logoUrl: '',
+                        name: 'Chris',
+
+                        siteName: 'Campaign Monitor',
+                    }}
+                />
+            </div>
+        </ComponentThumbnail>
+    ),
+    CmAgencyAdminHeader: (href) => (
+        <ComponentThumbnail href={href} scale="0.75">
+            <div style={{width: '1100px'}}>
+                <CmAgencyAdminHeader
+                    {...{
+                        permissions: {
+                            automation: true,
+                            campaigns: true,
+                            insights: true,
+                            integrations: true,
+                            overview: true,
+                            subscribers: true,
+                            transactional: true,
+                            notificationCenter: true,
+                            setupguide: false,
+                            admin: true,
+                            templates: true,
+                            chromeOptions: 'all',
+                        },
+                        actions: {
+                            actionOnNotification: () => {},
+                        },
+
+                        notifications: [
+                            {
+                                title: 'Protect your subscribers’ data',
+                                message:
+                                    'Enable two-step verification to add a second layer of protection to your account.',
+                                linkText: 'Set up now',
+                                notificationType: 1,
+                                link: '',
+                                read: false,
+                                seen: false,
+                                timestamp: '2 hours ago',
+                                timestampUtc: '2 hours ago blah',
+                            },
+                        ],
+                        accountId: '123',
+                        active: 'admin',
+                        clients: [],
+                        accountType: 'Agency',
                         backgroundColor: 'ffffff',
                         billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
                         billingPlanSelected: true,
