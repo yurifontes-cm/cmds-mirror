@@ -44,8 +44,8 @@ const Typography = () => {
                 <div>
                     <Spacing bottom="32" between="16">
                         <HeadingWithLink
-                            component={<h2 className="cmds-docs-heading-size-large">Envelope titles and copy</h2>}
-                            id="typography-envelope"
+                            component={<h2 className="cmds-docs-heading-size-large">Titles and copy</h2>}
+                            id="typography-titles"
                         />
                         <p>
                             When using titles, the elements <code>h1</code> through to <code>h6</code> should be used
