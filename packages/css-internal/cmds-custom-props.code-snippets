@@ -58,7 +58,7 @@
 	"cmds-g-color-link": {
 		"prefix": "--cmds-g-color-link",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #428cf4",
+		"description": "Global custom property interface. Default value #1a6ee4",
 		"body": [
 			"--cmds-g-color-link"
 		]

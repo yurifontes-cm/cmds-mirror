@@ -1,4 +1,4 @@
-#### 11.0.0 (15 Dec 2023)
+#### 11.0.1 (15 Dec 2023)
 * Change: Update `$cmds-g-color-link` to `$cmds-g-color-blue-darker` (`#1a6ee4`).
 * Fix: Update `$cmds-g-font-family` to include Helvetica and Arial between Helvetica Neue and sans-serif.
 

@@ -132,16 +132,15 @@ const globalTokens = [
 		"hidden": false,
 		"type": "global-token",
 		"category": "Color",
-		"value": "$cmds-g-color-blue-600",
+		"value": "$cmds-g-color-blue-darker",
 		"description": "The main link colour for our application",
 		"keywords": [
+			"envelope",
 			"colors",
 			"colours",
-			"legacy",
-			"blue",
-			"blues"
+			"primary"
 		],
-		"actualvalue": "#428cf4"
+		"actualvalue": "#1a6ee4"
 	},
 	{
 		"aliasIds": [],
