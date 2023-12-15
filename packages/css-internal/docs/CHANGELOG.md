@@ -1,3 +1,6 @@
+#### 11.0.2 (15 Dec 2023)
+* Fix: Alias for `$cmds-g-color-link`, for documentation website change only.
+
 #### 11.0.1 (15 Dec 2023)
 * Change: Update `$cmds-g-color-link` to `$cmds-g-color-blue-darker` (`#1a6ee4`).
 * Fix: Update `$cmds-g-font-family` to include Helvetica and Arial between Helvetica Neue and sans-serif.

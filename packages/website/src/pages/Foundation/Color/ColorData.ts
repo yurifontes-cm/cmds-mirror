@@ -90,7 +90,7 @@ export const feedbackColours = [
 export const linksColours = [
     {
         id: 'primary-link',
-        color: '#428cf4',
+        color: '#1a6ee4',
         textColor: 'rgba(255, 255, 255, 0.8)',
         description: 'Primary link style',
         title: 'Primary',
