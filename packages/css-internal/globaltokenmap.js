@@ -6,14 +6,19 @@ const globalTokenMap = {
 		"actualvalue": "#2a2941",
 		"displayProperty": "background"
 	},
+	"$cmds-g-color-text-secondary": {
+		"id": "$cmds-g-color-text-secondary",
+		"actualvalue": "#64748d",
+		"displayProperty": "background"
+	},
 	"$cmds-g-color-text-secondary-dark": {
 		"id": "$cmds-g-color-text-secondary-dark",
-		"actualvalue": "#717a8a",
+		"actualvalue": "#64748d",
 		"displayProperty": "background"
 	},
 	"$cmds-g-color-text-secondary-medium": {
 		"id": "$cmds-g-color-text-secondary-medium",
-		"actualvalue": "#8e9aad",
+		"actualvalue": "#64748d",
 		"displayProperty": "background"
 	},
 	"$cmds-g-color-text-secondary-light": {
@@ -48,7 +53,7 @@ const globalTokenMap = {
 	},
 	"$cmds-g-color-link-secondary": {
 		"id": "$cmds-g-color-link-secondary",
-		"actualvalue": "#717a8a",
+		"actualvalue": "#64748d",
 		"displayProperty": "background"
 	},
 	"$cmds-g-color-text-status-badge-positive": {
@@ -273,7 +278,7 @@ const globalTokenMap = {
 	},
 	"$cmds-g-icon-button-none-icon-color": {
 		"id": "$cmds-g-icon-button-none-icon-color",
-		"actualvalue": "#8e9aad",
+		"actualvalue": "#8a8b93",
 		"displayProperty": "background"
 	},
 	"$cmds-g-icon-button-none-hover-icon-color": {
