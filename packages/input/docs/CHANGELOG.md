@@ -1,3 +1,6 @@
+#### 20.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 19.1.0 (8 Dec 2023)
 * Add: ability to set the counter position of the input with `counterPosition`.
 

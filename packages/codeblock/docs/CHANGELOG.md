@@ -1,3 +1,6 @@
+#### 7.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 6.0.0 (12 Oct 2023)
 * Update default color for the no-syntax version of Codeblock.
 

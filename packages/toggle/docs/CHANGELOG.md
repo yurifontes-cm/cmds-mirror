@@ -1,3 +1,6 @@
+#### 11.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 10.0.0 (13 Oct 2023)
 * Update: Label text colour from `#5d5d65` to `#2a2941`.
 * Update: Primary text colour from `#434d5d` to `#2a2941`.

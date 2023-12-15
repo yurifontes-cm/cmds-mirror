@@ -1,3 +1,6 @@
+#### 9.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 8.1.0 (11 Dec 2023)
 * Add: New property `type` with new `enclosed` value for use in areas with dark backgrounds or inside of already bordered areas.
 

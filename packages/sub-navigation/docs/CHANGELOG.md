@@ -1,3 +1,6 @@
+#### 4.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 3.0.0 (1 Nov 2023)
 * Remove: Graphik font family declaration. The component will now inherit its font family from the parent element.
 * Fix: Update font weight for active SubNavigationItem from medium to bold. This is to maintain the bold appearance as a result of removing Graphik.

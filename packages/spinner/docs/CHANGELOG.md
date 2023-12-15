@@ -1,3 +1,6 @@
+#### 8.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 7.1.0 (18 Oct 2023)
 * Add: `qa-spinner` class to component.
 

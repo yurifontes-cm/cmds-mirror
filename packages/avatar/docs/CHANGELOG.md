@@ -1,3 +1,6 @@
+#### 4.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 3.0.0 (12 Oct 2023)
 * Update: Primary text colour from `#434d5d` to `#2a2941`.
 

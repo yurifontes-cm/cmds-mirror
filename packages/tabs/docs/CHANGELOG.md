@@ -1,5 +1,8 @@
+#### 12.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 11.0.0 (12 Oct 2023)
-* Change: default text color from `#434d5d` to `#2a2941`
+* Change: Primary text color from `#434d5d` to `#2a2941`.
 
 #### 10.0.0 (13 Jan 2023)
 * Change: Deprecate `bright` appearance.

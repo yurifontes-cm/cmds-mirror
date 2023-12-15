@@ -137,7 +137,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-card-title-link-hover-color',
-		'value': '$cmds-g-color-blue-600',
+		'value': '$cmds-g-color-blue-darker',
 		category: categories.color,
 		displayProperty: 'background',
 	},

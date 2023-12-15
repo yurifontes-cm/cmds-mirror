@@ -1,3 +1,6 @@
+#### 9.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 8.0.1 (11 Dec 2023)
 * Fix: casing of `Swatchpicker` file.
 

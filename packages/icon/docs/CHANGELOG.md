@@ -1,3 +1,6 @@
+#### 14.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 13.1.0 (13 Dec 2023)
 * Add: `colorPreset` to Icon to provide an alternative to looking up the correct colours for states and brand.
 

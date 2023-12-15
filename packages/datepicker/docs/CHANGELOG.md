@@ -1,3 +1,6 @@
+#### 5.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 4.0.0 (18 Oct 2023)
 * Update: Primary text colour from `#434d5d` to `#2a2941`.
 * Fix: type error internally with dateinput.

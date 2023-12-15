@@ -1,3 +1,6 @@
+#### 19.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 18.4.0 (12 Dec 2023)
 * Add: standalone `<CmAgencyAdminHeader />` component specifically for rendering the Agency admin panel which requires no `clientId`, no `clientName` and no `clients` to render.
 

@@ -1,5 +1,5 @@
 #### 21.0.1 (15 Dec 2023)
-* Update: `css-internal-package`.
+* Update: `css-internal` package.
 * Update: Link colour of global component markup from `#428cf4` to `#1a6ee4`.
 * Change: `cmds-typography-body` font stack from Open Sans to Helvetica Neue.
 

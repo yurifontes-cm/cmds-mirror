@@ -1,3 +1,6 @@
+#### 16.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 15.1.0 (8 Dec 2023)
 * Add: `enclosed` banner type for situations where the `<Banner>` needs to live in smaller spaces, within boxes, or dialogs.
 

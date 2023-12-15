@@ -1,3 +1,6 @@
+#### 12.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 11.0.0 (1 Nov 2023)
 * Change: Font stack from Graphik to Open Sans and font weight from 500 to 600 in CreateDialog panel title.
 

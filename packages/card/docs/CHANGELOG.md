@@ -1,3 +1,6 @@
+#### 7.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 14.0.0 (11 Dec 2023)
 * Remove: `defaultMenuPosition` property. The OverflowMenu will now always be positioned `right` unless there is not enough space in the viewport,
 in which case it will be positioned in the opposite direction.

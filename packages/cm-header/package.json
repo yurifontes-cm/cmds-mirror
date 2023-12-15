@@ -61,7 +61,7 @@
   },
   "devDependencies": {
     "@cmds/css-global": "^15.1.2",
-    "@cmds/css-internal": "^9.0.0",
+    "@cmds/css-internal": "^11.0.1",
     "@cmds/divider": "^3.4.6",
     "@cmds/icon": "^12.5.2",
     "@cmds/input": "^15.0.1",

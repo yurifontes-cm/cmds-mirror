@@ -14,6 +14,15 @@
   dependencies:
     "@cmds/css-internal" "^5.3.0"
 
+"@cmds/css-internal@^11.0.1":
+  version "11.0.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-11.0.1.tgz#9317f2ab652ed3c4132d29f5b590f7db6738a366"
+  integrity sha512-8LHu4rGlsAwXvIMuQ+N197Z+J3I9yxftnhFFxWFR4Azd0mHfa1mBqGKeKhMNylM841niblEpeoga8bufPwVlGg==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    "@solar/react-preview-app" "^1.1.2"
+    esm "^3.2.25"
+
 "@cmds/css-internal@^5.3.0":
   version "5.6.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-5.6.1.tgz#d12c13a8773ecc292ad35698fa5b1aaeec9d803f"
@@ -28,15 +37,6 @@
   integrity sha512-NxC7Hue94oLgCTuywV07gMKldUAM6J+gPs35ldyTacJhSV8gCeNZF2jfiWW/FnZa5B7zKFx+q+Scj2sBAvRO2A==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
-    esm "^3.2.25"
-
-"@cmds/css-internal@^9.0.0":
-  version "9.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-9.0.0.tgz#09d387cf58a59595a5a567282089051da6ea16c0"
-  integrity sha512-VatqkpqdgDtVCrZ3TviRH9iG1ONo2kPje/jcPJyYOQ4ebl65sIf62deHQsBhpXJowrtOId9UeHEMlptLoy32pA==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
 "@cmds/icon@^12.8.0":

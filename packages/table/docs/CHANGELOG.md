@@ -1,3 +1,6 @@
+#### 24.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 23.1.0 (13 Dec 2023)
 * Add: `hasBorderBottom` prop to apply bottom border and spacing to TableHeader. This will match the appearance of the sticky header.
 

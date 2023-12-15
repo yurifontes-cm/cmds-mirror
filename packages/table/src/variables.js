@@ -54,7 +54,7 @@ const variables = [
     },
     {
         'id': '$cmds-table-tr-hover-anchor-color',
-        'value': '$cmds-g-color-blue-600',
+        'value': '$cmds-g-color-blue-darker',
         category: categories.color,
         displayProperty: 'background',
     },

@@ -1,3 +1,6 @@
+#### 25.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 24.1.0 (13 Dec 2023)
 * Add: `--cmds-interface-filter-button-padding` custom property for access to FilterButton padding.
 

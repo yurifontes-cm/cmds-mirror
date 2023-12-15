@@ -1,5 +1,8 @@
+#### 6.0.0 (15 Dec 2023)
+* Update: Link colour from `#428cf4` to `#1a6ee4`.
+
 #### 5.0.0 (12 Oct 2023)
-* Update primary text color from `434d5d` to `2a2941`.
+* Update primary text color from `#434d5d` to `#2a2941`.
 
 #### 4.3.0 (7 Sep 2023)
 * Add: ability to hide next and previous month arrows.

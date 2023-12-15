@@ -14,10 +14,10 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
   integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
 
-"@cmds/css-internal@^10.0.0":
-  version "10.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-10.0.0.tgz#d67b04e1baed35a7ce290a3a9f9acda45d1394ac"
-  integrity sha512-FUs9xd2Uy8mE5yQuJukGKkK4mLjzVWkyRZCYHehpYzR+6QPNiBsySCMqRFItP24Uh5qth0Jq/GsuC3X94QKSKQ==
+"@cmds/css-internal@^11.0.1":
+  version "11.0.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-11.0.1.tgz#9317f2ab652ed3c4132d29f5b590f7db6738a366"
+  integrity sha512-8LHu4rGlsAwXvIMuQ+N197Z+J3I9yxftnhFFxWFR4Azd0mHfa1mBqGKeKhMNylM841niblEpeoga8bufPwVlGg==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     "@solar/react-preview-app" "^1.1.2"
