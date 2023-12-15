@@ -135,7 +135,7 @@ $cmds-g-color-orange-400: #fb911b;
 $cmds-g-color-status-warning: $cmds-g-color-orange-400; 
 $cmds-g-border-radius-small: 3; 
 $cmds-g-border-radius-large: 6; 
-$cmds-g-font-family: 'Helvetica Neue', sans-serif; 
+$cmds-g-font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
 $cmds-g-font-family-monospace: monospace, monospace; 
 $cmds-g-font-family-graphik: Graphik, 'Helvetica Neue', Helvetica, Arial, sans-serif; 
 $cmds-g-font-family-open-sans: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; 
@@ -174,7 +174,7 @@ $cmds-g-typography-font-title-xl: $cmds-g-font-weight-semi-bold rem(42) / 1.19 $
 $cmds-g-typography-font-title-1: $cmds-g-font-weight-semi-bold rem(36) / 1.17 $cmds-g-font-family-open-sans; 
 $cmds-g-typography-font-title-2: $cmds-g-font-weight-semi-bold rem(24) / 1.42 $cmds-g-font-family-open-sans; 
 $cmds-g-typography-font-subtitle: $cmds-g-font-weight-semi-bold rem(18) / 1.33 $cmds-g-font-family-open-sans; 
-$cmds-g-typography-font-body: $cmds-g-font-weight-normal rem(16) / 1.5 $cmds-g-font-family-open-sans; 
+$cmds-g-typography-font-body: $cmds-g-font-weight-normal rem(16) / 1.5 $cmds-g-font-family; 
 $cmds-g-typography-font-small: $cmds-g-font-weight-normal rem(14) / 1.57 $cmds-g-font-family-open-sans; 
 $cmds-g-typography-font-mini: $cmds-g-font-weight-normal rem(12) / 1 $cmds-g-font-family-open-sans; 
 $cmds-g-typography-font-code: $cmds-g-font-weight-normal rem(16) / 1.5 $cmds-g-font-family-code; 

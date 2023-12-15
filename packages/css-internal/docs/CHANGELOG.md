@@ -1,3 +1,7 @@
+#### 11.0.0 (15 Dec 2024)
+* Change: Update `$cmds-g-color-link` to `$cmds-g-color-blue-darker` (`#1a6ee4`).
+* Fix: Update `$cmds-g-font-family` to include Helvetica and Arial between Helvetica Neue and sans-serif.
+
 #### 10.0.0 (1 Nov 2023)
 * Add: `$cmds-g-font-family-open-sans` for a font stack using Open Sans and Helvetica Neue, Helvetica, Arial, and sans-serif as fallbacks.
 * Change: Font stack from Graphik to Open Sans and font weight from 500 to 600 in:
