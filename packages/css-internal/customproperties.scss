@@ -136,7 +136,7 @@
 --cmds-g-color-status-warning: var(--cmds-g-color-orange-400); 
 --cmds-g-border-radius-small: 3; 
 --cmds-g-border-radius-large: 6; 
---cmds-g-font-family: 'Helvetica Neue', sans-serif; 
+--cmds-g-font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
 --cmds-g-font-family-monospace: monospace, monospace; 
 --cmds-g-font-family-graphik: Graphik, 'Helvetica Neue', Helvetica, Arial, sans-serif; 
 --cmds-g-font-family-open-sans: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; 
@@ -175,7 +175,7 @@
 --cmds-g-typography-font-title-1: var(--cmds-g-font-weight-semi-bold) rem(36) / 1.17 var(--cmds-g-font-family-open-sans); 
 --cmds-g-typography-font-title-2: var(--cmds-g-font-weight-semi-bold) rem(24) / 1.42 var(--cmds-g-font-family-open-sans); 
 --cmds-g-typography-font-subtitle: var(--cmds-g-font-weight-semi-bold) rem(18) / 1.33 var(--cmds-g-font-family-open-sans); 
---cmds-g-typography-font-body: var(--cmds-g-font-weight-normal) rem(16) / 1.5 var(--cmds-g-font-family-open-sans); 
+--cmds-g-typography-font-body: var(--cmds-g-font-weight-normal) rem(16) / 1.5 var(--cmds-g-font-family); 
 --cmds-g-typography-font-small: var(--cmds-g-font-weight-normal) rem(14) / 1.57 var(--cmds-g-font-family-open-sans); 
 --cmds-g-typography-font-mini: var(--cmds-g-font-weight-normal) rem(12) / 1 var(--cmds-g-font-family-open-sans); 
 --cmds-g-typography-font-code: var(--cmds-g-font-weight-normal) rem(16) / 1.5 var(--cmds-g-font-family-code); 
@@ -228,7 +228,7 @@
 --cmds-g-color-text-inactive: var(--cmds-g-color-grey-500); 
 --cmds-g-color-text-error: #ad0201; 
 --cmds-g-label-color: #2a2941; 
---cmds-g-color-link: var(--cmds-g-color-blue-600); 
+--cmds-g-color-link: var(--cmds-g-color-blue-darker); 
 --cmds-g-color-link-destructive: var(--cmds-g-color-red-700); 
 --cmds-g-color-link-secondary: var(--cmds-g-color-grey-800); 
 --cmds-g-color-text-status-badge-positive: var(--cmds-g-color-green-900); 

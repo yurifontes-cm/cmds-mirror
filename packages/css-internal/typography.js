@@ -4,7 +4,7 @@ export const fontFamily = [
                aliasIds: [],
                type: 'font',
                id: '$cmds-g-font-family',
-               value: `'Helvetica Neue', sans-serif`,
+               value: `'Helvetica Neue', Helvetica, Arial, sans-serif`,
                keywords: ['font', 'fonts', 'font family'],
            },
            {
@@ -332,7 +332,7 @@ export const font = [
         aliasIds: [],
         id: '$cmds-g-typography-font-body',
         hidden: false,
-        value: '$cmds-g-font-weight-normal rem(16) / 1.5 $cmds-g-font-family-open-sans',
+        value: '$cmds-g-font-weight-normal rem(16) / 1.5 $cmds-g-font-family',
         type: 'font',
         category: 'Typography',
         keywords: ['font', 'fonts', 'typography'],

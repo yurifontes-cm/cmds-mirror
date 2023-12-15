@@ -200,7 +200,7 @@ const textTokens = [
 
     createGlobalToken({
         id: '$cmds-g-color-link',
-        value: '$cmds-g-color-blue-600',
+        value: '$cmds-g-color-blue-darker',
         description: 'The main link colour for our application',
         category: categories.color,
     }),

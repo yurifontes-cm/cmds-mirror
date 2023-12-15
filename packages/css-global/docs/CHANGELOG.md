@@ -1,3 +1,8 @@
+#### 21.0.0 (15 Dec 2023)
+* Update: `css-internal-package`.
+* Update: Link colour of global component markup from `#428cf4` to `#1a6ee4`.
+* Change: `cmds-typography-body` font stack from Open Sans to Helvetica Neue.
+
 #### 20.0.0 (1 Nov 2023)
 * Change: Font stack from Graphik to Open Sans and font weight from 500 to 600 in:
     * `.cmds-typography-title-xl`
