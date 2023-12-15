@@ -1,4 +1,8 @@
+#### 11.0.3 (16 Dec 2023)
+* Fix: Restore `$cmds-g-color-blue-600`.
+
 #### 11.0.2 (15 Dec 2023)
+⚠️ This version contains breaking changes. `$cmds-g-color-blue-600` was mistakenly removed.
 * Fix: Alias for `$cmds-g-color-link`, for documentation website change only.
 
 #### 11.0.1 (15 Dec 2023)
@@ -22,7 +26,8 @@
 * Change: Update `$cmds-g-form-text-color`, $cmds-g-button-secondary-text-color`, and `$cmds-g-icon-button-none-hover-icon-color` to `$cmds-g-color-text-primary`.
 
 #### 8.4.0 (19 Sep 2023)
-* Add: new colors in preparation for replacement of primary colors. `#64748d` will become `$cmds-g-color-text-secondary-medium` and `#1a6ee4` will become the new `$cmds-g-color-link`. Current names for these are `cmds-g-color-grey-distinct`, and `cmds-g-color-blue-darker`.
+* Add: new colors in preparation for replacement of primary colors. `#64748d` will become `$cmds-g-color-text-secondary-medium` and `#1a6ee4` will become the new `$cmds-g-color-link`. Current names for these are `
+`, and `cmds-g-color-blue-darker`.
 
 #### 8.3.0 (18 Sep 2023)
 * Add: Automatically generated custom property snippets for VS Code `cmds-custom-props.code-snippets`.

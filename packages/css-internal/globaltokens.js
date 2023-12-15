@@ -135,10 +135,10 @@ const globalTokens = [
 		"value": "$cmds-g-color-blue-darker",
 		"description": "The main link colour for our application",
 		"keywords": [
-			"envelope",
 			"colors",
 			"colours",
-			"primary"
+			"blue",
+			"blues"
 		],
 		"actualvalue": "#1a6ee4"
 	},
