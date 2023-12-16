@@ -31,7 +31,6 @@ const globalTokens = [
 		"keywords": [
 			"colors",
 			"colours",
-			"legacy",
 			"grey",
 			"greys",
 			"gray",
@@ -51,7 +50,6 @@ const globalTokens = [
 		"keywords": [
 			"colors",
 			"colours",
-			"legacy",
 			"grey",
 			"greys",
 			"gray",
@@ -71,7 +69,6 @@ const globalTokens = [
 		"keywords": [
 			"colors",
 			"colours",
-			"legacy",
 			"grey",
 			"greys",
 			"gray",
@@ -157,7 +154,6 @@ const globalTokens = [
 		"keywords": [
 			"colors",
 			"colours",
-			"legacy",
 			"blue",
 			"blues"
 		],
@@ -193,7 +189,6 @@ const globalTokens = [
 		"keywords": [
 			"colors",
 			"colours",
-			"legacy",
 			"grey",
 			"greys",
 			"gray",
