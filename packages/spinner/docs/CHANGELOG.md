@@ -1,3 +1,6 @@
+#### 8.0.1 (16 Dec 2023)
+* Fix: Restore missing `$cmds-g-color-blue-600` colour.
+
 #### 8.0.0 (15 Dec 2023)
 * Update: Link colour from `#428cf4` to `#1a6ee4`.
 

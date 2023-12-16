@@ -1,3 +1,6 @@
+#### 21.0.2 (16 Dec 2023)
+* Fix: Restore missing `$cmds-g-color-blue-600` colour.
+
 #### 21.0.1 (15 Dec 2023)
 * Update: `css-internal` package.
 * Update: Link colour of global component markup from `#428cf4` to `#1a6ee4`.
