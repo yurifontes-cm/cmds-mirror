@@ -1,3 +1,6 @@
+#### 12.0.0 (18 Dec 2023)
+* Change: Update `$cmds-g-color-text-secondary-dark`, `$cmds-g-color-text-secondary-medium`, `$cmds-g-color-text-supplementary`, and `$cmds-g-color-link-secondary` to `$cmds-g-color-grey-distinct` (`#64748d`).
+
 #### 11.0.3 (16 Dec 2023)
 * Fix: Restore `$cmds-g-color-blue-600`.
 
