@@ -1,6 +1,6 @@
 {
   "name": "@cmds/inline-dialog",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "A component for popover style behaviour which includes keyboard and focus behaviour",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -41,7 +41,7 @@
     "@cm-utils/dom-focus": "^1.0.0",
     "@cm-utils/react-click-outside": "^3.0.1",
     "@cm-utils/use-previous": "^1.0.1",
-    "@cmds/css-internal": "^11.0.1",
+    "@cmds/css-internal": "^11.0.3",
     "@solar/react-preview-app": "^1.1.2"
   },
   "devDependencies": {

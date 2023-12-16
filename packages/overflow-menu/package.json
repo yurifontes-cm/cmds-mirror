@@ -1,6 +1,6 @@
 {
   "name": "@cmds/overflow-menu",
-  "version": "12.0.0",
+  "version": "12.0.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -57,7 +57,7 @@
   },
   "devDependencies": {
     "@cmds/button": "^14.0.0",
-    "@cmds/css-internal": "^11.0.1",
+    "@cmds/css-internal": "^11.0.3",
     "@cmds/divider": "^3.2.0",
     "@cmds/icon": "^12.7.1",
     "@cmds/tooltip": "^6.1.0",

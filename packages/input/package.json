@@ -1,6 +1,6 @@
 {
   "name": "@cmds/input",
-  "version": "20.0.0",
+  "version": "20.0.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -54,7 +54,7 @@
     "react": ">=16.0.0"
   },
   "devDependencies": {
-    "@cmds/css-internal": "^11.0.1",
+    "@cmds/css-internal": "^11.0.3",
     "@cmds/form-hint": "^5.0.0",
     "@solar/react-input": "^1.0.0",
     "cross-env": "^7.0.2"

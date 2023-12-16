@@ -89,6 +89,7 @@ const tokenMap = {
 	"$cmds-g-color-blue-300": "#a2c6fa",
 	"$cmds-g-color-blue-400": "#63b1f9",
 	"$cmds-g-color-blue-500": "#509cf6",
+	"$cmds-g-color-blue-600": "#428cf4",
 	"$cmds-g-color-blue-700": "#347df1",
 	"$cmds-g-color-blue-800": "#266ef0",
 	"$cmds-g-color-blue-900": "#104ce8",

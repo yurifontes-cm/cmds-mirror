@@ -1,6 +1,6 @@
 {
   "name": "@cmds/tabs",
-  "version": "12.0.0",
+  "version": "12.0.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -48,7 +48,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^11.0.1",
+    "@cmds/css-internal": "^11.0.3",
     "@solar/react-preview-app": "^1.1.2",
     "@solar/react-select": "^1.0.1"
   },

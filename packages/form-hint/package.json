@@ -1,6 +1,6 @@
 {
   "name": "@cmds/form-hint",
-  "version": "7.0.0",
+  "version": "7.0.1",
   "description": "An additional piece of text to help describe form elements, or their error states",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -39,7 +39,7 @@
   "private": false,
   "license": "ISC",
   "devDependencies": {
-    "@cmds/css-internal": "^11.0.1",
+    "@cmds/css-internal": "^11.0.3",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {

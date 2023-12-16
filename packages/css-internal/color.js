@@ -673,10 +673,10 @@ export const color = [
         keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
     {
-        aliasIds: ['$cmds-g-color-link'],
-        id: '$cmds-g-color-blue-darker',
+        aliasIds: [],
+        id: '$cmds-g-color-blue-600',
         type: 'color',
-        value: '#1a6ee4',
+        value: '#428cf4',
         groupName: 'Blues',
         category: 'Color',
         keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
@@ -718,6 +718,15 @@ export const color = [
         groupName: 'Sky blues',
         category: 'Color',
         keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
+    },
+    {
+        aliasIds: ['$cmds-g-color-link'],
+        id: '$cmds-g-color-blue-darker',
+        type: 'color',
+        value: '#1a6ee4',
+        groupName: 'Blues',
+        category: 'Color',
+        keywords: ['colors', 'colours', 'blue', 'blues'],
     },
 
     // legacy - red

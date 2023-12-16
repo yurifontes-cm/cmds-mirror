@@ -1,6 +1,6 @@
 {
   "name": "@cmds/banner",
-  "version": "16.0.0",
+  "version": "16.0.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -43,7 +43,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^11.0.1"
+    "@cmds/css-internal": "^11.0.3"
   },
   "peerDependencies": {
     "@cmds/close-button": ">=1.0.1",

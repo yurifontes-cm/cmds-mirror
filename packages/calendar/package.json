@@ -1,6 +1,6 @@
 {
   "name": "@cmds/calendar",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "description": "A component primitive to build calendars and date-based and time pickers from, designed for you to build around with no added popup or input",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -46,7 +46,7 @@
     "@cm-utils/is-date-within-range": "^1.0.0",
     "@cm-utils/min-max": "^1.0.0",
     "@cm-utils/react-click-outside": "^3.0.2",
-    "@cmds/css-internal": "^11.0.1",
+    "@cmds/css-internal": "^11.0.3",
     "@cmds/form-hint": "^4.0.2",
     "@cmds/icon": "^12.7.1",
     "@solar/react-input": "^1.0.0",
