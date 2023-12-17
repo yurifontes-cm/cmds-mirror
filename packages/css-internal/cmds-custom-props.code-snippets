@@ -442,7 +442,7 @@
 	"cmds-g-icon-button-none-icon-color": {
 		"prefix": "--cmds-g-icon-button-none-icon-color",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #8a8b93",
+		"description": "Global custom property interface. Default value #8e9aad",
 		"body": [
 			"--cmds-g-icon-button-none-icon-color"
 		]

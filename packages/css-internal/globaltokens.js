@@ -1002,7 +1002,7 @@ const globalTokens = [
 			"form",
 			"icon"
 		],
-		"actualvalue": "#8a8b93"
+		"actualvalue": "#8e9aad"
 	},
 	{
 		"aliasIds": [],

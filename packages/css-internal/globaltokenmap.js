@@ -278,7 +278,7 @@ const globalTokenMap = {
 	},
 	"$cmds-g-icon-button-none-icon-color": {
 		"id": "$cmds-g-icon-button-none-icon-color",
-		"actualvalue": "#8a8b93",
+		"actualvalue": "#8e9aad",
 		"displayProperty": "background"
 	},
 	"$cmds-g-icon-button-none-hover-icon-color": {

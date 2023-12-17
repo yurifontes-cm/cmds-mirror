@@ -595,7 +595,7 @@ const iconButtons = [
     createGlobalToken({
         id: '$cmds-g-icon-button-none-icon-color',
         value: '$cmds-g-color-grey-700',
-        actualValue: '#8a8b93',
+        actualValue: '#8e9aad',
         category: categories.background,
         keywords: ['button', 'form', 'icon'],
         description: 'Color of icon button',
