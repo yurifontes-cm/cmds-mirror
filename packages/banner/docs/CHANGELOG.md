@@ -1,3 +1,7 @@
+#### 17.0.0 (18 Dec 2023)
+* Change: Make links in `enclosed` Banner type inherit their colour from the parent.
+* Change: Apply container query to centre Banner’s contents when the container is less than 300px width.
+
 #### 16.0.1 (16 Dec 2023)
 * Fix: Restore missing `$cmds-g-color-blue-600` colour.
 
