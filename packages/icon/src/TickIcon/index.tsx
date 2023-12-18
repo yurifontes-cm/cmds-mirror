@@ -6,7 +6,7 @@ import {Icon, IconSize} from '../Icon';
 import {BaseIconProps} from '../Icon';
 
 interface Props extends BaseIconProps {
-    isActive: boolean;
+    isActive?: boolean;
     size: IconSize;
 }
 

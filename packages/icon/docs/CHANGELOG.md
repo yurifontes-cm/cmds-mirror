@@ -1,3 +1,6 @@
+#### 14.0.2 (18 Dec 2023)
+* Fix: Make `isActive` property for TickIcon optional.
+
 #### 14.0.1 (16 Dec 2023)
 * Fix: Restore missing `$cmds-g-color-blue-600` colour.
 
