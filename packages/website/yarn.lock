@@ -1256,10 +1256,10 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/banner@^16.0.1":
-  version "16.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-16.0.1.tgz#b017e2f8b5f54ed5e516654cfb14b8926e85a089"
-  integrity sha512-lOE5yi1IoDdjYgjUSIGy9BhRlPzBfCdu2zo8qvjSHwJJsS27oiRkEYKt9orkFXvdLgYot0EJbdJjz7Tw2PEQfw==
+"@cmds/banner@^17.0.0":
+  version "17.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-17.0.0.tgz#6bc181e4a298288e19ff50209d49571c4f36e1aa"
+  integrity sha512-navevWEejkGS8110s+JWiszmFVmeeiMjWkOL3EIYqdG+QG/YJLGwIX1w8sQG5Ce7i08CWAHzdBmD608UG9ok4g==
   dependencies:
     "@cmds/css-internal" "^11.0.3"
 
