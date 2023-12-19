@@ -21,9 +21,9 @@ module.exports = function(env = 'dev') {
     };
 
     return {
-        entry: {
-            // Based on the cwd
-        },
+        // entry: {
+        //     // Based on the cwd
+        // },
 
         devtool: false,
 
@@ -99,7 +99,6 @@ module.exports = function(env = 'dev') {
             '@cmds/codeblock': '@cmds/codeblock',
             '@cmds/button': '@cmds/button',
             '@cmds/form-hint': '@cmds/form-hint',
-            '@cmds/divider': '@cmds/divider',
             '@cmds/status-badge': '@cmds/status-badge',
             '@cmds/icon': '@cmds/icon',
             '@cmds/input': '@cmds/input',
