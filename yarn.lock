@@ -1452,10 +1452,10 @@
     "@cmds/css-internal" "^8.2.0"
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/button@^25.0.1":
-  version "25.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-25.0.1.tgz#455edbe405319c0f2e54bcba4cb7da834fefb0b4"
-  integrity sha512-4R3UpirctM3/MSTD7HMEV9bmUofqI0WI/pmT7Qp2uO+BEjBJhYOIkM4ZiLdhlv/Wc4Btd2BlB4MqCdPUI+vObA==
+"@cmds/button@^25.1.0":
+  version "25.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-25.1.0.tgz#fcb83d2bd42eb79520f5b154a26280120d9c944c"
+  integrity sha512-Yjq4GYOJCOVK9d1gtHUTA99RNow9IrIykv7YrNYzzTHMX4gj5XQeo/yNk+PgZGBh9eJlOXaIyzIUhmP1W+2T0w==
   dependencies:
     "@cmds/css-internal" "^11.0.3"
     "@solar/react-preview-app" "^1.1.2"
