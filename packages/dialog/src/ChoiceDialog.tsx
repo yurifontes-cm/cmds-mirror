@@ -88,8 +88,8 @@ const ChoiceDialog = ({
                 hasDividers={true}
                 headingSlot={<h1 className="cmds-typography-subtitle">{title}</h1>}
                 isDismissibleOutside={isDismissibleOutside}
-                isContentScrollable={isContentScrollable}
-                isScrollable={isScrollable}
+                // isContentScrollable={isContentScrollable}
+                // isScrollable={isScrollable}
                 onClose={onClose}
                 id={id}
                 isFocusLockDisabled={isFocusLockDisabled}
