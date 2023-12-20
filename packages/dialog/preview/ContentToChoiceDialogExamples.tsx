@@ -172,408 +172,331 @@ const ContentToChoiceDialogExamples = ({controlState: exampleState}) => {
                     }
                 >
                     <React.Fragment>
-                        <div className="cmds-g-layout-grouping">
-                            <div>
-                                <Choice
-                                    checked={checkedRadio === '1'}
-                                    name="choice-examples"
-                                    id="example-choice1"
-                                    onChange={(event) => {
-                                        setCheckedRadio('1');
-                                        setSendStatus(false);
-                                    }}
-                                    type="radio"
-                                    appearance="panel"
-                                    label="Immediately"
-                                />
-                            </div>
-                            <div>
-                                <Choice
-                                    checked={checkedRadio === '2'}
-                                    name="choice-examples"
-                                    id="example-choice2"
-                                    onChange={(event) => {
-                                        setCheckedRadio('2');
-                                        setSendStatus(true);
-                                    }}
-                                    type="radio"
-                                    appearance="panel"
-                                    label="Schedule for later"
-                                />
-                            </div>
-                        </div>
-                        <Spacing vertical="x-large">
-                            {isSendStatus ? (
+                        <Spacing bottom="medium">
+                            <div className="cmds-g-layout-grouping">
                                 <div>
-                                    <p>
-                                        This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
-                                    </p>
-                                    <p>
-                                        This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
-                                    </p>
-                                    <p>
-                                        This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
-                                    </p>
-                                    <p>
-                                        This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
-                                    </p>
-                                    <p>
-                                        This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
-                                    </p>
-                                    <p>
-                                        This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
-                                    </p>
-                                    <p>
-                                        This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
-                                    </p>
-                                    <p>
-                                        This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
-                                    </p>
-                                    <p>
-                                        This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
-                                    </p>
-                                    <p>
-                                        This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-
-                                    <ReactClickOutside
-                                        id="tooltip-click-outside"
-                                        excludeSelectors={['#snapshot-list-details-trigger']}
-                                        callback={() => {
-                                            if (!ref.current.scrollStatus) {
-                                                setCalActive(false);
-                                            }
-                                        }}>
-                                        <Input
-                                            value={inputValue}
-                                            id="full-name"
-                                            label="Full name"
-                                            hideLabel={true}
-                                            placeholder="Date"
-                                            onChange={(event) => {
-                                                const {currentTarget} = event;
-
-                                                const {value} = currentTarget;
-
-                                                setInputValue(value);
-                                            }}
-                                            onBlur={(event) => {
-                                                // can also handle blur events and anything an input can use
-                                                console.log('event:', event.currentTarget.value);
-                                                // setCalActive(false);
-                                            }}
-                                            onFocus={() => {
-                                                setCalActive(true);
-                                            }}
-                                        />
-
-                                        <div className="c-cal">
-                                            <div className="c-cal__inner">
-                                                {isCalActive && (
-                                                    <Calendar
-                                                        id="example"
-                                                        numberOfMonths="one"
-                                                        date={{
-                                                            day: 2,
-                                                            month: 2,
-                                                            year: 2020,
-                                                        }}
-                                                        type="single-date"
-                                                        onSelectDate={({day, month, year}) => {
-                                                            setSingleDate({day, month, year});
-                                                        }}
-                                                    />
-                                                )}
-                                            </div>
-                                        </div>
-                                    </ReactClickOutside>
-
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-                                    <p>
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
-                                        quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
-                                        eveniet quas ipsam aliquam laborum sint, quidem est.
-                                    </p>
-
-                                    <ReactClickOutside
-                                        id="tooltip-click-outside"
-                                        excludeSelectors={['#snapshot-list-details-trigger']}
-                                        callback={() => {
-                                            if (!ref.current.scrollStatus) {
-                                                setCalActive(false);
-                                            }
-                                        }}>
-                                        <Input
-                                            value={inputValue}
-                                            id="full-name"
-                                            label="Full name"
-                                            hideLabel={true}
-                                            placeholder="Date"
-                                            onChange={(event) => {
-                                                const {currentTarget} = event;
-
-                                                const {value} = currentTarget;
-
-                                                setInputValue(value);
-                                            }}
-                                            onBlur={(event) => {
-                                                // can also handle blur events and anything an input can use
-                                                console.log('event:', event.currentTarget.value);
-                                                // setCalActive(false);
-                                            }}
-                                            onFocus={() => {
-                                                setCalActive(true);
-                                            }}
-                                        />
-
-                                        <div className="c-cal">
-                                            <div className="c-cal__inner">
-                                                {isCalActive && (
-                                                    <Calendar
-                                                        id="example"
-                                                        numberOfMonths="one"
-                                                        date={{
-                                                            day: 2,
-                                                            month: 2,
-                                                            year: 2020,
-                                                        }}
-                                                        type="single-date"
-                                                        onSelectDate={({day, month, year}) => {
-                                                            setSingleDate({day, month, year});
-                                                        }}
-                                                    />
-                                                )}
-                                            </div>
-                                        </div>
-                                    </ReactClickOutside>
-
-
-        <Typeahead
-            onInputChange={(inputValue) => {
-                setTypeaheadInputValue(inputValue);
-            }}
-            inputValue={typeaheadInputValue}
-            onChange={(selected) => {
-                setTypeaheadSelectedValue(selected);
-            }}
-            value={typeaheadSelectedValue}
-            id="example-typeahead"
-            noOptionsMessage={() => 'No options'}
-            placeholder="Select your name"
-            errorMessage="Please select an option"
-            label="Default typeahead"
-            options={[{"value":"ryan","label":"Ryan"},{"value":"chris","label":"Chris"},{"value":"georgie","label":"Georgie"},{"value":"ryan","label":"Ryan"},{"value":"chris","label":"Chris"},{"value":"georgie","label":"Georgie"},{"value":"ryan","label":"Ryan"},{"value":"chris","label":"Chris"},{"value":"georgie","label":"Georgie"}]}
-        />
+                                    <Choice
+                                        checked={checkedRadio === '1'}
+                                        name="choice-examples"
+                                        id="example-choice1"
+                                        onChange={(event) => {
+                                            setCheckedRadio('1');
+                                            setSendStatus(false);
+                                        }}
+                                        type="radio"
+                                        appearance="panel"
+                                        label="Immediately"
+                                    />
                                 </div>
-                            ) : (
                                 <div>
-                                    <p>This is an immediate send</p>
+                                    <Choice
+                                        checked={checkedRadio === '2'}
+                                        name="choice-examples"
+                                        id="example-choice2"
+                                        onChange={(event) => {
+                                            setCheckedRadio('2');
+                                            setSendStatus(true);
+                                        }}
+                                        type="radio"
+                                        appearance="panel"
+                                        label="Schedule for later"
+                                    />
                                 </div>
-                            )}
+                            </div>
                         </Spacing>
-                    </React.Fragment>
-                </ChoiceDialog>
-            )}
-        </div>
+                        {isSendStatus ? (
+                            <Spacing between="small">
+                                <p>
+                                    This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
+                                </p>
+                                <p>
+                                    This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
+                                </p>
+                                <p>
+                                    This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
+                                </p>
+                                <p>
+                                    This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
+                                </p>
+                                <p>
+                                    This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
+                                </p>
+                                <p>
+                                    This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
+                                </p>
+                                <p>
+                                    This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
+                                </p>
+                                <p>
+                                    This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
+                                </p>
+                                <p>
+                                    This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
+                                </p>
+                                <p>
+                                    This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!) This example is an attempt to rebuild the ContentDialog with the ChoiceDialog so that it can be phased out (if that is possible!)
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+
+                                <ReactClickOutside
+                                    id="tooltip-click-outside"
+                                    excludeSelectors={['#snapshot-list-details-trigger']}
+                                    callback={() => {
+                                        if (!ref.current.scrollStatus) {
+                                            setCalActive(false);
+                                        }
+                                    }}>
+                                    <Input
+                                        value={inputValue}
+                                        id="full-name"
+                                        label="Full name"
+                                        hideLabel={true}
+                                        placeholder="Date"
+                                        onChange={(event) => {
+                                            const {currentTarget} = event;
+
+                                            const {value} = currentTarget;
+
+                                            setInputValue(value);
+                                        }}
+                                        onBlur={(event) => {
+                                            // can also handle blur events and anything an input can use
+                                            console.log('event:', event.currentTarget.value);
+                                            // setCalActive(false);
+                                        }}
+                                        onFocus={() => {
+                                            setCalActive(true);
+                                        }}
+                                    />
+
+                                    <div className="c-cal">
+                                        <div className="c-cal__inner">
+                                            {isCalActive && (
+                                                <Calendar
+                                                    id="example"
+                                                    numberOfMonths="one"
+                                                    date={{
+                                                        day: 2,
+                                                        month: 2,
+                                                        year: 2020,
+                                                    }}
+                                                    type="single-date"
+                                                    onSelectDate={({day, month, year}) => {
+                                                        setSingleDate({day, month, year});
+                                                    }}
+                                                />
+                                            )}
+                                        </div>
+                                    </div>
+                                </ReactClickOutside>
+
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+                                <p>
+                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo unde
+                                    quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
+                                    eveniet quas ipsam aliquam laborum sint, quidem est.
+                                </p>
+
+                                <ReactClickOutside
+                                    id="tooltip-click-outside"
+                                    excludeSelectors={['#snapshot-list-details-trigger']}
+                                    callback={() => {
+                                        if (!ref.current.scrollStatus) {
+                                            setCalActive(false);
+                                        }
+                                    }}>
+                                    <Input
+                                        value={inputValue}
+                                        id="full-name"
+                                        label="Full name"
+                                        hideLabel={true}
+                                        placeholder="Date"
+                                        onChange={(event) => {
+                                            const {currentTarget} = event;
+
+                                            const {value} = currentTarget;
+
+                                            setInputValue(value);
+                                        }}
+                                        onBlur={(event) => {
+                                            // can also handle blur events and anything an input can use
+                                            console.log('event:', event.currentTarget.value);
+                                            // setCalActive(false);
+                                        }}
+                                        onFocus={() => {
+                                            setCalActive(true);
+                                        }}
+                                    />
+
+                                    <div className="c-cal">
+                                        <div className="c-cal__inner">
+                                            {isCalActive && (
+                                                <Calendar
+                                                    id="example"
+                                                    numberOfMonths="one"
+                                                    date={{
+                                                        day: 2,
+                                                        month: 2,
+                                                        year: 2020,
+                                                    }}
+                                                    type="single-date"
+                                                    onSelectDate={({day, month, year}) => {
+                                                        setSingleDate({day, month, year});
+                                                    }}
+                                                />
+                                            )}
+                                        </div>
+                                    </div>
+                                </ReactClickOutside>
+                                <Typeahead
+                                    onInputChange={(inputValue) => {
+                                        setTypeaheadInputValue(inputValue);
+                                    }}
+                                    inputValue={typeaheadInputValue}
+                                    onChange={(selected) => {
+                                        setTypeaheadSelectedValue(selected);
+                                    }}
+                                    value={typeaheadSelectedValue}
+                                    id="example-typeahead"
+                                    noOptionsMessage={() => 'No options'}
+                                    placeholder="Select your name"
+                                    errorMessage="Please select an option"
+                                    label="Default typeahead"
+                                    options={[
+                                        {"value":"ryan","label":"Ryan"},
+                                        {"value":"chris","label":"Chris"},
+                                        {"value":"georgie","label":"Georgie"},
+                                        {"value":"sam","label":"Sam"},
+                                        {"value":"clem","label":"Clem"},
+                                        {"value":"liam","label":"Liam"},
+                                        {"value":"david","label":"David"},
+                                        {"value":"tommy","label":"Tommy"},
+                                        {"value":"rusty","label":"Rusty"}
+                                    ]}
+                                />
+                            </Spacing>
+                        ) : (
+                            <div>
+                                <p>This is an immediate send</p>
+                            </div>
+                        )}
+                </React.Fragment>
+            </ChoiceDialog>
+        )}
+    </div>
     );
 };
 

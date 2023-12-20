@@ -22,10 +22,6 @@ interface ChoiceDialogProps {
      */
     hasCloseButton?: boolean;
     /**
-     * Signals if the scrolling of the Dialog content is on or off. Can be turned off when popup items such as the [Typeahead](/#/components/typeahead) increase the contents of the Dialog.
-     */
-    isContentScrollable?: boolean;
-    /**
      * Allows the Dialog to be dismissed by clicking the area outside of it.
      */
     isDismissibleOutside?: boolean;
@@ -34,13 +30,10 @@ interface ChoiceDialogProps {
      */
     isFocusLockDisabled?: boolean;
     /**
-     * Signals if the footer remains fixed at the bottom of the dialog while scrolling.
+     * Signals if the footer remains fixed at the bottom of the dialog while scrolling. This also maximises the available
+     * vertical space by making the header and content areas scroll together.
      */
     isFooterSticky?: boolean;
-    /**
-     * Enables the entire Dialog to be scrollable. Recommended when there is a large amount of content.
-     */
-    isScrollable?: boolean;
     /**
      * A hook to fire when the dialog close button is clicked. To be set in the parent component.
      */
@@ -65,11 +58,9 @@ const ChoiceDialog = ({
     id = 'choice',
     children,
     hasCloseButton,
-    isContentScrollable,
     isDismissibleOutside = false,
     isFocusLockDisabled = false,
     isFooterSticky,
-    isScrollable,
     width = '652px',
     primaryButtonSlot,
     secondaryButtonSlot
@@ -88,8 +79,6 @@ const ChoiceDialog = ({
                 hasDividers={true}
                 headingSlot={<h1 className="cmds-typography-subtitle">{title}</h1>}
                 isDismissibleOutside={isDismissibleOutside}
-                // isContentScrollable={isContentScrollable}
-                // isScrollable={isScrollable}
                 onClose={onClose}
                 id={id}
                 isFocusLockDisabled={isFocusLockDisabled}
