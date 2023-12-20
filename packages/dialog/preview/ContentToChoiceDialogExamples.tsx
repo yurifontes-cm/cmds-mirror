@@ -7,6 +7,7 @@ import {Input} from '@cmds/input';
 import {Spacing} from '@cmds/spacing';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {ChoiceDialog} from '../src/ChoiceDialog';
+import {Typeahead} from '@cmds/typeahead';
 // import './ContentDialogPreview.scss';
 
 const controls = [
@@ -55,20 +56,16 @@ const controls = [
                 id: 'isFooterSticky',
             },
             {
-                name: 'Footer slot',
-                id: 'hasFooterSlot',
-            },
-            {
-                name: 'Dividers',
-                id: 'hasDividers',
-            },
-            {
                 name: 'Dismissible outside',
                 id: 'isDismissibleOutside',
             },
             {
-                name: 'Footer hidden',
-                id: 'isFooterHidden',
+                name: 'Whole dialog scrollable',
+                id: 'isScrollable',
+            },
+            {
+                name: 'Contents of dialog are scrollable',
+                id: 'isContentScrollable',
             },
         ],
     },
@@ -95,10 +92,7 @@ const controlSetup = {
         width: '962px',
         hasPrimaryButton: true,
         hasSecondaryButton: true,
-        hasFooterSlot: true,
-        hasDividers: true,
         isDismissibleOutside: false,
-        isFooterHidden: false,
         isFooterSticky: true,
         theme: 'theme-none',
     },
@@ -109,10 +103,7 @@ const ContentToChoiceDialogExamples = ({controlState: exampleState}) => {
         width,
         hasPrimaryButton,
         hasSecondaryButton,
-        hasFooterSlot,
-        hasDividers,
         isDismissibleOutside,
-        isFooterHidden,
         isFooterSticky,
     } = exampleState;
 
@@ -129,6 +120,11 @@ const ContentToChoiceDialogExamples = ({controlState: exampleState}) => {
 
     const ref = useRef({scrollStatus: false});
 
+
+    const [typeaheadInputValue, setTypeaheadInputValue] = useState('');
+
+    const [typeaheadSelectedValue, setTypeaheadSelectedValue] = useState(undefined);
+
     return (
         <div className={classNames({
             [`c-preview-dialog-${exampleState.theme}-theme`]: exampleState.theme,
@@ -141,17 +137,14 @@ const ContentToChoiceDialogExamples = ({controlState: exampleState}) => {
                 <ChoiceDialog
                     width={exampleState.width}
                     title="Rebuilding ContentDialog from ChoiceDialog"
-                    // footerSlot={hasFooterSlot && <div style={{color: '#8e9aad'}}>Step 1 of 2</div>}
                     id="content-dialog-example"
-                    isDismissibleOutside={isDismissibleOutside}
-                    isFooterHidden={isFooterHidden}
+                    isContentScrollable={exampleState.isContentScrollable}
+                    isDismissibleOutside={exampleState.isDismissibleOutside}
+                    isScrollable={exampleState.isScrollable}
                     isFooterSticky={isFooterSticky}
                     onClose={() => {
                         setDialogActive(false);
                         console.log('closed');
-                    }}
-                    onOpen={() => {
-                        console.log('opened');
                     }}
                     primaryButtonSlot={
                         hasPrimaryButton && (
@@ -500,6 +493,76 @@ const ContentToChoiceDialogExamples = ({controlState: exampleState}) => {
                                         quod porro odio repellat sed aut qui asperiores inventore quisquam corporis
                                         eveniet quas ipsam aliquam laborum sint, quidem est.
                                     </p>
+
+                                    <ReactClickOutside
+                                        id="tooltip-click-outside"
+                                        excludeSelectors={['#snapshot-list-details-trigger']}
+                                        callback={() => {
+                                            if (!ref.current.scrollStatus) {
+                                                setCalActive(false);
+                                            }
+                                        }}>
+                                        <Input
+                                            value={inputValue}
+                                            id="full-name"
+                                            label="Full name"
+                                            hideLabel={true}
+                                            placeholder="Date"
+                                            onChange={(event) => {
+                                                const {currentTarget} = event;
+
+                                                const {value} = currentTarget;
+
+                                                setInputValue(value);
+                                            }}
+                                            onBlur={(event) => {
+                                                // can also handle blur events and anything an input can use
+                                                console.log('event:', event.currentTarget.value);
+                                                // setCalActive(false);
+                                            }}
+                                            onFocus={() => {
+                                                setCalActive(true);
+                                            }}
+                                        />
+
+                                        <div className="c-cal">
+                                            <div className="c-cal__inner">
+                                                {isCalActive && (
+                                                    <Calendar
+                                                        id="example"
+                                                        numberOfMonths="one"
+                                                        date={{
+                                                            day: 2,
+                                                            month: 2,
+                                                            year: 2020,
+                                                        }}
+                                                        type="single-date"
+                                                        onSelectDate={({day, month, year}) => {
+                                                            setSingleDate({day, month, year});
+                                                        }}
+                                                    />
+                                                )}
+                                            </div>
+                                        </div>
+                                    </ReactClickOutside>
+
+
+        <Typeahead
+            onInputChange={(inputValue) => {
+                setTypeaheadInputValue(inputValue);
+            }}
+            inputValue={typeaheadInputValue}
+            onChange={(selected) => {
+                setTypeaheadSelectedValue(selected);
+            }}
+            value={typeaheadSelectedValue}
+            id="example-typeahead"
+            noOptionsMessage={() => 'No options'}
+            placeholder="Select your name"
+            errorMessage="Please select an option"
+            label="Default typeahead"
+            options={[{"value":"ryan","label":"Ryan"},{"value":"chris","label":"Chris"},{"value":"georgie","label":"Georgie"},{"value":"ryan","label":"Ryan"},{"value":"chris","label":"Chris"},{"value":"georgie","label":"Georgie"},{"value":"ryan","label":"Ryan"},{"value":"chris","label":"Chris"},{"value":"georgie","label":"Georgie"}]}
+        />
                                 </div>
                             ) : (
                                 <div>

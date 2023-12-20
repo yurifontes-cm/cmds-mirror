@@ -53,6 +53,34 @@ $cmds-choice-dialog-small-screen-footer-buffer-secondary-action: 80;
     margin-top: rem($cmds-g-space-small);
 }
 
+.cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky .cmds-dialog__footer {
+    background: #fff;
+    bottom: 0;
+    position: sticky;
+}
+
+.cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky {
+    .cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__inner {
+        max-height: none;
+    }
+
+    .cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__content {
+        overflow-y: visible;
+    }
+
+    .cmds-dialog.cmds-dialog--is-scrollable .cmds-dialog__position {
+        overflow-y: visible;
+    }
+
+    .cmds-dialog.cmds-dialog--is-scrollable .cmds-dialog__position--center {
+        align-items: center;
+    }
+
+    .cmds-dialog.cmds-dialog--is-scrollable .cmds-dialog__inner-wrapper {
+        max-height: 100%;
+    }
+}
+
 // 550
 @media (min-width: $cmds-choice-dialog-medium-screen-breakpoint) {
     .cmds-choice-dialog .cmds-dialog {
