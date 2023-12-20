@@ -61,24 +61,21 @@ $cmds-choice-dialog-small-screen-footer-buffer-secondary-action: 80;
     position: sticky;
 }
 
-.cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky {
-    /**
-     * 1. Ensures the background of the content area remains present when scrolling.
-     * 2. Ensures that overflowing contents appear above elements and flow outside the dialog,
-     *    and don’t cause a scrollbar inside the content area.
-     */
+/**
+ * 1. Ensures the background of the content area remains present when scrolling.
+ * 2. Ensures that overflowing contents appear above elements and flow outside the dialog,
+ *    and don’t cause a scrollbar inside the content area.
+ */
+.cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky .cmds-dialog__position {
+    padding: rem($cmds-g-space-small);
+}
 
-    .cmds-dialog__position {
-        padding: rem($cmds-g-space-small);
-    }
+.cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky .cmds-dialog__inner {
+    max-height: none; // [1]
+}
 
-    .cmds-dialog__inner {
-        max-height: none; // [1]
-    }
-
-    .cmds-dialog__content {
-        overflow-y: visible; // [2]
-    }
+.cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky .cmds-dialog__content {
+    overflow-y: visible; // [2]
 }
 
 // 550
