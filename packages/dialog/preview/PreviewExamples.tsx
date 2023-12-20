@@ -10,8 +10,6 @@ import {staticExamples} from './StaticExamples';
 import {createDialogExamples} from './CreateDialogExamples';
 import {alertDialogExamples} from './AlertDialogExamples';
 import {choiceDialogExamples} from './ChoiceDialogExamples';
-import {contentDialogExamples} from './ContentDialogExamples';
-import {contentToChoiceDialogExamples} from './ContentToChoiceDialogExamples';
 import {PromotionalDialog} from '../src';
 import { NewCampaignIllustration } from './Illustration';
 
@@ -471,8 +469,6 @@ const examples = [
     ...alertDialogExamples,
     ...choiceDialogExamples,
     ...createDialogExamples,
-    ...contentDialogExamples,
-    ...contentToChoiceDialogExamples,
     ...staticExamples.map(addControlSetup),
 ];
 

@@ -10,17 +10,9 @@ interface ContentDialogProps {
      */
     contentSlot: React.ReactNode;
     /**
-     * Custom footer slot for the ContentDialog. Displays in the bottom right of the ContentDialog.
-     */
-    footerSlot?: React.ReactNode;
-    /**
      * Signals if the close button is present or not.
      */
     hasCloseButton?: boolean;
-    /**
-     * Signals if dividers are present between the ContentDialog header and content, and the content and actions.
-     */
-    hasDividers?: boolean;
     /**
      * A unique identifier for the component.
      */
@@ -33,10 +25,6 @@ interface ContentDialogProps {
      * Allows focus locking to be disabled.
      */
     isFocusLockDisabled?: boolean;
-    /**
-     * Signals if the footer is hidden.
-     */
-    isFooterHidden?: boolean;
     /**
      * Signals if the footer remains fixed at the bottom of the ContentDialog while scrolling.
      */
@@ -62,10 +50,6 @@ interface ContentDialogProps {
      */
     onClose: () => void;
     /**
-     * A function that is triggered when the ContentDialog is open.
-     */
-    onOpen?: () => void;
-    /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
@@ -73,20 +57,16 @@ interface ContentDialogProps {
 
 const ContentDialog = ({
     contentSlot,
-    footerSlot,
     hasCloseButton = true,
-    hasDividers,
     isDismissibleOutside,
     isFocusLockDisabled,
     isFooterSticky,
-    isFooterHidden,
     id = 'content',
     size = 'medium',
     primaryButton,
     secondaryButton,
     title,
     onClose,
-    onOpen = () => {},
 }: ContentDialogProps) => {
     const dialogRef = useRef<DialogHandle>(null);
 
@@ -211,7 +191,7 @@ const ContentDialog = ({
         full: '100%',
     };
 
-    const showFooter = (primaryButton || secondaryButton || footerSlot) && !isFooterHidden;
+    const showFooter = (primaryButton || secondaryButton);
 
     return (
         <div className="cmds-content-dialog">
@@ -225,7 +205,6 @@ const ContentDialog = ({
                 isScrollable={true}
                 width={sizes[size]}
                 onClose={onClose}
-                onOpen={onOpen}
                 isDismissibleOutside={isDismissibleOutside}
                 isFocusLockDisabled={isFocusLockDisabled}
                 footerSlot={
@@ -234,13 +213,10 @@ const ContentDialog = ({
                             <Spacing vertical="small" horizontal="base">
                                 <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                     {showFooter && (
-                                        <React.Fragment>
-                                            <div className="cmds-g-layout-grouping">
-                                                {primaryButton}
-                                                {secondaryButton}
-                                            </div>
-                                            {footerSlot}
-                                        </React.Fragment>
+                                        <div className="cmds-g-layout-grouping">
+                                            {primaryButton}
+                                            {secondaryButton}
+                                        </div>
                                     )}
                                 </div>
                             </Spacing>
@@ -249,7 +225,7 @@ const ContentDialog = ({
                 }
                 hasAutoFocus={false}
                 ref={dialogRef}
-                hasDividers={hasDividers}
+                hasDividers={true}
             />
         </div>
     );
