@@ -86,6 +86,7 @@ const FilterButton = forwardRef<HTMLButtonElement, Props>(
                 })}
                 ref={filterButtonRef}>
                 <button
+                    id={id}
                     className="cmds-filter-button__text-btn js-cmds-filter-button"
                     onClick={onClick}
                     onKeyDown={onKeyDown}
