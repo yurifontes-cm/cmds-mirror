@@ -49,7 +49,8 @@
   "dependencies": {
     "@cmds/css-internal": "^11.0.3",
     "@solar/react-preview-app": "^1.1.2",
-    "prop-types": "^15.7.2"
+    "prop-types": "^15.7.2",
+    "shelljs": "^0.8.5"
   },
   "peerDependencies": {
     "react": ">=16.0.0"

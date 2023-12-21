@@ -65,3 +65,5 @@ export {AddIconDeprecated} from './AddIconDeprecated';
 export {OverflowIconDeprecated} from './OverflowIconDeprecated';
 export {ListIconDeprecated} from './ListIconDeprecated';
 export {ThumbnailIconDeprecated} from './ThumbnailIconDeprecated';
+
+export {IconSprite} from './IconSprite';
