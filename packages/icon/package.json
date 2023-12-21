@@ -12,6 +12,7 @@
     "lint:css": "cd ../.. && yarn run lint:css",
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
+    "postinstall": "node ./postinstall.js",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.js && npx webpack -p --config ../../build/base.js",
     "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",

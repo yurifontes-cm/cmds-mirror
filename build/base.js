@@ -164,6 +164,16 @@ module.exports = function(env = 'dev') {
                     to: paths.dist,
                     ignore: ['*.spec.js', '*.ts', '*.tsx', '*.jsx', '*.scss', '*.snap', '*.DS_Store'],
                 },
+                // copy any SVG
+                {
+                    from: `${paths.src}/*.svg`,
+                    to: paths.dist,
+                },
+                // copy if postinstall is present
+                {
+                    from: `${process.cwd()}/postinstall.js`,
+                    to: paths.dist,
+                },
                 {
                     from: `${paths.src}/DocumentedVariables.scss`,
                     to: paths.dist,

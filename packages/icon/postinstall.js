@@ -1,0 +1,1 @@
+console.log('You have installed the Icon component!');
