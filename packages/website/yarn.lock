@@ -1464,10 +1464,10 @@
     "@cmds/css-internal" "^11.0.3"
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/dialog@^12.0.1":
-  version "12.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-12.0.1.tgz#3dec605764cf68b33eb81d241b95b394d2e59720"
-  integrity sha512-+lUkNItiT7rYDXsEVKRhKlylWGpMV7vpL/++WOfwJyfV45XX6ItBFLbnzGILfUaEh7GRp328q3jBuvNAEmqdkg==
+"@cmds/dialog@^13.0.0":
+  version "13.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/dialog/-/dialog-13.0.0.tgz#4df7cd38f3ebc49a3bd627bcea7acd50eeeb0c6f"
+  integrity sha512-TjkE2jZlO32+UcbsN0phNHdb/NuRPzVV0aSqvn7Rw5Jy8H7OfdAiF3zWMiiWx1nhiJBhSs3HG+Fs1/Qw/9Tzog==
   dependencies:
     "@cmds/css-internal" "^11.0.3"
     "@solar/react-preview-app" "^1.1.2"

@@ -1,12 +1,13 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Button} from '@cmds/button';
-import {Dialog, AlertDialog, CreateDialog, ChoiceDialog, ContentDialog, PromotionalDialog} from '@cmds/dialog';
+import {Dialog, AlertDialog, CreateDialog, ChoiceDialog, PromotionalDialog} from '@cmds/dialog';
+import {Divider} from '@cmds/divider';
 import {Input} from '@cmds/input';
 import {Spacing} from '@cmds/spacing';
 import {Checkbox} from '@cmds/checkbox';
 import {Choice} from '@cmds/choice';
-import {Calendar} from '@cmds/calendar';
+import {Typeahead} from '@cmds/typeahead';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -51,10 +52,6 @@ const controls = [
             {
                 name: 'ChoiceDialog',
                 id: 'choicedialog',
-            },
-            {
-                name: 'ContentDialog',
-                id: 'contentdialog',
             },
             {
                 name: 'Dialog',
@@ -198,6 +195,22 @@ const controls = [
         ],
     },
     {
+        viewCategories: ['choicedialog'],
+        name: 'Options',
+        type: 'options',
+        id: 'choice-options',
+        values: [
+            {
+                name: 'Dismissible with close button',
+                id: 'hasCloseButton',
+            },
+            {
+                name: 'Has sticky footer',
+                id: 'isFooterSticky',
+            },
+        ],
+    },
+    {
         viewCategories: ['dialog'],
         name: 'Attributes',
         id: 'attributes',
@@ -237,74 +250,6 @@ const controls = [
                         };
                     }
                 },
-            },
-        ],
-    },
-    {
-        viewCategories: ['contentdialog'],
-        name: 'Appearance',
-        id: 'contentSize',
-        type: 'union',
-        values: [
-            {
-                name: 'Small',
-                id: 'small',
-            },
-            {
-                name: 'Medium',
-                id: 'medium',
-            },
-            {
-                name: 'Full',
-                id: 'full',
-            },
-        ],
-    },
-    {
-        viewCategories: ['contentdialog'],
-        name: 'Dialog contents',
-        id: 'content-contents',
-        type: 'options',
-        values: [
-            {
-                name: 'Dividers',
-                id: 'hasDividers',
-            },
-        ],
-    },
-    {
-        viewCategories: ['contentdialog'],
-        name: 'Dialog footer',
-        id: 'content-footer',
-        type: 'options',
-        values: [
-            {
-                name: 'Footer slot',
-                id: 'hasFooterSlot',
-            },
-            {
-                name: 'Footer hidden',
-                id: 'isFooterHidden',
-            },
-            {
-                name: 'Footer sticky',
-                id: 'isFooterSticky',
-            },
-        ],
-    },
-    {
-        viewCategories: ['contentdialog'],
-        name: 'Attributes',
-        id: 'content-attributes',
-        type: 'options',
-        values: [
-            {
-                name: 'Dismissible',
-                id: 'hasCloseButton',
-            },
-            {
-                name: 'Dismissible outside',
-                id: 'isDismissibleOutside',
             },
         ],
     },
@@ -350,7 +295,6 @@ const DialogExamples = () => {
         isDismissibleOutside: true,
         isFooterHidden: false,
         isFooterSticky: true,
-        contentSize: 'medium',
         hasModalPortal: false,
         'promotional-columns': 'two',
     });
@@ -901,7 +845,9 @@ const Example = () => {
                         onClose={() => {
                             setDialogActive(false);
                         }}
-                        title="Edit campaign name"
+                        title="Edit campaign name" ${exampleState.hasCloseButton ? `
+                        hasCloseButton={true}` : ''} ${exampleState.isFooterSticky ? `
+                        isFooterSticky={true}` : ''}
                         primaryButtonSlot={
                             <Button
                                 appearance="flat-primary"
@@ -927,77 +873,6 @@ const Example = () => {
 }
 
 export {Example};`;
-
-    const contentDialogExampleCode = `
-import React, {useState} from 'react';
-import {ContentDialog} from '@cmds/dialog';
-import {Button} from '@cmds/button';${
-        exampleState.hasModalPortal
-            ? `
-import {ModalPortal} from '~components/ModalPortal';`
-            : ''
-    }
-
-const Example = () => {
-    const [isDialogActive, setDialogActive] = useState(false);
-
-    return (
-        <React.Fragment>
-            <Button appearance="flat-primary" id="content-dialog" onClick={() => setDialogActive(true)}>
-                Open dialog example
-            </Button>
-            {isDialogActive && (
-                ${exampleState.hasModalPortal ? `<ModalPortal> ` : '<React.Fragment>'}
-                    <ContentDialog ${
-                        exampleState.hasFooterSlot
-                            ? `
-                        footerSlot={<div style={{color: '#8e9aad'}}>Step 1 of 2</div>}`
-                            : ''
-                    }
-                        hasCloseButton=${exampleState.hasCloseButton ? '{true}' : '{false}'}
-                        hasDividers=${exampleState.hasDividers ? '{true}' : '{false}'}
-                        isDismissibleOutside=${exampleState.isDismissibleOutside ? '{true}' : '{false}'}
-                        isFooterHidden=${exampleState.isFooterHidden ? '{true}' : '{false}'}
-                        id="content-dialog-example"
-                        title="Cancel ‘My campaign 202058’?"
-                        isFooterSticky=${exampleState.isFooterSticky ? '{true}' : '{false}'}
-                        size=${exampleState.contentSize ? '{true}' : '{false}'}
-                        isFocusLockDisabled={true}
-                        onClose={() => {
-                            setDialogActive(false);
-                            console.log('closed');
-                        }}
-                        primaryButton={
-                            <Button
-                                appearance="flat-primary"
-                                onClick={() => {
-                                    setDialogActive(false);
-                                }}
-                                type="submit"
-                                id="next-id">
-                                Next
-                            </Button>
-                        }
-                        secondaryButton={
-                            <Button
-                                appearance="link-secondary"
-                                onClick={() => {
-                                    setDialogActive(false);
-                                }}
-                                id="cancel-id">
-                                Cancel
-                            </Button>
-                        }
-                        contentSlot="Dialog content goes here"
-                    />
-                ${exampleState.hasModalPortal ? `</ModalPortal> ` : '</React.Fragment>'}
-            )}
-        </React.Fragment>
-    )
-}
-
-export {Example};
-`;
 
 // displaySlot={<div className="c-promotional-image"><NewCampaignIllustration /></div>}
 const promotionalDialogExampleCode = `
@@ -1051,7 +926,6 @@ export {Example};
         alertdialog: alertDialogExampleCode,
         createdialog: createDialogExampleCode,
         choicedialog: choiceDialogExampleCode,
-        contentdialog: contentDialogExampleCode,
         promotionaldialog: promotionalDialogExampleCode,
     };
 
@@ -1214,6 +1088,8 @@ export {Example};
                                                     setDialogActive(false);
                                                 }}
                                                 title="Edit campaign name"
+                                                hasCloseButton={exampleState.hasCloseButton}
+                                                isFooterSticky={exampleState.isFooterSticky}
                                                 primaryButtonSlot={
                                                     <Button
                                                         appearance="flat-primary"
@@ -1226,18 +1102,72 @@ export {Example};
                                                 }
                                                 secondaryButtonSlot={
                                                     exampleState.hasSecondaryButton ? (
-                                                        <Button appearance="link-secondary" id="cancel">
+                                                        <Button
+                                                            appearance="link-secondary"
+                                                            id="cancel"
+                                                            onClick={() => {
+                                                                setDialogActive(false);
+                                                            }}
+                                                        >
                                                             Cancel
                                                         </Button>
                                                     ) : (
                                                         undefined
                                                     )
                                                 }>
-                                                <Input
-                                                    id="campaign-name"
-                                                    label="Name your campaign"
-                                                    onChange={() => {}}
-                                                />
+                                                {exampleState.isFooterSticky ? (
+                                                    <Spacing between="base">
+                                                        <div>
+                                                            <strong>👋 Hello.</strong>
+                                                        </div>
+                                                        <div>
+                                                            A Dialog is a secondary window with information that catches the attention of the user and
+                                                            temporarily covers the content of the page, but is still within the context of the task.
+                                                        </div>
+                                                        <div>
+                                                            The Dialog can be built with different sizes and anatomy to best fit the amount of content you
+                                                            have. It should never completely cover the screen it belongs to.
+                                                        </div>
+                                                        <div>
+                                                            The Dialog must be triggered by user interaction, but should never be triggered from another
+                                                            dialog – a dialog should never appear inside of another dialog.
+                                                        </div>
+                                                        <div>
+                                                            A Dialog is a secondary window with information that catches the attention of the user and
+                                                            temporarily covers the content of the page, but is still within the context of the task.
+                                                        </div>
+                                                        <Divider spacing="tiny" />
+                                                        <div>
+                                                            The Dialog can be built with different sizes and anatomy to best fit the amount of content you
+                                                            have. It should never completely cover the screen it belongs to.
+                                                        </div>
+                                                        <div>
+                                                            The Dialog must be triggered by user interaction, but should never be triggered from another
+                                                            dialog – a dialog should never appear inside of another dialog.
+                                                        </div>
+                                                        <div>
+                                                            The Dialog can be built with different sizes and anatomy to best fit the amount of content you
+                                                            have. It should never completely cover the screen it belongs to.
+                                                        </div>
+                                                        <div>
+                                                            The Dialog must be triggered by user interaction, but should never be triggered from another
+                                                            dialog – a dialog should never appear inside of another dialog.
+                                                        </div>
+                                                        <Divider spacing="tiny" />
+                                                        <Input
+                                                            id="campaign-name"
+                                                            label="Name your campaign"
+                                                            onChange={() => {}}
+                                                        />
+                                                        <DialogTypeaheadExample />
+                                                    </Spacing>
+                                                ) : (
+                                                    <Input
+                                                        id="campaign-name"
+                                                        label="Name your campaign"
+                                                        onChange={() => {}}
+                                                    />
+                                                )}
                                             </ChoiceDialog>
                                         ) : null}
                                         {exampleState.viewCategory === 'alertdialog' ? (
@@ -1271,514 +1201,6 @@ export {Example};
                                                     setDialogActive(false);
                                                 }}
                                                 panels={panelItems}
-                                            />
-                                        ) : null}
-
-                                        {exampleState.viewCategory === 'contentdialog' ? (
-                                            <ContentDialog
-                                                footerSlot={
-                                                    exampleState.hasFooterSlot && (
-                                                        <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
-                                                    )
-                                                }
-                                                hasCloseButton={exampleState.hasCloseButton}
-                                                hasDividers={exampleState.hasDividers}
-                                                isDismissibleOutside={exampleState.isDismissibleOutside}
-                                                isFooterHidden={exampleState.isFooterHidden}
-                                                id="content-dialog-example"
-                                                title="Cancel ‘My campaign 202058’?"
-                                                isFooterSticky={exampleState.isFooterSticky}
-                                                size={exampleState.contentSize}
-                                                onClose={() => {
-                                                    setDialogActive(false);
-                                                    console.log('closed');
-                                                }}
-                                                primaryButton={
-                                                    <Button
-                                                        appearance="flat-primary"
-                                                        onClick={() => {
-                                                            setDialogActive(false);
-                                                        }}
-                                                        type="submit"
-                                                        id="next-id">
-                                                        Next
-                                                    </Button>
-                                                }
-                                                secondaryButton={
-                                                    <Button
-                                                        appearance="link-secondary"
-                                                        onClick={() => {
-                                                            setDialogActive(false);
-                                                        }}
-                                                        id="cancel-id">
-                                                        Cancel
-                                                    </Button>
-                                                }
-                                                contentSlot={
-                                                    <Spacing inside="base">
-                                                        <div className="cmds-g-layout-grouping">
-                                                            <div>
-                                                                <Choice
-                                                                    checked={checkedItems.includes('1')}
-                                                                    name="checkbox-examples"
-                                                                    id="example-checkbox1"
-                                                                    onChange={(event) => {
-                                                                        onToggleCheckbox('1');
-                                                                        setSendStatus(false);
-                                                                    }}
-                                                                    appearance="panel"
-                                                                    heading="Immediately"
-                                                                />
-                                                            </div>
-                                                            <div>
-                                                                <Choice
-                                                                    checked={checkedItems.includes('2')}
-                                                                    name="checkbox-examples"
-                                                                    id="example-checkbox2"
-                                                                    onChange={(event) => {
-                                                                        onToggleCheckbox('2');
-                                                                        setSendStatus(true);
-                                                                    }}
-                                                                    appearance="panel"
-                                                                    heading="Schedule for later"
-                                                                />
-                                                            </div>
-                                                        </div>
-                                                        <Spacing vertical="x-large">
-                                                            {isSendStatus ? (
-                                                                <div>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-
-                                                                    <ReactClickOutside
-                                                                        id="tooltip-click-outside"
-                                                                        excludeSelectors={[
-                                                                            '#snapshot-list-details-trigger',
-                                                                        ]}
-                                                                        callback={() => {
-                                                                            if (!ref.current.scrollStatus) {
-                                                                                setCalActive(false);
-                                                                            }
-                                                                        }}>
-                                                                        <Input
-                                                                            value={inputValue}
-                                                                            id="full-name"
-                                                                            label="Full name"
-                                                                            hideLabel={true}
-                                                                            placeholder="Date"
-                                                                            onChange={(event) => {
-                                                                                const {currentTarget} = event;
-
-                                                                                const {value} = currentTarget;
-
-                                                                                setInputValue(value);
-                                                                            }}
-                                                                            onBlur={(event) => {
-                                                                                // can also handle blur events and anything an input can use
-                                                                                console.log(
-                                                                                    'event:',
-                                                                                    event.currentTarget.value
-                                                                                );
-                                                                                // setCalActive(false);
-                                                                            }}
-                                                                            onFocus={() => {
-                                                                                setCalActive(true);
-                                                                            }}
-                                                                        />
-
-                                                                        <div className="c-cal">
-                                                                            <div className="c-cal__inner">
-                                                                                {isCalActive && (
-                                                                                    <Calendar
-                                                                                        id="example"
-                                                                                        numberOfMonths="one"
-                                                                                        date={{
-                                                                                            day: 2,
-                                                                                            month: 2,
-                                                                                            year: 2020,
-                                                                                        }}
-                                                                                        type="single-date"
-                                                                                        onSelectDate={({
-                                                                                            day,
-                                                                                            month,
-                                                                                            year,
-                                                                                        }) => {
-                                                                                            setSingleDate({
-                                                                                                day,
-                                                                                                month,
-                                                                                                year,
-                                                                                            });
-                                                                                        }}
-                                                                                    />
-                                                                                )}
-                                                                            </div>
-                                                                        </div>
-                                                                    </ReactClickOutside>
-
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                    <p>
-                                                                        Lorem ipsum dolor sit amet consectetur,
-                                                                        adipisicing elit. Incidunt quo unde quod porro
-                                                                        odio repellat sed aut qui asperiores inventore
-                                                                        quisquam corporis eveniet quas ipsam aliquam
-                                                                        laborum sint, quidem est.
-                                                                    </p>
-                                                                </div>
-                                                            ) : (
-                                                                <div>
-                                                                    <p>This is an immediate send</p>
-                                                                </div>
-                                                            )}
-                                                        </Spacing>
-                                                    </Spacing>
-                                                }
                                             />
                                         ) : null}
                                     </React.Fragment>
