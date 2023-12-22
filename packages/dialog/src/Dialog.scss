@@ -185,10 +185,6 @@
     overflow-y: scroll; // [2]
 }
 
-.cmds-dialog.cmds-dialog--is-scrollable .cmds-dialog__position--center {
-    align-items: center;
-}
-
 .cmds-dialog.cmds-dialog--is-scrollable .cmds-dialog__inner-wrapper {
     max-height: initial; // [3]
 }
