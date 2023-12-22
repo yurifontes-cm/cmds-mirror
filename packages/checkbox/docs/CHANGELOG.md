@@ -1,4 +1,4 @@
-#### 15.0.0 (27 Dec 2023)
+#### 15.0.0 (22 Dec 2023)
 * Remove: `isIndeterminate` property. The CSS for this had been removed many versions ago, so no changes were applied with this prop.
 
 #### 14.0.1 (16 Dec 2023)
