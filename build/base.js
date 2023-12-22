@@ -172,7 +172,7 @@ module.exports = function(env = 'dev') {
                 // copy if postinstall is present
                 {
                     from: `${process.cwd()}/postinstall.js`,
-                    to: paths.dist,
+                    to: `${process.cwd()}`,
                 },
                 {
                     from: `${paths.src}/DocumentedVariables.scss`,

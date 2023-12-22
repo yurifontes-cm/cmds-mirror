@@ -29,7 +29,8 @@
     "star"
   ],
   "files": [
-    "dist"
+    "dist",
+    "postinstall.js"
   ],
   "category": "icons-labels",
   "cmds:status": "stable",
