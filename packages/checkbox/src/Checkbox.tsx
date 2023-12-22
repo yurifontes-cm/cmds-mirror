@@ -33,10 +33,6 @@ interface CheckboxProps {
      */
     id: string;
     /**
-     * Signals that the component is in an indeterminate state and will apply the appropriate visual styling.
-     */
-    isIndeterminate?: boolean;
-    /**
      * Provides a label for the component. Hide with `hideLabel`.
      */
     label: React.ReactNode;
@@ -72,7 +68,6 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             disabled = false,
             hideLabel = false,
             id,
-            isIndeterminate = false,
             label,
             size = '16',
             required,
@@ -98,7 +93,6 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                     [`cmds-checkbox`]: true,
                     [`cmds-checkbox--is-disabled`]: disabled,
                     [`cmds-checkbox--size-${size}`]: true,
-                    [`cmds-checkbox--is-indeterminate`]: isIndeterminate,
                     [`qa-checkbox-is-checked`]: checked,
                     [`qa-checkbox-is-disabled`]: disabled,
                 })}
