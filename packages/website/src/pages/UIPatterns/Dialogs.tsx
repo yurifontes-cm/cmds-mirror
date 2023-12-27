@@ -108,28 +108,28 @@ const Dialogs = () => {
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <HeadingWithLink
-                        component={<h2 className="cmds-docs-heading-size-large">Content dialog</h2>}
+                        component={<h2 className="cmds-docs-heading-size-large">Choice dialog</h2>}
                         id="content-dialog"
                     />
                     <p>
-                        Content dialogs give users the create, edit, or view data without leaving the context of the
+                        Choice dialogs give users the create, edit, or view data without leaving the context of the
                         page. They allow the user to confirm the choice or inputted data before committing to it.
                     </p>
                     <p>
-                        Content dialogs typically contain various form components such as a list of options (eg. radio
+                        Choice dialogs typically contain various form components such as a list of options (eg. radio
                         buttons, checkboxes) and inputs (e.g. text fields) but can appear in a variety of layouts and
                         components.
                     </p>
                     <p>
-                        Content dialogs have a page body scroll rather than within the dialog to better handle pop-up
+                        Choice dialogs have the option to apply a page body scroll to better handle pop-up
                         elements such as calendar or typeaheads.
                     </p>
                     <p>
-                        Content dialogs can have a sticky footer with actions to make sure the action is always visible
+                        Choice dialogs can have a sticky footer with actions to make sure the action is always visible
                         to the user and there is a path forward.
                     </p>
                     <p>
-                        Content dialogs can appear without the user having taken an action, but only if there is a
+                        Choice dialogs can appear without the user having taken an action, but only if there is a
                         decision to be made before continuing to use the product.
                     </p>
                     <p>
@@ -226,15 +226,15 @@ const Dialogs = () => {
                     </div>
                 </div>
                 <figcaption>
-                    Example of a Content dialog’s appearance and possible copy.
+                    Example of a Choice dialog’s appearance and possible copy.
                 </figcaption>
             </figure>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>
                         Examples of{' '}
-                        <Link to="/components/dialog?appearance=dialog&viewCategory=contentdialog">
-                            content dialogs
+                        <Link to="/components/dialog?appearance=dialog&viewCategory=choicedialog">
+                            choice dialogs
                         </Link>
                         :
                     </p>

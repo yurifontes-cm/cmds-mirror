@@ -1,3 +1,9 @@
+#### 26.0.0 (27 Dec 2023)
+* Remove: `none` appearance and `isIconOnly` from Button. Use IconButton for a button designed for an icon only.
+
+#### 25.1.0 (20 Dec 2023)
+* Add: Pass `id` to internal button in FilterButton.
+
 #### 25.0.1 (16 Dec 2023)
 * Fix: Restore missing `$cmds-g-color-blue-600` colour.
 

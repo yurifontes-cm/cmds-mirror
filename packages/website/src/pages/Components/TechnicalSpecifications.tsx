@@ -109,7 +109,10 @@ ${dependencyString}`;
                 </div>
                 <div id="tab-name-technical-installation" className="cmds-docs-installation">
                     <Spacing bottom="16" top="48">
-                        <h2 className="cmds-docs-heading-size-large">Installation</h2>
+                        <HeadingWithLink
+                            id="installation"
+                            component={<h2 className="cmds-docs-heading-size-large">Installation</h2>}
+                        />
                     </Spacing>
                     <Spacing between="24">
                         <p>Include this component in your application:</p>
@@ -124,21 +127,26 @@ ${dependencyString}`;
 
                             <div id="tab-name-technical-testing" className="cmds-docs-qa-hook">
                                 <Spacing bottom="16" top="48">
-                                    <h2 className="cmds-docs-heading-size-large">Testing</h2>
+                                    <HeadingWithLink
+                                        id="testing"
+                                        component={<h2 className="cmds-docs-heading-size-large">Testing</h2>}
+                                    />
                                 </Spacing>
                                 <Spacing bottom="16">
                                     <p>
                                        Classes to target for testing:
                                     </p>
                                 </Spacing>
-                                {qaHookData.map(({title, value, description, id}) => {
-                                    return (
-                                        <Spacing between="24" key={id}>
-                                            {title ? <h3 className="cmds-docs-heading-size-medium">{title}</h3> : null}
-                                            {description ? <p>{description}</p> : null}
-                                            <CodeSample>{`${value}`}</CodeSample>
-                                        </Spacing>)
-                                    })}
+                                <Spacing between="24">
+                                    {qaHookData.map(({title, value, description, id}) => {
+                                        return (
+                                            <Spacing between="16" key={id}>
+                                                {title ? <h3 className="cmds-docs-heading-size-medium">{title}</h3> : null}
+                                                {description ? <p>{description}</p> : null}
+                                                <CodeSample>{`${value}`}</CodeSample>
+                                            </Spacing>)
+                                        })}
+                                </Spacing>
                         </div>
 
 

@@ -11,7 +11,7 @@
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
-    "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/tag",
+    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.js && npx webpack -p --config ../../build/base.js",
     "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "revars": "node -r esm ../../scripts/createjsvariables.js",

@@ -14,7 +14,7 @@
         "scss/selector-no-union-class-name": true,
         "max-nesting-depth": [0],
         "at-rule-no-unknown": [true, {
-        "ignoreAtRules": ["import"]
+        "ignoreAtRules": ["import", "container"]
         }],
 		"order/order": [
 			"custom-properties",

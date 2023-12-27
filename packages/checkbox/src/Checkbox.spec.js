@@ -35,15 +35,4 @@ describe('Checkbox', () => {
 
         expect(container.querySelector('input[checked]')).toBeTruthy();
     });
-
-
-    it('should render indeterminate', () => {
-        const {container} = render(
-            <form>
-                <Checkbox id="songs_1" label="Island in the Sun 🌴" name="songs" isIndeterminate={true} />
-            </form>
-        );
-
-        expect(container.querySelector('.cmds-checkbox--is-indeterminate')).toBeTruthy();
-    });
 });

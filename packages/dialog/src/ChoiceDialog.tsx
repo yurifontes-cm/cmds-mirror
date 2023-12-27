@@ -18,6 +18,10 @@ interface ChoiceDialogProps {
      */
     id?: string;
     /**
+     * Signals if the close button is present or not.
+     */
+    hasCloseButton?: boolean;
+    /**
      * Allows the Dialog to be dismissed by clicking the area outside of it.
      */
     isDismissibleOutside?: boolean;
@@ -25,6 +29,11 @@ interface ChoiceDialogProps {
      * Signals if focus lock is disabled on the component.
      */
     isFocusLockDisabled?: boolean;
+    /**
+     * Signals if the footer remains fixed at the bottom of the dialog while scrolling. This also maximises the available
+     * vertical space by making the header and content areas scroll together.
+     */
+    isFooterSticky?: boolean;
     /**
      * A hook to fire when the dialog close button is clicked. To be set in the parent component.
      */
@@ -43,16 +52,30 @@ interface ChoiceDialogProps {
     width?: string;
 }
 
-const ChoiceDialog = ({title, onClose, id = 'choice', children, isDismissibleOutside = false, isFocusLockDisabled = false, width = '652px', primaryButtonSlot, secondaryButtonSlot}: ChoiceDialogProps) => {
+const ChoiceDialog = ({
+    title,
+    onClose,
+    id = 'choice',
+    children,
+    hasCloseButton,
+    isDismissibleOutside = false,
+    isFocusLockDisabled = false,
+    isFooterSticky,
+    width = '652px',
+    primaryButtonSlot,
+    secondaryButtonSlot,
+}: ChoiceDialogProps) => {
     return (
         <div
             className={classNames({
             'cmds-choice-dialog': true,
             'cmds-choice-dialog--has-primary-action': Boolean(primaryButtonSlot),
             'cmds-choice-dialog--has-secondary-action': Boolean(secondaryButtonSlot),
+            'cmds-choice-dialog--is-footer-sticky': isFooterSticky,
         })}>
             <Dialog
                 ariaLabel={title}
+                hasCloseButton={hasCloseButton}
                 hasDividers={true}
                 headingSlot={<h1 className="cmds-typography-subtitle">{title}</h1>}
                 isDismissibleOutside={isDismissibleOutside}

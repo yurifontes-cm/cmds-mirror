@@ -84,7 +84,7 @@ const javascriptRule = {
 };
 
 const cssRule = {
-    test: /\.s?css$/,
+    test: /\.(s|p)?css$/,
     use: [
         MiniCssExtractPlugin.loader,
         {

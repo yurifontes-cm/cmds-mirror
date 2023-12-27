@@ -75,7 +75,7 @@ const appearanceContent: {[key: string]: any} = {
     info: {
         heading: 'Your engagement segments are being calculated',
         children:
-            'It can take up to 48 hours to set up your engagement segments for the first time, but it’s usually less.',
+            <span>It can take up to 48 hours to set up your engagement segments for the first time, but it’s usually less. <a href="#">Learn more</a></span>
     },
     error: {
         heading: 'Your settings can’t be saved',
@@ -84,7 +84,7 @@ const appearanceContent: {[key: string]: any} = {
     caution: {
         heading: 'Before you can send to a list of this size, you’ll need approval',
         children:
-            'You’ll be prompted to start the approval process when a campaign has been created and this list, or a similar number of subscribers, are added as recipients.',
+            <span>You’ll be prompted to start the approval process when a campaign has been created and this list, or a similar number of subscribers, are added as recipients. <a href="#">Learn more</a></span>,
     },
     success: {
         heading: 'Welcome to the Premier plan',

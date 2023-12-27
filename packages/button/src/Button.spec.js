@@ -28,7 +28,6 @@ describe('Button component', () => {
 
         expect(container.querySelector('.cmds-button--flat-primary')).toBeTruthy();
         expect(containerLink.querySelector('.is-disabled')).toBeFalsy();
-        expect(container.querySelector('.cmds-button--icon-only')).toBeFalsy();
     });
 
     it('should render `cmds-button--primary` class', () => {
@@ -121,16 +120,6 @@ describe('Button component', () => {
         );
 
         expect(container.querySelector('.cmds-button--link-secondary')).toBeTruthy();
-    });
-
-    it('should render `cmds-button--none` class', () => {
-        const {container} = render(
-            <Button isIconOnly={true} id="button">
-                Button
-            </Button>
-        );
-
-        expect(container.querySelector('.cmds-button--none')).toBeTruthy();
     });
 
     it('should render `cmds-button--full` class', () => {
