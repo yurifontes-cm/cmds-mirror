@@ -1,7 +1,7 @@
 import {render, fireEvent} from '@testing-library/react';
 import React, {useRef, useState} from 'react';
 import {Input} from './Input';
-import {Button} from '@cmds/button';
+import {IconButton} from '@cmds/button';
 import {SearchIcon} from '@cmds/icon';
 
 describe('Input', () => {
@@ -37,14 +37,14 @@ describe('Input', () => {
                 placeholder="Search"
                 label="Search campaign drafts"
                 iconSlotLeft={
-                    <Button id="search-button" iconTitle="Search" isIconOnly={true}>
+                    <IconButton id="search-button" iconTitle="Search">
                         <SearchIcon size="32" />
-                    </Button>
+                    </IconButton>
                 }
             />
         );
 
-        expect(container.querySelector('.cmds-button')).toBeTruthy();
+        expect(container.querySelector('.cmds-icon-button')).toBeTruthy();
     });
 
     it('should render correct icon and wrapper position', () => {
@@ -54,9 +54,9 @@ describe('Input', () => {
                 placeholder="Search"
                 label="Search campaign drafts"
                 iconSlotRight={
-                    <Button id="search-button" iconTitle="Search" isIconOnly={true}>
+                    <IconButton id="search-button" iconTitle="Search">
                         <SearchIcon size="32" />
-                    </Button>
+                    </IconButton>
                 }
             />
         );

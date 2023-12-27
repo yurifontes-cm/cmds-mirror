@@ -1,3 +1,6 @@
+#### 6.0.0 (27 Dec 2023)
+* Change: Replace Button with IconButton component for clear button.
+
 #### 5.0.1 (16 Dec 2023)
 * Fix: Restore missing `$cmds-g-color-blue-600` colour.
 

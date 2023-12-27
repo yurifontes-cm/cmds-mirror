@@ -7,7 +7,6 @@ import {InlineDialog} from '@cmds/inline-dialog';
 import {Spacing} from '@cmds/spacing';
 import {Choice} from '@cmds/choice';
 import {FilterIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
-import {staticExamples} from './StaticExamples';
 import {InboxIcon} from './InboxIcon';
 
 const controls = [
@@ -479,7 +478,6 @@ const examples = [
         description: <p>The main button that is used as Call to Actions (CTAs) or form submit buttons.</p>,
         codeSample: ({controlState}) => `wat`,
     },
-    ...staticExamples,
 ];
 
 export {examples};

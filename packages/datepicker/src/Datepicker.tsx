@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useRef, Fragment} from 'react';
 import classNames from 'classnames';
-import {Button} from '@cmds/button';
+import {IconButton} from '@cmds/button';
 import {CloseIcon} from '@cmds/icon';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {getJsDate, createCalendarBase, displayDate, getCalDetails, checkIfNan, checkDisabledDate, isSetDate} from './utils/calendarUtils';
@@ -635,9 +635,9 @@ const Datepicker = ({
                     />
                     {isClearable && dateValue !== '' && (
                         <div className="cmds-datepicker__clear">
-                            <Button appearance="none" id="clear" isIconOnly={true} onClick={handleClearClick}>
+                            <IconButton iconTitle="Clear date" appearance="none" id="clear" onClick={handleClearClick}>
                                 <CloseIcon color="#717a8a" size="small" />
-                            </Button>
+                            </IconButton>
                         </div>
                     )}
                 </div>

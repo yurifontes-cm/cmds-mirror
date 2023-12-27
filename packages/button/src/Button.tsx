@@ -14,7 +14,6 @@ export interface Props {
         | 'link'
         | 'link-secondary'
         | 'link-destructive'
-        | 'none'
         | 'outline'
         | 'text'
         | 'flat-primary';
@@ -43,10 +42,6 @@ export interface Props {
      */
     iconSlotRight?: React.ReactNode | React.ReactNode[];
     /**
-     * Add icon title if `isIconOnly` prop is set to true.
-     */
-    iconTitle?: string;
-    /**
      * A unique identifier for the component.
      */
     id: string;
@@ -63,10 +58,6 @@ export interface Props {
      * Turning this on will only persist focus state when the keyboard input is used.
      */
     hasFocusVisible?: boolean;
-    /**
-     * Signals if the Button is an icon only.
-     */
-    isIconOnly?: boolean;
     /**
      * Applies a loading state to the Button.
      */
@@ -112,8 +103,6 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
             iconSlotLeft,
             iconSlotRight,
             id,
-            iconTitle,
-            isIconOnly = false,
             isLoading = false,
             size,
             target,
@@ -130,13 +119,11 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
         const classList = classNames({
             'cmds-button': true,
             [`cmds-button--version-${version}`]: true,
-            [`cmds-button--${appearance}`]: appearance && !isIconOnly,
+            [`cmds-button--${appearance}`]: appearance,
             [`cmds-button--${size}`]: size,
             'is-disabled': hasClassIsDisabled,
             'is-loading': isLoading,
-            'cmds-button--none': isIconOnly,
             'cmds-button--has-icon': iconSlotLeft || iconSlotRight,
-            'cmds-button--icon-only': isIconOnly,
             'cmds-button--has-focus-visible': hasFocusVisible,
             [`qa-button-${id}`]: id && !qaOverride,
             [`qa-button-is-loading`]: isLoading,
@@ -162,7 +149,6 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
                     tabIndex={href && disabled ? -1 : undefined}
                     target={target}
                     useFocusVisible={hasFocusVisible}>
-                    {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
                     {isLoading && (
                         <span className="cmds-button__loading-wrapper">
                             <span className="cmds-g-visuallyhidden">Currently loading...</span>
@@ -192,7 +178,6 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
                 tabIndex={href && disabled ? -1 : undefined}
                 target={target}
                 useFocusVisible={hasFocusVisible}>
-                {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
                 {isLoading && (
                     <span className="cmds-button__loading-wrapper">
                         <span className="cmds-g-visuallyhidden">Currently loading...</span>

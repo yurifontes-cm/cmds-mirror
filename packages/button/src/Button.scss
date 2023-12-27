@@ -405,12 +405,6 @@
     line-height: rem(22);
 }
 
-/**
- * Icon.
- *
- * 1. Removes vertical whitespace around the icon in an icon button.
- */
-
 .cmds-button__icon-slot {
     flex-shrink: 0;
 }
@@ -418,60 +412,6 @@
 .cmds-button__icon-slot .cmds-icon-wrapper {
     height: var(--cmds-interface-button-icon-size);
     width: var(--cmds-interface-button-icon-size);
-}
-
-.cmds-button--icon-only {
-    --solar-interface-button-padding: rem($cmds-button-padding-ends);
-}
-
-.cmds-button--icon-only .cmds-icon {
-    display: block; // [1]
-}
-
-.cmds-button__svg-title {
-    border: 0;
-    clip: rect(0 0 0 0);
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    padding: 0;
-    position: absolute;
-    width: 1px;
-}
-
-/**
- * None.
- */
-
-.cmds-button--none {
-    --solar-interface-button-background: transparent;
-    --solar-interface-button-box-shadow: none;
-    --solar-interface-button-text-color: var(--cmds-g-icon-button-none-icon-color, $cmds-g-icon-button-none-icon-color);
-    --solar-interface-button-transition: color $cmds-g-transition-fast;
-    --solar-interface-button-padding: 0;
-    --solar-interface-button-hover-box-shadow: none;
-    --solar-interface-button-hover-background: transparent;
-    --solar-interface-button-hover-text-color: var(
-        --cmds-g-icon-button-none-hover-icon-color,
-        $cmds-g-icon-button-none-hover-icon-color
-    );
-    --solar-interface-button-focus-background: transparent;
-    --solar-interface-button-focus-text-color: var(
-        --cmds-g-icon-button-none-icon-color,
-        $cmds-g-icon-button-none-icon-color
-    );
-    --solar-interface-button-active-background: transparent;
-    --solar-interface-button-active-text-color: var(
-        --cmds-g-icon-button-none-icon-color,
-        $cmds-g-icon-button-none-icon-color
-    );
-    --solar-interface-button-active-box-shadow: none;
-    --solar-interface-button-disabled-background: transparent;
-    --solar-interface-button-disabled-text-color: var(
-        --cmds-g-icon-button-none-icon-color,
-        $cmds-g-icon-button-none-icon-color
-    );
-    --solar-interface-button-disabled-opacity: 0.5;
 }
 
 /**
