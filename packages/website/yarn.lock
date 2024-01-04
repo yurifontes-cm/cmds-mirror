@@ -1545,10 +1545,10 @@
     "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
-"@cmds/inline-dialog@^5.0.1":
-  version "5.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/inline-dialog/-/inline-dialog-5.0.1.tgz#61b0db58fe27fec8ed3a3eea5f22aec07eb714d9"
-  integrity sha512-Qeolk7S8owDZR7j8uwgS6N9hSUuxv3JqMrJqIfoA1KpvFieQS5LoDo756xoWUnlbmlh2AVPv6SQdqOxTTh9IVA==
+"@cmds/inline-dialog@^6.0.0":
+  version "6.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/inline-dialog/-/inline-dialog-6.0.0.tgz#e4e0d80406600bf33dbf73d19e56115ecc0a30f6"
+  integrity sha512-n+aw+l7+5jlcqQHvR+Ztq2T5XqJIZkQ2oGG6D0CYoI8MkEBmmZHvNUKJ9huYQfrtLcKeijXDlaT8go9HB2Nm4Q==
   dependencies:
     "@cm-utils/dom-focus" "^1.0.0"
     "@cm-utils/react-click-outside" "^3.0.1"

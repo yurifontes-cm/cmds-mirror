@@ -1,6 +1,6 @@
 {
   "name": "@cmds/inline-dialog",
-  "version": "5.0.1",
+  "version": "6.0.0",
   "description": "A component for popover style behaviour which includes keyboard and focus behaviour",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -25,7 +25,7 @@
   "cmds:component": "inline-dialog",
   "cmds:menuname": "InlineDialog",
   "cmds:shortdesc": "A component for popover style behaviour.",
-  "cmds:imports": "InlineDialog, InlineDialogButton",
+  "cmds:imports": "InlineDialog",
   "cmds:childcomponents": [
     "inlnie-dialog",
     "inline-dialog-button"
