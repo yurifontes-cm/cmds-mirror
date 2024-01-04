@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {InlineDialog, InlineDialogButton} from '@cmds/inline-dialog';
-import {Button} from '@cmds/button';
+import {InlineDialog} from '@cmds/inline-dialog';
+import {Button, FilterButton} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {Checkbox} from '@cmds/checkbox';
 import {TagIcon} from '@cmds/icon';
@@ -26,8 +26,8 @@ const controls = [
                 id: 'default',
             },
             {
-                name: 'InlineDialogButton',
-                id: 'inline-dialog-button',
+                name: 'FilterButton',
+                id: 'filter-button',
             },
         ],
     },
@@ -116,17 +116,51 @@ const InlineDialogExamples = () => {
     }, [exampleState]);
 
     const [isDialogOpen, setDialogOpen] = useState(false);
+    const [isFilterActive, setFilterActive] = useState(false);
+    const [currentFilters, setCurrentFilters] = useState([]);
+    const [filterText, setFilterText] = useState('All types');
 
+    const getFilterText = () => {
+        if (currentFilters.length > 1) {
+            return `Types (` + `${currentFilters.length}` + `)`;
+        } else if (currentFilters.length === 1) {
+            return currentFilters;
+        } else if (currentFilters.length === 0) {
+            return 'All types';
+        } else {
+            return 'All types';
+        }
+    }
 
     const showButton = {
         'default':
             <Button id="search-filter" appearance="secondary" onClick={() => {}}>
                 All types
             </Button>,
-        'inline-dialog-button':
-            <InlineDialogButton assistiveText={`Tag selected All types`} iconSlot={<TagIcon size="16" />}>
-                All types
-            </InlineDialogButton>,
+        'filter-button':
+            <FilterButton
+                id="example-tag-filter"
+                isFilterActive={isFilterActive}
+                onClear={() => {
+                    setCurrentFilters([]);
+                    setFilterActive(false);
+                }}
+                iconSlot={<TagIcon size="16" />}>
+                <span className="cmds-g-visuallyhidden">Tag selected:</span> {getFilterText()}
+            </FilterButton>
+    }
+
+    const onChange = (label: string) => {
+        if (!currentFilters.includes(label)) {
+            setCurrentFilters([...currentFilters, label]);
+            setFilterActive(true);
+        }
+        if (currentFilters.includes(label)) {
+            setFilterActive(true);
+            setCurrentFilters(currentFilters.filter((item) => {
+                return item !== label;
+            }));
+        }
     }
 
     const showExampleButtonCode = {
@@ -138,13 +172,14 @@ const InlineDialogExamples = () => {
                 >
                     All types
                 </button>`,
-        'inline-dialog-button':
-            `<InlineDialogButton
-                    assistiveText="Tag selected All types"
-                    iconSlot={<TagIcon size="16" />}
-                >
-                    All types
-                </InlineDialogButton>`,
+        'filter-button':
+            `<FilterButton
+                    id="example-tag-filter"
+                    isFilterActive={isFilterActive}
+                    onClear={onClear}
+                    iconSlot={<TagIcon size="16" />}>
+                    <span className="cmds-g-visuallyhidden">Tag selected:</span> All types
+                </FilterButton>`,
     }
 
     return (
@@ -161,21 +196,24 @@ const InlineDialogExamples = () => {
                                     contentSlot={
                                         <Spacing inside="base">
                                             <Checkbox
-                                                id="lists-inline-dialog"
-                                                name="recipient-type"
-                                                onChange={() => {}}
+                                                id="lists"
+                                                name="lists=inline-dialog"
+                                                checked={currentFilters.includes('Lists')}
+                                                onChange={exampleState.button === 'filter-button' ? () => onChange('Lists') : () => {}}
                                                 label="Lists"
                                             />
                                             <Checkbox
                                                 id="segments"
                                                 name="lists-inline-dialog"
-                                                onChange={() => {}}
+                                                checked={currentFilters.includes('Segments')}
+                                                onChange={exampleState.button === 'filter-button' ? () => onChange('Segments') : () => {}}
                                                 label="Segments"
                                             />
                                             <Checkbox
                                                 id="engagement-segments"
                                                 name="lists-inline-dialog"
-                                                onChange={() => {}}
+                                                checked={currentFilters.includes('Engagement segments')}
+                                                onChange={exampleState.button === 'filter-button' ? () => onChange('Engagement segments') : () => {}}
                                                 label="Engagement segments"
                                             />
                                         </Spacing>
@@ -204,9 +242,18 @@ const InlineDialogExamples = () => {
 import React, {useState} from 'react';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {Checkbox} from '@cmds/checkbox';
-import {Spacing} from '@cmds/spacing';
+import {Spacing} from '@cmds/spacing';${exampleState.button === 'filter-button' ? `
+import {FilterButton} from '@cmds/button';
+import {TagIcon} from '@cmds/icon';` : ''}
 
-const Example = () => {
+const Example = () => {${exampleState.button === 'filter-button' ? `
+    const [isFilterActive, setFilterActive] = useState(false);
+    const [currentFilters, setCurrentFilters] = useState([]);
+
+    const onClear = () => {
+        setCurrentFilters([]);
+        setFilterActive(false);
+    };` : ''}
 
     return (
         <InlineDialog ${exampleState.width !== 'auto' ? `
@@ -214,7 +261,7 @@ const Example = () => {
             onTriggerClick={(isActive) => {
                 // some kind of analytics call if necessary
             }}
-            id="dialog-examplepreview"
+            id="website-example"
             buttonSlot={
                 ${showExampleButtonCode[exampleState.button]}
             }

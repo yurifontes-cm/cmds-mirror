@@ -124,7 +124,7 @@ const InteractiveStates = () => {
                         an <a href="/#/components/button/examples?viewCategory=filterButton">FilterButton</a></li>
                         <li>associated with an item that may be open and can be dismissed, such as
                         an <a href="/#/components/inline-dialog?button=inline-dialog-button">InlineDialog</a> (only
-                        when using InlineDialogButton)</li>
+                        when using FilterButton as the trigger)</li>
                     </ul>
                     <Spacing top="32">
                         <SelectedStateExample />
