@@ -708,7 +708,7 @@ describe('CMHeader', () => {
     });
 
     describe('Clients', () => {
-        it('should not have an arrow or be clickable, if there are no clients', () => {
+        it('should not be clickable, if there are no clients', () => {
             const AgencyNoClients = CmHeaderWithData({
                 accountType: 'Agency',
                 backgroundColor: '4967de',
@@ -734,10 +734,10 @@ describe('CMHeader', () => {
 
             const {container} = render(<AgencyNoClients />);
 
-            expect(container.querySelector('.qa-client-drop-down svg')).toBeFalsy();
+            expect(container.querySelector('.qa-client-drop-down')).toBeFalsy();
         });
 
-        it('should show a dropdown and have an arrow if there are more than 1 client and less than 10', () => {
+        it('should show a dropdown if there are more than 1 client and less than 10', () => {
             const AgencyOneClients = CmHeaderWithData({
                 accountType: 'Agency',
                 backgroundColor: '4967de',
@@ -763,7 +763,8 @@ describe('CMHeader', () => {
 
             const {container} = render(<AgencyOneClients />);
 
-            expect(container.querySelector('.qa-client-drop-down svg')).toBeTruthy();
+            fireEvent.click(container.querySelector('.qa-client-drop-down'));
+            expect(container.querySelector('.qa-menu-target')).toBeTruthy();
         });
 
         it('should show a filterable search, if there are more than 10 clients', () => {

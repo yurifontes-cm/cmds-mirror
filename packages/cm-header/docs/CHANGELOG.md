@@ -1,3 +1,6 @@
+#### 20.0.0 (5 Jan 2023)
+* Remove: Caret icon next to avatar.
+
 #### 19.0.1 (16 Dec 2023)
 * Fix: Restore missing `$cmds-g-color-blue-600` colour.
 

@@ -1,7 +1,6 @@
 import React, {useEffect, useState, useRef, useContext} from 'react';
 import classNames from 'classnames';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {CaretIcon} from '../Icons/CaretIcon';
 import {AgencyLogo} from './AgencyLogo';
 import {AgencyClientMenu} from './AgencyClientMenu';
 import {BreadCrumbArrowIcon} from '../Icons/BreadCrumbArrowIcon';
@@ -131,7 +130,6 @@ const AgencyClientNavigation = () => {
                                         text="Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to
                             navigate."
                                     />
-                                    {!isOnlyClient && <CaretIcon className="cmds-drop-down-menu__arrow" />}
                                 </button>
                             </HotKeys>
                             {isActive && Boolean(clients) && (
