@@ -1,6 +1,5 @@
 import React, {useContext} from 'react';
 import classNames from 'classnames';
-import {CaretIcon} from '../Icons/CaretIcon';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import './AvatarMenuButton.scss';
 import {Avatar} from './Avatar';
