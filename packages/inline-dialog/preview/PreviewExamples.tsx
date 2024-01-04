@@ -1,7 +1,6 @@
 import React, {useState} from 'react';
 import {InlineDialog} from '../src/InlineDialog';
-import {InlineDialogButton} from '../src/InlineDialogButton';
-import {Button} from '@cmds/button';
+import {Button, FilterButton} from '@cmds/button';
 import {Checkbox} from '@cmds/checkbox';
 import {Spacing} from '@cmds/spacing';
 import {TagIcon} from '@cmds/icon';
@@ -20,12 +19,8 @@ const controls = [
                 id: 'default',
             },
             {
-                name: 'InlineDialogButton',
-                id: 'inline-dialog-button',
-            },
-            {
-                name: 'InlineDialogButton – icon only',
-                id: 'inline-dialog-button-icon',
+                name: 'FilterButton',
+                id: 'filter-button',
             },
             {
                 name: 'Unstyled',
@@ -100,6 +95,7 @@ const controlSetup = {
 
 
 const InteractiveExample = ({controlState: exampleState}) => {
+    const [isFilterActive, setFilterActive] = useState(false);
 
     const [isDialogOpen, setDialogOpen] = useState(false);
 
@@ -108,12 +104,16 @@ const InteractiveExample = ({controlState: exampleState}) => {
             <Button id="search-filter" appearance="secondary" onClick={() => {}}>
                 All types
             </Button>,
-        'inline-dialog-button':
-            <InlineDialogButton assistiveText={`Tag selected All types`} iconSlot={<TagIcon size="16" />}>
-                All types
-            </InlineDialogButton>,
-        'inline-dialog-button-icon':
-            <InlineDialogButton assistiveText={`Tag selected All types`} iconSlot={<TagIcon size="16" />} />,
+        'filter-button':
+            <FilterButton
+                id="preview-tag-filter"
+                isFilterActive={isFilterActive}
+                onClear={() => {
+                    setFilterActive(false);
+                }}
+                iconSlot={<TagIcon size="16" />}>
+                <span className="cmds-g-visuallyhidden">Tag selected</span> {isFilterActive ? 'Partae' : 'Any types'}
+            </FilterButton>,
         'unstyled':
             <button>
                 <span>
@@ -152,6 +152,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     const testPositionStyle = testPositionMap[testPosition];
+    const isTriggerFilterButton = exampleState.button === 'filter-button';
 
     return (
         <div style={{minHeight: '200px', maxWidth: '300px', margin: '0 auto', paddingTop: '2rem', ...testPositionStyle}}>
@@ -171,19 +172,19 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         <Checkbox
                             id="lists-inline-dialog"
                             name="recipient-type"
-                            onChange={() => {}}
+                            onChange={isTriggerFilterButton ? () => setFilterActive(true) : () => {}}
                             label="Lists"
                         />
                         <Checkbox
                             id="segments"
                             name="lists-inline-dialog"
-                            onChange={() => {}}
+                            onChange={isTriggerFilterButton ? () => setFilterActive(true) : () => {}}
                             label="Segments"
                         />
                         <Checkbox
                             id="engagement-segments"
                             name="lists-inline-dialog"
-                            onChange={() => {}}
+                            onChange={isTriggerFilterButton ? () => setFilterActive(true) : () => {}}
                             label="Engagement segments"
                         />
                     </Spacing>
