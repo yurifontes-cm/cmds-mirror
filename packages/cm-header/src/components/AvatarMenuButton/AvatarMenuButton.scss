@@ -30,6 +30,16 @@
     }
 }
 
+.cmds-icon.cmds-header__avatar-arrow {
+    fill: $cm-header-agency-link-color;
+    height: 4px;
+    margin-top: 4px;
+    margin-left: 8px;
+    transform: rotate(0);
+    transition: fill 0.11s;
+    width: 7px;
+}
+
 .cmds-header__avatar-menu.cmds-header__avatar-menu--agency {
     height: $cm-header-height-small;
 }
@@ -61,6 +71,17 @@
     box-shadow: 0 0 0 2px #19a9e5;
 }
 
+.cmds-header__avatar-menu.is-visible .cmds-header__avatar-arrow,
+.cmds-header__avatar-menu:focus .cmds-header__avatar-arrow,
+.cmds-header__avatar-menu:hover .cmds-header__avatar-arrow {
+    fill: #fff;
+}
+
+.cmds-header__avatar-menu.is-visible .cmds-header__avatar-arrow {
+    transform: rotate(180deg);
+    transform-origin: 50% 50%;
+}
+
 .cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,
 .cmds-header__avatar-menu:focus .cmds-header__avatar-image,
 .cmds-header__avatar-menu:hover .cmds-header__avatar-image {
@@ -83,6 +104,16 @@
 .t-light-header .cmds-header__avatar-menu:focus .cmds-header__avatar-image,
 .t-light-header .cmds-header__avatar-menu:hover .cmds-header__avatar-image {
     box-shadow: 0 0 0 2px rgba(51, 60, 78, 0.2);
+}
+
+.t-light-header .cmds-header__avatar-arrow {
+    fill: rgba(51, 60, 78, 0.5);
+}
+
+.t-light-header .cmds-header__avatar-menu.is-visible .cmds-header__avatar-arrow,
+.t-light-header .cmds-header__avatar-menu:focus .cmds-header__avatar-arrow,
+.t-light-header .cmds-header__avatar-menu:hover .cmds-header__avatar-arrow {
+    fill: $cm-brand-legacy-navigation-background;
 }
 
 .cmds-header--theme-purple .cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,
