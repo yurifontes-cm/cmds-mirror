@@ -21,7 +21,7 @@ export type Permissions = {
     smssettingspage: boolean;
     managefeatures: boolean;
     [key: string]: string | boolean | ChromeOptions;
-    useInsightsMonolith: boolean;
+    UseInsightsMonolith: boolean;
     appSwitcher: boolean;
 };
 
