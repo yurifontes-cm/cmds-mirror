@@ -28,7 +28,7 @@ export type Permissions = {
     campaigns: boolean;
     insights: boolean;
     integrations: boolean;
-    notificationCenter: boolean;
+    notificationcenter: boolean;
     overview: boolean;
     subscribers: boolean;
     setupguide: boolean;
@@ -42,7 +42,7 @@ export type Permissions = {
     smssettingspage: boolean;
     managefeatures: boolean;
     [key: string]: string | boolean | ChromeOptions;
-    UseInsightsMonolith: boolean;
+    useinsightsmonolith: boolean;
     appSwitcher: boolean;
 };
 

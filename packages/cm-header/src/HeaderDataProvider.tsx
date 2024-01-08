@@ -262,7 +262,7 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
             .then((data: any) => {
                 const {accountType, permissions} = data;
 
-                if (permissions.notificationCenter) {
+                if (permissions.notificationcenter) {
                     this.fetchNotifications();
                 }
 

@@ -35,7 +35,7 @@ export const createSiteNavigationLinks = (clientId: string, permissions: Permiss
     },
     {
         id: 'insights',
-        link: permissions.UseInsightsMonolith ? `/analytics/${clientId}/` : `/insights/${clientId}/`,
+        link: permissions.useinsightsmonolith ? `/analytics/${clientId}/` : `/insights/${clientId}/`,
         name: 'Insights',
     },
     {

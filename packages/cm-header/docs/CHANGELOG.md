@@ -1,7 +1,7 @@
 #### 20.0.0 (9 Jan 2023)
 * Remove: Caret icon next to avatar.
 * Fix: Typo in URL for switching clients in Agency header.
-* Fix: Casing of `UseInsightsMonolith` in types.
+* Fix: Casing of `useinsightsmonolith` and `notificationcenter` in types.
 
 #### 19.0.1 (16 Dec 2023)
 * Fix: Restore missing `$cmds-g-color-blue-600` colour.
