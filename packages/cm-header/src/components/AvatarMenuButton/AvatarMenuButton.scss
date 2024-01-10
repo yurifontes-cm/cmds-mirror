@@ -8,12 +8,6 @@
     outline: 0;
 }
 
-@media (min-width: $cm-header-small-screen-breakpoint) {
-    .cmds-header__avatar-menu {
-        margin-right: -16px;
-    }
-}
-
 .cmds-header__avatar-name {
     letter-spacing: 0.439px;
     align-self: center;

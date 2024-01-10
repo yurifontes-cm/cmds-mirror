@@ -36,7 +36,7 @@ class AgencyClientMenuBase extends Component<AgencyClientMenuProps, AgencyClient
 
             const {id} = filteredClient;
 
-            window.location.assign(`/?=ID=${id}`);
+            window.location.assign(`/?ID=${id}`);
         }
     };
 
