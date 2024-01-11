@@ -53,31 +53,6 @@ $cmds-choice-dialog-small-screen-footer-buffer-secondary-action: 80;
     margin-top: rem($cmds-g-space-small);
 }
 
-.cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky .cmds-dialog__footer {
-    background-color: var(--cmds-interface-dialog-inner-wrapper-background-color);
-    border-bottom-left-radius: rem(8);
-    border-bottom-right-radius: rem(8);
-    bottom: 0;
-    position: sticky;
-}
-
-/**
- * 1. Ensures the background of the content area remains present when scrolling.
- * 2. Ensures that overflowing contents appear above elements and flow outside the dialog,
- *    and don’t cause a scrollbar inside the content area.
- */
-.cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky .cmds-dialog__position {
-    padding: rem($cmds-g-space-small);
-}
-
-.cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky .cmds-dialog__inner {
-    max-height: none; // [1]
-}
-
-.cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky .cmds-dialog__content {
-    overflow-y: visible; // [2]
-}
-
 // 550
 @media (min-width: $cmds-choice-dialog-medium-screen-breakpoint) {
     .cmds-choice-dialog .cmds-dialog {
@@ -120,5 +95,30 @@ $cmds-choice-dialog-small-screen-footer-buffer-secondary-action: 80;
 
     .cmds-choice-dialog .cmds-dialog__inner-wrapper {
         box-shadow: $cmds-g-elevation-2;
+    }
+
+    .cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky .cmds-dialog__position {
+        padding: rem($cmds-g-space-small);
+    }
+
+    .cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky .cmds-dialog__footer {
+        background-color: var(--cmds-interface-dialog-inner-wrapper-background-color);
+        border-bottom-left-radius: rem(8);
+        border-bottom-right-radius: rem(8);
+        bottom: 0;
+        position: sticky;
+    }
+
+    /**
+     * 1. Ensures the background of the content area remains present when scrolling.
+     * 2. Ensures that overflowing contents appear above elements and flow outside the dialog,
+     *    and don’t cause a scrollbar inside the content area.
+     */
+    .cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky .cmds-dialog__inner {
+        max-height: none; // [1]
+    }
+
+    .cmds-choice-dialog.cmds-choice-dialog--is-footer-sticky .cmds-dialog__content {
+        overflow-y: visible; // [2]
     }
 }
