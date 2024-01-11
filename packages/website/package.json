@@ -35,7 +35,7 @@
     "@cmds/checkbox": "^15.0.0",
     "@cmds/choice": "^9.0.1",
     "@cmds/close-button": "^1.0.3",
-    "@cmds/cm-header": "^19.0.1",
+    "@cmds/cm-header": "^20.0.0",
     "@cmds/codeblock": "^7.0.1",
     "@cmds/colorpicker": "^9.0.1",
     "@cmds/css-global": "^21.0.2",

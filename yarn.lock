@@ -1524,10 +1524,10 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/cm-header@^19.0.1":
-  version "19.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/cm-header/-/cm-header-19.0.1.tgz#a16d0fd62f1cf49aeb1688bec0887ecfa6da83a8"
-  integrity sha512-T+NPjdSbn6aLBGsnk+mQl17CWuB6VC/PsLbPq4VRaFVyEoieRp9YOBASP2jbpJYCod5RL9+8p5Fqkm881lsUhg==
+"@cmds/cm-header@^20.0.0":
+  version "20.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/cm-header/-/cm-header-20.0.0.tgz#599caf7ad007739b614b031da9ea1621025e2951"
+  integrity sha512-Aviotvn2QoK/KMu27BHI1gAptqUyhhHKVTi6ne+8aPioW/MLorok6+nHxEatSCrh8zV+cBEP/qhQTe9eOaheFQ==
   dependencies:
     "@cm-utils/hex-to-rgb" "^3.2.0"
     "@cm-utils/is-color-dark" "^3.2.0"
