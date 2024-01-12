@@ -1,0 +1,89 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+$cmds-alert-dialog-medium-screen-breakpoint: 550px;
+$cmds-alert-dialog-small-screen-footer-buffer: 72;
+$cmds-alert-dialog-small-screen-footer-buffer-secondary-action: 100;
+
+.cmds-alert-dialog .cmds-dialog {
+    background: var(--cmds-interface-dialog-inner-wrapper-background-color);
+}
+
+.cmds-alert-dialog .cmds-dialog__position {
+    align-items: flex-start;
+    height: auto;
+    min-height: 100vh;
+    padding: 0;
+}
+
+.cmds-alert-dialog .cmds-dialog__inner-wrapper {
+    box-shadow: none;
+    max-height: initial;
+    overflow-y: initial;
+    width: 100%;
+}
+
+.cmds-alert-dialog .cmds-dialog__content {
+    padding-bottom: rem($cmds-alert-dialog-small-screen-footer-buffer);
+}
+
+.cmds-alert-dialog.cmds-alert-dialog--has-secondary-action .cmds-dialog__content {
+    padding-bottom: rem($cmds-alert-dialog-small-screen-footer-buffer-secondary-action);
+}
+
+.cmds-alert-dialog__footer {
+    background: var(--cmds-interface-dialog-inner-wrapper-background-color);
+    border-top: 1px solid var(--cmds-interface-dialog-divider-border-color);
+    bottom: 0;
+    left: 0;
+    padding-bottom: rem($cmds-g-space-small);
+    padding-top: rem($cmds-g-space-small);
+    position: fixed;
+    width: 100%;
+}
+
+.cmds-alert-dialog__actions > * {
+    width: 100%;
+}
+
+.cmds-alert-dialog__actions > * + * {
+    margin-top: rem($cmds-g-space-small);
+}
+
+@media (min-width: $cmds-alert-dialog-medium-screen-breakpoint) {
+    .cmds-alert-dialog .cmds-dialog {
+        background: var(--cmds-interface-dialog-overlay-background-color);
+    }
+
+    .cmds-alert-dialog .cmds-dialog__position {
+        align-items: center;
+        padding: rem($cmds-g-space-small);
+    }
+
+    .cmds-alert-dialog .cmds-dialog__inner-wrapper {
+        box-shadow: $cmds-g-elevation-2;
+    }
+
+    .cmds-alert-dialog .cmds-dialog__content,
+    .cmds-alert-dialog.cmds-alert-dialog--has-secondary-action .cmds-dialog__content {
+        padding-bottom: initial;
+    }
+
+    .cmds-alert-dialog__footer {
+        background: initial;
+        border-top: none;
+        display: flex;
+        padding-bottom: rem($cmds-g-space-base);
+        padding-top: 0;
+        position: relative;
+    }
+
+    .cmds-alert-dialog__actions {
+        display: flex;
+    }
+
+    .cmds-alert-dialog__actions > * + * {
+        margin-left: rem($cmds-g-space-base);
+        margin-top: initial;
+    }
+}

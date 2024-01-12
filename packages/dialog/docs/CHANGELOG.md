@@ -1,5 +1,6 @@
-#### 13.0.1 (11 Jan 2024)
+#### 13.1.0 (11 Jan 2024)
 * Fix: ChoiceDialog margin and actions on smaller viewports.
+* Fix: Update experience of AlertDialog on smaller viewports to match ChoiceDialog.
 
 #### 13.0.0 (22 Dec 2023)
 * Remove: Deprecate ContentDialog. ChoiceDialog can be used in place of the ContentDialog. The main feature of the sticky footer can now be applied with ChoiceDialog and `isFooterSticky={true}`. [See migration guide](https://git.campmon.com/CMDS/cmds/wiki/CMDS-Dialog-upgrade-guide) for more details.
