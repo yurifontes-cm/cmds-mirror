@@ -11,15 +11,11 @@ $cmds-alert-dialog-small-screen-footer-buffer-secondary-action: 100;
 
 .cmds-alert-dialog .cmds-dialog__position {
     align-items: flex-start;
-    height: auto;
-    min-height: 100vh;
     padding: 0;
 }
 
 .cmds-alert-dialog .cmds-dialog__inner-wrapper {
     box-shadow: none;
-    max-height: initial;
-    overflow-y: initial;
     width: 100%;
 }
 

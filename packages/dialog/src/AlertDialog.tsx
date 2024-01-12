@@ -29,10 +29,12 @@ interface AlertDialogProps {
 
 const AlertDialog = ({title, message, id = 'alert', primaryButtonSlot, secondaryButtonSlot}: AlertDialogProps) => {
     return (
-        <div className={classNames({
-            'cmds-alert-dialog': true,
-            'cmds-alert-dialog--has-secondary-action': Boolean(secondaryButtonSlot),
-        })}>
+        <div
+            className={classNames({
+                'cmds-alert-dialog': true,
+                'cmds-alert-dialog--has-secondary-action': Boolean(secondaryButtonSlot),
+            })}
+        >
             <Dialog
                 ariaLabel={title}
                 id={id}
