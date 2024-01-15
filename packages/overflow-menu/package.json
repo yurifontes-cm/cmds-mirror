@@ -56,7 +56,7 @@
     "react-hotkeys": "^2.0.0"
   },
   "devDependencies": {
-    "@cmds/button": "^14.0.0",
+    "@cmds/button": "^26.0.0",
     "@cmds/css-internal": "^11.0.3",
     "@cmds/divider": "^3.2.0",
     "@cmds/icon": "^12.7.1",

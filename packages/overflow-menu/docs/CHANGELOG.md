@@ -1,3 +1,6 @@
+#### 12.0.2 (16 Jan 2024)
+* Fix: Internal css depended on an old version of Button's CSS revealing the 'Additional actions' text that was supposed to be visually hidden. Switched to `cmds-g-visuallyhidden`.
+
 #### 12.0.1 (16 Dec 2023)
 * Fix: Restore missing `$cmds-g-color-blue-600` colour.
 

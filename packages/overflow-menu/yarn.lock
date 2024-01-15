@@ -26,13 +26,13 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
   integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
 
-"@cmds/button@^14.0.0":
-  version "14.1.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-14.1.0.tgz#26a210cf461532a8043ea52c0a8faa9051aa594d"
-  integrity sha512-gVcff29PKTxFU5S5EmA5qqUS/yDi3w8/g70E0IBd/tL2vt/ThMEAzwd9MqCv65VYTAfqnze5vzVUrl/gaa3MWA==
+"@cmds/button@^26.0.0":
+  version "26.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-26.0.0.tgz#6d3deafbbb5a15517c7b96f132d11a1fb105f147"
+  integrity sha512-wjWZH4MzMF35/VMPR5lj9dZIqTIrl3iVN91UtV5juRPVRXFfi3CuPnki0ky/EVZ1Q+ekDkEEP4fzLb84h6RkYQ==
   dependencies:
-    "@cmds/css-internal" "^6.1.0"
-    prop-types "^15.7.2"
+    "@cmds/css-internal" "^11.0.3"
+    "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/css-internal@^11.0.3":
   version "11.0.3"

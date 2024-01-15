@@ -374,7 +374,7 @@ const OverflowMenu= ({
             ) : (
                 <button {...buttonProps} type="button">
                     <span className="cmds-button__inner">
-                        <span className="cmds-button__svg-title">
+                        <span className="cmds-g-visuallyhidden">
                             Additional actions {menuTitle && `for ${menuTitle}`}
                         </span>
                         <span className="cmds-button__text-wrapper">
