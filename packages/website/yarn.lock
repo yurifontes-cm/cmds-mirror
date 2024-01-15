@@ -1580,10 +1580,10 @@
     "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
-"@cmds/overflow-menu@^12.0.1":
-  version "12.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-12.0.1.tgz#4cebbb36ee8d949caa746e6edbeee662836bc6a8"
-  integrity sha512-hoDcVckz64CCY1KoD9+2IOAO/UFd+tH8gXXDBOYKpOQX/XbuwFspBln1rwy7Z67AkzkSgMEzKGKNKngUQe1mPg==
+"@cmds/overflow-menu@^12.0.2":
+  version "12.0.2"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-12.0.2.tgz#23342d5c1b719fb975490e850f14c6a7a6ab1e8c"
+  integrity sha512-lq9Erh4zirZFlKodbH2TgZrE7cflF2eE1kFdcuhRGRf8aH+kqSiJx13jm+3nNbZPbGuUzH4NlZqkZ9KPilcICg==
   dependencies:
     "@cm-utils/dom-click-outside" "^2.2.0"
     "@cm-utils/react-click-outside" "^3.0.2"
