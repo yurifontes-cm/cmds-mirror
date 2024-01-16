@@ -1,9 +1,14 @@
 import React, {useEffect} from 'react';
+import {Spacing} from '../../components/Spacing';
 import {PageHeading} from '../../components/PageHeading';
 import {HeadingWithLink} from '../../components/HeadingLink';
 import {Link} from 'react-router-dom';
+import {PlainBlankSlateExample} from './EmptyStatesExamples/PlainBlankSlateExample';
+import {BlankSlateIllustrationExample} from './EmptyStatesExamples/BlankSlateIllustrationExample';
+import {EmptyState} from './EmptyStatesExamples/EmptyState';
+import {EmptyStateSingleLineText} from './EmptyStatesExamples/EmptyStateSingleLineText';
 
-// import './EmptyStates.scss';
+import {Illustration} from './EmptyStatesExamples/Illustration';
 
 const EmptyStates = () => {
     useEffect(() => {
@@ -21,24 +26,11 @@ const EmptyStates = () => {
                         component={<h2 className="cmds-docs-heading-size-large">Blank slate</h2>}
                         id="blank-slate"
                     />
-                    <h3>First time user experience</h3>
                     <p>
-                        The first time user experience for the feature of a product is often called a “blank slate”. There are two main styles
-                        of the blank slate in Campaign Monitor.
-                    </p>
-                    <h4>Older style</h4>
-                    <p>
-                        The first, older style is used in the email builder and insights. The
-                        email builder has graphics that point to interactive parts of the interface. Insights has a message in a dialog
-                        on top of a non-interactive element that demonstrates what the UI might look like when populated.
-                    </p>
-                    <p>
-                        We currently do not use this style when creating new blank slates.
-                    </p>
-                    <h4>Newer style</h4>
-                    <p>
-                        Our current style is a simple message with one or two actions.
-                        The message tells the user that there is currently nothing to show.
+                        The first time user experience for the feature of a product is often called a “blank slate”.
+                        Our blank slates consist of a heading, a line of descriptive text, and two actions.
+                        There should only be one blank slate on a page with a graphic accompanying the text.
+                        The graphic should use the same illustrative style that exists elsewhere in the app.
                     </p>
                     <p>
                         The first action prompts the user to create something that will appear in this space, setting the expectation that
@@ -46,31 +38,57 @@ const EmptyStates = () => {
                         to “learn more”.
                     </p>
                     <p>
-                        Occasionally, a graphic accompanies the text. This should be placed above the text and should use the same illustrative
-                        style that exists elsewhere in the app.
+                        The first action should be a primary button appearance, and the second action should be a link appearance.
+                        The background can be white (matching the background of the app) with a border, or coloured a pale grey with no border.
+                    </p>
+                </div>
+            </div>
+            <BlankSlateIllustrationExample />
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <p>
+                        If it is not a first time experience for the user, or we are choosing not to use the blank slate
+                        to direct the user to a specific task, we display a simple message with one or two actions.
+                        The message tells the user that there is currently nothing to show. The first action should
+                        be a secondary button appearance.
+                    </p>
+                    <p>
+                        There may be several blank slates like this on a single page, such as the account overview page.
+                    </p>
+                </div>
+            </div>
+            <PlainBlankSlateExample />
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                </div>
+            </div>
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <p>
+                        In the email builder and insights, there are blank slate styles that we no longer use. The
+                        email builder has graphics that point to interactive parts of the interface. Insights has a message in a dialog
+                        on top of a non-interactive element that demonstrates what the UI might look like when populated.
                     </p>
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Empty state</h2>}
                         id="empty-state"
                     />
-                    <HeadingWithLink
-                        component={<h3>No content to display</h3>}
-                        id="empty-state-no-content"
-                    />
                     <p>
                         An empty state is used when there is no content to display, such as when a user has no draft campaigns.
                         It contains a simple message telling the user that there is nothing to show at the moment.
-                    </p>
-                    <HeadingWithLink
-                        component={<h3>Search results</h3>}
-                        id="empty-state-search"
-                    />
-                    <p>
-                        When there are no results to return for a user’s search, we use an empty state with a heading and brief copy.
-                        The heading tells the user that their search returned no results, and the copy underneath suggests trying other search terms.
-                    </p>
-                    <p>
                         There are no graphics in the empty state.
+                    </p>
+                </div>
+            </div>
+            <Spacing bottom="24">
+                <EmptyState />
+            </Spacing>
+            <EmptyStateSingleLineText />
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <p>
+                        To show the user when there are no search results found, visit{' '}
+                        <a href="/#/ui-patterns/search#search-results">searching and filtering patterns</a>.
                     </p>
                     <p>
                         Empty states are not synonymous with error states. These guidelines should not be used to communicate

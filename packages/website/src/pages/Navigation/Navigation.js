@@ -89,6 +89,7 @@ const Navigation = () => {
                     {to: '/ui-patterns/toggles-checkboxes', title: 'Toggles vs. checkboxes'},
                     {to: '/ui-patterns/selection-patterns', title: 'Selection patterns'},
                     {to: '/ui-patterns/tooltips', title: 'Tooltips'},
+                    {to: '/ui-patterns/empty-states', title: 'Empty states'},
                     {to: '/ui-patterns/states', title: 'Interactive states'},
                     {to: '/ui-patterns/search', title: 'Searching and filtering'},
                     {to: '/ui-patterns/errors', title: 'Errors'},

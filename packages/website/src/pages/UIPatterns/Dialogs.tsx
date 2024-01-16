@@ -503,7 +503,7 @@ const Dialogs = () => {
                     </div>
                 </div>
                 <figcaption>
-                    Example of an Choice dialog’s appearance and possible copy.
+                    Example of a Choice dialog’s appearance and possible copy.
                 </figcaption>
             </figure>
             <div className="cmds-docs-constrained-column">
