@@ -207,14 +207,14 @@
 .cmds-docs-typography h3 {
     color: var(--cmds-docs-color-text-heavy);
     font-size: var(--cmds-docs-font-size-20);
-    font-weight: var(--cmds-docs-font-weight-light);
+    font-weight: var(--cmds-docs-font-weight-heavy);
     margin-bottom: var(--cmds-docs-spacing-20);
     margin-top: var(--cmds-docs-spacing-36);
 }
 
 .cmds-docs-typography h4 {
-    font-size: var(--cmds-docs-font-size-18);
-    font-weight: var(--cmds-docs-font-weight-light);
+    font-size: var(--cmds-docs-font-size-16);
+    font-weight: var(--cmds-docs-font-weight-heavy);
     margin-bottom: var(--cmds-docs-spacing-20);
     margin-top: var(--cmds-docs-spacing-36);
 }
