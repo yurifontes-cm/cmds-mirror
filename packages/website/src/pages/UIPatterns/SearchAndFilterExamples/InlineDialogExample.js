@@ -1,5 +1,4 @@
 import React from 'react';
-import {tableActionsData, tableData} from './../TableData';
 
 import {FilterButton} from '@cmds/button';
 import {InlineDialog} from '@cmds/inline-dialog';
@@ -35,7 +34,7 @@ const InlineDialogExample = () => {
                     Filter button text updates in real time
                 </TooltipPopover>
             </div>
-            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small" style={{position: 'relative'}}>
                 <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                     <div style={{flexGrow: '1'}}>
                         <SearchInput
@@ -59,51 +58,50 @@ const InlineDialogExample = () => {
                         <option>Deleted campaigns</option>
                     </Select>
                 </div>
-                <InlineDialog
-                    autofocus={false}
-                    isDialogControlledOpen={true}
-                    id="tag-filter-inline-dialog"
-                    buttonSlot={
-                        <FilterButton
-                            isFilterActive={true}
-                            id="filter-tag-button"
-                            iconSlot={<TagIcon size="20" />}
-                        >
-                            2022
-                        </FilterButton>
-                    }
-                    offset={{top: '50px', bottom: 'auto'}}
-                    contentSlot={
-                        <div style={{padding: '24px'}}>
-                            <div style={{paddingBottom: '8px'}}>
-                                Campaigns tagged as
-                            </div>
-                            <div style={{paddingBottom: '8px'}}>
+                <FilterButton
+                    isFilterActive={true}
+                    id="filter-tag-button"
+                    iconSlot={<TagIcon size="20" />}
+                >
+                    2022
+                </FilterButton>
+                <div style={{position: 'absolute', left: '474px', top: '216px'}}>
+                    <InlineDialog
+                        autofocus={false}
+                        isDialogControlledOpen={true}
+                        id="tag-filter-inline-dialog"
+                        contentSlot={
+                            <div style={{padding: '24px'}}>
+                                <div style={{paddingBottom: '8px'}}>
+                                    Campaigns tagged as
+                                </div>
+                                <div style={{paddingBottom: '8px'}}>
+                                    <Checkbox
+                                        id="2022"
+                                        name="filter-tags-options"
+                                        onChange={() => {}}
+                                        label="2022"
+                                        checked={true}
+                                    />
+                                </div>
+                                <div style={{paddingBottom: '8px'}}>
+                                    <Checkbox
+                                        id="bread-talks"
+                                        name="filter-tags-options"
+                                        onChange={() => {}}
+                                        label="Bread Talks"
+                                    />
+                                </div>
                                 <Checkbox
-                                    id="2022"
+                                    id="devcamp"
                                     name="filter-tags-options"
                                     onChange={() => {}}
-                                    label="2022"
-                                    checked={true}
+                                    label="Devcamp"
                                 />
                             </div>
-                            <div style={{paddingBottom: '8px'}}>
-                                <Checkbox
-                                    id="bread-talks"
-                                    name="filter-tags-options"
-                                    onChange={() => {}}
-                                    label="Bread Talks"
-                                />
-                            </div>
-                            <Checkbox
-                                id="devcamp"
-                                name="filter-tags-options"
-                                onChange={() => {}}
-                                label="Devcamp"
-                            />
-                        </div>
-                    }
-                />
+                        }
+                    />
+                </div>
             </div>
         </div>
     );
