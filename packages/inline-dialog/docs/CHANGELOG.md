@@ -1,3 +1,6 @@
+#### 6.1.0 (16 Jan 2024)
+* Add: Custom property interface.
+
 #### 6.0.0 (4 Jan 2024)
 * Remove: `InlineDialogButton`. The CMDS [Button and FilterButton](https://cmds.campmon.com/#/components/button/examples) and the button element can be used as the trigger button for the dialog.
 

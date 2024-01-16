@@ -1,6 +1,15 @@
 @import '@cmds/css-internal/index.scss';
 @import 'ComponentVariables.scss';
 
+:root {
+    --cmds-interface-inline-dialog-box-background-color: $cmds-inline-dialog-box-background;
+    --cmds-interface-inline-dialog-box-animation: cmds-slightfade 0.4s forwards;
+    --cmds-interface-inline-dialog-box-border-color: $cmds-inline-dialog-box-border-color;
+    --cmds-interface-inline-dialog-box-shadow: $cmds-inline-dialog-box-shadow;
+    --cmds-interface-inline-dialog-font-size: rem($cmds-g-font-size);
+    --cmds-interface-inline-dialog-z-index: $cmds-inline-dialog-layer;
+}
+
 .cmds-inline-dialog {
     display: inline-block;
     position: relative;
@@ -9,15 +18,15 @@
 .cmds-inline-dialog__positioner {
     outline: 0;
     position: absolute;
-    z-index: $cmds-inline-dialog-layer;
+    z-index: var(--cmds-interface-inline-dialog-z-index);
 }
 
 .cmds-inline-dialog__box {
-    animation: cmds-slightfade 0.4s forwards;
-    background-color: $cmds-inline-dialog-box-background;
-    border: 1px solid $cmds-inline-dialog-box-border-color;
+    animation: var(--cmds-interface-inline-dialog-box-animation);
+    background-color: var(--cmds-interface-inline-dialog-box-background-color);
+    border: 1px solid var(--cmds-interface-inline-dialog-box-border-color);
     border-radius: rem($cmds-inline-dialog-box-border-radius);
-    box-shadow: $cmds-inline-dialog-box-shadow;
-    color: $cmds-inline-dialog-box-text-color;
-    font-size: rem($cmds-g-font-size);
+    box-shadow: var(--cmds-interface-inline-dialog-box-shadow);
+    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
+    font-size: var(--cmds-interface-inline-dialog-font-size);
 }

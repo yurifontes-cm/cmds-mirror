@@ -41,12 +41,6 @@ const variables = [
 		displayProperty: 'box-shadow',
 	},
 	{
-		'id': '$cmds-inline-dialog-box-text-color',
-		'value': '$cmds-g-color-text-primary',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
 		'id': '$cmds-inline-dialog-box-font-size',
 		'value': '$cmds-g-font-size',
 		category: categories.type,

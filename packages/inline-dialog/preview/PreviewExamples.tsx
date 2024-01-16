@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import classNames from 'classnames';
 import {InlineDialog} from '../src/InlineDialog';
 import {Button, FilterButton} from '@cmds/button';
 import {Checkbox} from '@cmds/checkbox';
@@ -82,11 +83,27 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Custom',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
     controls,
     defaultState: {
+        theme: 'theme-none',
         button: 'default',
         offset: 'top-viewport',
         width: 'auto',
@@ -155,7 +172,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const isTriggerFilterButton = exampleState.button === 'filter-button';
 
     return (
-        <div style={{minHeight: '200px', maxWidth: '300px', margin: '0 auto', paddingTop: '2rem', ...testPositionStyle}}>
+        <div
+            style={{minHeight: '200px', maxWidth: '300px', margin: '0 auto', paddingTop: '2rem', ...testPositionStyle}}
+            className={classNames({
+                'c-preview-inline-dialog': true,
+                [`c-preview-inline-dialog--theme-${exampleState.theme}`]: exampleState.theme,
+            })}>
             <InlineDialog
                 width={exampleState.width}
                 onTriggerClick={(openState) => {
@@ -168,26 +190,32 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 id="dialog-preview"
                 buttonSlot={showButton[exampleState.button]}
                 contentSlot={
-                    <Spacing inside="base">
-                        <Checkbox
-                            id="lists-inline-dialog"
-                            name="recipient-type"
-                            onChange={isTriggerFilterButton ? () => setFilterActive(true) : () => {}}
-                            label="Lists"
-                        />
-                        <Checkbox
-                            id="segments"
-                            name="lists-inline-dialog"
-                            onChange={isTriggerFilterButton ? () => setFilterActive(true) : () => {}}
-                            label="Segments"
-                        />
-                        <Checkbox
-                            id="engagement-segments"
-                            name="lists-inline-dialog"
-                            onChange={isTriggerFilterButton ? () => setFilterActive(true) : () => {}}
-                            label="Engagement segments"
-                        />
-                    </Spacing>
+                    exampleState.theme === 'dark' ?
+                        <Spacing inside="base">
+                            Hello, darkness my old friend
+                        </Spacing>
+                    : (
+                        <Spacing inside="base">
+                            <Checkbox
+                                id="lists-inline-dialog"
+                                name="recipient-type"
+                                onChange={isTriggerFilterButton ? () => setFilterActive(true) : () => {}}
+                                label="Lists"
+                            />
+                            <Checkbox
+                                id="segments"
+                                name="lists-inline-dialog"
+                                onChange={isTriggerFilterButton ? () => setFilterActive(true) : () => {}}
+                                label="Segments"
+                            />
+                            <Checkbox
+                                id="engagement-segments"
+                                name="lists-inline-dialog"
+                                onChange={isTriggerFilterButton ? () => setFilterActive(true) : () => {}}
+                                label="Engagement segments"
+                            />
+                        </Spacing>
+                    )
                 }
             />
         </div>

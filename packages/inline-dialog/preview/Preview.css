@@ -24,3 +24,13 @@
     overflow-y: var(--preview-overflow-y) !important;
     
 }
+
+.c-preview-inline-dialog--theme-dark {
+    background-color: grey;
+    --cmds-g-color-text-primary: #fff;
+    --cmds-interface-inline-dialog-box-background-color: #000;
+    --cmds-interface-inline-dialog-box-animation: cmds-slightfade 1s forwards;
+    --cmds-interface-inline-dialog-box-border-color: lime;
+    --cmds-interface-inline-dialog-box-shadow: 0 0 3px 5px pink;
+    --cmds-interface-inline-dialog-font-size: 14px;
+}
