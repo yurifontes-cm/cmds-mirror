@@ -83,21 +83,25 @@ $cmds-banner-size-small: 300px;
 }
 
 .cmds-banner.cmds-banner--enclosed.cmds-banner--info {
+    --cmds-g-form-focus-inner-ring-color: #eaeefb;
     background: #eaeefb;
     color: #1f2a4e;
 }
 
 .cmds-banner.cmds-banner--enclosed.cmds-banner--error {
+    --cmds-g-form-focus-inner-ring-color: #fae6e6;
     background: #fae6e6;
     color: #431212;
 }
 
 .cmds-banner.cmds-banner--enclosed.cmds-banner--caution {
+    --cmds-g-form-focus-inner-ring-color: #fbf7ea;
     background: #fbf7ea;
     color: #443b1b;
 }
 
 .cmds-banner.cmds-banner--enclosed.cmds-banner--success {
+    --cmds-g-form-focus-inner-ring-color: #f4fbea;
     background: #f4fbea;
     color: #32431a;
 }
@@ -154,7 +158,10 @@ $cmds-banner-size-small: 300px;
     --cmds-interface-banner-icon-dimensions: rem(24);
 }
 
-.cmds-banner.cmds-banner--enclosed a {
+.cmds-banner.cmds-banner--enclosed a,
+.cmds-banner.cmds-banner--enclosed .cmds-button--link,
+.cmds-banner.cmds-banner--enclosed .cmds-button--link-secondary {
+    --cmds-interface-button-link-secondary-focus-outer-ring-color: $cmds-g-color-focus;
     color: inherit;
 }
 

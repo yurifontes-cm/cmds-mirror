@@ -1,6 +1,7 @@
 import React, {PureComponent, useState} from 'react';
 import classNames from 'classnames';
 import {Banner} from '../src/index';
+import {Button} from '@cmds/button';
 import './Preview.css';
 
 const controls = [
@@ -43,6 +44,17 @@ const controls = [
             {
                 name: 'Enclosed',
                 id: 'enclosed',
+            },
+        ],
+    },
+    {
+        name: 'Testing',
+        id: 'testing',
+        type: 'options',
+        values: [
+            {
+                name: 'Has link inheritance test',
+                id: 'hasInheritanceTest',
             },
         ],
     },
@@ -101,6 +113,7 @@ const controlSetup = {
         hasIcon: true,
         isDismissible: false,
         hideHeading: false,
+        hasInheritanceTest: false,
     },
 }
 
@@ -123,6 +136,35 @@ const AdvancedExample = ({controlState}) => {
                 heading={controlState.hideHeading ? '' : bannerContent.heading}
                 appearance={controlState.appearance}>
                     {bannerContent.children}
+                    {controlState.hasInheritanceTest && (
+                        <div><p>The following is a test of inheritance:</p>
+                            <a href="#">anchor tag</a>{' '}
+                            <Button
+                                id="return-to-share-instructions-step"
+                                appearance="link"
+                                href="#">
+                                View share href link
+                            </Button>{' '}
+                            <Button
+                                id="return-to-share-instructions-step"
+                                appearance="link-secondary"
+                                href="#">
+                                View share href link-secondary
+                            </Button>{' '}
+                            <Button
+                                id="return-to-share-instructions-step"
+                                appearance="link"
+                                onClick={() => {console.log('hello')}}>
+                                View share instructions (onclick link)
+                            </Button>{' '}
+                            <Button
+                                id="return-to-share-instructions-step"
+                                appearance="link-secondary"
+                                onClick={() => {console.log('hello')}}>
+                                View share onclick link-secondary
+                            </Button>
+                        </div>
+                    )}
             </Banner>
         </div>
     );

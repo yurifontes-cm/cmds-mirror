@@ -1,3 +1,7 @@
+#### 17.0.1. (17 Jan 2024)
+* Fix: Make Buttons inherit text colour from banner in `enclosed` type when using `onClick`.
+* Fix: Make inner focus ring for links match banner background for `enclosed` type.
+
 #### 17.0.0 (18 Dec 2023)
 * Change: Make links in `enclosed` Banner type inherit their colour from the parent.
 * Change: Apply container query to centre Banner’s contents when the container is less than 300px width.
