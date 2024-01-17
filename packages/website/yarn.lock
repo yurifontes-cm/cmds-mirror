@@ -1256,10 +1256,10 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/banner@^17.0.0":
-  version "17.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-17.0.0.tgz#6bc181e4a298288e19ff50209d49571c4f36e1aa"
-  integrity sha512-navevWEejkGS8110s+JWiszmFVmeeiMjWkOL3EIYqdG+QG/YJLGwIX1w8sQG5Ce7i08CWAHzdBmD608UG9ok4g==
+"@cmds/banner@^17.0.1":
+  version "17.0.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-17.0.1.tgz#a1cd8200b31f9395e3a18b7d0a55042cacfe7f8f"
+  integrity sha512-TDS67A2u19YIeOV1cdOyCRgKefRiJRmyvzNSCQoXq25m2aZeiJGfrEQS44J+gG4sn9i3v302zWtmRy+Onxk4cw==
   dependencies:
     "@cmds/css-internal" "^11.0.3"
 
@@ -1545,10 +1545,10 @@
     "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
-"@cmds/inline-dialog@^6.0.0":
-  version "6.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/inline-dialog/-/inline-dialog-6.0.0.tgz#e4e0d80406600bf33dbf73d19e56115ecc0a30f6"
-  integrity sha512-n+aw+l7+5jlcqQHvR+Ztq2T5XqJIZkQ2oGG6D0CYoI8MkEBmmZHvNUKJ9huYQfrtLcKeijXDlaT8go9HB2Nm4Q==
+"@cmds/inline-dialog@^6.1.0":
+  version "6.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/inline-dialog/-/inline-dialog-6.1.0.tgz#96e566b099d24a7be165f8bd30de14bd9d9ecbef"
+  integrity sha512-hO7DWavMDVEOi709BcgsH78gFV8dSVDUKPuoJ9znYLAUkXIr2DeoLzJOvwND8lF8k1qkmBQMldcjsRzBVSzLtQ==
   dependencies:
     "@cm-utils/dom-focus" "^1.0.0"
     "@cm-utils/react-click-outside" "^3.0.1"
