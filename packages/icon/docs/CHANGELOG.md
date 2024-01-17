@@ -1,3 +1,6 @@
+#### 14.1.0 (18 Jan 2023)
+* Add: Extracted SVG icons for non-stateful icons.
+
 #### 14.0.2 (18 Dec 2023)
 * Fix: Make `isActive` property for TickIcon optional.
 
