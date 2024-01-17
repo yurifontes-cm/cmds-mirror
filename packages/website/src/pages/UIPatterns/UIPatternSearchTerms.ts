@@ -113,6 +113,14 @@ export const UIPatternSearchTerms = [
     },
     {
         searchType: 'patterns',
+        name: 'Empty states',
+        id: 'Empty states',
+        keywords: ['empty', 'states', 'blank', 'slate', 'new', 'experience', 'nothing', 'no content'],
+        displayText: 'Empty states',
+        identifier: '/ui-patterns/empty-states',
+    },
+    {
+        searchType: 'patterns',
         name: 'Buttons and links',
         id: 'buttons-links',
         keywords: ['button', 'link', 'interaction', 'navigation'],
