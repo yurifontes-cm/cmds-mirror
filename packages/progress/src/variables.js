@@ -18,7 +18,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-progress-heading-font-weight',
-		'value': '$cmds-g-font-weight-semi-bold',
+		'value': '700',
 		category: categories.type,
         displayProperty: 'font-weight',
 	},

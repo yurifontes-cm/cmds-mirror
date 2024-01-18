@@ -1,3 +1,6 @@
+#### 11.0.2 (18 Jan 2024)
+* Fix: Missing font weight for windows font stack.
+
 #### 11.0.1 (16 Dec 2023)
 * Fix: Restore missing `$cmds-g-color-blue-600` colour.
 
