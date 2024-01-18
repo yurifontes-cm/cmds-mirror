@@ -1591,10 +1591,10 @@
     es7-object-polyfill "^1.0.1"
     react-hotkeys "^2.0.0"
 
-"@cmds/progress@^11.0.1":
-  version "11.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/progress/-/progress-11.0.1.tgz#a1ad67837f7917dfc6f9cf87d094056e47289d83"
-  integrity sha512-fyItUqULwlpwchyKeGhdr/B4aknm3qZQwH/5U68PpVnFtEppXmPHMy6TTxFdNOje/3MZlK1jDo2GjR4/aRSVjA==
+"@cmds/progress@^11.0.2":
+  version "11.0.2"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/progress/-/progress-11.0.2.tgz#fdd8c9c7980dd0c7d5f0ec3310dcde5b0bab14d4"
+  integrity sha512-Kv0JUKjOiTGeq7RY7R0BTTaTc6d1dPfP2ah/uWx8wWyqUazNXtcxF0Sv+dW+Yn+oKB5zqP0Y7ktPd623ajtOkA==
   dependencies:
     "@cmds/css-internal" "^11.0.3"
     "@solar/react-preview-app" "^1.1.2"

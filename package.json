@@ -72,7 +72,7 @@
     "@cmds/input": "^20.0.1",
     "@cmds/lozenge": "^6.0.1",
     "@cmds/overflow-menu": "^12.0.2",
-    "@cmds/progress": "^11.0.1",
+    "@cmds/progress": "^11.0.2",
     "@cmds/radio": "^9.0.1",
     "@cmds/search": "^4.0.1",
     "@cmds/select": "^17.0.1",
