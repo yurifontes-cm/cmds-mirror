@@ -3,6 +3,7 @@
     class="cmds-external-icon"
     focusable="false"
     fill="currentColor"
+    id="caret-icon"
     viewBox="0 0 10 14"
     xmlns="http://www.w3.org/2000/svg">
       <path

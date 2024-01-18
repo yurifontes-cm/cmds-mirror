@@ -3,6 +3,7 @@
     class="cmds-external-icon"
     fill="currentColor"
     focusable="false"
+    id="arrow-down-icon"
     viewBox="0 0 8 4"
     xmlns="http://www.w3.org/2000/svg">
      <path

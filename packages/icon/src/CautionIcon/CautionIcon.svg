@@ -2,6 +2,7 @@
     aria-hidden="true"
     class="cmds-external-icon"
     focusable="false"
+    id="caution-icon"
     viewBox="0 0 28 28"
     xmlns="http://www.w3.org/2000/svg">
     <defs>
