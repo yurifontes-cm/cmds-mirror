@@ -66,6 +66,7 @@
 }
 
 .cmds-filter-button__clear-btn {
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-filter-button-active-background-color);
     line-height: 0;
     position: absolute;
     right: rem($cmds-g-space-small);
