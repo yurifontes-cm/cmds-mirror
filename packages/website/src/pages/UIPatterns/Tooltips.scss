@@ -1,5 +1,6 @@
 .c-tooltips-patterns__tooltip-arrow {
     --c-tooltip-patterns-tooltip-arrow-background: #fff;
+    --c-tooltip-patterns-tooltip-arrow-border: #d2d7df;
     height: 14px;
     pointer-events: none;
     position: absolute;
@@ -12,7 +13,7 @@
 .c-tooltips-patterns__tooltip-arrow::before {
     background-color: var(--c-tooltip-patterns-tooltip-arrow-background);
     content: '';
-    border: 1px solid #434d5d;
+    border: 1px solid var(--c-tooltip-patterns-tooltip-arrow-border);
     height: 14px;
     left: 50%;
     position: absolute;

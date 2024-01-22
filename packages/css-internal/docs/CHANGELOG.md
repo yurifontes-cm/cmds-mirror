@@ -1,3 +1,6 @@
+#### 11.0.4 (19 Jan 2024)
+* Update: Typography variable visibility, for documentation website change only.
+
 #### 11.0.3 (16 Dec 2023)
 * Fix: Restore `$cmds-g-color-blue-600`.
 

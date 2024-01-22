@@ -1,3 +1,6 @@
+#### 26.0.1 (18 Jan 2024)
+* Fix: Make inner focus ring for “clear” icon button match active background colour in filter button.
+
 #### 26.0.0 (27 Dec 2023)
 * Remove: `none` appearance and `isIconOnly` from Button. Use IconButton for a button designed for an icon only.
 

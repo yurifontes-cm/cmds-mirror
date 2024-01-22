@@ -249,15 +249,15 @@ export const fontWeight = [
             {
                 aliasIds: [],
                 id: '$cmds-g-font-weight-normal',
-                hidden: true,
                 value: '400',
                 type: 'font',
                 category: 'Typography',
-                keywords: ['font', 'fonts', 'font weight', 'legacy'],
+                keywords: ['font', 'fonts', 'font weight'],
             },
             {
                 aliasIds: [],
                 id: '$cmds-g-font-weight--normal',
+                hidden: true,
                 value: '400',
                 type: 'font',
                 category: 'Typography',
@@ -266,15 +266,15 @@ export const fontWeight = [
             {
                 aliasIds: [],
                 id: '$cmds-g-font-weight-semi-bold',
-                hidden: true,
                 value: '600',
                 type: 'font',
                 category: 'Typography',
-                keywords: ['font', 'fonts', 'font weight', 'legacy'],
+                keywords: ['font', 'fonts', 'font weight'],
             },
            {
                aliasIds: [],
                id: '$cmds-g-font-weight--medium',
+               hidden: true,
                value: '600',
                type: 'font',
                category: 'Typography',
@@ -283,11 +283,10 @@ export const fontWeight = [
            {
                aliasIds: [],
                id: '$cmds-g-font-weight-bold',
-               hidden: true,
                value: '700',
                type: 'font',
                category: 'Typography',
-               keywords: ['font', 'fonts', 'font weight', 'legacy'],
+               keywords: ['font', 'fonts', 'font weight'],
            },
 ];
 

@@ -1452,10 +1452,10 @@
     "@cmds/css-internal" "^8.2.0"
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/button@^26.0.0":
-  version "26.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-26.0.0.tgz#6d3deafbbb5a15517c7b96f132d11a1fb105f147"
-  integrity sha512-wjWZH4MzMF35/VMPR5lj9dZIqTIrl3iVN91UtV5juRPVRXFfi3CuPnki0ky/EVZ1Q+ekDkEEP4fzLb84h6RkYQ==
+"@cmds/button@^26.0.1":
+  version "26.0.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-26.0.1.tgz#6bf3683ff01124378bf09c6452a5eeabfa85ce80"
+  integrity sha512-sdiYeEzRpJjcNoB4PdQtszscv9qiyjo3Ruf6+/KcD/Nw+UqIYkLL25AAqV1SonOShTHEyDKkbAxB+tbu4Y+t+A==
   dependencies:
     "@cmds/css-internal" "^11.0.3"
     "@solar/react-preview-app" "^1.1.2"
@@ -1603,6 +1603,15 @@
   version "11.0.3"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-11.0.3.tgz#6c0acd503766f07b67011d526fd4c2a60fddad4b"
   integrity sha512-HqMwuubvjiFutL0Tyefx72WZe+tN1VyKJZSmGsCBy+VTgr8FZgtjjWtSBxEuKKX6A30a2FerrJcMdcyp3OisRQ==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    "@solar/react-preview-app" "^1.1.2"
+    esm "^3.2.25"
+
+"@cmds/css-internal@^11.0.4":
+  version "11.0.4"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-11.0.4.tgz#538899c7442571ec247bcf146bf8bc5aa2f93eec"
+  integrity sha512-1VX2au1es5+X/Kt5tFqfBJcgVIWRJW9tv0qPXwPEIeG/eCOhc6dCg00iqmGSF007+pPlkcoZIimpffpMw3DxPw==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     "@solar/react-preview-app" "^1.1.2"
