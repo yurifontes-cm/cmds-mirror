@@ -25,3 +25,13 @@
         --cmds-interface-banner-line-height: 1.25;
     }
 }
+
+
+.c-preview.c-preview--has-cq {
+    width: 290px;
+}
+
+.c-preview.c-preview--has-cq-no-width {
+    display: flex;
+    gap: 2rem;
+}

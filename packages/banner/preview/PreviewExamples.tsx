@@ -59,6 +59,25 @@ const controls = [
         ],
     },
     {
+        name: 'Containe query testing',
+        id: 'cqTesting',
+        type: 'union',
+        values: [
+            {
+                name: 'Off',
+                id: 'off',
+            },
+            {
+                name: 'Container query',
+                id: 'on',
+            },
+            {
+                name: 'Container query: no width on parent',
+                id: 'no-width',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -114,6 +133,7 @@ const controlSetup = {
         isDismissible: false,
         hideHeading: false,
         hasInheritanceTest: false,
+        cqTesting: 'off',
     },
 }
 
@@ -125,6 +145,8 @@ const AdvancedExample = ({controlState}) => {
         <div className={classNames({
             'c-preview': true,
             'c-preview--has-custom-properties': controlState.hasCustomProps,
+            'c-preview--has-cq': controlState.cqTesting === 'on',
+            'c-preview--has-cq-no-width': controlState.cqTesting === 'no-width',
         })}>
             <Banner
                 type={controlState.type}
@@ -166,6 +188,48 @@ const AdvancedExample = ({controlState}) => {
                         </div>
                     )}
             </Banner>
+            {controlState.cqTesting === 'no-width' && (
+            <Banner
+                type={controlState.type}
+                hasIcon={controlState.hasIcon}
+                id="preview-banner"
+                onClose={controlState.isDismissible ? () => {
+                    console.log('close me!');
+                } : undefined}
+                heading={controlState.hideHeading ? '' : bannerContent.heading}
+                appearance={controlState.appearance}>
+                    {bannerContent.children}
+                    {controlState.hasInheritanceTest && (
+                        <div><p>The following is a test of inheritance:</p>
+                            <a href="#">anchor tag</a>{' '}
+                            <Button
+                                id="return-to-share-instructions-step"
+                                appearance="link"
+                                href="#">
+                                View share href link
+                            </Button>{' '}
+                            <Button
+                                id="return-to-share-instructions-step"
+                                appearance="link-secondary"
+                                href="#">
+                                View share href link-secondary
+                            </Button>{' '}
+                            <Button
+                                id="return-to-share-instructions-step"
+                                appearance="link"
+                                onClick={() => {console.log('hello')}}>
+                                View share instructions (onclick link)
+                            </Button>{' '}
+                            <Button
+                                id="return-to-share-instructions-step"
+                                appearance="link-secondary"
+                                onClick={() => {console.log('hello')}}>
+                                View share onclick link-secondary
+                            </Button>
+                        </div>
+                    )}
+            </Banner>
+            )}
         </div>
     );
 }

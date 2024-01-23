@@ -73,33 +73,35 @@ const Banner = ({
     const isAlertBanner = appearance === 'error';
 
     return (
-        <div
-            className={classList}
-            role={isAlertBanner ? 'alert' : undefined}
-        >
-            <div className="cmds-banner__inner">
-                {appearance && hasIcon && (
-                    <div className="cmds-banner__icon">
-                        <AppearanceIcon size="28" />
+        <div className="cmds-banner-contain">
+            <div
+                className={classList}
+                role={isAlertBanner ? 'alert' : undefined}
+            >
+                <div className="cmds-banner__inner">
+                    {appearance && hasIcon && (
+                        <div className="cmds-banner__icon">
+                            <AppearanceIcon size="28" />
+                        </div>
+                    )}
+                    <div className="cmds-banner__content cmds-g-break-word">
+                        {heading && <h2 className="cmds-banner__heading">{heading}</h2>}
+                        {children && <div className="cmds-banner__text">{children}</div>}
+                    </div>
+                </div>
+                {Boolean(onClose) && (
+                    <div className="cmds-banner__close">
+                        <IconButton
+                            id={`banner-close-${id}`}
+                            appearance="simple"
+                            onClick={onClose}
+                            iconTitle="Close the banner"
+                        >
+                            <CloseIcon size="small" />
+                        </IconButton>
                     </div>
                 )}
-                <div className="cmds-banner__content cmds-g-break-word">
-                    {heading && <h2 className="cmds-banner__heading">{heading}</h2>}
-                    {children && <div className="cmds-banner__text">{children}</div>}
-                </div>
             </div>
-            {Boolean(onClose) && (
-                <div className="cmds-banner__close">
-                    <IconButton
-                        id={`banner-close-${id}`}
-                        appearance="simple"
-                        onClick={onClose}
-                        iconTitle="Close the banner"
-                    >
-                        <CloseIcon size="small" />
-                    </IconButton>
-                </div>
-            )}
         </div>
     );
 }

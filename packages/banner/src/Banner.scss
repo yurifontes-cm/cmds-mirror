@@ -18,14 +18,18 @@ $cmds-banner-size-small: 300px;
     background-color: $cmds-banner-background-color;
     border: 1px solid transparent;
     border-radius: rem($cmds-banner-border-radius);
-    container-name: banner;
-    container-type: inline-size;
     padding: var(--cmds-interface-banner-spacing-vertical) var(--cmds-interface-banner-spacing-horizontal);
     position: relative;
 }
 
 .cmds-banner svg {
     display: block;
+}
+
+.cmds-banner-contain { //container shit
+    container-name: banner;
+    container-type: inline-size;
+    width: 100%;
 }
 
 /**
