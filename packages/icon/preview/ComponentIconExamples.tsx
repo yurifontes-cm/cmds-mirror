@@ -4,7 +4,6 @@ import {
     CloseIcon,
     OverflowIcon,
     StarIcon,
-    StepsIcon,
 } from '../src';
 
 import {Button} from '@cmds/button';
@@ -203,23 +202,6 @@ const starIconInteractive = () => (
     </IconContainer>
 );
 
-const stepsIcon = () => (
-    <div style={iconContainerStyle}>
-        <div>
-            <div style={sizeStyle}>28 - default (inactive)</div>
-            <div>
-                <StepsIcon step={1} />
-            </div>
-        </div>
-        <div>
-            <div style={sizeStyle}>28 (active)</div>
-            <div>
-                <StepsIcon step={2} isActive={true} />
-            </div>
-        </div>
-    </div>
-);
-
 const componentIconExamples = [
     {
         name: 'Close Icon',
@@ -245,11 +227,6 @@ const componentIconExamples = [
         name: 'Star Icon Interactive',
         category: 'Component icons',
         component: starIconInteractive,
-    },
-    {
-        name: 'Steps Icon',
-        category: 'Component icons',
-        component: stepsIcon,
     },
 ];
 

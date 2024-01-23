@@ -823,16 +823,6 @@ exports[`Icon should render StarIcon 1`] = `
 </div>
 `;
 
-exports[`Icon should render StepsIcon 1`] = `
-<div>
-  <div
-    class="cmds-icon-step cmds-icon cmds-icon--size-28"
-  >
-    2
-  </div>
-</div>
-`;
-
 exports[`Icon should render TagIcon 1`] = `
 <div>
   <svg

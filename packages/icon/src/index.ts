@@ -28,7 +28,6 @@ export {ResetIcon} from './ResetIcon';
 export {SearchIcon} from './SearchIcon';
 export {StarIcon} from './StarIcon';
 export {StarFilledIcon} from './StarFilledIcon';
-export {StepsIcon} from './StepsIcon';
 export {TagIcon} from './TagIcon';
 export {ThumbnailIcon} from './ThumbnailIcon';
 export {TickIcon} from './TickIcon';

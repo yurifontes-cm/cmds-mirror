@@ -10,10 +10,6 @@
     --cmds-interface-icon-size-custom: rem($cmds-icon-size-small);
 }
 
-/**
- * 1. This is being used for StepsIcon only and the class is applied directly inside the component.
- */
-
 .cmds-icon {
     line-height: 0;
     max-height: 100%;
@@ -79,17 +75,6 @@
 .cmds-icon--is-exact-size.cmds-icon--size-20 {
     min-height: rem(20);
     min-width: rem(20);
-}
-
-// [1]
-.cmds-icon--size-28 {
-    height: rem(28);
-    width: rem(28);
-}
-
-.cmds-icon--is-exact-size.cmds-icon--size-28 {
-    min-height: rem(28);
-    min-width: rem(28);
 }
 
 .cmds-icon--size-32,

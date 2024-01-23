@@ -30,7 +30,6 @@ import {
     SearchIcon,
     StarIcon,
     StarFilledIcon,
-    StepsIcon,
     TagIcon,
     ThumbnailIcon,
     TickIcon,

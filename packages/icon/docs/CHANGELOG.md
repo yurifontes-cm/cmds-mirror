@@ -1,4 +1,7 @@
-#### 14.1.0 (18 Jan 2023)
+#### 15.0.0 (23 Jan 2024)
+* Remove: `StepsIcon`.
+
+#### 14.1.0 (18 Jan 2024)
 * Add: Extracted SVG icons for non-stateful icons.
 
 #### 14.0.2 (18 Dec 2023)
