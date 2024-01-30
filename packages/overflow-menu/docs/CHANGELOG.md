@@ -1,3 +1,6 @@
+#### 13.0.0 (30 Jan 2024)
+* Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
+
 #### 12.0.2 (16 Jan 2024)
 * Fix: Internal css depended on an old version of Button's CSS revealing the 'Additional actions' text that was supposed to be visually hidden. Switched to `cmds-g-visuallyhidden`.
 

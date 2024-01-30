@@ -58,10 +58,10 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/use-event-callback/-/use-event-callback-0.0.2.tgz#5428d56081a1b421033ba614e009148c064eb5a7"
   integrity sha512-aoEStLnuBgdz0Z/WKYSE8QVL7fcvrawgdNF7l/FojODqilB3bSml4Ijwhb3Xd5bg5yMgI43wG4lx88DPdi29MQ==
 
-"@cmds/css-internal@^11.0.3":
-  version "11.0.3"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-11.0.3.tgz#6c0acd503766f07b67011d526fd4c2a60fddad4b"
-  integrity sha512-HqMwuubvjiFutL0Tyefx72WZe+tN1VyKJZSmGsCBy+VTgr8FZgtjjWtSBxEuKKX6A30a2FerrJcMdcyp3OisRQ==
+"@cmds/css-internal@^12.0.0":
+  version "12.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.0.0.tgz#46b647e6f317c5353301bc9bf3b7588f76e7a2f8"
+  integrity sha512-dOibrsVSqaRu+Y6meHCoKlFlX9IJmteUFTo4DHemiZRQQ3WHbkr1rpQJaEAhNCngPD1bxBO5/K136IBjpSf16Q==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     "@solar/react-preview-app" "^1.1.2"

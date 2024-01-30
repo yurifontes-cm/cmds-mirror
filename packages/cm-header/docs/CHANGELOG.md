@@ -1,3 +1,6 @@
+#### 21.0.0 (30 Jan 2024)
+* Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
+
 #### 20.0.0 (9 Jan 2023)
 * Remove: Caret icon next to avatar.
 * Fix: Typo in URL for switching clients in Agency header.

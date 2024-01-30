@@ -1,3 +1,6 @@
+#### 16.0.0 (30 Jan 2024)
+* Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
+
 #### 15.0.0 (22 Dec 2023)
 * Remove: `isIndeterminate` property. The CSS for this had been removed many versions ago, so no changes were applied with this prop.
 

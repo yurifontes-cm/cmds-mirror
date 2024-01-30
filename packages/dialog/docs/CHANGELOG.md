@@ -1,3 +1,6 @@
+#### 14.0.0 (30 Jan 2024)
+* Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
+
 #### 13.1.0 (11 Jan 2024)
 * Fix: ChoiceDialog margin and actions on smaller viewports.
 * Fix: Update experience of AlertDialog on smaller viewports to match ChoiceDialog.

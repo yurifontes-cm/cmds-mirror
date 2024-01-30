@@ -1,3 +1,6 @@
+#### 12.0.0 (30 Jan 2024)
+* Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
+
 #### 11.0.2 (18 Jan 2024)
 * Fix: Missing font weight for windows font stack.
 

@@ -1,3 +1,6 @@
+#### 7.0.0 (30 Jan 2024)
+* Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
+
 #### 6.0.0 (27 Dec 2023)
 * Change: Replace Button with IconButton component for clear button.
 
