@@ -7,10 +7,18 @@
 			"--cmds-g-color-text-primary"
 		]
 	},
+	"cmds-g-color-text-secondary": {
+		"prefix": "--cmds-g-color-text-secondary",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #64748d",
+		"body": [
+			"--cmds-g-color-text-secondary"
+		]
+	},
 	"cmds-g-color-text-secondary-dark": {
 		"prefix": "--cmds-g-color-text-secondary-dark",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #717a8a",
+		"description": "Global custom property interface. Default value #64748d",
 		"body": [
 			"--cmds-g-color-text-secondary-dark"
 		]
@@ -18,7 +26,7 @@
 	"cmds-g-color-text-secondary-medium": {
 		"prefix": "--cmds-g-color-text-secondary-medium",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #8e9aad",
+		"description": "Global custom property interface. Default value #64748d",
 		"body": [
 			"--cmds-g-color-text-secondary-medium"
 		]
@@ -74,7 +82,7 @@
 	"cmds-g-color-link-secondary": {
 		"prefix": "--cmds-g-color-link-secondary",
 		"scope": "scss",
-		"description": "Global custom property interface. Default value #717a8a",
+		"description": "Global custom property interface. Default value #64748d",
 		"body": [
 			"--cmds-g-color-link-secondary"
 		]

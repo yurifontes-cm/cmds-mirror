@@ -1,3 +1,7 @@
+#### 12.0.0 (30 Jan 2024)
+* Change: Update `$cmds-g-color-text-secondary-dark`, `$cmds-g-color-text-secondary-medium`, `$cmds-g-color-text-supplementary`, and `$cmds-g-color-link-secondary` to `$cmds-g-color-grey-distinct` (`#64748d`).
+* Add: New `$cmds-g-color-text-secondary` variable for `$cmds-g-color-grey-distinct` (`#64748d`).
+
 #### 11.0.4 (19 Jan 2024)
 * Update: Typography variable visibility, for documentation website change only.
 

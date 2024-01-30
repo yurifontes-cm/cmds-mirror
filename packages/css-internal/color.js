@@ -473,7 +473,7 @@ export const color = [
         keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
     },
     {
-        aliasIds: ['$cmds-g-color-text-supplementary'],
+        aliasIds: [],
         id: '$cmds-g-color-grey-700',
         type: 'color',
         value: '#8e9aad',
@@ -482,7 +482,7 @@ export const color = [
         keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
     },
     {
-        aliasIds: ['$cmds-g-color-link-secondary'],
+        aliasIds: [],
         id: '$cmds-g-color-grey-800',
         type: 'color',
         value: '#717a8a',
@@ -498,6 +498,15 @@ export const color = [
         groupName: 'Greys',
         category: 'Color',
         keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
+    },
+    {
+        aliasIds: ['$cmds-g-color-text-supplementary', '$cmds-g-color-text-secondary', '$cmds-g-color-text-secondary-medium', '$cmds-g-color-text-secondary-dark', '$cmds-g-color-link-secondary'],
+        id: '$cmds-g-color-grey-distinct',
+        type: 'color',
+        value: '#64748d',
+        groupName: 'Greys',
+        category: 'Color',
+        keywords: ['colors', 'colours', 'grey', 'greys', 'gray', 'grays'],
     },
 
     // legacy - green

@@ -157,14 +157,22 @@ const textTokens = [
 
     // greys
     createGlobalToken({
+        id: '$cmds-g-color-text-secondary',
+        value: '$cmds-g-color-grey-distinct',
+        description: 'Alternative text colour',
+        category: categories.color,
+    }),
+    createGlobalToken({
         id: '$cmds-g-color-text-secondary-dark',
-        value: '$cmds-g-color-grey-800',
+        value: '$cmds-g-color-grey-distinct',
+        hidden: true,
         description: 'Darker alternative text colour',
         category: categories.color,
     }),
     createGlobalToken({
         id: '$cmds-g-color-text-secondary-medium',
-        value: '$cmds-g-color-grey-700',
+        value: '$cmds-g-color-grey-distinct',
+        hidden: true,
         description: 'Medium alternative text colour',
         category: categories.color,
     }),
@@ -215,7 +223,7 @@ const textTokens = [
 
     createGlobalToken({
         id: '$cmds-g-color-link-secondary',
-        value: '$cmds-g-color-grey-800',
+        value: '$cmds-g-color-grey-distinct',
         description: 'The main link colour for our application',
         category: categories.color,
     }),
@@ -587,6 +595,7 @@ const iconButtons = [
     createGlobalToken({
         id: '$cmds-g-icon-button-none-icon-color',
         value: '$cmds-g-color-grey-700',
+        actualValue: '#8e9aad',
         category: categories.background,
         keywords: ['button', 'form', 'icon'],
         description: 'Color of icon button',

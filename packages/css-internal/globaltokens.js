@@ -22,42 +22,59 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
-		"id": "$cmds-g-color-text-secondary-dark",
+		"id": "$cmds-g-color-text-secondary",
 		"hidden": false,
 		"type": "global-token",
 		"category": "Color",
-		"value": "$cmds-g-color-grey-800",
-		"description": "Darker alternative text colour",
+		"value": "$cmds-g-color-grey-distinct",
+		"description": "Alternative text colour",
 		"keywords": [
 			"colors",
 			"colours",
-			"legacy",
 			"grey",
 			"greys",
 			"gray",
 			"grays"
 		],
-		"actualvalue": "#717a8a"
+		"actualvalue": "#64748d"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-color-text-secondary-dark",
+		"hidden": true,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-grey-distinct",
+		"description": "Darker alternative text colour",
+		"keywords": [
+			"colors",
+			"colours",
+			"grey",
+			"greys",
+			"gray",
+			"grays"
+		],
+		"actualvalue": "#64748d"
 	},
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
 		"id": "$cmds-g-color-text-secondary-medium",
-		"hidden": false,
+		"hidden": true,
 		"type": "global-token",
 		"category": "Color",
-		"value": "$cmds-g-color-grey-700",
+		"value": "$cmds-g-color-grey-distinct",
 		"description": "Medium alternative text colour",
 		"keywords": [
 			"colors",
 			"colours",
-			"legacy",
 			"grey",
 			"greys",
 			"gray",
 			"grays"
 		],
-		"actualvalue": "#8e9aad"
+		"actualvalue": "#64748d"
 	},
 	{
 		"aliasIds": [],
@@ -167,18 +184,17 @@ const globalTokens = [
 		"hidden": false,
 		"type": "global-token",
 		"category": "Color",
-		"value": "$cmds-g-color-grey-800",
+		"value": "$cmds-g-color-grey-distinct",
 		"description": "The main link colour for our application",
 		"keywords": [
 			"colors",
 			"colours",
-			"legacy",
 			"grey",
 			"greys",
 			"gray",
 			"grays"
 		],
-		"actualvalue": "#717a8a"
+		"actualvalue": "#64748d"
 	},
 	{
 		"aliasIds": [],
