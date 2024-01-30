@@ -1,3 +1,6 @@
+#### 22.0.0 (30 Jan 2024)
+* Update: `css-internal` package.
+
 #### 21.0.2 (16 Dec 2023)
 * Fix: Restore missing `$cmds-g-color-blue-600` colour.
 
