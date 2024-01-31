@@ -150,7 +150,7 @@ const variables = [
     },
     {
         'id': '$cmds-table-th-text-color',
-        'value': '$cmds-g-color-grey-700',
+        'value': '$cmds-g-color-grey-distinct',
         category: categories.color,
         displayProperty: 'background',
     },
