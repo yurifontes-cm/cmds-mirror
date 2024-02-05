@@ -33,10 +33,13 @@ const PrivateLabelling = () => {
                         component={<h2 className="cmds-docs-heading-size-large">Text and copy</h2>}
                         id="text"
                     />
-                    <p>For private labelled users, do not mention:</p>
+                    <p>For private labelled users, <strong>do not</strong> mention:</p>
                     <ul>
-                        <li>“Campaign Monitor” or “Marigold”</li>
-                        <li>Other features that are only available to Campaign Monitor customers</li>
+                        <li>“Campaign Monitor” or “Marigold”.</li>
+                        <li>Other features that are only available to Campaign Monitor customers.</li>
+                        <li>Features that are not available to certain customers. For example, automation is not available
+                        to all customers, so mentioning “automation” on the campaigns page might break private labelling
+                        for customers whose clients do not have access to automation.</li>
                     </ul>
                     <HeadingWithLink
                         component={<h3 className="cmds-docs-heading-size-small">Support and help documentation</h3>}
@@ -63,6 +66,7 @@ const PrivateLabelling = () => {
                         id="logos"
                     />
                     <p>We only show the customer logo (if supplied), not the Campaign Monitor logo or the Marigold logo.</p>
+                    <p>Where illustrations are shown, they should use neutral colours in agency mode.</p>
                 </div>
             </div>
         </div>
