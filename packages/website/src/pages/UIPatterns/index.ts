@@ -1,4 +1,5 @@
 export {EmptyStates} from './EmptyStates';
+export {PrivateLabelling} from './PrivateLabelling';
 export {InteractiveStates} from './InteractiveStates';
 export {Dialogs} from './Dialogs';
 export {SearchAndFilter} from './SearchAndFilter';

@@ -100,6 +100,7 @@ import {
     Tables,
     SearchAndFilter,
     EmptyStates,
+    PrivateLabelling,
     InteractiveStates,
     MobileResponsive,
     Layout,
@@ -176,6 +177,7 @@ function Transitions() {
                     <Route exact={true} path="/ui-patterns/tooltips" render={() => <Tooltips />} />
                     <Route exact={true} path="/ui-patterns/search" render={() => <SearchAndFilter />} />
                     <Route exact={true} path="/ui-patterns/tables" render={() => <Tables />} />
+                    <Route exact={true} path="/ui-patterns/private-labelling" render={() => <PrivateLabelling />} />
                     <Route exact={true} path="/ui-patterns/empty-states" render={() => <EmptyStates />} />
                     <Route exact={true} path="/ui-patterns/states" render={() => <InteractiveStates />} />
                     <Route exact={true} path="/ui-patterns/buttons-links" render={() => <ButtonsLinks />} />
