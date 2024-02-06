@@ -1,3 +1,6 @@
+#### 21.0.1 (6 Feb 2024)
+* Fix: Darker text greys now use `$cmds-g-color-text-primary`.
+
 #### 21.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 

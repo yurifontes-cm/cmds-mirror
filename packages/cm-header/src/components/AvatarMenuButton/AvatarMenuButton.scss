@@ -1,3 +1,4 @@
+@import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
 .cmds-header__avatar-menu {
@@ -89,7 +90,7 @@
 }
 
 .t-light-header .cmds-header__avatar-name {
-    color: rgba(51, 60, 78, 0.5);
+    color: $cmds-g-color-text-primary;
     font-weight: 600;
     text-shadow: none;
 }

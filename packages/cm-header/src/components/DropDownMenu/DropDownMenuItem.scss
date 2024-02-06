@@ -1,7 +1,7 @@
 @import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
-$cmds-drop-down-menu-item-link-color: #737c84;
+$cmds-drop-down-menu-item-link-color: $cmds-g-color-text-primary;
 $cmds-cm-header-direct-drop-down-menu-item-link-color: $cmds-g-color-white;
 $cmds-drop-down-menu-item-link-background-color-hover: $cm-brand-header-default-agency-background;
 $cmds-drop-down-menu-item-link-color-hover: $cmds-g-color-white;

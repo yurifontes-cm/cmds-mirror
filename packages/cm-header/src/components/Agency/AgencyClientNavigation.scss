@@ -1,3 +1,4 @@
+@import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
 .cmds-agency-client-navigation {
@@ -57,7 +58,7 @@
 }
 
 .t-light-header .cmds-agency-client-navigation__agency-link {
-    color: rgba(51, 60, 78, 0.5);
+    color: $cmds-g-color-text-primary;
     font-weight: 600;
     letter-spacing: 0.405px;
     text-shadow: none;
