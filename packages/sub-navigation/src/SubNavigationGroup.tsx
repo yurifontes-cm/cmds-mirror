@@ -48,7 +48,7 @@ const SubNavigationGroup = ({name, children, groupType, qaClass}: SubNavigationG
                     </React.Fragment>
                 </button>
             ) : (
-                <h3 className="cmds-sub-navigation-group__title cmds-sub-navigation-group__name">{name}</h3>
+                <h2 className="cmds-sub-navigation-group__title cmds-sub-navigation-group__name">{name}</h2>
             )}
             <ul className="cmds-sub-navigation-group__list">{children}</ul>
         </li>

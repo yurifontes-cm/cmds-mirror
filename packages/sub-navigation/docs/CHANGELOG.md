@@ -1,3 +1,6 @@
+#### 5.0.1 (6 Feb 2024)
+* Fix: Heading level of group from `h3` to `h2`.
+
 #### 5.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 
