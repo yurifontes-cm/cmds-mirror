@@ -2,6 +2,10 @@ import React, {useEffect} from 'react';
 import {PageHeading} from '../../components/PageHeading';
 import {HeadingWithLink} from '../../components/HeadingLink';
 import {Link} from 'react-router-dom';
+import {UsagePanel} from '../../components/UsagePanel';
+import {Illustration} from './PrivateLabelling/Illustration';
+
+import {Button} from '@cmds/button';
 
 const PrivateLabelling = () => {
     useEffect(() => {
@@ -11,19 +15,15 @@ const PrivateLabelling = () => {
         <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Private labelling"
-                introduction="Guidelines for considering private labelling"
+                introduction="Private labelling gives users the ability to customise aspects of the product with their own branding and logos,
+                    allowing them to reap the benefits of an email service provider without having to build one.
+                    Many of Campaign Monitor’s users resell to their own customers using private labelling."
             />
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>
-                        Private labelling in the Campaign Monitor product is what gives users the ability to customise
-                        aspects of the product with their own branding and logos, allowing them to reap the benefits of an
-                        email service provider without having to build one. There are some things to consider in these scenarios
-                        when designing for the product experience.
-                    </p>
-                    <p>
                         Private labelling is also called “white labelling” but is referred to as private labelling in this document
-                        as an effort to be more inclusive.
+                        in an effort to be more inclusive.
                     </p>
                     <p>
                         If a new feature is being built for all customers, these guidelines are important to help consider all
@@ -61,6 +61,48 @@ const PrivateLabelling = () => {
                         primary colour of buttons has always been green. It should not be purple like the Campaign Monitor marketing site,
                         and should not be the Marigold evergreen or poppy red colours.
                     </p>
+                </div>
+            </div>
+            <div className="cmds-docs-usage-panel-wrapper">
+                <UsagePanel type="correct">
+                    <div style={{
+                        textAlign: 'center',
+                        marginBottom: '24px',
+                        pointerEvents: 'none',
+                    }}>
+                        <Button id="example-1" appearance="flat-primary">Create a campaign</Button>
+                    </div>
+                    <div style={{
+                        textAlign: 'center',
+                        pointerEvents: 'none',
+                    }}>
+                        <Button id="example-1" appearance="secondary">Send a test</Button>
+                    </div>
+                </UsagePanel>
+                <UsagePanel type="incorrect">
+                    <div style={{
+                        textAlign: 'center',
+                        marginBottom: '24px',
+                        '--cmds-g-button-primary-background-color': '#1a4c49',
+                        '--cmds-g-button-primary-border-color': '#1a4c49',
+                        '--cmds-g-button-primary-text-color': '#fff',
+                        pointerEvents: 'none',
+                    }}>
+                        <Button id="example-1" appearance="flat-primary">Create a campaign</Button>
+                    </div>
+                    <div style={{
+                        textAlign: 'center',
+                        '--cmds-g-button-primary-background-color': '#7856ff',
+                        '--cmds-g-button-primary-border-color': '#7856ff',
+                        '--cmds-g-button-primary-text-color': '#fff',
+                        pointerEvents: 'none',
+                    }}>
+                        <Button id="example-1" appearance="flat-primary">Send a test</Button>
+                    </div>
+                </UsagePanel>
+            </div>
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Logos and illustrations</h2>}
                         id="logos"
@@ -68,6 +110,10 @@ const PrivateLabelling = () => {
                     <p>We only show the customer logo (if supplied), not the Campaign Monitor logo or the Marigold logo.</p>
                     <p>Where illustrations are shown, they should use neutral colours in agency mode.</p>
                 </div>
+            </div>
+            <div className="cmds-docs-usage-panel-wrapper">
+                <UsagePanel type="correct"><Illustration type="agency" /></UsagePanel>
+                <UsagePanel type="incorrect"><Illustration type="direct" /></UsagePanel>
             </div>
         </div>
     );
