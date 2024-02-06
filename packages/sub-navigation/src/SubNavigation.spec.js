@@ -145,7 +145,7 @@ describe('SubNavigationGroup', () => {
         expect(container.querySelector('.cmds-sub-navigation-group__title').tagName).toBe('BUTTON');
     });
 
-    it('should render h3 when base', () => {
+    it('should render h2 when base', () => {
         const {container} = render(
             <Router>
                 <SubNavigationProvider>
@@ -157,7 +157,7 @@ describe('SubNavigationGroup', () => {
                 </SubNavigationProvider>
             </Router>
         );
-        expect(container.querySelector('.cmds-sub-navigation-group__title').tagName).toBe('H3');
+        expect(container.querySelector('.cmds-sub-navigation-group__title').tagName).toBe('H2');
     });
 
     it('should render children', () => {
