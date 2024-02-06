@@ -1,3 +1,6 @@
+#### 22.0.1 (6 Feb 2024)
+* Change: `cmds-typography-small` and `cmds-typography-mini` font stack from Open Sans to Helvetica Neue, as Open Sans should only be used for headings.
+
 #### 22.0.0 (30 Jan 2024)
 * Update: `css-internal` package.
 
