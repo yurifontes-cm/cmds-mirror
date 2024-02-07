@@ -5,7 +5,9 @@ exports[`SearchInput should render correctly with icon 1`] = `
   <div
     class="cmds-search-input"
   >
-    <form>
+    <form
+      role="search"
+    >
       <label
         class="cmds-g-visuallyhidden cmds-label"
         for="test"
@@ -26,7 +28,6 @@ exports[`SearchInput should render correctly with icon 1`] = `
               class="solar-input qa-input-test cmds-search-input__field qa-search-input-test"
               id="test"
               placeholder="Search!"
-              role="search"
               type="search"
               value=""
             />

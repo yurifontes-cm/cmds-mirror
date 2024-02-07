@@ -89,7 +89,7 @@ const SearchInput = forwardRef<HTMLInputElement, Props>(({
 
     return (
         <div className="cmds-search-input">
-            <form onSubmit={onSubmit}>
+            <form role="search" onSubmit={onSubmit}>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
@@ -125,7 +125,6 @@ const SearchInput = forwardRef<HTMLInputElement, Props>(({
                                     [`qa-${qaOverride}`]: qaOverride,
                                 })}
                                 id={id}
-                                role="search"
                                 type="search"
                                 value={value}
                                 ref={ref}
