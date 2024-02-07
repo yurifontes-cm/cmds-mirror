@@ -1,3 +1,6 @@
+#### 25.0.2 (7 Feb 2024)
+* Fix: Correct `id` for favourite input in Tr to match label in `htmlFor`.
+
 #### 25.0.1 (31 Jan 2024)
 * Update: Fallback colour for table header text to `#64748d`.
 

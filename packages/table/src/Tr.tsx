@@ -150,7 +150,7 @@ const Tr = ({
                             <div className="cmds-g-layout-vertical-center">
                                 <div className="cmds-tr__favourite-wrapper">
                                     <input
-                                        id={`tr-favorite-${id}`}
+                                        id={`tr-favourite-${id}`}
                                         className="cmds-tr__favourite-input"
                                         type="checkbox"
                                         checked={isFavourited}
