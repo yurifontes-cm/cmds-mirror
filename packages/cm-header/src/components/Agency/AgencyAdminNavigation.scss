@@ -1,3 +1,4 @@
+@import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
 .cmds-agency-admin-navigation {
@@ -70,7 +71,7 @@
 }
 
 .t-light-header .cmds-agency-admin-navigation__link {
-    color: rgba(51, 60, 78, 0.5);
+    color: $cmds-g-color-text-secondary;
     font-weight: 600;
     text-shadow: none;
 }
@@ -86,7 +87,7 @@
 }
 
 .t-light-header .cmds-agency-admin-navigation__link {
-    color: rgba(51, 60, 78, 0.5);
+    color: $cmds-g-color-text-secondary;
     font-weight: 600;
     text-shadow: none;
 }

@@ -1,3 +1,6 @@
+#### 21.0.3 (7 Feb 2024)
+* Fix: Update alternate greys on light header to use `#64748d` and blues on drop down menus to `#1a6ee4`.
+
 #### 21.0.1 (6 Feb 2024)
 * Fix: Darker text greys now use `$cmds-g-color-text-primary`.
 
