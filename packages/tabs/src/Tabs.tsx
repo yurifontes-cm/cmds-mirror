@@ -63,40 +63,29 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
                 },
                 'cmds-tabs'
             )}>
-            <ul aria-label={label} className="cmds-tabs__tab-list" role="tablist">
+            <div aria-label={label} className="cmds-tabs__tab-list" role="tablist">
                 {React.Children.toArray(children).map((tab, index: number) => {
                     const {props} = tab as React.ReactElement;
                     const {id: tabId, supplementaryText, title} = props;
                     const isCurrentTab = index === currentTab || tabId === currentTab;
                     const ariaSelected = isCurrentTab ? 'true' : 'false';
-                    const tabindex = isCurrentTab ? undefined : -1;
 
                     return (
-                        <li
-                            role="presentation"
+                        <button
                             key={`item-${tabId}`}
                             className={classNames({
                                 'cmds-tabs__tab': true,
                                 'is-active': isCurrentTab,
-                            })}>
-                            <input
-                                className="cmds-tabs__input cmds-g-visuallyhidden"
-                                id={`input-${tabId}`}
-                                name={label}
-                                tabIndex={tabindex}
-                                type="radio"
-                                onClick={onTabSelect(index, tabId)}
-                                role="tab"
-                                aria-controls={`tab-${tabId}`}
-                                aria-selected={ariaSelected}
-                                aria-label={title}
-                            />
-                            <label
-                                className="cmds-tabs__label"
-                                htmlFor={`input-${tabId}`}
-                                role="presentation"
-                            >
-                                <div
+                            })}
+                            id={`button-${tabId}`}
+                            tabIndex={0}
+                            onClick={onTabSelect(index, tabId)}
+                            role="tab"
+                            aria-controls={`tab-${tabId}`}
+                            aria-selected={ariaSelected}
+                        >
+                            <span className="cmds-tabs__tab-inner">
+                                <span
                                     id={`tab-name-${tabId}`}
                                     className={classNames({
                                         'cmds-tabs__title': true,
@@ -105,15 +94,15 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
                                     title={title}
                                 >
                                     {title}
-                                </div>
+                                </span>
                                 {supplementaryText && (
                                     <span className="cmds-tabs__supplementary">{supplementaryText}</span>
                                 )}
-                            </label>
-                        </li>
+                            </span>
+                        </button>
                     );
                 })}
-            </ul>
+            </div>
             {React.Children.toArray(children).map((item, index) => {
                 const {props} = item as React.ReactElement;
                 const {id: tabId} = props;
