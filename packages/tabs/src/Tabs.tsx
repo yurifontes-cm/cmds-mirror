@@ -45,11 +45,14 @@ const getFocusableElementsExcludingTab = (domNode: HTMLElement) => {
     return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([disabled]):not([tabindex="-1"]'));
 };
 
-const focusNextElement = (domNode: HTMLElement, index: number) => {
+const focusNextElement = (domNode: HTMLElement) => {
 
     const focusableElements = getFocusableElementsExcludingTab(domNode);
+    const {activeElement} = document;
 
-    const nextFocusableElement = focusableElements[index + 1];
+    const currentIndex = focusableElements.findIndex((el) => el.isSameNode(activeElement));
+
+    const nextFocusableElement = focusableElements[currentIndex + 1];
 
     (nextFocusableElement as HTMLElement).focus();
 }
@@ -121,11 +124,14 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
             if (event.key === 'ArrowRight') {
                 focusNextTab(tablist);
             }
-            if (event.key === 'Tab') {
-                if (body) {
-                    focusNextElement(body, currentIndex);
-                }
-            }
+
+            // if (event.key === 'Tab') {
+            //     event.preventDefault();
+            //     console.log('Tab case');
+            //     if (body) {
+            //         focusNextElement(body);
+            //     }
+            // }
         }
     }
 
