@@ -23,6 +23,7 @@
 .cmds-tabs__tab {
     cursor: pointer;
     margin-right: rem($cmds-tabs-tab-spacing-right);
+    text-align: left;
     user-select: none;
 }
 

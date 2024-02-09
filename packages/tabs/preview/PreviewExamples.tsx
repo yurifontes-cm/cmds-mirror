@@ -189,6 +189,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (
         <div style={{width: '100%'}}>
+            <p style={{marginBottom: '2rem'}}>Paragraph hello <a href="#">test link</a></p>
             <Tabs
                 id="example-tabs"
                 label="UI Services"
