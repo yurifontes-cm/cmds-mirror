@@ -43,7 +43,6 @@ const Tab = ({children, id, supplementaryText, title, topSpacing, ...props}: Tab
             className={classList}
             id={`tab-${id}`}
             role="tabpanel"
-            tabIndex={0}
             {...props}
         >
             {children}

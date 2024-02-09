@@ -2,14 +2,6 @@ import React, {useState, useRef} from 'react';
 import classNames from 'classnames';
 import './Tabs.scss';
 
-/**
- * Takes a domNode and returns an array of focusable elements. Excludes disabled, and anything with a negative tabIndex
- * @param domNode HTML Element
- */
-const getFocusableElements = (domNode: HTMLElement) => {
-    return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([disabled]):not([tabindex="-1"]'));
-};
-
 interface TabsProps {
     /**
      * The index of the active Tab, if required.
@@ -61,8 +53,12 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
 
     const currentTab = activeTab === undefined ? currentIndex : activeTab;
 
+    const getTabElements = (domNode: HTMLElement) => {
+        return Array.from(domNode.querySelectorAll('button[role="tab"]'));
+    };
+
     const focusPrevTab = (domNode: HTMLElement) => {
-        const focusableElements = getFocusableElements(domNode);
+        const focusableElements = getTabElements(domNode);
         const {activeElement} = document;
         const [firstFocusableElement] = focusableElements;
 
@@ -85,7 +81,7 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
     }
 
     const focusNextTab = (domNode: HTMLElement) => {
-        const focusableElements = getFocusableElements(domNode);
+        const focusableElements = getTabElements(domNode);
         const {activeElement} = document;
         const [firstFocusableElement] = focusableElements;
 
@@ -103,20 +99,12 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
 
     const focusNextElement = (domNode: HTMLElement) => {
         const getFocusableElementsExcludingTab = (domNode: HTMLElement) => {
-            return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled]):not([tabindex="-1"]):not([role="tab"])'));
+            return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([disabled]):not([tabindex="-1"]'));
         };
 
         const focusableElements = getFocusableElementsExcludingTab(domNode);
         const {activeElement} = document;
         const [firstFocusableElement] = focusableElements;
-        console.log('hi',focusableElements)
-
-        const currentIndex = focusableElements.findIndex((el) => el === activeElement);
-
-        if (currentIndex === focusableElements.length - 1) {
-            (firstFocusableElement as HTMLElement).focus();
-            return;
-        }
 
         const nextFocusableElement = focusableElements[currentIndex + 1];
 
@@ -136,7 +124,6 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
             }
             if (event.key === 'Tab') {
                 if (body) {
-                    console.log('ioatjhigjliaj')
                     focusNextElement(body);
                 }
             }
@@ -160,6 +147,7 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
                     const {id: tabId, supplementaryText, title} = props;
                     const isCurrentTab = index === currentTab || tabId === currentTab;
                     const ariaSelected = isCurrentTab ? 'true' : 'false';
+                    const tabindex = isCurrentTab ? undefined : -1;
 
                     return (
                         <button
@@ -169,7 +157,7 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
                                 'is-active': isCurrentTab,
                             })}
                             id={`button-${tabId}`}
-                            tabIndex={0}
+                            tabIndex={tabindex}
                             onClick={onTabSelect(index, tabId)}
                             role="tab"
                             aria-controls={`tab-${tabId}`}

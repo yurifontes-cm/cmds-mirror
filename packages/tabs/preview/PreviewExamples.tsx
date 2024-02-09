@@ -207,6 +207,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     title="Ryan Yu"
                     supplementaryText={exampleState.supplementaryText && '2017'}>
                     Ryan likes basketball
+                    {' '}<a href="#">Campaign Monitor</a>
                 </Tab>
                 <Tab
                     topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
@@ -214,6 +215,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     title="Chris Wright"
                     supplementaryText={exampleState.supplementaryText && '2015'}>
                     Chris likes avocado
+                    {' '}<a href="#">Campaign Monitor</a>
                 </Tab>
                 <Tab
                     topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
@@ -221,6 +223,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     title="Georgie Cooke"
                     supplementaryText={exampleState.supplementaryText && '2015'}>
                     Georgie likes blue
+                    {' '}<a href="#">Campaign Monitor</a>
                 </Tab>
             </Tabs>
         </div>
