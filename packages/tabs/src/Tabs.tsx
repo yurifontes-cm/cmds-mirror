@@ -61,7 +61,6 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
 
     const handleKeys = (event: React.KeyboardEvent) => {
         const tablist = tablistRef.current;
-        const body = document.querySelector('body');
 
         if (tablist) {
             if (event.key === 'ArrowLeft') {

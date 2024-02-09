@@ -1,7 +1,15 @@
+/**
+ * Takes a domNode and returns an array of tab elements with role="tab".
+ * @param domNode HTML Element
+ */
 export const getTabElements = (domNode: HTMLElement) => {
     return Array.from(domNode.querySelectorAll('button[role="tab"]'));
 };
 
+/**
+ * Moves focus to the previous tab within a tablist.
+ * @param domNode HTML Element of tablist
+ */
 export const focusPrevTab = (domNode: HTMLElement) => {
     const focusableElements = getTabElements(domNode);
     const {activeElement} = document;
@@ -24,6 +32,10 @@ export const focusPrevTab = (domNode: HTMLElement) => {
     (nextFocusableElement as HTMLElement).focus();
 }
 
+/**
+ * Moves focus to the next tab within a tablist.
+ * @param domNode HTML Element of tablist
+ */
 export const focusNextTab = (domNode: HTMLElement) => {
     const focusableElements = getTabElements(domNode);
     const {activeElement} = document;
