@@ -41,7 +41,6 @@ const TabFilters = ({id, tabs, onSelect, activeTabId, qaOverride}: TabFiltersPro
 
         if (tablist) {
             if (event.key === 'ArrowLeft') {
-                console.log('hey');
                 focusPrevTab(tablist, tabSelector);
             }
             if (event.key === 'ArrowRight') {
