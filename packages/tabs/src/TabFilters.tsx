@@ -66,6 +66,8 @@ const TabFilters = ({id, tabs, onSelect, activeTabId, qaOverride}: TabFiltersPro
                                 className={classNames({
                                     'cmds-tab-filters__tab': true,
                                     'is-active': activeTabId === tabId,
+                                    [`qa-tab-filters-${id}-${tabId}`]: true,
+                                    [`qa-tab-filters-button`]: true,
                                 })}
                                 id={`button-${tabId}`}
                                 onClick={() => {
@@ -73,12 +75,7 @@ const TabFilters = ({id, tabs, onSelect, activeTabId, qaOverride}: TabFiltersPro
                                 }}
                                 onKeyDown={handleKeys}
                             >
-                                <span
-                                    className={classNames({
-                                        'cmds-tab-filters__title': true,
-                                        [`qa-tab-filters-${id}-${tabId}`]: true,
-                                        [`qa-tab-filters-button`]: true,
-                                    })}>
+                                <span className="cmds-tab-filters__title">
                                     {label}
                                 </span>
                                 {supplementaryText && (

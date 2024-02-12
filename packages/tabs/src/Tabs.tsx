@@ -98,6 +98,7 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
                             className={classNames({
                                 'cmds-tabs__tab': true,
                                 'is-active': isCurrentTab,
+                                [`qa-tab-${tabId}`]: true,
                             })}
                             id={`button-${tabId}`}
                             tabIndex={tabindex}
@@ -109,11 +110,7 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
                         >
                             <span className="cmds-tabs__tab-inner">
                                 <span
-                                    id={`tab-name-${tabId}`}
-                                    className={classNames({
-                                        'cmds-tabs__title': true,
-                                        [`qa-tab-${tabId}`]: true,
-                                    })}
+                                    className="cmds-tabs__title"
                                     title={title}
                                 >
                                     {title}

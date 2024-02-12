@@ -21,16 +21,14 @@
 }
 
 .cmds-tabs__tab {
-    cursor: pointer;
+    font-size: rem($cmds-tabs-tab-label-font-size);
     margin-right: rem($cmds-tabs-tab-spacing-right);
     text-align: left;
-    user-select: none;
 }
 
 .cmds-tabs__tab-inner {
     border-bottom: rem($cmds-tabs-tab-label-border-thickness) solid transparent;
     display: block;
-    font-size: rem($cmds-tabs-tab-label-font-size);
     padding: rem($cmds-tabs-tab-label-spacing-vertical) rem($cmds-tabs-tab-label-spacing-horizontal);
 }
 
@@ -124,7 +122,6 @@
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab:focus .cmds-tabs__tab-inner {
-    background-color: $cmds-g-color-blue-100;
     outline-offset: 2px;
 }
 

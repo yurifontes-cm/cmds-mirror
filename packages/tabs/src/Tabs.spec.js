@@ -1,4 +1,5 @@
 import {render, fireEvent} from '@testing-library/react';
+import {act} from 'react-dom/test-utils';
 import '@testing-library/jest-dom/extend-expect';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -211,5 +212,130 @@ describe('Tabs', () => {
 
         expect(container.querySelectorAll('.cmds-tabs__panel').length).toEqual(1);
         expect(container.querySelectorAll('.cmds-tabs__panel--top-spacing-none').length).toEqual(1);
+    });
+
+    it('when Right arrow and Enter key is pressed, should focus and select next tab, or first tab if focused on the last tab', () => {
+        const {container} = render(
+            <Tabs id="focus-test" label="Subscribers">
+                <Tab
+                    id="focus-test-active"
+                    supplementaryText="1,520,300"
+                    title="Active"
+                >
+                    Active subscribers
+                </Tab>
+                <Tab
+                    id="focus-test-unsubscribed"
+                    supplementaryText="50"
+                    title="Unsubscribed"
+                >
+                    Unsubscribed
+                </Tab>
+                <Tab
+                    id="focus-test-bounced"
+                    supplementaryText="10"
+                    title="Bounced"
+                >
+                    Bounced
+                </Tab>
+            </Tabs>
+        );
+
+        const firstTab = container.querySelector('.qa-tab-focus-test-active');
+        const lastTab = container.querySelector('.qa-tab-focus-test-bounced');
+
+        act(() => firstTab.focus());
+
+        fireEvent.keyDown(document.activeElement, {key: 'ArrowRight', code: 'ArrowRight'});
+        userEvent.keyboard('{Enter}');
+        expect(document.activeElement).toEqual(document.querySelector('.qa-tab-focus-test-unsubscribed.is-active'));
+
+        act(() => lastTab.focus());
+
+        fireEvent.keyDown(lastTab, {key: 'ArrowRight', code: 'ArrowRight'});
+        userEvent.keyboard('{Enter}');
+        expect(document.activeElement).toEqual(document.querySelector('.qa-tab-focus-test-active.is-active'));
+    });
+
+    it('when Left arrow and Enter key is pressed, should focus and select previous tab, or last tab if focused on the first tab', () => {
+        const {container} = render(
+            <Tabs id="focus-test" label="Subscribers">
+                <Tab
+                    id="focus-test-active"
+                    supplementaryText="1,520,300"
+                    title="Active"
+                >
+                    Active subscribers
+                </Tab>
+                <Tab
+                    id="focus-test-unsubscribed"
+                    supplementaryText="50"
+                    title="Unsubscribed"
+                >
+                    Unsubscribed
+                </Tab>
+                <Tab
+                    id="focus-test-bounced"
+                    supplementaryText="10"
+                    title="Bounced"
+                >
+                    Bounced
+                </Tab>
+            </Tabs>
+        );
+
+        const firstTab = container.querySelector('.qa-tab-focus-test-active');
+        const lastTab = container.querySelector('.qa-tab-focus-test-bounced');
+
+        act(() => firstTab.focus());
+
+        fireEvent.keyDown(firstTab, {key: 'ArrowLeft', code: 'ArrowLeft'});
+        userEvent.keyboard('{Enter}');
+        expect(document.activeElement).toEqual(document.querySelector('.qa-tab-focus-test-bounced.is-active'));
+
+        act(() => lastTab.focus());
+
+        fireEvent.keyDown(lastTab, {key: 'ArrowLeft', code: 'ArrowLeft'});
+        userEvent.keyboard('{Enter}');
+        expect(document.activeElement).toEqual(document.querySelector('.qa-tab-focus-test-unsubscribed.is-active'));
+    });
+
+    it('when Tab key is pressed, should escape the tab list', () => {
+        const {container} = render(
+            <React.Fragment>
+                <Tabs id="focus-test" label="Subscribers">
+                    <Tab
+                        id="focus-test-active"
+                        supplementaryText="1,520,300"
+                        title="Active"
+                    >
+                        Active subscribers
+                    </Tab>
+                    <Tab
+                        id="focus-test-unsubscribed"
+                        supplementaryText="50"
+                        title="Unsubscribed"
+                    >
+                        Unsubscribed
+                    </Tab>
+                    <Tab
+                        id="focus-test-bounced"
+                        supplementaryText="10"
+                        title="Bounced"
+                    >
+                        Bounced
+                    </Tab>
+                </Tabs>
+                <button className="qa-focus-test-button-outside">hello</button>
+            </React.Fragment>
+        );
+
+        const firstTab = container.querySelector('.qa-tab-focus-test-active');
+
+        firstTab.focus();
+        userEvent.tab();
+
+        expect(document.activeElement).toEqual(document.querySelector('.qa-focus-test-button-outside'));
+
     });
 });
