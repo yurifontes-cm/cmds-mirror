@@ -61,13 +61,14 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
 
     const handleKeys = (event: React.KeyboardEvent) => {
         const tablist = tablistRef.current;
+        const tabSelector = 'button[role="tab"]';
 
         if (tablist) {
             if (event.key === 'ArrowLeft') {
-                focusPrevTab(tablist);
+                focusPrevTab(tablist, tabSelector);
             }
             if (event.key === 'ArrowRight') {
-                focusNextTab(tablist);
+                focusNextTab(tablist, tabSelector);
             }
         }
     }

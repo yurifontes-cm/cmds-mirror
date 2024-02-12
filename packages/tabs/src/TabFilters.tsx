@@ -1,8 +1,13 @@
-import React from 'react';
+import React, {useRef} from 'react';
 import classNames from 'classnames';
 import {Select as SolarSelect} from '@solar/react-select';
 import {TabFilterItem} from './TabFilterItemDataType';
 import './TabFilters.scss';
+
+import {
+    focusPrevTab,
+    focusNextTab,
+} from './tabsUtils';
 
 interface TabFiltersProps {
     /**
@@ -28,6 +33,23 @@ interface TabFiltersProps {
 }
 
 const TabFilters = ({id, tabs, onSelect, activeTabId, qaOverride}: TabFiltersProps) => {
+    const tablistRef = useRef(null);
+
+    const handleKeys = (event: React.KeyboardEvent) => {
+        const tablist = tablistRef.current;
+        const tabSelector = '.cmds-tab-filters__tab';
+
+        if (tablist) {
+            if (event.key === 'ArrowLeft') {
+                console.log('hey');
+                focusPrevTab(tablist, tabSelector);
+            }
+            if (event.key === 'ArrowRight') {
+                focusNextTab(tablist, tabSelector);
+            }
+        }
+    }
+
     return (
         <div
             className={classNames({
@@ -37,38 +59,38 @@ const TabFilters = ({id, tabs, onSelect, activeTabId, qaOverride}: TabFiltersPro
                 'cmds-tab-filters--many': tabs.length > 4,
             })}>
             <div className="cmds-tab-filters__tabs">
-                <ul className="cmds-tab-filters__button-list">
+                <div className="cmds-tab-filters__tab-list" ref={tablistRef}>
                     {tabs.map(({id: tabId, label, supplementaryText}, index) => {
                         return (
-                            <li key={tabId}>
-                                <input
-                                    className="cmds-tab-filters__input cmds-g-visuallyhidden"
-                                    id={`input-${tabId}`}
-                                    name={`cmds-tab-filters-${id}`}
-                                    type="radio"
-                                    onClick={() => {
-                                        onSelect(tabId);
-                                    }}
-                                />
-                                <label
+                            <button
+                                key={tabId}
+                                className={classNames({
+                                    'cmds-tab-filters__tab': true,
+                                    'is-active': activeTabId === tabId,
+                                })}
+                                id={`button-${tabId}`}
+                                onClick={() => {
+                                    onSelect(tabId);
+                                }}
+                                onKeyDown={handleKeys}
+                            >
+                                <span
                                     className={classNames({
-                                        'cmds-tab-filters__button': true,
-                                        'is-active': activeTabId === tabId,
+                                        'cmds-tab-filters__title': true,
                                         [`qa-tab-filters-${id}-${tabId}`]: true,
                                         [`qa-tab-filters-button`]: true,
-                                    })}
-                                    htmlFor={`input-${tabId}`}>
-                                    <span className="cmds-tab-filters__title">{label}</span>{' '}
-                                    {supplementaryText && (
-                                        <span className="cmds-tab-filters__supplementary-text">
-                                            {supplementaryText}
-                                        </span>
-                                    )}
-                                </label>
-                            </li>
+                                    })}>
+                                    {label}
+                                </span>
+                                {supplementaryText && (
+                                    <span className="cmds-tab-filters__supplementary-text">
+                                        {supplementaryText}
+                                    </span>
+                                )}
+                            </button>
                         );
                     })}
-                </ul>
+                </div>
                 <SolarSelect
                     className="cmds-tab-filters__select"
                     id="tab-filters-select"
