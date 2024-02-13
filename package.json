@@ -81,7 +81,7 @@
     "@cmds/spacing": "^6.0.0",
     "@cmds/sub-navigation": "^5.0.0",
     "@cmds/table": "^25.0.2",
-    "@cmds/tabs": "^14.0.0",
+    "@cmds/tabs": "^14.0.1",
     "@cmds/tag": "^5.0.0",
     "@cmds/textarea": "^19.0.0",
     "@cmds/toast": "^14.0.0",
