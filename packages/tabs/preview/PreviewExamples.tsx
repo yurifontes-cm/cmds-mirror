@@ -34,6 +34,10 @@ const controls = [
                 name: 'No top spacing in Tab',
                 id: 'noTopSpacing',
             },
+            {
+                name: 'Multiple sets of tabs',
+                id: 'hasMultipleTabs',
+            },
         ],
     },
     {
@@ -235,6 +239,34 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <button>hi</button>
                 </Tab>
             </Tabs>
+            {exampleState.hasMultipleTabs && (
+                <div style={{marginTop: '100px'}}>
+                    <Tabs
+                        id="example-tabs-2"
+                        label="Campaign Monitor"
+                        onSelect={() => {}}
+                        {...{
+                            appearance: exampleState.appearance,
+                        }}>
+                        <Tab
+                            topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
+                            id="example-1"
+                            title="Tommy Truong">
+                            Hello Tommy
+                            {' '}<a href="#">Campaign Monitor</a>
+                            <button>hi</button>
+                        </Tab>
+                        <Tab
+                            topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
+                            id="example-2"
+                            title="David van Laar Veth">
+                            Hello David
+                            {' '}<a href="#">Campaign Monitor</a>
+                            <button>hi</button>
+                        </Tab>
+                    </Tabs>
+                </div>
+            )}
         </div>
     );
 };
