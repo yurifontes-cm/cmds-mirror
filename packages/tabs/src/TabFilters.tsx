@@ -41,7 +41,7 @@ const TabFilters = ({id, tabs, onSelect, activeTabId, qaOverride}: TabFiltersPro
 
     const handleKeys = (event: React.KeyboardEvent) => {
         const tablist = tablistRef.current;
-        const tabSelector = '.cmds-tab-filters__tab';
+        const tabSelector = '.js-cmds-tab-filters-tab';
 
         if (tablist) {
             if (event.key === 'ArrowLeft') {
@@ -75,6 +75,7 @@ const TabFilters = ({id, tabs, onSelect, activeTabId, qaOverride}: TabFiltersPro
                                     'is-active': isTabActive,
                                     [`qa-tab-filters-${id}-${tabId}`]: true,
                                     [`qa-tab-filters-button`]: true,
+                                    'js-cmds-tab-filters-tab': true,
                                 })}
                                 id={`button-${tabId}`}
                                 onClick={() => {

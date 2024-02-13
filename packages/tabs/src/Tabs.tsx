@@ -61,7 +61,7 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
 
     const handleKeys = (event: React.KeyboardEvent) => {
         const tablist = tablistRef.current;
-        const tabSelector = 'button[role="tab"]';
+        const tabSelector = '.js-cmds-tabs-tab';
 
         if (tablist) {
             if (event.key === 'ArrowLeft') {
@@ -99,6 +99,7 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
                                 'cmds-tabs__tab': true,
                                 'is-active': isCurrentTab,
                                 [`qa-tab-${tabId}`]: true,
+                                'js-cmds-tabs-tab': true,
                             })}
                             id={`button-${tabId}`}
                             tabIndex={tabindex}
