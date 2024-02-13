@@ -7,7 +7,6 @@ import './TabFilters.scss';
 import {
     focusPrevTab,
     focusNextTab,
-    focusNextElementWithExclusions,
 } from './tabsUtils';
 
 const focusableElements = (domNode: HTMLElement) => {
