@@ -1,3 +1,6 @@
+#### 14.0.1 (13 Feb 2024)
+* Fix: Generate variables.
+
 #### 14.0.0 (13 Feb 2024)
 * Update: Improve keyboard accessibility and follow WAI ARIA guidelines for manual tab activation.
 
