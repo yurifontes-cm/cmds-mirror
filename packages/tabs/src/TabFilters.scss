@@ -59,6 +59,10 @@
     background-color: $cmds-g-color-bg-light;
 }
 
+.cmds-tab-filters__tab:focus-visible {
+    outline: 0;
+}
+
 .cmds-tab-filters__tab-inner {
     border-radius: rem($cmds-g-border-radius-small);
     display: flex;
