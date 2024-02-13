@@ -70,4 +70,31 @@ describe('TabFilters', () => {
         expect(onSelectMock).toHaveBeenCalled();
     });
 
+    // Note: The following might not be the best test because media queries make it so that a select menu is in the DOM
+    // and it is included in the tab order. This test checks that the active element after pressing the Tab key is
+    // NOT a TabFilters button.
+
+    it('when Tab key is pressed, should not focus on any item in the tab list', () => {
+        const onSelectMock = jest.fn();
+
+        const {container} = render(
+            <React.Fragment>
+                <TabFilters
+                    id="focus-test"
+                    onSelect={onSelectMock}
+                    tabs={[
+                        {id: 'ryan', label: 'Ryan Yu'},
+                        {id: 'chris', label: 'Chris Wright'},
+                        {id: 'georgie', label: 'Georgie Cooke', supplementaryText: '2015'}
+                    ]} />
+            </React.Fragment>
+        );
+
+        const firstTab = container.querySelector('.qa-tab-filters-focus-test-ryan');
+
+        act(() => firstTab.focus())
+        userEvent.tab();
+
+        expect(document.activeElement.classList.contains('qa-tab-filters-button')).toBe(false);
+    });
 });

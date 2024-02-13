@@ -7,7 +7,12 @@ import './TabFilters.scss';
 import {
     focusPrevTab,
     focusNextTab,
+    focusNextElementWithExclusions,
 } from './tabsUtils';
+
+const focusableElements = (domNode: HTMLElement) => {
+    return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([disabled]):not([tabindex="-1"]'));
+}
 
 interface TabFiltersProps {
     /**
@@ -60,12 +65,15 @@ const TabFilters = ({id, tabs, onSelect, activeTabId, qaOverride}: TabFiltersPro
             <div className="cmds-tab-filters__tabs">
                 <div className="cmds-tab-filters__tab-list" ref={tablistRef}>
                     {tabs.map(({id: tabId, label, supplementaryText}, index) => {
+                        const isTabActive = activeTabId === tabId;
+                        const tabindex = isTabActive ? undefined : -1;
+
                         return (
                             <button
                                 key={tabId}
                                 className={classNames({
                                     'cmds-tab-filters__tab': true,
-                                    'is-active': activeTabId === tabId,
+                                    'is-active': isTabActive,
                                     [`qa-tab-filters-${id}-${tabId}`]: true,
                                     [`qa-tab-filters-button`]: true,
                                 })}
@@ -74,15 +82,18 @@ const TabFilters = ({id, tabs, onSelect, activeTabId, qaOverride}: TabFiltersPro
                                     onSelect(tabId);
                                 }}
                                 onKeyDown={handleKeys}
+                                tabIndex={tabindex}
                             >
-                                <span className="cmds-tab-filters__title">
-                                    {label}
-                                </span>
-                                {supplementaryText && (
-                                    <span className="cmds-tab-filters__supplementary-text">
-                                        {supplementaryText}
+                                <span className="cmds-tab-filters__tab-inner">
+                                    <span className="cmds-tab-filters__title">
+                                        {label}
                                     </span>
-                                )}
+                                    {supplementaryText && (
+                                        <span className="cmds-tab-filters__supplementary-text">
+                                            {supplementaryText}
+                                        </span>
+                                    )}
+                                </span>
                             </button>
                         );
                     })}

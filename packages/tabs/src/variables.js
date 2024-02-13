@@ -12,7 +12,7 @@ const categories = {
 const variables = [
     {
         id: '$cmds-tabs-tab-outline-color-focus',
-        value: '$cmds-g-color-blue-400',
+        value: '$cmds-g-color-focus',
         category: categories.color,
         displayProperty: 'background',
     },

@@ -141,6 +141,9 @@ const TabFiltersExample = () => {
 
     return (
         <div>
+            <div style={{marginBottom: '100px'}}>
+                Hello, see <button style={{backgroundColor: 'lavender', borderRadius: '3px', padding: '8px 12px'}}>Test button</button>
+            </div>
             <p>4 or less</p>
             <TabFilters
                 id="heygeorgie"
@@ -161,6 +164,9 @@ const TabFiltersExample = () => {
                 }}>
                 <div>{textTypes[manyState]}</div>
             </TabFilters>
+            <div style={{marginTop: '100px'}}>
+                <button style={{backgroundColor: 'lavender', borderRadius: '3px', padding: '8px 12px'}}>rogue lil button</button>
+            </div>
         </div>
     );
 };
