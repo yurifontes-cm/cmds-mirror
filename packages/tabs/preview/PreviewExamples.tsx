@@ -34,6 +34,10 @@ const controls = [
                 name: 'No top spacing in Tab',
                 id: 'noTopSpacing',
             },
+            {
+                name: 'Multiple sets of tabs',
+                id: 'hasMultipleTabs',
+            },
         ],
     },
     {
@@ -141,6 +145,9 @@ const TabFiltersExample = () => {
 
     return (
         <div>
+            <div style={{marginBottom: '100px'}}>
+                Hello, see <button style={{backgroundColor: 'lavender', borderRadius: '3px', padding: '8px 12px'}}>Test button</button>
+            </div>
             <p>4 or less</p>
             <TabFilters
                 id="heygeorgie"
@@ -161,6 +168,9 @@ const TabFiltersExample = () => {
                 }}>
                 <div>{textTypes[manyState]}</div>
             </TabFilters>
+            <div style={{marginTop: '100px'}}>
+                <button style={{backgroundColor: 'lavender', borderRadius: '3px', padding: '8px 12px'}}>rogue lil button</button>
+            </div>
         </div>
     );
 };
@@ -189,6 +199,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (
         <div style={{width: '100%'}}>
+            <p style={{marginBottom: '2rem'}}>Paragraph hello <a href="#">test link</a></p>
             <Tabs
                 id="example-tabs"
                 label="UI Services"
@@ -206,6 +217,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     title="Ryan Yu"
                     supplementaryText={exampleState.supplementaryText && '2017'}>
                     Ryan likes basketball
+                    {' '}<a href="#">Campaign Monitor</a>
+                    <button>hi</button>
                 </Tab>
                 <Tab
                     topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
@@ -213,6 +226,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     title="Chris Wright"
                     supplementaryText={exampleState.supplementaryText && '2015'}>
                     Chris likes avocado
+                    {' '}<a href="#">Campaign Monitor</a>
+                    <button>hi</button>
                 </Tab>
                 <Tab
                     topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
@@ -220,8 +235,38 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     title="Georgie Cooke"
                     supplementaryText={exampleState.supplementaryText && '2015'}>
                     Georgie likes blue
+                    {' '}<a href="#">Campaign Monitor</a>
+                    <button>hi</button>
                 </Tab>
             </Tabs>
+            {exampleState.hasMultipleTabs && (
+                <div style={{marginTop: '100px'}}>
+                    <Tabs
+                        id="example-tabs-2"
+                        label="Campaign Monitor"
+                        onSelect={() => {}}
+                        {...{
+                            appearance: exampleState.appearance,
+                        }}>
+                        <Tab
+                            topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
+                            id="example-1"
+                            title="Tommy Truong">
+                            Hello Tommy
+                            {' '}<a href="#">Campaign Monitor</a>
+                            <button>hi</button>
+                        </Tab>
+                        <Tab
+                            topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
+                            id="example-2"
+                            title="David van Laar Veth">
+                            Hello David
+                            {' '}<a href="#">Campaign Monitor</a>
+                            <button>hi</button>
+                        </Tab>
+                    </Tabs>
+                </div>
+            )}
         </div>
     );
 };

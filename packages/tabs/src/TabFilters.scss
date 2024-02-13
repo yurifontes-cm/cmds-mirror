@@ -14,16 +14,16 @@
 
 .cmds-tab-filters__select {
     --solar-interface-select-focus-border-color: $cmds-g-color-border-primary;
-    --solar-interface-select-focus-outer-ring-color: $cmds-g-color-blue-500;
+    --solar-interface-select-focus-outer-ring-color: $cmds-g-color-focus;
 }
 
-.cmds-tab-filters__button-list {
+.cmds-tab-filters__tab-list {
     align-items: flex-end;
     display: none;
 }
 
 @media (min-width: 600px) {
-    .cmds-tab-filters:not(.cmds-tab-filters--many) .cmds-tab-filters__button-list {
+    .cmds-tab-filters:not(.cmds-tab-filters--many) .cmds-tab-filters__tab-list {
         display: flex;
     }
 
@@ -33,7 +33,7 @@
 }
 
 @media (min-width: 1050px) {
-    .cmds-tab-filters__button-list {
+    .cmds-tab-filters__tab-list {
         display: flex;
     }
 
@@ -41,28 +41,36 @@
         display: none;
     }
 
-    .cmds-tab-filters__button-list > li + li {
+    .cmds-tab-filters__tab + .cmds-tab-filters__tab {
         margin-left: 4px;
     }
 }
 
-.cmds-tab-filters__button {
+.cmds-tab-filters__tab {
     border: none;
     border-radius: rem($cmds-g-border-radius-small);
-    cursor: pointer;
-    display: flex;
     font-size: rem($cmds-g-font-size);
     outline: 0;
-    padding: rem($cmds-tabs-tab-label-spacing-vertical) rem($cmds-tabs-tab-label-spacing-horizontal);
+    text-align: left;
     transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease;
-    user-select: none;
 }
 
-.cmds-tab-filters__button:hover {
+.cmds-tab-filters__tab:hover {
     background-color: $cmds-g-color-bg-light;
 }
 
-.cmds-tab-filters__input:focus + .cmds-tab-filters__button {
+.cmds-tab-filters__tab:focus-visible {
+    outline: 0;
+}
+
+.cmds-tab-filters__tab-inner {
+    border-radius: rem($cmds-g-border-radius-small);
+    display: flex;
+    padding: rem($cmds-tabs-tab-label-spacing-vertical) rem($cmds-tabs-tab-label-spacing-horizontal);
+    z-index: 2;
+}
+
+.cmds-tab-filters__tab:focus .cmds-tab-filters__tab-inner {
     outline: 2px solid $cmds-tabs-tab-outline-color-focus;
     outline-offset: 2px;
 }
@@ -77,14 +85,14 @@
     font-weight: $cmds-g-font-weight-bold;
 }
 
-.cmds-tab-filters__button.is-active {
+.cmds-tab-filters__tab.is-active {
     background-color: $cmds-g-color-blue-100;
 }
 
-.cmds-tab-filters__button.is-active .cmds-tab-filters__title {
+.cmds-tab-filters__tab.is-active .cmds-tab-filters__title {
     font-weight: $cmds-g-font-weight-bold;
 }
 
-.cmds-tabs-filters__button:focus:not(.is-active) {
+.cmds-tabs-filters__button:focus .cmds-tabs-filters__title:not(.is-active) {
     background-color: $cmds-g-color-blue-100;
 }
