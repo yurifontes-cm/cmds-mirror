@@ -99,7 +99,7 @@ describe('Component documentation', () => {
         expect(container.textContent).toContain('Design specification');
         expect(container.textContent).toContain('Examples');
 
-        const technicalTab = container.querySelector('#tab-name-technical');
+        const technicalTab = container.querySelector('.qa-tab-technical');
 
         fireEvent.click(technicalTab);
 
