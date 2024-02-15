@@ -1,3 +1,6 @@
+#### 19.0.0 (14 Feb 2024)
+* Change: Make container query opt-in via `cmds-contain-banner`.
+
 #### 18.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 

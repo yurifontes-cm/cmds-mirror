@@ -79,6 +79,10 @@ const controls = [
                 name: 'Custom properties',
                 id: 'hasCustomProps',
             },
+            {
+                name: 'Container query (max width 300px)',
+                id: 'hasContainerQuery',
+            },
         ],
     },
 ];
@@ -125,6 +129,7 @@ const AdvancedExample = ({controlState}) => {
         <div className={classNames({
             'c-preview': true,
             'c-preview--has-custom-properties': controlState.hasCustomProps,
+            'c-preview--container-test': controlState.hasContainerQuery,
         })}>
             <Banner
                 type={controlState.type}

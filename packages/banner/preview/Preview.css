@@ -15,6 +15,12 @@
     src: url(../../../fonts/opensans-semibold.woff2) format('woff2');
 }
 
+.c-preview.c-preview--container-test {
+    container-name: cmds-contain-banner;
+    container-type: inline-size;
+    width: 300px;
+}
+
 .c-preview.c-preview--has-custom-properties {
     @media (max-width: 1280px) {
         --cmds-interface-banner-spacing-vertical: 12px;
