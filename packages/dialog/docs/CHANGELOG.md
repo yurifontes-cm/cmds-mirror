@@ -1,3 +1,6 @@
+#### 14.1.0 (7 Mar 2024)
+* Add: `footerSlot` to ChoiceDialog for a custom footer. This will override `primaryButtonSlot` and `secondaryButtonSlot`. Unlike in the Dialog component, this slot will already have spacing applied to visually align with the spacing in the ChoiceDialog.
+
 #### 14.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 
