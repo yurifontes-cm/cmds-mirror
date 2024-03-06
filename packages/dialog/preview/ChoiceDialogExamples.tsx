@@ -21,6 +21,10 @@ const controls = [
                 id: 'hasSecondary',
             },
             {
+                name: 'Has custom footerSlot',
+                id: 'hasCustomFooter',
+            },
+            {
                 name: 'Footer sticky',
                 id: 'isFooterSticky',
             },
@@ -76,6 +80,7 @@ const controlSetup = {
     defaultState: {
         hasSecondary: true,
         theme: 'theme-none',
+        hasCustomFooter: false,
     },
 }
 
@@ -114,14 +119,40 @@ const ChoiceDialogInteractiveExample = ({controlState: exampleState}) => {
                         setDialogActive(false);
                     }}
                     title="Edit campaign name"
-                    primaryButtonSlot={
+                    primaryButtonSlot={!exampleState.hasCustomFooter &&
                         <div>
-                        <Button
-                            size="full"
-                            id="save" onClick={() => {
+                            <Button
+                                size="full"
+                                id="save"
+                                onClick={() => {
+                                    setDialogActive(false);
+                                }}>Save</Button>
+                            </div>
+                    }
+                    secondaryButtonSlot={(hasSecondary && !exampleState.hasCustomFooter)
+                        ? <Button
+                            onClick={() => {
                                 setDialogActive(false);
-                            }}>Save</Button></div>}
-                    secondaryButtonSlot={hasSecondary ? <Button appearance="link-secondary" id="cancel">Cancel</Button> : undefined}
+                            }}
+                            appearance="link-secondary" id="cancel">Cancel</Button>
+                        : undefined
+                    }
+                    footerSlot={exampleState.hasCustomFooter ? (
+                        <div className="cmds-g-layout-pinned">
+                            <div className="cmds-g-layout-grouping">
+                                <Button
+                                    id="send" onClick={() => {
+                                        setDialogActive(false);
+                                    }}>Send</Button>
+                                <Button appearance="link-secondary" id="cancel">Cancel</Button>
+                            </div>
+                            <Button
+                                onClick={() => {
+                                    setDialogActive(false);
+                                }}
+                                appearance="link-secondary" id="save-close">Save &amp; close</Button>
+                        </div>
+                    ) : undefined}
                     hasCloseButton={exampleState.hasCloseButton}
                     isDismissibleOutside={exampleState.isDismissibleOutside}
                     isFooterSticky={exampleState.isFooterSticky}

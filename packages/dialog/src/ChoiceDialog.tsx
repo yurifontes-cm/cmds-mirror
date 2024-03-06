@@ -41,11 +41,16 @@ interface ChoiceDialogProps {
     /**
      * Primary call to action.
      */
-    primaryButtonSlot: React.ReactNode;
+    primaryButtonSlot?: React.ReactNode;
     /**
      * Secondary action.
      */
     secondaryButtonSlot?: React.ReactNode;
+    /**
+     * Custom footer slot for the ChoiceDialog. Will override `primaryButtonSlot` and `secondaryButtonSlot`,
+     * so no styles (e.g. spacing) will be applied.
+     */
+    footerSlot?: React.ReactNode | React.ReactNode[];
     /**
      * Sets the width of the dialog.
      */
@@ -64,13 +69,14 @@ const ChoiceDialog = ({
     width = '652px',
     primaryButtonSlot,
     secondaryButtonSlot,
+    footerSlot,
 }: ChoiceDialogProps) => {
+    const showFooterSlot = Boolean(footerSlot);
+
     return (
         <div
             className={classNames({
             'cmds-choice-dialog': true,
-            'cmds-choice-dialog--has-primary-action': Boolean(primaryButtonSlot),
-            'cmds-choice-dialog--has-secondary-action': Boolean(secondaryButtonSlot),
             'cmds-choice-dialog--is-footer-sticky': isFooterSticky,
         })}>
             <Dialog
@@ -86,12 +92,16 @@ const ChoiceDialog = ({
                 contentSlot={<Spacing inside="base">
                     {children}
                 </Spacing>}
-                footerSlot={<Spacing horizontal="base" vertical="small">
-                    <div className="cmds-choice-dialog__actions">
-                        {primaryButtonSlot}
-                        {secondaryButtonSlot}
-                    </div>
-                </Spacing>}
+                footerSlot={
+                    <Spacing horizontal="base" vertical="small">
+                        {showFooterSlot ? footerSlot : (
+                            <div className="cmds-choice-dialog__actions">
+                                {primaryButtonSlot}
+                                {secondaryButtonSlot}
+                            </div>
+                        )}
+                    </Spacing>
+                }
             />
         </div>)
 }
