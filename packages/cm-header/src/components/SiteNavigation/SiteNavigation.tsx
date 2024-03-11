@@ -39,7 +39,7 @@ type NavigationLink = {
 };
 
 const getNavigationLinks = (clientId: string, permissions: Permissions) => {
-    return createSiteNavigationLinks(clientId!, permissions).filter(({id}) => {
+    return createSiteNavigationLinks(clientId!).filter(({id}) => {
         return Boolean(permissions![id]);
     });
 };

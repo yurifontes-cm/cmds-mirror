@@ -418,7 +418,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             isCommerceInNewTab: true,
                             admin: exampleState.admin,
                             search: exampleState.search,
-                            useInsightsMonolith: true,
                             managefeatures: exampleState.managefeatures,
                             appSwitcher: exampleState.appSwitcher,
                         },
