@@ -1,7 +1,6 @@
 #### 21.0.4 (11 March 2024)
 * Change: Revert changes made in #17.2.3 (3 August 2023), removing all checks against feature flag (525)
 
-
 #### 21.0.3 (7 Feb 2024)
 * Fix: Update alternate greys on light header to use `#64748d` and blues on drop down menus to `#1a6ee4`.
 
