@@ -1,0 +1,80 @@
+/* ============================================================================
+   CSS CORE
+   ========================================================================= */
+
+@import '@cmds/css-internal/index.scss';
+
+@import '@cmds/css-internal/customproperties.scss';
+
+/**
+ * CMDS core styles.
+ *
+ * The structure is based on ITCSS and modified:
+ * https://www.xfive.co/blog/itcss-scalable-maintainable-css-architecture/
+ *
+ * This helps the CSS specificity:
+ * https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity
+ *
+ */
+
+/**
+ * Utilities.
+ *
+ * Core helpers.
+ */
+
+@import 'imports/utilities/display.scss';
+@import 'imports/utilities/visibility.scss';
+@import 'imports/utilities/animation.scss';
+@import 'imports/utilities/wordbreak.scss';
+@import 'imports/utilities/lineclamp.scss';
+@import 'imports/utilities/layout.scss';
+@import 'imports/utilities/positioning.scss';
+@import 'imports/utilities/elevation.scss';
+@import 'imports/utilities/interaction.scss';
+
+/**
+ * Objects.
+ *
+ * Class-based selectors which define undecorated design patterns,
+ * for example, media object.
+ */
+
+@import 'imports/objects/container.scss';
+@import 'imports/objects/fixed-header.scss';
+
+/**
+ * Elements.
+ *
+ * Styling for bare HTML elements (like H1, a, etc).
+ * These come with default styling from the browser so we can redefine them here.
+ */
+
+@import 'imports/elements/base.scss';
+@import 'imports/elements/spacing.scss';
+@import 'imports/elements/typography.scss';
+@import 'imports/elements/list.scss';
+@import 'imports/elements/form.scss';
+@import 'imports/elements/header.scss';
+@import 'imports/elements/link.scss';
+@import 'imports/elements/components.scss';
+
+/**
+ * CSS-only CMDS components.
+ */
+
+@import 'imports/elements/button.scss';
+@import 'imports/elements/link-button.css';
+@import 'imports/elements/input.css';
+@import 'imports/elements/textarea.css';
+@import 'imports/elements/select.css';
+@import 'imports/elements/radio.css';
+@import 'imports/elements/checkbox.css';
+@import 'imports/elements/toggle.css';
+@import 'imports/elements/fileinput.css';
+
+/**
+ * Print.
+ */
+
+@import 'imports/print/print.scss';

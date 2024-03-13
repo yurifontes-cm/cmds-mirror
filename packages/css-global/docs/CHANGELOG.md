@@ -1,3 +1,6 @@
+#### 22.1.0 (13 Mar 2024)
+* Add: `index-no-reset.scss`, `reset.scss` to optimise for usage of Cascade layers.
+
 #### 22.0.1 (6 Feb 2024)
 * Change: `cmds-typography-small` and `cmds-typography-mini` font stack from Open Sans to Helvetica Neue, as Open Sans should only be used for headings.
 
