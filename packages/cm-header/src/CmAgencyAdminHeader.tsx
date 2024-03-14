@@ -95,7 +95,6 @@ const CmAgencyAdminHeader = ({
         managefeatures: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,
-        useInsightsMonolith: false,
         appSwitcher: false,
     },
     siteName = 'Site',
