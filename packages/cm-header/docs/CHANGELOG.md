@@ -1,4 +1,4 @@
-#### 21.0.4 (11 March 2024)
+#### 21.0.5 (11 March 2024)
 * Change: Revert changes made in #17.2.3 (3 August 2023), removing all checks against feature flag (525)
 
 #### 21.0.3 (7 Feb 2024)
