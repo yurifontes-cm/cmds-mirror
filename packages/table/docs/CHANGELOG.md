@@ -1,6 +1,3 @@
-#### 25.0.3 (19 Mar 2024)
-* Fix: Update `aria-labelledby` on tab panel to map correctly to tab.
-
 #### 25.0.2 (7 Feb 2024)
 * Fix: Correct `id` for favourite input in Tr to match label in `htmlFor`.
 

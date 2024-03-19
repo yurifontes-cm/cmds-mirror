@@ -1,3 +1,6 @@
+#### 14.0.2 (19 Mar 2024)
+* Fix: Update `aria-labelledby` on tab panel to map correctly to tab.
+
 #### 14.0.1 (13 Feb 2024)
 * Fix: Generate variables.
 
