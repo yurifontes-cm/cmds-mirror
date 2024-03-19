@@ -39,7 +39,7 @@ const Tab = ({children, id, supplementaryText, title, topSpacing, ...props}: Tab
 
     return (
         <div
-            aria-labelledby={`tab-name-${id}`}
+            aria-labelledby={`button-${id}`}
             className={classList}
             id={`tab-${id}`}
             role="tabpanel"
