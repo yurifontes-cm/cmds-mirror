@@ -404,7 +404,7 @@ const GlobalComponents = () => {
                             <div className="cmds-g-file-input">
                                 <label htmlFor="my-file">Zip file</label>
                                 <div className="cmds-g-file-input__inner">
-                                    <input id="my-file" type="file" />
+                                    <input className="cmds-g-file-input__file" id="my-file" type="file" />
                                     <div className="cmds-g-file-input__visual">
                                         <span className="cmds-g-file-input__visual-file-name">Select a file or drop it here</span>
                                         <span className="cmds-g-file-input__visual-button">Upload</span>
@@ -418,7 +418,7 @@ const GlobalComponents = () => {
                             {`<div class="cmds-g-file-input">
     <label for="my-file">Zip file</label>
     <div class="cmds-g-file-input__inner">
-        <input id="my-file" type="file" />
+        <input class="cmds-g-file-input__file" id="my-file" type="file" />
         <div class="cmds-g-file-input__visual">
             <span class="cmds-g-file-input__visual-file-name">Select a file or drop it here</span>
             <span class="cmds-g-file-input__visual-button">Upload</span>
