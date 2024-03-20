@@ -4,7 +4,7 @@ import {PreviewApp} from '@solar/react-preview-app';
 import './Preview.css';
 
 import '../src/index.scss';
-import '@cmds/css-global/dist/cmds.css';
+// import '@cmds/css-global/dist/cmds.css';
 
 const controls = [
     {
@@ -318,9 +318,9 @@ const CSSFileInputExample = ({controlState: exampleState}) => {
             <div className="cmds-g-file-input">
                 <label htmlFor="my-file">Zip file</label>
                 <div className="cmds-g-file-input__inner">
-                    <input id="my-file" type="file" />
+                    <input className="cmds-g-file-input__file" id="my-file" type="file" />
                     <div className="cmds-g-file-input__visual">
-                        <span className="cmds-g-file-input__visual-file-name"></span>
+                        <span className="cmds-g-file-input__visual-file-name">Select a file or drop it here</span>
                         <span className="cmds-g-file-input__visual-button">Upload</span>
                     </div>
                 </div>

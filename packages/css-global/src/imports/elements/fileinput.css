@@ -8,6 +8,7 @@
 
 .cmds-g-file-input__inner {
     position: relative;
+    overflow: hidden;
 }
 
 .cmds-g-file-input input {
@@ -22,14 +23,27 @@
 }
 
 /* hide the file selector button completely */
-.cmds-g-file-input input[type=file]::file-selector-button {
-    display: none;
+
+input.cmds-g-file-input__file[type="file"]::file-selector-button {
+    opacity: 0;
+    /* text-indent: -15000px; */
+    position: absolute;
 }
 
-.cmds-g-file-input input[type="file" i] {
+.cmds-g-file-input input.cmds-g-file-input__file[type="file" i] {
     box-sizing: border-box;
+    font-size: 0.875rem;
     padding-left: 1rem;
-    padding-top: 0.875rem;
+    padding-top: 0.75rem;
+    position: relative;
+}
+
+/* this is a very specific hack for Safari due to the way it handles the user agent file input button */
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+    .cmds-g-file-input input.cmds-g-file-input__file[type="file" i] {
+        padding-left: 0;
+        margin-left: -76px;
+    }
 }
 
 .cmds-g-file-input__visual {
@@ -80,6 +94,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    opacity: 0;
 }
 
 .cmds-g-file-input__visual-button {
