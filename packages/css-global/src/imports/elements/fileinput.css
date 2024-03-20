@@ -23,16 +23,16 @@
 }
 
 /* hide the file selector button completely */
-
 input.cmds-g-file-input__file[type="file"]::file-selector-button {
     opacity: 0;
-    /* text-indent: -15000px; */
     position: absolute;
 }
 
+/* position the text from the file input */
 .cmds-g-file-input input.cmds-g-file-input__file[type="file" i] {
     box-sizing: border-box;
     font-size: 0.875rem;
+    line-height: 1.5;
     padding-left: 1rem;
     padding-top: 0.875rem;
     position: relative;
