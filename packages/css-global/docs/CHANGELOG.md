@@ -1,5 +1,5 @@
-#### 22.0.2 (20 Mar 2024)
-* Fix: File input markup to be able to report the file you uploaded.
+#### 23.0.0 (20 Mar 2024)
+* Change: File input markup to be able to report the file you uploaded.
 
 #### 22.0.1 (6 Feb 2024)
 * Change: `cmds-typography-small` and `cmds-typography-mini` font stack from Open Sans to Helvetica Neue, as Open Sans should only be used for headings.

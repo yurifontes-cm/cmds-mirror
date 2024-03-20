@@ -34,7 +34,7 @@ input.cmds-g-file-input__file[type="file"]::file-selector-button {
     box-sizing: border-box;
     font-size: 0.875rem;
     padding-left: 1rem;
-    padding-top: 0.75rem;
+    padding-top: 0.875rem;
     position: relative;
 }
 
