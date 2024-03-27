@@ -10,9 +10,8 @@ const Home = () => {
     return (
         <div className="cmds-docs-home">
             <h1 className="cmds-docs-home__title">
-                {/* A foundation for teams to <span className="cmds-docs-home__title-highlight">create</span> consistent experiences */}
-                Campaign<br />Monitor
-                <br />Design<br />System
+                {/* A foundation for teams to <span className="cmds-docs-home__title-highlight">create</span> cohesive experiences */}
+                A foundation for building high quality, cohesive experiences.
             </h1>
             <div className="cmds-docs-typography cmds-docs-styled-links">
                 <p>Where to from here?</p>
