@@ -6,7 +6,7 @@
     font-size: var(--cmds-docs-font-size-heading-app-intro);
     font-weight: var(--cmds-docs-font-weight-heavy);
     max-width: var(--cmds-docs-dimensions-column-max-width);
-    line-height: 1.15;
+    line-height: 1.25;
     letter-spacing: -1.35px;
     color: var(--cmds-docs-color-text-heavy);
     padding-bottom: 30px;
