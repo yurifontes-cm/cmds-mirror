@@ -1,3 +1,6 @@
+#### 23.1.0 (28 Mar 2024)
+* Add: `indeterminate` checkbox styling to css global checkbox markup.
+
 #### 23.0.0 (20 Mar 2024)
 * Change: File input markup to be able to report the file you uploaded.
 
