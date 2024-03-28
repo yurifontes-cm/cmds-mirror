@@ -96,7 +96,8 @@
     border-color: var(--cmds-g-form-control-checked-color, #63b1f9);
 }
 
-.cmds-g-checkbox > input:checked:focus + label::before {
+.cmds-g-checkbox > input:checked:focus + label::before,
+.cmds-g-checkbox > input:indeterminate:focus + label::before {
     box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, #fff),
         0 0 0 4px var(--cmds-g-color-focus, #63b1f9);
 }
