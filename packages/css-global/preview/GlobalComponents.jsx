@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useRef, useEffect} from 'react';
 import classNames from 'classnames';
 import {PreviewApp} from '@solar/react-preview-app';
 import './Preview.css';
@@ -239,14 +239,24 @@ const CSSRadioExample = ({controlState: exampleState}) => {
 };
 
 const CSSCheckboxExample = ({controlState: exampleState}) => {
+
+    const checkboxRef = useRef();
+
+    useEffect(() => {
+        if(checkboxRef) {
+            checkboxRef.current.indeterminate = true;
+        }
+        
+      }, [checkboxRef]);
+
     return (
         <div className={classNames({
             [`c-global-components-preview-${exampleState.theme}-theme`]: exampleState.theme,
         })}>
             <div style={{marginBottom: '8px'}}>
                 <div className="cmds-g-checkbox">
-                    <input type="checkbox" name="food" id="sandwich" />
-                    <label htmlFor="sandwich">Sandwich</label>
+                    <input ref={checkboxRef} type="checkbox" name="food" id="sandwich" />
+                    <label htmlFor="sandwich">Indeterminate sandwich</label>
                 </div>
             </div>
             <div style={{marginBottom: '8px'}}>
