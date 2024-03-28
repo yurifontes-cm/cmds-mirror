@@ -69,6 +69,23 @@
     border: 5px solid var(--cmds-g-form-control-checked-color, #63b1f9);
 }
 
+.cmds-g-checkbox > input:indeterminate + label::after {
+    /* make not a triangle */
+    content: '';
+    /* test if works */
+    border: 2px solid #f0f;
+    border-right: none;
+    border-top: none;
+    height: 6px;
+    left: 3px;
+    position: absolute;
+    top: 7px;
+    -webkit-transform: rotate(-50deg);
+    transform: rotate(-50deg);
+    width: 10px;
+    transition: opacity .3s ease 0s;
+}
+
 .cmds-g-checkbox > input:hover + label::before {
     box-shadow: 0 0 0 4px var(--cmds-g-form-control-hover-shadow-color, #f5f6f8);
 }
