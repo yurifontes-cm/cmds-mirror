@@ -28,7 +28,7 @@ const Typography = () => {
                 <div>
                     <Spacing bottom="24">
                         <HeadingWithLink
-                            component={<h2 className="cmds-docs-heading-size-large">Font weights</h2>}
+                            component={<h2 className="cmds-docs-heading-size-large">Fonts</h2>}
                             id="font-weights"
                         />
                     </Spacing>
@@ -36,9 +36,24 @@ const Typography = () => {
                     <div className="cmds-docs-fontfamily-section">
                         <FontFamily
                             title="Open Sans Semi Bold"
+                            weight="600"
                             exampleStyle={{fontFamily: `'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif`, fontWeight: 600}}
                         />
+
+                        <FontFamily
+                            title="Helvetica Neue"
+                            weight="400"
+                            exampleStyle={{fontFamily: `'Helvetica Neue', Helvetica, Arial, sans-serif`, fontWeight: 400}}
+                         />
+
+                         <FontFamily
+                             weight="400"
+                             title="Courier"
+                             exampleStyle={{fontFamily: `'Courier',monospace`, fontWeight: 400}}
+                        />
                     </div>
+
+
                 </div>
 
                 <div>
