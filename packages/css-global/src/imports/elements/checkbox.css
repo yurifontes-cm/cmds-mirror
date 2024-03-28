@@ -64,7 +64,8 @@
     width: 16px;
 }
 
-.cmds-g-checkbox > input:checked + label::before {
+.cmds-g-checkbox > input:checked + label::before,
+.cmds-g-checkbox > input:indeterminate + label::before {
     background-color: var(--cmds-g-form-control-checked-color, #63b1f9);
     border: 5px solid var(--cmds-g-form-control-checked-color, #63b1f9);
 }
@@ -73,15 +74,12 @@
     /* make not a triangle */
     content: '';
     /* test if works */
-    border: 2px solid #f0f;
-    border-right: none;
-    border-top: none;
-    height: 6px;
+    border: 1px solid #fff;
+    height: 1px;
     left: 3px;
     position: absolute;
-    top: 7px;
-    -webkit-transform: rotate(-50deg);
-    transform: rotate(-50deg);
+    top: 10px;
+    transform: rotate(0deg);
     width: 10px;
     transition: opacity .3s ease 0s;
 }
