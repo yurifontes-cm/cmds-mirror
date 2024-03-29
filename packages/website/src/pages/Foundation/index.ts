@@ -7,3 +7,4 @@ export {Accessibility} from './Accessibility';
 export {GlobalComponents} from './GlobalComponents';
 export {Helpers} from './Helpers/Helpers';
 export {Theming} from './Theming/Theming';
+export {DesignPrinciples} from './DesignPrinciples/DesignPrinciples.tsx';

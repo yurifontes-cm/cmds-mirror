@@ -93,7 +93,7 @@ import {
     HooksInPractice,
 } from './pages/Overview';
 
-import {Color, Theming, Typography, LegacyTypography, CSSLibrary, Variables, Accessibility, GlobalComponents, Helpers} from './pages/Foundation';
+import {Color, Theming, Typography, LegacyTypography, CSSLibrary, Variables, Accessibility, GlobalComponents, Helpers, DesignPrinciples} from './pages/Foundation';
 
 import {
     Dialogs,
@@ -170,6 +170,7 @@ function Transitions() {
                     <Route exact={true} path="/foundation/accessibility" render={() => <Accessibility />} />
                     <Route exact={true} path="/foundation/global-components" render={() => <GlobalComponents />} />
                     <Route exact={true} path="/foundation/theming" render={() => <Theming />} ></Route>
+                    <Route exact={true} path="/foundation/design-principles" render={() => <DesignPrinciples />}></Route>
                     <Route exact={true} path="/foundation/helpers" render={() => <Helpers />} />
 
                     {/* UI Patterns */}

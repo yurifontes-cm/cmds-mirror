@@ -54,6 +54,7 @@ const Navigation = () => {
                 }}
                 isActive={activeCategory === 'foundation'}
                 categoryItems={[
+                    {to: '/foundation/design-principles', title: 'Design principles'},
                     {to: '/foundation/typography', title: 'Typography'},
                     {to: '/foundation/color', title: 'Color'},
                     {to: '/foundation/variables', title: 'Variables'},
