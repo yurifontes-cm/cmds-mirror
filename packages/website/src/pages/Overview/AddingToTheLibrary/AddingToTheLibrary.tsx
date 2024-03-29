@@ -4,13 +4,13 @@ import {Spacing} from '../../../components/Spacing';
 
 const AddingToTheLibrary = () => {
     useEffect(() => {
-        document.title = 'CMDS Website | Adding to the library';
+        document.title = 'CMDS Website | Contributing';
     }, []);
 
     return (
         <React.Fragment>
             <PageHeading
-                title="Adding to the library"
+                title="Contributing"
                 introduction="In order to add a component to the library, we need to understand the problem it solves, its constraints, and where we should use it."
             />
             <Spacing top="32" bottom="32">
