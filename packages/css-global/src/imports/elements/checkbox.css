@@ -64,9 +64,24 @@
     width: 16px;
 }
 
-.cmds-g-checkbox > input:checked + label::before {
+.cmds-g-checkbox > input:checked + label::before,
+.cmds-g-checkbox > input:indeterminate + label::before {
     background-color: var(--cmds-g-form-control-checked-color, #63b1f9);
     border: 5px solid var(--cmds-g-form-control-checked-color, #63b1f9);
+}
+
+.cmds-g-checkbox > input:indeterminate + label::after {
+    /* make not a triangle */
+    content: '';
+    /* test if works */
+    border: 1px solid #fff;
+    height: 1px;
+    left: 3px;
+    position: absolute;
+    top: 10px;
+    transform: rotate(0deg);
+    width: 10px;
+    transition: opacity .3s ease 0s;
 }
 
 .cmds-g-checkbox > input:hover + label::before {
@@ -81,7 +96,8 @@
     border-color: var(--cmds-g-form-control-checked-color, #63b1f9);
 }
 
-.cmds-g-checkbox > input:checked:focus + label::before {
+.cmds-g-checkbox > input:checked:focus + label::before,
+.cmds-g-checkbox > input:indeterminate:focus + label::before {
     box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, #fff),
         0 0 0 4px var(--cmds-g-color-focus, #63b1f9);
 }
