@@ -5,6 +5,7 @@ import {InfoTip} from '../../../components/InfoTip';
 import {ComponentStatusLabel} from '../../../components/ComponentStatusLabel';
 import {docs} from '../../../data/docs';
 import {GithubIcon} from '../../../components/Icon';
+import {publicComponentFilter} from '../../../utils';
 
 const sortComponents = (componentList: any) =>
     componentList.concat().sort((a: any, b: any) => (a.name < b.name ? -1 : 1));
@@ -55,7 +56,7 @@ const ComponentStatus = () => {
                             return !component.isChildComponent;
                         })
                         .filter((component: any) => {
-                            return component.displayName !== 'NoOpComponent';
+                            return component.displayName !== 'NoOpComponent' && !publicComponentFilter.includes(component.name);
                         })
                         .map((component: any) => {
                             return (
@@ -81,7 +82,7 @@ const ComponentStatus = () => {
                                             infoTipTrigger={
                                                 <a
                                                     style={{boxShadow: 'none'}}
-                                                    href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${component.folderName}`}>
+                                                    href={`${GIT_PATH}${component.folderName}`}>
                                                     <GithubIcon />
                                                 </a>
                                             }

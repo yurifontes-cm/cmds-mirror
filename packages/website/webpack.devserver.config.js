@@ -128,6 +128,10 @@ module.exports = function() {
             new MiniCssExtractPlugin({
                 filename: 'cmds-website.css',
             }),
+            new webpack.DefinePlugin({
+                IS_PUBLIC: JSON.stringify(true),
+                GIT_PATH: JSON.stringify('https://git.campmon.com/CMDS/cmds/tree/master/packages/'),
+            }),
         ],
 
         performance: {

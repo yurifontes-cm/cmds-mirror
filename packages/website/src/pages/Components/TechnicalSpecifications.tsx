@@ -98,7 +98,7 @@ ${dependencyString}`;
                             <p>Version {version}</p>
                             <a
                                 style={{boxShadow: 'none', display: 'inline-flex'}}
-                                href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${folderName}`}>
+                                href={`${GIT_PATH}${folderName}`}>
                                 <GithubIcon />
                             </a>
                         </div>

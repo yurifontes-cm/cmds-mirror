@@ -1,4 +1,5 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const webpack = require('webpack');
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const NodePolyfillPlugin = require('node-polyfill-webpack-plugin');
@@ -85,7 +86,6 @@ module.exports = function(env) {
                 minifyJS: true,
                 preload: ['cmds-website.css', '*.js'],
                 preventAttributesEscaping: true,
-                //  prefetch: ['*.js'],
                 removeAttributeQuotes: true,
                 removeComments: true,
                 removeEmptyAttributes: true,
@@ -94,6 +94,11 @@ module.exports = function(env) {
                 removeStyleLinkTypeAttributes: true,
                 template: './public/index.html',
                 useShortDoctype: true,
+            }),
+
+            new webpack.DefinePlugin({
+                IS_PUBLIC: JSON.stringify(true),
+                GIT_PATH: JSON.stringify('/'),
             }),
 
             new MiniCssExtractPlugin({

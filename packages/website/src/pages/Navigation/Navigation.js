@@ -3,13 +3,14 @@ import {Logo} from '../../components/Logo';
 import {Sidebar, SidebarCategory} from '../../components/Sidebar';
 import {NavLink} from 'react-router-dom';
 import {navigationData} from '../../data/navigationData';
+import {publicComponentFilter} from '../../utils';
 
 const Navigation = () => {
     const [activeCategory, setActiveCategory] = useState('');
 
     const componentNavigation = navigationData
         .filter((el) => {
-            return !['CardLayout', 'Modal'].includes(el.name);
+            return !['CardLayout', 'Modal', ...publicComponentFilter].includes(el.name);
         })
         .map((x, index) => {
             return {
@@ -23,6 +24,18 @@ const Navigation = () => {
 
         setActiveCategory(newActiveCategory);
     };
+
+    const foundationNavigation = [
+        {to: '/foundation/design-principles', title: 'Design principles'},
+        {to: '/foundation/typography', title: 'Typography'},
+        {to: '/foundation/color', title: 'Color'},
+        {to: '/foundation/tokens', title: 'Tokens'},
+        {to: '/foundation/theming', title: 'Theming'},
+        {to: '/foundation/css-library', title: 'CSS Library'},
+        {to: '/foundation/global-components', title: 'Component markup'},
+    ];
+
+    const foundationHelpers = [{to: '/foundation/helpers', title: 'Helpers'}];
 
     return (
         <Sidebar
@@ -53,16 +66,7 @@ const Navigation = () => {
                     activateCategory('foundation');
                 }}
                 isActive={activeCategory === 'foundation'}
-                categoryItems={[
-                    {to: '/foundation/design-principles', title: 'Design principles'},
-                    {to: '/foundation/typography', title: 'Typography'},
-                    {to: '/foundation/color', title: 'Color'},
-                    {to: '/foundation/variables', title: 'Variables'},
-                    {to: '/foundation/theming', title: 'Theming'},
-                    {to: '/foundation/css-library', title: 'CSS Library'},
-                    {to: '/foundation/global-components', title: 'Component markup'},
-                    {to: '/foundation/helpers', title: 'Helpers'},
-                ]}
+                categoryItems={[...foundationNavigation, ...(!IS_PUBLIC ? [] : foundationHelpers)]}
             />
 
             <SidebarCategory

@@ -56,7 +56,7 @@ const Variables = () => {
     const history = useHistory();
 
     useEffect(() => {
-        document.title = 'CMDS Website | Variables';
+        document.title = 'CMDS Website | Tokens';
     }, []);
 
     const [inputValue, setInputValue] = useState('');
@@ -270,7 +270,7 @@ const Variables = () => {
     return (
         <div>
             <div>
-                <PageHeading title="Variables" />
+                <PageHeading title="Tokens" />
                 <StickySearch>
                     <HotKeys keyMap={keyMap} handlers={handlers}>
                         <Search

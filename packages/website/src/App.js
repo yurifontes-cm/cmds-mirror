@@ -132,6 +132,13 @@ import {
     AvoidList,
 } from './pages/Writing';
 
+if (IS_PUBLIC) {
+    console.log('This is public');
+    console.log(GIT_PATH);
+}
+
+import {publicComponentFilter} from './utils';
+
 import {DebugTypography} from './pages/DebugTypography';
 
 function Transitions() {
@@ -155,17 +162,17 @@ function Transitions() {
                     <Route exact={true} path="/overview/browse" render={() => <Browse />} />
                     <Route exact={true} path="/overview/contributing" render={() => <AddingToTheLibrary />} />
 
-                    <Route exact={true} path="/overview/getstarted" render={() => <GetStarted />} />
-                    <Route exact={true} path="/overview/setup-frontend" render={() => <SetupFrontend />} />
-                    <Route exact={true} path="/overview/local-proxy" render={() => <LocalProxy />} />
-                    <Route exact={true} path="/overview/create-monolith-app" render={() => <CreateMonolithApp />} />
-                    <Route exact={true} path="/overview/hooks-in-practice" render={() => <HooksInPractice />} />
+                    {!IS_PUBLIC ? <Route exact={true} path="/overview/getstarted" render={() => <GetStarted />} /> : null}
+                    {!IS_PUBLIC ? <Route exact={true} path="/overview/setup-frontend" render={() => <SetupFrontend />} /> : null}
+                    {!IS_PUBLIC ? <Route exact={true} path="/overview/local-proxy" render={() => <LocalProxy />} /> : null}
+                    {!IS_PUBLIC ? <Route exact={true} path="/overview/create-monolith-app" render={() => <CreateMonolithApp />} /> : null}
+                    {!IS_PUBLIC ? <Route exact={true} path="/overview/hooks-in-practice" render={() => <HooksInPractice />} /> : null}
 
                     {/* Foundation */}
                     <Route exact={true} path="/foundation/color" render={() => <Color />} />
                     <Route exact={true} path="/foundation/legacy-typography" render={() => <LegacyTypography />} />
                     <Route exact={true} path="/foundation/typography" render={() => <Typography />} />
-                    <Route exact={true} path="/foundation/variables" render={() => <Variables />} />
+                    <Route exact={true} path="/foundation/tokens" render={() => <Variables />} />
                     <Route exact={true} path="/foundation/css-library" render={(routeProps) => <CSSLibrary />} />
                     <Route exact={true} path="/foundation/accessibility" render={() => <Accessibility />} />
                     <Route exact={true} path="/foundation/global-components" render={() => <GlobalComponents />} />
@@ -215,7 +222,7 @@ function Transitions() {
 
                     {navigationData
                         .filter((el) => {
-                            return el.name !== 'CardLayout';
+                            return el.name !== 'CardLayout' || publicComponentFilter.includes(el.name);
                         })
                         .map((x, index) => {
                             return (

@@ -77,3 +77,5 @@ export const setQueryFromState = ({state, filterKeys = []}: any) => {
 
     window.history.replaceState({}, '', `${cleanHash}?${queryString}`);
 };
+
+export const publicComponentFilter = ['Datepicker', 'FormLabel', 'CmHeader'];

@@ -1,4 +1,5 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const webpack = require('webpack');
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const NodePolyfillPlugin = require('node-polyfill-webpack-plugin');
@@ -99,6 +100,10 @@ module.exports = function() {
 
             new MiniCssExtractPlugin({
                 filename: 'cmds-website.css',
+            }),
+            new webpack.DefinePlugin({
+                IS_PUBLIC: JSON.stringify(false),
+                GIT_PATH: JSON.stringify('https://git.campmon.com/CMDS/cmds/tree/master/packages/'),
             }),
         ],
 
