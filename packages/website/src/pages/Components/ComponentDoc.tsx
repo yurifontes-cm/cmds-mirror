@@ -51,8 +51,6 @@ const ComponentDoc = ({
 
     const componentSpecs = variablesLookup[name] as any;
 
-    console.log('component specs: ', componentSpecs);
-
     const themingLookup = docsThemingByName as any;
 
     const themingSpecs = themingLookup[name];

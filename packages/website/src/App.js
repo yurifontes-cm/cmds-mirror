@@ -132,11 +132,6 @@ import {
     AvoidList,
 } from './pages/Writing';
 
-if (IS_PUBLIC) {
-    console.log('This is public');
-    console.log(GIT_PATH);
-}
-
 import {publicComponentFilter} from './utils';
 
 import {DebugTypography} from './pages/DebugTypography';

@@ -70,6 +70,8 @@ describe('Component documentation', () => {
 
         global.CSS.supports = () => true;
 
+        global.GIT_PATH = '';
+
         const libraryComponent = docsByName.Button;
 
         const mockData = {

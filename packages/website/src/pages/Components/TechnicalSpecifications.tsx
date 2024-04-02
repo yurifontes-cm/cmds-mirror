@@ -38,10 +38,6 @@ const TechnicalSpecifications = ({componentProps, techSpecDescription}: Technica
 
     const qaHookData = qaHooksLookup[name] as any;
 
-    console.log('qa hooks lookup: ', qaHooksLookup);
-
-    console.log('qa hook data: ', qaHookData);
-
     const createCSSCodeblock = (packageFolderName: string, dependencies: []) => {
         const dependencyString = dependencies
             ? dependencies.map(
@@ -79,8 +75,6 @@ ${dependencyString}`;
             }
         }
     }, []);
-
-    console.log('what is qaHook: ', qaHook);
 
     return (
         <ComponentPanel>
