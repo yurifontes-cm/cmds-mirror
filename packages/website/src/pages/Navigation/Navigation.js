@@ -37,6 +37,16 @@ const Navigation = () => {
 
     const foundationHelpers = [{to: '/foundation/helpers', title: 'Helpers'}];
 
+    const overviewNavigation = [
+        {to: '/overview/browse', title: 'Browse components'},
+        {to: '/overview/status', title: 'Component status'},
+    ];
+
+    const privateOverviewNavigation = [
+        {to: '/overview/getstarted', title: 'Get started'},
+        {to: '/overview/contributing', title: 'Contributing'},
+    ];
+
     return (
         <Sidebar
             logoSlot={
@@ -51,12 +61,7 @@ const Navigation = () => {
                     activateCategory('getstarted');
                 }}
                 isActive={activeCategory === 'getstarted'}
-                categoryItems={[
-                    {to: '/overview/getstarted', title: 'Get started'},
-                    {to: '/overview/browse', title: 'Browse components'},
-                    {to: '/overview/status', title: 'Component status'},
-                    {to: '/overview/contributing', title: 'Contributing'},
-                ]}
+                categoryItems={[...(IS_PUBLIC ? [] : privateOverviewNavigation), ...overviewNavigation]}
             />
 
             <SidebarCategory
@@ -66,17 +71,7 @@ const Navigation = () => {
                     activateCategory('foundation');
                 }}
                 isActive={activeCategory === 'foundation'}
-                categoryItems={[...foundationNavigation, ...(!IS_PUBLIC ? [] : foundationHelpers)]}
-            />
-
-            <SidebarCategory
-                categoryId="components"
-                title="Components"
-                onOpen={() => {
-                    activateCategory('components');
-                }}
-                isActive={activeCategory === 'components'}
-                categoryItems={componentNavigation}
+                categoryItems={[...foundationNavigation, ...(IS_PUBLIC ? [] : foundationHelpers)]}
             />
 
             <SidebarCategory
@@ -134,6 +129,15 @@ const Navigation = () => {
                     {to: '/writing/word-list', title: 'Word list'},
                     {to: '/writing/avoid-list', title: 'Words and phrases to avoid'},
                 ]}
+            />
+            <SidebarCategory
+                categoryId="components"
+                title="Components"
+                onOpen={() => {
+                    activateCategory('components');
+                }}
+                isActive={activeCategory === 'components'}
+                categoryItems={componentNavigation}
             />
         </Sidebar>
     );

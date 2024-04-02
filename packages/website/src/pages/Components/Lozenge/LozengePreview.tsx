@@ -3,7 +3,7 @@ import {Lozenge} from '@cmds/lozenge';
 
 const LozengePreview = () => (
     <React.Fragment>
-        <Lozenge>Advanced</Lozenge>
+        <Lozenge appearance="dark">Advanced</Lozenge>
     </React.Fragment>
 );
 
