@@ -129,7 +129,7 @@ module.exports = function() {
                 filename: 'cmds-website.css',
             }),
             new webpack.DefinePlugin({
-                IS_PUBLIC: JSON.stringify(true),
+                IS_PUBLIC: JSON.stringify(false),
                 GIT_PATH: JSON.stringify('https://git.campmon.com/CMDS/cmds/tree/master/packages/'),
             }),
         ],
