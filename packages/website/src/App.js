@@ -153,7 +153,7 @@ function Transitions() {
                     {/* Overview */}
                     <Route exact={true} path="/overview/status" render={() => <ComponentStatus />} />
                     <Route exact={true} path="/overview/browse" render={() => <Browse />} />
-                    <Route exact={true} path="/overview/adding-to-the-library" render={() => <AddingToTheLibrary />} />
+                    <Route exact={true} path="/overview/contributing" render={() => <AddingToTheLibrary />} />
 
                     <Route exact={true} path="/overview/getstarted" render={() => <GetStarted />} />
                     <Route exact={true} path="/overview/setup-frontend" render={() => <SetupFrontend />} />
