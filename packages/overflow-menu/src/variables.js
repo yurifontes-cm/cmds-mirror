@@ -12,7 +12,7 @@ const categories = {
 const variables = [
     {
         id: '$cmds-overflow-menu-icon-padding',
-        value: 'calc(rem($cmds-g-space-tiny) - 1px)',
+        value: '7',
         category: categories.spacing,
         displayProperty: 'padding',
     },

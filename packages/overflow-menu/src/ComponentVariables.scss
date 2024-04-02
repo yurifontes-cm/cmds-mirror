@@ -1,6 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 
-$cmds-overflow-menu-icon-padding: calc(rem($cmds-g-space-tiny) - 1px);
+$cmds-overflow-menu-icon-padding: 7;
 $cmds-overflow-menu-border-radius: $cmds-g-border-radius-small;
 $cmds-overflow-menu-active-background-color: rgba($cmds-g-color-blue-600, 0.25);
 $cmds-overflow-menu-inner-zindex-layer: $cmds-g-layer-context-menu;

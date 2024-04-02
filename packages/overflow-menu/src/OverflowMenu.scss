@@ -15,7 +15,7 @@
     border: 1px solid transparent;
     border-radius: rem($cmds-overflow-menu-border-radius);
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
-    padding: $cmds-overflow-menu-icon-padding;
+    padding: rem($cmds-overflow-menu-icon-padding);
 }
 
 .cmds-overflow-menu__trigger.is-active,
