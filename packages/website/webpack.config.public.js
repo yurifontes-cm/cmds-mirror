@@ -65,7 +65,7 @@ module.exports = function(env) {
         output: {
             chunkFilename: '[name].bundle.js',
             filename: '[name].js',
-            path: path.resolve(__dirname, 'dist'),
+            path: path.resolve(__dirname, 'distpublic'),
         },
         stats: {
             children: true,

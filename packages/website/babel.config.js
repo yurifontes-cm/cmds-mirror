@@ -57,7 +57,7 @@ const config = {
                 useBuiltIns: 'entry',
                 corejs: 3,
                 targets: {
-                    browsers: ['ie 11', 'last 2 versions'],
+                    browsers: ['last 2 versions'],
                 },
             },
         ],

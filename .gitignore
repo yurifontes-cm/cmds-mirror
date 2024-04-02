@@ -1,5 +1,6 @@
 node_modules
 dist
+distpublic
 package-lock.json
 userConfig.js
 # CMDS css output files
