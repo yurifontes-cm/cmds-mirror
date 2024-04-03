@@ -137,18 +137,9 @@ import {publicComponentFilter} from './utils';
 import {DebugTypography} from './pages/DebugTypography';
 
 function Transitions() {
-    const location = useLocation();
 
-    const transitions = useTransition(location, (locationItem) => locationItem.pathname, {
-        from: {opacity: '0', position: 'absolute', height: '100%', width: '100%'},
-        enter: {opacity: '1'},
-        leave: {opacity: '0'},
-    });
-
-    return transitions.map(({item, props, key}) => (
-        <animated.div style={{...props}} key={key}>
-            <Stage>
-                <Switch location={item}>
+    return (<Stage>
+                <Switch>
                     {/* Home */}
                     <Route exact={true} path="/" render={() => <Home />} />
 
@@ -232,9 +223,7 @@ function Transitions() {
                             );
                         })}
                 </Switch>
-            </Stage>
-        </animated.div>
-    ));
+            </Stage>);
 }
 
 function App() {

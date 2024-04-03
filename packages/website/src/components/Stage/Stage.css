@@ -7,7 +7,17 @@
     position: relative;
 }
 
+@keyframes docsFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
 .cmds-docs-stage__inner {
+    animation: docsFadeIn 0.25s linear forwards;
     position: relative;
     z-index: var(--cmds-docs-layer-stage-inner);
     margin-left: auto;
