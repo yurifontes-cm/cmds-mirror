@@ -20,7 +20,7 @@ const Typography = () => {
                     <p className="cmds-docs-styled-links">
                         Typography consists of heading sizes, font sizes, and font weights. Where possible, an existing
                         heading class should be used.{' '}
-                        <a href="/#/foundation/legacy-typography">View the legacy typography</a>.
+                        {IS_PUBLIC ? '' : <React.Fragment><a href="/#/foundation/legacy-typography">View the legacy typography</a>.</React.Fragment>}
                     </p>
                 }
             />
