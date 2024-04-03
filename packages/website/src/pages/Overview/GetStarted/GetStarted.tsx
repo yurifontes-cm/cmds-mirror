@@ -23,9 +23,9 @@ const GetStarted = () => {
                         The website is divided into several sections:
                     </p>
                     <ul>
-                        <li>Foundation: Principles that the system is built on, including typography and colour, and markup and helpers for backward compatibility and areas not supported by the components in the library</li>
-                        <li>UI Patterns: Detailed information about behaviour, interaction, and expectation of UI elements in context</li>
-                        <li>Writing: Guidelines for voice and tone, formatting of numbers and text, punctuation, and words to avoid</li>
+                        <li><strong>Foundation</strong>: Principles that the system is built on, including typography and colour, and markup and helpers for backward compatibility and areas not supported by the components in the library</li>
+                        <li><strong>UI Patterns</strong>: Detailed information about behaviour, interaction, and expectation of UI elements in context</li>
+                        <li><strong>Writing</strong>: Guidelines for voice and tone, formatting of numbers and text, punctuation, and words to avoid</li>
                     </ul>
                 </Spacing>
                 <HeadingWithLink
