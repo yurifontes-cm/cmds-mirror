@@ -4,16 +4,19 @@ import {globalComponentsSearchTerms} from './Foundation/GlobalComponents/globalC
 import {writingSearchTerms} from './Writing/writingSearchTerms';
 import {colorSearchTerms} from './Foundation/Color/colorSearchTerms';
 
+const privateSearchTerms = [
+    {
+        searchType: 'pages',
+        name: 'Helpers',
+        id: 'helpers',
+        keywords: ['helpers'],
+        displayText: 'Helpers',
+        identifier: '/foundation/helpers',
+    },
+]
 // add any page search terms that need to be here
 const pageSearchTerms = [...overviewSearchTerms, ...typographySearchTerms, ...globalComponentsSearchTerms, ...writingSearchTerms, ...colorSearchTerms, 
-{
-    searchType: 'pages',
-    name: 'Helpers',
-    id: 'helpers',
-    keywords: ['helpers'],
-    displayText: 'Helpers',
-    identifier: '/foundation/helpers',
-},
+...(IS_PUBLIC ? [] : privateSearchTerms),
 {
     searchType: 'pages',
     name: 'Theming',
