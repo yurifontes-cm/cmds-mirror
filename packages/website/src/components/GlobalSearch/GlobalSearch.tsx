@@ -39,7 +39,7 @@ import {
 } from '@cmds/css-internal';
 
 const componentsRoot = IS_PUBLIC ? `/frontend/#/components` : `/#/components`;
-const foundationRoot = IS_PUBLIC ? `/frontend/#/foundaton` : `/#/foundation`;
+const foundationRoot = IS_PUBLIC ? `/frontend/#/foundation` : `/#/foundation`;
 const pagesRoot = IS_PUBLIC ? `/frontend/#` : `/#`;
 
 const specialKeywords = ['technical', 'design', 'examples'];
