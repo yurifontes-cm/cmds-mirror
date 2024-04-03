@@ -6,6 +6,7 @@ import {Search, StickySearch} from '../../../components/Search';
 import {browseComponentsData} from '../../../data/browseComponentsData';
 import {componentThumbnails} from './thumbnailSetups';
 import {useHistory} from 'react-router-dom';
+import { publicComponentFilter } from '../../../utils';
 
 interface CMDSComponent {
     label: string;
@@ -82,7 +83,7 @@ const Browse = () => {
 
     const filteredComponents = browseComponentsData.filter((componentItem) => {
         // exclude card layout for now
-        return !['CardLayout', 'Modal'].includes(componentItem.label);
+        return !['CardLayout', 'Modal', ...(IS_PUBLIC ? [] : publicComponentFilter)].includes(componentItem.label);
     });
 
     const createContainsString = (arr: Array<any>) => (arr && arr.length > 0 ? arr.join(' ') : undefined);

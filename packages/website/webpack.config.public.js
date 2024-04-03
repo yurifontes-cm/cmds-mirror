@@ -5,7 +5,6 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const NodePolyfillPlugin = require('node-polyfill-webpack-plugin');
 const CssoWebpackPlugin = require('csso-webpack-plugin').default;
 
-
 const fontRule = {
     type: 'javascript/auto',
     use: [
@@ -54,8 +53,6 @@ const cssRule = {
         },
     ],
 };
-
-
 
 module.exports = function(env) {
 

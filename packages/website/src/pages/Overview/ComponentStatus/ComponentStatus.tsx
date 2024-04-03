@@ -56,7 +56,10 @@ const ComponentStatus = () => {
                             return !component.isChildComponent;
                         })
                         .filter((component: any) => {
-                            return component.displayName !== 'NoOpComponent' && !publicComponentFilter.includes(component.name);
+                            return component.displayName !== 'NoOpComponent';
+                        })
+                        .filter((component: any) => {
+                            return IS_PUBLIC ? !publicComponentFilter.includes(component.name) : true;
                         })
                         .map((component: any) => {
                             return (
