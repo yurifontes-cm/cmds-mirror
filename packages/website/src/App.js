@@ -1,5 +1,4 @@
 import React, {useContext} from 'react';
-import {useTransition, animated} from 'react-spring';
 import {navigationData} from './data/navigationData';
 
 import './fonts/Graphik-Black.ttf';
