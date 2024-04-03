@@ -39,12 +39,13 @@ const Navigation = () => {
 
     const overviewNavigation = [
         {to: '/overview/browse', title: 'Browse components'},
+        {to: '/overview/contributing', title: 'Contributing'},
         {to: '/overview/status', title: 'Component status'},
     ];
 
     const privateOverviewNavigation = [
         {to: '/overview/getstarted', title: 'Get started'},
-        {to: '/overview/contributing', title: 'Contributing'},
+        
     ];
 
     return (
