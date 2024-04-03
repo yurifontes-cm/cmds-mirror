@@ -1,8 +1,7 @@
 import React, {useEffect, useState} from 'react';
-import './GetStarted.css';
 import {Spacing} from '../../../components/Spacing';
+import {HeadingWithLink} from '../../../components/HeadingLink';
 import {PageHeading} from '../../../components/PageHeading';
-import {ContentList} from '../../../components/ContentList';
 import {Link} from 'react-router-dom';
 
 // no op test build
@@ -16,56 +15,33 @@ const GetStarted = () => {
         <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Get started"
-                introduction="In this guide, we will walk through the concepts of CMDS, building with React, and getting your front-end set up on the monolith.
-
-"
+                introduction="This website explains the design specifications and use of the CMDS component library for designers and developers building UI for Campaign Monitor."
             />
-            <div className="cmds-docs-constrained-column">
-                <Spacing between="48" top="32">
-                    <Spacing between="24">
-                        <h2 className="cmds-docs-heading-size-large">Setting up your front-end</h2>
-
-                        <p>
-                            If you've never set up the monolith front-end, this section will give you what you need to
-                            get started. In this section we'll cover what you need to install to get your first build
-                            running.
-                        </p>
-
-                        <ContentList
-                            id="Setup"
-                            items={[
-                                <li>
-                                    <Link to="/overview/setup-frontend">Set up monolith front-end</Link>
-                                </li>,
-                                <li>
-                                    <Link to="/overview/local-proxy">Set up the local proxy</Link>
-                                </li>,
-                                <li>
-                                    <Link to="/overview/create-monolith-app">Create a monolith app</Link>
-                                </li>,
-                            ]}
-                        />
-                    </Spacing>
-
-                    <Spacing between="24">
-                        <h2 className="cmds-docs-heading-size-large">Building your front-end</h2>
-
-                        <p>For building Front-End at Campaign Monitor.</p>
-
-                        <ContentList
-                            id="Building"
-                            items={[
-                                <li>
-                                    <Link to="/overview/hooks-in-practice">Hooks in practice</Link>
-                                </li>,
-                                <li>
-                                    <a href="https://cssguide.campmon.com/#/specificity/reusable-component">
-                                        CSS Reusable components
-                                    </a>
-                                </li>,
-                            ]}
-                        />
-                    </Spacing>
+            <div className="cmds-docs-typography cmds-docs-constrained-column">
+                <Spacing between="16">
+                    <p>
+                        The website is divided into several sections:
+                    </p>
+                    <ul>
+                        <li>Foundation: Principles that the system is built on, including typography and colour, and markup and helpers for backward compatibility and areas not supported by the components in the library</li>
+                        <li>UI Patterns: Detailed information about behaviour, interaction, and expectation of UI elements in context</li>
+                        <li>Writing: Guidelines for voice and tone, formatting of numbers and text, punctuation, and words to avoid</li>
+                    </ul>
+                </Spacing>
+                <HeadingWithLink
+                    component={<h2 className="cmds-docs-heading-size-large">Components</h2>}
+                    id="components"
+                />
+                <Spacing between="16">
+                    <p>Component pages start with a brief description of the component and a visual preview. These are followed by guidelines on correct component usage, and a tabbed section with more details.</p>
+                    <p>The tabbed section contains several different areas:</p>
+                    <ul>
+                        <li>Interactive examples with sample code</li>
+                        <li>Interaction details (for components with complex interactions)</li>
+                        <li>Technical specifications with component API, CSS custom properties, installation details, QA hooks, and changelog</li>
+                        <li>Design specifications with details on visual elements and values</li>
+                        <li>Theming with CSS custom properties</li>
+                    </ul>
                 </Spacing>
             </div>
         </div>
