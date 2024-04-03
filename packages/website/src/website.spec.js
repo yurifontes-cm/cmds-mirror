@@ -33,6 +33,8 @@ describe('Browse explorer', () => {
         const history = createMemoryHistory();
 
         global.CSS.supports = () => true;
+        global.GIT_PATH = '';
+        global.IS_PUBLIC = false;
 
         const {container} = render(
             <Router history={history}>
@@ -71,6 +73,7 @@ describe('Component documentation', () => {
         global.CSS.supports = () => true;
 
         global.GIT_PATH = '';
+        global.IS_PUBLIC = false;
 
         const libraryComponent = docsByName.Button;
 
@@ -119,6 +122,8 @@ describe('Component documentation', () => {
                 const history = createMemoryHistory();
 
                 global.CSS.supports = () => true;
+                global.GIT_PATH = '';
+                global.IS_PUBLIC = false;
 
                 const routeParams = {
                     match: {
