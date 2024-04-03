@@ -157,5 +157,6 @@
         "jestPuppeteer": true,
         "jest": false,
         "JSX": true,
+        "IS_GLOBAL": true
     }
 }

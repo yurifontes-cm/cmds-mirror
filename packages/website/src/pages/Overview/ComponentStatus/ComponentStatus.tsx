@@ -47,7 +47,7 @@ const ComponentStatus = () => {
                         <Th>Description</Th>
                         <Th width="10%">Latest</Th>
                         <Th width="15%">Status</Th>
-                        <Th width="10%">Source</Th>
+                        {!IS_PUBLIC ? <Th width="10%">Source</Th> : null }
                     </Tr>
                 </thead>
                 <tbody>
@@ -78,7 +78,7 @@ const ComponentStatus = () => {
                                             }
                                         />
                                     </Td>
-                                    <Td verticalAlign="top">
+                                    {!IS_PUBLIC ? <Td verticalAlign="top">
                                         <InfoTip
                                             id={component.folderName}
                                             infoTipSlot={<span>View source on Github</span>}
@@ -90,7 +90,7 @@ const ComponentStatus = () => {
                                                 </a>
                                             }
                                         />
-                                    </Td>
+                                    </Td> : null}
                                 </Tr>
                             );
                         })}
