@@ -12,7 +12,7 @@ export const SubNavigationPreview = () => (
                     to="https://google.com"
                     linkType="external"
                 />
-                <SubNavigationItem appearance="primary" name="Ryan Yu" to="/overview/getstarted" linkType="internal" />
+                <SubNavigationItem appearance="primary" name="Samantha Crome" to="/overview/getstarted" linkType="internal" />
                 <SubNavigationItem
                     appearance="primary"
                     name="Georgie Cooke"

@@ -85,16 +85,17 @@ ${dependencyString}`;
                         <div
                             style={{
                                 display: 'grid',
-                                gridTemplateColumns: '1fr 24px',
+                                gridTemplateColumns: !IS_PUBLIC ? '1fr 24px' : '1fr',
                                 alignItems: 'center',
                                 gridGap: '1rem',
                             }}>
                             <p>Version {version}</p>
+                            {!IS_PUBLIC ? 
                             <a
                                 style={{boxShadow: 'none', display: 'inline-flex'}}
                                 href={`${GIT_PATH}${folderName}`}>
                                 <GithubIcon />
-                            </a>
+                            </a> : null}
                         </div>
                     </div>
                     <PropTable rows={<TableRowDisplay componentData={props} componentTypeDefinitions={typeDefinitions} />} />

@@ -11,9 +11,10 @@ const TypeaheadPreview = () => (
                 console.log('you selected', selected);
             }}
             options={[
-                {value: 'ryan', label: 'Ryan'},
+                {value: 'sam', label: 'Sam'},
                 {value: 'chris', label: 'Chris'},
                 {value: 'georgie', label: 'Georgie'},
+                {value: 'ryan', label: 'Ryan'},
             ]}
             placeholder="Select your name"
         />

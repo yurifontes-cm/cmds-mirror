@@ -157,7 +157,7 @@ function Transitions() {
                     <Route exact={true} path="/overview/browse" render={() => <Browse />} />
                     <Route exact={true} path="/overview/contributing" render={() => <AddingToTheLibrary />} />
 
-                    {!IS_PUBLIC ? <Route exact={true} path="/overview/getstarted" render={() => <GetStarted />} /> : null}
+                     <Route exact={true} path="/overview/getstarted" render={() => <GetStarted />} />
                     {!IS_PUBLIC ? <Route exact={true} path="/overview/setup-frontend" render={() => <SetupFrontend />} /> : null}
                     {!IS_PUBLIC ? <Route exact={true} path="/overview/local-proxy" render={() => <LocalProxy />} /> : null}
                     {!IS_PUBLIC ? <Route exact={true} path="/overview/create-monolith-app" render={() => <CreateMonolithApp />} /> : null}

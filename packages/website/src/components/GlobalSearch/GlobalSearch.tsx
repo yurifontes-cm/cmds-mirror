@@ -38,6 +38,10 @@ import {
     globalTokens,
 } from '@cmds/css-internal';
 
+const componentsRoot = IS_PUBLIC ? `/frontend/#/components` : `/#/components`;
+const foundationRoot = IS_PUBLIC ? `/frontend/#/foundaton` : `/#/foundation`;
+const pagesRoot = IS_PUBLIC ? `/frontend/#` : `/#`;
+
 const specialKeywords = ['technical', 'design', 'examples'];
 
 const GlobalSearch = () => {
@@ -325,6 +329,9 @@ const GlobalSearch = () => {
     };
 
     const getNavigateString = (searchType, identifier) => {
+
+
+
         switch (searchType) {
             case 'components': {
                 const searchTermSplit = searchTerm.trim().split(' ');
@@ -334,25 +341,25 @@ const GlobalSearch = () => {
                 const hasSpecialKeywordInSearchTerm = specialKeywords.includes(lastSearchTermElement);
 
                 const componentLocation = hasSpecialKeywordInSearchTerm
-                    ? `/#/components/${identifier}/${lastSearchTermElement}`
-                    : `/#/components/${identifier}`;
+                    ? `${componentsRoot}/${identifier}/${lastSearchTermElement}`
+                    : `${componentsRoot}/${identifier}`;
 
                 return componentLocation;
             }
             case 'custom-props': {
-                return `/#/components/${identifier}/technical/custom-props`;
+                return `${componentsRoot}/${identifier}/technical/custom-props`;
             }
             case 'library': {
-                return `/#/foundation/css-library?search=${identifier}`;
+                return `${foundationRoot}/css-library?search=${identifier}`;
             }
             case 'variables': {
-                return `/#/foundation/variables?search=${identifier}`;
+                return `${foundationRoot}/tokens?search=${identifier}`;
             }
             case 'pages': {
-                return `/#${identifier}`;
+                return `${pagesRoot}${identifier}`;
             }
             case 'patterns': {
-                return `/#${identifier}`;
+                return `${pagesRoot}${identifier}`;
             }
             default: {
                 return undefined;
@@ -439,35 +446,35 @@ const GlobalSearch = () => {
                     const hasSpecialKeywordInSearchTerm = specialKeywords.includes(lastSearchTermElement);
 
                     const componentLocation = hasSpecialKeywordInSearchTerm
-                        ? `/#/components/${identifier}/${lastSearchTermElement}`
-                        : `/#/components/${identifier}`;
+                        ? `${componentsRoot}/${identifier}/${lastSearchTermElement}`
+                        : `${componentsRoot}/${identifier}`;
 
                     window.location.assign(componentLocation);
                     closeControlMenu();
                     return;
                 }
                 case 'library': {
-                    window.location.assign(`/#/foundation/css-library?search=${name}`);
+                    window.location.assign(`${foundationRoot}/css-library?search=${name}`);
                     closeControlMenu();
                     break;
                 }
                 case 'variables': {
-                    window.location.assign(`/#/foundation/variables?search=${id}`);
+                    window.location.assign(`${foundationRoot}/tokens?search=${id}`);
                     closeControlMenu();
                     break;
                 }
                 case 'pages': {
-                    window.location.assign(`/#${identifier}`);
+                    window.location.assign(`${pagesRoot}${identifier}`);
                     closeControlMenu();
                     break;
                 }
                 case 'patterns': {
-                    window.location.assign(`/#${identifier}`);
+                    window.location.assign(`${pagesRoot}${identifier}`);
                     closeControlMenu();
                     break;
                 }
                 case 'custom-props': {
-                    window.location.assign(`/#/components/${identifier}/technical/custom-props`);
+                    window.location.assign(`${componentsRoot}/${identifier}/technical/custom-props`);
                     closeControlMenu();
                     return;
                 }
@@ -600,8 +607,8 @@ const GlobalSearch = () => {
                                             );
 
                                             const componentLocation = hasSpecialKeywordInSearchTerm
-                                                ? `/#/components/${identifier}/${lastSearchTermElement}`
-                                                : `/#/components/${identifier}`;
+                                                ? `${componentsRoot}/${identifier}/${lastSearchTermElement}`
+                                                : `${componentsRoot}/${identifier}`;
 
                                             return (
                                                 <GlobalSearchResultItem
@@ -628,7 +635,7 @@ const GlobalSearch = () => {
                                                     onKeyDown={onButtonKeyDown}
                                                     onClick={() => {
                                                         window.location.assign(
-                                                            `/#/components/${identifier}/technical/custom-props`
+                                                            `${componentsRoot}/${identifier}/technical/custom-props`
                                                         );
                                                         closeControlMenu();
                                                     }}>
@@ -651,7 +658,7 @@ const GlobalSearch = () => {
                                                                 onKeyDown={onButtonKeyDown}
                                                                 onClick={() => {
                                                                     window.location.assign(
-                                                                        `/#/foundation/css-library?search=${item.name}`
+                                                                        `${foundationRoot}/css-library?search=${item.name}`
                                                                     );
                                                                     closeControlMenu();
                                                                 }}>
@@ -691,7 +698,7 @@ const GlobalSearch = () => {
                                                     id={id}
                                                     onKeyDown={onButtonKeyDown}
                                                     onClick={() => {
-                                                        window.location.assign(`/#${identifier}`);
+                                                        window.location.assign(`${pagesRoot}${identifier}`);
                                                         closeControlMenu();
                                                     }}>
                                                     {displayText}
@@ -701,7 +708,7 @@ const GlobalSearch = () => {
                                     </GlobalSearchResultGroup>
                                 ) : null}
                                 {outputVariables.length > 0 ? (
-                                    <GlobalSearchResultGroup heading="Variables">
+                                    <GlobalSearchResultGroup heading="Tokens">
                                         {outputVariables.map(({type, id}, index) => {
                                             return (
                                                 <GlobalSearchResultItem
@@ -709,7 +716,7 @@ const GlobalSearch = () => {
                                                     id={id}
                                                     onKeyDown={onButtonKeyDown}
                                                     onClick={() => {
-                                                        window.location.assign(`/#/foundation/variables?search=${id}`);
+                                                        window.location.assign(`${foundationRoot}/tokens?search=${id}`);
                                                         closeControlMenu();
                                                     }}>
                                                     <div className="cmds-docs-global-search-result-item__button-inner cmds-g-layout-pinned">

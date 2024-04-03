@@ -38,14 +38,13 @@ const Navigation = () => {
     const foundationHelpers = [{to: '/foundation/helpers', title: 'Helpers'}];
 
     const overviewNavigation = [
+        {to: '/overview/getstarted', title: 'Get started'},
         {to: '/overview/browse', title: 'Browse components'},
         {to: '/overview/contributing', title: 'Contributing'},
         {to: '/overview/status', title: 'Component status'},
     ];
 
     const privateOverviewNavigation = [
-        {to: '/overview/getstarted', title: 'Get started'},
-        
     ];
 
     return (
