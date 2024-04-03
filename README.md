@@ -1,5 +1,5 @@
 # CMDS - Component library
-Last updated: 20 Mar 2022 💫
+Last updated: 3 Apr 2024 💫
 
 
 ## Prerequisite
@@ -83,7 +83,7 @@ Includes:
 Some examples of exports that are part of a component’s package include:
 - [IconButton](https://git.campmon.com/CMDS/cmds/blob/master/packages/button/src/IconButton.tsx) (in [@cmds/button](https://git.campmon.com/CMDS/cmds/tree/master/packages/button))
 - [Toaster](https://git.campmon.com/CMDS/cmds/blob/master/packages/toast/src/Toaster.tsx) (in [@cmds/toast](https://git.campmon.com/CMDS/cmds/tree/master/packages/toast))
-- [Tr](https://git.campmon.com/CMDS/cmds/blob/master/packages/table/src/Tr.tsx) (in [@cmds/toast](https://git.campmon.com/CMDS/cmds/tree/master/packages/table))
+- [Tr](https://git.campmon.com/CMDS/cmds/blob/master/packages/table/src/Tr.tsx) (in [@cmds/table](https://git.campmon.com/CMDS/cmds/tree/master/packages/table))
 - [SearchInput](https://git.campmon.com/CMDS/cmds/blob/master/packages/input/src/SearchInput.tsx) (in [@cmds/input](https://git.campmon.com/CMDS/cmds/tree/master/packages/input))
 
 To create a new export, follow the same structure for the `.tsx` and `.scss` files. You can create a separate test `.spec.js` file if you wish. Don’t forget to add the component to the `index.ts` file so it can be properly used.
