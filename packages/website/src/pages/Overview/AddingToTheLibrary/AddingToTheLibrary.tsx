@@ -42,7 +42,7 @@ const AddingToTheLibrary = () => {
                                 <li>CSS custom property definitions</li>
                                 <li>Component API definitions and available values</li>
                             </ul>
-                            <p>The followin should also be complete:</p>
+                            <p>The following should also be complete:</p>
                             <ul>
                                 <li>Type definitions</li>
                                 <li>Tests covering the APIs of the component</li>
