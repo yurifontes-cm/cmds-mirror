@@ -142,7 +142,7 @@
     color: var(--cmds-docs-color-text-heavy);
 }
 
-.cmds-docs-heading-size-medium.cmds-docs-heading-size-medium {
+.cmds-docs-heading-size-medium {
     font-weight: var(--cmds-docs-font-weight-heavy);
     font-size: var(--cmds-docs-font-size-heading-medium);
     color: var(--cmds-docs-color-text-heavy);

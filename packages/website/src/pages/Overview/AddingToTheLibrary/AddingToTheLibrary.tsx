@@ -1,6 +1,8 @@
 import React, {useEffect} from 'react';
 import {PageHeading} from '../../../components/PageHeading';
 import {Spacing} from '../../../components/Spacing';
+import {HeadingWithLink} from '../../../components/HeadingLink';
+import {Link} from 'react-router-dom';
 
 const AddingToTheLibrary = () => {
     useEffect(() => {
@@ -8,62 +10,61 @@ const AddingToTheLibrary = () => {
     }, []);
 
     return (
-        <React.Fragment>
+        <div className="cmds-docs-styled-links">
             <PageHeading
-                title="Contributing"
-                introduction="In order to add a component to the library, we need to understand the problem it solves, its constraints, and where we should use it."
+                title="Contributing to CMDS"
+                introduction="We maintain a high standard for the components in our library and always welcome feedback and suggestions for improvement."
             />
-            <Spacing top="32" bottom="32">
-                <Spacing below="16">
-                    <h2 className="cmds-docs-heading-size-large">Stage 1: Proposal</h2>
-                </Spacing>
-
-                <Spacing between="16">
-                    <p style={{maxWidth: '736px'}}>
-                        At this point, there might be a design that has something that looks like it might get used a
-                        lot, this is great but we’re not yet in a stage where we can abstract and understand the
-                        requirements easily. We don’t want to be too hasty here and actually cause overhead to the UI
-                        design and build, so at this stage we want that component to be built where it’s needed first so
-                        we can learn from it, observe, and understand the requirements better. It exits Stage 1 when a
-                        team builds it into a feature, and we have enough evidence around how it’d be used and how the
-                        designers intend to use it in the future.
-                    </p>
-                </Spacing>
-            </Spacing>
-
-            <Spacing top="32" bottom="32">
-                <Spacing below="16">
-                    <h2 className="cmds-docs-heading-size-large">Stage 2: Proof of concept</h2>
-                </Spacing>
-
-                <Spacing between="16">
-                    <p style={{maxWidth: '736px'}}>
-                        Proof of concepts are built, the proposed components are built where they’re needed, and so now
-                        we start to better understand how they fit in with an app. We try to build out a generalized
-                        abstraction here, maybe in a prototype repository as a second POC. The main proof of concept
-                        here would be going through a team’s bug bash, getting adequately tested and proven out. It
-                        exists stage 2 when it has gone through a bug bash, an implementation of this exists in
-                        production and used by our customers, and we are seeing a second version appearing in another
-                        design.
-                    </p>
-                </Spacing>
-            </Spacing>
-
-            <Spacing top="32" bottom="32">
-                <Spacing below="16">
-                    <h2 className="cmds-docs-heading-size-large">Stage 3: Sponsor, build, release</h2>
-                </Spacing>
-
-                <Spacing between="16">
-                    <p style={{maxWidth: '736px'}}>
-                        The UI team has chosen a sponsor for that component, can easily write up a list of criteria for
-                        the different needs of this component and starts to build out a more mature generalized
-                        abstraction. It exits this stage after the component has gone through team review, discussion,
-                        and any necessary design review.
-                    </p>
-                </Spacing>
-            </Spacing>
-        </React.Fragment>
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <Spacing between="32">
+                        <Spacing between="16">
+                            <HeadingWithLink
+                                component={<h2 className="cmds-docs-heading-size-large">Requirements for new components</h2>}
+                                id="requirements-new-components"
+                            />
+                            <h3 className="cmds-docs-heading-size-medium">Introduction to the library</h3>
+                            <p>New contributions should meet the following:</p>
+                            <ul>
+                                <li>Clear rationale as to why it belongs in the library</li>
+                                <li>Is used multiple times in the codebase, signifying demand</li>
+                                <li>Guidelines for where it is and isn’t appropriate to use</li>
+                                <li>Interactivity thoroughly considered and accounted for (such as hover, active, focus, and disabled states)</li>
+                                <li>Accessibly designed, with colour contrast &amp; font size checked, and keyboard navigable, at a minimum (<a href="https://www.w3.org/WAI/WCAG2AA-Conformance">WCAG AA 2.0</a> compliant)</li>
+                            </ul>
+                        </Spacing>
+                        <Spacing between="16">
+                            <h3 className="cmds-docs-heading-size-medium">Adoption readiness</h3>
+                            <p>A component is ready to use when it is thoroughly documented with:</p>
+                            <ul>
+                                <li>Real-world configurable component examples showing the different permutations available</li>
+                                <li>Code sample generation</li>
+                                <li>CSS custom property definitions</li>
+                                <li>Component API definitions and available values</li>
+                            </ul>
+                            <p>The followin should also be complete:</p>
+                            <ul>
+                                <li>Type definitions</li>
+                                <li>Tests covering the APIs of the component</li>
+                            </ul>
+                        </Spacing>
+                        <Spacing between="16">
+                            <HeadingWithLink
+                                component={<h2 className="cmds-docs-heading-size-large">Requirements for updating components</h2>}
+                                id="requirements-updating-components"
+                            />
+                            <ul>
+                                <li>A bug or feature request has been logged as an issue in Github</li>
+                                <li>Provide steps to reproduce the bug, or context for the feature addition</li>
+                                <li>Clear understanding of the nature of the change, how it would affect current use</li>
+                                <li>Consensus from library maintainers on the approach</li>
+                                <li>Follow the same standards as making an addition to the library</li>
+                            </ul>
+                        </Spacing>
+                    </Spacing>
+                </div>
+            </div>
+        </div>
     );
 };
 
