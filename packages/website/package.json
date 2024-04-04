@@ -9,10 +9,11 @@
     "start:public": "node docgen.js && webpack-dev-server --hot --inline --config webpack.devserver.public.config.js",
     "build:raw": "webpack",
     "build": "node docgen.js && yarn run test && webpack --env production --config webpack.config.js",
-    "build:public": "node docgen.js && yarn run test && webpack --env production --config webpack.config.public.js",
+    "build:public": "node docgen.js && yarn run test && webpack --env production --config webpack.config.public.js && yarn run makepublic",
     "docgen": "node docgen.js",
     "test": "cross-env NODE_ENV=test jest --env=jsdom --no-watchman --no-cache --runInBand",
-    "vars": "node noop.js"
+    "vars": "node noop.js",
+    "makepublic": "node makepublic.js"
   },
   "publishConfig": {
     "access": "public",
