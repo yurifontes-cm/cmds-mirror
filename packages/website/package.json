@@ -13,7 +13,8 @@
     "docgen": "node docgen.js",
     "test": "cross-env NODE_ENV=test jest --env=jsdom --no-watchman --no-cache --runInBand",
     "vars": "node noop.js",
-    "makepublic": "node makepublic.js"
+    "makepublic": "node makepublic.js",
+    "deploy:public": "node publish.js"
   },
   "publishConfig": {
     "access": "public",
