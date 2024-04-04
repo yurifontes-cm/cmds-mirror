@@ -43,6 +43,33 @@ const GetStarted = () => {
                         <li>Theming with CSS custom properties</li>
                     </ul>
                 </Spacing>
+                <HeadingWithLink
+                    component={<h2 className="cmds-docs-heading-size-large">Legacy applications</h2>}
+                    id="legacy-apps"
+                />
+                <Spacing between="16">
+                    <p>A CSS-specific version of the library has been created to be interoperable with legacy apps and can be found within <a href="/#/foundation/global-components">Component markup</a>.</p>
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Installing the library</h2>}
+                        id="installing-library"
+                    />
+                    <p>The key dependency of all CMDS components is <code>css-global</code> which contains a reset and base styling. This package can be installed with the command:</p>
+                    <code>yarn add @cmds/css-global</code>
+                    <p>Import this file into your CSS:</p>
+                    <code>@import '@cmds/css-global/dist/cmds.css';</code>
+                    <p>Each component is an individual npm package, which contains a CSS file and a typescript definition file. Further installation details can be found in the technical tab of any component (below its type definitions).</p>
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Browser compatibility</h2>}
+                        id="browser-compatibility"
+                    />
+                    <p>We build and test in the two most recent versions of the following browsers:</p>
+                    <ul>
+                        <li>Firefox</li>
+                        <li>Google Chrome</li>
+                        <li>Safari</li>
+                        <li>Microsoft Edge</li>
+                    </ul>
+                </Spacing>
             </div>
         </div>
     );
