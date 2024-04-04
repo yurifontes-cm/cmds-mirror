@@ -1,5 +1,5 @@
 .cmds-docs-sidebar {
-    display: flex;
+    display: none;
     flex-direction: column;
     font-size: var(--cmds-docs-font-size-16);
     z-index: var(--cmds-docs-layer-sidebar);
@@ -15,9 +15,24 @@
     padding-bottom: 0;
 }
 
+@media (min-width: 60rem) {
+    .cmds-docs-sidebar {
+        display: flex;
+    }
+}
+
+
 .cmds-docs-sidebar__logo {
+    display: none;
     padding-bottom: var(--cmds-docs-spacing-32);
 }
+
+@media (min-width: 60rem) {
+    .cmds-docs-sidebar__logo {
+        display: block;
+    }
+}
+
 
 .cmds-docs-sidebar__link-primary {
     color: var(--cmds-docs-color-text-heavy);
@@ -71,7 +86,14 @@
 }
 
 .cmds-docs-sidebar__menus {
-    padding-top: var(--cmds-docs-spacing-48);
+    padding-top: 0;
     padding-bottom: var(--cmds-docs-spacing-16);
     overflow-y: scroll;
+}
+
+
+@media (min-width: 60rem) {
+    .cmds-docs-sidebar__menus {
+        padding-top: var(--cmds-docs-spacing-48);
+    }
 }

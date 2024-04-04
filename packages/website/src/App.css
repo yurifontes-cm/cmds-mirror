@@ -42,7 +42,7 @@
 
     /** layers **/
     --cmds-docs-layer-component-thumbnail: 0;
-    --cmds-docs-layer-sidebar: 1;
+    --cmds-docs-layer-sidebar: 2;
     --cmds-docs-layer-stage: 1;
     --cmds-docs-layer-stage-inner: 2;
     --cmds-docs-layer-interactive-demo: 2;

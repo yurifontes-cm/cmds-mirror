@@ -14,27 +14,44 @@
 
 .cmds-docs-fontfamily-section {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr;
     grid-gap: var(--cmds-docs-spacing-24);
     max-width: var(--cmds-docs-dimensions-column-max-width);
+}
+
+@media (min-width: 48rem) {
+    .cmds-docs-fontfamily-section {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 60rem) {
+    .cmds-docs-fontfamily-section {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
 }
 
 .cmds-docs-typography-section {
     border-top: 1px solid var(--cmds-docs-color-border-other);
     min-height: 200px;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr;
     align-items: center;
+    gap: 24px;
     padding-top: var(--cmds-docs-spacing-28);
     padding-bottom: var(--cmds-docs-spacing-28);
 }
 
 .cmds-docs-typography-section__size-value {
-    width: 400px;
     padding-right: var(--cmds-docs-spacing-48);
 }
 
-.cmds-docs-typography-section__example {
-    padding-left: var(--cmds-docs-spacing-48);
+@media (min-width: 60rem) {
+
+    .cmds-docs-typography-section {
+        grid-template-columns: 400px 1fr;
+        gap: 48px;
+    }
 }
 
 .cmds-docs-typography-section__size-value-title {

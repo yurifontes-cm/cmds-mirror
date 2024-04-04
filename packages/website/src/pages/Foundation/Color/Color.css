@@ -57,3 +57,21 @@
     text-align: left;
     font-size: 14px;
 }
+
+:root {
+    --color-layout-columns: 3;
+}
+
+.cmds-docs-color-layout__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+}
+
+@media (min-width: 60rem) {
+
+    .cmds-docs-color-layout__grid {
+        grid-template-columns: repeat(var(--color-layout-columns), 1fr);
+    }
+
+}

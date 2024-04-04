@@ -42,8 +42,14 @@
 .cmds-docs-usage-panel-wrapper {
     display: grid;
     grid-gap: var(--cmds-docs-spacing-32);
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     margin-bottom: var(--cmds-docs-spacing-40);
     margin-top: var(--cmds-docs-spacing-40);
     max-width: 1000px;
+}
+
+@media (min-width: 60rem) {
+    .cmds-docs-usage-panel-wrapper {
+        grid-template-columns: 1fr 1fr;
+    }
 }

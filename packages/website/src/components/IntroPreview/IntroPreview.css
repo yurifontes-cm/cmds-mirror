@@ -1,9 +1,16 @@
 .cmds-docs-intro-preview {
     background: var(--cmds-docs-color-background-panel);
     padding: var(--cmds-docs-spacing-56) var(--cmds-docs-spacing-40);
+    overflow: auto;
     position: relative;
     font-family: 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.5;
+}
+
+@media (min-width: 60rem) {
+    .cmds-docs-intro-preview {
+        overflow: initial;
+    }
 }
 
 .cmds-docs-intro-preview__inner {

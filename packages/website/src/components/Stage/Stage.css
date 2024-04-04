@@ -1,11 +1,3 @@
-.cmds-docs-stage {
-    margin-left: var(--cmds-docs-dimensions-sidebar-width);
-    padding: 0 var(--cmds-docs-spacing-16);
-    height: 100%;
-    margin-top: 0;
-    z-index: var(--cmds-docs-layer-stage);
-    position: relative;
-}
 
 @keyframes docsFadeIn {
     from {
@@ -16,8 +8,26 @@
     }
 }
 
+
+.cmds-docs-stage {
+    
+    padding: 0 var(--cmds-docs-spacing-16);
+    height: 100%;
+    margin-top: 0;
+    z-index: var(--cmds-docs-layer-stage);
+    position: relative;
+}
+
+
+@media (min-width: 60rem) {
+    .cmds-docs-stage {
+        margin-left: var(--cmds-docs-dimensions-sidebar-width);
+    }
+}
+
 .cmds-docs-stage__inner {
-    animation: docsFadeIn 0.25s linear forwards;
+    opacity: 0;
+    animation: docsFadeIn 0.5s 0.15s linear forwards;
     position: relative;
     z-index: var(--cmds-docs-layer-stage-inner);
     margin-left: auto;
