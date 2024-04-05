@@ -44,14 +44,18 @@ const pagesRoot = IS_PUBLIC ? `/frontend/#` : `/#`;
 
 const specialKeywords = ['technical', 'design', 'examples'];
 
-const GlobalSearch = () => {
+interface GlobalSearchProps {
+    isGlobalSearchActive: boolean;
+    setGlobalSearchActive: (isActive: boolean) => void;
+}
+const GlobalSearch = ({isGlobalSearchActive, setGlobalSearchActive}) => {
     const inputRef = useRef(null);
 
     const resultPanelRef = useRef(null);
 
     const clearButtonRef = useRef(null);
 
-    const [isGlobalSearchActive, setGlobalSearchActive] = useState(false);
+    // const [isGlobalSearchActive, setGlobalSearchActive] = useState(false);
 
     const [searchTerm, setSearchTerm] = useState('');
 

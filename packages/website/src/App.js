@@ -1,5 +1,7 @@
-import React, {useContext} from 'react';
+import React, {useContext, useState} from 'react';
 import {navigationData} from './data/navigationData';
+import {HeaderNavigation} from './components/HeaderNavigation';
+import classNames from 'classnames';
 
 import './fonts/Graphik-Black.ttf';
 import './fonts/Graphik-Medium.ttf';
@@ -135,9 +137,34 @@ import {publicComponentFilter} from './utils';
 
 import {DebugTypography} from './pages/DebugTypography';
 
-function Transitions() {
+function App() {
 
-    return (<Stage>
+    const [isGlobalSearchActive, setGlobalSearchActive] = useState(false);
+    const [isMenuActive, setMenuActive] = useState(false);
+
+    return (
+        <Router>
+            <Route path="/:group?/:page?/:topic?/:subtopic?" render={() => <ScrollToTop />} />
+            <GlobalSearch
+                isGlobalSearchActive={isGlobalSearchActive} setGlobalSearchActive={(isActive) => {
+                setGlobalSearchActive(isActive);
+            }} />
+            <div
+                className={classNames({'cmds-docs': true, 'is-menu-active': isMenuActive})} onClick={(event) => {
+
+
+            }}>
+                <HeaderNavigation
+                    onMenuClick={(e) => {
+                        // e.stopPropagation();
+                        setMenuActive(!isMenuActive);
+                    }}
+                    onClickGlobalSearch={() => {
+                    setGlobalSearchActive(true);
+                }} />
+                <Navigation />
+
+                <Stage>
                 <Switch>
                     {/* Home */}
                     <Route exact={true} path="/" render={() => <Home />} />
@@ -222,18 +249,7 @@ function Transitions() {
                             );
                         })}
                 </Switch>
-            </Stage>);
-}
-
-function App() {
-    return (
-        <Router>
-            <Route path="/:group?/:page?/:topic?/:subtopic?" render={() => <ScrollToTop />} />
-            <GlobalSearch />
-            <div className="cmds-docs">
-                <Navigation />
-
-                <Transitions />
+            </Stage>
             </div>
         </Router>
     );

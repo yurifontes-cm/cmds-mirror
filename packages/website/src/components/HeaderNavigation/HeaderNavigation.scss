@@ -1,0 +1,59 @@
+
+@media (max-width: 48rem) {
+    .cmds-docs {
+        padding-top: 5rem;
+    }
+}
+.c-header-navigation {
+    background: #fff;
+    width: 100%;
+    border-bottom: 1px solid #e5e9ec;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    padding-top: 12px;
+    padding-bottom: 4px;
+    padding-left: 36px;
+    padding-right: 36px;
+    display: flex;
+    gap: 16px;
+}
+
+@media (min-width: 48rem) {
+    .c-header-navigation {
+        display: none;
+    }
+}
+
+.c-header-navigation__search {
+    margin-left: auto;
+}
+
+.c-header-navigation__logo svg {
+    height: 16px;
+    width: 20px;
+}
+
+.c-header-navigation__menu svg {
+    color: #000;
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
+.c-header-navigation__search {
+    color: #000;
+}
+
+.c-header-navigation__search svg {
+    height: 20px;
+    width: 20px;
+}
+
+@media (min-width: 48rem) {
+    .c-header-navigation {
+        // display none
+    }
+}

@@ -9,8 +9,6 @@ const TypeaheadDocument = ({routeProps}: any) => {
         document.title = 'CMDS Website | Typeahead';
     }, []);
 
-    console.log('routePRops: ', routeProps);
-
     return (
         <div>
             <ComponentDoc

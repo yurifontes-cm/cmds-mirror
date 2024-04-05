@@ -1,5 +1,6 @@
 .cmds-docs-sidebar {
-    display: none;
+    border-right: 1px solid #e5e9ec;
+    display: flex;
     flex-direction: column;
     font-size: var(--cmds-docs-font-size-16);
     z-index: var(--cmds-docs-layer-sidebar);
@@ -9,15 +10,25 @@
     box-sizing: border-box;
     bottom: 0;
     top: 0;
-    width: var(--cmds-docs-dimensions-sidebar-width);
-    padding: var(--cmds-docs-spacing-48);
+    width: 248px;
+    padding: 16px;
     padding-right: 0;
     padding-bottom: 0;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+}
+
+.cmds-docs.is-menu-active .cmds-docs-sidebar {
+    transform: translateX(0);
 }
 
 @media (min-width: 60rem) {
     .cmds-docs-sidebar {
-        display: flex;
+        border-right: 1px solid transparent;
+        transform: translateX(0);
+        padding: var(--cmds-docs-spacing-48);
+        width: var(--cmds-docs-dimensions-sidebar-width);
+        
     }
 }
 
@@ -38,11 +49,17 @@
     color: var(--cmds-docs-color-text-heavy);
     display: block;
     text-decoration: none;
-    font-size: var(--cmds-docs-font-size-18);
+    font-size: var(--cmds-docs-font-size-16);
     padding-top: var(--cmds-docs-spacing-8);
     padding-bottom: var(--cmds-docs-spacing-8);
     font-weight: var(--cmds-docs-font-weight-light);
     outline: 0;
+}
+
+@media (min-width: 48rem) {
+    .cmds-docs-sidebar__link-primary {
+        font-size: var(--cmds-docs-font-size-18);
+    }
 }
 
 .cmds-docs-sidebar__link-primary:hover,
@@ -59,13 +76,19 @@
     background: transparent;
     display: block;
     text-decoration: none;
-    font-size: var(--cmds-docs-font-size-16);
+    font-size: var(--cmds-docs-font-size-14);
     padding-top: var(--cmds-docs-spacing-8);
     padding-bottom: var(--cmds-docs-spacing-8);
     padding-left: var(--cmds-docs-spacing-16);
     font-weight: var(--cmds-docs-font-weight-light);
     transition: background 0.2s ease, box-shadow 0.15s ease, padding 0.15s ease;
     position: relative;
+}
+
+@media (min-width: 48rem) {
+    .cmds-docs-sidebar__link {
+        font-size: var(--cmds-docs-font-size-16);
+    }
 }
 
 .cmds-docs-sidebar__link.is-active {
@@ -86,7 +109,7 @@
 }
 
 .cmds-docs-sidebar__menus {
-    padding-top: 0;
+    padding-top: var(--cmds-docs-spacing-48);
     padding-bottom: var(--cmds-docs-spacing-16);
     overflow-y: scroll;
 }

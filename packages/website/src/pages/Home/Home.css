@@ -3,14 +3,21 @@
 }
 
 .cmds-docs-home__title {
-    font-size: var(--cmds-docs-font-size-heading-app-intro);
+    font-size: 3rem;
     font-weight: var(--cmds-docs-font-weight-heavy);
     max-width: var(--cmds-docs-dimensions-column-max-width);
     line-height: 1.25;
     letter-spacing: -1.35px;
     color: var(--cmds-docs-color-text-heavy);
     padding-bottom: 30px;
-    padding-top: 148px;
+    padding-top: 24px;
+}
+
+@media (min-width: 48rem) {
+    .cmds-docs-home__title {
+        font-size: var(--cmds-docs-font-size-heading-app-intro);
+        padding-top: 148px;
+    }
 }
 
 .cmds-docs-home__title-highlight {

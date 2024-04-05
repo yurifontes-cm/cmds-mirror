@@ -2,9 +2,16 @@
     border-bottom: 1px solid var(--cmds-docs-color-border-darker);
     background: var(--cmds-docs-color-white);
     padding-bottom: 48px;
-    padding-top: 48px;
+    padding-top: 72px;
     position: sticky;
     top: 0px;
     left: 0px;
     z-index: var(--cmds-docs-layer-sticky-search);
+}
+
+
+@media (min-width: 48rem) {
+    .cmds-docs-sticky-search {
+        padding-top: 48px;
+    }
 }
