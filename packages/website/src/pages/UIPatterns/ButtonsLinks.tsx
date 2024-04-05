@@ -73,7 +73,7 @@ const ButtonsLinks = () => {
                         <li>
                             When choosing a plan, “Choose this plan” is shown as a primary button under each plan as the
                             user is invited to make a choice. (In other scenarios, making a choice can use the{' '}
-                            <a href="/#/components/choice">Choice</a> component where a greater area is able to be
+                            <Link to="/components/choice">Choice</Link> component where a greater area is able to be
                             clicked.)
                         </li>
                     </ul>
@@ -94,7 +94,7 @@ const ButtonsLinks = () => {
                     <HeadingWithLink component={<h3>Multi-action buttons</h3>} id="buttons-multi-action" />
                     <p>
                         Multi-action buttons open a menu of further actions when clicked. We use the{' '}
-                        <a href="/#/components/overflow-menu">OverflowMenu</a> component for this purpose. The menu can
+                        <Link to="/components/overflow-menu">OverflowMenu</Link> component for this purpose. The menu can
                         appear on its own or next to another button. Regardless of the style of that button, the
                         multi-action button should always have a secondary button appearance.
                     </p>

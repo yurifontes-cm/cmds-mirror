@@ -26,7 +26,8 @@ const SearchAndFilter = () => {
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>
-                        The <a href="/#/components/input/examples?viewCategory=single&component=search-input&connectRight=none&hasLabel=true&required=false&isInvalid=false&hasPlaceholder=true&hasDescription=true">SearchInput</a> and <a href="https://cmds.campmon.com/#/components/button/examples?appearance=primary&size=large&icon=none&viewCategory=filterButton">FilterButton</a> are existing components with foundational behaviour, and support search and filtering patterns. Search and filter UI generally appears <a href="/#/ui-patterns/tables/">above a table</a>.
+                        The <a href={IS_PUBLIC ? '/foundation/#/components/input/examples?component=search-input' : '/#/components/input/examples?component=search-input'}>SearchInput</a> and{' '}
+                        <a href={IS_PUBLIC ? '/foundation/#/components/button/examples?viewCategory=filterButton' : '/#/components/button/examples?viewCategory=filterButton'}>FilterButton</a> are existing components with foundational behaviour, and support search and filtering patterns. Search and filter UI generally appears <Link to="/ui-patterns/tables/">above a table</Link>.
                     </p>
                 </div>
             </div>
@@ -52,19 +53,19 @@ const SearchAndFilter = () => {
                     <h3>Search behaviour</h3>
                     <ul>
                         <li>Search should return results in real time; i.e. as the user types in the input, <strong>or</strong> return results when the <kbd>Enter</kbd> key is pressed</li>
-                        <li>While results are being loaded, a <a href="/#/components/spinner/">Spinner</a> should be used for visual feedback</li>
+                        <li>While results are being loaded, a <Link to="/components/spinner/">Spinner</Link> should be used for visual feedback</li>
                     </ul>
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Filtering data</h2>}
                         id="filtering"
                     />
-                    <p>Filtering is used to narrow down a search by criteria such as category or tag. This criteria can appear in a <a href="/#/component/select/">Select</a> or an <a href="/#/components/inline-dialog/">InlineDialog</a>.</p>
+                    <p>Filtering is used to narrow down a search by criteria such as category or tag. This criteria can appear in a <Link to="/component/select/">Select</Link> or an <Link to="/components/inline-dialog/">InlineDialog</Link>.</p>
                     <p>Filtering should always update results in real time.</p>
                     <HeadingWithLink
                         component={<h3>Inline dialog usage</h3>}
                         id="filtering"
                     />
-                    <p>The inline dialog usually contains a list of options that the user can select to filter by, in the form of <a href="/#/components/choice">radio type Choices</a>. Some guidelines for using the inline dialog for filtering include</p>
+                    <p>The inline dialog usually contains a list of options that the user can select to filter by, in the form of <Link to="/components/choice">radio type Choices</Link>. Some guidelines for using the inline dialog for filtering include:</p>
                     <ul>
                         <li>The FilterButton should be used as a trigger for the inline dialog, as it handles the display of an icon and a button to allow filter terms to be cleared</li>
                         <li>The inline dialog should focus immediately after clicking the FilterButton trigger</li>
@@ -84,9 +85,9 @@ const SearchAndFilter = () => {
                         id="search-results"
                     />
                     <ul>
-                        <li>A <a href="/#/components/lozenge/">Lozenge</a> with the copy “[number] results found” should be displayed under the search input and above the results</li>
+                        <li>A <Link to="/components/lozenge/">Lozenge</Link> with the copy “[number] results found” should be displayed under the search input and above the results</li>
                         <li>Where possible, appearances of the search term should be highlighted in the results</li>
-                        <li>If there are no results, a message (with a similar appearance to the <a href="/#/ui-patterns/tables#empty-states">Table empty state pattern</a>) should be displayed encouraging the user to try different search terms</li>
+                        <li>If there are no results, a message (with a similar appearance to the <a href={IS_PUBLIC ? '/foundation/#/ui-patterns/tables#empty-states' : '/#/ui-patterns/tables#empty-states'}>Table empty state pattern</a>) should be displayed encouraging the user to try different search terms</li>
                     </ul>
                     <h3>Search results found</h3>
                 </div>

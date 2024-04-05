@@ -48,7 +48,7 @@ const GetStarted = () => {
                     id="legacy-apps"
                 />
                 <Spacing between="16">
-                    <p>A CSS-specific version of the library has been created to be interoperable with legacy apps and can be found within <a href="/#/foundation/global-components">Component markup</a>.</p>
+                    <p>A CSS-specific version of the library has been created to be interoperable with legacy apps and can be found within <Link to="/foundation/global-components">Component markup</Link>.</p>
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Installing the library</h2>}
                         id="installing-library"

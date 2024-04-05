@@ -2,6 +2,7 @@ import React, {useEffect} from 'react';
 import {Spacing} from '../../components/Spacing';
 import {PageHeading} from '../../components/PageHeading';
 import {HeadingWithLink} from '../../components/HeadingLink';
+import {Link} from 'react-router-dom';
 
 import {ToggleExample} from './TogglesCheckboxesExamples/ToggleExample';
 import {CheckboxExample} from './TogglesCheckboxesExamples/CheckboxExample';
@@ -17,8 +18,8 @@ const TogglesCheckboxes = () => {
                 title="Toggles vs. checkboxes"
                 introduction={
                     <p className="cmds-docs-styled-links">
-                        <a href="/#/components/toggle">Toggles</a> and <a href="/#/components/checkbox">checkboxes
-                        </a> are pieces of UI that have two states: “on” and “off”, but are used in different contexts.
+                        <Link to="/components/toggle">Toggles</Link> and <Link to="/components/checkbox">checkboxes
+                        </Link> are pieces of UI that have two states: “on” and “off”, but are used in different contexts.
                     </p>
                 }
             />
@@ -35,7 +36,7 @@ const TogglesCheckboxes = () => {
                     </p>
                     <p>
                         Toggles are often used in areas that the user might visit frequently, such as settings pages.
-                        {' '}<a href="/#/components/checkbox">Checkboxes</a> are more likely to be used in forms that
+                        {' '}<Link to="/components/checkbox">Checkboxes</Link> are more likely to be used in forms that
                         require user input and submission, like signup or feedback forms.
                     </p>
                     <p>
@@ -48,9 +49,13 @@ const TogglesCheckboxes = () => {
                         <li>Giving a Person in an Agency account access to view reports, create campaigns, view or
                         add subscribers, etc.</li>
                     </ul>
-                    <Spacing top="24" bottom="16">
-                        <ToggleExample />
-                    </Spacing>
+                </div>
+            </div>
+            <Spacing top="24" bottom="16">
+                <ToggleExample />
+            </Spacing>
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography cmds-docs-styled-links">
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Checkboxes</h2>}
                         id="checkboxes"
@@ -75,11 +80,11 @@ const TogglesCheckboxes = () => {
                         <li>A user understands that the action they just took will delete their list and all of its
                         subscribers, but won’t be deleted from any other lists those subscribers are on</li>
                     </ul>
-                    <Spacing top="24" bottom="16">
-                        <CheckboxExample />
-                    </Spacing>
                 </div>
             </div>
+            <Spacing top="24" bottom="16">
+                <CheckboxExample />
+            </Spacing>
         </div>
     );
 };

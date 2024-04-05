@@ -179,8 +179,9 @@ const SelectionPatterns = () => {
                         option of selecting more).
                     </p>
                     <p>
-                        Use <Link to="/components/dialog/examples?viewCategory=choicedialog">choice
-                        dialogs</Link> when the option will need to take significant amount of space to be read and
+                        Use <a href={IS_PUBLIC ? '/foundation/#/components/dialog/examples?viewCategory=choicedialog' :
+                        '/#/components/dialog/examples?viewCategory=choicedialog'}>choice
+                        dialogs</a> when the option will need to take significant amount of space to be read and
                         understood, or if you want to select more than 10. This method is still good for
                         selecting one option whilst having a speedy search with easy to read results.
                     </p>
