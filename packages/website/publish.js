@@ -8,6 +8,7 @@ const publicFileList = [
     'main.js',
     // stuff we're okay with
     'opensans-semibold.woff2',
+    'Hack-Regular.ttf',
     'LineGraphExample.png',
     'PieGraphExample.png',
     'created-app.png',
