@@ -1,5 +1,5 @@
 .cmds-docs-sticky-search {
-    border-bottom: 1px solid var(--cmds-docs-color-border-darker);
+    border-bottom: 1px solid var(--cmds-docs-color-border-other);
     background: var(--cmds-docs-color-white);
     padding-bottom: 48px;
     padding-top: 72px;
