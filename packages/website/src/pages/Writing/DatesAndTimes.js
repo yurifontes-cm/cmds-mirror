@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
 import {PageHeading} from '../../components/PageHeading';
 import {CalloutPanel} from '../../components/CalloutPanel';
 import {ContentList} from '../../components/ContentList';
@@ -36,7 +37,7 @@ const DatesAndTimes = () => {
             <div className="cmds-docs-typography">
                 <p>
                     Times should always include minutes, and am or pm indicators. Ranges are indicated by an{' '}
-                    <code>&amp;ndash;</code> &mdash; see <a href="/#/writing/punctuation">punctuation</a> for proper
+                    <code>&amp;ndash;</code> &mdash; see <Link to="/writing/punctuation">punctuation</Link> for proper
                     formatting with En dashes.
                 </p>
                 <HeadingWithLink component={<h2>Date formats</h2>} id="date-formats" />

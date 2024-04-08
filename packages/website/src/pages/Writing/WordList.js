@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
 import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 
@@ -14,7 +15,7 @@ const WordList = () => {
                 introduction={
                     <span>
                         What we call various things in the product. While names here are presented in sentence case,
-                        make sure to follow standard <a href="/#/writing/capitalization">capitalization</a> rules when
+                        make sure to follow standard <Link to="/writing/capitalization">capitalization</Link> rules when
                         constructing your own sentences.
                     </span>
                 }

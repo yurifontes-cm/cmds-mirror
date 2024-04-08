@@ -46,7 +46,7 @@ const Errors = () => {
             </div>
             <div className="cmds-docs-usage-panel-wrapper">
                 <UsagePanel type="correct">
-                    <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
+                    <h3 className="cmds-docs-heading-size-medium">Sorry, we couldn&rsquo;t contact our servers</h3>
                     <p>
                         Our transactional service is busy, and hasn&rsquo;t responded quickly enough. Wait a few
                         moments, then try to <a href="/#/writing/errors">send your message again</a>.
@@ -58,7 +58,7 @@ const Errors = () => {
                     </p>
                 </UsagePanel>
                 <UsagePanel type="incorrect">
-                    <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
+                    <h3 className="cmds-docs-heading-size-medium">Sorry, we couldn&rsquo;t contact our servers</h3>
                     <p>They&rsquo;ll be back in a few minutes.</p>
                 </UsagePanel>
             </div>
@@ -74,7 +74,7 @@ const Errors = () => {
             </div>
             <div className="cmds-docs-usage-panel-wrapper">
                 <UsagePanel type="correct">
-                    <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
+                    <h3 className="cmds-docs-heading-size-medium">Sorry, we couldn&rsquo;t contact our servers</h3>
                     <p>Our engineers have been notified and are working on the problem.</p>
                     <p>
                         Keep an eye on our <a href="https://status.campaignmonitor.com">status page</a> for the latest
@@ -82,7 +82,7 @@ const Errors = () => {
                     </p>
                 </UsagePanel>
                 <UsagePanel type="incorrect">
-                    <h3>Latency exceeded 1800ms</h3>
+                    <h3 className="cmds-docs-heading-size-medium">Latency exceeded 1800ms</h3>
                     <p>AWS cluster east has timed out [Err: AE32-436].</p>
                 </UsagePanel>
             </div>

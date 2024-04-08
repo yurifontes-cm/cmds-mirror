@@ -16,7 +16,7 @@ const Punctuation = () => {
                     <span>
                         UX copy should be kept concise, reducing the punctuation required. For the most part,
                         punctuation usage follows the same standard as{' '}
-                        <a href="https://material.io/guidelines/style/writing.html">Google&rsquo;s Material Design</a>,
+                        <a href="https://m3.material.io/foundations/content-design/overview">Google&rsquo;s Material Design</a>,
                         with some notable exceptions surrounding period and comma use with quotation marks and
                         parentheses.
                     </span>

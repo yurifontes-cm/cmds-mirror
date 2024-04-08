@@ -65,7 +65,7 @@ const UIElements = () => {
                 </div>
                 <p>
                     For standard button responses, we mostly follow{' '}
-                    <a href="https://material.io/guidelines/style/writing.html?account=all">
+                    <a href="https://m3.material.io/foundations/content-design/style-guide/ux-writing-best-practices">
                         Google&rsquo;s Material Design
                     </a>
                     .

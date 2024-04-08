@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
 import {PageHeading} from '../../components/PageHeading';
 import {Alert} from '../../components/Alert';
 import {UsagePanel} from '../../components/UsagePanel';
@@ -19,7 +20,7 @@ const Capitalization = () => {
                 <ul>
                     <li>Positions and departments (further detail below)</li>
                     <li>
-                        <a href="/#/writing/brands-companies-products">Brands, companies, and products</a>
+                        <Link to="/writing/brands-companies-products">Brands, companies, and products</Link>
                     </li>
                     <li>
                         The title for a piece of work. For this, you should use title case. For example, &ldquo;The Wind
