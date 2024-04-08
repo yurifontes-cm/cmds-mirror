@@ -9,9 +9,6 @@ import {InlineDialogExample} from './SearchAndFilterExamples/InlineDialogExample
 import {LozengeExample} from './SearchAndFilterExamples/LozengeExample';
 import {NoResultExample} from './SearchAndFilterExamples/NoResultExample';
 
-import {SearchInput} from '@cmds/input';
-import {Select} from '@cmds/select';
-
 const SearchAndFilter = () => {
     useEffect(() => {
         document.title = `CMDS Website | UI Patterns – Searching and filtering`;
@@ -26,8 +23,8 @@ const SearchAndFilter = () => {
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>
-                        The <a href={IS_PUBLIC ? '/foundation/#/components/input/examples?component=search-input' : '/#/components/input/examples?component=search-input'}>SearchInput</a> and{' '}
-                        <a href={IS_PUBLIC ? '/foundation/#/components/button/examples?viewCategory=filterButton' : '/#/components/button/examples?viewCategory=filterButton'}>FilterButton</a> are existing components with foundational behaviour, and support search and filtering patterns. Search and filter UI generally appears <Link to="/ui-patterns/tables/">above a table</Link>.
+                        The <a href={IS_PUBLIC ? '/frontend/#/components/input/examples?component=search-input' : '/#/components/input/examples?component=search-input'}>SearchInput</a> and{' '}
+                        <a href={IS_PUBLIC ? '/frontend/#/components/button/examples?viewCategory=filterButton' : '/#/components/button/examples?viewCategory=filterButton'}>FilterButton</a> are existing components with foundational behaviour, and support search and filtering patterns. Search and filter UI generally appears <Link to="/ui-patterns/tables/">above a table</Link>.
                     </p>
                 </div>
             </div>
