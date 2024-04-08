@@ -88,12 +88,12 @@ const EmptyStates = () => {
                 <div className="cmds-docs-typography">
                     <p>
                         To show the user when there are no search results found, visit{' '}
-                        <a href="/#/ui-patterns/search#search-results">searching and filtering patterns</a>.
+                        <Link to="/ui-patterns/search#search-results">searching and filtering patterns</Link>.
                     </p>
                     <p>
                         Empty states are not synonymous with error states. These guidelines should not be used to communicate
                         to the user when something has gone wrong.
-                        To correctly communicate an error to the user, visit <a href="/#/ui-patterns/errors">error patterns</a>.
+                        To correctly communicate an error to the user, visit <Link to="/ui-patterns/errors">error patterns</Link>.
                     </p>
                 </div>
             </div>

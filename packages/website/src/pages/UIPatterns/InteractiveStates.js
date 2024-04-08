@@ -1,4 +1,5 @@
 import React, {useEffect} from 'react';
+import {Link} from 'react-router-dom';
 import {Spacing} from '../../components/Spacing';
 import {PageHeading} from '../../components/PageHeading';
 import {HeadingWithLink} from '../../components/HeadingLink';
@@ -40,7 +41,7 @@ const InteractiveStates = () => {
                     <p>These guidelines have been put together to help you create states for elements or components
                     outside of CMDS. Some general guidelines include:</p>
                     <ul>
-                        <li>Choose <a href="/#/foundation/color">colors</a> that exist in CMDS</li>
+                        <li>Choose <Link to="/foundation/color">colors</Link> that exist in CMDS</li>
                         <li>Avoid blue for states that are not the focus state</li>
                         <li>Only apply rounded corners if the element itself has rouned corners</li>
                         <li>Treat all states differently and understand that they can also combine
@@ -55,11 +56,11 @@ const InteractiveStates = () => {
                         <li>A subtle change, such as a change in background color</li>
                         <li>The change should be enough to indicate that the element is interactive</li>
                         <li>Colors should not be too dark – darker colors are a better option
-                        for <a href="/#/ui-patterns/states/#selected">selected states</a></li>
+                        for <Link to="/ui-patterns/states/#selected">selected states</Link></li>
                         <li>Corners are generally rounded if the element is not enclosed in something else,
-                        e.g. <a href="/#/components/drinks-menu/">DrinksMenu</a> close button</li>
+                        e.g. <Link to="/components/drinks-menu/">DrinksMenu</Link> close button</li>
                         <li>Corners are sharp when they are contained in another piece of UI, e.g. buttons
-                        in <a href="/#/components/action-bar/">ActionBar</a></li>
+                        in <Link to="/components/action-bar/">ActionBar</Link></li>
                     </ul>
                     <Spacing top="32" between="48" bottom="16">
                         <HoverStateButtonExample />
@@ -102,12 +103,12 @@ const InteractiveStates = () => {
                     </p>
                     <p>The pressed state may be omitted in cases where the hover and focus states are sufficient
                     feedback to the user, or in cases where the element changes to
-                    a <a href="/#/ui-patterns/states/#selected">selected</a> state.</p>
+                    a <Link to="/ui-patterns/states/#selected">selected</Link> state.</p>
                     <p>Common visual changes for pressed state:</p>
                     <ul>
                         <li>A slightly different and darker color to the hover state</li>
                         <li>Using the CSS <code>transform</code> property to shift the element slightly so that it
-                        visually looks “pressed”, e.g. <a href="/#/components/button/">Button</a></li>
+                        visually looks “pressed”, e.g. <Link to="/components/button/">Button</Link></li>
                     </ul>
                     <HeadingWithLink
                         component={<h3>Selected state</h3>}
@@ -121,9 +122,9 @@ const InteractiveStates = () => {
                         <li>the selected option out of a group of options, such as toggling between list and card view
                         in Campaigns</li>
                         <li>associated with a feature that may be in an active state, such as
-                        an <a href="/#/components/button/examples?viewCategory=filterButton">FilterButton</a></li>
+                        an <Link to="/components/button/examples?viewCategory=filterButton">FilterButton</Link></li>
                         <li>associated with an item that may be open and can be dismissed, such as
-                        an <a href="/#/components/inline-dialog?button=inline-dialog-button">InlineDialog</a> (only
+                        an <Link to="/components/inline-dialog?button=inline-dialog-button">InlineDialog</Link> (only
                         when using FilterButton as the trigger)</li>
                     </ul>
                     <Spacing top="32">
@@ -132,7 +133,7 @@ const InteractiveStates = () => {
                     <p>The selected state should clearly show the element’s relationship with other elements on the
                     page. For this reason, we choose a dark shade of grey (compared to the hover state).</p>
                     <p>Although blue is often avoided, components such
-                    as <a href="/#/components/choice/">Choice</a> use the color blue. The current pattern for blue is
+                    as <Link to="/components/choice/">Choice</Link> use the color blue. The current pattern for blue is
                     that it is used when there are a very large amount of options for the user, and the selected
                     options need to stand out more than the color grey.</p>
                     <HeadingWithLink

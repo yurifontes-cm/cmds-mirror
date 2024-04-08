@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
 import {Spacing} from '../../components/Spacing';
 import {PageHeading} from '../../components/PageHeading';
 import {HeadingWithLink} from '../../components/HeadingLink';
@@ -361,7 +362,7 @@ const Tables = () => {
                     <h3>Row resting state</h3>
                     <ul>
                         <li>name is included in the row, on the left</li>
-                        <li>actions are displayed in an <a href="/#/components/overflow-menu">Overflow menu</a> on the right</li>
+                        <li>actions are displayed in an <Link to="/components/overflow-menu">Overflow menu</Link> on the right</li>
                     </ul>
                 </div>
             </div>
@@ -674,7 +675,7 @@ const Tables = () => {
                         component={<h3>Navigating data states</h3>}
                         id="navigating-data-states"
                     />
-                    <p><a href="/#/components/tabs/">Tabs</a> are used to organise the same data type in different states, e.g. the different states of subscribers are <strong>Active</strong>, <strong>Unsubscribed</strong>, <strong>Bounced</strong> and <strong>Deleted</strong>.</p>
+                    <p><Link to="/components/tabs/">Tabs</Link> are used to organise the same data type in different states, e.g. the different states of subscribers are <strong>Active</strong>, <strong>Unsubscribed</strong>, <strong>Bounced</strong> and <strong>Deleted</strong>.</p>
                     <HeadingWithLink
                         component={<h3>Empty states</h3>}
                         id="empty-states"
@@ -750,7 +751,7 @@ const Tables = () => {
                     />
                     <p>For the table’s loading state, we load the search, filters, and headers of the table, since we already know about the table structure prior to data being loaded.</p>
                     <Spacing bottom="8">
-                        <p>While data in the table is loading, we show the approximate shape of the data with <a href="/#/components/skeleton-loader">Skeleton loaders</a> to indicate to the customer that something is happening – it does not need to be exact.</p>
+                        <p>While data in the table is loading, we show the approximate shape of the data with <Link to="/components/skeleton-loader">Skeleton loaders</Link> to indicate to the customer that something is happening – it does not need to be exact.</p>
                     </Spacing>
                 </div>
             </div>
@@ -1178,7 +1179,7 @@ const Tables = () => {
                         id="data-formats"
                     />
                     <Spacing bottom="16">
-                        <p>Dates in tables are relative. Dates follow <a href="/#/writing/dates-and-times#date-formats">Date formats</a> unless there is a good reason not to. For example, exact dates and times hold extreme importance in scheduling a campaign.</p>
+                        <p>Dates in tables are relative. Dates follow <Link to="/writing/dates-and-times#date-formats">Date formats</Link> unless there is a good reason not to. For example, exact dates and times hold extreme importance in scheduling a campaign.</p>
                     </Spacing>
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Actions</h2>}
@@ -1188,7 +1189,7 @@ const Tables = () => {
                         component={<h3>Action confirmation</h3>}
                         id="action-confirmation"
                     />
-                    <p>When the user has taken a destructive action, an <a href="/#/ui-patterns/dialogs#alert-dialog">alert dialog</a> is displayed, asking the user to confirm their action.</p>
+                    <p>When the user has taken a destructive action, an <Link to="/ui-patterns/dialogs#alert-dialog">alert dialog</Link> is displayed, asking the user to confirm their action.</p>
                     <p>Examples of action confirmation:</p>
                     <ul>
                         <li>deleting a campaign</li>
@@ -1199,7 +1200,7 @@ const Tables = () => {
                         component={<h3>Action feedback</h3>}
                         id="action-feedback"
                     />
-                    <p>When a process is occurring in the background, we communicate updates with <a href="/#/components/toast/">Toast</a> and snackbar messaging.</p>
+                    <p>When a process is occurring in the background, we communicate updates with <Link to="/components/toast/">Toast</Link> and snackbar messaging.</p>
                     <p>Examples of action feedback:</p>
                     <ul>
                         <li>copying a campaign</li>
