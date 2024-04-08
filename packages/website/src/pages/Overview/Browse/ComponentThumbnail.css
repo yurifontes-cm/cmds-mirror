@@ -88,6 +88,11 @@
     right: -30px;
 }
 
+.c-browse__drinks-menu .cmds-simple-drinks-menu-overlay {
+    margin-left: -8rem;
+    margin-right: -8rem;
+}
+
 .c-browse__overflow-menu .cmds-overflow-menu.cmds-overflow-menu--viewport-top {
     --cmds-interface-overflow-menu-popup-bottom: auto;
     --cmds-interface-overflow-menu-popup-top: 8px;

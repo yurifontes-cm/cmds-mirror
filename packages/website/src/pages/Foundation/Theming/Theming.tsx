@@ -47,7 +47,7 @@ const Theming = () => {
                     <p>Scenarios that would make sense might be a company re-brand, or the introduction of light/dark mode themes. Applying theming individually to introduce variance would be counter to this goal and make it harder to achieve.</p>
 
                 <HeadingWithLink
-                    component={<h2 className="cmds-docs-heading-size-large">CSS Custom property API</h2>}
+                    component={<h2 className="cmds-docs-heading-size-large">CSS custom property API</h2>}
                     id="css-custom-property-api"
                     />
                     <p>Theming is achieved through CSS custom properties. We chose this because it allows us the best compatibility between legacy and modern applications and doesn't tie theming to any particular framework.</p>

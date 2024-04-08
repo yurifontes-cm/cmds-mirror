@@ -496,11 +496,10 @@ export const componentThumbnails: ComponentThumbnailMap = {
         </ComponentThumbnail>
     ),
     DrinksMenu: (href) => (
-        <ComponentThumbnail href={href} scale="0.6">
-            <div className="c-browse__drinks-menu" style={{marginRight: '-5.65rem', marginTop: '-10.75rem', position: 'relative'}}>
+        <ComponentThumbnail href={href} scale="0.6" disabled={false}>
+            <div className="c-browse__drinks-menu" style={{marginRight: '-6.65rem', marginTop: '-34.75rem', position: 'relative'}}>
             <SimpleDrinksMenu
                 size="medium"
-                onClose={() => {}}
                 id="ai-writer"
                 heading="AI Writer"
                 isOpen={true}>
