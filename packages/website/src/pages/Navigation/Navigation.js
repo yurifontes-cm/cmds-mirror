@@ -30,9 +30,6 @@ const Navigation = () => {
         {to: '/foundation/typography', title: 'Typography'},
         {to: '/foundation/color', title: 'Color'},
         {to: '/foundation/tokens', title: 'Tokens'},
-        {to: '/foundation/theming', title: 'Theming'},
-        {to: '/foundation/css-library', title: 'CSS Library'},
-        {to: '/foundation/global-components', title: 'Component markup'},
     ];
 
     const foundationHelpers = [{to: '/foundation/helpers', title: 'Helpers'}];
@@ -40,6 +37,9 @@ const Navigation = () => {
     const overviewNavigation = [
         {to: '/overview/getstarted', title: 'Get started'},
         {to: '/overview/browse', title: 'Browse components'},
+        {to: '/overview/component-markup', title: 'Component markup'},
+        {to: '/overview/css-library', title: 'CSS Library'},
+        {to: '/overview/theming', title: 'Theming'},
         {to: '/overview/contributing', title: 'Contributing'},
         {to: '/overview/status', title: 'Component status'},
     ];

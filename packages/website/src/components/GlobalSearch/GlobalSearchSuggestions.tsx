@@ -51,7 +51,7 @@ const pagesArray = [
         name: 'css-library',
         id: 'css-library',
         displayText: 'CSS Library',
-        identifier: `/foundation/css-library`,
+        identifier: `/overview/css-library`,
     },
     {
         name: 'helpers',

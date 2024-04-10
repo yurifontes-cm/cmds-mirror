@@ -175,7 +175,11 @@ function App() {
                     <Route exact={true} path="/overview/browse" render={() => <Browse />} />
                     <Route exact={true} path="/overview/contributing" render={() => <AddingToTheLibrary />} />
 
-                     <Route exact={true} path="/overview/getstarted" render={() => <GetStarted />} />
+                    <Route exact={true} path="/overview/getstarted" render={() => <GetStarted />} />
+                    <Route exact={true} path="/overview/component-markup" render={() => <GlobalComponents />} />
+                    <Route exact={true} path="/overview/css-library" render={(routeProps) => <CSSLibrary />} />
+                    <Route exact={true} path="/overview/theming" render={() => <Theming />} ></Route>
+
                     {!IS_PUBLIC ? <Route exact={true} path="/overview/setup-frontend" render={() => <SetupFrontend />} /> : null}
                     {!IS_PUBLIC ? <Route exact={true} path="/overview/local-proxy" render={() => <LocalProxy />} /> : null}
                     {!IS_PUBLIC ? <Route exact={true} path="/overview/create-monolith-app" render={() => <CreateMonolithApp />} /> : null}
@@ -186,10 +190,7 @@ function App() {
                     <Route exact={true} path="/foundation/legacy-typography" render={() => <LegacyTypography />} />
                     <Route exact={true} path="/foundation/typography" render={() => <Typography />} />
                     <Route exact={true} path="/foundation/tokens" render={() => <Variables />} />
-                    <Route exact={true} path="/foundation/css-library" render={(routeProps) => <CSSLibrary />} />
                     <Route exact={true} path="/foundation/accessibility" render={() => <Accessibility />} />
-                    <Route exact={true} path="/foundation/global-components" render={() => <GlobalComponents />} />
-                    <Route exact={true} path="/foundation/theming" render={() => <Theming />} ></Route>
                     <Route exact={true} path="/foundation/design-principles" render={() => <DesignPrinciples />}></Route>
                     <Route exact={true} path="/foundation/helpers" render={() => <Helpers />} />
 
