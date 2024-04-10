@@ -16,14 +16,24 @@ const TabsDocument = ({routeProps}: any) => {
                 routeProps={routeProps}
                 name="Tabs"
                 previewSlot={<TabsPreview />}
+                techSpecDescription={
+                    {'tab-filters':
+                        <React.Fragment>
+                            <p>
+                                TabFilters can be used to filter content through a parameter,
+                                e.g. subscriber status such as “active” and “unsubscribed”.
+                            </p>
+                        </React.Fragment>
+                    }
+                }
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p>
                             Tabs should group similar information on the same page. Tab labels should clearly and simply
                             describe the associated tab’s content, setting user expectations for what is within the tab.
                         </p>
-                        <p> Tab labels should not consist of anything other than text. </p>
-                        <p>Any content can be included inside of a tab.</p>
+                        <p>Tab labels should not consist of anything other than text, but any content can be included inside of a tab.</p>
+                        <p>Tabs contains a TabFilters component that can be used for filtering data that needs to visually appear in tabs.</p>
                     </Guideline>
                 }
                 exampleSlot={<TabsExamples />}

@@ -17,7 +17,10 @@ const IconDocument = ({routeProps}: any) => {
                 previewSlot={<IconPreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>Icons are used as a visual aid to differentiate actions and labels.</p>
+                        <p>
+                            Icons are used as a visual aid to differentiate actions and labels. Avoid relying solely on icons to communicate to the user.
+                            Ensure that associated copy supports the action and describes the visual.
+                        </p>
                     </Guideline>
                 }
                 exampleSlot={<IconExamples />}

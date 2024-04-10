@@ -9,11 +9,11 @@ import './Colorpicker.scss';
 import {getViewportData} from './colorHelpers';
 
 export interface ColorPickerProps {
-    /*
+    /**
      * Slot to add custom content after the color map in the popup.
      */
     afterMapSlot?: React.ReactNode;
-    /*
+    /**
      * Slot to add custom content before the color map popup.
      */
     beforeMapSlot?: React.ReactNode;

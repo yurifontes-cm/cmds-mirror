@@ -378,7 +378,7 @@ const ChoiceExamples = () => {
                             toggleChecked('1');
                         }}
                         name="campaign-monitor"
-                        label={exampleState.appearance === 'panel' ? `Established 2017` : `UI Services`}
+                        label="UI Services"
                         id="example-choice-1"
                     />
                 </div>
@@ -432,7 +432,7 @@ const ChoiceExamples = () => {
                             toggleChecked('3');
                         }}
                         name="campaign-monitor"
-                        label={exampleState.appearance === 'panel' ? `Affectionately known as Mega UX` : `Team Content`}
+                        label="Team Compose"
                         id="example-choice-3"
                     />
                 </div>

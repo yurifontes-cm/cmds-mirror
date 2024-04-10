@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
 import {ComponentDoc} from '../ComponentDoc';
 import {SpinnerPreview} from './SpinnerPreview';
 import {SpinnerExamples} from './SpinnerExamples';
@@ -22,9 +23,9 @@ const SpinnerDocument = ({routeProps}: any) => {
                             page (e.g. the content area beneath a header).
                         </p>
 
-                        <p className="cmds-docs-styled-links">For loading states for small areas of text-based UI, use <a href="/#/components/skeleton-loader">SkeletonLoader</a> instead.</p>
+                        <p className="cmds-docs-styled-links">For loading states for small areas of text-based UI, use <Link to="/components/skeleton-loader">SkeletonLoader</Link> instead.</p>
 
-                        <p className="cmds-docs-styled-links">For displaying progress of an action or flow, use <a href="/#/components/progress">Progress</a> instead.</p>
+                        <p className="cmds-docs-styled-links">For displaying progress of an action or flow, use <Link to="/components/progress">Progress</Link> instead.</p>
                     </Guideline>
                 }
                 exampleSlot={<SpinnerExamples />}

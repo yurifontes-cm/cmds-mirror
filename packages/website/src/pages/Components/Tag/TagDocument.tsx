@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
 import {ComponentDoc} from '../ComponentDoc';
 import {TagPreview} from './TagPreview';
 import {TagExamples} from './TagExamples';
@@ -20,7 +21,7 @@ const TagDocument = ({routeProps}: any) => {
                         <p className="cmds-docs-styled-links">
                             The Tag is generally used to identify and categorize pieces of content, such as a campaign,
                             it should be used as a categorization tool, not as a label. For that purpose, use{' '}
-                            <a href="/#/components/lozenge">Lozenge</a>.
+                            <Link to="/components/lozenge">Lozenge</Link>.
                         </p>
                     </Guideline>
                 }

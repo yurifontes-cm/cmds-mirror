@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
 import {ComponentDoc} from '../ComponentDoc';
 import {LozengePreview} from './LozengePreview';
 import {LozengeExamples} from './LozengeExamples';
@@ -17,9 +18,9 @@ const LozengeDocument = ({routeProps}: any) => {
                 previewSlot={<LozengePreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>
+                        <p className="cmds-docs-styled-links">
                             A Lozenge should only be used as a singular label or indicator, most often alongside text.
-                            It is not a “tag”; it should not appear more than once at a time.
+                            For multiple uses of a label, consider the <Link to="/components/tag/">Tag</Link> component.
                         </p>
                     </Guideline>
                 }

@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
 import {ComponentDoc} from '../ComponentDoc';
 import {ProgressPreview} from './ProgressPreview';
 import {ProgressExamples} from './ProgressExamples';
@@ -22,9 +23,9 @@ const ProgressDocument = ({routeProps}: any) => {
                             upload. It can also be used to show the user’s progress in a flow.
                         </p>
 
-                        <p className="cmds-docs-styled-links">For loading states for small areas of text-based UI, use <a href="/#/skeleton-loader">SkeletonLoader</a> instead.</p>
+                        <p className="cmds-docs-styled-links">For loading states for small areas of text-based UI, use <Link to="/components/skeleton-loader">SkeletonLoader</Link> instead.</p>
 
-                        <p className="cmds-docs-styled-links">For full-page loading states, use <a href="/#/components/spinner">Spinner</a> instead.</p>
+                        <p className="cmds-docs-styled-links">For full-page loading states, use <Link to="/components/spinner">Spinner</Link> instead.</p>
                     </Guideline>
                 }
                 exampleSlot={<ProgressExamples />}

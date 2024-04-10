@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
 import {ComponentDoc} from '../ComponentDoc';
 import {CalendarPreview} from './CalendarPreview';
 import {CalendarExamples} from './CalendarExamples';
@@ -19,7 +20,7 @@ const CalendarDocument = ({routeProps}: any) => {
                     <Guideline title="Guidelines">
                         <p className="cmds-docs-styled-links">
                             The Calendar acts as a base for building up components and can exist either standalone or as
-                            part of an <a href="/#/components/inline-dialog">InlineDialog</a>.
+                            part of an <Link to="/components/inline-dialog">InlineDialog</Link>.
                         </p>
                     </Guideline>
                 }

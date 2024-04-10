@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
 import {ComponentDoc} from '../ComponentDoc';
 import {TypeaheadPreview} from './TypeaheadPreview';
 import {TypeaheadExamples} from './TypeaheadExamples';
@@ -27,7 +28,7 @@ const TypeaheadDocument = ({routeProps}: any) => {
                             configuration where applicable.
                         </p>
 
-                        <p className="cmds-docs-styled-links">For scenarios involving forms and submitting data, <a href="/#/components/select/">Select</a> should be used instead.</p>
+                        <p className="cmds-docs-styled-links">For scenarios involving forms and submitting data, <Link to="/components/select/">Select</Link> should be used instead.</p>
                     </Guideline>
                 }
                 exampleSlot={<TypeaheadExamples />}
