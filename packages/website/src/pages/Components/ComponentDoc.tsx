@@ -132,8 +132,9 @@ const ComponentDoc = ({
                     activeTab={currentTab}
                     onSelect={(tab, tabId) => {
                         setActiveTab(tabId as string);
+                        const getTabPath = IS_PUBLIC ? `/frontend/#/components/${folderName}/${tabId}` : `/#/components/${folderName}/${tabId}`;
 
-                        window.history.pushState({}, '', `/#/components/${folderName}/${tabId}`);
+                        window.history.pushState({}, '', getTabPath);
                     }}>
                     <Tab id="examples" title="Examples">
                         <ExamplesPanel exampleSlot={exampleSlot} />
