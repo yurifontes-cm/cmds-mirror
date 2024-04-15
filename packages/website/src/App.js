@@ -236,7 +236,7 @@ function App() {
 
                     {navigationData
                         .filter((el) => {
-                            return !['CardLayout', ...(IS_PUBLIC ? [] : publicComponentFilter)].includes(el.name);
+                            return !['CardLayout', ...(!IS_PUBLIC ? [] : publicComponentFilter)].includes(el.name);
                         })
                         .map((x, index) => {
                             return (

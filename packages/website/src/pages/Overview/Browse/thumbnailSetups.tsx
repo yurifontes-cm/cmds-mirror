@@ -9,7 +9,6 @@ import {Textarea} from '@cmds/textarea';
 import {Toggle} from '@cmds/toggle';
 import {Typeahead} from '@cmds/typeahead';
 import {ColorPicker} from '@cmds/colorpicker';
-import {Datepicker} from '@cmds/datepicker';
 import {FormLabel} from '@cmds/form-label';
 import {Tag, TagGroup} from '@cmds/tag';
 import {Radio} from '@cmds/radio';
@@ -235,18 +234,6 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     ]}
                 />
             </div>
-        </ComponentThumbnail>
-    ),
-    Datepicker: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
-            <Datepicker
-                isDateError={false}
-                date={{year: '2018', month: '12', day: '11'}}
-                label="Date"
-                id="date"
-                onDateChange={() => {}}
-                validateErrorMessage="Invalid"
-            />
         </ComponentThumbnail>
     ),
     Button: (href) => (

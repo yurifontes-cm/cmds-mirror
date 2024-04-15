@@ -10,7 +10,7 @@ const Navigation = () => {
 
     const componentNavigation = navigationData
         .filter((el) => {
-            return !['CardLayout', 'Modal', ...publicComponentFilter].includes(el.name);
+            return !['CardLayout', 'Modal', ...(!IS_PUBLIC ? [] : publicComponentFilter)].includes(el.name);
         })
         .map((x, index) => {
             return {
