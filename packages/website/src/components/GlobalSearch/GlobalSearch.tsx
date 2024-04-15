@@ -109,7 +109,7 @@ const GlobalSearch = ({isGlobalSearchActive, setGlobalSearchActive}) => {
     const filteredComponents = browseComponentsData
         .filter((componentItem) => {
             // exclude card layout for now
-            return !['CardLayout', 'Modal', ...(!IS_PUBLIC ? [] : publicComponentFilter)].includes(componentItem.name);
+            return !['CardLayout', 'Modal', ...(!IS_PUBLIC ? [] : publicComponentFilter)].includes(componentItem.label);
         })
         .map((componentItem) => {
             return {
