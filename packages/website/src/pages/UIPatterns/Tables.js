@@ -73,6 +73,7 @@ const Tables = () => {
             <Spacing top="32" bottom="16">
                 <div style={{
                     border: '1px solid var(--cmds-docs-color-border)',
+                    minWidth: '860px',
                     padding: '32px',
                     pointerEvents: 'none',
                     position: 'relative',
@@ -208,6 +209,7 @@ const Tables = () => {
             <Spacing top="32" bottom="16">
                 <div style={{
                     border: '1px solid var(--cmds-docs-color-border)',
+                    minWidth: '860px',
                     padding: '32px 32px 32px 56px',
                     pointerEvents: 'none',
                     position: 'relative',
@@ -369,6 +371,7 @@ const Tables = () => {
             <Spacing top="32" bottom="16">
                 <div className="cmds-docs-table-patterns-rows" style={{
                     border: '1px solid var(--cmds-docs-color-border)',
+                    minWidth: '860px',
                     padding: '32px 24px',
                     pointerEvents: 'none',
                     position: 'relative',
@@ -510,6 +513,7 @@ const Tables = () => {
             <Spacing top="32" bottom="32">
                 <div className="cmds-docs-table-patterns-rows cmds-docs-table-patterns-rows--hover" style={{
                     border: '1px solid var(--cmds-docs-color-border)',
+                    minWidth: '860px',
                     padding: '24px 24px 24px 56px',
                     pointerEvents: 'none',
                     position: 'relative',
@@ -686,6 +690,7 @@ const Tables = () => {
             <Spacing top="0" bottom="8">
                 <div style={{
                     border: '1px solid var(--cmds-docs-color-border)',
+                    minWidth: '860px',
                     padding: '32px',
                     pointerEvents: 'none',
                     position: 'relative',
@@ -758,6 +763,7 @@ const Tables = () => {
             <Spacing top="0" bottom="32">
                 <div style={{
                     border: '1px solid var(--cmds-docs-color-border)',
+                    minWidth: '860px',
                     padding: '32px',
                     pointerEvents: 'none',
                     position: 'relative',
@@ -907,6 +913,7 @@ const Tables = () => {
             <Spacing top="0" bottom="0">
                 <div style={{
                     border: '1px solid var(--cmds-docs-color-border)',
+                    minWidth: '860px',
                     padding: '32px 32px 32px 56px',
                     pointerEvents: 'none',
                     position: 'relative',
@@ -1219,6 +1226,7 @@ const Tables = () => {
             <Spacing top="32" bottom="0">
                 <div style={{
                     border: '1px solid var(--cmds-docs-color-border)',
+                    minWidth: '860px',
                     padding: '32px 32px 32px 56px',
                     pointerEvents: 'none',
                     position: 'relative',
