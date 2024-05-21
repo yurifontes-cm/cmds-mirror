@@ -19,6 +19,9 @@ const Home = () => {
                     {!IS_PUBLIC ? <li><a href="https://git.campmon.com/CMDS/cmds/issues/new">Submit an issue</a> in our repo</li> : null}
                     <li>{!IS_PUBLIC ? <a href="https://campaignmonitor.slack.com/archives/C8T77GM0T">Ask a question</a> : 'Ask a question'} in <mark>#cm-ui</mark></li>
                 </ul>
+                <div className="cmds-docs-home__cta">
+                    <a className="cmds-docs-home__cta-button" href={IS_PUBLIC ? '/frontend/#/overview/getstarted' : '/#/overview/getstarted'}>Get started</a>
+                </div>
             </div>
         </div>
     );

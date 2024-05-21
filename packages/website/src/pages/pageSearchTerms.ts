@@ -23,7 +23,7 @@ const pageSearchTerms = [...overviewSearchTerms, ...typographySearchTerms, ...gl
     id: 'theming',
     keywords: ['theme', 'theming', '--cmds-g'],
     displayText: 'Theming',
-    identifier: '/foundation/theming',
+    identifier: '/overview/theming',
 },
 {
     searchType: 'pages',
@@ -39,7 +39,7 @@ const pageSearchTerms = [...overviewSearchTerms, ...typographySearchTerms, ...gl
     id: 'component-markup',
     keywords: ['global', 'components', 'legacy', 'html', 'markup'],
     displayText: 'Component markup',
-    identifier: '/foundation/global-components',
+    identifier: '/overview/component-markup',
 },
 {
     searchType: 'pages',
@@ -47,7 +47,7 @@ const pageSearchTerms = [...overviewSearchTerms, ...typographySearchTerms, ...gl
     id: 'csslibrary',
     keywords: ['css library'],
     displayText: 'CSS Library',
-    identifier: '/foundation/css-library',
+    identifier: '/overview/css-library',
 }];
 
 export {pageSearchTerms};

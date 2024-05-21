@@ -17,18 +17,11 @@ const BoxDocument = ({routeProps}: any) => {
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p>
-                            Boxes are used to build collections and are only to be used when there is an action
-                            associated that can be taken with the corresponding information. The content can be anything
-                            you like and can be of any width.
+                            Boxes are used to house content and visually separate related items in a group, e.g. a settings page.
+                            Boxes should generally have at least one action that can be taken.
                         </p>
                         <p>Boxes have spacing properties that allow spacing to be applied on the inside of
                            the component on all four sides, or on each side individually.</p>
-                        <p>
-                            Boxes always have a primary action and can be extended with supplemental actions (e.g. pin,
-                            share, create a campaign). When there is no direct action that can be taken from a set of
-                            information, consider other layout options. When creating a new collection, the Box
-                            container is the only required element in each Box. All other elements are optional.
-                        </p>
                     </Guideline>
                 }
                 exampleSlot={<BoxExamples />}

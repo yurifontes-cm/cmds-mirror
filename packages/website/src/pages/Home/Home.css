@@ -38,3 +38,28 @@
     margin-left: 0.1rem;
     margin-right: 0.1rem;
 }
+
+.cmds-docs-home__cta {
+    margin-top: var(--cmds-docs-spacing-40);
+}
+
+a.cmds-docs-home__cta-button {
+    background-color: var(--cmds-docs-primary-button-background-color);
+    border: none;
+    border-radius: var(--cmds-docs-border-radius-round);
+    box-shadow: 0 4px 0 0 var(--cmds-docs-color-border-link-sidebar-active);
+    display: inline-block;
+    font-size: var(--cmds-docs-font-size-18);
+    line-height: 1;
+    padding: var(--cmds-docs-spacing-16) var(--cmds-docs-spacing-24);
+    text-decoration: none;
+}
+
+a.cmds-docs-home__cta-button:hover {
+    background-color: var(--cmds-docs-primary-button-hover-background-color);
+    box-shadow: 0 4px 0 0 var(--cmds-docs-color-border-link-sidebar-active);
+}
+
+a.cmds-docs-home__cta-button:active {
+    transform: translateY(1px);
+}

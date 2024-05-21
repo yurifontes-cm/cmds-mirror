@@ -19,15 +19,9 @@ const CardDocument = ({routeProps}: any) => {
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p>
-                            Cards are used to build collections and are only to be used when there is an action
-                            associated that can be taken with the corresponding information.
-                        </p>
-                        <p>
-                            Cards always have a primary action and can be extended with supplemental actions (e.g. pin,
-                            share, create a campaign). When there is no direct action that can be taken from a set of
-                            information, consider other layout options. When creating a new collection, the card
-                            container is the only required element in each card. All other elements shown here are
-                            optional.
+                            Cards are used to display collections of information with the option of showing an image or icon.
+                            The primary action of the card is usually initiated when the image or title is clicked.
+                            Supplemental actions are displayed in the overflow menu.
                         </p>
                     </Guideline>
                 }

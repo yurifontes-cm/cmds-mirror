@@ -1,5 +1,5 @@
 
-@media (max-width: 48rem) {
+@media (max-width: 60rem) {
     .cmds-docs {
         padding-top: 5rem;
     }
@@ -21,7 +21,7 @@
     gap: 16px;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 60rem) {
     .c-header-navigation {
         display: none;
     }
@@ -50,10 +50,4 @@
 .c-header-navigation__search svg {
     height: 20px;
     width: 20px;
-}
-
-@media (min-width: 48rem) {
-    .c-header-navigation {
-        // display none
-    }
 }

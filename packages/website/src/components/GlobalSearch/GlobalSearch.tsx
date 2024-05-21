@@ -10,6 +10,7 @@ import {GlobalSearchResultGroup} from './GlobalSearchResultGroup';
 import {GlobalSearchResultItem} from './GlobalSearchResultItem';
 import {GlobalSearchSuggestions} from './GlobalSearchSuggestions';
 import {GlobalSearchForm} from './GlobalSearchForm';
+import {publicComponentFilter} from '../../utils';
 import './GlobalSearch.scss';
 
 import {
@@ -108,7 +109,7 @@ const GlobalSearch = ({isGlobalSearchActive, setGlobalSearchActive}) => {
     const filteredComponents = browseComponentsData
         .filter((componentItem) => {
             // exclude card layout for now
-            return !['CardLayout', 'Modal'].includes(componentItem.label);
+            return !['CardLayout', 'Modal', ...(!IS_PUBLIC ? [] : publicComponentFilter)].includes(componentItem.label);
         })
         .map((componentItem) => {
             return {

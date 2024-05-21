@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
 import {ComponentDoc} from '../ComponentDoc';
 import {SkeletonLoaderPreview} from './SkeletonLoaderPreview';
 import {SkeletonLoaderExamples} from './SkeletonLoaderExamples';
@@ -23,9 +24,9 @@ const SkeletonLoaderDocument = ({routeProps}: any) => {
                             represent the loaded UI, but it does not need to have each row exactly the same widths as
                             the UI that will load in its place.
                         </p>
-                        <p className="cmds-docs-styled-links">For full-page loading states, use <a href="/#/components/spinner">Spinner</a> instead.</p>
+                        <p className="cmds-docs-styled-links">For full-page loading states, use <Link to="/components/spinner">Spinner</Link> instead.</p>
 
-                        <p className="cmds-docs-styled-links">For displaying progress of an action or flow, use <a href="/#/components/progress">Progress</a> instead.</p>
+                        <p className="cmds-docs-styled-links">For displaying progress of an action or flow, use <Link to="/components/progress">Progress</Link> instead.</p>
                     </Guideline>
                 }
                 exampleSlot={<SkeletonLoaderExamples />}

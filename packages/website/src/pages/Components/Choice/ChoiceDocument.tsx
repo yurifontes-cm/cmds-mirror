@@ -18,15 +18,15 @@ const ChoiceDocument = ({routeProps}: any) => {
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p>
-                            The radio type allows a single choice from a group of options and should not be on its own.
-                            The checkbox type allows one or multiple options to be selected.
+                            In the Choice, the radio type allows a single choice from a group of options and should not be on its own.
+                            The checkbox type allows one or multiple options to be selected. The <code>base-panel</code> appearance
+                            is designed to be a flexible component that has the same behaviour as radio or choice options in forms.
                         </p>
 
                         <p>
-                            In the panel appearance, a label will always resemble a heading, unless a heading is
+                            In the <code>panel</code> appearance, a label will always resemble a heading, unless a heading is
                             specified, in which case the label will show as smaller text beneath the heading.
                         </p>
-                        <p>The indeterminate checkbox is used for communicating partially selected groups.</p>
                     </Guideline>
                 }
                 exampleSlot={<ChoiceExamples />}

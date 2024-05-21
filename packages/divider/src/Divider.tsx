@@ -9,7 +9,7 @@ export interface DividerProps {
     spacing: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
 }
 
-const Divider = ({spacing = 'none'}) => {
+const Divider = ({spacing = 'none'}: DividerProps) => {
     const spacingTypes: Record<string, string> = {
         tiny: 'tiny',
         small: 'small',

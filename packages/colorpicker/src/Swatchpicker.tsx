@@ -9,15 +9,15 @@ import {normalizeColorInput, getViewportData} from './colorHelpers';
 import './Colorpicker.scss';
 
 export interface SwatchPickerProps {
-    /*
+    /**
      * Slot to add custom content after the color map in the popup.
      */
     afterMapSlot?: React.ReactNode;
-    /*
+    /**
      * Slot to add custom content before the color map popup.
      */
     beforeMapSlot?: React.ReactNode;
-    /*
+    /**
      * Slot to add custom button to the Swatch picker.
      */
     buttonSlot?: React.ReactNode;
