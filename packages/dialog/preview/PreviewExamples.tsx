@@ -12,6 +12,7 @@ import {alertDialogExamples} from './AlertDialogExamples';
 import {choiceDialogExamples} from './ChoiceDialogExamples';
 import {PromotionalDialog} from '../src';
 import { NewCampaignIllustration } from './Illustration';
+import './Preview.css';
 
 const controls = [
     {
@@ -383,14 +384,15 @@ const InteractivePromotionalExample = ({controlState}) => {
     const [isDialogActive, setDialogActive] = useState(false);
 
     return (
-        <div>
+        <div className={controlState.widerContent ? 'c-promotional-dialog' : ''}>
             <Button appearance="flat-primary" id="choice-dialog" onClick={() => setDialogActive(true)}>
                 Open dialog example
             </Button>
             {isDialogActive
             ? <PromotionalDialog
+                    hideDisplaySlot={controlState.hideDisplaySlot}
                     width="900px"
-                    displaySlot={controlState.columns === 'two' ? <div className="c-promotional-image"><NewCampaignIllustration /></div> : undefined} onClose={() => {
+                    displaySlot={controlState.viewCategory === 'two' ? <div className="c-promotional-image"><NewCampaignIllustration /></div> : undefined} onClose={() => {
                         setDialogActive(false);
                     }} title="promo" id="promo-example">
                         <Spacing inside="base" between="base">
@@ -431,16 +433,37 @@ const addControlSetup = (example) => {
 const promotionalControls = [
     {
         name: 'Columns',
-        id: 'columns',
+        id: 'viewCategory',
         type: 'union',
         values: [
             {
                 name: 'One',
                 id: 'one',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        widerContent: false,
+                    };
+                },
             },
             {
                 name: 'Two',
                 id: 'two',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        viewCategories: ['two'],
+        id: 'custom',
+        type: 'options',
+        values: [
+            {
+                name: 'Custom size—wider content',
+                id: 'widerContent',
+            },
+            {
+                name: 'Hide display slot on smaller viewport',
+                id: 'hideDisplaySlot',
             },
         ],
     },
@@ -449,7 +472,7 @@ const promotionalControls = [
 const promotionalControlSetup = {
     controls: promotionalControls,
     defaultState: {
-        columns: 'two',
+        viewCategory: 'two',
     },
 };
 
