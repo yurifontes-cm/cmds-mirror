@@ -1,4 +1,4 @@
-#### 14.2.0 (21 Jun 2024)
+#### 14.2.0 (24 Jun 2024)
 * Add: `hideDisplaySlot` property to hide `displaySlot` when there is limited horizontal space.
 
 #### 14.1.0 (7 Mar 2024)
