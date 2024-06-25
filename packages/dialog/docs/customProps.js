@@ -19,6 +19,10 @@ const customProps = [
         name: '--cmds-interface-create-dialog-panel-focus-ring-color',
         description: 'Focus ring colour of panel in CreateDialog.',
     },
+    {
+        name: '--cmds-interface-dialog-promotional-layout',
+        description: 'Grid template columns declaration in PromotionalDialog.',
+    },
 ];
 
 module.exports = customProps;

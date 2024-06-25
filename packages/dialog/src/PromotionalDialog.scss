@@ -6,6 +6,8 @@ $cmds-promotional-dialog-small-screen-breakpoint: 370px;
 $cmds-promotional-dialog-medium-screen-breakpoint: 550px;
 $cmds-promotional-dialog-large-screen-breakpoint: 1010px;
 
+$cmds-promotional-dialog-display-slot-breakpoint: 800px;
+
 $cmds-promotional-dialog-small-screen-footer-buffer: 64;
 $cmds-promotional-dialog-small-screen-footer-buffer-secondary-action: 80;
 
@@ -41,6 +43,14 @@ $cmds-promotional-dialog-small-screen-footer-buffer-secondary-action: 80;
 .cmds-promotional-dialog__promotional-slot > * {
     border-bottom-right-radius: inherit;
     border-top-right-radius: inherit;
+}
+
+.cmds-promotional-dialog.cmds-promotional-dialog--hide-display-slot .cmds-promotional-dialog__layout {
+    grid-template-columns: auto;
+}
+
+.cmds-promotional-dialog.cmds-promotional-dialog--hide-display-slot .cmds-promotional-dialog__promotional-slot {
+    display: none;
 }
 
 .cmds-promotional-dialog__layout-slot > * {
@@ -128,5 +138,15 @@ $cmds-promotional-dialog-small-screen-footer-buffer-secondary-action: 80;
 
     .cmds-promotional-dialog .cmds-dialog__inner-wrapper {
         box-shadow: $cmds-g-elevation-2;
+    }
+}
+
+@media (min-width: $cmds-promotional-dialog-display-slot-breakpoint) {
+    .cmds-promotional-dialog.cmds-promotional-dialog--hide-display-slot .cmds-promotional-dialog__layout {
+        grid-template-columns: var(--cmds-interface-dialog-promotional-layout);
+    }
+
+    .cmds-promotional-dialog.cmds-promotional-dialog--hide-display-slot .cmds-promotional-dialog__promotional-slot {
+        display: flex;
     }
 }

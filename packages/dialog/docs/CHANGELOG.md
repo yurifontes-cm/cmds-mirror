@@ -1,3 +1,6 @@
+#### 14.2.0 (24 Jun 2024)
+* Add: `hideDisplaySlot` property to hide `displaySlot` when there is limited horizontal space.
+
 #### 14.1.0 (7 Mar 2024)
 * Add: `footerSlot` to ChoiceDialog for a custom footer. This will override `primaryButtonSlot` and `secondaryButtonSlot`. Unlike in the Dialog component, this slot will already have spacing applied to visually align with the spacing in the ChoiceDialog.
 

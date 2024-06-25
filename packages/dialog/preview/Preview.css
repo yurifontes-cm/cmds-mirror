@@ -118,3 +118,7 @@ code {
     align-items: center;
     justify-content: center;
 }
+
+.c-promotional-dialog {
+    --cmds-interface-dialog-promotional-layout: 2fr 1fr;
+}

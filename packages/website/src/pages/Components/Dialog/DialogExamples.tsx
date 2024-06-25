@@ -1,4 +1,5 @@
 import React, {useState, useEffect} from 'react';
+import classNames from 'classnames';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Button} from '@cmds/button';
 import {Dialog, AlertDialog, CreateDialog, ChoiceDialog, PromotionalDialog} from '@cmds/dialog';
@@ -113,10 +114,34 @@ const controls = [
             {
                 name: 'One',
                 id: 'one',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        widerContent: false,
+                    };
+                },
             },
             {
                 name: 'Two',
                 id: 'two',
+            },
+        ],
+    },
+    {
+        viewCategories: ['promotionaldialog'],
+        name: 'Attributes',
+        id: 'promotional-attributes',
+        type: 'options',
+        hideGroup: (exampleState: any) => {
+            return exampleState['promotional-columns'] === 'one';
+        },
+        values: [
+            {
+                name: 'Custom size: Wider content',
+                id: 'widerContent',
+            },
+            {
+                name: 'Hide display slot on smaller viewport',
+                id: 'hideDisplaySlot',
             },
         ],
     },
@@ -889,7 +914,8 @@ const Example = () => {
                 Open dialog example
             </Button>
             {isDialogActive && (
-            <PromotionalDialog${exampleState['promotional-columns'] === 'two' ? `
+            <PromotionalDialog${exampleState.hideDisplaySlot ? `
+                hideDisplaySlot={true}` : ''}${exampleState['promotional-columns'] === 'two' ? `
                 displaySlot={<div className="c-promotional-image"><NewCampaignIllustration /></div>}` : ``}
                 width="800px" title="promo" onClose={() => {
                 setDialogActive(false);
@@ -953,7 +979,10 @@ export {Example};
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         componentSlot={
-                            <div>
+                            <div className={classNames({
+                                'c-dialog-example': true,
+                                'c-engagement-segments-dialog': exampleState.widerContent,
+                            })}>
                                 <Button
                                     appearance="flat-primary"
                                     id="open-dialog"
@@ -964,6 +993,7 @@ export {Example};
                                     <React.Fragment>
                                         {exampleState.viewCategory === 'promotionaldialog' ? (
                                             <PromotionalDialog
+                                                hideDisplaySlot={exampleState.hideDisplaySlot}
                                                 displaySlot={exampleState['promotional-columns'] === 'two' ? <div className="c-promotional-image"><NewCampaignIllustration /></div> : undefined}
                                                 width="800px" title="promo" onClose={() => {
                                                 setDialogActive(false);
@@ -1224,6 +1254,9 @@ export {Example};
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={viewCategoryCode[exampleState.viewCategory]}
+                cssCode={`${exampleState.widerContent ? `.c-engagement-segments-dialog {
+    --cmds-interface-dialog-promotional-layout: 2fr 1fr;
+}` : ''}`}
             />
         </div>
     );
