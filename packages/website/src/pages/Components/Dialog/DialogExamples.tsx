@@ -909,38 +909,42 @@ const Example = () => {
     const [isDialogActive, setDialogActive] = useState(false);
 
     return (
-        <React.Fragment>
+        ${exampleState.widerContent ? `<div className="c-engagement-segments-dialog">` : `<React.Fragment>`}
             <Button appearance="flat-primary" id="content-dialog" onClick={() => setDialogActive(true)}>
                 Open dialog example
             </Button>
             {isDialogActive && (
-            <PromotionalDialog${exampleState.hideDisplaySlot ? `
-                hideDisplaySlot={true}` : ''}${exampleState['promotional-columns'] === 'two' ? `
-                displaySlot={<div className="c-promotional-image"><NewCampaignIllustration /></div>}` : ``}
-                width="800px" title="promo" onClose={() => {
-                setDialogActive(false);
-            }} id="promotional-example">
-                <Spacing inside="base" between="base">
-                    <h2 className="cmds-typography-title-2">Add engagement segments</h2>
-                    <div>
-                        You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers.
-                        This will not affect the same subscribers in any other lists, even if they use the same email. This
-                        action cannot be undone.
-                    </div>
-                    <div>Are you sure you want to do this?</div>
-                    <Checkbox
-                        label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
-                        id="remove"
-                        name="example-dialog-delete"
-                        onChange={() => {
-                            console.log('Choice clicked');
-                        }}
-                    />
-                    <Button id="add" appearance="flat-primary" size="full" onClick={() => setDialogActive(false)}>
-                        Add feature
-                    </Button>
-                </Spacing>
-            </PromotionalDialog>) : null}
+                <PromotionalDialog${exampleState.hideDisplaySlot ? `
+                    hideDisplaySlot={true}` : ''}${exampleState['promotional-columns'] === 'two' ? `
+                    displaySlot={<div className="c-promotional-image"><NewCampaignIllustration /></div>}` : ``}
+                    width="800px"
+                    title="promo" onClose={() => {
+                        setDialogActive(false);
+                    }}
+                    id="promotional-example">
+                    <Spacing inside="base" between="base">
+                        <h2 className="cmds-typography-title-2">Add engagement segments</h2>
+                        <div>
+                            You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers.
+                            This will not affect the same subscribers in any other lists, even if they use the same email. This
+                            action cannot be undone.
+                        </div>
+                        <div>Are you sure you want to do this?</div>
+                        <Checkbox
+                            label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
+                            id="remove"
+                            name="example-dialog-delete"
+                            onChange={() => {
+                                console.log('Choice clicked');
+                            }}
+                        />
+                        <Button id="add" appearance="flat-primary" size="full" onClick={() => setDialogActive(false)}>
+                            Add feature
+                        </Button>
+                    </Spacing>
+                </PromotionalDialog>
+            )}
+        ${exampleState.widerContent ? `</div>` : `<React.Fragment>`}
     )
 }
 
