@@ -63,9 +63,11 @@
     --cmds-docs-background-color-dark: #36414e;
 
     /** text colours */
+    --cmds-docs-color-text: #556575;
     --cmds-docs-color-text-heavy: #2a2941;
     --cmds-docs-color-text-light: #5a6979;
     --cmds-docs-color-text-highlight: #1d2b36;
+    --cmds-docs-color-text-dark: #253642;
 
     /* link colours */
     --cmds-docs-color-link: #216a9b;
@@ -81,6 +83,7 @@
     --cmds-docs-primary-button-hover-background-color: #e4f4ff;
 
     /* UI element colours */
+    --cmds-docs-logo-color: #000;
     --cmds-docs-color-background-overlay: rgba(229, 233, 236, 0.75);
     --cmds-docs-color-background-panel: #f9fafa;
     --cmds-docs-color-code: #216a9b;
@@ -225,7 +228,7 @@
 
 .cmds-docs-typography p {
     font-size: var(--cmds-docs-font-size-16);
-    color: #556575;
+    color: var(--cmds-docs-color-text);
     line-height: var(--cmds-docs-line-height-paragraph);
     margin: var(--cmds-docs-spacing-24) 0;
     max-width: var(--cmds-docs-dimensions-column-max-width);
@@ -249,7 +252,7 @@
 }
 
 .cmds-docs-typography ul {
-    color: #556575;
+    color: var(--cmds-docs-color-text);
     margin-top: 12px;
     max-width: var(--cmds-docs-dimensions-column-max-width);
 }

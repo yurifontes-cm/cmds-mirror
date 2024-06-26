@@ -1,4 +1,4 @@
-import React, {useContext, useState} from 'react';
+import React, {useContext, useState, useEffect} from 'react';
 import {navigationData} from './data/navigationData';
 import {HeaderNavigation} from './components/HeaderNavigation';
 import classNames from 'classnames';
@@ -74,9 +74,11 @@ import '@cmds/checkbox/dist/component.css';
 import '@cmds/file-input/dist/component.css';
 
 import './App.css';
+import './AppDarkMode.css';
 
 import {ScrollToTop} from './components/ScrollToTop';
 import {LoadingComponent} from './pages/Components';
+import {DarkModeToggle} from './components/DarkModeToggle';
 
 import {Navigation} from './pages/Navigation';
 
@@ -142,6 +144,17 @@ function App() {
 
     const [isGlobalSearchActive, setGlobalSearchActive] = useState(false);
     const [isMenuActive, setMenuActive] = useState(false);
+    const [isDarkModeActive, setDarkModeActive] = useState(false);
+
+    useEffect(() => {
+        const body = document.querySelector('body');
+
+        if (isDarkModeActive) {
+            body.className = 'cmds-docs-body cmds-docs-body--dark';
+        } else {
+            body.className = 'cmds-docs-body';
+        }
+    }, [isDarkModeActive]);
 
     return (
         <Router>
@@ -151,10 +164,18 @@ function App() {
                 setGlobalSearchActive(isActive);
             }} />
             <div
-                className={classNames({'cmds-docs': true, 'is-menu-active': isMenuActive})} onClick={(event) => {
-
-
+                className={classNames({
+                    'cmds-docs': true,
+                    'cmds-docs--dark-mode': isDarkModeActive,
+                    'is-menu-active': isMenuActive,
+                })} onClick={(event) => {
             }}>
+                <DarkModeToggle
+                    isActive={isDarkModeActive}
+                    onChange={() => {
+                        setDarkModeActive(!isDarkModeActive);
+                    }}
+                />
                 <HeaderNavigation
                     onMenuClick={(e) => {
                         // e.stopPropagation();

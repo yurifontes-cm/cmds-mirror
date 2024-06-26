@@ -1,8 +1,8 @@
-import React, {useEffect, useState} from 'react';
+import React from 'react';
 
 const Logo = () => {
     return (
-        <span style={{color: '#000'}}>
+        <span style={{color: 'var(--cmds-docs-logo-color)'}}>
             <span className="cmds-docs-visuallyhidden">CMDS home</span>
             <svg height="20" viewBox="0 0 22 14" width="30" xmlns="https://www.w3.org/2000/svg">
                 <g fill="currentColor" fillRule="evenodd">
