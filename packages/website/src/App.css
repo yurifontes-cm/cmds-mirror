@@ -58,6 +58,7 @@
     --cmds-docs-color-border-other: #e5e9ec;
     --cmds-docs-color-border-dark: #ddd;
     --cmds-docs-color-border-darker: #c1cbd4;
+    --cmds-docs-color-border-kbd: #eff6fa;
 
     /** background colours */
     --cmds-docs-background-color-dark: #36414e;
@@ -77,6 +78,8 @@
     --cmds-docs-color-background-link-sidebar-active: #eff6fa;
     --cmds-docs-color-link-sidebar-active: #1d2b36;
     --cmds-docs-color-border-link-sidebar-active: #b8d8ef;
+
+    --cmds-docs-color-focus-ring: #63b1f9;
 
     /* buttons */
     --cmds-docs-primary-button-background-color: #d8edfc;
@@ -331,7 +334,7 @@ strong {
 
 kbd {
     background-color: var(--cmds-docs-color-link-hover-background);
-    border: 1px solid var(--cmds-docs-color-border-link-sidebar-active);
+    border: 1px solid var(--cmds-docs-color-border-kbd);
     border-radius: var(--cmds-docs-border-radius-round);
     color: var(--cmds-docs-color-link);
     font-family: inherit;
