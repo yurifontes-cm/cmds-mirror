@@ -1,6 +1,7 @@
-.cmds-docs-body.cmds-docs-body--dark {
-    background-color: #2a2941;
+.cmds-docs-html.cmds-docs-html--dark {
+    background-color: #161522;
     color: #fff;
+/*    #2a2941*/
 
     --cmds-docs-logo-color: #fff;
 
@@ -9,29 +10,43 @@
     --cmds-docs-color-text-light: #fff;
     --cmds-docs-color-text-dark: #fff;
 
-    --cmds-docs-color-link: #91c0e0;
+    --cmds-g-color-text-primary: #fff;
 
-    --cmds-docs-color-background-panel: #444362;
+    --cmds-docs-color-link: #9c9af0;
+    --cmds-docs-color-link-hover-background: #2a2941;
+
+    --cmds-docs-color-background-panel: #201f2f;
+/*    --cmds-docs-color-background-panel: #444362;*/
     --cmds-docs-color-link-underline: #6a6895;
 
-    --cmds-docs-color-background-link-sidebar-active: #67659e;
+/*    --cmds-docs-color-background-link-sidebar-active: #3f3e66;*/
+    --cmds-docs-color-background-link-sidebar-active: #2c2b47;
     --cmds-docs-color-border-link-sidebar-active: #bebddc;
     --cmds-docs-color-link-sidebar-active: #fff;
+
+    --cmds-docs-color-white: #161522;
+    --cmds-docs-color-border-other: #2a2941;
+
+    --cmds-docs-usage-panel-background-color: #201f2f;
+    --cmds-docs-usage-correct-border-color: #5d8f54;
+    --cmds-docs-usage-incorrect-border-color: #c05449;
+
+    --cmds-docs-color-code: #9c9af0;
 }
 
 .cmds-docs.cmds-docs--dark-mode {
-    background-color: #2a2941;
+    background-color: #161522;
 
+    .cmds-docs-alert,
     .cmds-docs-example-panel .cmds-docs-example-render {
-        background-color: #2a2941;
+        background-color: #161522;
     }
 
     .cmds-docs-sidebar {
-        background-color: #2a2941;
+        background-color: #161522;
     }
 
     .cmds-docs-example-controls__items {
-        --cmds-g-color-text-primary: #fff;
         --solar-interface-radio-label-text-color: #fff;
     }
 }

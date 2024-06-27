@@ -147,12 +147,12 @@ function App() {
     const [isDarkModeActive, setDarkModeActive] = useState(false);
 
     useEffect(() => {
-        const body = document.querySelector('body');
+        const html = document.querySelector('html');
 
         if (isDarkModeActive) {
-            body.className = 'cmds-docs-body cmds-docs-body--dark';
+            html.className = 'cmds-docs-html cmds-docs-html--dark';
         } else {
-            body.className = 'cmds-docs-body';
+            html.className = 'cmds-docs-html';
         }
     }, [isDarkModeActive]);
 
