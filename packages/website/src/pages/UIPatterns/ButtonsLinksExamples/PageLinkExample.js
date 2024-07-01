@@ -9,7 +9,7 @@ const PageLinkExample = () => {
                 overflow: 'hidden',
                 position: 'relative',
             }}>
-                <div style={{color: '#434d5d'}}>
+                <div style={{color: 'var(--cmds-g-color-text-primary)'}}>
                     We automatically check new subscribers against the suppression list to ensure you don’t add emails
                     that shouldn’t be on your lists. <span style={{
                         color: '#428cf4',

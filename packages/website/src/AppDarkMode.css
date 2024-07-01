@@ -3,6 +3,7 @@
     color: #fff;
 
     --cmds-docs-background-color-dark: #bebddc;
+    --cmds-docs-pattern-ui-background: #282640;
 
     --cmds-docs-logo-color: #fff;
 
@@ -14,11 +15,13 @@
     --cmds-docs-color-code-highlight: #343354;
 
     --cmds-g-color-text-primary: #fff;
+    --cmds-docs-caption-color: #fff;
 
     --cmds-docs-color-link: #9c9af0;
     --cmds-docs-color-link-hover-background: #2a2941;
     --cmds-docs-color-focus-ring: #9c9af0;
 
+    --cmds-docs-button-background-color: #63636e;
     --cmds-docs-primary-button-background-color: #2c2b47;
     --cmds-docs-primary-button-hover-background-color: #454371;
 
@@ -34,10 +37,11 @@
 /*    --cmds-docs-color-border-link-sidebar-active: #bebddc;*/
     --cmds-docs-color-link-sidebar-active: #fff;
 
-
     --cmds-docs-color-white: #161522;
     --cmds-docs-color-border: #3c3b55;
+    --cmds-docs-color-border-dark: #38384d;
     --cmds-docs-color-border-other: #2a2941;
+    --cmds-docs-color-border-input: #706f79;
     --cmds-docs-color-border-kbd: #38384d;
 
     --cmds-docs-mark-color: #9c9af0;

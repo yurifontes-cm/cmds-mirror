@@ -58,10 +58,12 @@
     --cmds-docs-color-border-other: #e5e9ec;
     --cmds-docs-color-border-dark: #ddd;
     --cmds-docs-color-border-darker: #c1cbd4;
+    --cmds-docs-color-border-input: #d2d7df;
     --cmds-docs-color-border-kbd: #eff6fa;
 
     /** background colours */
     --cmds-docs-background-color-dark: #36414e;
+    --cmds-docs-pattern-ui-background: rgb(189, 189, 203);
 
     /** text colours */
     --cmds-docs-color-text: #556575;
@@ -82,6 +84,7 @@
     --cmds-docs-color-focus-ring: #63b1f9;
 
     /* buttons */
+    --cmds-docs-button-background-color: #e8e8e8;
     --cmds-docs-primary-button-background-color: #d8edfc;
     --cmds-docs-primary-button-hover-background-color: #e4f4ff;
 

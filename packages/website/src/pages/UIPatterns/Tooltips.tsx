@@ -136,7 +136,7 @@ const Tooltips = () => {
                                 }}></span>
                             <div>Manage plain text version</div>
                         </div>
-                        <div style={{border: '1px solid #d2d7df', borderRadius:'3px', color: '#434d5d', marginTop: '16px', padding: '8px'}}>
+                        <div style={{border: '1px solid #d2d7df', borderRadius:'3px', color: 'var(--cmds-g-color-text-primary)', marginTop: '16px', padding: '8px'}}>
                             <FileTextIcon size="base" />
                         </div>
                     </div>
