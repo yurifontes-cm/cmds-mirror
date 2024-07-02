@@ -1,7 +1,7 @@
 @import '@cmds/css-internal/index.scss';
 
 .cmds-docs-global-search-form {
-    border-bottom: 1px solid #d6d7df;
+    border-bottom: 1px solid var(--cmds-docs-color-border-dark);
     position: sticky;
     top: 0;
     width: 100%;
@@ -12,7 +12,8 @@
     appearance: none;
     border: none;
     box-shadow: none;
-    background: #fff;
+    background: var(--cmds-docs-background-color);
+    color: inherit;
     width: 100%;
     font-size: 14px;
     line-height: 1;
@@ -23,7 +24,7 @@
 }
 
 .cmds-docs-global-search-form__input:focus {
-    background-color: rgba(229, 233, 236, 0.35);
+    background-color: var(--cmds-docs-background-color-input);
     border-radius: 8px 8px 0 0;
     outline: 0;
 }

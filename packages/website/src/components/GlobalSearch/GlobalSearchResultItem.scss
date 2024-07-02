@@ -27,7 +27,7 @@
 }
 
 .cmds-docs-global-search-result-item__action-text {
-    color: #8aaac0;
+    color: var(--cmds-docs-color-text-search-item-action);
     display: none;
     min-width: 20ch;
     position: absolute;
@@ -43,7 +43,7 @@
 }
 
 .cmds-docs-global-search-result-item:focus-within .cmds-docs-global-search-result-item__action-text {
-    color: #717a8a;
+    color: var(--cmds-docs-color-text);
     display: block;
     background: var(--cmds-docs-color-link-underline);
 }
