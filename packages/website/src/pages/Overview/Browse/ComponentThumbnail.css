@@ -10,24 +10,20 @@
     background: var(--cmds-docs-color-background-panel);
     box-shadow: none !important;
     line-height: 1.5;
-    filter: grayscale(1);
-    /* border: 1px solid rgba(0, 0, 0, 0.1); */
-    /* background: #fff; */
-    transition: background 0.3s linear, filter 0.3s linear;
+    filter: invert(0.15);
+    transition: background 0.3s linear, filter 0.2s linear;
 }
 
 .cmds-docs-component-thumbnail:hover,
 .cmds-docs-component-thumbnail:focus {
-    filter: grayscale(0);
+    filter: invert(0);
     background: var(--cmds-docs-color-background-panel);
     box-shadow: none;
-    /* background: #f5f5fb; */
 }
 
 .cmds-docs-component-thumbnail:active {
     background: var(--cmds-docs-color-background-panel);
     box-shadow: none;
-    /* background: #d2d2d2; */
 }
 .cmds-docs-component-thumbnail__frame {
     color: rgba(0, 0, 0, 0.5);
@@ -39,7 +35,6 @@
     padding: 16px;
     z-index: var(--cmds-docs-layer-component-thumbnail);
     transition: transform 0.3s ease;
-    /* transform: scale(0.8); */
 }
 
 .cmds-docs-component-thumbnail:hover .cmds-docs-component-thumbnail__frame {
