@@ -3,7 +3,10 @@
     color: #fff;
 
     --cmds-docs-background-color-dark: #bebddc;
-    --cmds-docs-pattern-ui-background: #282640;
+    --cmds-docs-ui-pattern-background: #282640;
+    --cmds-docs-ui-pattern-background-light: #282640;
+    --cmds-docs-ui-pattern-background-secondary: #4f4c6e;
+    --cmds-docs-ui-pattern-link: #dcdcf2;
 
     --cmds-docs-logo-color: #fff;
 
@@ -21,7 +24,7 @@
     --cmds-docs-color-link-hover-background: #2a2941;
     --cmds-docs-color-focus-ring: #9c9af0;
 
-    --cmds-docs-button-background-color: #63636e;
+    --cmds-docs-button-background-color: #48487f;
     --cmds-docs-primary-button-background-color: #2c2b47;
     --cmds-docs-primary-button-hover-background-color: #454371;
 

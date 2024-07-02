@@ -39,7 +39,7 @@ const Dialogs = () => {
                 <div
                     style={{
                         alignItems: 'center',
-                        background: 'var(--cmds-docs-pattern-ui-background)',
+                        background: 'var(--cmds-docs-ui-pattern-background)',
                         display: 'flex',
                         justifyContent: 'center',
                         minHeight: '550px',
@@ -143,7 +143,7 @@ const Dialogs = () => {
                     <div
                         style={{
                             alignItems: 'center',
-                            background: 'var(--cmds-docs-pattern-ui-background)',
+                            background: 'var(--cmds-docs-ui-pattern-background)',
                             display: 'flex',
                             justifyContent: 'center',
                             minHeight: '550px',
@@ -216,7 +216,7 @@ const Dialogs = () => {
                 <div
                     style={{
                         alignItems: 'center',
-                        background: 'var(--cmds-docs-pattern-ui-background)',
+                        background: 'var(--cmds-docs-ui-pattern-background)',
                         display: 'flex',
                         justifyContent: 'center',
                         minHeight: '550px',
@@ -343,7 +343,7 @@ const Dialogs = () => {
                 <div
                 style={{
                     alignItems: 'center',
-                    background: 'var(--cmds-docs-pattern-ui-background)',
+                    background: 'var(--cmds-docs-ui-pattern-background)',
                     display: 'flex',
                     justifyContent: 'center',
                     minHeight: '550px',
@@ -392,7 +392,7 @@ const Dialogs = () => {
                                 boxShadow: '0 0 0 2px var(--cmds-docs-color-border)',
                                 borderRadius: '3px',
                             }}>
-                            <div style={{width: '192px', height: '192px', background: '#e9ebef'}}></div>
+                            <div style={{width: '192px', height: '192px', background: 'var(--cmds-docs-ui-pattern-background-secondary)'}}></div>
                             <div style={{textAlign: 'center'}}>
                                 <p
                                     style={{
@@ -419,7 +419,7 @@ const Dialogs = () => {
                                 boxShadow: '0 0 0 2px var(--cmds-docs-color-border)',
                                 borderRadius: '3px',
                             }}>
-                            <div style={{width: '192px', height: '192px', background: '#e9ebef'}}></div>
+                            <div style={{width: '192px', height: '192px', background: 'var(--cmds-docs-ui-pattern-background-secondary)'}}></div>
                             <div style={{textAlign: 'center'}}>
                                 <p
                                     style={{
@@ -446,7 +446,7 @@ const Dialogs = () => {
                                 boxShadow: '0 0 0 2px var(--cmds-docs-color-border)',
                                 borderRadius: '3px',
                             }}>
-                            <div style={{width: '192px', height: '192px', background: '#e9ebef'}}></div>
+                            <div style={{width: '192px', height: '192px', background: 'var(--cmds-docs-ui-pattern-background-secondary)'}}></div>
                             <div style={{textAlign: 'center'}}>
                                 <p
                                     style={{
