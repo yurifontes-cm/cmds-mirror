@@ -100,6 +100,8 @@
     --cmds-docs-color-library-icon: #e1e1e4;
 
     --cmds-docs-caption-color: #5a6979;
+    --cmds-docs-infotip-background: #2a2941;
+    --cmds-docs-infotip-color: #fff;
 
     /* ui pattern specific stuff */
     --cmds-docs-ui-pattern-background: #bdbdcb;

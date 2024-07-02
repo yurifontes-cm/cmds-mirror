@@ -23,9 +23,9 @@
 }
 
 .c-info-tip__box {
-    background-color: #2a2941;
+    background-color: var(--cmds-docs-infotip-background);
     border-radius: var(--cmds-docs-border-radius-round);
-    color: var(--cmds-docs-color-white);
+    color: var(--cmds-docs-infotip-color);
     display: block;
     font-family: Graphik;
     font-size: var(--cmds-docs-font-size-16);
@@ -54,7 +54,7 @@
 
 .c-info-tip__arrow::before,
 .c-info-tip__arrow::after {
-    background-color: #2a2941;
+    background-color: var(--cmds-docs-infotip-background);
     content: '';
     position: absolute;
 }
