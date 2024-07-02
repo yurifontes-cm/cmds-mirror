@@ -65,6 +65,13 @@
     --cmds-docs-css-library-position-color: #161522;
 
     --cmds-docs-color-code: #9c9af0;
+
+    /** overrides **/
+    .cmds-docs-component-categories {
+        .cmds-tabs__title {
+            color: #fff;
+        }
+    }
 }
 
 .cmds-docs.cmds-docs--dark-mode {
@@ -79,7 +86,16 @@
         background-color: #161522;
     }
 
-    .cmds-docs-example-controls__items {
+    /** overrides **/
+    .cmds-docs-table-patterns .cmds-td {
+        --cmds-g-color-text-primary: #fff;
+    }
+
+    .cmds-docs-intro-preview,
+    .cmds-docs-example-controls__items,
+    .cmds-docs-example-render__inner {
+        --cmds-g-color-text-primary: #fff;
+        --solar-interface-checkbox-label-text-color: #fff;
         --solar-interface-radio-label-text-color: #fff;
     }
 }
