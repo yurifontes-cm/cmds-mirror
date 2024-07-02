@@ -13,7 +13,7 @@ const DarkModeToggle = ({isActive, onChange}: DarkModeToggleProps) => {
             <Toggle
                 id="show-dark-mode"
                 name="dark-mode"
-                label="Dark mode on"
+                label="Dark mode (beta)"
                 checked={isActive}
                 onChange={onChange}
             />

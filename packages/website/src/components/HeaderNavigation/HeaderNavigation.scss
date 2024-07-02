@@ -5,9 +5,9 @@
     }
 }
 .c-header-navigation {
-    background: #fff;
+    background: var(--cmds-docs-color-white);
     width: 100%;
-    border-bottom: 1px solid #e5e9ec;
+    border-bottom: 1px solid var(--cmds-docs-color-border-other);
     position: fixed;
     top: 0;
     left: 0;
@@ -37,14 +37,14 @@
 }
 
 .c-header-navigation__menu svg {
-    color: #000;
+    color: var(--cmds-docs-logo-color);
     display: block;
     width: 18px;
     height: 18px;
 }
 
 .c-header-navigation__search {
-    color: #000;
+    color: var(--cmds-docs-logo-color);
 }
 
 .c-header-navigation__search svg {

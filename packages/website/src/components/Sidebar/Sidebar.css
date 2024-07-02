@@ -1,5 +1,5 @@
 .cmds-docs-sidebar {
-    border-right: 1px solid #e5e9ec;
+    border-right: 1px solid var(--cmds-docs-color-border-other);
     display: flex;
     flex-direction: column;
     font-size: var(--cmds-docs-font-size-16);
