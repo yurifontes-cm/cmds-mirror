@@ -11,7 +11,7 @@ const VisualLayoutPositioning = () => {
             </p>
             <LayoutExample>
                 <Spacing inside="24" between="24">
-                    <div style={{position: 'relative', height: '500px'}}>
+                    <div style={{color: 'var(--cmds-docs-css-library-position-color)', position: 'relative', height: '500px'}}>
                         <div
                             className="cmds-g-position-top-left"
                             style={{

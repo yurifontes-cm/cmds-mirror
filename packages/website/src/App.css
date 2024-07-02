@@ -104,6 +104,8 @@
     --cmds-docs-infotip-color: #fff;
 
     /* ui pattern specific stuff */
+    --cmds-docs-css-library-background: #e1e1e4;
+    --cmds-docs-css-library-position-color: var(--cmds-docs-color-text);
     --cmds-docs-ui-pattern-background: #bdbdcb;
     --cmds-docs-ui-pattern-background-light: #fafafa;
     --cmds-docs-ui-pattern-background-secondary: #e9ebef;

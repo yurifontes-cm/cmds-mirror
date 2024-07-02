@@ -1,13 +1,9 @@
 .cmds-docs-html.cmds-docs-html--dark {
     background-color: #161522;
     color: #fff;
+    --cmds-docs-background-color: #161522;
 
     --cmds-docs-background-color-dark: #bebddc;
-    --cmds-docs-ui-pattern-background: #282640;
-    --cmds-docs-ui-pattern-background-light: #282640;
-    --cmds-docs-ui-pattern-background-secondary: #4f4c6e;
-    --cmds-docs-ui-pattern-link: #dcdcf2;
-
 
     --cmds-docs-logo-color: #fff;
 
@@ -18,7 +14,6 @@
     --cmds-docs-color-text-highlight: #343354;
     --cmds-docs-color-code-highlight: #343354;
 
-    --cmds-g-color-text-primary: #fff;
     --cmds-docs-caption-color: #fff;
 
     --cmds-docs-color-link: #9c9af0;
@@ -35,13 +30,10 @@
     --cmds-docs-color-background-panel: #201f2f;
     --cmds-docs-toggle-nib-background-color: #fff;
     --cmds-docs-toggle-hover-background-color: #201f2f;
-/*    --cmds-docs-color-background-panel: #444362;*/
     --cmds-docs-color-link-underline: #6a6895;
 
-/*    --cmds-docs-color-background-link-sidebar-active: #3f3e66;*/
     --cmds-docs-color-background-link-sidebar-active: #2c2b47;
     --cmds-docs-color-border-link-sidebar-active: #7471af;
-/*    --cmds-docs-color-border-link-sidebar-active: #bebddc;*/
     --cmds-docs-color-link-sidebar-active: #fff;
 
     --cmds-docs-color-white: #161522;
@@ -57,6 +49,15 @@
     --cmds-docs-usage-panel-background-color: #201f2f;
     --cmds-docs-usage-correct-border-color: #5d8f54;
     --cmds-docs-usage-incorrect-border-color: #c05449;
+
+    --cmds-docs-ui-pattern-background: #282640;
+    --cmds-docs-ui-pattern-background-light: #282640;
+    --cmds-docs-ui-pattern-background-secondary: #4f4c6e;
+    --cmds-docs-ui-pattern-link: #dcdcf2;
+
+    --cmds-docs-css-library-background: #4f4c6e;
+    --cmds-docs-color-library-icon: #4f4c6e;
+    --cmds-docs-css-library-position-color: #161522;
 
     --cmds-docs-color-code: #9c9af0;
 }
