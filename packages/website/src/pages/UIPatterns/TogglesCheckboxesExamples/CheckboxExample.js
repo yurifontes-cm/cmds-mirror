@@ -11,7 +11,7 @@ const CheckboxExample = () => {
                 position: 'relative',
             }}>
                 <div style={{
-                    color: '#434d5d',
+                    color: 'var(--cmds-docs-color-text)',
                     fontSize: '14px',
                     marginBottom: '8px',
                 }}>HTML page</div>
@@ -34,7 +34,7 @@ const CheckboxExample = () => {
                         <div style={{
                             border: '1px solid #d2d7df',
                             borderRadius: '3px',
-                            color: '#434d5d',
+                            color: 'var(--cmds-docs-color-text)',
                             fontWeight: '600',
                             display: 'inline-block',
                             lineHeight: '1',
@@ -45,7 +45,7 @@ const CheckboxExample = () => {
                     </div>
                 </div>
                 <div style={{
-                    color: '#434d5d',
+                    color: 'var(--cmds-docs-color-text)',
                     fontSize: '14px',
                     marginBottom: '8px',
                     marginTop: '32px',
@@ -69,7 +69,7 @@ const CheckboxExample = () => {
                         <div style={{
                             border: '1px solid #d2d7df',
                             borderRadius: '3px',
-                            color: '#434d5d',
+                            color: 'var(--cmds-docs-color-text)',
                             fontWeight: '600',
                             display: 'inline-block',
                             lineHeight: '1',
@@ -80,7 +80,7 @@ const CheckboxExample = () => {
                     </div>
                 </div>
                 <div style={{
-                    color: '#8e9aad',
+                    color: 'var(--cmds-docs-color-text-light)',
                     fontSize: '12px',
                     marginTop: '8px',
                 }}>
