@@ -33,15 +33,15 @@ const SelectionPatterns = () => {
                 <div
                     style={{
                         alignItems: 'center',
-                        background: 'rgb(189, 189, 203)',
+                        background: 'var(--cmds-docs-ui-pattern-background)',
                         display: 'flex',
                         justifyContent: 'center',
                     }}>
-                    <div style={{background: '#fff', width: '500px', padding: '24px', margin: '32px'}}>
+                    <div style={{background: 'var(--cmds-docs-color-white)', width: '500px', padding: '24px', margin: '32px'}}>
                         <div style={{fontSize: '16px'}}>Language</div>
                         <div
                             style={{
-                                border: '1px solid #d2d7df',
+                                border: '1px solid var(--cmds-docs-color-border-input)',
                                 borderRadius: '3px',
                                 height: '3rem',
                                 marginTop: '0.5rem',
@@ -94,15 +94,15 @@ const SelectionPatterns = () => {
                 <div
                     style={{
                         alignItems: 'center',
-                        background: 'rgb(189, 189, 203)',
+                        background: 'var(--cmds-docs-ui-pattern-background)',
                         display: 'flex',
                         justifyContent: 'center',
                     }}>
-                    <div style={{background: '#fff', width: '500px', padding: '24px', margin: '32px'}}>
+                    <div style={{background: 'var(--cmds-docs-color-white)', width: '500px', padding: '24px', margin: '32px'}}>
                         <div style={{fontSize: '16px'}}>Email/s</div>
                         <div
                             style={{
-                                border: '1px solid #d2d7df',
+                                border: '1px solid var(--cmds-docs-color-border-input)',
                                 borderRadius: '3px 3px 0 0',
                                 height: '3rem',
                                 marginTop: '0.5rem',
@@ -113,7 +113,7 @@ const SelectionPatterns = () => {
                             }}>
                             <span
                                 style={{
-                                    border: '1px solid #d2d7df',
+                                    border: '1px solid var(--cmds-docs-color-border-input)',
                                     borderRadius: '3px',
                                     display: 'flex',
                                     alignItems: 'center',
@@ -127,7 +127,7 @@ const SelectionPatterns = () => {
                         </div>
                         <div
                             style={{
-                                border: '1px solid #d2d7df',
+                                border: '1px solid var(--cmds-docs-color-border-input)',
                                 borderRadius: '0 0 3px 3px',
                                 height: '3rem',
                                 marginTop: '-1px',
@@ -189,7 +189,7 @@ const SelectionPatterns = () => {
                 <div
                     style={{
                         alignItems: 'center',
-                        background: 'rgb(189, 189, 203)',
+                        background: 'var(--cmds-docs-ui-pattern-background)',
                         display: 'flex',
                         justifyContent: 'center',
                         minHeight: '550px',
@@ -197,7 +197,7 @@ const SelectionPatterns = () => {
                     }}>
                     <div
                         style={{
-                            background: '#fff',
+                            background: 'var(--cmds-docs-color-white)',
                             borderRadius: '8px 8px 0 0',
                             display: 'flex',
                             flexDirection: 'column',
@@ -208,7 +208,7 @@ const SelectionPatterns = () => {
                         }}>
                         <div
                             style={{
-                                borderBottom: '1px solid #e9ebef',
+                                borderBottom: '1px solid var(--cmds-docs-color-border)',
                                 display: 'flex',
                                 justifyContent: 'space-between',
                                 padding: '1.5rem 2rem',
@@ -225,7 +225,7 @@ const SelectionPatterns = () => {
                         <div style={{padding: '1rem 2rem'}}>
                             <div
                                 style={{
-                                    border: '1px solid #d2d7df',
+                                    border: '1px solid var(--cmds-docs-color-border-input)',
                                     borderRadius: '3px',
                                     height: '3rem',
                                     marginTop: '0.5rem',
@@ -242,12 +242,12 @@ const SelectionPatterns = () => {
                                 style={{
                                     height: '1px',
                                     width: '100%',
-                                    background: '#d2d7df',
-                                    marginTop: '0.5rem',
+                                    background: 'var(--cmds-docs-color-border)',
+                                    marginTop: '1rem',
                                 }}></div>
                             <div
                                 style={{
-                                    marginTop: '0.5rem',
+                                    marginTop: '1rem',
                                 }}>
                                 <Checkbox
                                     checked={true}
@@ -289,14 +289,14 @@ const SelectionPatterns = () => {
                         <div
                             style={{
                                 alignItems: 'center',
-                                borderTop: '1px solid #e9ebef',
+                                borderTop: '1px solid var(--cmds-docs-color-border)',
                                 display: 'flex',
                                 flexDirection: 'row',
                                 padding: '1.5rem 2rem',
                             }}>
                             <div
                                 style={{
-                                    backgroundColor: 'rgb(232, 232, 232)',
+                                    backgroundColor: 'var(--cmds-docs-button-background-color)',
                                     borderRadius: '3px',
                                     lineHeight: '1.5',
                                     marginRight: '24px',

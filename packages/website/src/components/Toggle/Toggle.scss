@@ -5,10 +5,11 @@
     --cmds-docs-toggle-border-radius: 10px;
     --cmds-docs-toggle-width: 42px;
     --cmds-docs-toggle-height: 16px;
+    --cmds-docs-toggle-nib-background-color: var(--cmds-docs-color-white);
     --cmds-docs-toggle-nib-box-shadow: 0px 2px 8px rgba(17, 19, 36, 0.23), inset 0 0 0 0 transparent;
     --cmds-docs-toggle-nib-size: 24px;
     --cmds-docs-toggle-nib-top-offset: -4px;
-    --cmds-docs-toggle-focus-box-shadow: 0 0 0 0 transparent, inset 0 0 0 2px #63b1f9;
+    --cmds-docs-toggle-focus-box-shadow: 0 0 0 0 transparent, inset 0 0 0 2px var(--cmds-docs-color-focus-ring);
     --cmds-docs-toggle-hover-background-color: #bac1cc;
     --cmds-docs-toggle-active-background-color: var(--cmds-docs-color-border-link-sidebar-active);
     --cmds-docs-toggle-active-hover-background-color: var(--cmds-docs-color-link-underline);
@@ -38,7 +39,7 @@
 }
 
 .cmds-docs-toggle__label::after {
-    background-color: var(--cmds-docs-color-white);
+    background-color: var(--cmds-docs-toggle-nib-background-color);
     border-radius: 50%;
     box-shadow: var(--cmds-docs-toggle-nib-box-shadow);
     content: '';

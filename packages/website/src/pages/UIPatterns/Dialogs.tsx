@@ -39,14 +39,14 @@ const Dialogs = () => {
                 <div
                     style={{
                         alignItems: 'center',
-                        background: 'rgb(189, 189, 203)',
+                        background: 'var(--cmds-docs-ui-pattern-background)',
                         display: 'flex',
                         justifyContent: 'center',
                         minHeight: '550px',
                     }}>
                     <div
                         style={{
-                            background: '#fff',
+                            background: 'var(--cmds-docs-color-white)',
                             borderRadius: '8px',
                             display: 'flex',
                             flexDirection: 'column',
@@ -70,7 +70,7 @@ const Dialogs = () => {
                             <div style={{alignItems: 'center', display: 'flex', flexDirection: 'row'}}>
                                 <div
                                     style={{
-                                        backgroundColor: 'rgb(232, 232, 232)',
+                                        backgroundColor: 'var(--cmds-docs-button-background-color)',
                                         borderRadius: '3px',
                                         lineHeight: '1.5',
                                         marginRight: '24px',
@@ -143,14 +143,14 @@ const Dialogs = () => {
                     <div
                         style={{
                             alignItems: 'center',
-                            background: 'rgb(189, 189, 203)',
+                            background: 'var(--cmds-docs-ui-pattern-background)',
                             display: 'flex',
                             justifyContent: 'center',
                             minHeight: '550px',
                         }}>
                         <div
                             style={{
-                                background: '#fff',
+                                background: 'var(--cmds-docs-color-white)',
                                 borderRadius: '8px',
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -160,7 +160,7 @@ const Dialogs = () => {
                             }}>
                             <div
                                 style={{
-                                    borderBottom: '1px solid #e9ebef',
+                                    borderBottom: '1px solid var(--cmds-docs-color-border)',
                                     display: 'flex',
                                     justifyContent: 'space-between',
                                     padding: '1.5rem 2rem',
@@ -178,7 +178,7 @@ const Dialogs = () => {
                                 <div style={{fontSize: '16px'}}>Name your campaign</div>
                                 <div
                                     style={{
-                                        border: '1px solid #d2d7df',
+                                        border: '1px solid var(--cmds-docs-color-border-input)',
                                         borderRadius: '3px',
                                         height: '3rem',
                                         marginTop: '0.5rem',
@@ -188,14 +188,14 @@ const Dialogs = () => {
                             <div
                                 style={{
                                     alignItems: 'center',
-                                    borderTop: '1px solid #e9ebef',
+                                    borderTop: '1px solid var(--cmds-docs-color-border)',
                                     display: 'flex',
                                     flexDirection: 'row',
                                     padding: '1.5rem 2rem',
                                 }}>
                                 <div
                                     style={{
-                                        backgroundColor: 'rgb(232, 232, 232)',
+                                        backgroundColor: 'var(--cmds-docs-button-background-color)',
                                         borderRadius: '3px',
                                         lineHeight: '1.5',
                                         marginRight: '24px',
@@ -216,14 +216,14 @@ const Dialogs = () => {
                 <div
                     style={{
                         alignItems: 'center',
-                        background: 'rgb(189, 189, 203)',
+                        background: 'var(--cmds-docs-ui-pattern-background)',
                         display: 'flex',
                         justifyContent: 'center',
                         minHeight: '550px',
                     }}>
                     <div
                         style={{
-                            background: '#fff',
+                            background: 'var(--cmds-docs-color-white)',
                             borderRadius: '8px 8px 0 0',
                             display: 'flex',
                             flexDirection: 'column',
@@ -234,7 +234,7 @@ const Dialogs = () => {
                         }}>
                         <div
                             style={{
-                                borderBottom: '1px solid #e9ebef',
+                                borderBottom: '1px solid var(--cmds-docs-color-border)',
                                 display: 'flex',
                                 justifyContent: 'space-between',
                                 padding: '1.5rem 2rem',
@@ -252,7 +252,7 @@ const Dialogs = () => {
                             <div style={{fontSize: '16px'}}>Your name</div>
                             <div
                                 style={{
-                                    border: '1px solid #d2d7df',
+                                    border: '1px solid var(--cmds-docs-color-border-input)',
                                     borderRadius: '3px',
                                     height: '3rem',
                                     marginTop: '0.5rem',
@@ -261,7 +261,7 @@ const Dialogs = () => {
                             <div style={{fontSize: '16px', paddingTop: '16px'}}>Your address</div>
                             <div
                                 style={{
-                                    border: '1px solid #d2d7df',
+                                    border: '1px solid var(--cmds-docs-color-border-input)',
                                     borderRadius: '3px',
                                     height: '3rem',
                                     marginTop: '0.5rem',
@@ -280,14 +280,14 @@ const Dialogs = () => {
                         <div
                             style={{
                                 alignItems: 'center',
-                                borderTop: '1px solid #e9ebef',
+                                borderTop: '1px solid var(--cmds-docs-color-border)',
                                 display: 'flex',
                                 flexDirection: 'row',
                                 padding: '1.5rem 2rem',
                             }}>
                             <div
                                 style={{
-                                    backgroundColor: 'rgb(232, 232, 232)',
+                                    backgroundColor: 'var(--cmds-docs-button-background-color)',
                                     borderRadius: '3px',
                                     lineHeight: '1.5',
                                     marginRight: '24px',
@@ -343,14 +343,14 @@ const Dialogs = () => {
                 <div
                 style={{
                     alignItems: 'center',
-                    background: 'rgb(189, 189, 203)',
+                    background: 'var(--cmds-docs-ui-pattern-background)',
                     display: 'flex',
                     justifyContent: 'center',
                     minHeight: '550px',
                 }}>
                 <div
                     style={{
-                        background: '#fff',
+                        background: 'var(--cmds-docs-color-white)',
                         borderRadius: '8px',
                         display: 'flex',
                         flexDirection: 'column',
@@ -359,7 +359,7 @@ const Dialogs = () => {
                     }}>
                     <div
                         style={{
-                            borderBottom: '1px solid #e9ebef',
+                            borderBottom: '1px solid var(--cmds-docs-color-border)',
                             display: 'flex',
                             justifyContent: 'space-between',
                             padding: '1.5rem 2rem',
@@ -389,10 +389,10 @@ const Dialogs = () => {
                                 flexDirection: 'column',
                                 alignItems: 'center',
                                 padding: '24px',
-                                boxShadow: '0 0 0 2px #e9ebef',
+                                boxShadow: '0 0 0 2px var(--cmds-docs-color-border)',
                                 borderRadius: '3px',
                             }}>
-                            <div style={{width: '192px', height: '192px', background: '#e9ebef'}}></div>
+                            <div style={{width: '192px', height: '192px', background: 'var(--cmds-docs-ui-pattern-background-secondary)'}}></div>
                             <div style={{textAlign: 'center'}}>
                                 <p
                                     style={{
@@ -416,10 +416,10 @@ const Dialogs = () => {
                                 flexDirection: 'column',
                                 alignItems: 'center',
                                 padding: '24px',
-                                boxShadow: '0 0 0 2px #e9ebef',
+                                boxShadow: '0 0 0 2px var(--cmds-docs-color-border)',
                                 borderRadius: '3px',
                             }}>
-                            <div style={{width: '192px', height: '192px', background: '#e9ebef'}}></div>
+                            <div style={{width: '192px', height: '192px', background: 'var(--cmds-docs-ui-pattern-background-secondary)'}}></div>
                             <div style={{textAlign: 'center'}}>
                                 <p
                                     style={{
@@ -443,10 +443,10 @@ const Dialogs = () => {
                                 flexDirection: 'column',
                                 alignItems: 'center',
                                 padding: '24px',
-                                boxShadow: '0 0 0 2px #e9ebef',
+                                boxShadow: '0 0 0 2px var(--cmds-docs-color-border)',
                                 borderRadius: '3px',
                             }}>
-                            <div style={{width: '192px', height: '192px', background: '#e9ebef'}}></div>
+                            <div style={{width: '192px', height: '192px', background: 'var(--cmds-docs-ui-pattern-background-secondary)'}}></div>
                             <div style={{textAlign: 'center'}}>
                                 <p
                                     style={{

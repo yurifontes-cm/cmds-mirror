@@ -7,7 +7,7 @@ interface LayoutContent {
 
 const LayoutContent = ({children, guideSlot}: LayoutContent) => {
     return (
-        <div style={{background: '#bdbdcb', flexGrow: 1, height: '100%', minHeight: '400px', position: 'relative'}}>
+        <div style={{background: 'var(--cmds-docs-css-library-background)', flexGrow: 1, height: '100%', minHeight: '400px', position: 'relative'}}>
             {guideSlot}
             <div>{children}</div>
         </div>

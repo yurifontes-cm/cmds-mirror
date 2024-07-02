@@ -7,7 +7,7 @@ interface LayoutCardItem {
 
 const LayoutCardItem = ({children, guideSlot}: LayoutCardItem) => {
     return (
-        <div style={{background: '#e6e6e6', width: '100%', height: '283px', position: 'relative'}}>
+        <div style={{background: 'var(--cmds-docs-css-library-background)', width: '100%', height: '283px', position: 'relative'}}>
             {guideSlot}
             <div>{children}</div>
         </div>

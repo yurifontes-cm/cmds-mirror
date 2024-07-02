@@ -1,3 +1,8 @@
+.cmds-docs-search {
+    --cmds-g-form-background-color: var(--cmds-docs-background-color);
+    --cmds-g-form-border-color: var(--cmds-docs-color-border-input);
+}
+
 .cmds-docs-search .cmds-input {
     border-radius: 3px;
     box-shadow: inset 0 0 0 1px var(--cmds-docs-color-border-darker);
@@ -5,7 +10,7 @@
 }
 
 .cmds-docs-search .cmds-input:focus {
-    box-shadow: inset 0 0 0 1px #509cf6;
+    box-shadow: inset 0 0 0 1px var(--cmds-docs-color-focus-ring);
 }
 
 .cmds-docs-search .cmds-input__icon {

@@ -54,18 +54,25 @@
     --cmds-docs-color-white: #fff;
 
     /** border colours */
-    --cmds-docs-color-border: #ebecff;
+    --cmds-docs-color-border: #dfe6ed;
     --cmds-docs-color-border-other: #e5e9ec;
     --cmds-docs-color-border-dark: #ddd;
     --cmds-docs-color-border-darker: #c1cbd4;
+    --cmds-docs-color-border-input: #d2d7df;
+    --cmds-docs-color-border-kbd: #eff6fa;
+    --cmds-docs-color-border-swatch: rgba(0, 0, 0, 0.2);
 
     /** background colours */
     --cmds-docs-background-color-dark: #36414e;
+    --cmds-docs-background-color-input: rgba(229, 233, 236, 0.35);
 
     /** text colours */
+    --cmds-docs-color-text: #556575;
     --cmds-docs-color-text-heavy: #2a2941;
     --cmds-docs-color-text-light: #5a6979;
     --cmds-docs-color-text-highlight: #1d2b36;
+    --cmds-docs-color-text-dark: #253642;
+    --cmds-docs-color-text-search-item-action: #8aaac0;
 
     /* link colours */
     --cmds-docs-color-link: #216a9b;
@@ -76,11 +83,15 @@
     --cmds-docs-color-link-sidebar-active: #1d2b36;
     --cmds-docs-color-border-link-sidebar-active: #b8d8ef;
 
+    --cmds-docs-color-focus-ring: #63b1f9;
+
     /* buttons */
+    --cmds-docs-button-background-color: #e8e8e8;
     --cmds-docs-primary-button-background-color: #d8edfc;
     --cmds-docs-primary-button-hover-background-color: #e4f4ff;
 
     /* UI element colours */
+    --cmds-docs-logo-color: #000;
     --cmds-docs-color-background-overlay: rgba(229, 233, 236, 0.75);
     --cmds-docs-color-background-panel: #f9fafa;
     --cmds-docs-color-code: #216a9b;
@@ -91,6 +102,16 @@
     --cmds-docs-color-library-icon: #e1e1e4;
 
     --cmds-docs-caption-color: #5a6979;
+    --cmds-docs-infotip-background: #2a2941;
+    --cmds-docs-infotip-color: #fff;
+
+    /* ui pattern specific stuff */
+    --cmds-docs-css-library-background: #e1e1e4;
+    --cmds-docs-css-library-position-color: var(--cmds-docs-color-text);
+    --cmds-docs-ui-pattern-background: #bdbdcb;
+    --cmds-docs-ui-pattern-background-light: #fafafa;
+    --cmds-docs-ui-pattern-background-secondary: #e9ebef;
+    --cmds-docs-ui-pattern-link: #1a6ee4;
 
     /** alert boxes etc */
     --cmds-docs-border-radius: 0px;
@@ -225,7 +246,7 @@
 
 .cmds-docs-typography p {
     font-size: var(--cmds-docs-font-size-16);
-    color: #556575;
+    color: var(--cmds-docs-color-text);
     line-height: var(--cmds-docs-line-height-paragraph);
     margin: var(--cmds-docs-spacing-24) 0;
     max-width: var(--cmds-docs-dimensions-column-max-width);
@@ -249,7 +270,7 @@
 }
 
 .cmds-docs-typography ul {
-    color: #556575;
+    color: var(--cmds-docs-color-text);
     margin-top: 12px;
     max-width: var(--cmds-docs-dimensions-column-max-width);
 }
@@ -328,7 +349,7 @@ strong {
 
 kbd {
     background-color: var(--cmds-docs-color-link-hover-background);
-    border: 1px solid var(--cmds-docs-color-border-link-sidebar-active);
+    border: 1px solid var(--cmds-docs-color-border-kbd);
     border-radius: var(--cmds-docs-border-radius-round);
     color: var(--cmds-docs-color-link);
     font-family: inherit;

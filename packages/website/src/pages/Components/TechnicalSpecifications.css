@@ -140,6 +140,7 @@
 }
 
 .cmds-docs-changelog__block h4 {
+    color: inherit;
     padding-bottom: var(--cmds-docs-spacing-12);
     font-weight: 500;
 }

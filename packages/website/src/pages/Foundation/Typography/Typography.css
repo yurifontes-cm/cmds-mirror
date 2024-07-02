@@ -55,6 +55,7 @@
 }
 
 .cmds-docs-typography-section__size-value-title {
+    color: inherit;
     font-size: var(--cmds-docs-font-size-18);
     font-weight: var(--cmds-docs-font-weight-heavy);
 }

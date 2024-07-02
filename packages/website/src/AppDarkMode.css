@@ -1,0 +1,101 @@
+.cmds-docs-html.cmds-docs-html--dark {
+    background-color: #161522;
+    color: #fff;
+    --cmds-docs-background-color: #161522;
+
+    --cmds-docs-background-color-dark: #bebddc;
+    --cmds-docs-background-color-input: #222035;
+
+    --cmds-docs-logo-color: #fff;
+
+    --cmds-docs-color-text: #fff;
+    --cmds-docs-color-text-heavy: #fff;
+    --cmds-docs-color-text-light: #fff;
+    --cmds-docs-color-text-dark: #fff;
+    --cmds-docs-color-text-highlight: #343354;
+    --cmds-docs-color-text-search-item-action: #9c9af0;
+    --cmds-docs-color-code-highlight: #343354;
+
+    --cmds-docs-caption-color: #fff;
+
+    --cmds-docs-color-link: #9c9af0;
+    --cmds-docs-color-link-hover-background: #2a2941;
+    --cmds-docs-color-focus-ring: #9c9af0;
+
+    --cmds-docs-button-background-color: #48487f;
+    --cmds-docs-primary-button-background-color: #2c2b47;
+    --cmds-docs-primary-button-hover-background-color: #454371;
+
+    --cmds-docs-infotip-background: #4f4c6e;
+    --cmds-docs-infotip-color: #fff;
+
+    --cmds-docs-color-background-panel: #201f2f;
+    --cmds-docs-toggle-nib-background-color: #fff;
+    --cmds-docs-toggle-hover-background-color: #201f2f;
+    --cmds-docs-color-link-underline: #6a6895;
+
+    --cmds-docs-color-background-link-sidebar-active: #2c2b47;
+    --cmds-docs-color-border-link-sidebar-active: #7471af;
+    --cmds-docs-color-link-sidebar-active: #fff;
+
+    --cmds-docs-color-background-overlay: rgba(51, 49, 78, 0.83);
+
+    --cmds-docs-color-white: #161522;
+    --cmds-docs-color-border: #3c3b55;
+    --cmds-docs-color-border-dark: #38384d;
+    --cmds-docs-color-border-other: #2a2941;
+    --cmds-docs-color-border-input: #706f79;
+    --cmds-docs-color-border-kbd: #38384d;
+    --cmds-docs-color-border-swatch: rgba(255, 255, 255, 0.3);
+
+    --cmds-docs-mark-color: #9c9af0;
+    --cmds-docs-mark-background: #2a2941;
+
+    --cmds-docs-usage-panel-background-color: #201f2f;
+    --cmds-docs-usage-correct-border-color: #5d8f54;
+    --cmds-docs-usage-incorrect-border-color: #c05449;
+
+    --cmds-docs-ui-pattern-background: #282640;
+    --cmds-docs-ui-pattern-background-light: #282640;
+    --cmds-docs-ui-pattern-background-secondary: #4f4c6e;
+    --cmds-docs-ui-pattern-link: #dcdcf2;
+
+    --cmds-docs-css-library-background: #4f4c6e;
+    --cmds-docs-color-library-icon: #4f4c6e;
+    --cmds-docs-css-library-position-color: #161522;
+
+    --cmds-docs-color-code: #9c9af0;
+
+    /** overrides **/
+    .cmds-docs-component-categories {
+        .cmds-tabs__title {
+            color: #fff;
+        }
+    }
+}
+
+.cmds-docs.cmds-docs--dark-mode {
+    background-color: #161522;
+
+    .cmds-docs-alert,
+    .cmds-docs-example-panel .cmds-docs-example-render {
+        background-color: #161522;
+    }
+
+    .cmds-docs-sidebar {
+        background-color: #161522;
+    }
+
+    /** overrides **/
+    .cmds-docs-table-patterns .cmds-td {
+        --cmds-g-color-text-primary: #fff;
+    }
+
+    .cmds-docs-intro-preview,
+    .cmds-docs-example-controls__items,
+    .cmds-docs-example-render__inner {
+        --cmds-g-color-text-primary: #fff;
+        --solar-interface-checkbox-label-text-color: #fff;
+        --solar-interface-radio-label-text-color: #fff;
+    }
+}

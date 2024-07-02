@@ -5,14 +5,14 @@
 .cmds-docs-guideline h2 {
     font-size: 24px;
     margin-bottom: 20px;
-    color: #253642;
+    color: var(--cmds-docs-color-text-dark);
     font-weight: 500;
 }
 
 .cmds-docs-guideline p {
     font-size: 16px;
     line-height: 1.8;
-    color: #556575;
+    color: var(--cmds-docs-color-text);
 }
 
 .cmds-docs-guideline > p + p {

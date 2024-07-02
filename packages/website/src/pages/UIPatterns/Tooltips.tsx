@@ -72,7 +72,7 @@ const Tooltips = () => {
                             }}>
                             <span className="c-tooltips-patterns__tooltip-arrow"></span>
                             <div style={{marginBottom: '16px'}}>Compares the number of unique opens to emails delivered.</div>
-                            <div>Open rates are only estimates. <div style={{color: '#1a6ee4', textDecoration: 'underline'}}>Learn more</div></div>
+                            <div>Open rates are only estimates. <div style={{color: 'var(--cmds-docs-ui-pattern-link)', textDecoration: 'underline'}}>Learn more</div></div>
                         </div>
                     </div>
                     <figcaption>An example of a tooltip triggered on click</figcaption>
@@ -136,7 +136,7 @@ const Tooltips = () => {
                                 }}></span>
                             <div>Manage plain text version</div>
                         </div>
-                        <div style={{border: '1px solid #d2d7df', borderRadius:'3px', color: '#434d5d', marginTop: '16px', padding: '8px'}}>
+                        <div style={{border: '1px solid #d2d7df', borderRadius:'3px', color: 'var(--cmds-g-color-text-primary)', marginTop: '16px', padding: '8px'}}>
                             <FileTextIcon size="base" />
                         </div>
                     </div>
