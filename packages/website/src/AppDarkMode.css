@@ -66,8 +66,8 @@
 
     --cmds-docs-color-code: #9c9af0;
 
-    --cmds-docs-layout-example-border-color: #cecde9;
-    --cmds-docs-layout-example-text-color: #fff;
+    /* --cmds-docs-layout-example-border-color: #cecde9;
+    --cmds-docs-layout-example-text-color: #fff; */
 
     /** overrides **/
     .cmds-docs-component-categories {

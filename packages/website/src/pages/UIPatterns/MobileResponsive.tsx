@@ -149,12 +149,14 @@ const MobileResponsive = () => {
                             guideSlot={
                                 <React.Fragment>
                                     <LayoutSpacing
+                                        id="mobile_page_wrapper_a"
                                         isActive={isMainLayoutSpacingActive}
                                         height="100%"
                                         width="var(--cmds-docs-layout-scaled-24)"
                                         text="24"
                                     />
                                     <LayoutSpacing
+                                        id="mobile_page_wrapper_b"
                                         isActive={isMainLayoutSpacingActive}
                                         right="0px"
                                         left="auto"
@@ -168,6 +170,7 @@ const MobileResponsive = () => {
                                 guideSlot={
                                     <React.Fragment>
                                         <LayoutSpacing
+                                            id="mobile_page_header_a"
                                             isActive={isMainLayoutSpacingActive}
                                             height="var(--cmds-docs-layout-scaled-48)"
                                             width="100%"
@@ -175,6 +178,7 @@ const MobileResponsive = () => {
                                             styles={{borderLeft: '0', borderRight: '0'}}
                                         />
                                         <LayoutSpacing
+                                            id="mobile_page_header_b"
                                             isActive={isMainLayoutSpacingActive}
                                             top="auto"
                                             bottom="0px"
@@ -201,6 +205,7 @@ const MobileResponsive = () => {
                                 guideSlot={
                                     <React.Fragment>
                                         <LayoutSpacing
+                                            id="mobile_layout_page_content"
                                             isActive={isMainLayoutSpacingActive}
                                             top="20px"
                                             height="var(--cmds-docs-layout-scaled-24)"
@@ -214,12 +219,13 @@ const MobileResponsive = () => {
                                 <LayoutContent
                                     guideSlot={
                                         <LayoutSpacing
+                                            id="layout_content"
                                             isActive={isMainLayoutSpacingActive}
                                             height="100%"
                                             width="100%"
                                             text="100%"
-                                            right="0"
-                                            left="auto"
+                                            right="0px"
+                                            left="0px"
                                             styles={{borderTop: '0', borderRight: '0'}}
                                         />
                                     }></LayoutContent>

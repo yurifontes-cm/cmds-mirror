@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 
 interface LayoutSpacing {
+    id: string;
     width: string;
     height: string;
     top?: string;
@@ -13,6 +14,7 @@ interface LayoutSpacing {
 }
 
 const LayoutSpacing = ({
+    id,
     isActive,
     text = '',
     width,
@@ -25,6 +27,7 @@ const LayoutSpacing = ({
 }: LayoutSpacing) => {
     return isActive ? (
         <div
+            id={id}
             className="cmds-docs-layout-spacing"
             style={{
                 width,
@@ -36,6 +39,7 @@ const LayoutSpacing = ({
                 ...styles,
             }}>
             <div
+                id={`${id}__inner`}
                 className="cmds-docs-layout-spacing__inner">
                 {text}
             </div>

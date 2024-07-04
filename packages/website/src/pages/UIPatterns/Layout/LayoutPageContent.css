@@ -4,8 +4,8 @@
 }
 
 .cmds-docs-layout-example__page-content-inner {
+    background: #e1e1e4;
     color: #000;
-    background: var(--cmds-docs-css-library-background);
     display: flex;
     width: 100%;
 }
