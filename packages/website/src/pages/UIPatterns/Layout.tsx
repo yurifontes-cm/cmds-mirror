@@ -87,18 +87,22 @@ const Layout = () => {
                         guideSlot={
                             <React.Fragment>
                                 <LayoutSpacing
+                                    id="wrapper_a"
                                     isActive={isMainLayoutSpacingActive}
                                     height="100%"
                                     width="var(--cmds-docs-layout-scaled-48)"
                                     text="48"
+                                    styles={{color: 'var(--cmds-docs-layout-example-inverse-text-color)'}}
                                 />
                                 <LayoutSpacing
+                                    id="wrapper_b"
                                     isActive={isMainLayoutSpacingActive}
                                     right="0px"
                                     left="auto"
                                     height="100%"
                                     width="var(--cmds-docs-layout-scaled-48)"
                                     text="48"
+                                    styles={{color: 'var(--cmds-docs-layout-example-inverse-text-color)'}}
                                 />
                             </React.Fragment>
                         }>
@@ -106,20 +110,22 @@ const Layout = () => {
                             guideSlot={
                                 <React.Fragment>
                                     <LayoutSpacing
+                                        id="header_a"
                                         isActive={isMainLayoutSpacingActive}
                                         height="var(--cmds-docs-layout-scaled-48)"
                                         width="100%"
                                         text="48"
-                                        styles={{borderLeft: '0', borderRight: '0'}}
+                                        styles={{borderLeft: '0', borderRight: '0', color: 'var(--cmds-docs-layout-example-inverse-text-color)'}}
                                     />
                                     <LayoutSpacing
+                                        id="header_b"
                                         isActive={isMainLayoutSpacingActive}
                                         top="auto"
                                         bottom="0px"
                                         height="var(--cmds-docs-layout-scaled-48)"
                                         width="100%"
                                         text="48"
-                                        styles={{borderLeft: '0', borderRight: '0'}}
+                                        styles={{borderLeft: '0', borderRight: '0', color: 'var(--cmds-docs-layout-example-inverse-text-color)'}}
                                     />
                                 </React.Fragment>
                             }>
@@ -130,11 +136,12 @@ const Layout = () => {
                             <LayoutSidebar
                                 guideSlot={
                                     <LayoutSpacing
+                                        id="sidebar"
                                         isActive={isMainLayoutSpacingActive}
                                         height="100%"
                                         width="100%"
                                         text="173"
-                                        styles={{borderTop: '0', borderLeft: '0', borderRight: '0'}}
+                                        styles={{borderTop: '0', borderLeft: '0', borderRight: '0', color: 'var(--cmds-docs-layout-example-inverse-text-color)'}}
                                     />
                                 }
                             />
@@ -143,6 +150,7 @@ const Layout = () => {
                                 guideSlot={
                                     <React.Fragment>
                                         <LayoutSpacing
+                                            id="content_a"
                                             isActive={isMainLayoutSpacingActive}
                                             height="100%"
                                             width="var(--cmds-docs-layout-scaled-32)"
@@ -150,6 +158,7 @@ const Layout = () => {
                                             styles={{borderTop: '0'}}
                                         />
                                         <LayoutSpacing
+                                            id="content_b"
                                             isActive={isMainLayoutSpacingActive}
                                             height="100%"
                                             width="100%"
@@ -207,18 +216,22 @@ const Layout = () => {
                         guideSlot={
                             <React.Fragment>
                                 <LayoutSpacing
+                                    id="focus_header_a"
                                     isActive={isFocusLayoutSpacingActive}
                                     height="100%"
                                     width="var(--cmds-docs-layout-scaled-48)"
                                     text="48"
+                                    styles={{color: 'var(--cmds-docs-layout-example-inverse-text-color)'}}
                                 />
                                 <LayoutSpacing
+                                    id="focus_header_b"
                                     isActive={isFocusLayoutSpacingActive}
                                     right="0px"
                                     left="auto"
                                     height="100%"
                                     width="var(--cmds-docs-layout-scaled-48)"
                                     text="48"
+                                    styles={{color: 'var(--cmds-docs-layout-example-inverse-text-color)'}}
                                 />
                             </React.Fragment>
                         }>
@@ -229,7 +242,7 @@ const Layout = () => {
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
                             }}>
-                            <div>Back</div>
+                            <div style={{color: '#000'}}>Back</div>
                             <LayoutPagePrimaryButton />
                         </div>
                     </LayoutFocusHeader>
@@ -237,18 +250,22 @@ const Layout = () => {
                         guideSlot={
                             <React.Fragment>
                                 <LayoutSpacing
+                                    id="focus_wrapper_a"
                                     isActive={isFocusLayoutSpacingActive}
                                     height="100%"
                                     width="var(--cmds-docs-layout-scaled-48)"
                                     text="48"
+                                    styles={{color: 'var(--cmds-docs-layout-example-inverse-text-color)'}}
                                 />
                                 <LayoutSpacing
+                                    id="focus_wrapper_b"
                                     isActive={isFocusLayoutSpacingActive}
                                     right="0px"
                                     left="auto"
                                     height="100%"
                                     width="var(--cmds-docs-layout-scaled-48)"
                                     text="48"
+                                    styles={{color: 'var(--cmds-docs-layout-example-inverse-text-color)'}}
                                 />
                             </React.Fragment>
                         }>
@@ -257,6 +274,7 @@ const Layout = () => {
                                 guideSlot={
                                     <React.Fragment>
                                         <LayoutSpacing
+                                            id="focus_layout_content"
                                             isActive={isFocusLayoutSpacingActive}
                                             height="100%"
                                             width="100%"
@@ -316,12 +334,14 @@ const Layout = () => {
                         guideSlot={
                             <React.Fragment>
                                 <LayoutSpacing
+                                    id="tube_wrapper_a"
                                     isActive={isCenterLayoutSpacingActive}
                                     height="100%"
                                     width="var(--cmds-docs-layout-scaled-48)"
                                     text="48"
                                 />
                                 <LayoutSpacing
+                                    id="tube_wrapper_b"
                                     isActive={isCenterLayoutSpacingActive}
                                     right="0px"
                                     left="auto"
@@ -336,6 +356,7 @@ const Layout = () => {
                                 <LayoutCenterColumn
                                     guideSlot={
                                         <LayoutSpacing
+                                            id="tube_content_a"
                                             isActive={isCenterLayoutSpacingActive}
                                             height="100%"
                                             width="100%"
@@ -392,12 +413,14 @@ const Layout = () => {
                         guideSlot={
                             <React.Fragment>
                                 <LayoutSpacing
+                                    id="card_wrapper_a"
                                     isActive={isCardLayoutSpacingActive}
                                     height="100%"
                                     width="var(--cmds-docs-layout-scaled-48)"
                                     text="48"
                                 />
                                 <LayoutSpacing
+                                    id="card_wrapper_b"
                                     isActive={isCardLayoutSpacingActive}
                                     right="0px"
                                     left="auto"
@@ -412,6 +435,7 @@ const Layout = () => {
                                 guideSlot={
                                     <React.Fragment>
                                         <LayoutSpacing
+                                            id="card_content_a"
                                             isActive={isCardLayoutSpacingActive}
                                             height="100%"
                                             width="var(--cmds-docs-layout-scaled-48"
@@ -420,6 +444,7 @@ const Layout = () => {
                                             left="226px"
                                         />
                                         <LayoutSpacing
+                                            id="card_content_b"
                                             isActive={isCardLayoutSpacingActive}
                                             height="var(--cmds-docs-layout-scaled-48"
                                             width="100%"

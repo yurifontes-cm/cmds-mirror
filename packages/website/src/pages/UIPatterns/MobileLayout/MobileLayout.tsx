@@ -6,7 +6,7 @@ interface MobileLayout {
 
 const MobileLayout = ({children}: MobileLayout) => {
     return (
-        <div className="cmds-docs-cm-mobile-layout" style={{height: 'auto', width: '365px'}}>
+        <div className="cmds-docs-cm-mobile-layout">
             {children}
         </div>
     );
