@@ -28,7 +28,7 @@ interface TabsProps {
     /**
      * Adds visual styling to the component.
      */
-    appearance: 'dark' | 'lozenge' | 'lozenge-unbordered';
+    appearance: 'default' | 'dark' | 'lozenge' | 'lozenge-unbordered';
     /**
      * A unique identifier for the component. Required for a qa hook.
      */

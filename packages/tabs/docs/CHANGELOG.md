@@ -1,3 +1,6 @@
+#### 15.0.0 (5 Jul 2024)
+* Change: Supplementary text colour to match primary text colour.
+
 #### 14.0.2 (19 Mar 2024)
 * Fix: Update `aria-labelledby` on tab panel to map correctly to tab.
 

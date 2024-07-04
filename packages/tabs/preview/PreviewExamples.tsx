@@ -8,7 +8,11 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Dark',
+                name: 'Default (fomerly Dark)',
+                id: 'default',
+            },
+            {
+                name: 'Dark (same as default)',
                 id: 'dark',
             },
             {
@@ -37,6 +41,10 @@ const controls = [
             {
                 name: 'Multiple sets of tabs',
                 id: 'hasMultipleTabs',
+            },
+            {
+                name: 'Dark mode test',
+                id: 'darkModeTest',
             },
         ],
     },
@@ -198,7 +206,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     };
 
     return (
-        <div style={{width: '100%'}}>
+        <div className={exampleState.darkModeTest ? 'c-preview-dark-mode' : ''} style={{width: '100%'}}>
             <p style={{marginBottom: '2rem'}}>Paragraph hello <a href="#">test link</a></p>
             <Tabs
                 id="example-tabs"

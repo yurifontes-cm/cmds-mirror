@@ -10,13 +10,14 @@
     flex-direction: column;
 }
 
+.cmds-tabs.cmds-tabs--appearance-default,
 .cmds-tabs.cmds-tabs--appearance-dark {
-    color: $cmds-tabs-appearance-dark-color;
+    color: var(--cmds-g-color-text-primary, $cmds-tabs-text-color);
 }
 
 .cmds-tabs__tab-list {
     align-items: flex-end;
-    border-bottom: 1px solid $cmds-tabs-tab-list-border-color;
+    border-bottom: 1px solid var(--cmds-g-color-border-primary-dark, $cmds-tabs-tab-list-border-color);
     display: flex;
 }
 
@@ -37,7 +38,7 @@
 }
 
 .cmds-tabs__tab:focus .cmds-tabs__tab-inner {
-    outline: 2px solid $cmds-tabs-tab-outline-color-focus;
+    outline: 2px solid var(--cmds-g-color-focus, $cmds-tabs-tab-outline-color-focus);
 }
 
 .cmds-tabs__tab.is-active .cmds-tabs__tab-inner {
@@ -45,25 +46,16 @@
 }
 
 .cmds-tabs__tab.is-active .cmds-tabs__title {
-    color: currentColor;
     font-weight: $cmds-tabs-tab-title-active-font-weight;
 }
 
-.cmds-tabs__title {
-    color: $cmds-tabs-tab-title-text-color;
-}
-
 .cmds-tabs__panel {
-    color: $cmds-tabs-panel-text-color;
+    color: var(--cmds-g-color-text-primary, $cmds-tabs-panel-text-color);
     padding-top: rem($cmds-tabs-panel-spacing-above);
 }
 
 .cmds-tabs__panel.cmds-tabs__panel--top-spacing-none {
     padding-top: 0;
-}
-
-.cmds-tabs__supplementary {
-    color: $cmds-tabs-supplementary-text-color;
 }
 
 /**
@@ -84,12 +76,12 @@
  */
 
 .cmds-tabs.cmds-tabs--appearance-lozenge {
-    color: $cmds-tabs-appearance-lozenge-color;
+    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     font-size: rem($cmds-g-font-size--base);
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab-list {
-    border-bottom: 1px solid $cmds-g-color-border-primary;
+    border-bottom: 1px solid var(--cmds-g-color-border-primary, $cmds-g-color-border-primary);
     padding-bottom: rem($cmds-g-space-base);
 }
 
@@ -114,11 +106,11 @@
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab.is-active .cmds-tabs__tab-inner,
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab.is-active:hover .cmds-tabs__tab-inner {
-    background-color: $cmds-g-color-blue-100;
+    background-color: var(--cmds-g-color-stateful-selected, $cmds-g-color-stateful-selected);
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab:hover .cmds-tabs__tab-inner {
-    background-color: $cmds-g-color-bg-light;
+    background-color: var(--cmds-g-color-bg-light, $cmds-g-color-bg-light);
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab:focus .cmds-tabs__tab-inner {
