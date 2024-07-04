@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 .cmds-tab-filters {
-    color: $cmds-tabs-appearance-lozenge-color;
+    color: var(--cmds-g-color-text-primary, $cmds-tabs-text-color);
     display: flex;
     flex-direction: column;
     font-size: rem($cmds-g-font-size--base);
@@ -56,7 +56,7 @@
 }
 
 .cmds-tab-filters__tab:hover {
-    background-color: $cmds-g-color-bg-light;
+    background-color: var(--cmds-g-color-bg-light, $cmds-g-color-bg-light);
 }
 
 .cmds-tab-filters__tab:focus-visible {
@@ -71,28 +71,22 @@
 }
 
 .cmds-tab-filters__tab:focus .cmds-tab-filters__tab-inner {
-    outline: 2px solid $cmds-tabs-tab-outline-color-focus;
+    outline: 2px solid var(--cmds-g-color-focus, $cmds-tabs-tab-outline-color-focus);
     outline-offset: 2px;
 }
 
 .cmds-tab-filters__supplementary-text {
-    color: $cmds-g-color-text-primary;
     margin-left: rem($cmds-g-space-tiny);
 }
 
 .cmds-tab-filters__title {
-    color: $cmds-g-color-text-primary;
     font-weight: $cmds-g-font-weight-bold;
 }
 
 .cmds-tab-filters__tab.is-active {
-    background-color: $cmds-g-color-blue-100;
+    background-color: var(--cmds-g-color-stateful-selected, $cmds-g-color-stateful-selected);
 }
 
 .cmds-tab-filters__tab.is-active .cmds-tab-filters__title {
     font-weight: $cmds-g-font-weight-bold;
-}
-
-.cmds-tabs-filters__button:focus .cmds-tabs-filters__title:not(.is-active) {
-    background-color: $cmds-g-color-blue-100;
 }

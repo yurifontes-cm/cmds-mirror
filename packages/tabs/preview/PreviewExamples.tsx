@@ -12,10 +12,6 @@ const controls = [
                 id: 'default',
             },
             {
-                name: 'Dark (same as default)',
-                id: 'dark',
-            },
-            {
                 name: 'Lozenge',
                 id: 'lozenge',
             },
@@ -89,9 +85,20 @@ const tabFiltersControls = [
             },
         ],
     },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Dark mode test',
+                id: 'darkModeTest',
+            },
+        ],
+    },
 ];
 
-const TabFiltersExample = () => {
+const TabFiltersExample = ({controlState: exampleState}) => {
     const [someState, changeSomeState] = useState('georgie');
     const [manyState, changeManyState] = useState('georgie1');
     const tabs = [
@@ -152,7 +159,7 @@ const TabFiltersExample = () => {
     };
 
     return (
-        <div>
+        <div className={exampleState.darkModeTest ? 'c-preview-dark-mode' : ''}>
             <div style={{marginBottom: '100px'}}>
                 Hello, see <button style={{backgroundColor: 'lavender', borderRadius: '3px', padding: '8px 12px'}}>Test button</button>
             </div>
@@ -186,7 +193,7 @@ const TabFiltersExample = () => {
 const controlSetup = {
     controls,
     defaultState: {
-        appearance: 'dark',
+        appearance: 'default',
         supplementaryText: false,
         noTopSpacing: false,
         activeTab: 'default',

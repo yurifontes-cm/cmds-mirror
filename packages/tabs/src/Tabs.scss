@@ -10,8 +10,7 @@
     flex-direction: column;
 }
 
-.cmds-tabs.cmds-tabs--appearance-default,
-.cmds-tabs.cmds-tabs--appearance-dark {
+.cmds-tabs.cmds-tabs--appearance-default {
     color: var(--cmds-g-color-text-primary, $cmds-tabs-text-color);
 }
 

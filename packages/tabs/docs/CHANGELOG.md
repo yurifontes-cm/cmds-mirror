@@ -1,4 +1,5 @@
 #### 15.0.0 (5 Jul 2024)
+* Change: Open Tabs and TabFilters up to global theming with custom props.
 * Change: Supplementary text colour to match primary text colour.
 
 #### 14.0.2 (19 Mar 2024)
