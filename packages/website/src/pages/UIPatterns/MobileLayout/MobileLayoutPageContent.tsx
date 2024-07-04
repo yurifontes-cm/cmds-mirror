@@ -7,9 +7,9 @@ interface MobileLayoutPageContent {
 
 const MobileLayoutPageContent = ({children, guideSlot}: MobileLayoutPageContent) => {
     return (
-        <div className="cmds-docs-layout-example__page-content" style={{position: 'relative'}}>
+        <div className="cmds-docs-layout-example__page-content">
             {guideSlot}
-            <div style={{width: '100%'}}>{children}</div>
+            <div className="cmds-docs-layout-example__page-content-inner">{children}</div>
         </div>
     );
 };

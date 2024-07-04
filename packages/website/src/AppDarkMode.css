@@ -66,6 +66,9 @@
 
     --cmds-docs-color-code: #9c9af0;
 
+    --cmds-docs-layout-example-border-color: #cecde9;
+    --cmds-docs-layout-example-text-color: #fff;
+
     /** overrides **/
     .cmds-docs-component-categories {
         .cmds-tabs__title {
@@ -75,7 +78,13 @@
 }
 
 .cmds-docs.cmds-docs--dark-mode {
+
+    /* cmds specific stuff */
+    --cmds-g-color-text-primary: #fff;
+
     background-color: #161522;
+
+
 
     .cmds-docs-alert,
     .cmds-docs-example-panel .cmds-docs-example-render {

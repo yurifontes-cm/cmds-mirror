@@ -1,5 +1,29 @@
+:root {
+
+    --cmds-docs-layout-example-border-color: #6d6c7d;
+    --cmds-docs-layout-example-text-color: #000;
+
+}
 .cmds-docs-layout-example {
+    background: #fff;
     position: relative;
     width: 100%;
     border: 1px solid var(--cmds-docs-color-border);
+}
+
+
+.cmds-docs-layout-spacing {
+    border: 1px dashed var(--cmds-docs-layout-example-border-color);
+    color: var(--cmds-docs-layout-example-text-color);
+    font-size: 10px;
+    opacity: 0.75;
+    position: absolute;
+    z-index: 100;
+}
+
+.cmds-docs-layout-spacing__inner {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    height: 100%;
 }

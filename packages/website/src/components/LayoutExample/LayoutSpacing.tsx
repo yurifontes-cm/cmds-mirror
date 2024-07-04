@@ -29,21 +29,14 @@ const LayoutSpacing = ({
             style={{
                 width,
                 height,
-                position: 'absolute',
-                zIndex: 100,
-                border: '1px dashed #6d6c7d',
-                opacity: 0.75,
-                color: '#000',
                 left,
                 bottom,
                 right,
                 top,
-                fontSize: '10px',
                 ...styles,
             }}>
             <div
-                className="cmds-docs-layout-spacing__inner"
-                style={{height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                className="cmds-docs-layout-spacing__inner">
                 {text}
             </div>
         </div>

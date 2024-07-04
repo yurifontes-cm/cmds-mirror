@@ -1,0 +1,11 @@
+
+.cmds-docs-layout-example__page-content {
+    position: relative;
+}
+
+.cmds-docs-layout-example__page-content-inner {
+    color: #000;
+    background: var(--cmds-docs-css-library-background);
+    display: flex;
+    width: 100%;
+}
