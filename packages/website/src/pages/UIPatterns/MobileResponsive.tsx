@@ -152,7 +152,7 @@ const MobileResponsive = () => {
                                         id="mobile_page_wrapper_a"
                                         isActive={isMainLayoutSpacingActive}
                                         height="100%"
-                                        width="var(--cmds-docs-layout-scaled-24)"
+                                        width="24px"
                                         text="24"
                                     />
                                     <LayoutSpacing
@@ -161,7 +161,7 @@ const MobileResponsive = () => {
                                         right="0px"
                                         left="auto"
                                         height="100%"
-                                        width="var(--cmds-docs-layout-scaled-24)"
+                                        width="24px"
                                         text="24"
                                     />
                                 </React.Fragment>
@@ -172,7 +172,7 @@ const MobileResponsive = () => {
                                         <LayoutSpacing
                                             id="mobile_page_header_a"
                                             isActive={isMainLayoutSpacingActive}
-                                            height="var(--cmds-docs-layout-scaled-48)"
+                                            height="48px"
                                             width="100%"
                                             text="48"
                                             styles={{borderLeft: '0', borderRight: '0'}}
@@ -182,7 +182,7 @@ const MobileResponsive = () => {
                                             isActive={isMainLayoutSpacingActive}
                                             top="auto"
                                             bottom="0px"
-                                            height="var(--cmds-docs-layout-scaled-48)"
+                                            height="48px"
                                             width="100%"
                                             text="48"
                                             styles={{borderLeft: '0', borderRight: '0'}}
@@ -203,32 +203,22 @@ const MobileResponsive = () => {
                             </MobileLayoutPageHeader>
                             <MobileLayoutPageContent
                                 guideSlot={
-                                    <React.Fragment>
-                                        <LayoutSpacing
-                                            id="mobile_layout_page_content"
-                                            isActive={isMainLayoutSpacingActive}
-                                            top="20px"
-                                            height="var(--cmds-docs-layout-scaled-24)"
-                                            width="100%"
-                                            text="24"
-                                            styles={{borderLeft: '0', borderRight: '0'}}
-                                        />
-                                    </React.Fragment>
+                                    <LayoutSpacing
+                                        id="mobile_layout_page_content"
+                                        isActive={isMainLayoutSpacingActive}
+                                        top="24px"
+                                        height="24px"
+                                        width="100%"
+                                        text="24"
+                                        styles={{borderLeft: '0', borderRight: '0', background: '#fff'}}
+                                    />
                                 }>
-                                <MobileLayoutSubNavigation />
-                                <LayoutContent
-                                    guideSlot={
-                                        <LayoutSpacing
-                                            id="layout_content"
-                                            isActive={isMainLayoutSpacingActive}
-                                            height="100%"
-                                            width="100%"
-                                            text="100%"
-                                            right="0px"
-                                            left="0px"
-                                            styles={{borderTop: '0', borderRight: '0'}}
-                                        />
-                                    }></LayoutContent>
+                                <div style={{height: '400px', width: '100%'}}>
+                                    <div style={{background: 'rgb(209, 226, 252)', height: '20px', width: '100%', paddingBottom: '24px', borderBottom: '24px solid #fff'}}></div>
+                                    {isMainLayoutSpacingActive ? <div style={{fontSize: '10px', position: 'absolute', left: '0px', right: '0px', height: '100%', display: 'flex', alignItems: 'center', top: '0px', justifyContent: 'center'}}>
+                                        <div>100%</div>
+                                    </div> : null}
+                                </div>
                             </MobileLayoutPageContent>
                         </MobileLayoutPageWrapper>
                     </MobileLayout>

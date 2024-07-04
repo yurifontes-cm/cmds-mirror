@@ -9,7 +9,7 @@
 }
 
 .cmds-docs--mobile-layout-page-wrapper__inner {
-    padding-left: var(--cmds-docs-layout-scaled-24);
-    padding-right: var(--cmds-docs-layout-scaled-24);
+    padding-left: 24px;
+    padding-right: 24px;
     padding-bottom: 0;
 }
