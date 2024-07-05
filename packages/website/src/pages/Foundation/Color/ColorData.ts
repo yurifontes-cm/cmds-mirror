@@ -5,7 +5,7 @@ export const typographyColours = [
         textColor: 'rgba(255, 255, 255, 0.8)',
         description: 'Default text color used everywhere in our application',
         title: 'Primary',
-        propertyName: '$cmds-g-color-text-primary',
+        propertyName: '--cmds-g-color-text-primary',
     },
     {
         id: 'text-secondary',
@@ -13,36 +13,14 @@ export const typographyColours = [
         textColor: 'rgba(255, 255, 255, 0.8)',
         description: 'Alternative text color',
         title: 'Secondary',
-        propertyName: '$cmds-g-color-text-secondary',
+        propertyName: '--cmds-g-color-text-secondary',
     },
-    // {
-    //     id: 'text-primary-alternate',
-    //     color: '#717a8a',
-    //     textColor: 'rgba(255, 255, 255, 0.8)',
-    //     description: 'Alternative text color, darker',
-    //     title: 'Secondary',
-    //     propertyName: '$cmds-g-color-text-secondary-dark',
-    // },
-    // {
-    //     id: 'text-medium-alternate',
-    //     color: '#8e9aad',
-    //     textColor: 'rgba(255, 255, 255, 0.8)',
-    //     description: 'Alternative text color, medium',
-    //     title: 'Tertiary',
-    //     propertyName: '$cmds-g-color-text-secondary-medium',
-    // },
-    // {
-    //     id: 'text-light-alternate',
-    //     color: '#a5afbe',
-    //     title: 'Secondary text grey light',
-    //     description: 'Alternative text',
-    // },
     {
         id: 'text-inactive',
         color: '#bcc3ce',
         description: 'Inactive text color',
         title: 'Inactive',
-        propertyName: '$cmds-g-color-text-inactive',
+        propertyName: '--cmds-g-color-text-inactive',
     },
     {
         id: 'text-error',
@@ -50,7 +28,7 @@ export const typographyColours = [
         textColor: 'rgba(255, 255, 255, 0.8)',
         description: 'Error text color',
         title: 'Error',
-        propertyName: '$cmds-g-color-text-error',
+        propertyName: '--cmds-g-color-text-error',
     },
 ];
 
@@ -61,28 +39,28 @@ export const feedbackColours = [
         textColor: 'rgba(255, 255, 255, 0.8)',
         title: 'Focus',
         description: 'Focus blue',
-        propertyName: '$cmds-g-color-blue-500',
+        propertyName: '--cmds-g-color-focus',
     },
     {
         id: 'stateful-selected-blue',
         color: '#a2c6fa',
         title: 'Focus selected and active',
         description: 'Selected and active',
-        propertyName: '$cmds-g-color-blue-300',
+        propertyName: '--cmds-g-color-stateful-selected-active',
     },
     {
         id: 'stateful-selected-light',
         color: '#d1e2fc',
         title: 'Focus selected light',
         description: 'Selected',
-        propertyName: '$cmds-g-color-blue-100',
+        propertyName: '--cmds-g-color-stateful-selected',
     },
     {
         id: 'stateful-highlight',
         color: '#f0f4fa',
         title: 'Focus highlight',
         description: 'Highlight',
-        propertyName: '$cmds-g-color-stateful-highlight',
+        propertyName: '--cmds-g-color-stateful-highlight',
     },
     {
         id: 'stateful-focus-red',
@@ -101,7 +79,7 @@ export const linksColours = [
         textColor: 'rgba(255, 255, 255, 0.8)',
         description: 'Primary link style',
         title: 'Primary',
-        propertyName: '$cmds-g-color-link',
+        propertyName: '--cmds-g-color-link',
     },
     {
         id: 'secondary-link',
@@ -109,7 +87,7 @@ export const linksColours = [
         textColor: 'rgba(255, 255, 255, 0.8)',
         description: 'Secondary link style',
         title: 'Secondary',
-        propertyName: '$cmds-g-color-link-secondary',
+        propertyName: '--cmds-g-color-link-secondary',
     },
     {
         id: 'destructive-link',
@@ -117,7 +95,7 @@ export const linksColours = [
         textColor: 'rgba(255, 255, 255, 0.8)',
         title: 'Destructive',
         description: 'Destructive link style',
-        propertyName: '$cmds-g-color-link-destructive',
+        propertyName: '--cmds-g-color-link-destructive',
     },
 ];
 
