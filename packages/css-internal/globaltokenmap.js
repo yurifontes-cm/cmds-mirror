@@ -71,13 +71,28 @@ const globalTokenMap = {
 		"actualvalue": "#f5f6f8",
 		"displayProperty": "background"
 	},
+	"$cmds-g-color-background-light": {
+		"id": "$cmds-g-color-background-light",
+		"actualvalue": "#f5f6f8",
+		"displayProperty": "background"
+	},
 	"$cmds-g-color-bg-medium": {
 		"id": "$cmds-g-color-bg-medium",
 		"actualvalue": "#e9ebef",
 		"displayProperty": "background"
 	},
+	"$cmds-g-color-background-medium": {
+		"id": "$cmds-g-color-background-medium",
+		"actualvalue": "#e9ebef",
+		"displayProperty": "background"
+	},
 	"$cmds-g-color-bg-dark": {
 		"id": "$cmds-g-color-bg-dark",
+		"actualvalue": "#434d5d",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-background-dark": {
+		"id": "$cmds-g-color-background-dark",
 		"actualvalue": "#434d5d",
 		"displayProperty": "background"
 	},
