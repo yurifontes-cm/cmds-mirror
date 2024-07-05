@@ -286,6 +286,14 @@ const primaryBackgrounds = [
         description: 'Main focus colour.',
         category: categories.color,
     }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-focus-invalid',
+        value: '#dd362a',
+        keywords: ['focus', 'invalid'],
+        description: 'Focus with invalid.',
+        category: categories.color,
+    }),
 ];
 
 const statusBackgrounds = [

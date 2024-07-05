@@ -1,3 +1,6 @@
+#### 12.1.0 (5 Jul 2024)
+* Add: `--cmds-g-color-focus-invalid` for invalid and focused state.
+
 #### 12.0.0 (30 Jan 2024)
 * Change: Update `$cmds-g-color-text-secondary-dark`, `$cmds-g-color-text-secondary-medium`, `$cmds-g-color-text-supplementary`, and `$cmds-g-color-link-secondary` to `$cmds-g-color-grey-distinct` (`#64748d`).
 * Add: New `$cmds-g-color-text-secondary` variable for `$cmds-g-color-grey-distinct` (`#64748d`).

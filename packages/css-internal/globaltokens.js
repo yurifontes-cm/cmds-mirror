@@ -323,6 +323,21 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-color-focus-invalid",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#dd362a",
+		"description": "Focus with invalid.",
+		"keywords": [
+			"focus",
+			"invalid"
+		],
+		"actualvalue": "#dd362a"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-color-bg-status-success",
 		"hidden": false,
 		"type": "global-token",

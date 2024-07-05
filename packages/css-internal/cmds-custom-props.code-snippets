@@ -143,6 +143,14 @@
 			"--cmds-g-color-focus"
 		]
 	},
+	"cmds-g-color-focus-invalid": {
+		"prefix": "--cmds-g-color-focus-invalid",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #dd362a",
+		"body": [
+			"--cmds-g-color-focus-invalid"
+		]
+	},
 	"cmds-g-color-bg-status-success": {
 		"prefix": "--cmds-g-color-bg-status-success",
 		"scope": "scss",
