@@ -1,3 +1,6 @@
+#### 12.2.0 (5 Jul 2024)
+* Add: Aliases for `$cmds-g-color-bg-dark`, `$cmds-g-color-bg-light`, and `$cmds-g-color-bg-medium` with  `$cmds-g-color-background-dark`, `$cmds-g-color-background-light` and `$cmds-g-color-background-medium` to stay consistent with `$cmds-g-color-background-primary`
+
 #### 12.1.0 (5 Jul 2024)
 * Add: `--cmds-g-color-focus-invalid` for invalid and focused state.
 
