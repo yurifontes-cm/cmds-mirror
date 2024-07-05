@@ -1,8 +1,45 @@
+// light theme
 export const typographyColours = [
     {
         id: 'primary-text',
         color: '#2a2941',
         textColor: 'rgba(255, 255, 255, 0.8)',
+        description: 'Default text color used everywhere in our application',
+        title: 'Primary',
+        propertyName: '--cmds-g-color-text-primary',
+    },
+    {
+        id: 'text-secondary',
+        color: '#64748d',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        description: 'Alternative text color',
+        title: 'Secondary',
+        propertyName: '--cmds-g-color-text-secondary',
+    },
+    {
+        id: 'text-inactive',
+        color: '#bcc3ce',
+        description: 'Inactive text color',
+        title: 'Inactive',
+        propertyName: '--cmds-g-color-text-inactive',
+    },
+    {
+        id: 'text-error',
+        color: '#ad0201',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        description: 'Error text color',
+        title: 'Error',
+        propertyName: '--cmds-g-color-text-error',
+    },
+];
+// dark theme
+
+export const typographyColoursDark = [
+    {
+        id: 'primary-text',
+        color: '#fff',
+        borderStyle: '1px solid #ddd',
+        textColor: 'rgba(0, 0, 0, 0.8)',
         description: 'Default text color used everywhere in our application',
         title: 'Primary',
         propertyName: '--cmds-g-color-text-primary',
@@ -38,7 +75,7 @@ export const feedbackColours = [
         color: '#509cf6',
         textColor: 'rgba(255, 255, 255, 0.8)',
         title: 'Focus',
-        description: 'Focus blue',
+        description: 'Focus',
         propertyName: '--cmds-g-color-focus',
     },
     {
@@ -114,21 +151,21 @@ export const backgroundColours = [
         textColor: 'rgba(255, 255, 255, 0.8)',
         title: 'Dark',
         description: 'Background grey dark',
-        propertyName: '--cmds-g-color-bg-dark',
+        propertyName: '--cmds-g-color-background-dark',
     },
     {
         id: 'background-medium',
         color: '#e9ebef',
         title: 'Medium',
         description: 'Background grey medium',
-        propertyName: '--cmds-g-color-bg-medium',
+        propertyName: '--cmds-g-color-background-medium',
     },
     {
         id: 'background-light',
         color: '#f5f6f8',
         title: 'Light',
         description: 'Background grey light',
-        propertyName: '--cmds-g-color-bg-light',
+        propertyName: '--cmds-g-color-background-light',
     },
 ];
 

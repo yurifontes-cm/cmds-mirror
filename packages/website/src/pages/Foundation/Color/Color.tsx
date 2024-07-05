@@ -1,10 +1,12 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import './Color.css';
 import {PageHeading} from '../../../components/PageHeading';
 import {ColorLayout} from './ColorLayout';
 import {ColorGroup} from './ColorGroup';
+import {Tabs, Tab} from '@cmds/tabs';
 import {
     typographyColours,
+    typographyColoursDark,
     feedbackColours,
     linksColours,
     borderColours,
@@ -36,6 +38,8 @@ const Color = () => {
         document.title = 'CMDS Website | Color';
     }, []);
 
+    const [activeTheme, setActiveTheme] = useState('light');
+
     return (
         <div>
             <PageHeading
@@ -43,22 +47,50 @@ const Color = () => {
                 introduction="Our color palette creates visual hierarchy between elements on a page, below are sets of color applied to different aspects of our user interfaces."
             />
             <div style={{marginTop: '48px'}}>
-                <ColorLayout columns={3}>
-                    <ColorGroup title="Typography" colors={typographyColours} />
-                    <ColorGroup title="Feedback" colors={feedbackColours} />
-                    <ColorGroup title="Links" colors={linksColours} />
-                </ColorLayout>
+            <Tabs
+                id="tab-theme"
+                label="Theme"
+                appearance="default"
+                activeTab={activeTheme}
+                onSelect={(tab, tabId) => {
+                        setActiveTheme(tabId as string);
 
-                <ColorLayout columns={3}>
-                    <ColorGroup title="Backgrounds" colors={backgroundColours} />
-                    <ColorGroup title="Borders" colors={borderColours} />
-                </ColorLayout>
+                    }}>
+                    <Tab topSpacing="none" id="light" title="Light theme">
+                        <ColorLayout columns={3}>
+                            <ColorGroup title="Typography" colors={typographyColours} />
+                            <ColorGroup title="Feedback" colors={feedbackColours} />
+                            <ColorGroup title="Links" colors={linksColours} />
+                        </ColorLayout>
+
+                        <ColorLayout columns={3}>
+                            <ColorGroup title="Backgrounds" colors={backgroundColours} />
+                            <ColorGroup title="Borders" colors={borderColours} />
+                        </ColorLayout>
+                    </Tab>
+
+                    <Tab topSpacing="none" id="dark" title="Dark theme">
+                        <ColorLayout columns={3}>
+                            <ColorGroup title="Typography" colors={typographyColoursDark} />
+                            <ColorGroup title="Feedback" colors={feedbackColours} />
+                            <ColorGroup title="Links" colors={linksColours} />
+                        </ColorLayout>
+
+                        <ColorLayout columns={3}>
+                            <ColorGroup title="Backgrounds" colors={backgroundColours} />
+                            <ColorGroup title="Borders" colors={borderColours} />
+                        </ColorLayout>
+                    </Tab>
+                </Tabs>
+
 
                 <ColorLayout columns={3}>
                     <ColorGroup title="Data visualization" colors={dataVizColours} />
                     <ColorGroup title="Statuses" colors={statusColours} />
                     <ColorGroup title="Code syntax" colors={codeColours} />
                 </ColorLayout>
+
+
 
                 <ColorLayout columns={4} title="Envelope primary palette">
                     <ColorGroup colors={blackColoursEnvelope} />
