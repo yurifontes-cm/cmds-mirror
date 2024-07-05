@@ -68,23 +68,17 @@
 
     /* --cmds-docs-layout-example-border-color: #cecde9;
     --cmds-docs-layout-example-text-color: #fff; */
-
-    /** overrides **/
-    .cmds-docs-component-categories {
-        .cmds-tabs__title {
-            color: #fff;
-        }
-    }
 }
 
 .cmds-docs.cmds-docs--dark-mode {
 
     /* cmds specific stuff */
     --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-stateful-selected: #4f4c6e;
+    --cmds-g-color-focus: #9c9af0;
+    --cmds-g-color-bg-light: #2c2b47;
 
     background-color: #161522;
-
-
 
     .cmds-docs-alert,
     .cmds-docs-example-panel .cmds-docs-example-render {
@@ -103,7 +97,6 @@
     .cmds-docs-intro-preview,
     .cmds-docs-example-controls__items,
     .cmds-docs-example-render__inner {
-        --cmds-g-color-text-primary: #fff;
         --solar-interface-checkbox-label-text-color: #fff;
         --solar-interface-radio-label-text-color: #fff;
     }

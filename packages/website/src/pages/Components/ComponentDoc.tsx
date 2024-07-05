@@ -128,7 +128,7 @@ const ComponentDoc = ({
                 <Tabs
                     id={`tab-${componentName}`}
                     label="Component categories"
-                    appearance="dark"
+                    appearance="default"
                     activeTab={currentTab}
                     onSelect={(tab, tabId) => {
                         setActiveTab(tabId as string);

@@ -1,9 +1,8 @@
 @import '@cmds/css-internal/index.scss';
 
 $cmds-tabs-tab-outline-color-focus: $cmds-g-color-focus;
-$cmds-tabs-appearance-dark-color: $cmds-g-color-text-primary;
-$cmds-tabs-appearance-lozenge-color: $cmds-g-color-text-primary;
-$cmds-tabs-tab-list-border-color: $cmds-g-color-grey-400;
+$cmds-tabs-text-color: $cmds-g-color-text-primary;
+$cmds-tabs-tab-list-border-color: $cmds-g-color-border-primary-dark;
 $cmds-tabs-tab-spacing-right: $cmds-g-space-large;
 $cmds-tabs-tab-label-border-thickness: 5;
 $cmds-tabs-tab-label-font-size: $cmds-g-font-size;
@@ -13,4 +12,3 @@ $cmds-tabs-tab-title-text-color: $cmds-g-color-text-primary;
 $cmds-tabs-panel-text-color: $cmds-g-color-text-primary;
 $cmds-tabs-panel-spacing-above: $cmds-g-space-small;
 $cmds-tabs-tab-label-spacing-horizontal: $cmds-g-space-small;
-$cmds-tabs-supplementary-text-color: $cmds-g-color-grey-900;

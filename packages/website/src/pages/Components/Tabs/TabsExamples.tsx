@@ -32,8 +32,8 @@ const controls = [
         viewCategories: ['tabs'],
         values: [
             {
-                name: 'Dark',
-                id: 'dark',
+                name: 'Default',
+                id: 'default',
             },
             {
                 name: 'Lozenge',
@@ -79,7 +79,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const TabsExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        appearance: 'dark',
+        appearance: 'default',
         supplementaryText: false,
         noTopSpacing: false,
         hasExtendedTab: false,

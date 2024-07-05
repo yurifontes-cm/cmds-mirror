@@ -8,8 +8,8 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Dark',
-                id: 'dark',
+                name: 'Default (fomerly Dark)',
+                id: 'default',
             },
             {
                 name: 'Lozenge',
@@ -37,6 +37,10 @@ const controls = [
             {
                 name: 'Multiple sets of tabs',
                 id: 'hasMultipleTabs',
+            },
+            {
+                name: 'Dark mode test',
+                id: 'darkModeTest',
             },
         ],
     },
@@ -81,9 +85,20 @@ const tabFiltersControls = [
             },
         ],
     },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Dark mode test',
+                id: 'darkModeTest',
+            },
+        ],
+    },
 ];
 
-const TabFiltersExample = () => {
+const TabFiltersExample = ({controlState: exampleState}) => {
     const [someState, changeSomeState] = useState('georgie');
     const [manyState, changeManyState] = useState('georgie1');
     const tabs = [
@@ -144,7 +159,7 @@ const TabFiltersExample = () => {
     };
 
     return (
-        <div>
+        <div className={exampleState.darkModeTest ? 'c-preview-dark-mode' : ''}>
             <div style={{marginBottom: '100px'}}>
                 Hello, see <button style={{backgroundColor: 'lavender', borderRadius: '3px', padding: '8px 12px'}}>Test button</button>
             </div>
@@ -178,7 +193,7 @@ const TabFiltersExample = () => {
 const controlSetup = {
     controls,
     defaultState: {
-        appearance: 'dark',
+        appearance: 'default',
         supplementaryText: false,
         noTopSpacing: false,
         activeTab: 'default',
@@ -198,7 +213,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     };
 
     return (
-        <div style={{width: '100%'}}>
+        <div className={exampleState.darkModeTest ? 'c-preview-dark-mode' : ''} style={{width: '100%'}}>
             <p style={{marginBottom: '2rem'}}>Paragraph hello <a href="#">test link</a></p>
             <Tabs
                 id="example-tabs"

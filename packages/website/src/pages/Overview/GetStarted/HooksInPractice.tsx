@@ -37,7 +37,7 @@ const HooksInPractice = () => {
                     </p>
                 </div>
             </Spacing>
-            <Tabs id="tabs-1" label="Hooks" appearance="dark">
+            <Tabs id="tabs-1" label="Hooks" appearance="default">
                 <Tab id="tab-1" title="useState">
                     <StateHelp />
                 </Tab>
