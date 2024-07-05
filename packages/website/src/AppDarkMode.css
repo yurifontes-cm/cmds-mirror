@@ -74,9 +74,11 @@
 
     /* cmds specific stuff */
     --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-text-secondary-medium: #dcdcf2;
     --cmds-g-color-stateful-selected: #4f4c6e;
     --cmds-g-color-focus: #9c9af0;
     --cmds-g-color-bg-light: #2c2b47;
+    --cmds-g-button-secondary-text-color: #fff;
 
     background-color: #161522;
 

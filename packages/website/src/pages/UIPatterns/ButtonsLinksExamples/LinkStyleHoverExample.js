@@ -1,5 +1,5 @@
 import React from 'react';
-import {Table, Th, Tr, Td} from '@cmds/table';
+import {Table, TableHeader, Th, Tr, Td} from '@cmds/table';
 import {tableActionsData, tableData} from '../TableData';
 
 const LinkStyleHoverExample = () => {
@@ -12,15 +12,17 @@ const LinkStyleHoverExample = () => {
                 position: 'relative',
             }}>
                 <div className="cmds-docs-table-patterns-rows cmds-docs-table-patterns-rows--hover" style={{
-                    color: '#434d5d',
+                    color: 'var(--cmds-g-color-text-secondary-medium)',
                     pointerEvents: 'none',
                 }}>
                     <Table id="table-docs-rows-hover" density="x-compact">
                         <thead>
-                            <tr>
-                                <Th width="16px">
-                                    <span className="cmds-docs-visuallyhidden">Select</span>
-                                </Th>
+                            <TableHeader
+                                id="table-docs-rows-hover"
+                                isSelectAllIndeterminate={false}
+                                isSelectAllChecked={() => {}}
+                                onSelectAllChange={() => {}}
+                            >
                                 <Th
                                     textAlign="left"
                                     cellSpacing="none">
@@ -38,10 +40,7 @@ const LinkStyleHoverExample = () => {
                                 <Th width="19%" textAlign="right" className="c-campaigns-table-sent">
                                     Sent
                                 </Th>
-                                <Th width="72px">
-                                    <span className="cmds-docs-visuallyhidden">Other actions</span>
-                                </Th>
-                            </tr>
+                            </TableHeader>
                         </thead>
                         <tbody>
                             {tableData.slice(4, 6).map((item, i) => (
@@ -62,8 +61,8 @@ const LinkStyleHoverExample = () => {
                                             }}>
                                             <button
                                                 style={{
-                                                    background: '#fff',
-                                                    border: '1px solid #d2d7df',
+                                                    background: 'var(--cmds-g-secondary-button-background-color)',
+                                                    border: '1px solid var(--cmds-g-color-border-primary)',
                                                     height: '32px',
                                                     borderRadius: '3px',
                                                     padding: '1px 8px',

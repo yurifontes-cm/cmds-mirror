@@ -10,7 +10,7 @@ const DestructiveLinkExample = () => {
                 position: 'relative',
             }}>
                 <div style={{
-                    color: '#434d5d',
+                    color: 'var(--cmds-docs-color-text-primary)',
                     paddingBottom: '24px',
                 }}>
                     Next billing date: 09 November
@@ -23,8 +23,8 @@ const DestructiveLinkExample = () => {
                     marginBottom: '16px',
                     padding: '16px 20px',
                 }}>
-                    <div style={{color: '#434d5d'}}>Visa ending in •271</div>
-                    <div style={{color: '#717a8a'}}>Expires 02/2024</div>
+                    <div style={{color: 'var(--cmds-docs-color-text-primary)'}}>Visa ending in •271</div>
+                    <div style={{color: 'var(--cmds-docs-color-text-primary)'}}>Expires 02/2024</div>
                 </div>
                 <div style={{
                     display: 'flex',
