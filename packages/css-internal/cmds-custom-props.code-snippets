@@ -111,6 +111,14 @@
 			"--cmds-g-color-bg-light"
 		]
 	},
+	"cmds-g-color-background-light": {
+		"prefix": "--cmds-g-color-background-light",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #f5f6f8",
+		"body": [
+			"--cmds-g-color-background-light"
+		]
+	},
 	"cmds-g-color-bg-medium": {
 		"prefix": "--cmds-g-color-bg-medium",
 		"scope": "scss",
@@ -119,12 +127,28 @@
 			"--cmds-g-color-bg-medium"
 		]
 	},
+	"cmds-g-color-background-medium": {
+		"prefix": "--cmds-g-color-background-medium",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #e9ebef",
+		"body": [
+			"--cmds-g-color-background-medium"
+		]
+	},
 	"cmds-g-color-bg-dark": {
 		"prefix": "--cmds-g-color-bg-dark",
 		"scope": "scss",
 		"description": "Global custom property interface. Default value #434d5d",
 		"body": [
 			"--cmds-g-color-bg-dark"
+		]
+	},
+	"cmds-g-color-background-dark": {
+		"prefix": "--cmds-g-color-background-dark",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #434d5d",
+		"body": [
+			"--cmds-g-color-background-dark"
 		]
 	},
 	"cmds-g-color-background-primary": {
