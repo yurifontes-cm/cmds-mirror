@@ -42,6 +42,14 @@ export const feedbackColours = [
         propertyName: '--cmds-g-color-focus',
     },
     {
+        id: 'stateful-focus-red',
+        color: '#dd362a',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        title: 'Focus invalid',
+        description: 'Focus invalid',
+        propertyName: '--cmds-g-color-focus-invalid',
+    },
+    {
         id: 'stateful-selected-blue',
         color: '#a2c6fa',
         title: 'Focus selected and active',
@@ -61,14 +69,6 @@ export const feedbackColours = [
         title: 'Focus highlight',
         description: 'Highlight',
         propertyName: '--cmds-g-color-stateful-highlight',
-    },
-    {
-        id: 'stateful-focus-red',
-        color: '#dd362a',
-        textColor: 'rgba(255, 255, 255, 0.8)',
-        title: 'Focus error',
-        description: 'Focus error',
-        propertyName: '$cmds-g-color-red-700',
     },
 ];
 
@@ -106,7 +106,7 @@ export const backgroundColours = [
         description: 'Default background',
         title: 'Base',
         borderStyle: '1px solid #ddd',
-        propertyName: '$cmds-g-color-white',
+        propertyName: '--cmds-g-color-background-primary',
     },
     {
         id: 'background-dark',
@@ -114,21 +114,21 @@ export const backgroundColours = [
         textColor: 'rgba(255, 255, 255, 0.8)',
         title: 'Dark',
         description: 'Background grey dark',
-        propertyName: '$cmds-g-color-bg-dark',
+        propertyName: '--cmds-g-color-bg-dark',
     },
     {
         id: 'background-medium',
         color: '#e9ebef',
         title: 'Medium',
         description: 'Background grey medium',
-        propertyName: '$cmds-g-color-bg-medium',
+        propertyName: '--cmds-g-color-bg-medium',
     },
     {
         id: 'background-light',
         color: '#f5f6f8',
         title: 'Light',
         description: 'Background grey light',
-        propertyName: '$cmds-g-color-bg-light',
+        propertyName: '--cmds-g-color-bg-light',
     },
 ];
 
@@ -138,21 +138,21 @@ export const borderColours = [
         color: '#d2d7df',
         title: 'Primary',
         description: 'Primary border',
-        propertyName: '$cmds-g-color-border-primary',
+        propertyName: '--cmds-g-color-border-primary',
     },
     {
         id: 'border-tertiary',
         color: '#e9ebef',
         title: 'Primary light',
         description: 'Border lighter',
-        propertyName: '$cmds-g-color-border-primary-light',
+        propertyName: '--cmds-g-color-border-primary-light',
     },
     {
         id: 'border-secondary',
         color: '#c7cdd6',
         title: 'Secondary',
         description: 'Border dark',
-        propertyName: '$cmds-g-color-border-primary-dark',
+        propertyName: '--cmds-g-color-border-primary-dark',
     },
 ];
 
