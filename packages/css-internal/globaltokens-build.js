@@ -251,6 +251,7 @@ const statusBadgeTokens = [
 const primaryBackgrounds = [
     // section - backgrounds
     createGlobalToken({
+        hidden: true,
         id: '$cmds-g-color-bg-light',
         value: '$cmds-g-color-grey-100',
         description: 'Light background colour',
@@ -258,6 +259,14 @@ const primaryBackgrounds = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-color-background-light',
+        value: '$cmds-g-color-grey-100',
+        description: 'Light background colour',
+        category: categories.background,
+    }),
+
+    createGlobalToken({
+        hidden: true,
         id: '$cmds-g-color-bg-medium',
         value: '$cmds-g-color-grey-200',
         description: 'Medium background colour',
@@ -265,7 +274,22 @@ const primaryBackgrounds = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-color-background-medium',
+        value: '$cmds-g-color-grey-200',
+        description: 'Medium background colour',
+        category: categories.background,
+    }),
+
+    createGlobalToken({
+        hidden: true,
         id: '$cmds-g-color-bg-dark',
+        value: '$cmds-g-color-grey-900',
+        description: 'Dark background colour',
+        category: categories.background,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-background-dark',
         value: '$cmds-g-color-grey-900',
         description: 'Dark background colour',
         category: categories.background,
