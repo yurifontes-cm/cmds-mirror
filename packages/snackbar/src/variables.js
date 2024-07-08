@@ -71,12 +71,6 @@ const variables = [
         displayProperty: 'background',
     },
     {
-        id: '$cmds-snackbar-box-shadow-focus',
-        'value': '0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
-    },
-    {
         id: '$cmds-snackbar-button-color',
         'value': '$cmds-g-color-teal',
         category: categories.color,

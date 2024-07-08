@@ -64,6 +64,7 @@
 }
 
 .cmds-snackbar:focus-within {
-    box-shadow: $cmds-snackbar-box-shadow-focus;
+    box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
     outline: 0;
 }

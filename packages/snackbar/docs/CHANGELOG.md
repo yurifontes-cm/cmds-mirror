@@ -1,3 +1,6 @@
+#### 3.1.0 (8 Jul 2024)
+* Update: Open up focus styling to CSS custom props that use `--cmds-g-form-focus-inner-ring-color` and `--cmds-g-form-focus-outer-ring-color`.
+
 #### 3.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 

@@ -15,6 +15,7 @@
 }
 
 .c-preview.c-preview--has-custom-properties {
+    background: red;
     --cmds-interface-snackbar-spacing-ends: 16px;
     --cmds-interface-snackbar-spacing-sides: 24px;
     --cmds-interface-snackbar-border-color: orange;
@@ -26,6 +27,8 @@
     --cmds-interface-snackbar-button-font-size: 18px;
     --cmds-interface-snackbar-icon-dimensions: 36px;
     --cmds-interface-snackbar-icon-right-spacing: 20px;
+
+    --cmds-g-form-focus-outer-ring-color: blue;
 }
 
 .c-snackbar-wrapper.c-snackbar-wrapper--is-fading {
