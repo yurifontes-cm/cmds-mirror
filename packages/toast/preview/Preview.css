@@ -7,7 +7,6 @@
 @import '@cmds/divider/dist/component.css';
 @import '@cmds/button/dist/component.css';
 @import '@cmds/close-button/dist/component.css';
-@import '@cmds/modal/dist/component.css';
 
 @font-face {
     font-family: 'Open Sans';

@@ -65,9 +65,6 @@
     --cmds-docs-css-library-position-color: #161522;
 
     --cmds-docs-color-code: #9c9af0;
-
-    /* --cmds-docs-layout-example-border-color: #cecde9;
-    --cmds-docs-layout-example-text-color: #fff; */
 }
 
 .cmds-docs.cmds-docs--dark-mode {
@@ -79,6 +76,16 @@
     --cmds-g-color-focus: #9c9af0;
     --cmds-g-color-bg-light: #2c2b47;
     --cmds-g-button-secondary-text-color: #fff;
+
+
+    --cmds-interface-toast-background-color: #201f2f;
+
+    --cmds-interface-toast-box-shadow: 0 4px 8px -4px var(--cmds-docs-color-border-other);
+    --cmds-interface-toast-border-color: var(--cmds-docs-color-border);
+    --cmds-interface-toast-appearance-success-background-color: #5d8f54;
+    --cmds-interface-toast-appearance-error-background-color: #c05449;
+    --cmds-interface-toast-appearance-caution-background-color: #f6be53;
+
 
     background-color: #161522;
 
