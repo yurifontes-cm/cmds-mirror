@@ -1844,10 +1844,10 @@
     "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
-"@cmds/snackbar@^3.0.0":
-  version "3.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/snackbar/-/snackbar-3.0.0.tgz#37f84c720c0791bd854e7fbe2a12792171a7ab63"
-  integrity sha512-8DN45hXTW3j7bnqN2xtgZnDZRqKCHXv1E4xcexGDLxddtoFHOSZwk4bQFh0Ve1v8IKm73SAz2kw8XLaq3h2ajg==
+"@cmds/snackbar@^3.1.0":
+  version "3.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/snackbar/-/snackbar-3.1.0.tgz#a2b2da112a6eb41505ab2b036f9a524575e866e5"
+  integrity sha512-cSHA+dvrqHbkYcsKTV1GcOOpXpts2dLhzzxaMPOcpDVTpNo766vky4q3KVxhvPn32+xoEnelZnqsOJV3iGkrfg==
   dependencies:
     "@cmds/css-internal" "^12.0.0"
     "@solar/react-preview-app" "^1.1.2"

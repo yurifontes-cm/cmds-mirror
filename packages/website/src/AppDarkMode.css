@@ -78,6 +78,8 @@
     --cmds-g-color-bg-light: #2c2b47;
     --cmds-g-button-secondary-text-color: #fff;
 
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-docs-background-color);
+    --cmds-g-form-focus-outer-ring-color: var(--cmds-g-color-focus);
 
     --cmds-interface-toast-background-color: #201f2f;
     --cmds-interface-toast-box-shadow: 0 4px 8px -4px var(--cmds-docs-color-border-other);

@@ -77,7 +77,7 @@
     "@cmds/search": "^4.0.1",
     "@cmds/select": "^18.0.0",
     "@cmds/skeleton-loader": "^7.0.0",
-    "@cmds/snackbar": "^3.0.0",
+    "@cmds/snackbar": "^3.1.0",
     "@cmds/spacing": "^6.0.0",
     "@cmds/sub-navigation": "^5.0.0",
     "@cmds/table": "^25.0.2",
