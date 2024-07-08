@@ -73,6 +73,7 @@
     --cmds-g-color-text-primary: #fff;
     --cmds-g-color-text-secondary-medium: #dcdcf2;
     --cmds-g-color-stateful-selected: #4f4c6e;
+    --cmds-g-color-link: #9c9af0;
     --cmds-g-color-focus: #9c9af0;
     --cmds-g-color-bg-light: #2c2b47;
     --cmds-g-button-secondary-text-color: #fff;
@@ -83,7 +84,7 @@
     --cmds-interface-toast-box-shadow: 0 4px 8px -4px var(--cmds-docs-color-border-other);
     --cmds-interface-toast-border-color: var(--cmds-docs-color-border);
     --cmds-interface-toast-appearance-success-background-color: #5d8f54;
-    --cmds-interface-toast-appearance-error-background-color: #c05449;
+    --cmds-interface-toast-appearance-error-background-color: #e85858;
     --cmds-interface-toast-appearance-caution-background-color: #f6be53;
 
 
