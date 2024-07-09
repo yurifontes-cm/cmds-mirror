@@ -19,8 +19,14 @@
     --solar-interface-select-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-g-form-hover-border-color);
     --solar-interface-select-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-g-form-hover-shadow-color);
     --solar-interface-select-focus-border-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
-    --solar-interface-select-focus-inner-ring-color: var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color);
-    --solar-interface-select-focus-outer-ring-color: var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
+    --solar-interface-select-focus-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
+    );
+    --solar-interface-select-focus-outer-ring-color: var(
+        --cmds-g-form-focus-outer-ring-color,
+        $cmds-g-form-focus-outer-ring-color
+    );
 }
 
 .cmds-tab-filters__tab-list {
