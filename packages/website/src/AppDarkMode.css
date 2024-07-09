@@ -75,6 +75,11 @@
     --cmds-g-color-bg-light: #2c2b47;
     --cmds-g-button-secondary-text-color: #fff;
 
+    --cmds-g-form-background-color: var(--cmds-docs-background-color);
+    --cmds-g-form-border-color: var(--cmds-docs-color-border-input);
+    --cmds-g-form-hover-border-color: var(--cmds-docs-color-border-input);
+    --cmds-g-form-hover-shadow-color: #4f4c6e;
+    --cmds-g-form-text-color: var(--cmds-docs-color-text);
     --cmds-g-form-focus-inner-ring-color: var(--cmds-docs-background-color);
     --cmds-g-form-focus-outer-ring-color: var(--cmds-g-color-focus);
 

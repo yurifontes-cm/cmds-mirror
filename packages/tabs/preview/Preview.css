@@ -19,4 +19,13 @@
     --cmds-g-color-focus: #9c9af0;
     --cmds-g-color-border-primary: #3c3b55;
     --cmds-g-color-border-primary-dark: #38384d;
+
+    --cmds-g-form-focus-inner-ring-color: #161522;
+    --cmds-g-form-focus-outer-ring-color: #9c9af0;
+
+    --cmds-g-form-background-color: #161522;
+    --cmds-g-form-border-color: #706f79;
+    --cmds-g-form-hover-border-color: #706f79;
+    --cmds-g-form-hover-shadow-color: #4f4c6e;
+    --cmds-g-form-text-color: #fff;
 }

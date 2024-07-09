@@ -1,3 +1,6 @@
+#### 15.1.0 (9 Jul 2024)
+* Update: Open up TabFilters select styling (on smaller viewports) to CSS custom props.
+
 #### 15.0.0 (5 Jul 2024)
 * Change: Rename `dark` appearance to `default`.
 * Change: Open Tabs and TabFilters up to global theming with custom props.
