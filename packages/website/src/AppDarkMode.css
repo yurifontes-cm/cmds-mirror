@@ -75,13 +75,29 @@
     --cmds-g-color-bg-light: #2c2b47;
     --cmds-g-button-secondary-text-color: #fff;
 
+    --cmds-g-label-color: var(--cmds-docs-color-text);
     --cmds-g-form-background-color: var(--cmds-docs-background-color);
     --cmds-g-form-border-color: var(--cmds-docs-color-border-input);
     --cmds-g-form-hover-border-color: var(--cmds-docs-color-border-input);
     --cmds-g-form-hover-shadow-color: #4f4c6e;
     --cmds-g-form-text-color: var(--cmds-docs-color-text);
+    --cmds-g-form-focus-border-color: var(--cmds-g-color-focus);
     --cmds-g-form-focus-inner-ring-color: var(--cmds-docs-background-color);
     --cmds-g-form-focus-outer-ring-color: var(--cmds-g-color-focus);
+    --cmds-g-form-invalid-border-color: #e85858;
+    --cmds-g-form-invalid-hover-border-color: #e85858;
+    --cmds-g-form-invalid-focus-inner-ring-color: var(--cmds-docs-background-color);
+    --cmds-g-form-hint-text-color: #dcdcf2;
+    --cmds-g-form-hint-invalid-text-color: #e85858;
+
+    --cmds-g-form-control-background-color: var(--cmds-docs-background-color);
+    --cmds-g-form-control-border-color: var(--cmds-docs-color-border-input);
+    --cmds-g-form-control-hover-border-color: var(--cmds-docs-color-border-input);
+    --cmds-g-form-control-hover-shadow-color: #4f4c6e;
+    --cmds-g-form-control-checked-color: var(--cmds-g-color-focus);
+    --cmds-g-form-control-tick-color: var(--cmds-docs-background-color);
+
+    --cmds-interface-input-icon-color: var(--cmds-docs-color-text);
 
     --cmds-interface-banner-default-background-color: #201f2f;
     --cmds-interface-banner-default-border-color: #3c3b55;
@@ -112,7 +128,7 @@
     .cmds-docs-intro-preview,
     .cmds-docs-example-controls__items,
     .cmds-docs-example-render__inner {
-        --solar-interface-checkbox-label-text-color: #fff;
-        --solar-interface-radio-label-text-color: #fff;
+/*        --solar-interface-checkbox-label-text-color: #fff;
+        --solar-interface-radio-label-text-color: #fff;*/
     }
 }
