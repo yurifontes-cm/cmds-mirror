@@ -31,3 +31,27 @@
         --cmds-interface-banner-line-height: 1.25;
     }
 }
+
+.c-preview.c-preview--dark-mode {
+    background-color: #161522;
+    color: #fff;
+
+    padding: 4rem;
+
+    /** override! */
+    a {
+        color: #9c9af0;
+    }
+
+    --cmds-g-color-text-primary: #fff;
+
+    --cmds-interface-banner-default-background-color: #201f2f;
+    --cmds-interface-banner-default-border-color: #3c3b55;
+    --cmds-g-color-link: #9c9af0;
+
+
+    --cmds-interface-banner-default-appearance-info-color: #74b0f3;
+    --cmds-interface-banner-default-appearance-success-color: #5d8f54;
+    --cmds-interface-banner-default-appearance-error-color: #e85858;
+    --cmds-interface-banner-default-appearance-caution-color: #f6be53;
+}

@@ -83,6 +83,10 @@ const controls = [
                 name: 'Container query (max width 300px)',
                 id: 'hasContainerQuery',
             },
+            {
+                name: 'Dark mode theme',
+                id: 'darkModeTheme',
+            },
         ],
     },
 ];
@@ -130,6 +134,7 @@ const AdvancedExample = ({controlState}) => {
             'c-preview': true,
             'c-preview--has-custom-properties': controlState.hasCustomProps,
             'c-preview--container-test': controlState.hasContainerQuery,
+            'c-preview--dark-mode': controlState.darkModeTheme,
         })}>
             <Banner
                 type={controlState.type}

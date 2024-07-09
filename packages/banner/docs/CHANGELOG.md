@@ -1,3 +1,6 @@
+#### 19.1.0 (9 Jul 2024)
+* Update: Open component up to global theming with custom props.
+
 #### 19.0.0 (14 Feb 2024)
 * Change: Make container query opt-in via `cmds-contain-banner`.
 
