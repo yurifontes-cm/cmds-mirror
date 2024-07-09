@@ -1692,10 +1692,10 @@
     "@solar/react-preview-app" "^1.1.2"
     es7-object-polyfill "^1.0.1"
 
-"@cmds/tabs@^15.0.1-0":
-  version "15.0.1-0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tabs/-/tabs-15.0.1-0.tgz#73ec1f7a0a7b6b05bb82abffa22f997da3f8f764"
-  integrity sha512-L890CTxjkAyNIDya+yt2Tok31JZpPkf/fRKuxpQd/jKrmcejMPktwJjT3PtrFDBUcEp5Sem/suElu3jcRTdEmw==
+"@cmds/tabs@^15.1.0":
+  version "15.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tabs/-/tabs-15.1.0.tgz#0e10ef1637e71f34a35ac906f099f87e20e6c74f"
+  integrity sha512-A1wlGOV3Xf5TUd51LpK7iP5qCxyLnKCeByIVA5NKXbNkyYVR6ERYBurwBuiMMy5J4K5eyGl+mnXFtRASAWyiIA==
   dependencies:
     "@cmds/css-internal" "^12.0.0"
     "@solar/react-preview-app" "^1.1.2"
