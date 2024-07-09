@@ -5,12 +5,6 @@ import {ColorLayout} from './ColorLayout';
 import {ColorGroup} from './ColorGroup';
 import {Tabs, Tab} from '@cmds/tabs';
 import {
-    typographyColours,
-    typographyColoursDark,
-    feedbackColours,
-    linksColours,
-    borderColours,
-    backgroundColours,
     codeColours,
     statusColours,
     dataVizColours,
@@ -32,6 +26,23 @@ import {
     blackColoursEnvelope,
     greyColoursEnvelope,
 } from './ColorData';
+
+import {
+    typographyColours,
+    feedbackColours,
+    linksColours,
+    borderColours,
+    backgroundColours,
+} from './ColorDataLightTheme';
+
+import {
+    typographyColoursDark,
+    feedbackColoursDark,
+    linksColoursDark,
+    borderColoursDark,
+    backgroundColoursDark,
+} from './ColorDataDarkTheme';
+
 
 const Color = () => {
     useEffect(() => {
@@ -69,16 +80,17 @@ const Color = () => {
                         </ColorLayout>
                     </Tab>
 
+                    {/* Dark theme */}
                     <Tab topSpacing="none" id="dark" title="Dark theme">
                         <ColorLayout columns={3}>
                             <ColorGroup title="Typography" colors={typographyColoursDark} />
-                            <ColorGroup title="Feedback" colors={feedbackColours} />
-                            <ColorGroup title="Links" colors={linksColours} />
+                            <ColorGroup title="Feedback" colors={feedbackColoursDark} />
+                            <ColorGroup title="Links" colors={linksColoursDark} />
                         </ColorLayout>
 
                         <ColorLayout columns={3}>
-                            <ColorGroup title="Backgrounds" colors={backgroundColours} />
-                            <ColorGroup title="Borders" colors={borderColours} />
+                            <ColorGroup title="Backgrounds" colors={backgroundColoursDark} />
+                            <ColorGroup title="Borders" colors={borderColoursDark} />
                         </ColorLayout>
                     </Tab>
                 </Tabs>
