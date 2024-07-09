@@ -5,7 +5,7 @@
 .cmds-docs-component-description p {
     font-size: var(--cmds-docs-font-size-16);
     line-height: 1.8;
-    color: #556575;
+    color: var(--cmds-docs-color-text);
 }
 
 .cmds-docs-component-description > p + p {
