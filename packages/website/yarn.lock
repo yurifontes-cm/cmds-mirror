@@ -1263,10 +1263,10 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/banner@^19.0.0":
-  version "19.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-19.0.0.tgz#d33b4666d6e4f1567437dc3630b3284182d62a36"
-  integrity sha512-KNPrJbyDDep7SPGdzOCOx0jnaZLrRgC8U7FVrEPITQPWvXGsaDnw+AMbBiPlEyQ8FWKZ50pIEh3fDUpSQXTuLQ==
+"@cmds/banner@^19.0.1-0":
+  version "19.0.1-0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-19.0.1-0.tgz#35f2434516ff467e271df413de736591669d7a78"
+  integrity sha512-M8kTMEcVcWXcnSNE8kKkVxWvRmHfS+dgM9eJYx2WxaVp8KrtGwexcIV2puJUdHtW16MhxcSgqa77mRIXLiRefw==
   dependencies:
     "@cmds/css-internal" "^12.0.0"
 
