@@ -13,8 +13,14 @@
 }
 
 .cmds-tab-filters__select {
-    --solar-interface-select-focus-border-color: $cmds-g-color-border-primary;
-    --solar-interface-select-focus-outer-ring-color: $cmds-g-color-focus;
+    --solar-interface-select-menu-background: var(--cmds-g-form-background-color, $cmds-g-form-background-color);
+    --solar-interface-select-text-color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
+    --solar-interface-select-border-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
+    --solar-interface-select-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-g-form-hover-border-color);
+    --solar-interface-select-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-g-form-hover-shadow-color);
+    --solar-interface-select-focus-border-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
+    --solar-interface-select-focus-inner-ring-color: var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color);
+    --solar-interface-select-focus-outer-ring-color: var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
 }
 
 .cmds-tab-filters__tab-list {

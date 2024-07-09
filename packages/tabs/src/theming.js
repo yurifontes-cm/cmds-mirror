@@ -39,6 +39,62 @@ const variables = [
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
+    {
+        description: 'TabFilter background colour', // What it is
+        id: 'cmds-tab-filter-select-background', // used only for unique key
+        value: '--cmds-g-form-background-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'TabFilter select text colour', // What it is
+        id: 'cmds-tab-filter-select-text-color', // used only for unique key
+        value: '--cmds-g-form-text-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background',// for swatch
+    },
+    {
+        description: 'TabFilter select border colour', // What it is
+        id: 'cmds-tab-filter-select-border-color', // used only for unique key
+        value: '--cmds-g-form-border-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'TabFilter select hover border colour', // What it is
+        id: 'cmds-tab-filter-select-hover-border-color', // used only for unique key
+        value: '--cmds-g-form-hover-border-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'TabFilter select hover shadow colour', // What it is
+        id: 'cmds-tab-filter-select-hover-shadow-color', // used only for unique key
+        value: '--cmds-g-form-hover-shadow-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'TabFilter select focus border colour', // What it is
+        id: 'cmds-tab-filter-select-focus-border-color', // used only for unique key
+        value: '--cmds-g-form-focus-border-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'TabFilter select focus inner ring colour', // What it is
+        id: 'cmds-tab-filter-select-focus-inner-ring-color', // used only for unique key
+        value: '--cmds-g-form-focus-inner-ring-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'TabFilter select focus outer ring colour', // What it is
+        id: 'cmds-tab-filter-select-focus-outer-ring-color', // used only for unique key
+        value: '--cmds-g-form-focus-outer-ring-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
 ];
 
 module.exports = variables;
