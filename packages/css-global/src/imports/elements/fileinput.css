@@ -8,7 +8,6 @@
 
 .cmds-g-file-input__inner {
     position: relative;
-    overflow: hidden;
 }
 
 .cmds-g-file-input input {

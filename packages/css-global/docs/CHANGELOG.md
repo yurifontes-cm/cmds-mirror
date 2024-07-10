@@ -1,3 +1,6 @@
+#### 23.2.1 (10 Jul 2024)
+* Fix: Remove `overflow: hidden` on file input markup so hover state is visible.
+
 #### 23.2.0 (10 Jul 2024)
 * Update: `a` element to use `--cmds-g-color-link` global custom prop.
 
