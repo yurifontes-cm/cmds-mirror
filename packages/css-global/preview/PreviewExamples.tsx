@@ -39,6 +39,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 <div className="cmds-g-layout-grouping">
                     <button className="cmds-g-link-button">Click, button that looks like a link</button>
                     <button className="cmds-g-link-button" disabled>Do not click me I am disabled</button>
+                    <a href="#">an actual a href link</a>
                 </div>
             </div>
             <div className="c-preview-typography-wrapper">

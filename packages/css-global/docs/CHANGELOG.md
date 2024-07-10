@@ -1,3 +1,6 @@
+#### 23.2.0 (10 Jul 2024)
+* Update: `a` element to use `--cmds-g-color-link` global custom prop.
+
 #### 23.1.0 (28 Mar 2024)
 * Add: `indeterminate` checkbox styling to css global checkbox markup.
 
