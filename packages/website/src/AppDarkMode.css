@@ -105,6 +105,10 @@
     --cmds-interface-toggle-label-color: var(--cmds-docs-color-text);
 
     --cmds-interface-tr-selected-background-color: rgba(51, 49, 78, 0.83);
+    --cmds-interface-tr-active-background-color: rgba(44, 40, 84, 0.6);
+    --cmds-interface-tr-favourite-color: var(--cmds-docs-color-border-input);
+    --cmds-interface-tr-favourite-hover-color: var(--cmds-docs-color-text);
+    --cmds-interface-tr-favourite-checked-color: var(--cmds-g-color-focus);
 
     --cmds-interface-banner-default-background-color: #201f2f;
     --cmds-interface-banner-default-border-color: #3c3b55;

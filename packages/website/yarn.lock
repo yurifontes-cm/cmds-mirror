@@ -1683,10 +1683,10 @@
     "@solar/react-preview-app" "^1.1.2"
     react-router-dom "5.2.0"
 
-"@cmds/table@^25.0.2":
-  version "25.0.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/table/-/table-25.0.2.tgz#0d92d3cd2e271e5b77c952361602f2c872f0017f"
-  integrity sha512-UMFLNkynPAMNOit1I9kt5JLXfhiDaLddMxcbahxeU0mmSZg6AtWV6iB5z/WYkoVjjwdPW+4I3LTOqIohMie9uA==
+"@cmds/table@^25.1.0":
+  version "25.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/table/-/table-25.1.0.tgz#575bf0d81b56df8ec4f144948f7c75a7e46c4665"
+  integrity sha512-GJzGIX1E76YFq/C2IVkKaLQbX/lvN9ttHoI/yrYr2ZaLpQom8bCrAGBehDnkPqOHgGsLEyDEbwObAYIj9gLdhw==
   dependencies:
     "@cmds/css-internal" "^12.0.0"
     "@solar/react-preview-app" "^1.1.2"
