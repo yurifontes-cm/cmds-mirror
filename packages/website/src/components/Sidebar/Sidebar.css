@@ -18,7 +18,12 @@
     transition: transform 0.3s ease-in-out;
 }
 
- .cmds-docs:has(.cmds-docs-stage .cmds-dialog) .cmds-docs-sidebar {
+ .cmds-docs:has(
+    .cmds-docs-stage .cmds-dialog,
+    .cmds-docs-stage .cmds-toaster,
+    .cmds-docs-stage .cmds-drinks-menu,
+    .cmds-docs-stage .cmds-docs-dialog
+) .cmds-docs-sidebar {
     z-index: 1;
 }
 
