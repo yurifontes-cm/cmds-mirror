@@ -99,6 +99,8 @@
 
     --cmds-interface-input-icon-color: var(--cmds-docs-color-text);
 
+    --cmds-interface-toggle-label-color: var(--cmds-docs-color-text);
+
     --cmds-interface-banner-default-background-color: #201f2f;
     --cmds-interface-banner-default-border-color: #3c3b55;
     --cmds-interface-banner-default-appearance-info-color: #74b0f3;
