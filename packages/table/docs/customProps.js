@@ -23,6 +23,10 @@ const customProps = [
         name: '--cmds-interface-tr-highlighted-background-color',
         description: 'Background colour of table row when highlighted.'
     },
+    {
+        name: '--cmds-interface-tr-active-background-color',
+        description: 'Background colour of table row when active.'
+    },
 ];
 
 module.exports = customProps;

@@ -19,6 +19,13 @@ const variables = [
         displayProperty: 'background',// for swatch
     },
     {
+        description: 'Table cell hover link colour', // What it is
+        id: 'cmds-td-hover-link-color', // used only for unique key
+        value: '--cmds-g-color-link', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background',// for swatch
+    },
+    {
         description: 'Table cell bottom border colour', // What it is
         id: 'cmds-td-border-color', // used only for unique key
         value: '--cmds-g-color-border-primary-light', // the actual value to map to
@@ -106,6 +113,13 @@ const variables = [
         description: 'Table row highlighted background colour', // What it is
         id: 'cmds-tr-highlighted-background-color', // used only for unique key
         value: '--cmds-interface-tr-highlighted-background-color', // the actual value to map to
+        category: categories.local, // for categorization
+        displayProperty: 'background',// for swatch
+    },
+    {
+        description: 'Table row active background colour', // What it is
+        id: 'cmds-tr-active-background-color', // used only for unique key
+        value: '--cmds-interface-tr-active-background-color', // the actual value to map to
         category: categories.local, // for categorization
         displayProperty: 'background',// for swatch
     },

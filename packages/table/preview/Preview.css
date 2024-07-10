@@ -82,10 +82,14 @@
     padding: 1rem;
     --cmds-g-color-background-primary: #222;
     --cmds-g-color-text-primary: #fff;
-    --cmds-g-color-border-primary-light: orange;
+
+    --cmds-g-color-border-primary-light: #706f79;
+
+    --cmds-g-color-text-secondary-medium: lavender;
 
     --cmds-g-color-border-primary: rgba(139, 208, 107, 0.7);
     --cmds-g-color-focus: lime;
+    --cmds-g-color-link: pink;
     --cmds-interface-divider-color: var(--cmds-g-color-border-primary);
 
     --cmds-interface-overflow-menu-active-background-color: rgba(139, 208, 107, 0.7);

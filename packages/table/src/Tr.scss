@@ -4,6 +4,7 @@
 :root {
     --cmds-interface-tr-selected-background-color: $cmds-table-data-selected-td-background-color;
     --cmds-interface-tr-highlighted-background-color: $cmds-table-data-td-highlighted-background-color;
+    --cmds-interface-tr-active-background-color: $cmds-table-data-td-active-background-color;
 }
 
 .cmds-tr:not(.is-selected) > .cmds-td:not(.cmds-td--has-custom-action-slot) a:not(.cmds-overflow-menu__item-inner) {
@@ -14,7 +15,7 @@
 .cmds-tr:not(.is-disabled):hover
     > .cmds-td:not(.cmds-td--has-custom-action-slot)
     a:not(.cmds-overflow-menu__item-inner) {
-    color: $cmds-table-tr-hover-anchor-color;
+    color: var(--cmds-g-color-link, $cmds-g-color-link);
     text-decoration: underline;
 }
 
@@ -105,7 +106,7 @@
 }
 
 .cmds-tr.is-active .cmds-td {
-    background-color: $cmds-table-data-td-active-background-color;
+    background-color: var(--cmds-interface-tr-active-background-color);
 }
 
 /**

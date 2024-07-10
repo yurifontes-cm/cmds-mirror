@@ -53,12 +53,6 @@ const variables = [
         displayProperty: 'padding',
     },
     {
-        'id': '$cmds-table-tr-hover-anchor-color',
-        'value': '$cmds-g-color-blue-darker',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
         'id': '$cmds-table-data-th-first-child-left-spacing',
         'value': '$cmds-g-space-small',
         category: categories.spacing,

@@ -1,3 +1,7 @@
+#### 25.1.0 (10 Jul 2024)
+* Update: Use global custom prop `--cmds-g-color-link` for link colour on hover.
+* Add: New custom prop `--cmds-interface-tr-active-background-color` for access to active row background colour.
+
 #### 25.0.2 (7 Feb 2024)
 * Fix: Correct `id` for favourite input in Tr to match label in `htmlFor`.
 

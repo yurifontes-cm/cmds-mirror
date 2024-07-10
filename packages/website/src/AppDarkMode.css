@@ -74,6 +74,9 @@
     --cmds-g-color-focus: #9c9af0;
     --cmds-g-color-bg-light: #2c2b47;
     --cmds-g-button-secondary-text-color: #fff;
+    --cmds-g-color-border-primary-light: #706f79;
+
+    --cmds-g-color-background-primary: #161522;
 
     --cmds-g-label-color: var(--cmds-docs-color-text);
     --cmds-g-form-background-color: var(--cmds-docs-background-color);
@@ -100,6 +103,8 @@
     --cmds-interface-input-icon-color: var(--cmds-docs-color-text);
 
     --cmds-interface-toggle-label-color: var(--cmds-docs-color-text);
+
+    --cmds-interface-tr-selected-background-color: rgba(51, 49, 78, 0.83);
 
     --cmds-interface-banner-default-background-color: #201f2f;
     --cmds-interface-banner-default-border-color: #3c3b55;
