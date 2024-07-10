@@ -4,13 +4,13 @@
 
 
 a {
-    color: $cmds-g-color-link;
+    color: var(--cmds-g-color-link, $cmds-g-color-link);
     text-decoration: underline;
+}
 
-    &:focus,
-    &:hover {
-        text-decoration: none;
-    }
+a:focus,
+a:hover {
+    text-decoration: none;
 }
 
 .cmds-link--secondary {
