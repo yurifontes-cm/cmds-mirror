@@ -2,16 +2,57 @@
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/button/dist/component.css';
-@import '@cmds/choice/dist/component.css';
+@import '@cmds/checkbox/dist/component.css';
 @import '@cmds/close-button/dist/component.css';
 @import '@cmds/dialog/dist/component.css';
 @import '@cmds/inline-dialog/dist/component.css';
 @import '@cmds/spacing/dist/component.css';
 @import '@solar/react-link/dist/style.css';
+@import '@solar/react-checkbox/dist/style.css';
 @import '@solar/react-button/dist/style.css';
 
 @font-face {
     font-family: 'Open Sans';
     font-weight: 600;
     src: url(../../../fonts/opensans-semibold.woff2) format('woff2');
+}
+
+.c-preview-dark-mode {
+    padding: 4rem 2rem;
+
+    background-color: #161522;
+    color: #fff;
+
+    --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-link: #9c9af0;
+    --cmds-g-color-focus: #9c9af0;
+    --cmds-g-color-bg-light: #2c2b47;
+
+    --cmds-g-color-background-primary: #161522;
+
+    --cmds-g-form-focus-inner-ring-color: #251d3b;
+    --cmds-g-form-focus-outer-ring-color: var(--cmds-g-color-focus);
+
+    --cmds-interface-action-bar-background-color: #251d3b;
+    --cmds-interface-action-bar-border-color: #6c6285;
+    --cmds-interface-action-bar-box-shadow: none;
+    --cmds-interface-action-bar-text-color: #fff;
+
+    --cmds-interface-action-bar-button-text-color: #fff;
+    --cmds-interface-action-bar-button-hover-background-color: #2c2b47;
+    --cmds-interface-action-bar-button-focus-color: #9c9af0;
+    --cmds-interface-action-bar-button-active-background-color: rgba(44, 40, 84, 0.6);
+    --cmds-interface-action-bar-button-selected-background-color: #4f4c6e;
+    --cmds-interface-action-bar-button-selected-hover-background-color: #4f4c6e;
+    --cmds-interface-action-bar-description-button-text-color: #fff;
+    --cmds-interface-action-bar-button-disabled-opacity: 0.3;
+
+    /** non ActionBar components used in preview **/
+    --cmds-interface-inline-dialog-box-background-color: #161522;
+    --cmds-g-form-control-background-color: #161522;
+    --cmds-g-form-control-border-color: #706f79;
+    --cmds-g-form-control-hover-border-color: #706f79;
+    --cmds-g-form-control-hover-shadow-color: #4f4c6e;
+    --cmds-g-form-control-checked-color: var(--cmds-g-color-focus);
+    --cmds-g-form-control-tick-color: #251d3b;
 }
