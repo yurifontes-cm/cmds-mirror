@@ -157,6 +157,15 @@
     --cmds-interface-codeblock-js-class-color: #3ecabb;
     --cmds-interface-codeblock-html-tag-color: #fe9133;
     --cmds-interface-codeblock-comment-color: #aaeab7;
+
+    --cmds-interface-tag-background-color: #9b9bc0;
+    --cmds-interface-tag-hover-background-color: var(--cmds-docs-background-color-dark);
+    --cmds-interface-tag-focus-background-color: var(--cmds-docs-background-color-dark);
+    --cmds-interface-tag-add-button-background-color: #9b9bc0;
+    --cmds-interface-tag-add-button-text-color: #161522;
+    --cmds-interface-tag-add-button-hover-background-color: var(--cmds-docs-background-color-dark);
+    --cmds-interface-tag-add-button-hover-text-color: #222035;
+    --cmds-interface-tag-remove-button-hover-text-color: #222035;
 }
 
 .cmds-docs.cmds-docs--dark-mode {
