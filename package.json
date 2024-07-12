@@ -45,7 +45,7 @@
     "@cm-utils/react-preview-app": "^8.2.7",
     "@cm-utils/react-toggle-active": "^2.2.0",
     "@cm-utils/use-previous": "^1.0.1",
-    "@cmds/action-bar": "^6.0.0",
+    "@cmds/action-bar": "^6.1.0",
     "@cmds/avatar": "^5.0.0",
     "@cmds/banner": "^19.1.0",
     "@cmds/box": "^10.0.0",

@@ -1395,10 +1395,10 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/use-previous/-/use-previous-1.0.1.tgz#9746a44dec6ab036c7299676a0359f97403ec56e"
   integrity sha512-x5FP/cejP2D2+UXIU2EpLy2ihUSKIhNQW6PdrYFfMe2nDVKcUfqrlJ5vT6Ucy9/HP5bjpGxFhRkcew801DCuJQ==
 
-"@cmds/action-bar@^6.0.0":
-  version "6.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/action-bar/-/action-bar-6.0.0.tgz#fb0a25ea793493cb71d95b7ec3f2d9b3c97c99fd"
-  integrity sha512-lWJynUbGkRElBiE31R+EooV6kSWFd/oiYMcRkRw9oAuARl1To9t34F0/MU6H+ATiC23HcYbhN8woKVC6JkgOYQ==
+"@cmds/action-bar@^6.1.0":
+  version "6.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/action-bar/-/action-bar-6.1.0.tgz#da3a764764f409779c012b0930a17039b5059e5a"
+  integrity sha512-z8fQNorUFpSsJ7JMQI0FX74yixo3htlGFcLu3vNocn0Dq0CISSn9ZwEsrjxfzVVa5fWmX2Vc5AY8PoRRAXLqXQ==
   dependencies:
     "@cmds/css-internal" "^12.0.0"
     "@solar/react-preview-app" "^1.1.2"
