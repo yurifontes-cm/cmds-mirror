@@ -145,6 +145,18 @@
     --cmds-interface-snackbar-background-color: #201f2f;
     --cmds-interface-snackbar-border-color: var(--cmds-docs-color-border);
     --cmds-interface-snackbar-button-text-color: var(--cmds-g-color-link);
+
+    --cmds-interface-codeblock-background-color: var(--cmds-docs-background-color);
+    --cmds-interface-codeblock-text-color: var(--cmds-docs-color-text);
+    --cmds-interface-codeblock-border-color: var(--cmds-docs-color-border);
+    --cmds-interface-codeblock-css-property-color: #f457c5;
+    --cmds-interface-codeblock-css-attribute-name-color: #dcdcf2;
+    --cmds-interface-codeblock-css-attribute-value-color: #6fafff;
+    --cmds-interface-codeblock-js-keyword-color: #b398ff;
+    --cmds-interface-codeblock-js-function-color: #6fc9ff;
+    --cmds-interface-codeblock-js-class-color: #3ecabb;
+    --cmds-interface-codeblock-html-tag-color: #fe9133;
+    --cmds-interface-codeblock-comment-color: #aaeab7;
 }
 
 .cmds-docs.cmds-docs--dark-mode {
