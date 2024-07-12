@@ -110,6 +110,9 @@
     --cmds-interface-tr-favourite-hover-color: var(--cmds-docs-color-text);
     --cmds-interface-tr-favourite-checked-color: var(--cmds-g-color-focus);
 
+    --cmds-interface-avatar-background-color: #4f4c6e;
+    --cmds-interface-avatar-text-color: var(--cmds-docs-color-text);
+
     --cmds-interface-action-bar-background-color: #201f2f;
     --cmds-interface-action-bar-border-color: var(--cmds-docs-color-border);
     --cmds-interface-action-bar-box-shadow: none;
