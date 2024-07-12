@@ -110,6 +110,18 @@
     --cmds-interface-tr-favourite-hover-color: var(--cmds-docs-color-text);
     --cmds-interface-tr-favourite-checked-color: var(--cmds-g-color-focus);
 
+    --cmds-interface-action-bar-background-color: #201f2f;
+    --cmds-interface-action-bar-border-color: var(--cmds-docs-color-border);
+    --cmds-interface-action-bar-box-shadow: none;
+    --cmds-interface-action-bar-text-color: var(--cmds-docs-color-text);
+    --cmds-interface-action-bar-button-text-color: var(--cmds-docs-color-text);
+    --cmds-interface-action-bar-button-hover-background-color: var(--cmds-g-color-bg-light);
+    --cmds-interface-action-bar-button-focus-color: var(--cmds-g-color-focus);
+    --cmds-interface-action-bar-button-active-background-color: rgba(44, 40, 84, 0.6);
+    --cmds-interface-action-bar-button-selected-background-color: var(--cmds-g-color-stateful-selected);
+    --cmds-interface-action-bar-button-selected-hover-background-color: var(--cmds-g-color-stateful-selected);
+    --cmds-interface-action-bar-description-button-text-color: var(--cmds-docs-color-text);
+
     --cmds-interface-banner-default-background-color: #201f2f;
     --cmds-interface-banner-default-border-color: #3c3b55;
     --cmds-interface-banner-default-appearance-info-color: #74b0f3;
@@ -123,6 +135,9 @@
     --cmds-interface-toast-appearance-success-background-color: #5d8f54;
     --cmds-interface-toast-appearance-error-background-color: #e85858;
     --cmds-interface-toast-appearance-caution-background-color: #f6be53;
+
+    --cmds-interface-inline-dialog-box-background-color: #201f2f;
+    --cmds-interface-inline-dialog-box-border-color: var(--cmds-docs-color-border);
 
     --cmds-interface-snackbar-background-color: #201f2f;
     --cmds-interface-snackbar-border-color: var(--cmds-docs-color-border);

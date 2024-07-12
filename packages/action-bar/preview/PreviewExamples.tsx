@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import classNames from 'classnames';
 import {Button} from '@cmds/button';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {ArrowDownIcon, CopyIcon, DeleteIcon, PreviewIcon, TagIcon} from '@cmds/icon';
 import {Dialog} from '@cmds/dialog';
 import {InlineDialog} from '@cmds/inline-dialog';
@@ -53,6 +53,17 @@ const controls = [
             {
                 name: 'ActionBarButtons within divs',
                 id: 'withinDivs',
+            },
+        ],
+    },
+    {
+        name: 'Theme',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Dark mode theme',
+                id: 'darkModeTheme',
             },
         ],
     },
@@ -160,7 +171,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             }
             contentSlot={
                 <Spacing inside="base">
-                    <Choice
+                    <Checkbox
                         id="shopping"
                         name="tag-name"
                         onChange={() => {
@@ -169,7 +180,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         type="checkbox"
                         label="🛍 Shopping"
                     />
-                    <Choice
+                    <Checkbox
                         id="newsletters"
                         name="tag-name"
                         onChange={() => {
@@ -178,7 +189,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         type="checkbox"
                         label="🗞 Newsletters"
                     />
-                    <Choice
+                    <Checkbox
                         id="cooking"
                         name="tag-name"
                         onChange={() => {
@@ -274,7 +285,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
     ];
 
     return (
-        <div style={{width: '100%'}}>
+        <div
+            className={classNames({
+                'c-preview-dark-mode': exampleState.darkModeTheme,
+            })}
+            style={{width: '100%'}}
+        >
             <ActionBar
                 descriptionSlot={
                     <React.Fragment>
@@ -349,7 +365,7 @@ const getActionSlotOutput = {
             }
             contentSlot={
                 <Spacing inside="base">
-                    <Choice
+                    <Checkbox
                         id="shopping"
                         name="tag-name"
                         onChange={() => {
@@ -358,7 +374,7 @@ const getActionSlotOutput = {
                         type="checkbox"
                         label="🛍 Shopping"
                     />
-                    <Choice
+                    <Checkbox
                         id="newsletters"
                         name="tag-name"
                         onChange={() => {
@@ -367,7 +383,7 @@ const getActionSlotOutput = {
                         type="checkbox"
                         label="🗞 Newsletters"
                     />
-                    <Choice
+                    <Checkbox
                         id="cooking"
                         name="tag-name"
                         onChange={() => {

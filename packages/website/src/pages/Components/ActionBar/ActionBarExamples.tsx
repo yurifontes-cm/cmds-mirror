@@ -165,6 +165,7 @@ const ActionBarExamples = () => {
 
     const actionSlotButtons = [
         <ActionBarButton
+            id="example-copy"
             icon={<CopyIcon size="base" />}
             text="Copy"
             onClick={() => {
@@ -172,6 +173,7 @@ const ActionBarExamples = () => {
             }}
         />,
         <ActionBarButton
+            id="example-delete"
             icon={<DeleteIcon size="base" />}
             text="Delete"
             onClick={() => {
@@ -182,6 +184,7 @@ const ActionBarExamples = () => {
 
     const actionSlotInlineDialog = [
         <ActionBarButton
+            id="example-copy"
             icon={<CopyIcon size="base" />}
             text="Copy"
             onClick={() => {
@@ -197,6 +200,7 @@ const ActionBarExamples = () => {
             }}
             buttonSlot={
                 <ActionBarButton
+                    id="example-tag"
                     icon={<TagIcon size="base" />}
                     text="Tag"
                     onClick={() => {
