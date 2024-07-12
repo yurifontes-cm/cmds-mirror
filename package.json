@@ -53,7 +53,7 @@
     "@cmds/calendar": "^7.0.0",
     "@cmds/card": "^16.0.0",
     "@cmds/checkbox": "^16.0.0",
-    "@cmds/choice": "^10.0.0",
+    "@cmds/choice": "^10.1.0",
     "@cmds/close-button": "^1.0.9",
     "@cmds/cm-header": "^21.0.0",
     "@cmds/codeblock": "^8.0.0",
