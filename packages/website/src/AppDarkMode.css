@@ -132,6 +132,10 @@
     --cmds-interface-banner-default-appearance-error-color: #e85858;
     --cmds-interface-banner-default-appearance-caution-color: #f6be53;
 
+    --cmds-interface-choice-heading-color: var(--cmds-docs-color-text);
+    --cmds-interface-choice-description-color: var(--cmds-docs-color-text);
+    --cmds-interface-choice-checked-color: var(--cmds-g-color-focus);
+
     --cmds-interface-toast-background-color: #201f2f;
     --cmds-interface-toast-box-shadow: 0 4px 8px -4px var(--cmds-docs-color-border-other);
     --cmds-interface-toast-border-color: var(--cmds-docs-color-border);

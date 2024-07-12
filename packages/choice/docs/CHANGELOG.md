@@ -1,3 +1,6 @@
+#### 10.1.0 (12 Jul 2024)
+* Update: Set label colour to use global custom property `--cmds-g-form-text-color`.
+
 #### 10.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 

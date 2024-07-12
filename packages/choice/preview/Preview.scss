@@ -40,20 +40,22 @@ body {
 
     --cmds-g-color-background-primary: #333;
 
-    --cmds-g-color-text-primary: navy;
+    --cmds-g-color-text-primary: #fff;
     --cmds-g-color-focus: orange;
 
-    --cmds-g-form-background-color: lemonchiffon;
+    --cmds-g-form-background-color: #161522;
+    --cmds-g-form-text-color: #fff;
     --cmds-g-form-border-color: red;
     --cmds-g-form-hover-border-color: green;
     --cmds-g-form-hover-shadow-color: lightblue;
     --cmds-g-form-focus-inner-ring-color: var(--cmds-g-color-background-primary);
     --cmds-g-form-focus-outer-ring-color: fuchsia;
 
-    --cmds-interface-choice-heading-color: green;
+    --cmds-interface-choice-heading-color: #fff;
     --cmds-interface-choice-icon-color: orange;
     --cmds-interface-choice-checked-color: fuchsia;
-    --cmds-interface-choice-description-color: green;
+    --cmds-interface-choice-description-color: #fff;
+
 }
 
 /**

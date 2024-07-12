@@ -12,6 +12,13 @@ const variables = [
         displayProperty: 'background', // for swatch
     },
     {
+        description: 'Text colour', // What it is
+        id: 'cmds-choice-text-color', // used only for unique key
+        value: '--cmds-g-form-text-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background',// for swatch
+    },
+    {
         description: 'Border colour', // What it is
         id: 'cmds-choice-border-color', // used only for unique key
         value: '--cmds-g-form-border-color', // the actual value to map to
