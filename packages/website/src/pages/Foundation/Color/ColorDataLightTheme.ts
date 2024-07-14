@@ -159,3 +159,30 @@ export const borderColours = [
         propertyName: '--cmds-g-color-border-primary-dark',
     },
 ];
+
+export const formColours = [
+    {
+        id: 'form-label',
+        color: '#2a2941',
+        title: 'Label',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        description: 'Form label',
+        // arguably this should be `cmds-g-color-form-label`
+        propertyName: '--cmds-g-label-color',
+    },
+    {
+        id: 'form-field',
+        color: '#fff',
+        borderStyle: '1px solid #ddd',
+        title: 'Background',
+        description: 'Background color for form fields such as inputs, textareas and select fields',
+        propertyName: '--cmds-g-form-background-color',
+    },
+    {
+        id: 'form-border',
+        color: '#d2d7df',
+        title: 'Border',
+        description: 'Border color for form fields',
+        propertyName: '--cmds-g-form-border-color',
+    },
+]

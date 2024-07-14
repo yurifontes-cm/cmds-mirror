@@ -33,6 +33,7 @@ import {
     linksColours,
     borderColours,
     backgroundColours,
+    formColours,
 } from './ColorDataLightTheme';
 
 import {
@@ -41,6 +42,7 @@ import {
     linksColoursDark,
     borderColoursDark,
     backgroundColoursDark,
+    formColoursDark
 } from './ColorDataDarkTheme';
 
 
@@ -75,6 +77,7 @@ const Color = () => {
                         </ColorLayout>
 
                         <ColorLayout columns={3}>
+                        <ColorGroup title="Form" colors={formColours} />
                             <ColorGroup title="Backgrounds" colors={backgroundColours} />
                             <ColorGroup title="Borders" colors={borderColours} />
                         </ColorLayout>
@@ -89,6 +92,7 @@ const Color = () => {
                         </ColorLayout>
 
                         <ColorLayout columns={3}>
+                            <ColorGroup title="Form" colors={formColoursDark} />
                             <ColorGroup title="Backgrounds" colors={backgroundColoursDark} />
                             <ColorGroup title="Borders" colors={borderColoursDark} />
                         </ColorLayout>

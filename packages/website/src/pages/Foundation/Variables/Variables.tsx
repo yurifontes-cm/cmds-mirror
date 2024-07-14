@@ -294,7 +294,7 @@ const Variables = () => {
                     </HotKeys>
                     <div className="cmds-docs-variables-search-result">
                         <div>{outputLength} {pluralize('variable', outputLength)} found.</div>
-                        <Toggle
+                        {!IS_PUBLIC ? <Toggle
                             appearance="slider"
                             orientation="reversed"
                             id="show-legacy-variables"
@@ -304,7 +304,7 @@ const Variables = () => {
                             onChange={() => {
                                 setShowLegacyVars(!showLegacyVars);
                             }}
-                        />
+                        /> : null}
                     </div>
                 </StickySearch>
                 {outputValue.length > 0 && (
