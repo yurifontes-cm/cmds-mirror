@@ -170,12 +170,12 @@ function App() {
                     'is-menu-active': isMenuActive,
                 })} onClick={(event) => {
             }}>
-                <DarkModeToggle
+                {!IS_PUBLIC ? <DarkModeToggle
                     isActive={isDarkModeActive}
                     onChange={() => {
                         setDarkModeActive(!isDarkModeActive);
                     }}
-                />
+                /> : null}
                 <HeaderNavigation
                     onMenuClick={(e) => {
                         // e.stopPropagation();
