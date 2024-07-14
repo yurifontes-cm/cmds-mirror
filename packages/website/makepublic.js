@@ -10,6 +10,7 @@ const publicFileList = [
     'opensans-semibold.woff2',
     'Hack-Regular.ttf',
     'LineGraphExample.png',
+    'credits-price.png',
     'PieGraphExample.png',
     'created-app.png',
     'Graphik-Black.ttf',
