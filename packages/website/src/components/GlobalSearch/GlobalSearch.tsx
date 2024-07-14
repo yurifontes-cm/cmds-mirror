@@ -685,7 +685,7 @@ const GlobalSearch = ({isGlobalSearchActive, setGlobalSearchActive}) => {
                                                     id={id}
                                                     onKeyDown={onButtonKeyDown}
                                                     onClick={() => {
-                                                        window.location.assign(`/#${identifier}`);
+                                                        window.location.assign(`${pagesRoot}${identifier}`);
                                                         closeControlMenu();
                                                     }}>
                                                     {displayText}
