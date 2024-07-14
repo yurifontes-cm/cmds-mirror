@@ -90,7 +90,7 @@ const GlobalSearch = ({isGlobalSearchActive, setGlobalSearchActive}) => {
                 ...singleItem,
                 displayText: singleItem.id,
                 identifier: singleItem.id,
-                searchType: 'variables',
+                searchType: 'tokens',
             };
         })
         .filter((variable) => {
@@ -192,7 +192,7 @@ const GlobalSearch = ({isGlobalSearchActive, setGlobalSearchActive}) => {
                 );
             }
 
-            if (searchType === 'variables') {
+            if (searchType === 'tokens') {
                 const aliasIdAggregate = createContainsString(aliasIds);
 
                 return (
@@ -357,7 +357,7 @@ const GlobalSearch = ({isGlobalSearchActive, setGlobalSearchActive}) => {
             case 'library': {
                 return `${foundationRoot}/css-library?search=${identifier}`;
             }
-            case 'variables': {
+            case 'tokens': {
                 return `${foundationRoot}/tokens?search=${identifier}`;
             }
             case 'pages': {
@@ -463,7 +463,7 @@ const GlobalSearch = ({isGlobalSearchActive, setGlobalSearchActive}) => {
                     closeControlMenu();
                     break;
                 }
-                case 'variables': {
+                case 'tokens': {
                     window.location.assign(`${foundationRoot}/tokens?search=${id}`);
                     closeControlMenu();
                     break;
@@ -513,7 +513,7 @@ const GlobalSearch = ({isGlobalSearchActive, setGlobalSearchActive}) => {
         }
     };
 
-    const outputVariables = outputValue.filter((outputItem) => outputItem.searchType === 'variables');
+    const outputVariables = outputValue.filter((outputItem) => outputItem.searchType === 'tokens');
     const outputComponents = outputValue.filter((outputItem) => outputItem.searchType === 'components');
     const outputLibrary = outputValue.filter((outputItem) => outputItem.searchType === 'library');
     const outputPages = outputValue.filter((outputItem) => outputItem.searchType === 'pages');

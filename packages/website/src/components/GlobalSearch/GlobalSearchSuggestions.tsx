@@ -42,10 +42,10 @@ const pagesArray = [
         identifier: `/writing/dates-and-times`,
     },
     {
-        name: 'variables',
-        id: 'variables',
-        displayText: 'Variables',
-        identifier: `/foundation/variables`,
+        name: 'tokens',
+        id: 'tokens',
+        displayText: 'Tokens',
+        identifier: `/foundation/tokens`,
     },
     {
         name: 'css-library',
