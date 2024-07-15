@@ -74,6 +74,7 @@
     --cmds-g-color-focus: #9c9af0;
     --cmds-g-color-bg-light: #2c2b47;
     --cmds-g-button-secondary-text-color: #fff;
+    --cmds-g-color-border-primary: var(--cmds-docs-color-border); /* used for ActionBar, OverflowMenu etc. */
     --cmds-g-color-border-primary-light: #706f79;
 
     --cmds-g-color-background-primary: #161522;
@@ -132,6 +133,11 @@
     --cmds-interface-banner-default-appearance-error-color: #e85858;
     --cmds-interface-banner-default-appearance-caution-color: #f6be53;
 
+    --cmds-interface-card-background-color: #201f2f;
+    --cmds-interface-card-border-color: var(--cmds-docs-color-border);
+    --cmds-interface-card-title-link-hover-color: var(--cmds-g-color-link);
+    --cmds-interface-card-text-color: var(--cmds-g-color-text-primary);
+
     --cmds-interface-choice-heading-color: var(--cmds-docs-color-text);
     --cmds-interface-choice-description-color: var(--cmds-docs-color-text);
     --cmds-interface-choice-checked-color: var(--cmds-g-color-focus);
@@ -145,6 +151,9 @@
 
     --cmds-interface-inline-dialog-box-background-color: #201f2f;
     --cmds-interface-inline-dialog-box-border-color: var(--cmds-docs-color-border);
+
+    --cmds-interface-overflow-menu-item-hover-background-color: var(--cmds-g-color-bg-light);
+    --cmds-interface-overflow-menu-item-destructive-hover-background-color: var(--cmds-g-color-bg-light);
 
     --cmds-interface-snackbar-background-color: #201f2f;
     --cmds-interface-snackbar-border-color: var(--cmds-docs-color-border);

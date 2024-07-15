@@ -88,10 +88,10 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/overflow-menu@^11.0.0":
-  version "11.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-11.0.0.tgz#b2c8c0caae20166ac56acb0fd14a859d7f766606"
-  integrity sha512-zS/az26tGKGrqIcK/v43lRyFg17ogLuBxbrYlNwcN7SvB8ND6Wak5V5/3p/s+n8Avsw2MCcZgkxw/HW4vlQf7Q==
+"@cmds/overflow-menu@^13.0.0":
+  version "13.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-13.0.0.tgz#ec86f9d898b235ed25a4ffeb17ca1d5f4a43e723"
+  integrity sha512-G0Fm+L9ueUajc5bA+/ZDpnTTMflL33xtnCUKzUfWK/RVt1ZTK4Rt1f4SIQRAnW1/27+7ttGPmZsTLMCEYf/sow==
   dependencies:
     "@cm-utils/dom-click-outside" "^2.2.0"
     "@cm-utils/react-click-outside" "^3.0.2"
