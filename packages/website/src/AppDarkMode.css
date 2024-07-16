@@ -113,6 +113,30 @@
 
     --cmds-interface-toggle-label-color: var(--cmds-docs-color-text);
 
+    --cmds-g-button-link-hover-text-color: #b7b5f4;
+    --cmds-g-color-link-secondary: #dcdcf2;
+/*    --cmds-g-button-link-destructive-text-color: #e85858;*/
+/*    --cmds-g-button-link-destructive-hover-text-color: #cf6679;*/
+
+    --cmds-g-button-secondary-background-color: transparent;
+    --cmds-g-button-secondary-hover-background-color: var(--cmds-g-color-bg-light);
+    --cmds-g-button-outline-background-color: transparent;
+    --cmds-g-button-text-background-color: transparent;
+
+    --cmds-g-button-primary-disabled-background-color: #222035;
+    --cmds-g-button-primary-disabled-border-color: #222035;
+    --cmds-g-button-primary-disabled-text-color: #4f4c6e;
+
+    --cmds-g-button-secondary-disabled-background-color: transparent;
+    --cmds-g-button-secondary-disabled-text-color: #4f4c6e;
+
+    --cmds-g-button-outline-disabled-background-color: transparent;
+    --cmds-g-button-outline-disabled-border-color: #4f4c6e;
+    --cmds-g-button-outline-disabled-text-color: #4f4c6e;
+
+    --cmds-g-button-text-disabled-background-color: transparent;
+    --cmds-g-button-text-disabled-text-color: #4f4c6e;
+
     --cmds-interface-dialog-overlay-background-color: rgba(51, 49, 78, 0.83);
     --cmds-interface-dialog-inner-wrapper-background-color: #201f2f;
     --cmds-interface-dialog-inner-wrapper-border-color: #3c3b55;
