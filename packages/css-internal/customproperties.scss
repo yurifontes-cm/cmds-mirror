@@ -234,6 +234,7 @@
 --cmds-g-color-text-inactive: var(--cmds-g-color-grey-500); 
 --cmds-g-color-text-error: #ad0201; 
 --cmds-g-label-color: #2a2941; 
+--cmds-g-color-hover: #f5f6f8; 
 --cmds-g-color-link: var(--cmds-g-color-blue-darker); 
 --cmds-g-color-link-destructive: var(--cmds-g-color-red-700); 
 --cmds-g-color-link-secondary: var(--cmds-g-color-grey-distinct); 
@@ -246,6 +247,13 @@
 --cmds-g-color-bg-dark: var(--cmds-g-color-grey-900); 
 --cmds-g-color-background-dark: var(--cmds-g-color-grey-900); 
 --cmds-g-color-background-primary: #fff; 
+--cmds-g-color-background-panel: #fff; 
+--cmds-g-color-background-panel-tinted: #f5f6f8; 
+--cmds-g-color-background-popup: #fff; 
+--cmds-g-color-background-menu: #fff; 
+--cmds-g-color-background-sidebar: #fafafb; 
+--cmds-g-color-background-header: #fff; 
+--cmds-g-color-background-stage: #f5f6f8; 
 --cmds-g-color-focus: #63b1f9; 
 --cmds-g-color-focus-invalid: #dd362a; 
 --cmds-g-color-bg-status-success: var(--cmds-g-legacy-color-green-700); 

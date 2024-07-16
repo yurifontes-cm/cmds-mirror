@@ -63,6 +63,14 @@
 			"--cmds-g-label-color"
 		]
 	},
+	"cmds-g-color-hover": {
+		"prefix": "--cmds-g-color-hover",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #f5f6f8",
+		"body": [
+			"--cmds-g-color-hover"
+		]
+	},
 	"cmds-g-color-link": {
 		"prefix": "--cmds-g-color-link",
 		"scope": "scss",
@@ -157,6 +165,62 @@
 		"description": "Global custom property interface. Default value #fff",
 		"body": [
 			"--cmds-g-color-background-primary"
+		]
+	},
+	"cmds-g-color-background-panel": {
+		"prefix": "--cmds-g-color-background-panel",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #fff",
+		"body": [
+			"--cmds-g-color-background-panel"
+		]
+	},
+	"cmds-g-color-background-panel-tinted": {
+		"prefix": "--cmds-g-color-background-panel-tinted",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #f5f6f8",
+		"body": [
+			"--cmds-g-color-background-panel-tinted"
+		]
+	},
+	"cmds-g-color-background-popup": {
+		"prefix": "--cmds-g-color-background-popup",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #fff",
+		"body": [
+			"--cmds-g-color-background-popup"
+		]
+	},
+	"cmds-g-color-background-menu": {
+		"prefix": "--cmds-g-color-background-menu",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #fff",
+		"body": [
+			"--cmds-g-color-background-menu"
+		]
+	},
+	"cmds-g-color-background-sidebar": {
+		"prefix": "--cmds-g-color-background-sidebar",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #fafafb",
+		"body": [
+			"--cmds-g-color-background-sidebar"
+		]
+	},
+	"cmds-g-color-background-header": {
+		"prefix": "--cmds-g-color-background-header",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #fff",
+		"body": [
+			"--cmds-g-color-background-header"
+		]
+	},
+	"cmds-g-color-background-stage": {
+		"prefix": "--cmds-g-color-background-stage",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #f5f6f8",
+		"body": [
+			"--cmds-g-color-background-stage"
 		]
 	},
 	"cmds-g-color-focus": {

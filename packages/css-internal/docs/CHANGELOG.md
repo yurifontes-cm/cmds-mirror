@@ -1,3 +1,7 @@
+#### 12.3.0 (16 Jul 2024)
+* Add: `--cmds-g-color-hover`, `--cmds-g-color-background-panel`,
+`--cmds-g-color-background-panel-tinted`, `--cmds-g-color-background-popup`, `--cmds-g-color-background-menu`, `--cmds-g-color-background-sidebar`, `--cmds-g-color-background-header`, `--cmds-g-color-background-stage`.
+
 #### 12.2.0 (5 Jul 2024)
 * Add: Aliases for `$cmds-g-color-bg-dark`, `$cmds-g-color-bg-light`, and `$cmds-g-color-bg-medium` with  `$cmds-g-color-background-dark`, `$cmds-g-color-background-light` and `$cmds-g-color-background-medium` to stay consistent with `$cmds-g-color-background-primary`
 

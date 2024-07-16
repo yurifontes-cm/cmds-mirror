@@ -207,6 +207,15 @@ const textTokens = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-color-hover',
+        // should map to $cmds-g-color-text-primary
+        // once we fix the code that reads this
+        value: '#f5f6f8',
+        description: 'Hover background color',
+        category: categories.color,
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-color-link',
         value: '$cmds-g-color-blue-darker',
         description: 'The main link colour for our application',
@@ -300,6 +309,62 @@ const primaryBackgrounds = [
         value: '#fff',
         keywords: ['background'],
         description: 'Main base background color used in our application',
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-background-panel',
+        value: '#fff',
+        keywords: ['background'],
+        description: 'Background for panels',
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-background-panel-tinted',
+        value: '#f5f6f8',
+        keywords: ['background'],
+        description: 'Background for panels with shaded color',
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-background-popup',
+        value: '#fff',
+        keywords: ['background'],
+        description: 'Background for popups',
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-background-menu',
+        value: '#fff',
+        keywords: ['background'],
+        description: 'Background for menus',
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-background-sidebar',
+        value: '#fafafb',
+        keywords: ['background'],
+        description: 'Background for sidebars',
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-background-header',
+        value: '#fff',
+        keywords: ['background'],
+        description: 'Background for header',
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-background-stage',
+        value: '#f5f6f8',
+        keywords: ['background'],
+        description: 'Background for stage',
         category: categories.color,
     }),
 

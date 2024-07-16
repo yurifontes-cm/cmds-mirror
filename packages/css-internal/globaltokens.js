@@ -145,6 +145,18 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-color-hover",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#f5f6f8",
+		"description": "Hover background color",
+		"keywords": [],
+		"actualvalue": "#f5f6f8"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-color-link",
 		"hidden": false,
 		"type": "global-token",
@@ -365,6 +377,104 @@ const globalTokens = [
 			"background"
 		],
 		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-color-background-panel",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#fff",
+		"description": "Background for panels",
+		"keywords": [
+			"background"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-color-background-panel-tinted",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#f5f6f8",
+		"description": "Background for panels with shaded color",
+		"keywords": [
+			"background"
+		],
+		"actualvalue": "#f5f6f8"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-color-background-popup",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#fff",
+		"description": "Background for popups",
+		"keywords": [
+			"background"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-color-background-menu",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#fff",
+		"description": "Background for menus",
+		"keywords": [
+			"background"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-color-background-sidebar",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#fafafb",
+		"description": "Background for sidebars",
+		"keywords": [
+			"background"
+		],
+		"actualvalue": "#fafafb"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-color-background-header",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#fff",
+		"description": "Background for header",
+		"keywords": [
+			"background"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-color-background-stage",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#f5f6f8",
+		"description": "Background for stage",
+		"keywords": [
+			"background"
+		],
+		"actualvalue": "#f5f6f8"
 	},
 	{
 		"aliasIds": [],

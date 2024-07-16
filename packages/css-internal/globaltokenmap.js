@@ -41,6 +41,11 @@ const globalTokenMap = {
 		"actualvalue": "#2a2941",
 		"displayProperty": "background"
 	},
+	"$cmds-g-color-hover": {
+		"id": "$cmds-g-color-hover",
+		"actualvalue": "#f5f6f8",
+		"displayProperty": "background"
+	},
 	"$cmds-g-color-link": {
 		"id": "$cmds-g-color-link",
 		"actualvalue": "#1a6ee4",
@@ -99,6 +104,41 @@ const globalTokenMap = {
 	"$cmds-g-color-background-primary": {
 		"id": "$cmds-g-color-background-primary",
 		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-background-panel": {
+		"id": "$cmds-g-color-background-panel",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-background-panel-tinted": {
+		"id": "$cmds-g-color-background-panel-tinted",
+		"actualvalue": "#f5f6f8",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-background-popup": {
+		"id": "$cmds-g-color-background-popup",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-background-menu": {
+		"id": "$cmds-g-color-background-menu",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-background-sidebar": {
+		"id": "$cmds-g-color-background-sidebar",
+		"actualvalue": "#fafafb",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-background-header": {
+		"id": "$cmds-g-color-background-header",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-background-stage": {
+		"id": "$cmds-g-color-background-stage",
+		"actualvalue": "#f5f6f8",
 		"displayProperty": "background"
 	},
 	"$cmds-g-color-focus": {
