@@ -8,7 +8,7 @@ interface GuidelineProps {
 
 const Guideline = ({title, children}: GuidelineProps) => {
     return (
-        <div className="cmds-docs-guideline">
+        <div className="cmds-docs-guideline cmds-docs-styled-links">
             <h2>{title}</h2>
             {children}
         </div>
