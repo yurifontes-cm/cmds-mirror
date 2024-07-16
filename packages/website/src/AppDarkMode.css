@@ -113,6 +113,13 @@
 
     --cmds-interface-toggle-label-color: var(--cmds-docs-color-text);
 
+    --cmds-interface-dialog-overlay-background-color: rgba(51, 49, 78, 0.83);
+    --cmds-interface-dialog-inner-wrapper-background-color: #201f2f;
+    --cmds-interface-dialog-takeover-background-color: #201f2f;
+    --cmds-interface-dialog-divider-border-color: var(--cmds-g-color-border-primary);
+    --cmds-interface-create-dialog-panel-border-color: var(--cmds-g-color-border-primary);
+    --cmds-interface-create-dialog-panel-focus-ring-color: var(--cmds-g-color-focus);
+
     --cmds-interface-tr-selected-background-color: rgba(51, 49, 78, 0.83);
     --cmds-interface-tr-active-background-color: rgba(44, 40, 84, 0.6);
     --cmds-interface-tr-favourite-color: var(--cmds-docs-color-border-input);
