@@ -8,6 +8,14 @@ const customProps = [
         description: 'Background colour of Dialog box.',
     },
     {
+        name: '--cmds-interface-dialog-inner-wrapper-border-color',
+        description: 'Border colour of Dialog box.',
+    },
+    {
+        name: '--cmds-interface-dialog-inner-wrapper-box-shadow',
+        description: 'Box shadow of Dialog box.',
+    },
+    {
         name: '--cmds-interface-dialog-takeover-background-color',
         description: 'Background colour of Dialog with takeover appearance.',
     },

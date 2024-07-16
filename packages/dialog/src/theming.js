@@ -19,6 +19,21 @@ const variables = [
         displayProperty: 'background',// for swatch
     },
     {
+        description: 'Dialog box border colour', // What it is
+        id: 'cmds-dialog-inner-wrapper-border-color', // used only for unique key
+        value: '--cmds-interface-dialog-inner-wrapper-border-color', // the actual value to map to
+        category: categories.local, // for categorization
+        displayProperty: 'background',// for swatch
+    },
+
+    {
+        description: 'Dialog box shadow', // What it is
+        id: 'cmds-dialog-inner-wrapper-box-shadow', // used only for unique key
+        value: '--cmds-interface-dialog-inner-wrapper-box-shadow', // the actual value to map to
+        category: categories.local, // for categorization
+        displayProperty: 'box-shadow',// for swatch
+    },
+    {
         description: 'Dialog takeover background colour', // What it is
         id: 'cmds-dialog-takeover-background-color', // used only for unique key
         value: '--cmds-interface-dialog-takeover-background-color', // the actual value to map to

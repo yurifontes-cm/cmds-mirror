@@ -62,6 +62,9 @@ code {
 }
 
 .c-preview-dialog-dark-theme {
+    background-color: #161522;
+    height: 100vh;
+    padding: 10rem;
     --cmds-g-color-text-primary: #fff;
     --cmds-g-color-text-supplementary: #eee;
     --cmds-g-color-focus: lime;
@@ -104,10 +107,12 @@ code {
     --cmds-g-icon-button-simple-focus-background-color: #444;
     --cmds-g-icon-button-simple-focus-icon-color: var(--cmds-g-icon-button-simple-icon-color);
 
-    --cmds-interface-dialog-inner-wrapper-background-color: #222;
-    --cmds-interface-dialog-takeover-background-color: var(--cmds-interface-dialog-inner-wrapper-background-color);
-    --cmds-interface-dialog-divider-border-color: #555;
-    --cmds-interface-create-dialog-panel-border-color: #999;
+    --cmds-interface-dialog-overlay-background-color: rgba(51, 49, 78, 0.83);
+    --cmds-interface-dialog-inner-wrapper-background-color: #201f2f;
+    --cmds-interface-dialog-inner-wrapper-border-color: #3c3b55;
+    --cmds-interface-dialog-takeover-background-color: #201f2f;
+    --cmds-interface-dialog-divider-border-color: #3c3b55;
+    --cmds-interface-create-dialog-panel-border-color: #3c3b55;
     --cmds-interface-create-dialog-panel-focus-ring-color: var(--cmds-g-color-focus);
 }
 

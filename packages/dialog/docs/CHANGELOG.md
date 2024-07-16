@@ -1,3 +1,7 @@
+#### 14.3.0 (16 Jul 2024)
+* Add: `--cmds-interface-dialog-inner-wrapper-border-color` custom prop for border colour. Is transparent by default.
+* Add: `--cmds-interface-dialog-inner-wrapper-box shadow` custom prop for box shadow.
+
 #### 14.2.0 (24 Jun 2024)
 * Add: `hideDisplaySlot` property to hide `displaySlot` when there is limited horizontal space.
 
