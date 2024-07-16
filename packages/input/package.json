@@ -50,14 +50,14 @@
     "@solar/react-preview-app": "^1.1.2"
   },
   "peerDependencies": {
-    "@cmds/form-hint": ">=4.0.0",
-    "react": ">=16.0.0"
+    "@cmds/form-hint": "8.0.0",
+    "react": "^17.0.2"
   },
   "devDependencies": {
-    "@cmds/css-internal": "^12.0.0",
-    "@cmds/form-hint": "^5.0.0",
+    "@cmds/css-internal": "12.3.0",
+    "@cmds/form-hint": "8.0.0",
     "@solar/react-input": "^1.0.0",
-    "cross-env": "^7.0.2"
+    "cross-env": "^7.0.3"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

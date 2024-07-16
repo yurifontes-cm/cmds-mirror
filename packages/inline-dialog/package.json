@@ -39,18 +39,18 @@
   "license": "ISC",
   "dependencies": {
     "@cm-utils/dom-focus": "^1.0.0",
-    "@cm-utils/react-click-outside": "^3.0.1",
+    "@cm-utils/react-click-outside": "^3.0.2",
     "@cm-utils/use-previous": "^1.0.1",
-    "@cmds/css-internal": "^12.0.0",
+    "@cmds/css-internal": "12.3.0",
     "@solar/react-preview-app": "^1.1.2"
   },
   "devDependencies": {
-    "@cmds/calendar": "^2.0.1",
-    "@cmds/icon": "^12.5.2",
-    "cross-env": "^7.0.2"
+    "@cmds/calendar": "7.0.0",
+    "@cmds/icon": "16.0.0",
+    "cross-env": "^7.0.3"
   },
   "peerDependencies": {
-    "@cmds/icon": ">=12.5.2",
-    "react": ">=16.0.0"
+    "@cmds/icon": "16.0.0",
+    "react": "^17.0.2"
   }
 }

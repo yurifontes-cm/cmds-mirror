@@ -43,18 +43,18 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^12.0.0"
+    "@cmds/css-internal": "12.3.0"
   },
   "peerDependencies": {
-    "@cmds/close-button": ">=1.0.1",
-    "@cmds/icon": ">=12.8.0",
-    "react": ">=16.0.0"
+    "@cmds/close-button": "1.0.9",
+    "@cmds/icon": "16.0.0",
+    "react": "^17.0.2"
   },
   "devDependencies": {
-    "@cmds/close-button": "^1.0.1",
-    "@cmds/icon": "^12.8.0",
+    "@cmds/close-button": "1.0.9",
+    "@cmds/icon": "16.0.0",
     "@solar/react-preview-app": "^1.1.2",
-    "cross-env": "^7.0.2",
+    "cross-env": "^7.0.3",
     "np": "2.17.0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
