@@ -85,6 +85,8 @@
 
     --cmds-interface-spinner-color: #dcdcf2;
 
+    --cmds-interface-divider-color: var(--cmds-g-color-border-primary);
+
     --cmds-g-label-color: var(--cmds-docs-color-text);
     --cmds-g-form-background-color: var(--cmds-docs-background-color);
     --cmds-g-form-border-color: var(--cmds-docs-color-border-input);
