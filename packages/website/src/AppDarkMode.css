@@ -115,6 +115,7 @@
 
     --cmds-interface-dialog-overlay-background-color: rgba(51, 49, 78, 0.83);
     --cmds-interface-dialog-inner-wrapper-background-color: #201f2f;
+    --cmds-interface-dialog-inner-wrapper-border-color: #3c3b55;
     --cmds-interface-dialog-takeover-background-color: #201f2f;
     --cmds-interface-dialog-divider-border-color: var(--cmds-g-color-border-primary);
     --cmds-interface-create-dialog-panel-border-color: var(--cmds-g-color-border-primary);

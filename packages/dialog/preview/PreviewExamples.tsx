@@ -288,7 +288,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
         ));
 
     return (
-        <div>
+        <div className={classNames({
+            [`c-preview-dialog-${exampleState.theme}-theme`]: exampleState.theme,
+        })}>
             <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
                 Open dialog example
             </Button>
@@ -296,7 +298,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 <div
                     className={classNames({
                     'c-custom-overlay': exampleState.hasCustomOverlayColor,
-                    [`c-preview-dialog-${exampleState.theme}-theme`]: exampleState.theme,
                 })}>
                     <DialogForm onClose={() => setDialogActive(false)} isForm={exampleState.isFormSubmit}>
                         <Dialog

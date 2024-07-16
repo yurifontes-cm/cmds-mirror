@@ -13,7 +13,7 @@ const DialogPreview = () => {
                 <div className="cmds-dialog__header" style={{paddingBottom: `24px`}}>
                     <h2 className="cmds-typography-subtitle">Delete this list?</h2>
                 </div>
-                <div className="cmds-dialog__content" style={{borderTop: `1px solid #e9ebef`}}>
+                <div className="cmds-dialog__content" style={{borderTop: `1px solid var(--cmds-g-color-border-primary)`}}>
                     <Spacing inside="base" between="medium">
                         <div>
                             You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its
@@ -30,7 +30,7 @@ const DialogPreview = () => {
                         />
                     </Spacing>
                 </div>
-                <div style={{borderTop: `1px solid #e9ebef`, padding: `16px 24px`}}>
+                <div style={{borderTop: `1px solid var(--cmds-g-color-border-primary)`, padding: `16px 24px`}}>
                     <span className="cmds-dialog__action">
                         <Button appearance="flat-primary" id="example-dialog-action-1" onClick={() => {}}>
                             Delete list
