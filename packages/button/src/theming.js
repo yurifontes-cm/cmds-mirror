@@ -145,6 +145,20 @@ const variables = [
         displayProperty: 'background', // for swatch
     },
     {
+        description: 'Link destructive button text colour', // What it is
+        id: 'cmds-button-link-destructive-text-color', // used only for unique key
+        value: '--cmds-g-color-link-destructive', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Link destructive button hover text colour', // What it is
+        id: 'cmds-button-link-destructive-hover-text-color', // used only for unique key
+        value: '--cmds-g-button-link-destructive-hover-text-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
         description: 'Outline button background colour', // What it is
         id: 'cmds-button-outline-background-color', // used only for unique key
         value: '--cmds-g-button-outline-background-color', // the actual value to map to

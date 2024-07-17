@@ -1,3 +1,7 @@
+#### 27.1.0 (17 Jul 2024)
+* Update: Use global custom prop `--cmds-g-color-link-destructive` and `--cmds-g-button-link-destructive-hover-text-color` for `link-destructive` appearance.
+* Add: New custom props `--cmds-interface-button-flat-primary-box-shadow` and `--cmds-interface-button-flat-primary-hover-box-shadow` for primary button box shadow.
+
 #### 27.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 
