@@ -59,7 +59,7 @@
     "@cmds/codeblock": "^8.0.0",
     "@cmds/colorpicker": "^10.0.0",
     "@cmds/css-global": "23.2.1",
-    "@cmds/css-internal": "12.3.0",
+    "@cmds/css-internal": "^12.4.0",
     "@cmds/datepicker": "^7.0.0",
     "@cmds/dialog": "^14.3.0",
     "@cmds/divider": "7.0.0",
