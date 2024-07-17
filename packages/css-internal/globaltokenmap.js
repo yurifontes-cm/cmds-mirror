@@ -266,6 +266,11 @@ const globalTokenMap = {
 		"actualvalue": "$cmds-g-color-text-primary",
 		"displayProperty": "background"
 	},
+	"$cmds-g-button-link-destructive-hover-text-color": {
+		"id": "$cmds-g-button-link-destructive-hover-text-color",
+		"actualvalue": "#dd362a",
+		"displayProperty": "background"
+	},
 	"$cmds-g-button-outline-background-color": {
 		"id": "$cmds-g-button-outline-background-color",
 		"actualvalue": "#fff",

@@ -572,6 +572,14 @@ const buttons = [
         description: 'Text colour of link secondary button on hover',
     }),
 
+    createGlobalToken({
+        id: '$cmds-g-button-link-destructive-hover-text-color',
+        value: '$cmds-g-color-red-700',
+        category: categories.color,
+        keywords: ['button', 'form', 'link'],
+        description: 'Text colour of link secondary button on hover',
+    }),
+
     // outline
     createGlobalToken({
         id: '$cmds-g-button-outline-background-color',

@@ -423,6 +423,14 @@
 			"--cmds-g-button-link-secondary-hover-text-color"
 		]
 	},
+	"cmds-g-button-link-destructive-hover-text-color": {
+		"prefix": "--cmds-g-button-link-destructive-hover-text-color",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #dd362a",
+		"body": [
+			"--cmds-g-button-link-destructive-hover-text-color"
+		]
+	},
 	"cmds-g-button-outline-background-color": {
 		"prefix": "--cmds-g-button-outline-background-color",
 		"scope": "scss",

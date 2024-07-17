@@ -933,6 +933,27 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-button-link-destructive-hover-text-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "$cmds-g-color-red-700",
+		"description": "Text colour of link secondary button on hover",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"red",
+			"reds",
+			"button",
+			"form",
+			"link"
+		],
+		"actualvalue": "#dd362a"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-button-outline-background-color",
 		"hidden": false,
 		"type": "global-token",

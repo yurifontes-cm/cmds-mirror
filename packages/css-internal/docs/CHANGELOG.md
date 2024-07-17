@@ -1,3 +1,6 @@
+#### 12.4.0 (17 Jul 2024)
+* Add: `--cmds-g-button-link-destructive-hover-text-color`.
+
 #### 12.3.0 (16 Jul 2024)
 * Add: `--cmds-g-color-hover`, `--cmds-g-color-background-panel`,
 `--cmds-g-color-background-panel-tinted`, `--cmds-g-color-background-popup`, `--cmds-g-color-background-menu`, `--cmds-g-color-background-sidebar`, `--cmds-g-color-background-header`, `--cmds-g-color-background-stage`.
