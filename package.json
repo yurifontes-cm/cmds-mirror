@@ -49,7 +49,7 @@
     "@cmds/avatar": "^5.0.0",
     "@cmds/banner": "^19.1.0",
     "@cmds/box": "^10.0.0",
-    "@cmds/button": "27.0.0",
+    "@cmds/button": "^27.1.0",
     "@cmds/calendar": "7.0.0",
     "@cmds/card": "^16.0.0",
     "@cmds/checkbox": "16.0.0",
