@@ -13,6 +13,9 @@
     --cmds-interface-button-focus-ring-weight: 4px;
 
     /** Flat Primary */
+    --cmds-interface-button-flat-primary-box-shadow: $cmds-g-elevation-1;
+    --cmds-interface-button-flat-primary-hover-box-shadow: $cmds-g-elevation-2;
+
     --cmds-interface-button-flat-primary-border-radius: rem(4);
 
     /** Button text */
@@ -67,8 +70,8 @@
     --solar-interface-button-text-color: var(--cmds-g-button-primary-text-color, $cmds-g-button-primary-text-color);
     --solar-interface-button-transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
     --solar-interface-button-border-radius: var(--cmds-interface-button-flat-primary-border-radius);
-    --solar-interface-button-box-shadow: $cmds-g-elevation-1;
-    --solar-interface-button-hover-box-shadow: $cmds-g-elevation-2;
+    --solar-interface-button-box-shadow: var(--cmds-interface-button-flat-primary-box-shadow);
+    --solar-interface-button-hover-box-shadow: var(--cmds-interface-button-flat-primary-hover-box-shadow);
     --solar-interface-button-hover-background: var(
         --cmds-g-button-primary-hover-background-color,
         $cmds-g-button-primary-hover-background-color
@@ -257,13 +260,20 @@
 }
 
 .cmds-button.cmds-button--link-destructive {
-    --solar-interface-link-text-color: $cmds-button-link-destructive-color;
-    --solar-interface-link-focus-outer-ring-color: $cmds-button-link-destructive-color;
-    --solar-interface-link-hover-text-color: $cmds-button-link-destructive-color;
-    --solar-interface-link-active-text-color: $cmds-button-link-destructive-color;
-    --solar-interface-link-focus-text-color: $cmds-button-link-destructive-color;
-    --solar-interface-link-visited-text-color: $cmds-button-link-destructive-color;
-    --solar-interface-link-disabled-text-color: $cmds-button-link-destructive-color;
+    --solar-interface-link-text-color: var(--cmds-g-color-link-destructive, $cmds-g-color-link-destructive);
+    --solar-interface-link-focus-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        $cmds-g-form-focus-inner-ring-color
+    );
+    --solar-interface-link-focus-outer-ring-color: var(--cmds-g-color-link-destructive, $cmds-g-color-link-destructive);
+    --solar-interface-link-hover-text-color: var(
+        --cmds-g-button-link-destructive-hover-text-color,
+        $cmds-g-button-link-destructive-hover-text-color
+    );
+    --solar-interface-link-active-text-color: var(--cmds-g-color-link-destructive, $cmds-g-color-link-destructive);
+    --solar-interface-link-focus-text-color: var(--cmds-g-color-link-destructive, $cmds-g-color-link-destructive);
+    --solar-interface-link-visited-text-color: var(--cmds-g-color-link-destructive, $cmds-g-color-link-destructive);
+    --solar-interface-link-disabled-text-color: var(--cmds-g-color-link-destructive, $cmds-g-color-link-destructive);
     --solar-interface-link-disabled-opacity: 0.5;
 }
 

@@ -145,6 +145,20 @@ const variables = [
         displayProperty: 'background', // for swatch
     },
     {
+        description: 'Link destructive button text colour', // What it is
+        id: 'cmds-button-link-destructive-text-color', // used only for unique key
+        value: '--cmds-g-color-link-destructive', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Link destructive button hover text colour', // What it is
+        id: 'cmds-button-link-destructive-hover-text-color', // used only for unique key
+        value: '--cmds-g-button-link-destructive-hover-text-color', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background', // for swatch
+    },
+    {
         description: 'Outline button background colour', // What it is
         id: 'cmds-button-outline-background-color', // used only for unique key
         value: '--cmds-g-button-outline-background-color', // the actual value to map to
@@ -234,6 +248,20 @@ const variables = [
         value: '--cmds-g-button-text-disabled-text-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
+    },
+    {
+        description: 'Primary button box shadow', // What it is
+        id: 'cmds-button-primary-box-shadow', // used only for unique key
+        value: '--cmds-interface-button-flat-primary-box-shadow', // the actual value to map to
+        category: categories.local, // for categorization
+        displayProperty: 'box-shadow', // for swatch
+    },
+    {
+        description: 'Primary button hover box shadow', // What it is
+        id: 'cmds-button-primary-hover-box-shadow', // used only for unique key
+        value: '--cmds-interface-button-flat-primary-hover-box-shadow', // the actual value to map to
+        category: categories.local, // for categorization
+        displayProperty: 'box-shadow', // for swatch
     },
     {
         description: 'Link secondary button focus outer ring colour', // What it is

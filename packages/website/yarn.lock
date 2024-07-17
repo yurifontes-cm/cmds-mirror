@@ -1303,20 +1303,20 @@
     cross-env "^7.0.2"
     prop-types "^15.7.2"
 
-"@cmds/button@27.0.0":
-  version "27.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-27.0.0.tgz#158a752154f08428aa5bd28337f380ac3250730f"
-  integrity sha512-905xSF8AEI1wVB9I9vuoyULr4mkxNWUGzOC+xJOF4iuUJHVZAkyCNoFMxz1ZYBmikxql4PYs4i/pWpws5Yngxg==
-  dependencies:
-    "@cmds/css-internal" "^12.0.0"
-    "@solar/react-preview-app" "^1.1.2"
-
 "@cmds/button@^23.1.0":
   version "23.1.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-23.1.0.tgz#65e30962edca79dde2f77b98da7ff65ba9d73b4e"
   integrity sha512-Scafv7+P7WkH14h7LXwsr3g5NDxlKF3gazbuuMaORyA2Uw9P9SKddTeUROlzn/Xck1hqrfkNnYgtkHdqSZRevQ==
   dependencies:
     "@cmds/css-internal" "^8.2.0"
+    "@solar/react-preview-app" "^1.1.2"
+
+"@cmds/button@^27.0.1-0":
+  version "27.0.1-0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-27.0.1-0.tgz#a8c61a399f04ee1063d93671551400c0edae3e4e"
+  integrity sha512-6YLUQuzcLG20FJsaAoXcXsHBxR7tgElLCReSdd3m4GRdGT2A84jzoktwru662LekkewVTBhJgdQX7k+7IiB6Ig==
+  dependencies:
+    "@cmds/css-internal" "^12.4.0"
     "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/calendar@7.0.0":

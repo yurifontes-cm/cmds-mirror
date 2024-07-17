@@ -28,9 +28,6 @@
 
 .c-custom-icon-button {
     --cmds-interface-icon-button-border-radius: 3px;
-    --cmds-interface-icon-button-focus-ring-color: #886aff;
-    --cmds-interface-icon-button-focus-ring-gap-weight: 1px;
-    --cmds-interface-icon-button-focus-ring-weight: 2px;
 
     --cmds-interface-icon-button-flat-primary-box-shadow: none;
     --cmds-interface-icon-button-flat-primary-background: #7856ff;
@@ -82,13 +79,18 @@
     --color-bg-primary-muted: #333;
     --color-button-text-subtle: #eee;
     --color-button-disabled: #666;
+    --cmds-g-color-link-destructive: #e85858;
 
-    --cmds-g-button-primary-background-color: deeppink;
+/*    --cmds-g-button-primary-background-color: deeppink;
     --cmds-g-button-primary-border-color: deeppink;
     --cmds-g-button-primary-hover-background-color: var(--color-semideeppink);
     --cmds-g-button-primary-disabled-border-color: var(--color-mutedpink);
     --cmds-g-button-primary-disabled-background-color: var(--color-mutedpink);
-    --cmds-g-button-primary-disabled-text-color: var(--color-button-text-subtle);
+    --cmds-g-button-primary-disabled-text-color: var(--color-button-text-subtle);*/
+
+    --cmds-g-button-primary-disabled-background-color: #222035;
+    --cmds-g-button-primary-disabled-border-color: #222035;
+    --cmds-g-button-primary-disabled-text-color: #4f4c6e;
 
     --cmds-g-button-secondary-background-color: var(--color-bg-primary);
     --cmds-g-button-secondary-border-color: var(--color-semideeppink);
@@ -130,6 +132,7 @@
     --cmds-g-color-link-secondary: var(--color-button-text-subtle);
     --cmds-g-button-link-hover-text-color: pink;
     --cmds-g-button-link-secondary-hover-text-color: #aaa;
+    --cmds-g-button-link-destructive-hover-text-color: #f07070;
 
     --cmds-interface-button-link-secondary-focus-outer-ring-color: orange;
 
