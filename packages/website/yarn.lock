@@ -1462,6 +1462,15 @@
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
+"@cmds/css-internal@^12.5.0":
+  version "12.5.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.5.0.tgz#0cb79017a1707f21bbcf62651bb739942625b36a"
+  integrity sha512-Ulhc0znXj79la1YR+PIeOJdrKy3BlG/F8o//WP/fOIOEYcld3qWt+0KfbvBj//LcCykelf9hzFWLOsM3HOsJiw==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    "@solar/react-preview-app" "^1.1.2"
+    esm "^3.2.25"
+
 "@cmds/css-internal@^6.1.0":
   version "6.5.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.5.0.tgz#cab7cecba9fdec8846396d487d2da6965df3e7d5"
