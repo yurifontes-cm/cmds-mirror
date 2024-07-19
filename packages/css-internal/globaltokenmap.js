@@ -41,6 +41,51 @@ const globalTokenMap = {
 		"actualvalue": "#2a2941",
 		"displayProperty": "background"
 	},
+	"$cmds-g-form-label-color": {
+		"id": "$cmds-g-form-label-color",
+		"actualvalue": "#2a2941",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-field-background-color": {
+		"id": "$cmds-g-form-field-background-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-field-border-color": {
+		"id": "$cmds-g-form-field-border-color",
+		"actualvalue": "#d2d7df",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-field-text-color": {
+		"id": "$cmds-g-form-field-text-color",
+		"actualvalue": "#2a2941",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-field-hover-border-color": {
+		"id": "$cmds-g-form-field-hover-border-color",
+		"actualvalue": "#e9ebef",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-field-hover-shadow-color": {
+		"id": "$cmds-g-form-field-hover-shadow-color",
+		"actualvalue": "#f5f6f8",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-field-invalid-border-color": {
+		"id": "$cmds-g-form-field-invalid-border-color",
+		"actualvalue": "#dd362a",
+		"displayProperty": "background"
+	},
+	"$cmds-g-form-field-invalid-hover-border-color": {
+		"id": "$cmds-g-form-field-invalid-hover-border-color",
+		"actualvalue": "#dd362a",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-border-secondary": {
+		"id": "$cmds-g-color-border-secondary",
+		"actualvalue": "#e9ebef",
+		"displayProperty": "background"
+	},
 	"$cmds-g-color-hover": {
 		"id": "$cmds-g-color-hover",
 		"actualvalue": "#f5f6f8",
@@ -311,8 +356,18 @@ const globalTokenMap = {
 		"actualvalue": "#fff",
 		"displayProperty": "background"
 	},
+	"$cmds-g-button-tertiary-background-color": {
+		"id": "$cmds-g-button-tertiary-background-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
 	"$cmds-g-button-text-text-color": {
 		"id": "$cmds-g-button-text-text-color",
+		"actualvalue": "$cmds-g-color-text-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-tertiary-text-color": {
+		"id": "$cmds-g-button-tertiary-text-color",
 		"actualvalue": "$cmds-g-color-text-primary",
 		"displayProperty": "background"
 	},
@@ -321,8 +376,18 @@ const globalTokenMap = {
 		"actualvalue": "$cmds-g-color-bg-light",
 		"displayProperty": "background"
 	},
+	"$cmds-g-button-tertiary-hover-background-color": {
+		"id": "$cmds-g-button-tertiary-hover-background-color",
+		"actualvalue": "$cmds-g-color-bg-light",
+		"displayProperty": "background"
+	},
 	"$cmds-g-button-text-hover-text-color": {
 		"id": "$cmds-g-button-text-hover-text-color",
+		"actualvalue": "$cmds-g-color-text-primary",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-tertiary-hover-text-color": {
+		"id": "$cmds-g-button-tertiary-hover-text-color",
 		"actualvalue": "$cmds-g-color-text-primary",
 		"displayProperty": "background"
 	},
@@ -331,13 +396,28 @@ const globalTokenMap = {
 		"actualvalue": "$cmds-g-color-bg-medium",
 		"displayProperty": "background"
 	},
+	"$cmds-g-button-tertiary-focus-background-color": {
+		"id": "$cmds-g-button-tertiary-focus-background-color",
+		"actualvalue": "$cmds-g-color-bg-medium",
+		"displayProperty": "background"
+	},
 	"$cmds-g-button-text-disabled-background-color": {
 		"id": "$cmds-g-button-text-disabled-background-color",
 		"actualvalue": "#fff",
 		"displayProperty": "background"
 	},
+	"$cmds-g-button-tertiary-disabled-background-color": {
+		"id": "$cmds-g-button-tertiary-disabled-background-color",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
 	"$cmds-g-button-text-disabled-text-color": {
 		"id": "$cmds-g-button-text-disabled-text-color",
+		"actualvalue": "#8a8b93",
+		"displayProperty": "background"
+	},
+	"$cmds-g-button-tertiary-disabled-text-color": {
+		"id": "$cmds-g-button-tertiary-disabled-text-color",
 		"actualvalue": "#8a8b93",
 		"displayProperty": "background"
 	},
@@ -414,6 +494,26 @@ const globalTokenMap = {
 	"$cmds-g-form-focus-outer-ring-color": {
 		"id": "$cmds-g-form-focus-outer-ring-color",
 		"actualvalue": "$cmds-g-color-focus",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-highlight": {
+		"id": "$cmds-g-color-highlight",
+		"actualvalue": "#f0f4fa",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-selected": {
+		"id": "$cmds-g-color-selected",
+		"actualvalue": "#a2c6fa",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-menu-active": {
+		"id": "$cmds-g-color-menu-active",
+		"actualvalue": "#d1e2fc",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-background-focus": {
+		"id": "$cmds-g-color-background-focus",
+		"actualvalue": "#d1e2fc",
 		"displayProperty": "background"
 	},
 	"$cmds-g-form-invalid-border-color": {

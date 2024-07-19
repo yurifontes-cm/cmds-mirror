@@ -207,6 +207,95 @@ const textTokens = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-form-label-color',
+        // should map to $cmds-g-color-text-primary
+        // once we fix the code that reads this
+        value: '#2a2941',
+        description: 'Form label color',
+        keywords: ['form'],
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-field-background-color',
+        // should map to $cmds-g-color-text-primary
+        // once we fix the code that reads this
+        value: '#fff',
+        description: 'Form field background color for inputs, textareas, and select fields',
+        keywords: ['form'],
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-field-border-color',
+        // should map to $cmds-g-color-text-primary
+        // once we fix the code that reads this
+        value: '#d2d7df',
+        description: 'Form field border color for inputs, textareas, and select fields',
+        keywords: ['form'],
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-field-text-color',
+        // should map to $cmds-g-color-text-primary
+        // once we fix the code that reads this
+        value: '#2a2941',
+        description: 'Form field text color for inputs, textareas, and select fields',
+        keywords: ['form'],
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-field-hover-border-color',
+        // should map to $cmds-g-color-text-primary
+        // once we fix the code that reads this
+        value: '#e9ebef',
+        description: 'Form field hover border color',
+        keywords: ['form'],
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-field-hover-shadow-color',
+        // should map to $cmds-g-color-text-primary
+        // once we fix the code that reads this
+        value: '#f5f6f8',
+        description: 'Form field hover shadow color',
+        keywords: ['form'],
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-field-invalid-border-color',
+        // should map to $cmds-g-color-text-primary
+        // once we fix the code that reads this
+        value: '#dd362a',
+        description: 'Form field invalid border color',
+        keywords: ['form'],
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-field-invalid-hover-border-color',
+        // should map to $cmds-g-color-text-primary
+        // once we fix the code that reads this
+        value: '#dd362a',
+        description: 'Form field invalid hover border color',
+        keywords: ['form'],
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-border-secondary',
+        // should map to $cmds-g-color-text-primary
+        // once we fix the code that reads this
+        value: '#e9ebef',
+        description: 'Border secondary color',
+        category: categories.color,
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-color-hover',
         // should map to $cmds-g-color-text-primary
         // once we fix the code that reads this
@@ -647,11 +736,27 @@ const buttons = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-button-tertiary-background-color',
+        value: '$cmds-g-color-white',
+        category: categories.background,
+        keywords: ['button', 'form'],
+        description: 'Background colour of tertiary button',
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-button-text-text-color',
         value: '$cmds-g-color-text-primary',
         category: categories.color,
         keywords: ['button', 'form'],
         description: 'Text colour of text button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-tertiary-text-color',
+        value: '$cmds-g-color-text-primary',
+        category: categories.color,
+        keywords: ['button', 'form'],
+        description: 'Text colour of tertiary button',
     }),
 
     createGlobalToken({
@@ -663,11 +768,27 @@ const buttons = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-button-tertiary-hover-background-color',
+        value: '$cmds-g-color-bg-light',
+        category: categories.background,
+        keywords: ['button', 'form', 'form-hover'],
+        description: 'Background colour of tertiary button on hover',
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-button-text-hover-text-color',
         value: '$cmds-g-color-text-primary',
         category: categories.color,
         keywords: ['button', 'form', 'form-hover'],
         description: 'Text colour of text button on hover',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-tertiary-hover-text-color',
+        value: '$cmds-g-color-text-primary',
+        category: categories.color,
+        keywords: ['button', 'form', 'form-hover'],
+        description: 'Text colour of tertiary button on hover',
     }),
 
     createGlobalToken({
@@ -679,6 +800,14 @@ const buttons = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-button-tertiary-focus-background-color',
+        value: '$cmds-g-color-bg-medium',
+        category: categories.background,
+        keywords: ['button', 'form'],
+        description: 'Background colour of tertiary button on focus',
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-button-text-disabled-background-color',
         value: '$cmds-g-color-white',
         category: categories.background,
@@ -687,7 +816,23 @@ const buttons = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-button-tertiary-disabled-background-color',
+        value: '$cmds-g-color-white',
+        category: categories.background,
+        keywords: ['button', 'form'],
+        description: 'Background colour of disabled tertiary button',
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-button-text-disabled-text-color',
+        value: '$cmds-g-color-grey',
+        category: categories.color,
+        keywords: ['button', 'form'],
+        description: 'Text colour of disabled text button',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-button-tertiary-disabled-text-color',
         value: '$cmds-g-color-grey',
         category: categories.color,
         keywords: ['button', 'form'],
@@ -826,6 +971,38 @@ const form = [
         category: categories.color,
         keywords: ['form', 'form focus'],
         description: 'Outer ring colour of form elements on focus',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-highlight',
+        value: '#f0f4fa',
+        category: categories.color,
+        keywords: ['form', 'form state'],
+        description: 'Highlighted element',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-selected',
+        value: '#a2c6fa',
+        category: categories.color,
+        keywords: ['form', 'form state'],
+        description: 'Selected element',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-menu-active',
+        value: '#d1e2fc',
+        category: categories.color,
+        keywords: ['form', 'form state'],
+        description: 'Menu active',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-background-focus',
+        value: '#d1e2fc',
+        category: categories.color,
+        keywords: ['state', 'focus'],
+        description: 'Focus background (only applies in some situations)',
     }),
 
     // invalid
