@@ -1,3 +1,6 @@
+#### 23.1.0 (22 Jul 2024)
+* Update: `css-internal` package.
+
 #### 23.2.1 (10 Jul 2024)
 * Fix: Remove `overflow: hidden` on file input markup so hover state is visible.
 
