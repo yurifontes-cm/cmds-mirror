@@ -113,12 +113,19 @@ export const feedbackColours = [
 // light theme
 export const backgroundColours = [
     {
-        id: 'main-bg-color',
+        id: 'background-primary',
         color: '#fff',
         description: 'Default background',
-        title: 'Base',
+        title: 'Primary',
         borderStyle: '1px solid #ddd',
         propertyName: '--cmds-g-color-background-primary',
+    },
+    {
+        id: 'background-overlay',
+        color: 'rgba(41, 41, 65, 0.25)',
+        description: 'Default background',
+        title: 'Overlay',
+        propertyName: '--cmds-g-color-background-overlay',
     },
 ];
 
