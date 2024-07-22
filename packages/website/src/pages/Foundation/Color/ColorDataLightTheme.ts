@@ -34,47 +34,6 @@ export const typographyColours = [
 ];
 
 
-// light theme
-export const feedbackColours = [
-    {
-        id: 'stateful-focus-blue',
-        color: '#509cf6',
-        textColor: 'rgba(255, 255, 255, 0.8)',
-        title: 'Focus',
-        description: 'Focus',
-        propertyName: '--cmds-g-color-focus',
-    },
-    {
-        id: 'stateful-focus-red',
-        color: '#dd362a',
-        textColor: 'rgba(255, 255, 255, 0.8)',
-        title: 'Focus invalid',
-        description: 'Focus invalid',
-        propertyName: '--cmds-g-color-focus-invalid',
-    },
-    {
-        id: 'stateful-selected-blue',
-        color: '#a2c6fa',
-        title: 'Focus selected and active',
-        description: 'Selected and active',
-        propertyName: '--cmds-g-color-stateful-selected-active',
-    },
-    {
-        id: 'stateful-selected-light',
-        color: '#d1e2fc',
-        title: 'Focus selected light',
-        description: 'Selected',
-        propertyName: '--cmds-g-color-stateful-selected',
-    },
-    {
-        id: 'stateful-highlight',
-        color: '#f0f4fa',
-        title: 'Focus highlight',
-        description: 'Highlight',
-        propertyName: '--cmds-g-color-stateful-highlight',
-    },
-];
-
 export const linksColours = [
     {
         id: 'primary-link',
@@ -102,6 +61,55 @@ export const linksColours = [
     },
 ];
 
+
+export const feedbackColours = [
+    {
+        id: 'cmds-g-color-focus',
+        color: '#509cf6',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        title: 'Focus',
+        description: 'Focus',
+        propertyName: '--cmds-g-color-focus',
+    },
+    {
+        id: 'cmds-g-color-background-focus',
+        color: '#d1e2fc',
+        title: 'Focus background',
+        description: 'Focus background - in cases where we need to emphasise the focus state more',
+        propertyName: '--cmds-g-color-background-focus',
+    },
+    {
+        id: 'cmds-g-color-focus-invalid',
+        color: '#dd362a',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        title: 'Focus invalid',
+        description: 'Focus invalid',
+        propertyName: '--cmds-g-color-focus-invalid',
+    },
+    {
+        id: 'cmds-g-color-selected',
+        color: '#a2c6fa',
+        title: 'Selected',
+        description: 'Selected ',
+        propertyName: '--cmds-g-color-selected',
+    },
+    {
+        id: 'cmds-g-color-menu-active',
+        color: '#d1e2fc',
+        title: 'Menu active',
+        description: 'Menu active',
+        propertyName: '--cmds-g-color-menu-active',
+    },
+    {
+        id: 'cmds-g-color-highlight',
+        color: '#f0f4fa',
+        title: 'Focus highlight',
+        description: 'Highlight',
+        propertyName: '--cmds-g-color-highlight',
+    },
+];
+
+
 // light theme
 export const backgroundColours = [
     {
@@ -111,28 +119,6 @@ export const backgroundColours = [
         title: 'Base',
         borderStyle: '1px solid #ddd',
         propertyName: '--cmds-g-color-background-primary',
-    },
-    {
-        id: 'background-dark',
-        color: '#434d5d',
-        textColor: 'rgba(255, 255, 255, 0.8)',
-        title: 'Dark',
-        description: 'Background grey dark',
-        propertyName: '--cmds-g-color-background-dark',
-    },
-    {
-        id: 'background-medium',
-        color: '#e9ebef',
-        title: 'Medium',
-        description: 'Background grey medium',
-        propertyName: '--cmds-g-color-background-medium',
-    },
-    {
-        id: 'background-light',
-        color: '#f5f6f8',
-        title: 'Light',
-        description: 'Background grey light',
-        propertyName: '--cmds-g-color-background-light',
     },
 ];
 
@@ -145,18 +131,11 @@ export const borderColours = [
         propertyName: '--cmds-g-color-border-primary',
     },
     {
-        id: 'border-tertiary',
-        color: '#e9ebef',
-        title: 'Primary light',
-        description: 'Border lighter',
-        propertyName: '--cmds-g-color-border-primary-light',
-    },
-    {
         id: 'border-secondary',
-        color: '#c7cdd6',
+        color: '#e9ebef',
         title: 'Secondary',
-        description: 'Border dark',
-        propertyName: '--cmds-g-color-border-primary-dark',
+        description: 'Secondary border',
+        propertyName: '--cmds-g-color-border-secondary',
     },
 ];
 
@@ -168,7 +147,7 @@ export const formColours = [
         textColor: 'rgba(255, 255, 255, 0.8)',
         description: 'Form label',
         // arguably this should be `cmds-g-color-form-label`
-        propertyName: '--cmds-g-label-color',
+        propertyName: '--cmds-g-form-label-color',
     },
     {
         id: 'form-field',
@@ -178,11 +157,47 @@ export const formColours = [
         description: 'Background color for form fields such as inputs, textareas and select fields',
         propertyName: '--cmds-g-form-background-color',
     },
+    // is this replaced by form field border?
     {
         id: 'form-border',
         color: '#d2d7df',
         title: 'Border',
         description: 'Border color for form fields',
         propertyName: '--cmds-g-form-border-color',
+    },
+    {
+        id: 'form-hint-text',
+        color: '#64748d',
+        title: 'Hint text',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        description: 'Color for form descriptions',
+        propertyName: '--cmds-g-form-hint-text-color',
+    },
+    {
+        id: 'form-hint-invalid-text-color',
+        color: '#dd362a',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        title: 'Invalid hint text',
+        description: 'Color for form error text',
+        propertyName: '--cmds-g-form-hint-invalid-text-color',
+    },
+];
+
+export const buttonColors = [
+    {
+        id: 'cmds-g-button-primary-background-color',
+        color: '#61962b',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        title: 'Primary button background',
+        description: 'Color for form error text',
+        propertyName: '--cmds-g-button-primary-background-color',
+    },
+    {
+        id: 'cmds-g-button-secondary-background-color',
+        color: '#fff',
+        title: 'Secondary button background',
+        description: 'Color for form error text',
+        borderStyle: '1px solid #ddd',
+        propertyName: '--cmds-g-button-secondary-background-color',
     },
 ]
