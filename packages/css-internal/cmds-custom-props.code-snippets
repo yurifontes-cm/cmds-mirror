@@ -239,6 +239,22 @@
 			"--cmds-g-color-background-primary"
 		]
 	},
+	"cmds-g-color-background-overlay": {
+		"prefix": "--cmds-g-color-background-overlay",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value rgba(41, 41, 65, 0.25)",
+		"body": [
+			"--cmds-g-color-background-overlay"
+		]
+	},
+	"cmds-g-color-background-dialog": {
+		"prefix": "--cmds-g-color-background-dialog",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #fff",
+		"body": [
+			"--cmds-g-color-background-dialog"
+		]
+	},
 	"cmds-g-color-background-panel": {
 		"prefix": "--cmds-g-color-background-panel",
 		"scope": "scss",

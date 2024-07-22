@@ -151,6 +151,16 @@ const globalTokenMap = {
 		"actualvalue": "#fff",
 		"displayProperty": "background"
 	},
+	"$cmds-g-color-background-overlay": {
+		"id": "$cmds-g-color-background-overlay",
+		"actualvalue": "rgba(41, 41, 65, 0.25)",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-background-dialog": {
+		"id": "$cmds-g-color-background-dialog",
+		"actualvalue": "#fff",
+		"displayProperty": "background"
+	},
 	"$cmds-g-color-background-panel": {
 		"id": "$cmds-g-color-background-panel",
 		"actualvalue": "#fff",

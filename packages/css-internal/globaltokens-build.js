@@ -402,6 +402,22 @@ const primaryBackgrounds = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-color-background-overlay',
+        value: 'rgba(41, 41, 65, 0.25)',
+        keywords: ['background'],
+        description: 'Background for all overlays',
+        category: categories.color,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-background-dialog',
+        value: '#fff',
+        keywords: ['background'],
+        description: 'Background for all dialogs',
+        category: categories.color,
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-color-background-panel',
         value: '#fff',
         keywords: ['background'],

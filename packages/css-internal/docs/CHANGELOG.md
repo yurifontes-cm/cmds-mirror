@@ -1,3 +1,7 @@
+#### 12.6.0 (22 Jul 2024)
+* Add: `--cmds-g-color-background-overlay`
+* Add: `--cmds-g-color-background-dialog`
+
 #### 12.5.0 (19 Jul 2024)
 * Add: `--cmds-g-form-label-color`, `--cmds-g-form-field-background-color`, `--cmds-g-form-field-border-color`, `--cmds-g-form-field-text-color`, `--cmds-g-form-field-hover-border-color`, `--cmds-g-form-field-hover-shadow-color`, `--cmds-g-form-field-invalid-border-color`, `--cmds-g-form-field-invalid-hover-border-color`, `--cmds-g-color-border-secondary`, `--cmds-g-color-highlight`, `--cmds-g-color-selected`, `--cmds-g-color-selected-active`, `--cmds-g-button-tertiary-background-color`, `--cmds-g-button-tertiary-text-color`, `--cmds-g-button-tertiary-hover-background-color`, `--cmds-g-button-tertiary-hover-text-color`, `--cmds-g-button-tertiary-focus-background-color`, `--cmds-g-button-tertiary-disabled-background-color`, `--cmds-g-button-tertiary-disabled-text-color`, `--cmds-g-color-menu-active`, `--cmds-g-color-background-focus`.
 

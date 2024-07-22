@@ -505,6 +505,34 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-color-background-overlay",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "rgba(41, 41, 65, 0.25)",
+		"description": "Background for all overlays",
+		"keywords": [
+			"background"
+		],
+		"actualvalue": "rgba(41, 41, 65, 0.25)"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-color-background-dialog",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#fff",
+		"description": "Background for all dialogs",
+		"keywords": [
+			"background"
+		],
+		"actualvalue": "#fff"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-color-background-panel",
 		"hidden": false,
 		"type": "global-token",
