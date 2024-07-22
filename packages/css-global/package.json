@@ -1,6 +1,6 @@
 {
   "name": "@cmds/css-global",
-  "version": "23.3.0",
+  "version": "23.4.0",
   "description": "",
   "main": "dist/cmds.css",
   "webpack:entry": "src/index.js",
@@ -30,7 +30,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^12.5.0",
+    "@cmds/css-internal": "^12.6.0",
     "@solar/react-preview-app": "^1.1.2"
   },
   "devDependencies": {
