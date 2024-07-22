@@ -77,8 +77,8 @@ const Color = () => {
                         </ColorLayout>
 
                         <ColorLayout columns={3}>
-                        <ColorGroup title="Form" colors={formColours} />
                             <ColorGroup title="Backgrounds" colors={backgroundColours} />
+                            <ColorGroup title="Form" colors={formColours} />
                             <ColorGroup title="Borders" colors={borderColours} />
                         </ColorLayout>
                     </Tab>

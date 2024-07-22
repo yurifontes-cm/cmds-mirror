@@ -114,16 +114,62 @@ export const feedbackColours = [
 export const backgroundColours = [
     {
         id: 'background-primary',
-        color: '#fff',
+        color: '#ffffff',
         description: 'Default background',
         title: 'Primary',
         borderStyle: '1px solid #ddd',
         propertyName: '--cmds-g-color-background-primary',
     },
     {
+        id: 'background-panel',
+        color: '#ffffff',
+        description: 'Panel',
+        title: 'Panel',
+        borderStyle: '1px solid #ddd',
+        propertyName: '--cmds-g-color-background-panel',
+    },
+    {
+        id: 'background-panel-tinted',
+        color: '#f5f6f8',
+        description: 'Tinted panel',
+        title: 'Panel tinted',
+        propertyName: '--cmds-g-color-background-panel-tinted',
+    },
+    {
+        id: 'background-sidebar',
+        color: '#fafafb',
+        description: 'Sidebar',
+        title: 'Sidebar',
+        propertyName: '--cmds-g-color-background-sidebar',
+    },
+    {
+        id: 'background-stage',
+        color: '#f5f6f8',
+        description: 'Stage',
+        title: 'Stage',
+        propertyName: '--cmds-g-color-background-stage',
+    },
+    {
+        id: 'background-header',
+        color: '#ffffff',
+        description: 'Header',
+        borderStyle: '1px solid #ddd',
+        title: 'Header',
+        propertyName: '--cmds-g-color-background-header',
+    },
+    {
+        id: 'background-dialog',
+        color: '#ffffff',
+        description: 'Dialog',
+        borderStyle: '1px solid #ddd',
+        title: 'Dialog',
+        propertyName: '--cmds-g-color-background-dialog',
+    },
+    {
         id: 'background-overlay',
-        color: 'rgba(41, 41, 65, 0.25)',
-        description: 'Default background',
+        color: '#2a2941',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        description: 'Background overlay set to 25% opacity',
         title: 'Overlay',
         propertyName: '--cmds-g-color-background-overlay',
     },
@@ -158,7 +204,7 @@ export const formColours = [
     },
     {
         id: 'form-field',
-        color: '#fff',
+        color: '#ffffff',
         borderStyle: '1px solid #ddd',
         title: 'Background',
         description: 'Background color for form fields such as inputs, textareas and select fields',
@@ -188,23 +234,20 @@ export const formColours = [
         description: 'Color for form error text',
         propertyName: '--cmds-g-form-hint-invalid-text-color',
     },
-];
-
-export const buttonColors = [
     {
         id: 'cmds-g-button-primary-background-color',
         color: '#61962b',
         textColor: 'rgba(255, 255, 255, 0.8)',
         title: 'Primary button background',
-        description: 'Color for form error text',
+        description: 'Primary button background',
         propertyName: '--cmds-g-button-primary-background-color',
     },
     {
         id: 'cmds-g-button-secondary-background-color',
-        color: '#fff',
+        color: '#ffffff',
         title: 'Secondary button background',
-        description: 'Color for form error text',
+        description: 'Secondary button background',
         borderStyle: '1px solid #ddd',
         propertyName: '--cmds-g-button-secondary-background-color',
     },
-]
+];
