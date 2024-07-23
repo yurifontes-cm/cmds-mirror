@@ -218,8 +218,6 @@ const textTokens = [
 
     createGlobalToken({
         id: '$cmds-g-form-field-background-color',
-        // should map to $cmds-g-color-text-primary
-        // once we fix the code that reads this
         value: '#fff',
         description: 'Form field background color for inputs, textareas, and select fields',
         keywords: ['form'],
@@ -228,8 +226,6 @@ const textTokens = [
 
     createGlobalToken({
         id: '$cmds-g-form-field-border-color',
-        // should map to $cmds-g-color-text-primary
-        // once we fix the code that reads this
         value: '#d2d7df',
         description: 'Form field border color for inputs, textareas, and select fields',
         keywords: ['form'],
@@ -238,8 +234,6 @@ const textTokens = [
 
     createGlobalToken({
         id: '$cmds-g-form-field-text-color',
-        // should map to $cmds-g-color-text-primary
-        // once we fix the code that reads this
         value: '#2a2941',
         description: 'Form field text color for inputs, textareas, and select fields',
         keywords: ['form'],
@@ -248,8 +242,6 @@ const textTokens = [
 
     createGlobalToken({
         id: '$cmds-g-form-field-hover-border-color',
-        // should map to $cmds-g-color-text-primary
-        // once we fix the code that reads this
         value: '#e9ebef',
         description: 'Form field hover border color',
         keywords: ['form'],
@@ -258,8 +250,6 @@ const textTokens = [
 
     createGlobalToken({
         id: '$cmds-g-form-field-hover-shadow-color',
-        // should map to $cmds-g-color-text-primary
-        // once we fix the code that reads this
         value: '#f5f6f8',
         description: 'Form field hover shadow color',
         keywords: ['form'],
@@ -267,9 +257,15 @@ const textTokens = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-form-field-focus-border-color',
+        value: '#509cf6',
+        description: 'Form field focus border color',
+        keywords: ['form'],
+        category: categories.color,
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-form-field-invalid-border-color',
-        // should map to $cmds-g-color-text-primary
-        // once we fix the code that reads this
         value: '#dd362a',
         description: 'Form field invalid border color',
         keywords: ['form'],
@@ -278,8 +274,6 @@ const textTokens = [
 
     createGlobalToken({
         id: '$cmds-g-form-field-invalid-hover-border-color',
-        // should map to $cmds-g-color-text-primary
-        // once we fix the code that reads this
         value: '#dd362a',
         description: 'Form field invalid hover border color',
         keywords: ['form'],
@@ -288,8 +282,6 @@ const textTokens = [
 
     createGlobalToken({
         id: '$cmds-g-color-border-secondary',
-        // should map to $cmds-g-color-text-primary
-        // once we fix the code that reads this
         value: '#e9ebef',
         description: 'Border secondary color',
         category: categories.color,
@@ -297,8 +289,6 @@ const textTokens = [
 
     createGlobalToken({
         id: '$cmds-g-color-hover',
-        // should map to $cmds-g-color-text-primary
-        // once we fix the code that reads this
         value: '#f5f6f8',
         description: 'Hover background color',
         category: categories.color,

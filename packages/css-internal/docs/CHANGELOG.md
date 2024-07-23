@@ -1,3 +1,6 @@
+#### 12.7.0 (23 Jul 2024)
+* Add: `--cmds-g-form-field-focus-border-color`.
+
 #### 12.6.0 (22 Jul 2024)
 * Add: `--cmds-g-color-background-overlay`
 * Add: `--cmds-g-color-background-dialog`

@@ -229,6 +229,20 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-form-field-focus-border-color",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#509cf6",
+		"description": "Form field focus border color",
+		"keywords": [
+			"form"
+		],
+		"actualvalue": "#509cf6"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-form-field-invalid-border-color",
 		"hidden": false,
 		"type": "global-token",

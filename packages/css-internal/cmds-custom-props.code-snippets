@@ -111,6 +111,14 @@
 			"--cmds-g-form-field-hover-shadow-color"
 		]
 	},
+	"cmds-g-form-field-focus-border-color": {
+		"prefix": "--cmds-g-form-field-focus-border-color",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #509cf6",
+		"body": [
+			"--cmds-g-form-field-focus-border-color"
+		]
+	},
 	"cmds-g-form-field-invalid-border-color": {
 		"prefix": "--cmds-g-form-field-invalid-border-color",
 		"scope": "scss",

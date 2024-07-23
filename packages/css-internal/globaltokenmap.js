@@ -71,6 +71,11 @@ const globalTokenMap = {
 		"actualvalue": "#f5f6f8",
 		"displayProperty": "background"
 	},
+	"$cmds-g-form-field-focus-border-color": {
+		"id": "$cmds-g-form-field-focus-border-color",
+		"actualvalue": "#509cf6",
+		"displayProperty": "background"
+	},
 	"$cmds-g-form-field-invalid-border-color": {
 		"id": "$cmds-g-form-field-invalid-border-color",
 		"actualvalue": "#dd362a",
