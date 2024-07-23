@@ -490,7 +490,21 @@ const statusBackgrounds = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-color-background-status-success',
+        value: '$cmds-g-legacy-color-green-700',
+        description: 'Status colour for success',
+        category: categories.background,
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-color-bg-status-info',
+        value: '$cmds-g-color-blue-900',
+        description: 'Status colour for information',
+        category: categories.background,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-background-status-info',
         value: '$cmds-g-color-blue-900',
         description: 'Status colour for information',
         category: categories.background,
@@ -504,7 +518,21 @@ const statusBackgrounds = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-color-background-status-error',
+        value: '$cmds-g-color-red-600',
+        description: 'Status colour for error',
+        category: categories.background,
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-color-bg-status-warning',
+        value: '$cmds-g-color-orange-400',
+        description: 'Status colour for warning',
+        category: categories.background,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-background-status-warning',
         value: '$cmds-g-color-orange-400',
         description: 'Status colour for warning',
         category: categories.background,

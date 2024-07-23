@@ -1,3 +1,6 @@
+#### 12.8.0 (23 Jul 2024)
+* Add: `--cmds-g-color-background-status-info`, `--cmds-g-color-background-status-error`, `--cmds-g-color-background-status-warning`, `--cmds-g-color-background-status-success`.
+
 #### 12.7.0 (23 Jul 2024)
 * Add: `--cmds-g-form-field-focus-border-color`.
 
