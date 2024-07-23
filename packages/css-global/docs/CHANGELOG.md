@@ -1,3 +1,6 @@
+#### 23.5.0 (23 Jul 2024)
+* Update: `css-internal` package.
+
 #### 23.4.0 (22 Jul 2024)
 * Update: `css-internal` package.
 
