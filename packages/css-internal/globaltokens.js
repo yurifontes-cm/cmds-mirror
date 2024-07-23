@@ -692,7 +692,43 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-color-background-status-success",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-legacy-color-green-700",
+		"description": "Status colour for success",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"green",
+			"greens"
+		],
+		"actualvalue": "#61962b"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-color-bg-status-info",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-blue-900",
+		"description": "Status colour for information",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"blue",
+			"blues"
+		],
+		"actualvalue": "#104ce8"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-color-background-status-info",
 		"hidden": false,
 		"type": "global-token",
 		"category": "Background",
@@ -728,7 +764,43 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-color-background-status-error",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-red-600",
+		"description": "Status colour for error",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"red",
+			"reds"
+		],
+		"actualvalue": "#e24437"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-color-bg-status-warning",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Background",
+		"value": "$cmds-g-color-orange-400",
+		"description": "Status colour for warning",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"orange",
+			"oranges"
+		],
+		"actualvalue": "#fb911b"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
+		"id": "$cmds-g-color-background-status-warning",
 		"hidden": false,
 		"type": "global-token",
 		"category": "Background",

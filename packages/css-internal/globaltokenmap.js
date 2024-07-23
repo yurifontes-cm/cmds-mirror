@@ -216,8 +216,18 @@ const globalTokenMap = {
 		"actualvalue": "#61962b",
 		"displayProperty": "background"
 	},
+	"$cmds-g-color-background-status-success": {
+		"id": "$cmds-g-color-background-status-success",
+		"actualvalue": "#61962b",
+		"displayProperty": "background"
+	},
 	"$cmds-g-color-bg-status-info": {
 		"id": "$cmds-g-color-bg-status-info",
+		"actualvalue": "#104ce8",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-background-status-info": {
+		"id": "$cmds-g-color-background-status-info",
 		"actualvalue": "#104ce8",
 		"displayProperty": "background"
 	},
@@ -226,8 +236,18 @@ const globalTokenMap = {
 		"actualvalue": "#e24437",
 		"displayProperty": "background"
 	},
+	"$cmds-g-color-background-status-error": {
+		"id": "$cmds-g-color-background-status-error",
+		"actualvalue": "#e24437",
+		"displayProperty": "background"
+	},
 	"$cmds-g-color-bg-status-warning": {
 		"id": "$cmds-g-color-bg-status-warning",
+		"actualvalue": "#fb911b",
+		"displayProperty": "background"
+	},
+	"$cmds-g-color-background-status-warning": {
+		"id": "$cmds-g-color-background-status-warning",
 		"actualvalue": "#fb911b",
 		"displayProperty": "background"
 	},

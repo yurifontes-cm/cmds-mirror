@@ -343,12 +343,28 @@
 			"--cmds-g-color-bg-status-success"
 		]
 	},
+	"cmds-g-color-background-status-success": {
+		"prefix": "--cmds-g-color-background-status-success",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #61962b",
+		"body": [
+			"--cmds-g-color-background-status-success"
+		]
+	},
 	"cmds-g-color-bg-status-info": {
 		"prefix": "--cmds-g-color-bg-status-info",
 		"scope": "scss",
 		"description": "Global custom property interface. Default value #104ce8",
 		"body": [
 			"--cmds-g-color-bg-status-info"
+		]
+	},
+	"cmds-g-color-background-status-info": {
+		"prefix": "--cmds-g-color-background-status-info",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #104ce8",
+		"body": [
+			"--cmds-g-color-background-status-info"
 		]
 	},
 	"cmds-g-color-bg-status-error": {
@@ -359,12 +375,28 @@
 			"--cmds-g-color-bg-status-error"
 		]
 	},
+	"cmds-g-color-background-status-error": {
+		"prefix": "--cmds-g-color-background-status-error",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #e24437",
+		"body": [
+			"--cmds-g-color-background-status-error"
+		]
+	},
 	"cmds-g-color-bg-status-warning": {
 		"prefix": "--cmds-g-color-bg-status-warning",
 		"scope": "scss",
 		"description": "Global custom property interface. Default value #fb911b",
 		"body": [
 			"--cmds-g-color-bg-status-warning"
+		]
+	},
+	"cmds-g-color-background-status-warning": {
+		"prefix": "--cmds-g-color-background-status-warning",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value #fb911b",
+		"body": [
+			"--cmds-g-color-background-status-warning"
 		]
 	},
 	"cmds-g-color-border-primary": {
