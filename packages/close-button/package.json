@@ -1,6 +1,6 @@
 {
   "name": "@cmds/close-button",
-  "version": "1.0.9",
+  "version": "1.0.10-0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
