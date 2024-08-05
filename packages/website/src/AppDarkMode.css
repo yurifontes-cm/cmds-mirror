@@ -73,6 +73,7 @@
     --cmds-g-color-stateful-selected: #4f4c6e;
     --cmds-g-color-link: #9c9af0;
     --cmds-g-color-hover: #2c2b47; /* what?? */
+    --cmds-g-color-selected: #64608a;
     --cmds-g-color-focus: #9c9af0;
     --cmds-g-color-bg-light: #2c2b47;
     --cmds-g-button-secondary-text-color: #fff;
@@ -247,6 +248,20 @@
     --cmds-interface-tag-add-button-hover-background-color: var(--cmds-docs-background-color-dark);
     --cmds-interface-tag-add-button-hover-text-color: #222035;
     --cmds-interface-tag-remove-button-hover-text-color: #222035;
+
+    --cmds-interface-typeahead-separator-color: var(--cmds-g-color-text-primary);
+    --cmds-interface-typeahead-indicator-color: var(--cmds-g-color-text-primary);
+    --cmds-interface-typeahead-indicator-hover-color: var(--cmds-g-color-link);
+    --cmds-interface-typeahead-indicator-active-color: var(--cmds-g-color-text-primary);
+    --cmds-interface-typeahead-menu-background-color: var(--cmds-g-color-background-popup);
+    --cmds-interface-typeahead-menu-border-color: var(--cmds-g-color-border-primary);
+    --cmds-interface-typeahead-menu-text-color: var(--cmds-g-color-text-primary);
+    --cmds-interface-typeahead-option-text-color: var(--cmds-g-color-text-primary);
+    --cmds-interface-typeahead-option-hover-background-color: var(--cmds-g-color-hover);
+    --cmds-interface-typeahead-option-hover-text-color: var(--cmds-g-color-text-primary);
+    --cmds-interface-typeahead-option-selected-background-color: var(--cmds-g-color-selected);
+    --cmds-interface-typeahead-option-selected-text-color: var(--cmds-g-color-text-primary);
+    --cmds-interface-typeahead-multi-value-background-color: #9b9bc0;
 }
 
 .cmds-docs.cmds-docs--dark-mode {
