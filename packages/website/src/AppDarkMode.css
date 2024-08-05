@@ -68,16 +68,21 @@
 
     /* cmds specific stuff */
     --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-text-secondary: #b4c2d7;
     --cmds-g-color-text-secondary-medium: #dcdcf2;
     --cmds-g-color-stateful-selected: #4f4c6e;
     --cmds-g-color-link: #9c9af0;
+    --cmds-g-color-hover: #2c2b47; /* what?? */
     --cmds-g-color-focus: #9c9af0;
     --cmds-g-color-bg-light: #2c2b47;
     --cmds-g-button-secondary-text-color: #fff;
     --cmds-g-color-border-primary: var(--cmds-docs-color-border); /* used for ActionBar, OverflowMenu etc. */
-    --cmds-g-color-border-primary-light: #706f79;
+    --cmds-g-color-border-primary-light: #706f79; /* remove this eventually */
+    --cmds-g-color-border-secondary: #706f79;
 
     --cmds-g-color-background-primary: #161522;
+    --cmds-g-color-background-focus: #4f4c6e;
+    --cmds-g-color-background-popup: #201f2f;
 
     --cmds-interface-skeleton-loader-row-item-background-color: #201f2f;
     --cmds-interface-skeleton-loader-row-item-gradient-color-1: #343354;
@@ -101,6 +106,19 @@
     --cmds-g-form-invalid-focus-inner-ring-color: var(--cmds-docs-background-color);
     --cmds-g-form-hint-text-color: #dcdcf2;
     --cmds-g-form-hint-invalid-text-color: #e85858;
+
+    /* new form-field vars */
+    --cmds-g-form-label-color: var(--cmds-docs-color-text);
+    --cmds-g-form-field-background-color: var(--cmds-docs-background-color);
+    --cmds-g-form-field-border-color: var(--cmds-docs-color-border-input);
+    --cmds-g-form-field-hover-border-color: var(--cmds-docs-color-border-input);
+    --cmds-g-form-field-hover-shadow-color: #4f4c6e;
+    --cmds-g-form-field-text-color: var(--cmds-docs-color-text);
+    --cmds-g-form-field-focus-border-color: var(--cmds-g-color-focus);
+    --cmds-g-form-field-invalid-border-color: #e85858;
+    --cmds-g-form-field-invalid-hover-border-color: #e85858;
+    --cmds-g-form-field-invalid-focus-inner-ring-color: var(--cmds-docs-background-color);
+
 
     --cmds-g-form-control-background-color: var(--cmds-docs-background-color);
     --cmds-g-form-control-border-color: var(--cmds-docs-color-border-input);
