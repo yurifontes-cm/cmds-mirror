@@ -41,12 +41,6 @@ const variables = [
         displayProperty: 'padding',
     },
     {
-        'id': '$cmds-table-sticky-th-border-color',
-        'value': '$cmds-g-color-border-primary-light',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
         'id': '$cmds-table-sticky-th-inner-width',
         'value': '52',
         category: categories.size,
@@ -91,12 +85,6 @@ const variables = [
     {
         'id': '$cmds-table-data-td-active-background-color',
         'value': 'rgba($cmds-g-color-light-grey, 0.5)',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        'id': '$cmds-table-data-td-highlighted-background-color',
-        'value': '$cmds-g-color-stateful-highlight',
         category: categories.color,
         displayProperty: 'background',
     },
@@ -171,19 +159,6 @@ const variables = [
         'value': '$cmds-g-spacing-2x-large',
         category: categories.spacing,
         displayProperty: 'padding',
-    },
-    {
-        'id': '$cmds-table-td-border-color',
-        'value': '$cmds-g-color-border-primary-light',
-        category: categories.color,
-        displayProperty: 'background',
-
-    },
-    {
-        'id': '$cmds-table-td-text-color',
-        'value': '$cmds-g-color-text-primary',
-        category: categories.color,
-        displayProperty: 'background',
     },
     {
         'id': '$cmds-table-td-font-size',

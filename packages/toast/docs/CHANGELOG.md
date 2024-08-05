@@ -1,3 +1,7 @@
+#### 15.0.0 (5 Aug 2024)
+* Change: `--cmds-interface-toast-background-color` to `--cmds-g-color-background-popup`.
+* Change: `--cmds-interface-toast-border-color` to `--cmds-g-color-border-primary`.
+
 #### 14.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 

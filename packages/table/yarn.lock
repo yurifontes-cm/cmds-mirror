@@ -35,23 +35,25 @@
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
-"@cmds/css-internal@^6.1.0":
-  version "6.4.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.4.1.tgz#eba5c9ef46009683ccf09300b635874dd0ea732d"
-  integrity sha512-NxC7Hue94oLgCTuywV07gMKldUAM6J+gPs35ldyTacJhSV8gCeNZF2jfiWW/FnZa5B7zKFx+q+Scj2sBAvRO2A==
+"@cmds/css-internal@^12.7.0":
+  version "12.7.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.7.0.tgz#47363a6e15dbc15196a0fb08e62f9a8fed8d9022"
+  integrity sha512-k+fU16Dp+tsY4DEvdv6LxZZeR5fcrhFEshKpptcewN53SKGTrjqLXJ4rS3S3YQo/nAkB5vBjSqJZTar5NL4Csg==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
+    "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
-"@cmds/icon@^12.5.0":
-  version "12.5.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.5.2.tgz#2b2a5c75391add874d3b598cf1e9f23817002a0d"
-  integrity sha512-Z5ox7ilRA5oYEN9fNTEjAMACTFArvzFxsMtC1iYZJ6W/Pzu0qaSTcRe4aQUiybT3xngZh/Ou8Zezk/vAv0jxnQ==
+"@cmds/icon@16.0.0":
+  version "16.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-16.0.0.tgz#71571562ea204133aac4a3966fd8373a54b7c9b2"
+  integrity sha512-/LQWi7MBFp6H/fvaOIWRw+4jgjIjdWe8Lk3LlSSe+jgngdm+qiZSDjMUivoz3ptU2Eearva3j/FuQy88aymDTQ==
   dependencies:
-    "@cmds/css-internal" "^6.1.0"
+    "@cmds/css-internal" "^12.0.0"
+    "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
-"@cmds/overflow-menu@^13.0.0":
+"@cmds/overflow-menu@13.0.0":
   version "13.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-13.0.0.tgz#ec86f9d898b235ed25a4ffeb17ca1d5f4a43e723"
   integrity sha512-G0Fm+L9ueUajc5bA+/ZDpnTTMflL33xtnCUKzUfWK/RVt1ZTK4Rt1f4SIQRAnW1/27+7ttGPmZsTLMCEYf/sow==
@@ -444,7 +446,7 @@ create-hmac@^1.1.0, create-hmac@^1.1.4, create-hmac@^1.1.7:
     safe-buffer "^5.0.1"
     sha.js "^2.4.8"
 
-cross-env@^7.0.2:
+cross-env@^7.0.3:
   version "7.0.3"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/cross-env/-/cross-env-7.0.3.tgz#865264b29677dc015ba8418918965dd232fc54cf"
   integrity sha512-+/HKd6EgcQCJGh2PSjZuUitQBQynKor4wrFbRg4DtAgS1aWO+gU52xpH7M9ScGgXSYmAVS9bIJ8EzuaGw0oNAw==

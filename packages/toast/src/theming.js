@@ -14,29 +14,29 @@ const variables = [
         category: categories.global, // for categorization
         displayProperty: 'background',// for swatch
     },
-
-
-    // non global
     {
         description: 'Background color', // What it is
         id: 'cmds-toast-background-color', // used only for unique key
-        value: '--cmds-interface-toast-background-color', // the actual value to map to
-        category: categories.local, // for categorization
+        value: '--cmds-g-color-background-popup', // the actual value to map to
+        category: categories.global, // for categorization
         displayProperty: 'background',// for swatch
     },
+    {
+        description: 'Border color', // What it is
+        id: 'cmds-toast-border-color', // used only for unique key
+        value: '--cmds-g-color-border-primary', // the actual value to map to
+        category: categories.global, // for categorization
+        displayProperty: 'background',// for swatch
+    },
+
+
+    // non global
     {
         description: 'Box shadow', // What it is
         id: 'cmds-toast-box-shadow', // used only for unique key
         value: '--cmds-interface-toast-box-shadow', // the actual value to map to
         category: categories.local, // for categorization
         displayProperty: 'box-shadow',// for swatch
-    },
-    {
-        description: 'Border color', // What it is
-        id: 'cmds-toast-border-color', // used only for unique key
-        value: '--cmds-interface-toast-border-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
     },
     {
         description: 'Success color', // What it is

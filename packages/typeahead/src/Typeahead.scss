@@ -20,18 +20,18 @@
 }
 
 .cmds-typeahead {
-    color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
+    color: var(--cmds-g-form-field-text-color, $cmds-g-form-field-text-color);
     width: 100%;
 }
 
 .cmds-typeahead__input {
-    color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
+    color: var(--cmds-g-form-field-text-color, $cmds-g-form-field-text-color);
 }
 
 .cmds-typeahead .cmds-typeahead__single-value,
 .cmds-typeahead .cmds-typeahead__input-container,
 .cmds-typeahead .cmds-typeahead__menu-notice--no-options {
-    color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
+    color: var(--cmds-g-form-field-text-color, $cmds-g-form-field-text-color);
 }
 
 .cmds-typeahead .cmds-typeahead__group-heading {
@@ -39,10 +39,10 @@
 }
 
 .cmds-typeahead .cmds-typeahead__control {
-    background-color: var(--cmds-g-form-background-color, $cmds-g-form-background-color);
+    background-color: var(--cmds-g-form-field-background-color, $cmds-g-form-field-background-color);
     border: 0;
     border-radius: rem($cmds-typeahead-border-radius);
-    box-shadow: inset 0 0 0 1px var(--cmds-g-form-border-color, $cmds-g-form-border-color);
+    box-shadow: inset 0 0 0 1px var(--cmds-g-form-field-border-color, $cmds-g-form-field-border-color);
     font-size: rem($cmds-typeahead-control-font-size);
     line-height: $cmds-typeahead-control-line-height;
     min-height: rem($cmds-typeahead-control-min-height);
@@ -52,13 +52,13 @@
 }
 
 .cmds-typeahead .cmds-typeahead__control:hover {
-    box-shadow: inset 0 0 0 1px var(--cmds-g-form-hover-border-color, $cmds-g-form-hover-border-color),
-        0 0 0 6px var(--cmds-g-form-hover-shadow-color, $cmds-g-form-hover-shadow-color);
+    box-shadow: inset 0 0 0 1px var(--cmds-g-form-field-hover-border-color, $cmds-g-form-field-hover-border-color),
+        0 0 0 6px var(--cmds-g-form-field-hover-shadow-color, $cmds-g-form-field-hover-shadow-color);
 }
 
 .cmds-typeahead .cmds-typeahead__control--is-focused,
 .cmds-typeahead .cmds-typeahead__control--is-focused:hover {
-    box-shadow: inset 0 0 0 1px var(--cmds-g-form-focus-border-color, $cmds-g-form-focus-border-color),
+    box-shadow: inset 0 0 0 1px var(--cmds-g-form-field-focus-border-color, $cmds-g-form-field-focus-border-color),
         0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
         0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);
 }
@@ -110,17 +110,19 @@
 }
 
 .cmds-typeahead__select.is-invalid .cmds-typeahead__control {
-    box-shadow: inset 0 0 0 1px var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-hover-border-color);
+    box-shadow: inset 0 0 0 1px var(--cmds-g-form-field-invalid-border-color, $cmds-g-form-field-invalid-border-color);
 }
 
 .cmds-typeahead__select.is-invalid .cmds-typeahead__control:hover {
-    box-shadow: inset 0 0 0 1px var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-hover-border-color),
-        0 0 0 6px var(--cmds-g-form-hover-shadow-color, $cmds-g-form-hover-shadow-color);
+    box-shadow: inset 0 0 0 1px
+            var(--cmds-g-form-field-invalid-border-color, $cmds-g-form-field-invalid-hover-border-color),
+        0 0 0 6px var(--cmds-g-form-field-hover-shadow-color, $cmds-g-form-field-hover-shadow-color);
 }
 
 .cmds-typeahead__select.is-invalid .cmds-typeahead__control--is-focused,
 .cmds-typeahead__select.is-invalid .cmds-typeahead__control--is-focused:hover {
-    box-shadow: inset 0 0 0 1px var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-hover-border-color),
+    box-shadow: inset 0 0 0 1px
+            var(--cmds-g-form-field-invalid-border-color, $cmds-g-form-field-invalid-hover-border-color),
         inset 0 0 0 1px var(--cmds-g-form-focus-border-color, $cmds-g-form-focus-border-color),
         0 0 0 2px var(--cmds-g-form-focus-inner-ring-color, $cmds-g-form-focus-inner-ring-color),
         0 0 0 4px var(--cmds-g-form-focus-outer-ring-color, $cmds-g-form-focus-outer-ring-color);

@@ -3,9 +3,7 @@
 
 :root {
     --cmds-interface-toast-animation: cmds-slightfade $cmds-g-transition-slow;
-    --cmds-interface-toast-background-color: $cmds-toast-background-color;
     --cmds-interface-toast-border-weight: 1px;
-    --cmds-interface-toast-border-color: $cmds-toast-border-color;
     --cmds-interface-toast-border-radius: rem($cmds-toast-border-radius);
     --cmds-interface-toast-box-shadow: $cmds-toast-shadow;
     --cmds-interface-toast-max-width: rem($cmds-toast-max-width);
@@ -35,14 +33,14 @@
  */
 
 .cmds-toast {
-    --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-toast-background-color); // [1]
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-g-color-background-popup); // [1]
 
     animation: var(--cmds-interface-toast-animation);
-    background: var(--cmds-interface-toast-background-color);
-    border: var(--cmds-interface-toast-border-weight) solid var(--cmds-interface-toast-border-color);
+    background: var(--cmds-g-color-background-popup, $cmds-g-color-background-popup);
+    border: var(--cmds-interface-toast-border-weight) solid var(--cmds-g-color-border-primary);
     border-radius: var(--cmds-interface-toast-border-radius);
     box-shadow: var(--cmds-interface-toast-box-shadow);
-    color: var(--cmds-g-color-text-primary, $cmds-toast-text-color);
+    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     max-width: var(--cmds-interface-toast-max-width);
     text-align: left; // [2]
     width: 100%;
@@ -88,7 +86,7 @@
 }
 
 .cmds-toast__heading {
-    color: var(--cmds-g-color-text-primary, $cmds-toast-text-color);
+    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     font-weight: var(--cmds-interface-toast-heading-font-weight);
     margin-bottom: var(--cmds-interface-toast-heading-spacing);
 }

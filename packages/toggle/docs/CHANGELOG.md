@@ -1,3 +1,6 @@
+#### 12.0.0 (5 Aug 2024)
+* Change: `--cmds-toggle-label-text-color` to `--cmds-g-form-label-color`.
+
 #### 11.0.1 (16 Dec 2023)
 * Fix: Restore missing `$cmds-g-color-blue-600` colour.
 

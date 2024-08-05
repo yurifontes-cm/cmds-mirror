@@ -31,10 +31,6 @@ const customProps = [
         name: '--cmds-interface-toggle-checked-focus-thumb-background-color',
         description: 'Background color of toggle thumb on focus when checked.',
     },
-    {
-        name: '--cmds-interface-toggle-label-color',
-        description: 'Color of toggle label, if shown.',
-    },
 ];
 
 module.exports = customProps;

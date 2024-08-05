@@ -7,8 +7,8 @@ const variables = [
     {
         description: 'Toggle label colour', // What it is
         id: 'cmds-toggle-label-color', // used only for unique key
-        value: '--cmds-interface-toggle-label-color', // the actual value to map to
-        category: categories.local, // for categorization
+        value: '--cmds-g-form-label-color', // the actual value to map to
+        category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
     {

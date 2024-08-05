@@ -3,7 +3,6 @@
 
 :root {
     --cmds-interface-tr-selected-background-color: $cmds-table-data-selected-td-background-color;
-    --cmds-interface-tr-highlighted-background-color: $cmds-table-data-td-highlighted-background-color;
     --cmds-interface-tr-active-background-color: $cmds-table-data-td-active-background-color;
 }
 
@@ -115,7 +114,7 @@
  */
 
 .cmds-tr.is-highlighted .cmds-td {
-    background-color: var(--cmds-interface-tr-highlighted-background-color);
+    background-color: var(--cmds-g-color-highlight, $cmds-g-color-highlight);
 }
 
 /**

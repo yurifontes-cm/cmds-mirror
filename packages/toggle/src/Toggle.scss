@@ -10,7 +10,6 @@
     --cmds-interface-toggle-checked-hover-track-background-color: $cmds-toggle-checked-hover-background-color;
     --cmds-interface-toggle-checked-focus-track-background-color: $cmds-toggle-checked-background-color;
     --cmds-interface-toggle-checked-focus-thumb-background-color: $cmds-toggle-nib-background-color;
-    --cmds-interface-toggle-label-color: $cmds-toggle-label-text-color;
 }
 
 .cmds-toggle {
@@ -67,5 +66,5 @@
 }
 
 .cmds-toggle__label {
-    color: var(--cmds-interface-toggle-label-color);
+    color: var(--cmds-g-form-label-color);
 }

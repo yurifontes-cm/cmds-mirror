@@ -11,12 +11,12 @@
 }
 
 .cmds-tabs.cmds-tabs--appearance-default {
-    color: var(--cmds-g-color-text-primary, $cmds-tabs-text-color);
+    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
 }
 
 .cmds-tabs__tab-list {
     align-items: flex-end;
-    border-bottom: 1px solid var(--cmds-g-color-border-primary-dark, $cmds-tabs-tab-list-border-color);
+    border-bottom: 1px solid var(--cmds-g-color-border-primary-dark, $cmds-g-color-border-primary-dark);
     display: flex;
 }
 
@@ -37,7 +37,7 @@
 }
 
 .cmds-tabs__tab:focus .cmds-tabs__tab-inner {
-    outline: 2px solid var(--cmds-g-color-focus, $cmds-tabs-tab-outline-color-focus);
+    outline: 2px solid var(--cmds-g-color-focus, $cmds-g-color-focus);
 }
 
 .cmds-tabs__tab.is-active .cmds-tabs__tab-inner {
@@ -49,7 +49,7 @@
 }
 
 .cmds-tabs__panel {
-    color: var(--cmds-g-color-text-primary, $cmds-tabs-panel-text-color);
+    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     padding-top: rem($cmds-tabs-panel-spacing-above);
 }
 
@@ -105,11 +105,11 @@
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab.is-active .cmds-tabs__tab-inner,
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab.is-active:hover .cmds-tabs__tab-inner {
-    background-color: var(--cmds-g-color-stateful-selected, $cmds-g-color-stateful-selected);
+    background-color: var(--cmds-g-color-background-focus, $cmds-g-color-background-focus);
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab:hover .cmds-tabs__tab-inner {
-    background-color: var(--cmds-g-color-bg-light, $cmds-g-color-bg-light);
+    background-color: var(--cmds-g-color-hover, $cmds-g-color-hover);
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab:focus .cmds-tabs__tab-inner {

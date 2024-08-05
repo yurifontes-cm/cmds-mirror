@@ -10,24 +10,6 @@ const categories = {
 }
 
 const variables = [
-    {
-        id: '$cmds-tabs-tab-outline-color-focus',
-        value: '$cmds-g-color-focus',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-	{
-		'id': '$cmds-tabs-text-color',
-		'value': '$cmds-g-color-text-primary',
-		category: categories.color,
-        displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-tabs-tab-list-border-color',
-		'value': '$cmds-g-color-border-primary-dark',
-		category: categories.color,
-        displayProperty: 'background',
-	},
 	{
 		'id': '$cmds-tabs-tab-spacing-right',
 		'value': '$cmds-g-space-large',
@@ -55,18 +37,6 @@ const variables = [
 		'value': '$cmds-g-font-weight-bold',
 		category: categories.type,
 		displayProperty: 'font-weight',
-	},
-	{
-		'id': '$cmds-tabs-tab-title-text-color',
-		'value': '$cmds-g-color-text-primary',
-		category: categories.color,
-        displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-tabs-panel-text-color',
-		'value': '$cmds-g-color-text-primary',
-		category: categories.color,
-        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-tabs-panel-spacing-above',

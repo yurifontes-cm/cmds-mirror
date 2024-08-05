@@ -37,7 +37,7 @@
  */
 
 .cmds-th {
-    color: var(--cmds-g-color-text-secondary-medium, $cmds-table-th-text-color);
+    color: var(--cmds-g-color-text-secondary, $cmds-g-color-text-secondary);
     font-size: rem($cmds-table-th-font-size);
     font-weight: $cmds-table-th-font-weight;
     vertical-align: $cmds-table-th-vertical-align;
@@ -79,7 +79,7 @@
 }
 
 .cmds-th__border-bottom {
-    border-bottom: 1px solid var(--cmds-g-color-border-primary-light, $cmds-table-sticky-th-border-color);
+    border-bottom: 1px solid var(--cmds-g-color-border-secondary, $cmds-g-color-border-secondary);
     display: none;
     height: 1px;
     width: 100%;
@@ -99,8 +99,8 @@
  */
 
 .cmds-td {
-    border-bottom: 1px solid var(--cmds-g-color-border-primary-light, $cmds-table-td-border-color);
-    color: var(--cmds-g-color-text-primary, $cmds-table-td-text-color);
+    border-bottom: 1px solid var(--cmds-g-color-border-secondary, $cmds-g-color-border-secondary);
+    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     font-size: rem($cmds-table-td-font-size);
     hyphens: auto; // [1]
     line-height: $cmds-table-td-line-height;

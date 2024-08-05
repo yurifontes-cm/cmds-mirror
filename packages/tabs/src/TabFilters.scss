@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 .cmds-tab-filters {
-    color: var(--cmds-g-color-text-primary, $cmds-tabs-text-color);
+    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     display: flex;
     flex-direction: column;
     font-size: rem($cmds-g-font-size--base);
@@ -13,12 +13,21 @@
 }
 
 .cmds-tab-filters__select {
-    --solar-interface-select-menu-background: var(--cmds-g-form-background-color, $cmds-g-form-background-color);
-    --solar-interface-select-text-color: var(--cmds-g-form-text-color, $cmds-g-form-text-color);
-    --solar-interface-select-border-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
-    --solar-interface-select-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-g-form-hover-border-color);
-    --solar-interface-select-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-g-form-hover-shadow-color);
-    --solar-interface-select-focus-border-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
+    --solar-interface-select-menu-background: var(
+        --cmds-g-form-field-background-color,
+        $cmds-g-form-field-background-color
+    );
+    --solar-interface-select-text-color: var(--cmds-g-form-field-text-color, $cmds-g-form-field-text-color);
+    --solar-interface-select-border-color: var(--cmds-g-form-field-border-color, $cmds-g-form-field-border-color);
+    --solar-interface-select-hover-border-color: var(
+        --cmds-g-form-field-hover-border-color,
+        $cmds-g-form-field-hover-border-color
+    );
+    --solar-interface-select-hover-shadow-color: var(
+        --cmds-g-form-field-hover-shadow-color,
+        $cmds-g-form-field-hover-shadow-color
+    );
+    --solar-interface-select-focus-border-color: var(--cmds-g-form-field-border-color, $cmds-g-form-field-border-color);
     --solar-interface-select-focus-inner-ring-color: var(
         --cmds-g-form-focus-inner-ring-color,
         $cmds-g-form-focus-inner-ring-color
@@ -68,7 +77,7 @@
 }
 
 .cmds-tab-filters__tab:hover {
-    background-color: var(--cmds-g-color-bg-light, $cmds-g-color-bg-light);
+    background-color: var(--cmds-g-color-hover, $cmds-g-color-hover);
 }
 
 .cmds-tab-filters__tab:focus-visible {
@@ -83,7 +92,7 @@
 }
 
 .cmds-tab-filters__tab:focus .cmds-tab-filters__tab-inner {
-    outline: 2px solid var(--cmds-g-color-focus, $cmds-tabs-tab-outline-color-focus);
+    outline: 2px solid var(--cmds-g-color-focus, $cmds-g-color-focus);
     outline-offset: 2px;
 }
 
@@ -96,7 +105,7 @@
 }
 
 .cmds-tab-filters__tab.is-active {
-    background-color: var(--cmds-g-color-stateful-selected, $cmds-g-color-stateful-selected);
+    background-color: var(--cmds-g-color-background-focus, $cmds-g-color-background-focus);
 }
 
 .cmds-tab-filters__tab.is-active .cmds-tab-filters__title {

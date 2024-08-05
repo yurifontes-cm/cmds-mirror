@@ -11,12 +11,6 @@ const categories = {
 
 const variables = [
     {
-        'id': '$cmds-toggle-label-text-color',
-        'value': '$cmds-g-color-text-primary',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
         'id': '$cmds-toggle-background-color',
         'value': '$cmds-g-color-medium-grey',
         category: categories.color,

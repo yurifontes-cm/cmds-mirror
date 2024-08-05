@@ -21,7 +21,7 @@ const variables = [
     {
         description: 'Tab hover background colour', // What it is
         id: 'cmds-tabs-hover-background-color', // used only for unique key
-        value: '--cmds-g-color-bg-light', // the actual value to map to
+        value: '--cmds-g-color-hover', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
@@ -35,7 +35,7 @@ const variables = [
     {
         description: 'Selected tab background colour', // What it is
         id: 'cmds-tabs-selected-background-color', // used only for unique key
-        value: '--cmds-g-color-stateful-selected', // the actual value to map to
+        value: '--cmds-g-color-background-focus', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },

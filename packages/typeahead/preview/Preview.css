@@ -67,17 +67,18 @@
     --cmds-g-color-border-primary: forestgreen;
     --cmds-g-color-focus: deeppink;
 
-    --cmds-g-form-background-color: #222;
-    --cmds-g-form-text-color: #fefefe;
-    --cmds-g-form-border-color: deeppink;
-    --cmds-g-form-hover-border-color: deeppink;
-    --cmds-g-form-hover-shadow-color: rgba(125, 125, 125, 0.5);
-    --cmds-g-form-focus-border-color: var(--cmds-g-form-border-color);
-    --cmds-g-form-focus-inner-ring-color: var(--cmds-g-form-background-color);
+    --cmds-g-form-field-background-color: #222;
+    --cmds-g-form-field-text-color: #fefefe;
+    --cmds-g-form-field-border-color: deeppink;
+    --cmds-g-form-field-focus-border-color: deeppink;
+    --cmds-g-form-field-hover-border-color: deeppink;
+    --cmds-g-form-field-hover-shadow-color: rgba(125, 125, 125, 0.5);
+
+    --cmds-g-form-focus-inner-ring-color: var(--cmds-g-form-field-background-color);
     --cmds-g-form-focus-outer-ring-color: deeppink;
 
-    --cmds-g-form-invalid-border-color: maroon;
-    --cmds-g-form-invalid-hover-border-color: deeppink;
+    --cmds-g-form-field-invalid-border-color: maroon;
+    --cmds-g-form-field-invalid-hover-border-color: deeppink;
 
     --cmds-g-form-invalid-focus-inner-ring-color: #fefefe;
     --cmds-g-form-invalid-focus-outer-ring-color: maroon;
@@ -87,18 +88,18 @@
 
     --cmds-interface-typeahead-group-heading-text-color: deeppink;
 
-    --cmds-interface-typeahead-separator-color: var(--cmds-g-form-border-color);
+    --cmds-interface-typeahead-separator-color: var(--cmds-g-form-field-border-color);
     --cmds-interface-typeahead-indicator-color: deeppink;
     --cmds-interface-typeahead-indicator-active-color: pink;
     --cmds-interface-typeahead-indicator-hover-color: deeppink;
 
-    --cmds-interface-typeahead-menu-border-color: var(--cmds-g-form-border-color);
-    --cmds-interface-typeahead-menu-background-color: var(--cmds-g-form-background-color);
-    --cmds-interface-typeahead-multi-value-background-color: var(--cmds-g-form-hover-shadow-color);
-    --cmds-interface-typeahead-multi-value-text-color: var(--cmds-g-form-text-color);
-    --cmds-interface-typeahead-option-text-color: var(--cmds-g-form-text-color);
-    --cmds-interface-typeahead-option-hover-background-color: var(--cmds-g-form-hover-shadow-color);
-    --cmds-interface-typeahead-option-hover-text-color: var(--cmds-g-form-text-color);
+    --cmds-interface-typeahead-menu-border-color: var(--cmds-g-form-field-border-color);
+    --cmds-interface-typeahead-menu-background-color: var(--cmds-g-form-field-background-color);
+    --cmds-interface-typeahead-multi-value-background-color: var(--cmds-g-form-field-hover-shadow-color);
+    --cmds-interface-typeahead-multi-value-text-color: var(--cmds-g-form-field-text-color);
+    --cmds-interface-typeahead-option-text-color: var(--cmds-g-form-field-text-color);
+    --cmds-interface-typeahead-option-hover-background-color: var(--cmds-g-form-field-hover-shadow-color);
+    --cmds-interface-typeahead-option-hover-text-color: var(--cmds-g-form-field-text-color);
     --cmds-interface-typeahead-option-selected-background-color: #8d0c52;
-    --cmds-interface-typeahead-option-selected-text-color: var(--cmds-g-form-text-color);
+    --cmds-interface-typeahead-option-selected-text-color: var(--cmds-g-form-field-text-color);
 }

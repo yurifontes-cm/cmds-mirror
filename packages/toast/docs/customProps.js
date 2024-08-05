@@ -4,16 +4,8 @@ const customProps = [
         description: 'Animation value of toast.',
     },
     {
-        name: '--cmds-interface-toast-background-color',
-        description: 'Background colour of toast.',
-    },
-    {
         name: '--cmds-interface-toast-border-weight',
         description: 'Border weight of toast.',
-    },
-    {
-        name: '--cmds-interface-toast-border-color',
-        description: 'Border colour of toast.',
     },
     {
         name: '--cmds-interface-toast-border-radius',

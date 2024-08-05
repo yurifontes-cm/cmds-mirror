@@ -2,41 +2,50 @@
 @import './ComponentVariables.scss';
 
 .cmds-textarea {
-    --solar-interface-textarea-background-color: var(--cmds-g-form-background-color, $cmds-textarea-background-color);
-    --solar-interface-textarea-text-color: var(--cmds-g-form-text-color, $cmds-textarea-text-color);
+    --solar-interface-textarea-background-color: var(
+        --cmds-g-form-field-background-color,
+        $cmds-g-form-field-background-color
+    );
+    --solar-interface-textarea-text-color: var(--cmds-g-form-field-text-color, $cmds-g-form-field-text-color);
 
-    --solar-interface-textarea-border-color: var(--cmds-g-form-border-color, $cmds-textarea-border-color);
+    --solar-interface-textarea-border-color: var(--cmds-g-form-field-border-color, $cmds-g-form-field-border-color);
     --solar-interface-textarea-hover-border-color: var(
-        --cmds-g-form-hover-border-color,
-        $cmds-textarea-hover-border-color
+        --cmds-g-form-field-hover-border-color,
+        $cmds-g-form-field-hover-border-color
     );
 
     --solar-interface-textarea-hover-shadow-color: var(
-        --cmds-g-form-hover-shadow-color,
-        $cmds-textarea-hover-shadow-color
+        --cmds-g-form-field-hover-shadow-color,
+        $cmds-g-form-field-hover-shadow-color
     );
 
     --solar-interface-textarea-focus-inner-ring-color: var(
         --cmds-g-form-focus-inner-ring-color,
-        $cmds-textarea-focus-inner-ring-color
+        $cmds-g-form-focus-inner-ring-color
     );
 
     --solar-interface-textarea-focus-outer-ring-color: var(
         --cmds-g-form-focus-outer-ring-color,
-        $cmds-textarea-focus-outer-ring-color
+        $cmds-g-form-focus-outer-ring-color
     );
     position: relative;
 }
 
 .cmds-textarea:focus-within {
-    --solar-interface-textarea-border-color: var(--cmds-g-form-focus-border-color, $cmds-g-form-focus-border-color);
+    --solar-interface-textarea-border-color: var(
+        --cmds-g-form-field-focus-border-color,
+        $cmds-g-form-field-focus-border-color
+    );
 }
 
 .cmds-textarea.is-invalid {
-    --solar-interface-textarea-border-color: var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-border-color);
+    --solar-interface-textarea-border-color: var(
+        --cmds-g-form-field-invalid-border-color,
+        $cmds-g-form-field-invalid-border-color
+    );
     --solar-interface-textarea-hover-border-color: var(
-        --cmds-g-form-invalid-hover-border-color,
-        $cmds-g-form-invalid-hover-border-color
+        --cmds-g-form-field-invalid-hover-border-color,
+        $cmds-g-form-field-invalid-hover-border-color
     );
 }
 
@@ -114,9 +123,9 @@
  */
 
 .cmds-textarea__toolbar {
-    border-bottom: 1px solid var(--cmds-g-form-border-color, $cmds-g-form-border-color);
-    border-left: 1px solid var(--cmds-g-form-border-color, $cmds-g-form-border-color);
-    border-right: 1px solid var(--cmds-g-form-border-color, $cmds-g-form-border-color);
+    border-bottom: 1px solid var(--cmds-g-form-field-border-color, $cmds-g-form-field-border-color);
+    border-left: 1px solid var(--cmds-g-form-field-border-color, $cmds-g-form-field-border-color);
+    border-right: 1px solid var(--cmds-g-form-field-border-color, $cmds-g-form-field-border-color);
 }
 
 /**

@@ -1,3 +1,7 @@
+#### 16.0.0 (5 Aug 2024)
+* Change: `--cmds-g-color-stateful-selected` to `--cmds-g-color-background-focus`.
+* Change: `--cmds-g-color-bg-light` to `--cmds-g-color-hover`.
+
 #### 15.1.0 (9 Jul 2024)
 * Update: Open up TabFilters select styling (on smaller viewports) to CSS custom props.
 

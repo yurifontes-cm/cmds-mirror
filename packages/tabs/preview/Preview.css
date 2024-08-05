@@ -14,8 +14,8 @@
 
     --cmds-g-color-text-primary: #fff;
     --cmds-g-color-text-secondary: #dcdcf2;
-    --cmds-g-color-stateful-selected: #4f4c6e;
-    --cmds-g-color-bg-light: #2c2b47;
+    --cmds-g-color-background-focus: #4f4c6e;
+    --cmds-g-color-hover: #2c2b47;
     --cmds-g-color-focus: #9c9af0;
     --cmds-g-color-border-primary: #3c3b55;
     --cmds-g-color-border-primary-dark: #38384d;
@@ -23,9 +23,9 @@
     --cmds-g-form-focus-inner-ring-color: #161522;
     --cmds-g-form-focus-outer-ring-color: #9c9af0;
 
-    --cmds-g-form-background-color: #161522;
-    --cmds-g-form-border-color: #706f79;
-    --cmds-g-form-hover-border-color: #706f79;
-    --cmds-g-form-hover-shadow-color: #4f4c6e;
-    --cmds-g-form-text-color: #fff;
+    --cmds-g-form-field-background-color: #161522;
+    --cmds-g-form-field-border-color: #706f79;
+    --cmds-g-form-field-hover-border-color: #706f79;
+    --cmds-g-form-field-hover-shadow-color: #4f4c6e;
+    --cmds-g-form-field-text-color: #fff;
 }

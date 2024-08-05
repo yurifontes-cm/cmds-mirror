@@ -31,9 +31,9 @@
     --cmds-g-form-focus-inner-ring-color: #1d172e;
     --cmds-g-form-focus-outer-ring-color: deeppink;
 
-    --cmds-interface-toast-background-color: #251d3b;
+    --cmds-g-color-background-popup: #251d3b;
     --cmds-interface-toast-box-shadow: none;
-    --cmds-interface-toast-border-color: #6c6285;
+    --cmds-g-color-border-primary: #6c6285;
     --cmds-interface-toast-appearance-success-background-color: #1d790a;
     --cmds-interface-toast-appearance-caution-background-color: #ce883a;
 }

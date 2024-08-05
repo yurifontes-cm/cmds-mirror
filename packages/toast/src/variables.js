@@ -11,12 +11,6 @@ const categories = {
 
 const variables = [
 	{
-		id: '$cmds-toast-text-color',
-		value: '$cmds-g-color-text-primary',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
 		'id': '$cmds-toast-heading-font-weight',
 		'value': '$cmds-g-font-weight-bold',
 		category: categories.type,
@@ -45,18 +39,6 @@ const variables = [
 		'value': '$cmds-g-space-base',
 		category: categories.spacing,
         displayProperty: 'padding',
-	},
-	{
-		'id': '$cmds-toast-background-color',
-		'value': '$cmds-g-color-white',
-		category: categories.color,
-        displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-toast-border-color',
-		'value': '$cmds-g-color-border-primary',
-		category: categories.color,
-        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-toast-border-radius',

@@ -1,3 +1,8 @@
+#### 26.0.0 (5 Aug 2024)
+* Change: `--cmds-g-color-text-secondary-medium` to `--cmds-g-color-text-secondary`.
+* Change: `--cmds-g-color-border-primary-light` to `--cmds-g-color-border-secondary`.
+* Change: `--cmds-interface-tr-highlighted-background-color` to `--cmds-g-color-highlight`.
+
 #### 25.1.0 (10 Jul 2024)
 * Update: Use global custom prop `--cmds-g-color-link` for link colour on hover.
 * Add: New custom prop `--cmds-interface-tr-active-background-color` for access to active row background colour.
