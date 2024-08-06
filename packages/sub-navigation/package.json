@@ -43,6 +43,7 @@
   "dependencies": {
     "@cmds/css-internal": "^12.7.0",
     "@solar/react-preview-app": "^1.1.2",
+    "@types/react-router-dom": "^5.3.3",
     "react-router-dom": "5.2.0"
   },
   "devDependencies": {
