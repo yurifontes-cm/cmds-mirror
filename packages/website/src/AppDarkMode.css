@@ -75,6 +75,7 @@
     --cmds-g-color-hover: #2c2b47; /* what?? */
     --cmds-g-color-selected: #64608a;
     --cmds-g-color-focus: #9c9af0;
+    --cmds-g-color-menu-active: #4f4c6e;
     --cmds-g-color-bg-light: #2c2b47;
     --cmds-g-button-secondary-text-color: #fff;
     --cmds-g-color-border-primary: var(--cmds-docs-color-border); /* used for ActionBar, OverflowMenu etc. */
