@@ -43,11 +43,10 @@
   "dependencies": {
     "@cmds/css-internal": "^12.7.0",
     "@solar/react-preview-app": "^1.1.2",
-    "react-router-dom": "^5.2.0"
+    "react-router-dom": "5.2.0"
   },
   "devDependencies": {
     "@cmds/icon": "16.0.0",
-    "@types/react-router-dom": "^5.3.3",
     "cross-env": "^7.0.3"
   },
   "peerDependencies": {
