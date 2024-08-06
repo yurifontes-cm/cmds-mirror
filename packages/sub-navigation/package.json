@@ -47,6 +47,7 @@
     "react-router-dom": "5.2.0"
   },
   "devDependencies": {
+    "@cmds/button": "^27.1.0",
     "@cmds/icon": "16.0.0",
     "cross-env": "^7.0.3"
   },
