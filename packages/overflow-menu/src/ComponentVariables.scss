@@ -2,7 +2,6 @@
 
 $cmds-overflow-menu-icon-padding: 7;
 $cmds-overflow-menu-border-radius: $cmds-g-border-radius-small;
-$cmds-overflow-menu-active-background-color: rgba($cmds-g-color-blue-600, 0.25);
 $cmds-overflow-menu-inner-zindex-layer: $cmds-g-layer-context-menu;
 $cmds-overflow-menu-box-border-radius: $cmds-g-border-radius-large;
 $cmds-overflow-menu-box-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
@@ -10,6 +9,4 @@ $cmds-overflow-menu-box-font-size: $cmds-g-font-size;
 $cmds-overflow-menu-box-min-width: 255;
 $cmds-overflow-menu-box-vertical-spacing: $cmds-g-space-tiny;
 $cmds-overflow-menu-item-vertical-padding: 12;
-$cmds-overflow-menu-item-text-color-disabled: $cmds-g-color-grey-300;
-$cmds-overflow-menu-item-destructive-hover-background-color: #f6f6f6;
 $cmds-overflow-menu-item-destructive-focus-background-color: #fae6e6;

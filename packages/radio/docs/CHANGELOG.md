@@ -1,3 +1,7 @@
+#### 11.0.0 (6 Aug 2024)
+* Change: `--cmds-g-color-focus` to `--cmds-g-form-focus-outer-ring-color` for outer focus ring.
+* Update: `css-internal` package.
+
 #### 10.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 

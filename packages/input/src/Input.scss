@@ -2,7 +2,6 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-input-icon-color: $cmds-input-icon-color;
     --cmds-interface-input-icon-position-horizontal-offset: rem($cmds-input-icon-position-offset);
 }
 
@@ -21,22 +20,31 @@
 }
 
 .cmds-input {
-    --solar-interface-input-background-color: var(--cmds-g-form-background-color, $cmds-input-background-color);
-    --solar-interface-input-text-color: var(--cmds-g-form-text-color, $cmds-input-text-color);
+    --solar-interface-input-background-color: var(
+        --cmds-g-form-field-background-color,
+        $cmds-g-form-field-background-color
+    );
+    --solar-interface-input-text-color: var(--cmds-g-form-field-text-color, $cmds-g-form-field-text-color);
 
-    --solar-interface-input-border-color: var(--cmds-g-form-border-color, $cmds-input-border-color);
-    --solar-interface-input-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-input-hover-border-color);
+    --solar-interface-input-border-color: var(--cmds-g-form-field-border-color, $cmds-g-form-field-border-color);
+    --solar-interface-input-hover-border-color: var(
+        --cmds-g-form-field-hover-border-color,
+        $cmds-g-form-field-hover-border-color
+    );
 
-    --solar-interface-input-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-input-hover-shadow-color);
+    --solar-interface-input-hover-shadow-color: var(
+        --cmds-g-form-field-hover-shadow-color,
+        $cmds-g-form-field-hover-shadow-color
+    );
 
     --solar-interface-input-focus-inner-ring-color: var(
         --cmds-g-form-focus-inner-ring-color,
-        $cmds-input-focus-inner-ring-color
+        $cmds-g-form-focus-inner-ring-color
     );
 
     --solar-interface-input-focus-outer-ring-color: var(
         --cmds-g-form-focus-outer-ring-color,
-        $cmds-input-focus-outer-ring-color
+        $cmds-g-form-focus-outer-ring-color
     );
 
     min-height: rem($cmds-input-min-height);
@@ -47,10 +55,13 @@
 }
 
 .cmds-input.is-invalid {
-    --solar-interface-input-border-color: var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-border-color);
+    --solar-interface-input-border-color: var(
+        --cmds-g-form-field-invalid-border-color,
+        $cmds-g-form-field-invalid-border-color
+    );
     --solar-interface-input-hover-border-color: var(
-        --cmds-g-form-invalid-hover-border-color,
-        $cmds-g-form-invalid-hover-border-color
+        --cmds-g-form-field-invalid-hover-border-color,
+        $cmds-g-form-field-invalid-hover-border-color
     );
 
     --solar-interface-input-focus-inner-ring-color: var(
@@ -90,7 +101,7 @@
 }
 
 .cmds-input__icon {
-    color: var(--cmds-interface-input-icon-color);
+    color: var(--cmds-g-color-text-secondary, $cmds-g-color-text-secondary);
     left: var(--cmds-interface-input-icon-position-horizontal-offset);
     line-height: 1;
     position: absolute;

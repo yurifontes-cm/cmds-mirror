@@ -1,27 +1,32 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-:root {
-    --cmds-interface-input-icon-color: $cmds-input-icon-color;
-}
-
 .cmds-search-input__field {
-    --solar-interface-input-background-color: var(--cmds-g-form-background-color, $cmds-input-background-color);
-    --solar-interface-input-text-color: var(--cmds-g-form-text-color, $cmds-input-text-color);
+    --solar-interface-input-background-color: var(
+        --cmds-g-form-field-background-color,
+        $cmds-g-form-field-background-color
+    );
+    --solar-interface-input-text-color: var(--cmds-g-form-field-text-color, $cmds-g-form-field-text-color);
 
-    --solar-interface-input-border-color: var(--cmds-g-form-border-color, $cmds-input-border-color);
-    --solar-interface-input-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-input-hover-border-color);
+    --solar-interface-input-border-color: var(--cmds-g-form-field-border-color, $cmds-g-form-field-border-color);
+    --solar-interface-input-hover-border-color: var(
+        --cmds-g-form-field-hover-border-color,
+        $cmds-g-form-field-hover-border-color
+    );
 
-    --solar-interface-input-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-input-hover-shadow-color);
+    --solar-interface-input-hover-shadow-color: var(
+        --cmds-g-form-field-hover-shadow-color,
+        $cmds-g-form-field-hover-shadow-color
+    );
 
     --solar-interface-input-focus-inner-ring-color: var(
         --cmds-g-form-focus-inner-ring-color,
-        $cmds-input-focus-inner-ring-color
+        $cmds-g-form-focus-inner-ring-color
     );
 
     --solar-interface-input-focus-outer-ring-color: var(
         --cmds-g-form-focus-outer-ring-color,
-        $cmds-input-focus-outer-ring-color
+        $cmds-g-form-focus-outer-ring-color
     );
 
     line-height: $cmds-input-line-height;
@@ -29,7 +34,10 @@
 }
 
 .cmds-search-input__field:focus {
-    --solar-interface-input-border-color: var(--cmds-g-form-focus-border-color, $cmds-g-form-focus-border-color);
+    --solar-interface-input-border-color: var(
+        --cmds-g-form-field-focus-border-color,
+        $cmds-g-form-field-focus-border-color
+    );
 }
 
 /**
@@ -49,7 +57,7 @@
 }
 
 .cmds-search-input-icon {
-    color: var(--cmds-interface-input-icon-color);
+    color: var(--cmds-g-color-text-secondary, $cmds-g-color-text-secondary);
     left: auto;
     line-height: 0; // [1]
     position: absolute;

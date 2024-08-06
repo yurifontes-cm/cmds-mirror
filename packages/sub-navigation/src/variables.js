@@ -11,56 +11,8 @@ const categories = {
 
 const variables = [
 	{
-        'id': '$cmds-sub-navigation-focus-outer-ring-color',
-        'value': '$cmds-g-color-focus',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-	{
-        id: '$cmds-sub-navigation-focus-inner-ring-color',
-        value: '$cmds-g-form-focus-inner-ring-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-	{
-        id: '$cmds-sub-navigation-group-title-border-color-responsive',
-        value: '$cmds-g-color-grey-200',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-	{
-        id: '$cmds-sub-navigation-item-text-color',
-        value: '$cmds-g-color-text-primary',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-	{
-        id: '$cmds-sub-navigation-item-hover-color',
-        value: '$cmds-g-color-link',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-	{
-        id: '$cmds-sub-navigation-item-active-link-color',
-        value: '$cmds-g-color-link',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-	{
         id: '$cmds-sub-navigation-item-active-font-weight',
         value: '$cmds-g-font-weight-bold',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-	{
-        id: '$cmds-sub-navigation-item-disabled-link-color',
-        value: '$cmds-g-color-text-secondary-medium',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-	{
-        id: '$cmds-sub-navigation-item-border-color-responsive',
-        value: '$cmds-g-color-grey-200',
         category: categories.color,
         displayProperty: 'background',
     },

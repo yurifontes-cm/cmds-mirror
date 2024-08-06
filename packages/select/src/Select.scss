@@ -2,22 +2,31 @@
 @import './ComponentVariables.scss';
 
 .cmds-select {
-    --solar-interface-select-background: var(--cmds-g-form-background-color, $cmds-select-background);
-    --solar-interface-select-text-color: var(--cmds-g-form-text-color, $cmds-select-text-color);
+    --solar-interface-select-background: var(--cmds-g-form-field-background-color, $cmds-g-form-field-background-color);
+    --solar-interface-select-text-color: var(--cmds-g-form-field-text-color, $cmds-g-form-field-text-color);
 
-    --solar-interface-select-border-color: var(--cmds-g-form-border-color, $cmds-select-border-color);
-    --solar-interface-select-hover-border-color: var(--cmds-g-form-hover-border-color, $cmds-select-hover-border-color);
+    --solar-interface-select-border-color: var(--cmds-g-form-field-border-color, $cmds-g-form-field-border-color);
+    --solar-interface-select-hover-border-color: var(
+        --cmds-g-form-field-hover-border-color,
+        $cmds-g-form-field-hover-border-color
+    );
 
-    --solar-interface-select-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, $cmds-select-hover-shadow-color);
+    --solar-interface-select-hover-shadow-color: var(
+        --cmds-g-form-field-hover-shadow-color,
+        $cmds-g-form-field-hover-shadow-color
+    );
 
-    --solar-interface-select-focus-border-color: var(--cmds-g-form-focus-border-color, $cmds-select-focus-border-color);
+    --solar-interface-select-focus-border-color: var(
+        --cmds-g-form-field-focus-border-color,
+        $cmds-g-form-field-focus-border-color
+    );
     --solar-interface-select-focus-inner-ring-color: var(
         --cmds-g-form-focus-inner-ring-color,
-        $cmds-select-focus-inner-ring-color
+        $cmds-g-form-focus-inner-ring-color
     );
     --solar-interface-select-focus-outer-ring-color: var(
         --cmds-g-form-focus-outer-ring-color,
-        $cmds-select-focus-outer-ring-color
+        $cmds-g-form-focus-outer-ring-color
     );
 
     --solar-interface-select-height: rem(46);
@@ -40,20 +49,23 @@
  */
 
 .cmds-select__control.is-invalid {
-    --solar-interface-select-border-color: var(--cmds-g-form-invalid-border-color, $cmds-g-form-invalid-border-color);
+    --solar-interface-select-border-color: var(
+        --cmds-g-form-field-invalid-border-color,
+        $cmds-g-form-field-invalid-border-color
+    );
 }
 
 .cmds-select__control.is-invalid:hover {
     --solar-interface-select-hover-border-color: var(
-        --cmds-g-form-invalid-hover-border-color,
-        $cmds-g-form-invalid-hover-border-color
+        --cmds-g-form-field-invalid-hover-border-color,
+        $cmds-g-form-field-invalid-hover-border-color
     );
 }
 
 .cmds-select .cmds-select__control.is-invalid:focus-within {
     --solar-interface-select-focus-border-color: var(
-        --cmds-g-form-invalid-focus-border-color,
-        $cmds-g-form-invalid-focus-border-color
+        --cmds-g-form-field-invalid-border-color,
+        $cmds-g-form-field-invalid-border-color
     );
 }
 

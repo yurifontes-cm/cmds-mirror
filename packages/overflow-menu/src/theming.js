@@ -32,20 +32,6 @@ const variables = [
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
-    {
-        description: 'Trigger active background colour', // What it is
-        id: 'cmds-overflow-menu-trigger-active-background-color', // used only for unique key
-        value: '--cmds-interface-overflow-menu-active-background-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background', // for swatch
-    },
-    {
-        description: 'Menu item hover background colour', // What it is
-        id: 'cmds-overflow-menu-item-hover-background-color', // used only for unique key
-        value: '--cmds-interface-overflow-menu-item-hover-background-color', // the actual value to map to
-        category: categories.local, // for categorization
-        displayProperty: 'background', // for swatch
-    },
 ];
 
 module.exports = variables;

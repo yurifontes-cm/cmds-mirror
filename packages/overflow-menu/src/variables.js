@@ -23,12 +23,6 @@ const variables = [
         displayProperty: 'border-radius',
     },
     {
-        id: '$cmds-overflow-menu-active-background-color',
-        value: 'rgba($cmds-g-color-blue-600, 0.25)',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
         id: '$cmds-overflow-menu-inner-zindex-layer',
         value: '$cmds-g-layer-context-menu',
         category: categories.layer,
@@ -68,18 +62,6 @@ const variables = [
         value: '12',
         category: categories.spacing,
         displayProperty: 'padding',
-    },
-    {
-        id: '$cmds-overflow-menu-item-text-color-disabled',
-        value: '$cmds-g-color-grey-300',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-overflow-menu-item-destructive-hover-background-color',
-        value: '#f6f6f6',
-        category: categories.color,
-        displayProperty: 'background',
     },
     {
         id: '$cmds-overflow-menu-item-destructive-focus-background-color',

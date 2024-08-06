@@ -1,3 +1,7 @@
+#### 5.1.0 (6 Aug 2024)
+* Update: Open component up to global theming with custom props.
+* Update: `css-internal` package.
+
 #### 5.0.1 (6 Feb 2024)
 * Fix: Heading level of group from `h3` to `h2`.
 

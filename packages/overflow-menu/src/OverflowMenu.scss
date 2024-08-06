@@ -2,7 +2,6 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-overflow-menu-active-background-color: $cmds-overflow-menu-active-background-color;
     --cmds-overflow-menu-trigger-calculated-height: 32px;
 }
 
@@ -21,7 +20,7 @@
 .cmds-overflow-menu__trigger.is-active,
 .cmds-overflow-menu__trigger.is-active:hover,
 .cmds-overflow-menu__trigger.is-active:focus {
-    background-color: var(--cmds-interface-overflow-menu-active-background-color);
+    background-color: var(--cmds-g-color-menu-active, $cmds-g-color-menu-active);
     border-color: transparent;
 }
 

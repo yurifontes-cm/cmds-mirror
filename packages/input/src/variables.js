@@ -11,55 +11,6 @@ const categories = {
 
 const variables = [
     {
-        id: '$cmds-input-background-color',
-        value: '$cmds-g-form-background-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-input-text-color',
-        value: '$cmds-g-form-text-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-
-    {
-        id: '$cmds-input-border-color',
-        value: '$cmds-g-form-border-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-
-    {
-        id: '$cmds-input-hover-border-color',
-        value: '$cmds-g-form-hover-border-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-
-    {
-        id: '$cmds-input-hover-shadow-color',
-        value: '$cmds-g-form-hover-shadow-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-
-
-    {
-        id: '$cmds-input-focus-inner-ring-color',
-        value: '$cmds-g-form-focus-inner-ring-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-
-    {
-        id: '$cmds-input-focus-outer-ring-color',
-        value: '$cmds-g-form-focus-outer-ring-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-
-    {
         id: '$cmds-input-line-height',
         value: '1.5',
         category: categories.type,
@@ -82,12 +33,6 @@ const variables = [
         value: '$cmds-g-space-large',
         category: categories.spacing,
         displayProperty: 'padding',
-    },
-    {
-        id: '$cmds-input-icon-color',
-        value: '$cmds-g-color-grey-700',
-        category: categories.color,
-        displayProperty: 'background',
     },
     {
         id: '$cmds-input-icon-zindex-layer',
@@ -139,7 +84,7 @@ const variables = [
     },
     {
         id: '$cmds-input-below-actions-text-color',
-        value: '$cmds-g-color-text-secondary-medium',
+        value: '$cmds-g-color-text-secondary',
         category: categories.color,
         displayProperty: 'background',
     },
@@ -166,18 +111,6 @@ const variables = [
         value: '20',
         category: categories.spacing,
         displayProperty: 'padding',
-    },
-    {
-        id: '$cmds-search-input-hover-icon-button-background-color',
-        value: '$cmds-g-color-grey-200',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        'id': '$cmds-search-input-icon-button-transition',
-        'value': 'background-color $cmds-g-transition-instant $cmds-g-transition-ease, box-shadow $cmds-g-transition-instant $cmds-g-transition-ease',
-        category: categories.motion,
-        displayProperty: 'transition',
     },
 ];
 

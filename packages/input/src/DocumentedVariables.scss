@@ -3,18 +3,10 @@
 
 :root {
 
---cmds-input-background-color: $cmds-g-form-background-color;
---cmds-input-text-color: $cmds-g-form-text-color;
---cmds-input-border-color: $cmds-g-form-border-color;
---cmds-input-hover-border-color: $cmds-g-form-hover-border-color;
---cmds-input-hover-shadow-color: $cmds-g-form-hover-shadow-color;
---cmds-input-focus-inner-ring-color: $cmds-g-form-focus-inner-ring-color;
---cmds-input-focus-outer-ring-color: $cmds-g-form-focus-outer-ring-color;
 --cmds-input-line-height: 1.5;
 --cmds-input-min-height: $cmds-g-form-min-height;
 --cmds-input-icon-position-left-spacing: 40;
 --cmds-input-icon-position-right-spacing: $cmds-g-space-large;
---cmds-input-icon-color: $cmds-g-color-grey-700;
 --cmds-input-icon-zindex-layer: $cmds-g-layer-2;
 --cmds-input-icon-position-offset: $cmds-g-space-small;
 --cmds-search-input-icon-button-padding: 7;
@@ -23,12 +15,10 @@
 --cmds-input-connect-right-focus-zindex-layer: $cmds-g-layer-1;
 --cmds-input-connect-right-spacing: $cmds-g-form-connect-right-spacing;
 --cmds-input-connect-right-spacing: $cmds-g-form-connect-right-spacing;
---cmds-input-below-actions-text-color: $cmds-g-color-text-secondary-medium;
+--cmds-input-below-actions-text-color: $cmds-g-color-text-secondary;
 --cmds-input-below-actions-font-size: 12;
 --cmds-input-below-actions-left-spacing: 20;
 --cmds-input-below-actions-top-spacing: 4;
 --cmds-input-counter-left-spacing: 20;
---cmds-search-input-hover-icon-button-background-color: $cmds-g-color-grey-200;
---cmds-search-input-icon-button-transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease, box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 
 }

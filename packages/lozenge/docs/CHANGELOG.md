@@ -1,3 +1,7 @@
+#### 8.1.0 (6 Aug 2024)
+* Update: Internal reference for text colour on `outline` appearance.
+* Update: `css-internal` package.
+
 #### 8.0.0 (31 Jan 2024)
 * Update: Lozenge text colour on light appearance from `#8e9aad` to `#64748d`.
 

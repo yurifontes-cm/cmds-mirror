@@ -1,3 +1,7 @@
+#### 12.1.0 (6 Aug 2024)
+* Update: Internal reference for description text colour.
+* Update: `css-internal` package.
+
 #### 12.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 

@@ -1,10 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-:root {
-    --cmds-interface-overflow-menu-item-hover-background-color: $cmds-g-color-bg-light;
-}
-
 /**
  * Overflow menu Item
  *
@@ -24,7 +20,7 @@
 
 .cmds-overflow-menu__item-inner:hover,
 .cmds-overflow-menu__item-inner:focus {
-    background-color: var(--cmds-interface-overflow-menu-item-hover-background-color);
+    background-color: var(--cmds-g-color-hover, $cmds-g-color-hover);
     cursor: pointer;
     outline: none;
 }
@@ -51,10 +47,7 @@
 }
 
 .cmds-overflow-menu__item-inner.is-destructive:hover {
-    background-color: var(
-        --cmds-interface-overflow-menu-item-destructive-hover-background-color,
-        $cmds-overflow-menu-item-destructive-hover-background-color
-    );
+    background-color: var(--cmds-g-color-hover, $cmds-g-color-hover);
 }
 
 .cmds-overflow-menu__item-inner.is-destructive:focus {
@@ -70,7 +63,7 @@
 
 .cmds-overflow-menu__item-inner:disabled,
 .cmds-overflow-menu__item-inner[aria-disabled='true'] {
-    color: $cmds-overflow-menu-item-text-color-disabled;
+    color: var(--cmds-g-color-disabled, $cmds-g-color-disabled);
     cursor: not-allowed;
     pointer-events: none;
 }

@@ -7,14 +7,14 @@ const variables = [
     {
         description: 'Background', // What it is
         id: 'cmds-select-background', // used only for unique key
-        value: '--cmds-g-form-background-color', // the actual value to map to
+        value: '--cmds-g-form-field-background-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
     {
         description: 'Text colour', // What it is
         id: 'cmds-select-text-color', // used only for unique key
-        value: '--cmds-g-form-text-color', // the actual value to map to
+        value: '--cmds-g-form-field-text-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background',// for swatch
     },
@@ -28,28 +28,28 @@ const variables = [
     {
         description: 'Border colour', // What it is
         id: 'cmds-select-border-color', // used only for unique key
-        value: '--cmds-g-form-border-color', // the actual value to map to
+        value: '--cmds-g-form-field-border-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
     {
         description: 'Hover border colour', // What it is
         id: 'cmds-select-hover-border-color', // used only for unique key
-        value: '--cmds-g-form-hover-border-color', // the actual value to map to
+        value: '--cmds-g-form-field-hover-border-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
     {
         description: 'Hover shadow colour', // What it is
         id: 'cmds-select-hover-shadow-color', // used only for unique key
-        value: '--cmds-g-form-hover-shadow-color', // the actual value to map to
+        value: '--cmds-g-form-field-hover-shadow-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
     {
         description: 'Focus border colour', // What it is
         id: 'cmds-select-focus-border-color', // used only for unique key
-        value: '--cmds-g-form-focus-border-color', // the actual value to map to
+        value: '--cmds-g-form-field-focus-border-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
@@ -70,14 +70,14 @@ const variables = [
     {
         description: 'Invalid border colour', // What it is
         id: 'cmds-select-invalid-border-color', // used only for unique key
-        value: '--cmds-g-form-invalid-border-color', // the actual value to map to
+        value: '--cmds-g-form-field-invalid-border-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
     {
         description: 'Invalid hover border colour', // What it is
         id: 'cmds-select-invalid-hover-border-color', // used only for unique key
-        value: '--cmds-g-form-invalid-hover-border-color', // the actual value to map to
+        value: '--cmds-g-form-field-invalid-hover-border-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },

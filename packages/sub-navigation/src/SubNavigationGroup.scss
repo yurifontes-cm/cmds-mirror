@@ -35,7 +35,7 @@
 }
 
 .cmds-sub-navigation--responsive .cmds-sub-navigation-group__title {
-    border-bottom: 1px solid $cmds-sub-navigation-group-title-border-color-responsive;
+    border-bottom: 1px solid var(--cmds-g-color-border-secondary, $cmds-g-color-border-secondary);
     padding: rem($cmds-g-space-tiny) 0;
     width: 100%;
 }

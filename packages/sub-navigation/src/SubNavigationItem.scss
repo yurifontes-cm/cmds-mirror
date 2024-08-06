@@ -2,12 +2,12 @@
 @import './ComponentVariables.scss';
 
 .cmds-sub-navigation-item {
-    color: $cmds-sub-navigation-item-text-color;
+    color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     margin-bottom: rem($cmds-g-space-small);
 }
 
 .cmds-sub-navigation-item__href.cmds-sub-navigation-item__href--active {
-    color: $cmds-sub-navigation-item-active-link-color;
+    color: var(--cmds-g-color-link, $cmds-g-color-link);
     font-weight: $cmds-sub-navigation-item-active-font-weight;
 }
 
@@ -38,11 +38,11 @@
 }
 
 .cmds-sub-navigation-item__href:hover {
-    color: $cmds-sub-navigation-item-hover-color;
+    color: var(--cmds-g-color-link, $cmds-g-color-link);
 }
 
 .cmds-sub-navigation-item--disabled .cmds-sub-navigation-item__href {
-    color: $cmds-sub-navigation-item-disabled-link-color;
+    color: var(--cmds-g-color-text-secondary, $cmds-g-color-text-secondary);
     cursor: not-allowed;
 }
 
@@ -65,7 +65,7 @@
 }
 
 .cmds-sub-navigation--responsive .cmds-sub-navigation-item.cmds-sub-navigation-item--primary {
-    border-bottom: 1px solid $cmds-sub-navigation-item-border-color-responsive;
+    border-bottom: 1px solid var(--cmds-g-color-border-secondary, $cmds-g-color-border-secondary);
 }
 
 .cmds-sub-navigation--responsive .cmds-sub-navigation-item__href {

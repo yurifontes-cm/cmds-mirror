@@ -63,7 +63,7 @@ const variables = [
     {
         description: 'Focus outer ring colour', // What it is
         id: 'cmds-radio-focus-outer-ring-color', // used only for unique key
-        value: '--cmds-g-color-focus', // the actual value to map to
+        value: '--cmds-g-form-focus-outer-ring-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },

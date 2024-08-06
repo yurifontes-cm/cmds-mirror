@@ -1,3 +1,15 @@
+#### 22.0.0 (6 Aug 2024)
+* Change: `--cmds-interface-input-icon-color` to `--cmds-g-color-text-secondary`. This will result in a change of colour from `#8e9aad` to `#64748d`.
+* Change: `--cmds-g-form-text-color` to `--cmds-g-form-field-text-color`.
+* Change: `--cmds-g-form-background-color` to `--cmds-g-form-field-background-color`.
+* Change: `--cmds-g-form-border-color` to `--cmds-g-form-field-border-color`.
+* Change: `--cmds-g-form-hover-border-color` to `--cmds-g-form-field-hover-border-color`.
+* Change: `--cmds-g-form-hover-shadow-color` to `--cmds-g-form-field-hover-shadow-color`.
+* Change: `--cmds-g-form-focus-border-color` to `--cmds-g-form-field-focus-border-color`.
+* Change: `--cmds-g-form-invalid-border-color` to `--cmds-g-form-field-invalid-border-color`.
+* Change: `--cmds-g-form-invalid-hover-border-color` to `--cmds-g-form-field-invalid-hover-border-color`.
+* Update: `css-internal` package.
+
 #### 21.0.1 (7 Feb 2024)
 * Fix: Move `role="search"` from input element to form element in SearchInput.
 

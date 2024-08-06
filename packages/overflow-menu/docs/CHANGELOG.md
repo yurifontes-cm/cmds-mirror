@@ -1,3 +1,9 @@
+#### 14.0.0 (6 Aug 2024)
+* Change: `--cmds-interface-overflow-menu-active-background-color` to `--cmds-g-color-menu-active`.
+* Change: `--cmds-interface-overflow-menu-item-hover-background-color` to `--cmds-g-color-hover`.
+* Add: `--cmds-g-color-disabled` for disabled menu item text colour.
+* Update: `css-internal` package.
+
 #### 13.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 
