@@ -1671,13 +1671,14 @@
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/sub-navigation@5.0.0":
-  version "5.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/sub-navigation/-/sub-navigation-5.0.0.tgz#60e495a248eed6ad59f3beca3eb29806b8a861ba"
-  integrity sha512-4caFP4zJRFRGiPSr2MM+SYQl0cHopAmWo2GO+r7UwSmi3kqxYpoNUNivN64Ra6tN61hM2A7wAtKJJa8VYUV64Q==
+"@cmds/sub-navigation@^5.1.3":
+  version "5.1.3"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/sub-navigation/-/sub-navigation-5.1.3.tgz#2710ad3f06544f4f741a75d146c81f2169ff9732"
+  integrity sha512-WyLB8NUgkuDPKmfkklJKn8C/55KNJUu+POBat1H197g2cA7h48Q009xSFeWJrXPdPAR9FXENUChRvm0prmt2sA==
   dependencies:
-    "@cmds/css-internal" "^12.0.0"
+    "@cmds/css-internal" "^12.7.0"
     "@solar/react-preview-app" "^1.1.2"
+    "@types/react-router-dom" "^5.3.3"
     react-router-dom "5.2.0"
 
 "@cmds/table@^26.0.0":
@@ -2712,6 +2713,11 @@
   dependencies:
     gsap "*"
 
+"@types/history@^4.7.11":
+  version "4.7.11"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@types/history/-/history-4.7.11.tgz#56588b17ae8f50c53983a524fc3cc47437969d64"
+  integrity sha512-qjDJRrmvBMiTx+jyLxvLfJU7UznFuokDv4f3WRuriHKERccVpFU+8XMQUAbDzoiJCsmexxRExQeMwwCdamSKDA==
+
 "@types/html-minifier-terser@^6.0.0":
   version "6.1.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@types/html-minifier-terser/-/html-minifier-terser-6.1.0.tgz#4fc33a00c1d0c16987b1a20cf92d20614c55ac35"
@@ -2836,6 +2842,23 @@
   integrity sha512-urx7A7UxkZQmThYA4So0NelOVjx3V4rNFVJwp0WZlbIK5eM4rNJDiN3R/E9ix0MBh6kAEojk/9YL+Te6D9zHNA==
   dependencies:
     "@types/react" "^17"
+
+"@types/react-router-dom@^5.3.3":
+  version "5.3.3"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@types/react-router-dom/-/react-router-dom-5.3.3.tgz#e9d6b4a66fcdbd651a5f106c2656a30088cc1e83"
+  integrity sha512-kpqnYK4wcdm5UaWI3fLcELopqLrHgLqNsdpHauzlQktfkHL3npOSwtj1Uz9oKBAzs7lFtVkV8j83voAz2D8fhw==
+  dependencies:
+    "@types/history" "^4.7.11"
+    "@types/react" "*"
+    "@types/react-router" "*"
+
+"@types/react-router@*":
+  version "5.1.20"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@types/react-router/-/react-router-5.1.20.tgz#88eccaa122a82405ef3efbcaaa5dcdd9f021387c"
+  integrity sha512-jGjmu/ZqS7FjSH6owMcD5qpq19+1RS9DeVRqfl1FeBMxTDQAGwlMWOcs52NDoXaNKyG3d1cYQFMs9rCrb88o9Q==
+  dependencies:
+    "@types/history" "^4.7.11"
+    "@types/react" "*"
 
 "@types/react-select@3.0.14":
   version "3.0.14"
