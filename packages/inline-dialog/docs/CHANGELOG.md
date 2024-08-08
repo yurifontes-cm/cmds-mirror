@@ -1,3 +1,8 @@
+#### 8.0.0 (6 Aug 2024)
+* Change: `--cmds-interface-inline-dialog-box-background-color` to `--cmds-g-color-background-popup`.
+* Change: `--cmds-interface-inline-dialog-box-border-color` to `--cmds-g-color-border-primary`.
+* Update: `css-internal` package.
+
 #### 7.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 

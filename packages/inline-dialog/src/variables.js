@@ -17,18 +17,6 @@ const variables = [
 		category: categories.layer,
 	},
 	{
-		'id': '$cmds-inline-dialog-box-background',
-		'value': '$cmds-g-color-white',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-inline-dialog-box-border-color',
-		'value': '$cmds-g-color-grey-300',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
 		'id': '$cmds-inline-dialog-box-border-radius',
 		'value': '6',
 		category: categories.border,

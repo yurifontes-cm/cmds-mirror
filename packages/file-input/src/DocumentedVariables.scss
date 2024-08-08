@@ -3,17 +3,9 @@
 
 :root {
 
---cmds-file-input-background: $cmds-g-form-background-color;
---cmds-file-input-text-color: $cmds-g-form-text-color;
---cmds-file-input-border-color: $cmds-g-form-border-color;
---cmds-file-input-hover-border-color: $cmds-g-form-hover-border-color;
---cmds-file-input-hover-shadow-color: $cmds-g-form-hover-shadow-color;
---cmds-file-input-focus-border-color: $cmds-g-form-focus-border-color;
---cmds-file-input-focus-inner-ring-color: $cmds-g-form-focus-inner-ring-color;
---cmds-file-input-focus-outer-ring-color: $cmds-g-form-focus-outer-ring-color;
 --cmds-file-input-button-border-color: $cmds-g-color-border-primary;
 --cmds-file-input-button-background-color: $cmds-g-color-white;
---cmds-file-input-hover-button-background-color: $cmds-g-color-bg-light;
+--cmds-file-input-hover-button-background-color: $cmds-g-color-hover;
 --cmds-file-input-button-text-color: $cmds-g-color-text-primary;
 --cmds-file-input-padding-vertical: $cmds-g-space-mini;
 --cmds-file-input-padding-horizontal: $cmds-g-space-regular;

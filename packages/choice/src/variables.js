@@ -11,18 +11,6 @@ const categories = {
 
 const variables = [
     {
-        'id': '$cmds-choice-heading-color',
-        'value': '$cmds-g-color-text-primary',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        'id': '$cmds-choice-description-color',
-        'value': '$cmds-g-color-text-secondary-medium',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
         'id': '$cmds-choice-icon-color',
         'value': '$cmds-g-color-grey-300',
         category: categories.color,
@@ -48,49 +36,7 @@ const variables = [
     },
     {
         'id': '$cmds-choice-checked-color',
-        'value': '$cmds-g-color-blue-600',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-choice-background-color',
-        value: '$cmds-g-form-background-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-choice-text-color',
-        value: '$cmds-g-form-text-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-choice-border-color',
-        value: '$cmds-g-form-border-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-choice-hover-border-color',
-        value: '$cmds-g-form-hover-border-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-choice-hover-shadow-color',
-        value: '$cmds-g-form-hover-shadow-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-choice-focus-inner-ring-color',
-        value: '$cmds-g-form-focus-inner-ring-color',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-choice-focus-outer-ring-color',
-        value: '$cmds-g-color-focus',
+        'value': '$cmds-g-color-link',
         category: categories.color,
         displayProperty: 'background',
     },

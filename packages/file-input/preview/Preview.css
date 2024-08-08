@@ -21,16 +21,16 @@
     --cmds-g-color-border-primary: forestgreen;
     --cmds-g-color-focus: orange;
 
-    --cmds-g-form-text-color: deeppink;
-    --cmds-g-form-background-color: lemonchiffon;
-    --cmds-g-form-border-color: orange;
-    --cmds-g-form-hover-border-color: red;
-    --cmds-g-form-hover-shadow-color: lavender;
-    --cmds-g-form-focus-inner-ring-color: lemonchiffon;
-    --cmds-g-form-focus-outer-ring-color: fuchsia;
+    --cmds-g-form-field-text-color: deeppink;
+    --cmds-g-form-field-background-color: lemonchiffon;
+    --cmds-g-form-field-border-color: orange;
+    --cmds-g-form-field-hover-border-color: red;
+    --cmds-g-form-field-hover-shadow-color: lavender;
+    --cmds-g-form-field-focus-inner-ring-color: lemonchiffon;
+    --cmds-g-form-field-focus-outer-ring-color: fuchsia;
 
-    --cmds-g-form-invalid-border-color: maroon;
-    --cmds-g-form-invalid-hover-border-color: fuchsia;
+    --cmds-g-form-field-invalid-border-color: maroon;
+    --cmds-g-form-field-invalid-hover-border-color: fuchsia;
 
     --cmds-g-form-invalid-focus-inner-ring-color: peachpuff;
     --cmds-g-form-invalid-focus-outer-ring-color: maroon;
@@ -39,7 +39,7 @@
     --cmds-g-form-hint-invalid-text-color: maroon;
 
     --cmds-interface-file-input-button-background-color: lemonchiffon;
-    --cmds-interface-file-input-button-border-color: var(--cmds-g-form-border-color);
-    --cmds-interface-file-input-button-text-color: var(--cmds-g-form-text-color);
+    --cmds-interface-file-input-button-border-color: var(--cmds-g-form-field-border-color);
+    --cmds-interface-file-input-button-text-color: var(--cmds-g-form-field-text-color);
     --cmds-interface-file-input-hover-button-background-color: lavender;
 }

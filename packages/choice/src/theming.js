@@ -7,35 +7,35 @@ const variables = [
     {
         description: 'Background', // What it is
         id: 'cmds-choice-background', // used only for unique key
-        value: '--cmds-g-form-background-color', // the actual value to map to
+        value: '--cmds-g-form-field-background-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
     {
         description: 'Text colour', // What it is
         id: 'cmds-choice-text-color', // used only for unique key
-        value: '--cmds-g-form-text-color', // the actual value to map to
+        value: '--cmds-g-form-field-text-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background',// for swatch
     },
     {
         description: 'Border colour', // What it is
         id: 'cmds-choice-border-color', // used only for unique key
-        value: '--cmds-g-form-border-color', // the actual value to map to
+        value: '--cmds-g-form-field-border-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
     {
         description: 'Hover border colour', // What it is
         id: 'cmds-choice-hover-border-color', // used only for unique key
-        value: '--cmds-g-form-hover-border-color', // the actual value to map to
+        value: '--cmds-g-form-field-hover-border-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
     {
         description: 'Hover shadow colour', // What it is
         id: 'cmds-choice-hover-shadow-color', // used only for unique key
-        value: '--cmds-g-form-hover-shadow-color', // the actual value to map to
+        value: '--cmds-g-form-field-hover-shadow-color', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
@@ -56,15 +56,15 @@ const variables = [
     {
         description: 'Heading text colour', // What it is
         id: 'cmds-choice-heading-color', // used only for unique key
-        value: '--cmds-interface-choice-heading-color', // the actual value to map to
-        category: categories.local, // for categorization
+        value: '--cmds-g-color-text-primary', // the actual value to map to
+        category: categories.global, // for categorization
         displayProperty: 'background',// for swatch
     },
     {
         description: 'Description text colour', // What it is
         id: 'cmds-choice-description-color', // used only for unique key
-        value: '--cmds-interface-choice-description-color', // the actual value to map to
-        category: categories.local, // for categorization
+        value: '--cmds-g-color-text-secondary', // the actual value to map to
+        category: categories.global, // for categorization
         displayProperty: 'background',// for swatch
     },
     {

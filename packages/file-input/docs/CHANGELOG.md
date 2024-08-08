@@ -1,3 +1,14 @@
+#### 6.0.0 (6 Aug 2024)
+* Change: `--cmds-g-form-text-color` to `--cmds-g-form-field-text-color`.
+* Change: `--cmds-g-form-background-color` to `--cmds-g-form-field-background-color`.
+* Change: `--cmds-g-form-border-color` to `--cmds-g-form-field-border-color`.
+* Change: `--cmds-g-form-hover-border-color` to `--cmds-g-form-field-hover-border-color`.
+* Change: `--cmds-g-form-hover-shadow-color` to `--cmds-g-form-field-hover-shadow-color`.
+* Change: `--cmds-g-form-focus-border-color` to `--cmds-g-form-field-focus-border-color`.
+* Change: `--cmds-g-form-invalid-border-color` to `--cmds-g-form-field-invalid-border-color`.
+* Change: `--cmds-g-form-invalid-hover-border-color` to `--cmds-g-form-field-invalid-hover-border-color`.
+* Update: `css-internal` package.
+
 #### 5.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 

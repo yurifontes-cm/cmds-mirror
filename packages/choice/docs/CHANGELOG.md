@@ -1,3 +1,14 @@
+#### 11.0.0 (6 Aug 2024)
+* Change: Checked icon colour from `#428cf4` to `#1a6ee4`.
+* Change: `--cmds-interface-choice-heading-color` to `--cmds-g-color-text-primary`.
+* Change: `--cmds-interface-choice-description-color` to `--cmds-g-color-text-secondary`.
+* Change: `--cmds-g-form-text-color` to `--cmds-g-form-field-text-color`.
+* Change: `--cmds-g-form-background-color` to `--cmds-g-form-field-background-color`.
+* Change: `--cmds-g-form-border-color` to `--cmds-g-form-field-border-color`.
+* Change: `--cmds-g-form-hover-border-color` to `--cmds-g-form-field-hover-border-color`.
+* Change: `--cmds-g-form-hover-shadow-color` to `--cmds-g-form-field-hover-shadow-color`.
+* Update: `css-internal` package.
+
 #### 10.1.0 (12 Jul 2024)
 * Update: Set label colour to use global custom property `--cmds-g-form-text-color`.
 
