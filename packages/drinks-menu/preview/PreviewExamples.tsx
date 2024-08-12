@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {DrinksMenu} from '../src/DrinksMenu';
 import {DrinksMenuPanel} from '../src/DrinksMenuPanel';
@@ -74,6 +75,17 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Dark',
+                id: 'darkTheme',
+            },
+        ],
+    },
 ];
 
 
@@ -116,7 +128,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     return (
-        <React.Fragment>
+        <div className={classNames({
+            'c-preview-dark-mode': exampleState.darkTheme
+        })}>
             <DrinksMenu
                 size={sizeMap[exampleState.size]}
                 id="drinks-menu-example"
@@ -186,7 +200,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     </DrinksMenuPanel>
                 )}
             </DrinksMenu>
-        </React.Fragment>
+        </div>
     );
 }
 
@@ -210,6 +224,17 @@ const simpleControls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Dark',
+                id: 'darkTheme',
+            },
+        ],
+    },
 ];
 
 const simpleControlSetup = {
@@ -228,7 +253,9 @@ const InteractiveSimpleExample = ({controlState: exampleState}) => {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <div>
+        <div className={classNames({
+            'c-preview-dark-mode': exampleState.darkTheme
+        })}>
             <button type="button" onClick={() => setIsOpen(true)}>Trigger one</button>
             <button type="button" onClick={() => setIsOpen(true)}>Trigger two</button>
             <SimpleDrinksMenu size="large" onClose={() => setIsOpen(false)} id="assistant" heading="Assistant" isOpen={isOpen}>

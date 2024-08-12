@@ -21,3 +21,15 @@
 .preview-app-controls {
     z-index: 1;
 }
+
+
+.c-preview-dark-mode {
+    --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-background-dialog: #201f2f;
+    --cmds-g-color-background-overlay: rgba(51, 49, 78, 0.83);
+    --cmds-g-color-border-primary: #3c3b55;
+
+
+    --cmds-g-icon-button-simple-icon-color: #b7b5f4;
+    --cmds-g-icon-button-simple-hover-icon-color: var(--cmds-g-color-text-primary);
+}

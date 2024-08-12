@@ -1,3 +1,7 @@
+#### 5.0.0 (12 Aug 2024)
+* Change: `$cmds-simple-drinks-menu-panel-header-border-color` to `--cmds-g-color-border-secondary`.
+* Remove: Unused properties.
+
 #### 4.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 
