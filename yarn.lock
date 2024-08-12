@@ -1325,14 +1325,6 @@
     "@cmds/css-internal" "^12.0.0"
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/checkbox@16.0.0":
-  version "16.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/checkbox/-/checkbox-16.0.0.tgz#f436339c1e7d42f7ffb31ba519b21e032c3f3bc2"
-  integrity sha512-pLsmspXC8LQSv+yIhd4ILl1IB47Ij5z9wejHDjUZG/KWEH1xQ7NMYATOX6lwnINlM747Efw9nFZjT3kTAAsxcQ==
-  dependencies:
-    "@cmds/css-internal" "^12.0.0"
-    "@solar/react-preview-app" "^1.1.2"
-
 "@cmds/checkbox@^10.1.5":
   version "10.2.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/checkbox/-/checkbox-10.2.1.tgz#79e8b250579c41aff848ff0fdf10282e5993a7d8"
@@ -1340,12 +1332,20 @@
   dependencies:
     "@cmds/css-internal" "6.3.2"
 
-"@cmds/choice@10.1.0":
-  version "10.1.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/choice/-/choice-10.1.0.tgz#2f400062edd41081aa3628ac61c598ebf5b7c8f1"
-  integrity sha512-CaOlApdbgIQ2eJSMOUSKW+d3HlxzvtO9UXNrVm4RfyAOCMnUhy/qj2A7bp4MxkcLNW9G3ImMD2LbzW5DaivkfQ==
+"@cmds/checkbox@^17.0.0":
+  version "17.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/checkbox/-/checkbox-17.0.0.tgz#7bb80d7e0b9fd8b6ac958ac492c88104d16a66dc"
+  integrity sha512-eAdFVB/b91j5J/yQFDeXUXjz0rAF5ayZyusio0JMx5ylE+ksLM8fkKQ7alLk4/cyNZ7WNp9nRmPQylrT2UWkgQ==
   dependencies:
-    "@cmds/css-internal" "^12.0.0"
+    "@cmds/css-internal" "^12.7.0"
+    "@solar/react-preview-app" "^1.1.2"
+
+"@cmds/choice@^11.0.0":
+  version "11.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/choice/-/choice-11.0.0.tgz#11060908cc58d83fc6d7efde5368d4b89ec99cf8"
+  integrity sha512-OBrQXYRagMTk1Nvk3fZW4RsZRkU8y4RkD6nWrmmwarU1zVcGvidB2/lpomcEeFMut806KcCHaVrkOhzCsly7kw==
+  dependencies:
+    "@cmds/css-internal" "^12.7.0"
     "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/close-button@1.0.9", "@cmds/close-button@^1.0.1":
@@ -1507,12 +1507,12 @@
     "@cmds/lozenge" "^4.1.0"
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/file-input@^5.0.0":
-  version "5.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/file-input/-/file-input-5.0.0.tgz#debad7aee4f8ea9960380480d8a0bc6ee23c1936"
-  integrity sha512-magPYJk2n21cnK2c3KbXbwUPp2ok/sEQhtqq8g++gLKZ+zL0hC/r5FwI800TWel6oh9b167eWf93iQ0I8XBi7w==
+"@cmds/file-input@^6.0.0":
+  version "6.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/file-input/-/file-input-6.0.0.tgz#94cd3f9386c7d2647dcd4c40da6612bfcb0c98ec"
+  integrity sha512-y2VSiz5eLwr80ymlL6Z+jyZfx/VhRze4i8uQDQllPZbc/aAVTE2fo6tG++s+X2vFsoEUC7w4JCwMbCMWZez4HQ==
   dependencies:
-    "@cmds/css-internal" "^12.0.0"
+    "@cmds/css-internal" "^12.7.0"
     "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/form-hint@8.0.0":
