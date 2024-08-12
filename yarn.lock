@@ -1272,14 +1272,14 @@
   dependencies:
     "@cmds/css-internal" "^12.0.0"
 
-"@cmds/box@^10.0.0":
-  version "10.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/box/-/box-10.0.0.tgz#c3b9c3cdbf7dd3dbddf1903354002116547ae467"
-  integrity sha512-kNSF9EtHr5djr/n4m1Y99apLGza63bW1f0c47fle0XPI5WXeup5G5OOGJlwTbPrfQIZfb6Bad8dAy6sSkcTSwg==
+"@cmds/box@^11.0.0":
+  version "11.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/box/-/box-11.0.0.tgz#f4aa6a74408c4e0e15280c867d4849e98a2136cc"
+  integrity sha512-mCzbhJI1IpYZAOzrpS+d5cI197UlzpqUs0VT4yX1II9FigmTAG6Z3rtk+TTRXO5DlLmS/6IHaoM3dkYoti2xVw==
   dependencies:
-    "@cmds/css-internal" "^12.0.0"
+    "@cmds/css-internal" "12.8.0"
     "@solar/react-preview-app" "^1.1.2"
-    cross-env "^7.0.2"
+    cross-env "^7.0.3"
     prop-types "^15.7.2"
 
 "@cmds/button@^23.1.0":
@@ -5569,7 +5569,7 @@ create-hmac@^1.1.0, create-hmac@^1.1.4, create-hmac@^1.1.7:
     safe-buffer "^5.0.1"
     sha.js "^2.4.8"
 
-cross-env@^7.0.2, cross-env@^7.0.3:
+cross-env@^7.0.3:
   version "7.0.3"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/cross-env/-/cross-env-7.0.3.tgz#865264b29677dc015ba8418918965dd232fc54cf"
   integrity sha512-+/HKd6EgcQCJGh2PSjZuUitQBQynKor4wrFbRg4DtAgS1aWO+gU52xpH7M9ScGgXSYmAVS9bIJ8EzuaGw0oNAw==
