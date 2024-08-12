@@ -1,3 +1,17 @@
+#### 7.0.0 (12 Aug 2024)
+* Change: themeable properties in `ActionBar` to point to global custom properties:
+
+`--cmds-interface-action-bar-background-color` replaced with `--cmds-g-color-background-popup`.
+`--cmds-interface-action-bar-border-color` replaced with `--cmds-g-color-border-secondary`.
+`--cmds-interface-action-bar-text-color` replaced with `--cmds-g-color-text-primary`.
+`--cmds-interface-action-bar-button-text-color` replaced with `--cmds-g-color-text-primary`.
+`--cmds-interface-action-bar-button-hover-background-color` replaced with `--cmds-g-color-hover`.
+`--cmds-interface-action-bar-button-focus-color` replaced with  `--cmds-g-color-focus`.
+`--cmds-interface-action-bar-button-active-background-color` replaced with `--cmds-g-color-menu-active`.
+`--cmds-interface-action-bar-button-selected-background-color` replaced with `--cmds-g-color-hover`.
+`--cmds-interface-action-bar-button-selected-hover-background-color` replaced with `--cmds-g-color-hover`.
+`--cmds-interface-action-bar-description-button-text-color` replaced with `--cmds-g-color-text-primary`.
+
 #### 6.1.0 (11 Jul 2024)
 * Add: CSS custom properties for global theming/customisation.
 

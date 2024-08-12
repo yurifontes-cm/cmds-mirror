@@ -33,19 +33,40 @@
     --cmds-g-form-focus-inner-ring-color: #251d3b;
     --cmds-g-form-focus-outer-ring-color: var(--cmds-g-color-focus);
 
-    --cmds-interface-action-bar-background-color: #251d3b;
+    --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-text-secondary: #b4c2d7;
+    --cmds-g-color-text-secondary-medium: #dcdcf2;
+    --cmds-g-color-stateful-selected: #4f4c6e;
+    --cmds-g-color-link: #9c9af0;
+    --cmds-g-color-hover: #2c2b47; /* what?? */
+    --cmds-g-color-selected: #64608a;
+    --cmds-g-color-focus: #9c9af0;
+    --cmds-g-color-menu-active: #4f4c6e;
+    --cmds-g-color-bg-light: #2c2b47;
+    --cmds-g-button-secondary-text-color: #fff;
+    --cmds-g-color-border-primary: #3c3b55;
+    --cmds-g-color-border-primary-light: #706f79; /* remove this eventually */
+    --cmds-g-color-border-secondary: #706f79;
+
+    --cmds-g-color-background-primary: #161522;
+    --cmds-g-color-background-focus: #4f4c6e;
+    --cmds-g-color-background-popup: #201f2f;
+
+
+    /* --cmds-interface-action-bar-background-color: #251d3b;
     --cmds-interface-action-bar-border-color: #6c6285;
     --cmds-interface-action-bar-box-shadow: none;
-    --cmds-interface-action-bar-text-color: #fff;
+    --cmds-interface-action-bar-text-color: #fff; */
 
-    --cmds-interface-action-bar-button-text-color: #fff;
+    /* --cmds-interface-action-bar-button-text-color: #fff;
     --cmds-interface-action-bar-button-hover-background-color: #2c2b47;
     --cmds-interface-action-bar-button-focus-color: #9c9af0;
     --cmds-interface-action-bar-button-active-background-color: rgba(44, 40, 84, 0.6);
     --cmds-interface-action-bar-button-selected-background-color: #4f4c6e;
-    --cmds-interface-action-bar-button-selected-hover-background-color: #4f4c6e;
-    --cmds-interface-action-bar-description-button-text-color: #fff;
+    --cmds-interface-action-bar-button-selected-hover-background-color: #4f4c6e; */
+    /* --cmds-interface-action-bar-description-button-text-color: #fff; */
     --cmds-interface-action-bar-button-disabled-opacity: 0.3;
+    --cmds-interface-action-bar-box-shadow: none;
 
     /** non ActionBar components used in preview **/
     --cmds-interface-inline-dialog-box-background-color: #161522;

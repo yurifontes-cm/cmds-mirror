@@ -2,21 +2,17 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-action-bar-background-color: $cmds-g-color-white;
-    --cmds-interface-action-bar-border-color: $cmds-g-color-border-primary-light;
+
     --cmds-interface-action-bar-box-shadow: $cmds-actionbar-shadow;
-    --cmds-interface-action-bar-text-color: $cmds-actionbar-text-color;
+
+    --cmds-interface-action-bar-button-disabled-opacity: $cmds-g-opacity-disabled;
+
     --cmds-interface-action-bar-font-size: rem($cmds-actionbar-font-size);
     --cmds-interface-action-bar-description-left-padding: rem($cmds-g-space-small);
     --cmds-interface-action-bar-button-padding: rem($cmds-g-space-small);
-    --cmds-interface-action-bar-button-text-color: $cmds-actionbar-text-color;
-    --cmds-interface-action-bar-button-hover-background-color: $cmds-actionbar-background-color-hover;
-    --cmds-interface-action-bar-button-focus-color: $cmds-actionbar-outline-color-focus;
-    --cmds-interface-action-bar-button-active-background-color: $cmds-actionbar-background-color-active;
-    --cmds-interface-action-bar-button-selected-background-color: $cmds-actionbar-background-color-selected;
-    --cmds-interface-action-bar-button-selected-hover-background-color: $cmds-actionbar-background-color-selected-hover;
-    --cmds-interface-action-bar-description-button-text-color: $cmds-actionbar-description-button-text-color;
-    --cmds-interface-action-bar-button-disabled-opacity: $cmds-g-opacity-disabled;
+
+    
+
 }
 
 /**
@@ -27,11 +23,11 @@
  */
 
 .cmds-action-bar {
-    background-color: var(--cmds-interface-action-bar-background-color);
-    border: 1px solid var(--cmds-interface-action-bar-border-color);
+    background-color: var(--cmds-g-color-background-popup);
+    border: 1px solid var(--cmds-g-color-border-secondary);
     border-radius: rem($cmds-g-border-radius-small);
     box-shadow: var(--cmds-interface-action-bar-box-shadow);
-    color: var(--cmds-interface-action-bar-text-color);
+    color: var(--cmds-g-color-text-primary);
     font-size: var(--cmds-interface-action-bar-font-size);
 }
 
@@ -53,7 +49,7 @@
 }
 
 .cmds-action-bar__button {
-    color: var(--cmds-interface-action-bar-button-text-color);
+    color: var(--cmds-g-color-text-primary);
     margin: 0;
     outline: 0;
     padding: var(--cmds-interface-action-bar-button-padding);
@@ -85,23 +81,23 @@
 
 .cmds-action-bar__button:hover,
 .cmds-action-bar__button:hover:focus {
-    background-color: var(--cmds-interface-action-bar-button-hover-background-color);
+    background-color: var(--cmds-g-color-hover);
 }
 
 .cmds-action-bar__button:focus {
-    outline: 2px solid var(--cmds-interface-action-bar-button-focus-color);
+    outline: 2px solid var(--cmds-g-color-focus);
 }
 
 .cmds-action-bar__button:active {
-    background-color: var(--cmds-interface-action-bar-button-active-background-color);
+    background-color: var(--cmds-g-color-menu-active);
 }
 
 .cmds-action-bar__button.is-active {
-    background-color: var(--cmds-interface-action-bar-button-selected-background-color);
+    background-color: var(--cmds-g-color-hover);
 }
 
 .cmds-action-bar__button.is-active:hover {
-    background-color: var(--cmds-interface-action-bar-button-selected-hover-background-color);
+    background-color: var(--cmds-g-color-hover);
 }
 
 .cmds-action-bar__button:disabled,
@@ -119,7 +115,7 @@
  */
 
 .cmds-action-bar__description .cmds-action-bar__button {
-    color: var(--cmds-interface-action-bar-description-button-text-color);
+    color: var(--cmds-g-color-text-primary);
 }
 
 /**
