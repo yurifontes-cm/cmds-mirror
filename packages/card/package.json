@@ -49,7 +49,7 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/checkbox": "16.0.0",
-    "@cmds/css-internal": "12.3.0",
+    "@cmds/css-internal": "12.8.0",
     "@solar/react-preview-app": "^1.1.2"
   },
   "devDependencies": {
