@@ -38,7 +38,7 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/min-max/-/min-max-1.0.0.tgz#19c3a3ea0e6c5960b9d8ac40efbd1c98a980556a"
   integrity sha512-LZKCfYj02gUrti/bqazg06nEFj0eTww01K4uvx2VXyM4iJLOYPklHbaeQn7ggxd1ZTFAYId+aHUlL6hD+0Xaww==
 
-"@cm-utils/react-click-outside@^3.0.2":
+"@cm-utils/react-click-outside@^3.0.1", "@cm-utils/react-click-outside@^3.0.2":
   version "3.0.2"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-click-outside/-/react-click-outside-3.0.2.tgz#6d0191b46cd5edc82e3c828cb7e1b0d8377e11d0"
   integrity sha512-gF1SnwF2BwONNUjdTMNBADDGDP3GGcNIXoXaxjARyUqEsyPBJiAQJzfKWoIX1sFIcZpBvVdxiK3NWyD97QThTg==
@@ -50,14 +50,30 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
   integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
 
-"@cmds/css-internal@12.3.0":
-  version "12.3.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.3.0.tgz#49d8baa36cb6be2309b42f2fbfacd8b7b42b4fb9"
-  integrity sha512-MG6g5i3pR9EvxrEKx6byBpWtzcGVxUMiinwvG4Ko7wp1wMAlIN06cORPzP+8ly8lGPnJangCQZBYC2AFb4s9YQ==
+"@cm-utils/use-previous@^1.0.1":
+  version "1.0.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/use-previous/-/use-previous-1.0.1.tgz#9746a44dec6ab036c7299676a0359f97403ec56e"
+  integrity sha512-x5FP/cejP2D2+UXIU2EpLy2ihUSKIhNQW6PdrYFfMe2nDVKcUfqrlJ5vT6Ucy9/HP5bjpGxFhRkcew801DCuJQ==
+
+"@cmds/css-internal@^12.0.0":
+  version "12.8.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.8.0.tgz#2554e84b6ae9a289e6e395811d1c103fef2182ee"
+  integrity sha512-AaSndqbb9XAbdR0zm7zY6S7bCGobdlZ9GOY7EcasOUbcoCmKXvayLMFPIOjCVezftkz1X85zNP5/pAoHNMK/Hw==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
+
+"@cmds/inline-dialog@7.0.0":
+  version "7.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/inline-dialog/-/inline-dialog-7.0.0.tgz#30fc715b46ed89c12dcc5fb0fba1f4777a5cae12"
+  integrity sha512-+g0mOO1ke4N64W8t2iBywi4JHSxYMDM+AK0rWPwpcCL2I84cZsoyKZRzmWRBW0J3ADppAd4UfMhGxXrlqERt6w==
+  dependencies:
+    "@cm-utils/dom-focus" "^1.0.0"
+    "@cm-utils/react-click-outside" "^3.0.1"
+    "@cm-utils/use-previous" "^1.0.1"
+    "@cmds/css-internal" "^12.0.0"
+    "@solar/react-preview-app" "^1.1.2"
 
 "@solar/react-input@^1.0.0":
   version "1.0.0"
