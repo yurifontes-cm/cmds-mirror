@@ -34,7 +34,7 @@
     "@cmds/banner": "^19.1.0",
     "@cmds/box": "^11.0.0",
     "@cmds/button": "^27.1.0",
-    "@cmds/calendar": "7.0.0",
+    "@cmds/calendar": "^8.0.0",
     "@cmds/card": "^16.0.0",
     "@cmds/checkbox": "^17.0.0",
     "@cmds/choice": "^11.0.0",

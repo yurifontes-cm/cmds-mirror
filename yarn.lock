@@ -1298,10 +1298,10 @@
     "@cmds/css-internal" "^12.4.0"
     "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/calendar@7.0.0":
-  version "7.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/calendar/-/calendar-7.0.0.tgz#130d64f3616712144aa10d02c39014a9f213abf9"
-  integrity sha512-wkaozMSw21Zne28kxqbaGNHb0AsjabfbHs6WLJipAdfrwQVEie3CX6nLz+RtrzcL+FZnIpoMg7dzadv8W2nZcg==
+"@cmds/calendar@^8.0.0":
+  version "8.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/calendar/-/calendar-8.0.0.tgz#d1b4573d3195d111173d02d02f69b7213aa2713a"
+  integrity sha512-SoC6oumIhvjd2FvA8FHe1GC7TkdVe/egn2heLaftAdmbTU0fLTDwCFSsTV+k8FuaO3RdG5eY3xSYD9syrHw4sA==
   dependencies:
     "@cm-utils/dom-focus" "^1.0.0"
     "@cm-utils/get-date-differential" "^1.0.0"
@@ -1309,10 +1309,9 @@
     "@cm-utils/is-date-within-range" "^1.0.0"
     "@cm-utils/min-max" "^1.0.0"
     "@cm-utils/react-click-outside" "^3.0.2"
-    "@cmds/css-internal" "^12.0.0"
-    "@cmds/form-hint" "^4.0.2"
-    "@cmds/icon" "^12.7.1"
-    "@solar/react-input" "^1.0.0"
+    "@cmds/css-internal" "12.8.0"
+    "@cmds/form-hint" "8.0.0"
+    "@cmds/icon" "16.0.0"
     "@solar/react-preview-app" "^1.1.2"
     luxon "^3.3.0"
 
@@ -1536,11 +1535,6 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/form-hint/-/form-hint-3.1.2.tgz#a5efb16544a4377b18b13b96a7ead307a169df3c"
   integrity sha512-yiSRBCOMjQCc8aTWErTHrVYEVgMHH7/kE3/H5DWRFDrMoMx3EpEuyipNfKuDum8OQyWedQCLv3KpewJMTjHuZg==
 
-"@cmds/form-hint@^4.0.2":
-  version "4.1.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/form-hint/-/form-hint-4.1.0.tgz#6285f38de87fa60db5936674045b9d5cac094f82"
-  integrity sha512-VQYlDd0uKL6OFSrGGUlC/zCLaSlhDmSbQsldaA8mwjotzTTC4QlNr8XZBOn5zUP/mXFCbJ68ik1hzuH7g1aDww==
-
 "@cmds/form-label@^4.0.0":
   version "4.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/form-label/-/form-label-4.0.0.tgz#0c2fb4efa4674e7ca8d7e32e7ade57502cfe9c33"
@@ -1558,7 +1552,7 @@
     "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
-"@cmds/icon@^12.6.0", "@cmds/icon@^12.7.1":
+"@cmds/icon@^12.6.0":
   version "12.10.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.10.1.tgz#65b104a4a3f864427f4524e9424dc43005b41a59"
   integrity sha512-/wl5qeIn+sDSaq7Gx+hrJm3K8Co/zdSM1Ttj8ZFB+372+QcUiV2fqsh/W/xFxHHxkzFQlSkb4sGMRNnD6Jd3bw==
@@ -2457,13 +2451,6 @@
   version "1.0.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-file-input/-/react-file-input-1.0.1.tgz#fa655d14eb8656023eadd58dfb1742332151a822"
   integrity sha512-u1blrjvpDQWSkbi9XugyBSEl3ffMCIFE26vQKtrlIyP4cSb1oZV2tsGLxHJc32Uxc8RK4PoHy8zLq0hICH0awQ==
-  dependencies:
-    "@solar/react-preview-app" "^1.1.2"
-
-"@solar/react-input@^1.0.0":
-  version "1.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-input/-/react-input-1.0.1.tgz#bd019e0865cf1679f68acc1e90f8161ad961f68d"
-  integrity sha512-ACH1pC82s+RZXLi5Uv/fNT/DkxgIZtAUICTK8r51QjM64lgnlJgve8i19y0QCQlsp7tpP/lP6QHk9X7mMZPAGg==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
