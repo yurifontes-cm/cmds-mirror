@@ -2467,6 +2467,13 @@
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
+"@solar/react-input@^2.0.3":
+  version "2.0.3"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-input/-/react-input-2.0.3.tgz#8e8776f211a69c8b5fca681f67c2689b547d2764"
+  integrity sha512-xJ7gKyOsUW4MqxrdKrn7VEd6yA8lbDLW+NIxfXH/5G9cvUwz7lK32zqRFezlk73Fv/1oni+DRj3kJ/BwlbeKfQ==
+  dependencies:
+    "@solar/react-preview-app" "^1.1.2"
+
 "@solar/react-link@^1.0.1":
   version "1.0.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-link/-/react-link-1.0.1.tgz#c652a0d763ac078ac5892fdb01a3ef7453f82322"

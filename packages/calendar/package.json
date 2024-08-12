@@ -49,12 +49,12 @@
     "@cmds/css-internal": "12.8.0",
     "@cmds/form-hint": "8.0.0",
     "@cmds/icon": "16.0.0",
-    "@solar/react-input": "^1.0.0",
     "@solar/react-preview-app": "^1.1.2",
     "luxon": "^3.3.0"
   },
   "devDependencies": {
     "@cmds/inline-dialog": "7.0.0",
+    "@solar/react-input": "^2.0.3",
     "@types/luxon": "^3.3.0",
     "cross-env": "^7.0.3"
   },

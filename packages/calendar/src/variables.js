@@ -12,7 +12,7 @@ const categories = {
 const variables = [
 	{
 		'id': '$cmds-calendar-background',
-		'value': '$cmds-g-color-white',
+		'value': '$cmds-g-color-background-primary',
 		category: categories.color,
 		displayProperty: 'background',
 	},
@@ -36,7 +36,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-calendar-day-button-hover-border-color',
-		'value': 'rgba($cmds-g-color-grey, 0.5)',
+		'value': '$cmds-g-color-border-primary',
 		category: categories.background,
 		displayProperty: 'background',
 	},
@@ -53,25 +53,19 @@ const variables = [
 	},
 	{
 		'id': '$cmds-calendar-day-button-current-background-color',
-		'value': 'rgba($cmds-g-color-blue-600, 0.5)',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		id: '$cmds-calendar-day-button-within-date-range-background-color',
-		value: 'rgba(66,140,244, 0.2)',
+		'value': '$cmds-g-color-stateful-selected-active',
 		category: categories.color,
 		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-calendar-day-button-color',
-		'value': '$cmds-g-color-black',
+		'value': '$cmds-g-color-text-primary',
 		category: categories.color,
 		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-calendar-day-button-selected-background-color',
-		'value': 'rgba($cmds-g-color-blue-600, 0.25)',
+		'value': '$cmds-g-color-stateful-selected',
 		category: categories.color,
 		displayProperty: 'background',
 	},
@@ -101,7 +95,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-calendar-weekday-color',
-		'value': '$cmds-g-color-grey',
+		'value': '$cmds-g-color-text-primary',
 		category: categories.color,
 		displayProperty: 'background',
 	},

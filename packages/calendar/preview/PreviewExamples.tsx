@@ -22,6 +22,21 @@ const controls = [
         ],
     },
     {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (none)',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'theme-dark',
+            },
+        ],
+    },
+    {
         name: 'Number of months',
         id: 'numberOfMonths',
         type: 'union',
@@ -148,7 +163,10 @@ const InteractiveExample = ({controlState}) => {
     };
 
 
-    return (<div>
+    return (<div
+        className={classNames({
+        'preview-theme--dark': controlState.theme === 'theme-dark',
+    })}>
         <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gridGap: '16px'}}>
         <button
             type="button"
@@ -245,6 +263,21 @@ const calendarPickerControls = [
             {
                 name: 'Two',
                 id: 'two',
+            },
+        ],
+    },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (none)',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'theme-dark',
             },
         ],
     },
@@ -351,6 +384,7 @@ const CalendarPickerExample = ({controlState}) => {
     return (
         <div
             className={classNames({
+            'preview-theme--dark': controlState.theme === 'theme-dark',
             [`viewport-vertical`]: controlState[`viewport-vertical`],
             [`viewport-horizontal`]: controlState[`viewport-horizontal`],
         })}>

@@ -1,3 +1,11 @@
+#### 8.0.0 (12 Aug 2024)
+* Change: Multiple updates to better support theming.
+* Change: Calendar to use `--cmds-g-color-background-popup`.
+* Change: Popup background to `--cmds-g-color-background-popup`.
+* Change: Popup border to `--cmds-g-color-border-primary`.
+* Change: CalendarPicker input to follow all form custom props (see `<Input />`).
+
+
 #### 7.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 

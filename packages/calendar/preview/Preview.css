@@ -21,3 +21,32 @@
 .viewport-horizontal {
     padding-left: 600px;
 }
+
+.preview-theme--dark {
+    background: #161522;
+    color: #fff;
+
+    --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-text-secondary: #b4c2d7;
+
+    --cmds-g-color-background-popup: #201f2f;
+
+    --cmds-g-form-border-color: #706f79; 
+    --cmds-g-form-label-color: #fff;
+    --cmds-g-form-text-color: #fff;
+    --cmds-g-form-background-color: #161522;
+
+    --cmds-g-color-background-primary: #161522;
+
+    --cmds-g-color-border-primary: #3c3b55;
+    --cmds-g-color-focus: #9c9af0;
+    --cmds-g-color-link: #9c9af0;
+    --cmds-g-color-link-secondary: #dcdcf2;
+    --cmds-g-color-focus-invalid: #e85858;
+    --cmds-g-color-highlight: #4f4c6e;
+    --cmds-g-color-background-focus: #4f4c6e;
+    --cmds-g-color-selected: #64608a;
+
+    --cmds-g-form-focus-inner-ring-color: #161522;
+    --cmds-g-form-focus-outer-ring-color: #9c9af0;
+}

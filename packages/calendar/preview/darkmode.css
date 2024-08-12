@@ -1,0 +1,119 @@
+:root {
+    /* Text */
+    --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-text-secondary: #b4c2d7;
+    --cmds-g-color-text-inactive: #bcc3ce;
+    --cmds-g-color-text-error: #e85858;
+
+    /* Link */
+    --cmds-g-color-link: #9c9af0;
+    --cmds-g-color-link-secondary: #dcdcf2;
+    --cmds-g-color-link-destructive: #e85858;
+
+    /* State */
+    --cmds-g-color-focus: #9c9af0;
+    --cmds-g-color-highlight: #4f4c6e;
+    --cmds-g-color-background-focus: #4f4c6e;
+    --cmds-g-color-menu-active: #4f4c6e;
+    --cmds-g-color-selected: #64608a;
+    --cmds-g-color-hover: #706f79;
+
+    /* Form */
+    --cmds-g-form-label-color: #fff;
+    --cmds-g-form-hint-text-color: 
+
+    /* Form field */
+    --cmds-g-form-field-background-color: #161522;
+    --cmds-g-form-field-border-color: #706f79; 
+    --cmds-g-form-field-text-color: #fff;
+    --cmds-g-form-field-hover-border-color: #706f79;
+    --cmds-g-form-field-hover-shadow-color: #4f4c6e;
+    --cmds-g-form-field-invalid-border-color: #e85858;
+    --cmds-g-form-field-invalid-hover-border-color: #e85858;
+
+    /* Form state */
+    --cmds-g-form-focus-inner-ring-color: #161522;
+    --cmds-g-form-focus-outer-ring-color: #9c9af0;
+    --cmds-g-form-invalid-focus-inner-ring-color: #161522;
+    --cmds-g-form-invalid-focus-outer-ring-color: #9c9af0;
+
+    --cmds-g-color-focus-invalid: #e85858;
+
+    /* Form controls */
+    --cmds-g-form-control-background-color: #161522;
+    --cmds-g-form-control-border-color: #706f79;
+    --cmds-g-form-control-hover-border-color: #706f79;
+    --cmds-g-form-control-hover-shadow-color: #4f4c6e;
+    --cmds-g-form-control-checked-color: #9c9af0;
+    --cmds-g-form-control-tick-color: #161522;
+
+    /* Button: primary */ 
+    /* --cmds-g-button-primary-background-color */
+    /* --cmds-g-button-primary-text-color */
+    /* --cmds-g-button-primary-hover-background-color */
+    /* --cmds-g-button-primary-border-color */
+    --cmds-g-button-primary-disabled-border-color: #222035;
+    --cmds-g-button-primary-disabled-background-color: #222035;
+    --cmds-g-button-primary-disabled-text-color: #4f4c6e;
+
+    /* Button: secondary */
+    --cmds-g-button-secondary-background-color: transparent;
+    /* --cmds-g-button-secondary-border-color */
+    --cmds-g-button-secondary-hover-background-color: #2c2b47;
+    /* --cmds-g-button-secondary-text-color */
+    --cmds-g-button-secondary-disabled-background-color: transparent;
+    --cmds-g-button-secondary-disabled-text-color: #4f4c6e;
+
+    /* Button: text/tertiary */
+    --cmds-g-button-tertiary-background-color: transparent;
+    /* --cmds-g-button-tertiary-text-color */
+    /* --cmds-g-button-tertiary-hover-background-color */
+    /* --cmds-g-button-tertiary-hover-text-color */
+    --cmds-g-button-tertiary-focus-background-color: #454371;
+    --cmds-g-button-tertiary-disabled-background-color: transparent;
+    --cmds-g-button-tertiary-disabled-text-color: #4f4c6e;
+
+    /* Button: outline */
+    --cmds-g-button-outline-background-color: transparent;
+    --cmds-g-button-outline-border-color: #706f79;
+    --cmds-g-button-outline-text-color: #fff;
+    --cmds-g-button-outline-hover-border-color: #706f79;
+    --cmds-g-button-outline-focus-border-color: #706f79;
+    --cmds-g-button-outline-disabled-border-color: #4f4c6e;
+    --cmds-g-button-outline-disabled-background-color: transparent;
+    --cmds-g-button-outline-disabled-text-color: #4f4c6e;
+
+    /* Button: link */
+    --cmds-g-button-link-hover-text-color: #b7b5f4;
+    /* --cmds-g-button-link-secondary-hover-text-color */
+    --cmds-g-button-link-destructive-hover-text-color: #f07070;
+
+    /* Icon Button */
+    --cmds-g-icon-button-simple-icon-color: #fff;
+    --cmds-g-icon-button-simple-hover-background-color: #2c2b47;
+    --cmds-g-icon-button-simple-hover-icon-color: #fff;
+    --cmds-g-icon-button-simple-focus-background-color: #454371;
+    --cmds-g-icon-button-simple-focus-icon-color: #fff;
+    
+    /* Background */
+    --cmds-g-color-background-primary: #161522;
+    --cmds-g-color-background-panel: #201f2f;
+    --cmds-g-color-background-panel-tinted: #14131f;
+    --cmds-g-color-background-popup: #201f2f;
+    --cmds-g-color-background-menu: #201f2f;
+    /* --cmds-g-color-background-sidebar */
+    --cmds-g-color-background-header: #161522;
+    /* --cmds-g-color-background-stage */
+
+    /* Border */
+    --cmds-g-color-border-primary: #3c3b55;
+    --cmds-g-color-border-secondary: #9492d5;
+
+    /* Statuses */
+    /* --cmds-g-color-background-status-info */
+    --cmds-g-color-background-status-error: #cf6679;
+    --cmds-g-color-background-status-warning: #f6be53;
+    --cmds-g-color-background-status-success: #5d8f54;
+    
+
+}

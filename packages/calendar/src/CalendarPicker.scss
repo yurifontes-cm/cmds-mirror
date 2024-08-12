@@ -1,9 +1,24 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-g-calendarpicker-box-shadow-focus: $cmds-calendar-day-button-focus-shadow;
+}
+
 .cmds-calendarpicker {
-    --solar-interface-input-border-color: $cmds-g-color-border-primary;
-    --solar-interface-input-focus-outer-ring-color: $cmds-g-color-blue-400;
+    --solar-interface-input-text-color: var(--cmds-g-form-text-color, #2a2941);
+    --solar-interface-input-background-color: var(--cmds-g-form-background-color, #fff);
+    --solar-interface-input-border-color: var(--cmds-g-color-border-primary, $cmds-g-color-border-primary);
+    --solar-interface-input-hover-border-color: var(--cmds-g-form-hover-border-color, #e9ebef);
+    --solar-interface-input-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, #f5f6f8);
+    --solar-interface-input-focus-inner-ring-color: var(
+        --cmds-g-form-focus-inner-ring-color,
+        #fff
+    );
+    --solar-interface-input-focus-outer-ring-color:var(
+        --cmds-g-form-focus-outer-ring-color,
+        #63b1f9
+    );
     --solar-interface-input-padding: 0 px($cmds-g-space-small) 0 px($cmds-g-space-small);
     position: relative;
 }
@@ -13,19 +28,19 @@
 }
 
 .cmds-calendarpicker.cmds-calendarpicker--is-invalid {
-    --solar-interface-input-border-color: $cmds-g-form-invalid-focus-border-color;
-    --solar-interface-input-hover-border-color: $cmds-g-form-invalid-focus-border-color;
+    --solar-interface-input-border-color: var(--cmds-g-color-focus-invalid, $cmds-g-form-invalid-focus-border-color);
+    --solar-interface-input-hover-border-color: var(--cmds-g-color-focus-invalid, $cmds-g-form-invalid-focus-border-color);
 
     --solar-interface-input-hover-inner-ring-size: 6px;
-    --solar-interface-input-hover-inner-ring-color: $cmds-g-color-grey-100;
+    --solar-interface-input-hover-inner-ring-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
 
     --solar-interface-input-hover-outer-ring-size: 0;
 
     --solar-interface-input-focus-inner-ring-size: 2px;
-    --solar-interface-input-focus-inner-ring-color: $cmds-g-color-white;
+    --solar-interface-input-focus-inner-ring-color: var(--cmds-g-color-background-primary, $cmds-g-color-background-primary);
 
     --solar-interface-input-focus-outer-ring-size: 4px;
-    --solar-interface-input-focus-outer-ring-color: $cmds-g-color-blue-400;
+    --solar-interface-input-focus-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
 }
 
 .cmds-calendar-picker__input {
@@ -52,11 +67,11 @@
 }
 
 .cmds-calendarpicker__clear-button:hover {
-    background: $cmds-g-color-bg-medium;
+    background: var(--cmds-g-color-background-light, $cmds-g-color-background-light);
 }
 
 .cmds-calendarpicker__clear-button:focus-visible {
-    box-shadow: $cmds-calendar-day-button-focus-shadow;
+    box-shadow: var(--cmds-g-calendarpicker-box-shadow-focus);
     outline: 0;
 }
 

@@ -145,7 +145,7 @@ const CalendarPicker = ({
 
         const newDateObject = dateSetting.formatInput(date);
 
-        setCalendarDate(newDateObject);
+        setCalendarDate(newDateObject as any);
 
     }, [date]);
 
@@ -308,7 +308,8 @@ const CalendarPicker = ({
                     placeholder={dateSetting.placeholder}
                     ref={inputRef}
                     maxLength={maxLength}
-                    type="text" autoCorrect="off"
+                    type="text"
+                    autoCorrect="off"
                     spellCheck="false"
                     value={date}
                     onKeyDown={(event) => {
@@ -402,7 +403,7 @@ const CalendarPicker = ({
                             disabledDatesAfter={disabledDatesAfter}
                             type="single-date"
                             onSelectDate={({day, month, year}) => {
-                                setCalendarDate({day, month, year});
+                                setCalendarDate({day: day as any, month: month as any, year});
 
                                 const newOutputString = dateSetting.formatOutput({day, month, year});
 
