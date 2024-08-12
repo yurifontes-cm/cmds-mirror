@@ -1,3 +1,7 @@
+#### 11.0.0 (12 Aug 2024)
+* Change: `--cmds-interface-box-border-color` to point to `--cmds-g-color-border-primary`.
+* Change: `--cmds-interface-box-background-color` to point to `--cmds-g-color-background-panel` in `light` appearance, and `--cmds-g-color-background-panel-tinted` in `dark` appearance. There will be a an update to the appearance property naming in a future update.
+
 #### 10.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 
