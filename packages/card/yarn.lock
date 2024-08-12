@@ -33,19 +33,21 @@
   dependencies:
     "@cmds/css-internal" "*"
 
-"@cmds/checkbox@^10.1.5":
-  version "10.1.5"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/checkbox/-/checkbox-10.1.5.tgz#7a496dade0aea3e24976ed9aed718d33c0817998"
-  integrity sha512-BI6rlRSYP2lA+nAshx6oAWZB8H6H4h5r1DkVyXhEh+qrgi1p6oHA6tyswjf3v9+jV/v0tgubm/ZVy2k5E8eZqQ==
+"@cmds/checkbox@16.0.0":
+  version "16.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/checkbox/-/checkbox-16.0.0.tgz#f436339c1e7d42f7ffb31ba519b21e032c3f3bc2"
+  integrity sha512-pLsmspXC8LQSv+yIhd4ILl1IB47Ij5z9wejHDjUZG/KWEH1xQ7NMYATOX6lwnINlM747Efw9nFZjT3kTAAsxcQ==
   dependencies:
-    "@cmds/css-internal" "6.3.2"
+    "@cmds/css-internal" "^12.0.0"
+    "@solar/react-preview-app" "^1.1.2"
 
-"@cmds/choice@^2.10.2":
-  version "2.12.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/choice/-/choice-2.12.0.tgz#a71482bd7750c4ef18dd1ca338b60639b842d3d8"
-  integrity sha512-Uiy8Ww7Fk0D8DNUzACTaGJfQHC/pUxAQKT45WaIXbmHzp+yePYFn5fpuqyvEjn/Nf8tzSrcSvex1lcvmr8ixIA==
+"@cmds/choice@10.1.0":
+  version "10.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/choice/-/choice-10.1.0.tgz#2f400062edd41081aa3628ac61c598ebf5b7c8f1"
+  integrity sha512-CaOlApdbgIQ2eJSMOUSKW+d3HlxzvtO9UXNrVm4RfyAOCMnUhy/qj2A7bp4MxkcLNW9G3ImMD2LbzW5DaivkfQ==
   dependencies:
-    "@cmds/css-internal" "^6.1.0"
+    "@cmds/css-internal" "^12.0.0"
+    "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/css-internal@*":
   version "6.4.1"
@@ -55,12 +57,13 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
-"@cmds/css-internal@6.3.2":
-  version "6.3.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.3.2.tgz#a7dc777852a019399aac9a5eec6811d2a88092fb"
-  integrity sha512-UpdyVYkCZskzYUSEUbsYLm8GM4pjJ7jhSQn4e0Q32eM/27zgNFXb1QZjkrpt3CC8aj9BjGky31JLOsmZ9V4clg==
+"@cmds/css-internal@12.3.0":
+  version "12.3.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.3.0.tgz#49d8baa36cb6be2309b42f2fbfacd8b7b42b4fb9"
+  integrity sha512-MG6g5i3pR9EvxrEKx6byBpWtzcGVxUMiinwvG4Ko7wp1wMAlIN06cORPzP+8ly8lGPnJangCQZBYC2AFb4s9YQ==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
+    "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
 "@cmds/css-internal@^12.0.0":
@@ -72,23 +75,7 @@
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
-"@cmds/css-internal@^6.1.0":
-  version "6.4.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.4.0.tgz#13fb96d2dc6af7433bd1713014cc7883737dd2bf"
-  integrity sha512-X+l4yf8cyIdNpi9dF5REP/zioTx6LgBMMSd/t1yQ5ZMNLaGuz5M82Vb+cbyAx2/EpotmxzEBJJl68UU+TL3neQ==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    esm "^3.2.25"
-
-"@cmds/icon@^12.8.0":
-  version "12.8.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.8.0.tgz#516858bf69c4aaf61c9bac9f0ac3754bef061efb"
-  integrity sha512-cDutu06Q6yM3TCMgXCQPYp/Ds9tNJCg1+IHzsTypijcK3ZXkdP0yN0EYYKkMAPc5ASL5Na/pwmidkTCfNtbJpw==
-  dependencies:
-    "@cmds/css-internal" "^6.1.0"
-    prop-types "^15.7.2"
-
-"@cmds/overflow-menu@^13.0.0":
+"@cmds/overflow-menu@13.0.0":
   version "13.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-13.0.0.tgz#ec86f9d898b235ed25a4ffeb17ca1d5f4a43e723"
   integrity sha512-G0Fm+L9ueUajc5bA+/ZDpnTTMflL33xtnCUKzUfWK/RVt1ZTK4Rt1f4SIQRAnW1/27+7ttGPmZsTLMCEYf/sow==
@@ -99,23 +86,10 @@
     es7-object-polyfill "^1.0.1"
     react-hotkeys "^2.0.0"
 
-"@cmds/spinner@^5.2.1":
-  version "5.2.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/spinner/-/spinner-5.2.1.tgz#6516d1da5454dd133eb338b1090ebd575b84c8f2"
-  integrity sha512-3D9J7vFfyY+neFaRzQpRGz6hUGBrIbB8lIHmji2MtP8G9dmQh9sGuXy0C9efmc3S1Hi3huqLetPorYs5ZWj33Q==
-
-"@cmds/tooltip@^5.3.0":
-  version "5.4.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tooltip/-/tooltip-5.4.1.tgz#097712aebcf0297c6edb0f81339df22dce575cd2"
-  integrity sha512-JqiY4e9o2zG24NQKHWax0o1gVYLJwA26fiBK+oYZj2GNRxMyDjOB7F1wbFfa2zTNKNVIwsPdMgETkxJtTOiisA==
-  dependencies:
-    "@cmds/css-internal" "^6.1.0"
-    prop-types "^15.7.2"
-
-"@solar/react-checkbox@^1.0.2":
-  version "1.0.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-checkbox/-/react-checkbox-1.0.2.tgz#7a487e1bfd39ffc30b782be755ba4e183216778b"
-  integrity sha512-bkEMv6LSAh5O+4hv54vjsbrJCjlceV4qZ64yE6NPeqahMmetLgz9sGUbQ3Jd58NAL5VVRj9uxipsTwx8GWh55g==
+"@solar/react-checkbox@^1.0.3":
+  version "1.0.3"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-checkbox/-/react-checkbox-1.0.3.tgz#351942ea0d8de148a7a5daea9729ba74bf1472fb"
+  integrity sha512-CaAPRmqHEmt40I49+IFmK0Qmb0qf/vlRtC6lfl5RltXZTuDj89TlEMsXboBjrDALLdzRdjckMbZrA23jqhDlOA==
   dependencies:
     "@solar/react-preview-app" "^0.0.15"
 
@@ -494,7 +468,7 @@ create-hmac@^1.1.0, create-hmac@^1.1.4, create-hmac@^1.1.7:
     safe-buffer "^5.0.1"
     sha.js "^2.4.8"
 
-cross-env@^7.0.2:
+cross-env@^7.0.3:
   version "7.0.3"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/cross-env/-/cross-env-7.0.3.tgz#865264b29677dc015ba8418918965dd232fc54cf"
   integrity sha512-+/HKd6EgcQCJGh2PSjZuUitQBQynKor4wrFbRg4DtAgS1aWO+gU52xpH7M9ScGgXSYmAVS9bIJ8EzuaGw0oNAw==
@@ -970,7 +944,7 @@ process@~0.11.0:
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/process/-/process-0.11.10.tgz#7332300e840161bda3e69a1d1d91a7d4bc16f182"
   integrity sha1-czIwDoQBYb2j5podHZGn1LwW8YI=
 
-prop-types@^15.6.1, prop-types@^15.7.2:
+prop-types@^15.6.1:
   version "15.8.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/prop-types/-/prop-types-15.8.1.tgz#67d87bf1a694f48435cf332c24af10214a3140b5"
   integrity sha512-oj87CgZICdulUohogVAR7AjlC0327U4el4L6eAvOqCeudMDVU0NThNaV+b9Df4dXgSP1gXMTnPdhfe/2qDH5cg==

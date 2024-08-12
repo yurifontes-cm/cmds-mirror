@@ -44,24 +44,6 @@
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
-"@cmds/css-internal@^12.7.0":
-  version "12.7.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.7.0.tgz#47363a6e15dbc15196a0fb08e62f9a8fed8d9022"
-  integrity sha512-k+fU16Dp+tsY4DEvdv6LxZZeR5fcrhFEshKpptcewN53SKGTrjqLXJ4rS3S3YQo/nAkB5vBjSqJZTar5NL4Csg==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    "@solar/react-preview-app" "^1.1.2"
-    esm "^3.2.25"
-
-"@cmds/icon@16.0.0":
-  version "16.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-16.0.0.tgz#71571562ea204133aac4a3966fd8373a54b7c9b2"
-  integrity sha512-/LQWi7MBFp6H/fvaOIWRw+4jgjIjdWe8Lk3LlSSe+jgngdm+qiZSDjMUivoz3ptU2Eearva3j/FuQy88aymDTQ==
-  dependencies:
-    "@cmds/css-internal" "^12.0.0"
-    "@solar/react-preview-app" "^1.1.2"
-    prop-types "^15.7.2"
-
 "@cmds/lozenge@8.0.0":
   version "8.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/lozenge/-/lozenge-8.0.0.tgz#8eea138144b6eb94bc702f6dfbcd6d1f7c98a63e"
