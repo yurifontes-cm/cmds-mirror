@@ -146,6 +146,21 @@ const controls = [
         type: 'select',
         values: sizeValues,
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'theme-none',
+            },
+            {
+                name: 'Dark',
+                id: 'theme-dark',
+            },
+        ],
+    },
 ];
 
 
@@ -188,8 +203,10 @@ const DarkContent = () => {
 
 const interactiveBox = ({controlState: exampleState}) => {
     return (
-        <div className={classNames({
+        <div
+            className={classNames({
             'c-preview': true,
+            'c-preview--theme-dark': exampleState.theme === 'theme-dark',
             'c-preview--has-custom-properties': exampleState.hasCustomProps,
             [`c-preview--custom-box-${exampleState.custom}`]: exampleState.custom !== 'none',
             [`c-preview--type-${exampleState.type}`]: exampleState.type === 'enclosed',
@@ -224,7 +241,7 @@ const controlSetup = {
         spacing: 'medium',
         isDismissible: false,
         custom: 'none',
-    }
+    },
 }
 
 export const examples = [

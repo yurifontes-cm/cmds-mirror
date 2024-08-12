@@ -78,3 +78,16 @@
     --cmds-interface-box-border-color: #d2d7df;
     --cmds-interface-box-box-shadow: none;
 }
+
+.c-preview--theme-dark {
+    background-color: #161522;
+    color: #fff;
+
+    --cmds-g-color-text-primary: #fff;
+    --cmds-g-color-border-primary: #3c3b55;
+    --cmds-g-color-background-panel: #201f2f;
+    --cmds-g-color-background-panel-tinted: #14131f;
+    
+    /* do we want to tie box shadows to anything ? */
+    --cmds-interface-box-box-shadow: none;
+}
