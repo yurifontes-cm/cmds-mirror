@@ -1160,7 +1160,7 @@
     url-polyfill "^1.1.7"
     whatwg-fetch "^3.0.0"
 
-"@cm-utils/react-click-outside@^3.0.1", "@cm-utils/react-click-outside@^3.0.2":
+"@cm-utils/react-click-outside@^3.0.2":
   version "3.0.2"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-click-outside/-/react-click-outside-3.0.2.tgz#6d0191b46cd5edc82e3c828cb7e1b0d8377e11d0"
   integrity sha512-gF1SnwF2BwONNUjdTMNBADDGDP3GGcNIXoXaxjARyUqEsyPBJiAQJzfKWoIX1sFIcZpBvVdxiK3NWyD97QThTg==
@@ -1560,15 +1560,15 @@
     "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
-"@cmds/inline-dialog@7.0.0":
-  version "7.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/inline-dialog/-/inline-dialog-7.0.0.tgz#30fc715b46ed89c12dcc5fb0fba1f4777a5cae12"
-  integrity sha512-+g0mOO1ke4N64W8t2iBywi4JHSxYMDM+AK0rWPwpcCL2I84cZsoyKZRzmWRBW0J3ADppAd4UfMhGxXrlqERt6w==
+"@cmds/inline-dialog@^8.0.0":
+  version "8.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/inline-dialog/-/inline-dialog-8.0.0.tgz#85630ef6ec66f12704c2868b284a150a4f6db56b"
+  integrity sha512-lyy5Eikne5d+m9b8RdOo5mA3+2pzPsryW1bBLJtONr3YNQwpAT7e8SmJn89sp90qEAXXn4aw/mbT5s63eo9lQA==
   dependencies:
     "@cm-utils/dom-focus" "^1.0.0"
-    "@cm-utils/react-click-outside" "^3.0.1"
+    "@cm-utils/react-click-outside" "^3.0.2"
     "@cm-utils/use-previous" "^1.0.1"
-    "@cmds/css-internal" "^12.0.0"
+    "@cmds/css-internal" "^12.7.0"
     "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/input@^22.0.0":

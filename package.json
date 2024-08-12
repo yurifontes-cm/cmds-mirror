@@ -68,7 +68,7 @@
     "@cmds/form-hint": "8.0.0",
     "@cmds/form-label": "^4.0.0",
     "@cmds/icon": "16.0.0",
-    "@cmds/inline-dialog": "7.0.0",
+    "@cmds/inline-dialog": "^8.0.0",
     "@cmds/input": "^22.0.0",
     "@cmds/lozenge": "^8.1.0",
     "@cmds/overflow-menu": "^14.0.0",
