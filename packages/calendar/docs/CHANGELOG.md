@@ -1,3 +1,6 @@
+#### 9.0.0 (13 Aug 2024)
+* Update: box shadow to point to `--cmds-g-shadow-level-popup`.
+
 #### 8.0.0 (12 Aug 2024)
 * Change: Multiple updates to better support theming.
 * Change: Calendar to use `--cmds-g-color-background-popup`.

@@ -6,7 +6,6 @@
     --cmds-calendarpicker-popup-bottom: auto;
     --cmds-calendarpicker-popup-right: auto;
     --cmds-calendarpicker-popup-left: auto;
-    --cmds-interface-calendarpicker-box-shadow: 0 2px 4px 0 rgba(67, 77, 93, 0.2);
     --cmds-interface-calendarpicker-z-index: $cmds-g-layer-7;
 }
 
@@ -16,7 +15,7 @@
     border: 1px solid var(--cmds-g-color-border-primary);
     border-radius: px(6);
     bottom: var(--cmds-calendarpicker-popup-bottom);
-    box-shadow: var(--cmds-interface-calendarpicker-box-shadow);
+    box-shadow: var(--cmds-g-shadow-level-popup);
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     font-size: rem($cmds-g-font-size);
     left: var(--cmds-calendarpicker-popup-left);
