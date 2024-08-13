@@ -3,7 +3,6 @@
 
 :root {
     --cmds-interface-colorpicker-popup-width: px(320);
-    --cmds-interface-colorpicker-popup-background: $cmds-g-color-white;
     --cmds-interface-colorpicker-popup-border: 1px solid $cmds-colorpicker-border-color;
     --cmds-interface-colorpicker-popup-spacing: px($cmds-g-space-small);
     --cmds-interface-colorpicker-popup-top: px(8);
@@ -17,11 +16,11 @@
 }
 
 .cmds-colorpicker-popup__inner {
-    background-color: var(--cmds-interface-colorpicker-popup-background);
+    background-color: var(--cmds-g-color-background-popup, #fff);
     border: var(--cmds-interface-colorpicker-popup-border);
     border-radius: $cmds-colorpicker-border-radius;
     bottom: var(--cmds-interface-colorpicker-popup-bottom);
-    box-shadow: $cmds-colorpicker-shadow;
+    box-shadow: var(--cmds-g-shadow-level-popup);
     left: var(--cmds-interface-colorpicker-popup-left);
     // spacing inside the colorpicker popup
     padding: var(--cmds-interface-colorpicker-popup-spacing);

@@ -8,11 +8,11 @@
 
 .cmds-colorpicker-color-input__text {
     appearance: none;
-    background: $cmds-g-color-white;
+    background: var(--cmds-g-form-field-background-color, $cmds-g-color-white);
     border: 0;
     border-radius: px($cmds-g-border-radius-small);
-    box-shadow: inset 0 0 0 1px $cmds-g-color-grey-300;
-    color: $cmds-colorpicker-preview-text-color;
+    box-shadow: inset 0 0 0 1px var(--cmds-g-color-border-primary);
+    color: var(--cmds-g-form-field-text-color);
     height: var(--cmds-interface-colorpicker-input-height);
     line-height: 1.5;
     padding: var(--cmds-interface-colorpicker-input-padding);
@@ -21,7 +21,7 @@
 }
 
 .cmds-colorpicker-color-input__text:focus {
-    box-shadow: inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white,
-        0 0 0 4px $cmds-g-color-blue-400;
+    box-shadow: inset 0 0 0 1px var(--cmds-g-form-field-focus-border-color), 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color),
+        0 0 0 4px var(--cmds-g-form-focus-outer-ring-color);
     outline: 0;
 }

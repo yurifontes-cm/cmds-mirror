@@ -1,3 +1,7 @@
+#### 11.0.0 (13 Aug 2024)
+* Change: popup background is now `--cmds-g-color-background-popup` and popup shadow is now `--cmds-g-shadow-level-popup`.
+* Change: form field background is now `--cmds-g-form-field-background-color` and form field text color is now `--cmds-g-form-field-text-color`.
+
 #### 10.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 
