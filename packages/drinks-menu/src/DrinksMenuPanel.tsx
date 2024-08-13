@@ -206,17 +206,6 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                         <div className="cmds-drinks-menu-panel__close-button">
                                             <DrinksMenuCloseButton />
                                         </div>
-                                        <div className="cmds-drinks-menu-panel__control-button-infotip">
-                                            <TooltipPopover
-                                                id={`drinks-menu-panel-icon-close-tip`}
-                                                arrowPosition="top-right"
-                                                type="infotip"
-                                                textAlign="center"
-                                                width="auto"
-                                            >
-                                                Close
-                                            </TooltipPopover>
-                                        </div>
                                     </div>
 
                                 </div>

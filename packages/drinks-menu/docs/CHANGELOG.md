@@ -1,3 +1,9 @@
+#### 6.0.0 (14 Aug 2024)
+* Change: `SimpleDrinksMenu` box-shadow now points to `--cmds-g-shadow-level-overlay`.
+* Remove: `TooltipPopover` from Close button.
+* Change: `DrinksMenu` box-shadow now points to `--cmds-g-shadow-level-overlay`.
+* Change: `DrinksMenu` overlay now points to `--cmds-g-color-background-overlay` for better consistency.
+
 #### 5.0.0 (12 Aug 2024)
 * Change: `$cmds-simple-drinks-menu-panel-header-border-color` to `--cmds-g-color-border-secondary`.
 * Remove: Unused properties.

@@ -11,6 +11,7 @@
     --cmds-interface-simple-drinks-menu-overlay-layer: $cmds-g-layer-overlay;
     --cmds-interface-simple-drinks-menu-panel-layer: $cmds-g-layer-9;
     --cmds-interface-simple-drinks-menu-panel-scrollable-height: calc(100vh - 80px);
+    --cmds-interface-simple-drinks-menu-panel-border-left: 1px solid transparent;;
 }
 
 /**
@@ -51,7 +52,8 @@ $cmds-simple-drinks-menu-panel-header-height: 80;
 
 .cmds-simple-drinks-menu-panel__inner {
     background: var(--cmds-g-color-background-dialog);
-    box-shadow: $cmds-simple-drinks-menu-panel-shadow;
+    border-left: var(--cmds-interface-simple-drinks-menu-panel-border-left);
+    box-shadow: var(--cmds-g-shadow-level-overlay, $cmds-simple-drinks-menu-panel-shadow);
     font-size: rem($cmds-g-font-size--base);
     height: 100vh;
     pointer-events: none;

@@ -9,14 +9,15 @@ $cmds-drinks-menu-panel-header-height: 80;
 $cmds-drinks-menu-panel-layer: 9;
 
 :root {
-    --cmds-interface-drinks-menu-panel-shadow: $cmds-drinks-menu-panel-shadow;
     --cmds-interface-drinks-menu-control-button-infotip-width: 80px;
     --cmds-interface-drinks-menu-control-button-infotip-position-left: calc(-40px + 22px);
+    --cmds-interface-drinks-menu-panel-border-left: 1px solid transparent;
 }
 
 .cmds-drinks-menu-panel__inner {
     background: var(--cmds-g-color-background-dialog);
-    box-shadow: var(--cmds-interface-drinks-menu-panel-shadow);
+    border-left: var(--cmds-interface-drinks-menu-panel-border-left);
+    box-shadow: var(--cmds-g-shadow-level-overlay, $cmds-drinks-menu-panel-shadow);
     color: var(--cmds-g-color-text-primary);
     font-size: rem($cmds-g-font-size--base);
     height: 100vh;
