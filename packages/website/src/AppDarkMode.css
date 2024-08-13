@@ -85,6 +85,8 @@
     --cmds-g-color-background-primary: #161522;
     --cmds-g-color-background-focus: #4f4c6e;
     --cmds-g-color-background-popup: #201f2f;
+    --cmds-g-color-background-panel: #201f2f;
+    --cmds-g-color-background-panel-tinted: #14131f;
 
     --cmds-interface-skeleton-loader-row-item-background-color: #201f2f;
     --cmds-interface-skeleton-loader-row-item-gradient-color-1: #343354;
