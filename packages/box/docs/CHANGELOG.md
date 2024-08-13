@@ -1,3 +1,6 @@
+#### 11.1.1 (13 Aug 2024)
+* Fix: `--cmds-interface-box-enclosed-border` attached to both enclosed box types.
+
 #### 11.1.0 (13 Aug 2024)
 * Add: `--cmds-interface-box-enclosed-border` and attach box-shadow to `--cmds-g-shadow-level-panel`.
 
