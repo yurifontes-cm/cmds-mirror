@@ -8,7 +8,6 @@
     --cmds-interface-card-background-color: $cmds-card-background-color;
     --cmds-interface-card-border-color: $cmds-card-border-color;
     --cmds-interface-card-border-radius: rem($cmds-card-border-radius);
-    --cmds-interface-card-box-shadow: $cmds-card-box-shadow;
     --cmds-interface-card-transition: border $cmds-g-transition-instant $cmds-g-transition-ease-in-out,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
     --cmds-interface-card-text-color: $cmds-card-text-color;
@@ -43,7 +42,7 @@
     background-color: var(--cmds-interface-card-background-color);
     border: 1px solid var(--cmds-interface-card-border-color);
     border-radius: var(--cmds-interface-card-border-radius);
-    box-shadow: var(--cmds-interface-card-box-shadow);
+    box-shadow: var(--cmds-g-shadow-level-panel);
     color: var(--cmds-interface-card-text-color);
     display: flex;
     flex-direction: column;
