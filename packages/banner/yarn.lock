@@ -23,6 +23,15 @@
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
+"@cmds/css-internal@^12.0.0":
+  version "12.9.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.9.0.tgz#a95d0a8920f30469670a33689efb874ed1ba3193"
+  integrity sha512-KmmBvH64p1Bf9kpoTYXDOpDJVBUqMM//fEan4MGXiU+x/JxS2X4Uqr8pxroSxYcnY4AOeXdTFoxIXcivoJjGxw==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    "@solar/react-preview-app" "^1.1.2"
+    esm "^3.2.25"
+
 "@cmds/css-internal@^6.1.0":
   version "6.4.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.4.1.tgz#eba5c9ef46009683ccf09300b635874dd0ea732d"
@@ -30,6 +39,15 @@
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
+
+"@cmds/icon@16.0.0":
+  version "16.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-16.0.0.tgz#71571562ea204133aac4a3966fd8373a54b7c9b2"
+  integrity sha512-/LQWi7MBFp6H/fvaOIWRw+4jgjIjdWe8Lk3LlSSe+jgngdm+qiZSDjMUivoz3ptU2Eearva3j/FuQy88aymDTQ==
+  dependencies:
+    "@cmds/css-internal" "^12.0.0"
+    "@solar/react-preview-app" "^1.1.2"
+    prop-types "^15.7.2"
 
 "@solar/react-preview-app@^1.1.2":
   version "1.1.2"
@@ -700,6 +718,11 @@ isexe@^2.0.0:
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/isexe/-/isexe-2.0.0.tgz#e8fbf374dc556ff8947a10dcb0572d633f2cfa10"
   integrity sha1-6PvzdNxVb/iUehDcsFctYz8s+hA=
 
+"js-tokens@^3.0.0 || ^4.0.0":
+  version "4.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/js-tokens/-/js-tokens-4.0.0.tgz#19203fb59991df98e3a287050d4647cdeaf32499"
+  integrity sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==
+
 latest-version@^3.0.0:
   version "3.1.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/latest-version/-/latest-version-3.1.0.tgz#a205383fea322b33b5ae3b18abee0dc2f356ee15"
@@ -814,6 +837,13 @@ log-update@^1.0.2:
   dependencies:
     ansi-escapes "^1.0.0"
     cli-cursor "^1.0.2"
+
+loose-envify@^1.4.0:
+  version "1.4.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/loose-envify/-/loose-envify-1.4.0.tgz#71ee51fa7be4caec1a63839f7e682d8132d30caf"
+  integrity sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==
+  dependencies:
+    js-tokens "^3.0.0 || ^4.0.0"
 
 loud-rejection@^1.0.0:
   version "1.6.0"
@@ -930,10 +960,10 @@ number-is-nan@^1.0.0:
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/number-is-nan/-/number-is-nan-1.0.1.tgz#097b602b53422a522c1afb8790318336941a011d"
   integrity sha1-CXtgK1NCKlIsGvuHkDGDNpQaAR0=
 
-object-assign@^4.0.1, object-assign@^4.1.0:
+object-assign@^4.0.1, object-assign@^4.1.0, object-assign@^4.1.1:
   version "4.1.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/object-assign/-/object-assign-4.1.1.tgz#2109adc7965887cfc05cbbd442cac8bfbb360863"
-  integrity sha1-IQmtx5ZYh8/AXLvUQsrIv7s2CGM=
+  integrity sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg==
 
 once@^1.3.0:
   version "1.4.0"
@@ -1090,6 +1120,15 @@ prepend-http@^1.0.1:
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/prepend-http/-/prepend-http-1.0.4.tgz#d4f4562b0ce3696e41ac52d0e002e57a635dc6dc"
   integrity sha1-1PRWKwzjaW5BrFLQ4ALlemNdxtw=
 
+prop-types@^15.7.2:
+  version "15.8.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/prop-types/-/prop-types-15.8.1.tgz#67d87bf1a694f48435cf332c24af10214a3140b5"
+  integrity sha512-oj87CgZICdulUohogVAR7AjlC0327U4el4L6eAvOqCeudMDVU0NThNaV+b9Df4dXgSP1gXMTnPdhfe/2qDH5cg==
+  dependencies:
+    loose-envify "^1.4.0"
+    object-assign "^4.1.1"
+    react-is "^16.13.1"
+
 pseudomap@^1.0.2:
   version "1.0.2"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/pseudomap/-/pseudomap-1.0.2.tgz#f052a28da70e618917ef0a8ac34c1ae5a68286b3"
@@ -1104,6 +1143,11 @@ rc@^1.0.1, rc@^1.1.6:
     ini "~1.3.0"
     minimist "^1.2.0"
     strip-json-comments "~2.0.1"
+
+react-is@^16.13.1:
+  version "16.13.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/react-is/-/react-is-16.13.1.tgz#789729a4dc36de2999dc156dd6c1d9c18cea56a4"
+  integrity sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==
 
 read-pkg-up@^1.0.1:
   version "1.0.1"
