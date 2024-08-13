@@ -1,3 +1,6 @@
+#### 11.1.0 (13 Aug 2024)
+* Add: `--cmds-interface-box-enclosed-border` and attach box-shadow to `--cmds-g-shadow-level-panel`.
+
 #### 11.0.0 (12 Aug 2024)
 * Change: `--cmds-interface-box-border-color` to point to `--cmds-g-color-border-primary`.
 * Change: `--cmds-interface-box-background-color` to point to `--cmds-g-color-background-panel` in `light` appearance, and `--cmds-g-color-background-panel-tinted` in `dark` appearance. There will be a an update to the appearance property naming in a future update.
