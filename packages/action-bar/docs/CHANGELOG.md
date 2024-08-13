@@ -1,3 +1,6 @@
+#### 8.0.0 (13 Aug 2024)
+* Change: update box-shadow to use `--cmds-g-shadow-level-popup`.
+
 #### 7.0.0 (12 Aug 2024)
 * Change: themeable properties in `ActionBar` to point to global custom properties:
 
