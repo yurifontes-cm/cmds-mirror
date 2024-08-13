@@ -18,6 +18,7 @@ $cmds-banner-size-small: 300px;
     --cmds-interface-banner-enclosed-appearance-info-color: $cmds-banner-enclosed-appearance-info-color;
     --cmds-interface-banner-enclosed-appearance-caution-color: $cmds-banner-enclosed-appearance-caution-color;
     --cmds-interface-banner-enclosed-appearance-error-color: $cmds-banner-enclosed-appearance-error-color;
+    --cmds-interface-banner-enclosed-border: 1px solid transparent;
     --cmds-interface-banner-spacing-vertical: rem($cmds-banner-padding-vertical);
     --cmds-interface-banner-spacing-horizontal: rem($cmds-banner-padding-horizontal);
     --cmds-interface-banner-heading-font-size: rem($cmds-banner-heading-font-size);
@@ -92,7 +93,7 @@ $cmds-banner-size-small: 300px;
 }
 
 .cmds-banner.cmds-banner--enclosed {
-    border: none;
+    border: var(--cmds-interface-banner-enclosed-border);
     padding: calc(var(--cmds-interface-banner-spacing-vertical) * 0.75)
         calc(var(--cmds-interface-banner-spacing-horizontal) * 0.75);
 }

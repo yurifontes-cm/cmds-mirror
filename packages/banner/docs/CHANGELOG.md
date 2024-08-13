@@ -1,3 +1,6 @@
+#### 19.2.0 (13 Aug 2024)
+* Add: `--cmds-interface-banner-enclosed-border`,
+
 #### 19.1.0 (9 Jul 2024)
 * Update: Open component up to global theming with custom props.
 
