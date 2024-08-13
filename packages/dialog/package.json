@@ -53,8 +53,10 @@
     "@solar/react-preview-app": "^1.1.2"
   },
   "devDependencies": {
+    "@cmds/button": "^27.1.0",
     "@cmds/inline-dialog": "7.0.0",
     "@cmds/overflow-menu": "13.0.0",
+    "@cmds/tooltip": "^14.0.0",
     "cross-env": "^7.0.3"
   },
   "peerDependencies": {
