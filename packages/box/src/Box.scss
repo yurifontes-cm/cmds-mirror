@@ -34,8 +34,11 @@
     box-shadow: none;
 }
 
-.cmds-box.cmds-box--enclosed.cmds-box--light {
+.cmds-box.cmds-box--enclosed {
     border: var(--cmds-interface-box-enclosed-border);
+}
+
+.cmds-box.cmds-box--enclosed.cmds-box--light {
     box-shadow: none;
 }
 
