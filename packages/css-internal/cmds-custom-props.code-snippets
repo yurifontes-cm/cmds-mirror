@@ -1078,5 +1078,77 @@
 		"body": [
 			"--cmds-g-layer-notification"
 		]
+	},
+	"cmds-g-shadow-elevation-1": {
+		"prefix": "--cmds-g-shadow-elevation-1",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value 0 2px 0 0 rgba(17,19,36, 0.05)",
+		"body": [
+			"--cmds-g-shadow-elevation-1"
+		]
+	},
+	"cmds-g-shadow-elevation-2": {
+		"prefix": "--cmds-g-shadow-elevation-2",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value 0 2px 4px rgba(17,19,36,.18)",
+		"body": [
+			"--cmds-g-shadow-elevation-2"
+		]
+	},
+	"cmds-g-shadow-elevation-3": {
+		"prefix": "--cmds-g-shadow-elevation-3",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value 0 4px 8px rgba(17,19,36,.18)",
+		"body": [
+			"--cmds-g-shadow-elevation-3"
+		]
+	},
+	"cmds-g-shadow-elevation-4": {
+		"prefix": "--cmds-g-shadow-elevation-4",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value 0 4px 16px rgba(17,19,36,.18)",
+		"body": [
+			"--cmds-g-shadow-elevation-4"
+		]
+	},
+	"cmds-g-shadow-level-panel": {
+		"prefix": "--cmds-g-shadow-level-panel",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value 0 2px 0 0 rgba(17,19,36, 0.05)",
+		"body": [
+			"--cmds-g-shadow-level-panel"
+		]
+	},
+	"cmds-g-shadow-level-menu": {
+		"prefix": "--cmds-g-shadow-level-menu",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value 0 2px 4px rgba(17,19,36,.18)",
+		"body": [
+			"--cmds-g-shadow-level-menu"
+		]
+	},
+	"cmds-g-shadow-level-popup": {
+		"prefix": "--cmds-g-shadow-level-popup",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value 0 2px 4px rgba(17,19,36,.18)",
+		"body": [
+			"--cmds-g-shadow-level-popup"
+		]
+	},
+	"cmds-g-shadow-level-notification": {
+		"prefix": "--cmds-g-shadow-level-notification",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value 0 4px 8px rgba(17,19,36,.18)",
+		"body": [
+			"--cmds-g-shadow-level-notification"
+		]
+	},
+	"cmds-g-shadow-level-overlay": {
+		"prefix": "--cmds-g-shadow-level-overlay",
+		"scope": "scss",
+		"description": "Global custom property interface. Default value 0 4px 16px rgba(17,19,36,.18)",
+		"body": [
+			"--cmds-g-shadow-level-overlay"
+		]
 	}
 }

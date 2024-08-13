@@ -1,3 +1,14 @@
+#### 12.9.0 (13 Aug 2024)
+* Add: `--cmds-g-shadow-elevation-1: 0 2px 0 0 rgba(17,19,36, 0.05)`
+* Add: `--cmds-g-shadow-elevation-2: 0 2px 4px rgba(17,19,36,.18)`
+* Add: `--cmds-g-shadow-elevation-3: 0 4px 8px rgba(17,19,36,.18)`
+* Add: `--cmds-g-shadow-elevation-4: 0 4px 16px rgba(17,19,36,.18)`
+* Add: `--cmds-g-shadow-level-panel: 0 2px 0 0 rgba(17,19,36, 0.05)`
+* Add: `--cmds-g-shadow-level-menu: 0 2px 4px rgba(17,19,36,.18)`
+* Add: `--cmds-g-shadow-level-popup: 0 2px 4px rgba(17,19,36,.18)`
+* Add: `--cmds-g-shadow-level-notification: 0 4px 8px rgba(17,19,36,.18)`
+* Add: `--cmds-g-shadow-level-overlay: 0 4px 16px rgba(17,19,36,.18)`
+
 #### 12.8.0 (23 Jul 2024)
 * Add: `--cmds-g-color-background-status-info`, `--cmds-g-color-background-status-error`, `--cmds-g-color-background-status-warning`, `--cmds-g-color-background-status-success`.
 

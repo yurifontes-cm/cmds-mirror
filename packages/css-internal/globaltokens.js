@@ -2309,6 +2309,141 @@ const globalTokens = [
 			"layers"
 		],
 		"actualvalue": "9"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "shadow",
+		"id": "$cmds-g-shadow-elevation-1",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Shadow",
+		"value": "0 2px 0 0 rgba(17,19,36, 0.05)",
+		"description": "Shadow elevation level 1",
+		"keywords": [
+			"shadow",
+			"elevation"
+		],
+		"actualvalue": "0 2px 0 0 rgba(17,19,36, 0.05)"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "shadow",
+		"id": "$cmds-g-shadow-elevation-2",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Shadow",
+		"value": "0 2px 4px rgba(17,19,36,.18)",
+		"description": "Shadow elevation level 2",
+		"keywords": [
+			"shadow",
+			"elevation"
+		],
+		"actualvalue": "0 2px 4px rgba(17,19,36,.18)"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "shadow",
+		"id": "$cmds-g-shadow-elevation-3",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Shadow",
+		"value": "0 4px 8px rgba(17,19,36,.18)",
+		"description": "Shadow elevation level 3",
+		"keywords": [
+			"shadow",
+			"elevation"
+		],
+		"actualvalue": "0 4px 8px rgba(17,19,36,.18)"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "shadow",
+		"id": "$cmds-g-shadow-elevation-4",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Shadow",
+		"value": "0 4px 16px rgba(17,19,36,.18)",
+		"description": "Shadow elevation level 4",
+		"keywords": [
+			"shadow",
+			"elevation"
+		],
+		"actualvalue": "0 4px 16px rgba(17,19,36,.18)"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "shadow",
+		"id": "$cmds-g-shadow-level-panel",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Shadow",
+		"value": "0 2px 0 0 rgba(17,19,36, 0.05)",
+		"description": "Shadow for panel level UI elements including boxes and cards",
+		"keywords": [
+			"shadow",
+			"elevation"
+		],
+		"actualvalue": "0 2px 0 0 rgba(17,19,36, 0.05)"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "shadow",
+		"id": "$cmds-g-shadow-level-menu",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Shadow",
+		"value": "0 2px 4px rgba(17,19,36,.18)",
+		"description": "Shadow for panel level menu UI",
+		"keywords": [
+			"shadow",
+			"elevation"
+		],
+		"actualvalue": "0 2px 4px rgba(17,19,36,.18)"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "shadow",
+		"id": "$cmds-g-shadow-level-popup",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Shadow",
+		"value": "0 2px 4px rgba(17,19,36,.18)",
+		"description": "Shadow for panel level popup UI",
+		"keywords": [
+			"shadow",
+			"elevation"
+		],
+		"actualvalue": "0 2px 4px rgba(17,19,36,.18)"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "shadow",
+		"id": "$cmds-g-shadow-level-notification",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Shadow",
+		"value": "0 4px 8px rgba(17,19,36,.18)",
+		"description": "Shadow for panel level notification UI",
+		"keywords": [
+			"shadow",
+			"elevation"
+		],
+		"actualvalue": "0 4px 8px rgba(17,19,36,.18)"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "shadow",
+		"id": "$cmds-g-shadow-level-overlay",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Shadow",
+		"value": "0 4px 16px rgba(17,19,36,.18)",
+		"description": "Shadow for panel level for Dialogs and DrinksMenus",
+		"keywords": [
+			"shadow",
+			"elevation"
+		],
+		"actualvalue": "0 4px 16px rgba(17,19,36,.18)"
 	}
 ];
 

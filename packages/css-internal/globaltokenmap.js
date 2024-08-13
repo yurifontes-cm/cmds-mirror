@@ -675,6 +675,51 @@ const globalTokenMap = {
 		"id": "$cmds-g-layer-notification",
 		"actualvalue": "9",
 		"displayProperty": "z-index"
+	},
+	"$cmds-g-shadow-elevation-1": {
+		"id": "$cmds-g-shadow-elevation-1",
+		"actualvalue": "0 2px 0 0 rgba(17,19,36, 0.05)",
+		"displayProperty": "shadow"
+	},
+	"$cmds-g-shadow-elevation-2": {
+		"id": "$cmds-g-shadow-elevation-2",
+		"actualvalue": "0 2px 4px rgba(17,19,36,.18)",
+		"displayProperty": "shadow"
+	},
+	"$cmds-g-shadow-elevation-3": {
+		"id": "$cmds-g-shadow-elevation-3",
+		"actualvalue": "0 4px 8px rgba(17,19,36,.18)",
+		"displayProperty": "shadow"
+	},
+	"$cmds-g-shadow-elevation-4": {
+		"id": "$cmds-g-shadow-elevation-4",
+		"actualvalue": "0 4px 16px rgba(17,19,36,.18)",
+		"displayProperty": "shadow"
+	},
+	"$cmds-g-shadow-level-panel": {
+		"id": "$cmds-g-shadow-level-panel",
+		"actualvalue": "0 2px 0 0 rgba(17,19,36, 0.05)",
+		"displayProperty": "shadow"
+	},
+	"$cmds-g-shadow-level-menu": {
+		"id": "$cmds-g-shadow-level-menu",
+		"actualvalue": "0 2px 4px rgba(17,19,36,.18)",
+		"displayProperty": "shadow"
+	},
+	"$cmds-g-shadow-level-popup": {
+		"id": "$cmds-g-shadow-level-popup",
+		"actualvalue": "0 2px 4px rgba(17,19,36,.18)",
+		"displayProperty": "shadow"
+	},
+	"$cmds-g-shadow-level-notification": {
+		"id": "$cmds-g-shadow-level-notification",
+		"actualvalue": "0 4px 8px rgba(17,19,36,.18)",
+		"displayProperty": "shadow"
+	},
+	"$cmds-g-shadow-level-overlay": {
+		"id": "$cmds-g-shadow-level-overlay",
+		"actualvalue": "0 4px 16px rgba(17,19,36,.18)",
+		"displayProperty": "shadow"
 	}
 };
 

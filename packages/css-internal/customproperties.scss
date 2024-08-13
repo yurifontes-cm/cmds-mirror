@@ -360,5 +360,14 @@
 --cmds-g-layer-context-menu: var(--cmds-g-layer-5); 
 --cmds-g-layer-page-progress: var(--cmds-g-layer-7); 
 --cmds-g-layer-overlay: var(--cmds-g-layer-8); 
---cmds-g-layer-notification: var(--cmds-g-layer-9);
+--cmds-g-layer-notification: var(--cmds-g-layer-9); 
+--cmds-g-shadow-elevation-1: 0 2px 0 0 rgba(17,19,36, 0.05); 
+--cmds-g-shadow-elevation-2: 0 2px 4px rgba(17,19,36,.18); 
+--cmds-g-shadow-elevation-3: 0 4px 8px rgba(17,19,36,.18); 
+--cmds-g-shadow-elevation-4: 0 4px 16px rgba(17,19,36,.18); 
+--cmds-g-shadow-level-panel: 0 2px 0 0 rgba(17,19,36, 0.05); 
+--cmds-g-shadow-level-menu: 0 2px 4px rgba(17,19,36,.18); 
+--cmds-g-shadow-level-popup: 0 2px 4px rgba(17,19,36,.18); 
+--cmds-g-shadow-level-notification: 0 4px 8px rgba(17,19,36,.18); 
+--cmds-g-shadow-level-overlay: 0 4px 16px rgba(17,19,36,.18);
 }

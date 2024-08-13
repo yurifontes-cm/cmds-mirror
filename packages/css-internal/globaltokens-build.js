@@ -1261,6 +1261,91 @@ const layerTokens = [
     }),
 ];
 
+const shadowTokens = [
+
+    createGlobalToken({
+        id: '$cmds-g-shadow-elevation-1',
+        displayProperty: 'shadow',
+        value: '0 2px 0 0 rgba(17,19,36, 0.05)',
+        keywords: ['shadow', 'elevation'],
+        category: categories.shadow,
+        description: 'Shadow elevation level 1',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-shadow-elevation-2',
+        displayProperty: 'shadow',
+        value: '0 2px 4px rgba(17,19,36,.18)',
+        keywords: ['shadow', 'elevation'],
+        category: categories.shadow,
+        description: 'Shadow elevation level 2',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-shadow-elevation-3',
+        displayProperty: 'shadow',
+        value: '0 4px 8px rgba(17,19,36,.18)',
+        keywords: ['shadow', 'elevation'],
+        category: categories.shadow,
+        description: 'Shadow elevation level 3',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-shadow-elevation-4',
+        displayProperty: 'shadow',
+        value: '0 4px 16px rgba(17,19,36,.18)',
+        keywords: ['shadow', 'elevation'],
+        category: categories.shadow,
+        description: 'Shadow elevation level 4',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-shadow-level-panel',
+        displayProperty: 'shadow',
+        value: '0 2px 0 0 rgba(17,19,36, 0.05)',
+        keywords: ['shadow', 'elevation'],
+        category: categories.shadow,
+        description: 'Shadow for panel level UI elements including boxes and cards',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-shadow-level-menu',
+        displayProperty: 'shadow',
+        value: '0 2px 4px rgba(17,19,36,.18)',
+        keywords: ['shadow', 'elevation'],
+        category: categories.shadow,
+        description: 'Shadow for panel level menu UI',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-shadow-level-popup',
+        displayProperty: 'shadow',
+        value: '0 2px 4px rgba(17,19,36,.18)',
+        keywords: ['shadow', 'elevation'],
+        category: categories.shadow,
+        description: 'Shadow for panel level popup UI',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-shadow-level-notification',
+        displayProperty: 'shadow',
+        value: '0 4px 8px rgba(17,19,36,.18)',
+        keywords: ['shadow', 'elevation'],
+        category: categories.shadow,
+        description: 'Shadow for panel level notification UI',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-shadow-level-overlay',
+        displayProperty: 'shadow',
+        value: '0 4px 16px rgba(17,19,36,.18)',
+        keywords: ['shadow', 'elevation'],
+        category: categories.shadow,
+        description: 'Shadow for panel level for Dialogs and DrinksMenus',
+    }),
+
+]
+
 export const globalTokens = [
     ...textTokens,
     ...statusBadgeTokens,
@@ -1273,4 +1358,5 @@ export const globalTokens = [
     ...form,
     ...formOptions,
     ...layerTokens,
+    ...shadowTokens,
 ];
