@@ -1,3 +1,6 @@
+#### 22.0.0 (13 Aug 2024)
+* Change: attach menu shadows to `--cmds-g-shadow-level-menu`, menu backgrounds to `--cmds-g-color-background-menu` and text on menus to `--cmds-g-color-text-secondary`.
+
 #### 21.0.5 (11 March 2024)
 * Change: Revert changes made in #17.2.3 (3 August 2023), removing all checks against feature flag (525)
 
