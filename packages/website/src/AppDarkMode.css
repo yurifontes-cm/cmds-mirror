@@ -88,6 +88,10 @@
     --cmds-g-color-background-menu: #201f2f;
     --cmds-g-color-background-panel: #201f2f;
     --cmds-g-color-background-panel-tinted: #14131f;
+    --cmds-g-color-background-dialog: #201f2f;
+
+    --cmds-interface-drinks-menu-panel-border-left: 1px solid #706f79;
+    --cmds-interface-simple-drinks-menu-panel-border-left: 1px solid #706f79;
 
     --cmds-interface-skeleton-loader-row-item-background-color: #201f2f;
     --cmds-interface-skeleton-loader-row-item-gradient-color-1: #343354;
@@ -171,6 +175,7 @@
     --cmds-g-icon-button-none-hover-icon-color: var(--cmds-g-color-text-primary);
 
     --cmds-interface-dialog-overlay-background-color: rgba(51, 49, 78, 0.83);
+    
     --cmds-interface-dialog-inner-wrapper-background-color: #201f2f;
     --cmds-interface-dialog-inner-wrapper-border-color: #3c3b55;
     --cmds-interface-dialog-takeover-background-color: #201f2f;
