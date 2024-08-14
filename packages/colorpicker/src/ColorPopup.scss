@@ -16,6 +16,7 @@
 }
 
 .cmds-colorpicker-popup__inner {
+    animation: $cmds-g-animation-reveal;
     background-color: var(--cmds-g-color-background-popup, #fff);
     border: var(--cmds-interface-colorpicker-popup-border);
     border-radius: $cmds-colorpicker-border-radius;
