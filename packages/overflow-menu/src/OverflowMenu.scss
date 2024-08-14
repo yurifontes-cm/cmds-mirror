@@ -3,6 +3,9 @@
 
 :root {
     --cmds-overflow-menu-trigger-calculated-height: 32px;
+    --cmds-overflow-menu-trigger-border: 1px solid transparent;
+    --cmds-overflow-menu-trigger-border-radius: rem($cmds-overflow-menu-border-radius);
+    --cmds-overflow-menu-trigger-padding: rem($cmds-overflow-menu-icon-padding);
 }
 
 .cmds-overflow-menu {
@@ -11,10 +14,10 @@
 }
 
 .cmds-overflow-menu__trigger {
-    border: 1px solid transparent;
-    border-radius: rem($cmds-overflow-menu-border-radius);
+    border: var(--cmds-overflow-menu-trigger-border);
+    border-radius: var(--cmds-overflow-menu-trigger-border-radius);
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
-    padding: rem($cmds-overflow-menu-icon-padding);
+    padding: var(--cmds-overflow-menu-trigger-padding);
 }
 
 .cmds-overflow-menu__trigger.is-active,

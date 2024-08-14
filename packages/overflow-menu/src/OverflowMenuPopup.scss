@@ -14,12 +14,12 @@
 }
 
 .cmds-overflow-menu-popup__box {
-    animation: $cmds-g-animation-slight-fade;
+    animation: $cmds-g-animation-reveal;
     background-color: var(--cmds-g-color-background-primary, $cmds-g-color-background-primary);
     border: 1px solid var(--cmds-g-color-border-primary, $cmds-g-color-border-primary);
     border-radius: rem($cmds-overflow-menu-box-border-radius);
     bottom: var(--cmds-interface-overflow-menu-popup-bottom);
-    box-shadow: $cmds-overflow-menu-box-shadow;
+    box-shadow: var(--cmds-g-shadow-level-popup);
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     font-size: rem($cmds-overflow-menu-box-font-size);
     left: var(--cmds-interface-overflow-menu-popup-left);

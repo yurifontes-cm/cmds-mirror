@@ -1,3 +1,10 @@
+#### 15.0.0 (14 Aug 2024)
+* Add: `--cmds-overflow-menu-trigger-border` to make the trigger style configurable.
+* Add: `--cmds-overflow-menu-trigger-border-radius` to make the trigger style configurable.
+* Add: `--cmds-overflow-menu-trigger-padding` to make the triggers tyle configurable.
+* Change: box-shadow to connect to `--cmds-g-shadow-level-popup` on the popup.
+* Add: animation `$cmds-g-animation-reveal` to the popup.
+
 #### 14.0.0 (6 Aug 2024)
 * Change: `--cmds-interface-overflow-menu-active-background-color` to `--cmds-g-color-menu-active`.
 * Change: `--cmds-interface-overflow-menu-item-hover-background-color` to `--cmds-g-color-hover`.
