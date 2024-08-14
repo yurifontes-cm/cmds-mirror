@@ -28,6 +28,7 @@
     --cmds-interface-tag-hover-background-color: $cmds-tag-hover-background-color;
     --cmds-interface-tag-hover-text-color: $cmds-tag-text-color;
     --cmds-interface-tag-focus-background-color: $cmds-tag-focus-background-color;
+    --cmds-interface-tag-border: 1px solid transparent;
 }
 
 .cmds-tag-group {
@@ -67,6 +68,7 @@
 .cmds-tag__inner {
     align-items: center;
     background-color: var(--cmds-interface-tag-background-color);
+    border: var(--cmds-interface-tag-border);
     border-radius: var(--cmds-interface-tag-border-radius);
     color: var(--cmds-interface-tag-text-color);
     display: flex;
