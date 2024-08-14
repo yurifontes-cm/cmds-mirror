@@ -43,6 +43,10 @@ const controls = [
                 name: 'Viewport horizontal',
                 id: 'viewport-horizontal',
             },
+            {
+                name: 'Dark mode',
+                id: 'isDarkMode',
+            },
         ],
     },
 ];
@@ -86,6 +90,7 @@ const controlSetup = {
         variant: 'input',
         'viewport-vertical': false,
         'viewport-horizontal': false,
+        isDarkMode: false,
     },
 }
 
@@ -94,7 +99,9 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
     const [isPickerActive, setPickerActive] = useState(true);
     const [outputColor, setOutputColor] = useState('#cc0000');
 
-    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton} = exampleState;
+    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode} = exampleState;
+
+    console.log('exampleState: ', exampleState);
 
     const updateColorWithRGB = (rgbString) => {
 
@@ -111,6 +118,7 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
         className={classNames({
         [`viewport-vertical`]: exampleState[`viewport-vertical`],
         [`viewport-horizontal`]: exampleState[`viewport-horizontal`],
+        'app-dark-mode': isDarkMode,
     })}>
 
         <div>
@@ -139,7 +147,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
     const [isPickerActive, setPickerActive] = useState(true);
     const [outputColor, setOutputColor] = useState('#cc0000');
 
-    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton} = exampleState;
+    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode} = exampleState;
 
     const updateColorWithRGB = (rgbString) => {
 
@@ -156,6 +164,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
         className={classNames({
         [`viewport-vertical`]: exampleState[`viewport-vertical`],
         [`viewport-horizontal`]: exampleState[`viewport-horizontal`],
+        'app-dark-mode': isDarkMode,
     })}>
 
         <div>

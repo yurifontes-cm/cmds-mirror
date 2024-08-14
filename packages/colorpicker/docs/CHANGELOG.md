@@ -1,3 +1,7 @@
+#### 11.2.0 (14 Aug 2024)
+* Add: ability to style swatch border via `--cmds-interface-colorpicker-swatch-border-horizontal`, `--cmds-interface-colorpicker-swatch-border-bottom`, and `--cmds-interface-colorpicker-swatch-border-top`.
+Fix: `ColorSwatch` input to properly be themed as intended.
+
 #### 11.1.0 (14 Aug 2024)
 * Add: `$cmds-g-animation-reveal` to popup.
  

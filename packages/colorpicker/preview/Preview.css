@@ -16,3 +16,274 @@
 .viewport-horizontal {
     padding-left: 600px;
 }
+
+.app-dark-mode {
+        background-color: #161522;
+        color: #fff;
+        --cmds-docs-background-color: #161522;
+    
+        --cmds-docs-background-color-dark: #bebddc;
+        --cmds-docs-background-color-input: #222035;
+    
+        --cmds-docs-logo-color: #fff;
+    
+        --cmds-docs-color-text: #fff;
+        --cmds-docs-color-text-heavy: #fff;
+        --cmds-docs-color-text-light: #fff;
+        --cmds-docs-color-text-dark: #fff;
+        --cmds-docs-color-text-highlight: #343354;
+        --cmds-docs-color-text-search-item-action: #9c9af0;
+        --cmds-docs-color-code-highlight: #343354;
+    
+        --cmds-docs-caption-color: #dcdcf2;
+    
+        --cmds-docs-color-link: #9c9af0;
+        --cmds-docs-color-link-hover-background: #2a2941;
+        --cmds-docs-color-focus-ring: #9c9af0;
+    
+        --cmds-docs-button-background-color: #48487f;
+        --cmds-docs-primary-button-background-color: #2c2b47;
+        --cmds-docs-primary-button-hover-background-color: #454371;
+    
+        --cmds-docs-infotip-background: #4f4c6e;
+        --cmds-docs-infotip-color: #fff;
+    
+        --cmds-docs-color-background-panel: #201f2f;
+        --cmds-docs-toggle-nib-background-color: #fff;
+        --cmds-docs-toggle-hover-background-color: #201f2f;
+        --cmds-docs-color-link-underline: #6a6895;
+    
+        --cmds-docs-color-background-link-sidebar-active: #2c2b47;
+        --cmds-docs-color-border-link-sidebar-active: #7471af;
+        --cmds-docs-color-link-sidebar-active: #fff;
+    
+        --cmds-docs-color-background-overlay: rgba(51, 49, 78, 0.83);
+    
+        --cmds-docs-color-white: var(--cmds-docs-background-color);
+        --cmds-docs-color-border: #3c3b55;
+        --cmds-docs-color-border-dark: #38384d;
+        --cmds-docs-color-border-other: #2a2941;
+        --cmds-docs-color-border-input: #706f79;
+        --cmds-docs-color-border-kbd: #38384d;
+        --cmds-docs-color-border-swatch: rgba(255, 255, 255, 0.3);
+    
+        --cmds-docs-mark-color: #9c9af0;
+        --cmds-docs-mark-background: #2a2941;
+    
+        --cmds-docs-usage-panel-background-color: #201f2f;
+        --cmds-docs-usage-correct-border-color: #5d8f54;
+        --cmds-docs-usage-incorrect-border-color: #c05449;
+    
+        --cmds-docs-ui-pattern-background: #282640;
+        --cmds-docs-ui-pattern-background-light: #282640;
+        --cmds-docs-ui-pattern-background-secondary: #4f4c6e;
+        --cmds-docs-ui-pattern-link: #dcdcf2;
+    
+        --cmds-docs-css-library-background: #4f4c6e;
+        --cmds-docs-color-library-icon: #4f4c6e;
+        --cmds-docs-css-library-position-color: var(--cmds-docs-background-color);
+    
+        --cmds-docs-color-code: #9c9af0;
+    
+        /* cmds specific stuff */
+        --cmds-g-color-text-primary: #fff;
+        --cmds-g-color-text-secondary: #b4c2d7;
+        --cmds-g-color-text-secondary-medium: #dcdcf2;
+        --cmds-g-color-stateful-selected: #4f4c6e;
+        --cmds-g-color-link: #9c9af0;
+        --cmds-g-color-hover: #2c2b47; /* what?? */
+        --cmds-g-color-selected: #64608a;
+        --cmds-g-color-focus: #9c9af0;
+        --cmds-g-color-menu-active: #4f4c6e;
+        --cmds-g-color-bg-light: #2c2b47;
+        --cmds-g-button-secondary-text-color: #fff;
+        --cmds-g-color-border-primary: var(--cmds-docs-color-border); /* used for ActionBar, OverflowMenu etc. */
+        --cmds-g-color-border-primary-light: #706f79; /* remove this eventually */
+        --cmds-g-color-border-secondary: #706f79;
+    
+        --cmds-g-color-background-primary: #161522;
+        --cmds-g-color-background-focus: #4f4c6e;
+        --cmds-g-color-background-popup: #201f2f;
+        --cmds-g-color-background-menu: #201f2f;
+        --cmds-g-color-background-panel: #201f2f;
+        --cmds-g-color-background-panel-tinted: #14131f;
+    
+        --cmds-interface-skeleton-loader-row-item-background-color: #201f2f;
+        --cmds-interface-skeleton-loader-row-item-gradient-color-1: #343354;
+        --cmds-interface-skeleton-loader-row-item-gradient-color-2: #201f2f;
+    
+        --cmds-interface-spinner-color: #dcdcf2;
+    
+        --cmds-interface-divider-color: var(--cmds-g-color-border-primary);
+    
+        --cmds-g-label-color: var(--cmds-docs-color-text);
+        --cmds-g-form-field-background-color: var(--cmds-docs-background-color);
+        --cmds-g-form-field-border-color: var(--cmds-docs-color-border-input);
+        --cmds-g-form-hover-border-color: var(--cmds-docs-color-border-input);
+        --cmds-g-form-hover-shadow-color: #4f4c6e;
+        --cmds-g-form-field-text-color: var(--cmds-docs-color-text);
+        --cmds-g-form-focus-border-color: var(--cmds-g-color-focus);
+        --cmds-g-form-focus-inner-ring-color: var(--cmds-docs-background-color);
+        --cmds-g-form-focus-outer-ring-color: var(--cmds-g-color-focus);
+        --cmds-g-form-invalid-border-color: #e85858;
+        --cmds-g-form-invalid-hover-border-color: #e85858;
+        --cmds-g-form-invalid-focus-inner-ring-color: var(--cmds-docs-background-color);
+        --cmds-g-form-hint-text-color: #dcdcf2;
+        --cmds-g-form-hint-invalid-text-color: #e85858;
+    
+        /* new form-field vars */
+        --cmds-g-form-label-color: var(--cmds-docs-color-text);
+        --cmds-g-form-field-background-color: var(--cmds-docs-background-color);
+        --cmds-g-form-field-border-color: var(--cmds-docs-color-border-input);
+        --cmds-g-form-field-hover-border-color: var(--cmds-docs-color-border-input);
+        --cmds-g-form-field-hover-shadow-color: #4f4c6e;
+        --cmds-g-form-field-text-color: var(--cmds-docs-color-text);
+        --cmds-g-form-field-focus-border-color: var(--cmds-g-color-focus);
+        --cmds-g-form-field-invalid-border-color: #e85858;
+        --cmds-g-form-field-invalid-hover-border-color: #e85858;
+        --cmds-g-form-field-invalid-focus-inner-ring-color: var(--cmds-docs-background-color);
+    
+    
+        --cmds-g-form-control-background-color: var(--cmds-docs-background-color);
+        --cmds-g-form-control-border-color: var(--cmds-docs-color-border-input);
+        --cmds-g-form-control-hover-border-color: var(--cmds-docs-color-border-input);
+        --cmds-g-form-control-hover-shadow-color: #4f4c6e;
+        --cmds-g-form-control-checked-color: var(--cmds-g-color-focus);
+        --cmds-g-form-control-tick-color: var(--cmds-docs-background-color);
+    
+        --cmds-interface-input-icon-color: var(--cmds-docs-color-text);
+    
+        --cmds-interface-toggle-label-color: var(--cmds-docs-color-text);
+    
+        --cmds-g-button-link-hover-text-color: #b7b5f4;
+        --cmds-g-color-link-secondary: #dcdcf2;
+        --cmds-g-color-link-destructive: #e85858;
+        --cmds-g-button-link-destructive-hover-text-color: #f07070;
+    
+        --cmds-g-button-secondary-background-color: transparent;
+        --cmds-g-button-secondary-hover-background-color: var(--cmds-g-color-bg-light);
+        --cmds-g-button-outline-background-color: transparent;
+        --cmds-g-button-outline-border-color: var(--cmds-g-color-border-primary);
+        --cmds-g-button-outline-hover-border-color: var(--cmds-g-color-border-primary-light);
+        --cmds-g-button-outline-focus-border-color: var(--cmds-g-color-border-primary-light);
+        --cmds-g-button-text-background-color: transparent;
+        --cmds-g-button-text-focus-background-color: #454371;
+    
+        --cmds-g-button-primary-disabled-background-color: #222035;
+        --cmds-g-button-primary-disabled-border-color: #222035;
+        --cmds-g-button-primary-disabled-text-color: #4f4c6e;
+    
+        --cmds-g-button-secondary-disabled-background-color: transparent;
+        --cmds-g-button-secondary-disabled-text-color: #4f4c6e;
+    
+        --cmds-g-button-outline-disabled-background-color: transparent;
+        --cmds-g-button-outline-disabled-border-color: #4f4c6e;
+        --cmds-g-button-outline-disabled-text-color: #4f4c6e;
+    
+        --cmds-g-button-text-disabled-background-color: transparent;
+        --cmds-g-button-text-disabled-text-color: #4f4c6e;
+    
+        --cmds-interface-filter-button-active-background-color: var(--cmds-g-color-stateful-selected);
+        --cmds-interface-filter-button-active-text-color: var(--cmds-g-color-text-primary);
+    
+        --cmds-g-icon-button-none-icon-color: var(--cmds-g-button-link-hover-text-color);
+        --cmds-g-icon-button-none-hover-icon-color: var(--cmds-g-color-text-primary);
+    
+        --cmds-interface-dialog-overlay-background-color: rgba(51, 49, 78, 0.83);
+        --cmds-interface-dialog-inner-wrapper-background-color: #201f2f;
+        --cmds-interface-dialog-inner-wrapper-border-color: #3c3b55;
+        --cmds-interface-dialog-takeover-background-color: #201f2f;
+        --cmds-interface-dialog-divider-border-color: var(--cmds-g-color-border-primary);
+        --cmds-interface-create-dialog-panel-border-color: var(--cmds-g-color-border-primary);
+        --cmds-interface-create-dialog-panel-focus-ring-color: var(--cmds-g-color-focus);
+    
+        --cmds-interface-tr-selected-background-color: rgba(51, 49, 78, 0.83);
+        --cmds-interface-tr-active-background-color: rgba(44, 40, 84, 0.6);
+        --cmds-interface-tr-favourite-color: var(--cmds-docs-color-border-input);
+        --cmds-interface-tr-favourite-hover-color: var(--cmds-docs-color-text);
+        --cmds-interface-tr-favourite-checked-color: var(--cmds-g-color-focus);
+    
+        --cmds-interface-avatar-background-color: #4f4c6e;
+        --cmds-interface-avatar-text-color: var(--cmds-docs-color-text);
+    
+        --cmds-interface-action-bar-background-color: #201f2f;
+        --cmds-interface-action-bar-border-color: var(--cmds-docs-color-border);
+        --cmds-interface-action-bar-box-shadow: none;
+        --cmds-interface-action-bar-text-color: var(--cmds-docs-color-text);
+        --cmds-interface-action-bar-button-text-color: var(--cmds-docs-color-text);
+        --cmds-interface-action-bar-button-hover-background-color: var(--cmds-g-color-bg-light);
+        --cmds-interface-action-bar-button-focus-color: var(--cmds-g-color-focus);
+        --cmds-interface-action-bar-button-active-background-color: rgba(44, 40, 84, 0.6);
+        --cmds-interface-action-bar-button-selected-background-color: var(--cmds-g-color-stateful-selected);
+        --cmds-interface-action-bar-button-selected-hover-background-color: var(--cmds-g-color-stateful-selected);
+        --cmds-interface-action-bar-description-button-text-color: var(--cmds-docs-color-text);
+    
+        --cmds-interface-banner-default-background-color: #201f2f;
+        --cmds-interface-banner-default-border-color: #3c3b55;
+        --cmds-interface-banner-default-appearance-info-color: #74b0f3;
+        --cmds-interface-banner-default-appearance-success-color: #5d8f54;
+        --cmds-interface-banner-default-appearance-error-color: #e85858;
+        --cmds-interface-banner-default-appearance-caution-color: #f6be53;
+    
+        --cmds-interface-card-background-color: #201f2f;
+        --cmds-interface-card-border-color: var(--cmds-docs-color-border);
+        --cmds-interface-card-title-link-hover-color: var(--cmds-g-color-link);
+        --cmds-interface-card-text-color: var(--cmds-g-color-text-primary);
+    
+        --cmds-interface-choice-heading-color: var(--cmds-docs-color-text);
+        --cmds-interface-choice-description-color: var(--cmds-docs-color-text);
+        --cmds-interface-choice-checked-color: var(--cmds-g-color-focus);
+    
+        --cmds-interface-toast-background-color: #201f2f;
+        --cmds-interface-toast-box-shadow: 0 4px 8px -4px var(--cmds-docs-color-border-other);
+        --cmds-interface-toast-border-color: var(--cmds-docs-color-border);
+        --cmds-interface-toast-appearance-success-background-color: #5d8f54;
+        --cmds-interface-toast-appearance-error-background-color: #e85858;
+        --cmds-interface-toast-appearance-caution-background-color: #f6be53;
+    
+        --cmds-interface-inline-dialog-box-background-color: #201f2f;
+        --cmds-interface-inline-dialog-box-border-color: var(--cmds-docs-color-border);
+    
+        --cmds-interface-overflow-menu-item-hover-background-color: var(--cmds-g-color-bg-light);
+        --cmds-interface-overflow-menu-item-destructive-hover-background-color: var(--cmds-g-color-bg-light);
+    
+        --cmds-interface-snackbar-background-color: #201f2f;
+        --cmds-interface-snackbar-border-color: var(--cmds-docs-color-border);
+        --cmds-interface-snackbar-button-text-color: var(--cmds-g-color-link);
+    
+        --cmds-interface-codeblock-background-color: var(--cmds-docs-background-color);
+        --cmds-interface-codeblock-text-color: var(--cmds-docs-color-text);
+        --cmds-interface-codeblock-border-color: var(--cmds-docs-color-border);
+        --cmds-interface-codeblock-css-property-color: #f457c5;
+        --cmds-interface-codeblock-css-attribute-name-color: #dcdcf2;
+        --cmds-interface-codeblock-css-attribute-value-color: #6fafff;
+        --cmds-interface-codeblock-js-keyword-color: #b398ff;
+        --cmds-interface-codeblock-js-function-color: #6fc9ff;
+        --cmds-interface-codeblock-js-class-color: #3ecabb;
+        --cmds-interface-codeblock-html-tag-color: #fe9133;
+        --cmds-interface-codeblock-comment-color: #aaeab7;
+    
+        --cmds-interface-tag-background-color: #9b9bc0;
+        --cmds-interface-tag-hover-background-color: var(--cmds-docs-background-color-dark);
+        --cmds-interface-tag-focus-background-color: var(--cmds-docs-background-color-dark);
+        --cmds-interface-tag-add-button-background-color: #9b9bc0;
+        --cmds-interface-tag-add-button-text-color: #161522;
+        --cmds-interface-tag-add-button-hover-background-color: var(--cmds-docs-background-color-dark);
+        --cmds-interface-tag-add-button-hover-text-color: #222035;
+        --cmds-interface-tag-remove-button-hover-text-color: #222035;
+    
+        --cmds-interface-typeahead-separator-color: var(--cmds-g-color-text-primary);
+        --cmds-interface-typeahead-indicator-color: var(--cmds-g-color-text-primary);
+        --cmds-interface-typeahead-indicator-hover-color: var(--cmds-g-color-link);
+        --cmds-interface-typeahead-indicator-active-color: var(--cmds-g-color-text-primary);
+        --cmds-interface-typeahead-menu-background-color: var(--cmds-g-color-background-popup);
+        --cmds-interface-typeahead-menu-border-color: var(--cmds-g-color-border-primary);
+        --cmds-interface-typeahead-menu-text-color: var(--cmds-g-color-text-primary);
+        --cmds-interface-typeahead-option-text-color: var(--cmds-g-color-text-primary);
+        --cmds-interface-typeahead-option-hover-background-color: var(--cmds-g-color-hover);
+        --cmds-interface-typeahead-option-hover-text-color: var(--cmds-g-color-text-primary);
+        --cmds-interface-typeahead-option-selected-background-color: var(--cmds-g-color-selected);
+        --cmds-interface-typeahead-option-selected-text-color: var(--cmds-g-color-text-primary);
+        --cmds-interface-typeahead-multi-value-background-color: #9b9bc0;
+    }
+    

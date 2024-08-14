@@ -4,14 +4,17 @@
 :root {
     --cmds-interface-colorpicker-swatch-size: px($cmds-colorpicker-output-size); // 32
     --cmds-interface-colorpicker-swatch-border-radius: px($cmds-colorpicker-inner-border-radius); // 3px
+    --cmds-interface-colorpicker-swatch-border-horizontal: 1px solid rgba(0, 0, 0, 0.2);
+    --cmds-interface-colorpicker-swatch-border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    --cmds-interface-colorpicker-swatch-border-top: 1px solid rgba(0, 0, 0, 0.15);
 }
 
 .cmds-colorpicker-swatch {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
-    border-left: 1px solid rgba(0, 0, 0, 0.2);
+    border-bottom: var(--cmds-interface-colorpicker-swatch-border-bottom);
+    border-left: var(--cmds-interface-colorpicker-swatch-border-horizontal);
     border-radius: var(--cmds-interface-colorpicker-swatch-border-radius);
-    border-right: 1px solid rgba(0, 0, 0, 0.2);
-    border-top: 1px solid rgba(0, 0, 0, 0.15);
+    border-right: var(--cmds-interface-colorpicker-swatch-border-horizontal);
+    border-top: var(--cmds-interface-colorpicker-swatch-border-top);
     flex-shrink: 0;
     height: var(--cmds-interface-colorpicker-swatch-size);
     position: relative;
@@ -23,5 +26,5 @@
 }
 
 .cmds-colorpicker-swatch.cmds-colorpicker-swatch--has-focus-ring:focus {
-    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+    box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color), 0 0 0 4px var(--cmds-g-form-focus-outer-ring-color);
 }
