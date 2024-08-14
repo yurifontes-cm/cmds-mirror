@@ -6,7 +6,7 @@ $cmds-cm-header-direct-drop-down-menu-item-link-color: $cmds-g-color-white;
 $cmds-drop-down-menu-item-link-background-color-hover: $cmds-g-color-link;
 $cmds-drop-down-menu-item-link-color-hover: $cmds-g-color-white;
 $cmds-drop-down-menu-item-link-color-active: $cmds-g-color-link;
-$cmds-drop-down-menu-item-link-divider-color: #e0e5e9;
+$cmds-drop-down-menu-item-link-divider-color: var(--cmds-g-color-border-secondary);
 
 .cmds-drop-down-menu-item__link {
     color: $cmds-drop-down-menu-item-link-color;

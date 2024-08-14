@@ -1,5 +1,6 @@
 #### 22.1.0 (14 Aug 2024)
 * Add: `$cmds-g-animation-reveal` to DropDownMenu
+* Add: connect border within menu to `--cmds-g-color-border-secondary`.
 
 #### 22.0.0 (13 Aug 2024)
 * Change: attach menu shadows to `--cmds-g-shadow-level-menu`, menu backgrounds to `--cmds-g-color-background-menu` and text on menus to `--cmds-g-color-text-secondary`.
