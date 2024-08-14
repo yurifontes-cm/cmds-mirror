@@ -84,7 +84,7 @@ import {Navigation} from './pages/Navigation';
 import {Home} from './pages/Home';
 import {Stage} from './components/Stage';
 import {GlobalSearch} from './components/GlobalSearch';
-import { useLocalStorage } from './utils/useLocalStorage';
+import {useLocalStorage} from './utils/useLocalStorage';
 
 import {
     ComponentStatus,
@@ -97,7 +97,7 @@ import {
     HooksInPractice,
 } from './pages/Overview';
 
-import {Color, Theming, Typography, LegacyTypography, CSSLibrary, Variables, Accessibility, GlobalComponents, Helpers, DesignPrinciples} from './pages/Foundation';
+import {Color, Elevation, Theming, Typography, LegacyTypography, CSSLibrary, Variables, Accessibility, GlobalComponents, Helpers, DesignPrinciples} from './pages/Foundation';
 
 import {
     Dialogs,
@@ -233,6 +233,7 @@ function App() {
 
                     {/* Foundation */}
                     <Route exact={true} path="/foundation/color" render={() => <Color />} />
+                    <Route exact={true} path="/foundation/elevation" render={() => <Elevation />} />
                     <Route exact={true} path="/foundation/legacy-typography" render={() => <LegacyTypography />} />
                     <Route exact={true} path="/foundation/typography" render={() => <Typography />} />
                     <Route exact={true} path="/foundation/tokens" render={() => <Variables />} />
