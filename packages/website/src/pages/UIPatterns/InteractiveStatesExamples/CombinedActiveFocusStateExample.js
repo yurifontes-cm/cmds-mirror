@@ -4,22 +4,24 @@ import {TagIcon, CloseIcon} from '@cmds/icon';
 const CombinedActiveFocusStateExample = () => {
     return (
         <figure id="combined-focus-hover">
-            <div style={{
+            <div
+                style={{
                 padding: '32px',
                 pointerEvents: 'none',
                 position: 'relative',
             }}>
                 <div style={{justifyContent: 'center', display: 'flex'}}>
-                    <div style={{
-                        backgroundColor: '#ececed',
+                    <div
+                        style={{
+                        backgroundColor: 'var(--cmds-g-color-hover)',
                         border: '1px solid #ececed',
                         borderRadius: '3px',
-                        boxShadow: '0 0 0 2px #fff, 0 0 0 4px #63b1f9',
-                        color: '#434d5d',
+                        boxShadow: '0 0 0 2px var(--cmds-g-form-focus-inner-ring-color), 0 0 0 4px var(--cmds-g-form-focus-outer-ring-color)',
+                        color: 'var(--cmds-g-color-text-primary)',
                         fontWeight: '700',
                         display: 'inline-block',
                         lineHeight: '1',
-                        padding: '0.75rem 1rem 0.75rem 1.5rem'
+                        padding: '0.75rem 1rem 0.75rem 1.5rem',
                     }}>
                         <div style={{alignItems: 'center', display: 'flex'}}>
                             <TagIcon size="20" />

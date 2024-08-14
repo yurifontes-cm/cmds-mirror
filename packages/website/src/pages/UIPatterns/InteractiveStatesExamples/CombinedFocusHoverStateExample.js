@@ -17,10 +17,10 @@ const CombinedFocusHoverStateExample = () => {
                 }}>
                     <div
                         style={{
-                        border: '1px solid #e9ebef',
+                        border: '1px solid var(--cmds-g-color-border-secondary)',
                         borderRadius: '3px',
-                        boxShadow: '0 4px 8px -4px #bebec2',
-                        color: '#434d5d',
+                        boxShadow: 'var(--cmds-g-shadow-level-popup)',
+                        color: 'var(--cmds-g-color-text-primary)',
                         display: 'flex',
                         justifyContent: 'flex-end',
                     }}>
@@ -28,9 +28,10 @@ const CombinedFocusHoverStateExample = () => {
                             <div
                                 style={{
                                 alignItems: 'center',
-                                backgroundColor: '#f5f6f8',
+                                backgroundColor: 'var(--cmds-g-color-hover)',
+
                                 display: 'flex',
-                                outline: '2px solid #63b1f9',
+                                outline: '2px solid var(--cmds-g-color-focus)',
                                 padding: '1rem 1.5rem',
                             }}>
                                 <CopyIcon size="base" />

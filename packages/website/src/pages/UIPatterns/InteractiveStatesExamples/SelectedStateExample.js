@@ -5,36 +5,40 @@ import {Checkbox} from '@cmds/checkbox';
 const SelectedStateExample = () => {
     return (
         <figure id="selected">
-            <div style={{
+            <div
+                style={{
                 height: '300px',
                 padding: '32px',
                 pointerEvents: 'none',
                 overflow: 'hidden',
                 position: 'relative',
             }}>
-                <div style={{
+                <div
+                    style={{
                     marginTop: '15px',
                     transform: 'translateX(-40%)',
                 }}>
-                    <div style={{
-                        border: '1px solid #e9ebef',
+                    <div
+                        style={{
+                        border: '1px solid var(--cmds-g-color-border-secondary)',
                         borderRadius: '3px',
-                        boxShadow: '0 4px 8px -4px #bebec2',
-                        color: '#434d5d',
+                        boxShadow: 'var(--cmds-g-shadow-level-popup)',
+                        color: 'var(--cmds-g-color-text-primary)',
                         display: 'flex',
                         justifyContent: 'flex-end',
                     }}>
                         <div style={{display: 'flex', position: 'relative'}}>
-                            <div style={{
-                                backgroundColor: '#fff',
-                                border: '1px solid #d2d7df',
+                            <div
+                                style={{
+                                backgroundColor: 'var(--cmds-g-color-background-popup)',
+                                border: '1px solid var(--cmds-g-color-border-primary)',
                                 borderRadius: '6px',
                                 boxShadow: '0 2px 4px 0 rgba(67, 77, 93, 0.2)',
                                 padding: '24px',
                                 position: 'absolute',
                                 right: '0',
                                 top: '65px',
-                                width: '255px'
+                                width: '255px',
                             }}>
                                 <div style={{paddingBottom: '8px'}}>
                                     <Checkbox
@@ -60,19 +64,22 @@ const SelectedStateExample = () => {
                                     label="Devcamp"
                                 />
                             </div>
-                            <div style={{
+                            <div
+                                style={{
                                 alignItems: 'center',
                                 display: 'flex',
-                                padding: '1rem 1.5rem'
+                                padding: '1rem 1.5rem',
                             }}>
                                 <CopyIcon size="base" />
                                 <span style={{marginLeft: '8px'}}>Copy</span>
                             </div>
-                            <div style={{
+                            <div
+                                style={{
                                 alignItems: 'center',
-                                backgroundColor: '#e9ebef',
+                                backgroundColor: 'var(--cmds-g-color-hover)',
+                                color: 'var(--cmds-g-color-text-primary)',
                                 display: 'flex',
-                                padding: '1rem 1.5rem'
+                                padding: '1rem 1.5rem',
                             }}>
                                 <TagIcon size="base" />
                                 <span style={{marginLeft: '8px'}}>Tag</span>

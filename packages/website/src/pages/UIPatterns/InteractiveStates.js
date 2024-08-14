@@ -162,18 +162,20 @@ const InteractiveStates = () => {
                         <StateInputExample id="input-focus-hover" caption="The focus state applies when the input is
                         both focused and hovered" state="focus" />
                     </Spacing>
-                    <HeadingWithLink
-                        component={<h3>Selected &amp; hover</h3>}
-                        id="selected-hover"
-                    />
-                    <p>In the case of a selected element, a hover state is rarely applied. The selected state is
-                    important for the context it is in, and a hover state can cause confusion when hovering other
-                    elements in close proximity. The element will usually have its dark background and we rely on the
-                    pointer cursor as feedback for a mouse, and the focus ring will still be present for keyboard users.
-                    </p>
-                    <Spacing top="24">
-                        <SelectedHoverStateExample />
-                    </Spacing>
+                    {/* <React.Fragment>
+                        <HeadingWithLink
+                            component={<h3>Selected &amp; hover</h3>}
+                            id="selected-hover"
+                        />
+                        <p>In the case of a selected element, a hover state is rarely applied. The selected state is
+                        important for the context it is in, and a hover state can cause confusion when hovering other
+                        elements in close proximity. The element will usually have its dark background and we rely on the
+                        pointer cursor as feedback for a mouse, and the focus ring will still be present for keyboard users.
+                        </p>
+                        <Spacing top="24">
+                            <SelectedHoverStateExample />
+                        </Spacing>
+                    </React.Fragment> */}
                 </div>
             </div>
         </div>
