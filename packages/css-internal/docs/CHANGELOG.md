@@ -1,3 +1,6 @@
+#### 12.11.0 (14 Aug 2024)
+* Add: `$cmds-g-animation-reveal` to make it easier to apply the popup animation consistently.
+
 #### 12.10.0 (14 Aug 2024)
 * Add `$cmds-g-transition-reveal` for showing popups.
 

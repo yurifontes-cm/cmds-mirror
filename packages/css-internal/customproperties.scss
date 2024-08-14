@@ -209,6 +209,7 @@
 --cmds-g-transition-slow: 0.6s; 
 --cmds-g-opacity-disabled: 0.6; 
 --cmds-g-animation-slight-fade: cmds-slightfade var(--cmds-g-transition-instant) forwards; 
+--cmds-g-animation-reveal: cmds-open-from-top cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards; 
 --cmds-g-base-number: 16; 
 --cmds-g-input-min-height: 46; 
 --cmds-g-grid-1-col-width: calc(100% / 12); 

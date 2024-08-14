@@ -95,4 +95,12 @@ export const animation = [
         value: 'cmds-slightfade $cmds-g-transition-instant forwards',
         keywords: ['animation', 'motion', 'easing'],
     },
+    {
+        aliasIds: [],
+        id: '$cmds-g-animation-reveal',
+        type: 'motion',
+        category: 'Motion',
+        value: 'cmds-open-from-top cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards',
+        keywords: ['animation', 'motion', 'easing'],
+    },
 ];
