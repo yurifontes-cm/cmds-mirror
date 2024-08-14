@@ -1,3 +1,6 @@
+#### 18.0.0 (14 Aug 2024)
+* Change: update dev dependencies, defensive major update.
+
 #### 17.0.0 (13 Aug 2024)
 * Change: connect box-shadow to `--cmds-g-shadow-level-panel`.
 
