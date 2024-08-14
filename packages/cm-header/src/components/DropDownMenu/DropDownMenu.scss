@@ -1,4 +1,6 @@
+@import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
+
 
 .cmds-drop-down-menu--is-narrow {
     width: 170px;
@@ -63,6 +65,7 @@
 }
 
 .cmds-drop-down-menu__inner {
+    animation: $cmds-g-animation-reveal;
     background: rgba(17, 19, 36, 0.97);
     bottom: auto;
     position: fixed;
