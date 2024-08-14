@@ -1,3 +1,6 @@
+#### 8.0.0 (14 Aug 2024)
+* Change: add some minor theming variables.
+
 #### 7.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 
