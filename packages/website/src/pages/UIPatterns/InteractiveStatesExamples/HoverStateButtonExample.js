@@ -11,9 +11,9 @@ const HoverStateButtonExample = () => {
             }}>
                 <div style={{justifyContent: 'center', display: 'flex'}}>
                     <div style={{
-                        backgroundColor: '#f5f6f8',
+                        backgroundColor: 'var(--cmds-g-color-hover)',
                         borderRadius: '3px',
-                        color: '#2a2941',
+                        color: 'var(--cmds-g-color-text-primary)',
                         display: 'inline-block',
                         lineHeight: '1',
                         padding: '0.5rem'

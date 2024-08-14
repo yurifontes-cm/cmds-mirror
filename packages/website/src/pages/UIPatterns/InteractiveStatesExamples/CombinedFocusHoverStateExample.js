@@ -4,16 +4,19 @@ import {CopyIcon, TagIcon} from '@cmds/icon';
 const CombinedFocusHoverStateExample = () => {
     return (
         <figure id="combined-focus-hover">
-            <div style={{
+            <div
+                style={{
                 padding: '32px',
                 pointerEvents: 'none',
                 overflow: 'hidden',
                 position: 'relative',
             }}>
-                <div style={{
+                <div
+                    style={{
                     transform: 'translateX(-55%)',
                 }}>
-                    <div style={{
+                    <div
+                        style={{
                         border: '1px solid #e9ebef',
                         borderRadius: '3px',
                         boxShadow: '0 4px 8px -4px #bebec2',
@@ -22,20 +25,22 @@ const CombinedFocusHoverStateExample = () => {
                         justifyContent: 'flex-end',
                     }}>
                         <div style={{display: 'flex'}}>
-                            <div style={{
+                            <div
+                                style={{
                                 alignItems: 'center',
                                 backgroundColor: '#f5f6f8',
                                 display: 'flex',
                                 outline: '2px solid #63b1f9',
-                                padding: '1rem 1.5rem'
+                                padding: '1rem 1.5rem',
                             }}>
                                 <CopyIcon size="base" />
                                 <span style={{marginLeft: '8px'}}>Copy</span>
                             </div>
-                            <div style={{
+                            <div
+                                style={{
                                 alignItems: 'center',
                                 display: 'flex',
-                                padding: '1rem 1.5rem'
+                                padding: '1rem 1.5rem',
                             }}>
                                 <TagIcon size="base" />
                                 <span style={{marginLeft: '8px'}}>Tag</span>

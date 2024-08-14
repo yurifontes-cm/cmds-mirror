@@ -362,7 +362,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
         <ComponentThumbnail href={href} scale="0.9">
             <div style={{width: '500px', transform: 'translateX(0)'}}>
                 <Banner id="banner-thumb" appearance="info" heading="Your engagement segments are being calculated">
-                    <p>
+                    <p style={{color: 'var(--cmds-g-color-text-primary)'}}>
                         It can take up to 48 hours to set up your engagement segments for the first time, but it’s
                         usually less.
                     </p>
@@ -484,7 +484,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
     ),
     DrinksMenu: (href) => (
         <ComponentThumbnail href={href} scale="0.6" disabled={false}>
-            <div className="c-browse__drinks-menu" style={{marginRight: '-6.65rem', marginTop: '-34.75rem', position: 'relative'}}>
+            <div className="c-browse__drinks-menu" style={{marginRight: '-6.65rem', marginTop: '-16.75rem', position: 'relative'}}>
             <SimpleDrinksMenu
                 size="medium"
                 id="ai-writer"
@@ -499,7 +499,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
         <ComponentThumbnail href={href} scale="1">
             <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                 <div className="cmds-g-layout-grouping">
-                    <div style={{color: '#000'}}>
+                    <div style={{color: 'var(--cmds-g-color-text-primary'}}>
                         <CloseCircleIcon size="32" />
                     </div>
                     <div style={{color: 'orange'}}>
@@ -664,10 +664,10 @@ export const componentThumbnails: ComponentThumbnailMap = {
                         Tabs should group similar information on the same page. Tab labels should clearly and simply
                         describe the associated tab’s content, setting user expectations for what is within the tab.
                     </Tab>
-                    <Tab id="tab-id-2" title="Technical specification">
+                    <Tab id="tab-id-2" title="Technical">
                         Tab content
                     </Tab>
-                    <Tab id="tab-id-3" title="Design specification">
+                    <Tab id="tab-id-3" title="Design">
                         Tab content
                     </Tab>
                 </Tabs>
@@ -695,13 +695,13 @@ export const componentThumbnails: ComponentThumbnailMap = {
         </ComponentThumbnail>
     ),
     Box: (href) => (
-        <ComponentThumbnail href={href} scale="0.6">
+        <ComponentThumbnail disabled={false} href={href} scale="0.6">
             <div style={{marginLeft: '-4rem', marginRight: '-4rem'}}>
                 <Box id="thumbnail-example" appearance="light">
                     <Spacing between="base" horizontal="medium" vertical="medium">
                         <h2 className="cmds-heading-sub-title">Send your first email</h2>
                         <p>Try our drag-and-drop email builder</p>
-                        <Button id="box-thumb-button" appearance="flat-primary">
+                        <Button disabled={false} id="box-thumb-button" appearance="flat-primary">
                             Create
                         </Button>
                     </Spacing>

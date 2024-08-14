@@ -16,6 +16,7 @@ const ComponentThumbnail = ({children, disabled = true, href = '#', scale = '0.9
                 tabIndex={-1}
                 className="cmds-docs-component-thumbnail__frame"
                 style={{
+                    color: `var(--cmds-g-color-text-primary)`,
                     overflow: `${overflow}`,
                     transform: `scale(${scale})`,
                 }}>

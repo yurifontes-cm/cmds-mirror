@@ -1,9 +1,9 @@
 .c-error-patterns__toast {
-    border: 1px solid #d2d7df;
+    border: 1px solid var(--cmds-g-color-border-primary);
     border-radius: 3px;
     width: 276px;
     position: relative;
-    background-color: #fff;
+    background-color: var(--cmds-g-color-background-popup);
     padding: 16px 8px 16px 24px;
     margin: 2rem 1rem;
 }
@@ -14,13 +14,14 @@
     left: 0;
     content: '';
     height: 100%;
-    background-color: #dd362a;
+    background-color: var(--cmds-g-color-bg-status-error);
     border-radius: 3px 0 0 3px;
     width: 12px;
 }
 
 .c-error-patterns__banner {
-    border: 1px solid #d2d7df;
+    background: var(--cmds-g-color-background-panel);
+    border: 1px solid var(--cmds-g-color-border-primary);
     border-radius: 3px;
     margin-top: 0.5rem;
     width: 100%;
@@ -34,7 +35,7 @@
     left: 0;
     content: '';
     height: 100%;
-    background-color: #dd362a;
+    background-color: var(--cmds-g-color-bg-status-error);
     border-radius: 3px 0 0 3px;
     width: 12px;
 }
@@ -51,7 +52,7 @@
 }
 
 .c-error-patterns__page {
-    border: 1px solid #d2d7df;
+    border: 1px solid var(--cmds-g-color-border-primary);
     border-radius: 3px;
     width: 340px;
     padding: 32px 16px 16px 16px;
@@ -64,7 +65,7 @@
     left: 0;
     content: '';
     width: 100%;
-    background-color: #dd362a;
+    background-color: var(--cmds-g-color-bg-status-error);
     border-radius: 3px 3px 0 0;
     height: 12px;
 }

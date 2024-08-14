@@ -52,11 +52,11 @@ const ErrorPatterns = () => {
                     <div
                         style={{
                             alignItems: 'center',
-                            background: 'rgb(189, 189, 203)',
+                            background: 'var(--cmds-docs-usage-panel-background-color)',
                             display: 'flex',
                             justifyContent: 'center',
                         }}>
-                        <div style={{background: '#fff', width: '500px', padding: '24px', margin: '32px'}}>
+                        <div style={{background: 'var(--cmds-docs-background-color)', width: '500px', padding: '24px', margin: '32px'}}>
                             <div style={{fontSize: '16px'}}>Your email</div>
                             <div
                                 style={{
@@ -109,14 +109,15 @@ const ErrorPatterns = () => {
                     <div
                         style={{
                             alignItems: 'center',
-                            background: 'rgb(189, 189, 203)',
+                            background: 'var(--cmds-docs-usage-panel-background-color)',
                             display: 'flex',
                             justifyContent: 'center',
                             minHeight: '550px',
                         }}>
                         <div
                             style={{
-                                background: '#fff',
+                                border: '1px solid var(--cmds-g-color-border-primary)',
+                                background: 'var(--cmds-g-color-background-primary)',
                                 borderRadius: '8px 8px 0 0',
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -127,7 +128,7 @@ const ErrorPatterns = () => {
                             }}>
                             <div
                                 style={{
-                                    borderBottom: '1px solid #e9ebef',
+                                    borderBottom: '1px solid var(--cmds-g-color-border-primary)',
                                     display: 'flex',
                                     justifyContent: 'space-between',
                                     padding: '1.5rem 2rem',
@@ -148,7 +149,7 @@ const ErrorPatterns = () => {
                                 <div style={{fontSize: '16px', paddingTop: '16px'}}>Your name</div>
                                 <div
                                     style={{
-                                        border: '1px solid #d2d7df',
+                                        border: '1px solid var(--cmds-g-color-border-primary)',
                                         borderRadius: '3px',
                                         height: '3rem',
                                         marginTop: '0.5rem',
@@ -157,7 +158,7 @@ const ErrorPatterns = () => {
                                 <div style={{fontSize: '16px', paddingTop: '16px'}}>Your address</div>
                                 <div
                                     style={{
-                                        border: '1px solid #d2d7df',
+                                        border: '1px solid var(--cmds-g-color-border-primary)',
                                         borderRadius: '3px',
                                         height: '3rem',
                                         marginTop: '0.5rem',
@@ -167,14 +168,14 @@ const ErrorPatterns = () => {
                             <div
                                 style={{
                                     alignItems: 'center',
-                                    borderTop: '1px solid #e9ebef',
+                                    borderTop: '1px solid var(--cmds-g-color-border-primary)',
                                     display: 'flex',
                                     flexDirection: 'row',
                                     padding: '1.5rem 2rem',
                                 }}>
                                 <div
+                                    className="cmds-g-button cmds-g-button--primary"
                                     style={{
-                                        backgroundColor: 'rgb(232, 232, 232)',
                                         borderRadius: '3px',
                                         lineHeight: '1.5',
                                         marginRight: '24px',
@@ -240,7 +241,7 @@ const ErrorPatterns = () => {
                     <div
                         style={{
                             alignItems: 'center',
-                            background: 'rgb(189, 189, 203)',
+                            background: 'var(--cmds-docs-usage-panel-background-color)',
                             display: 'flex',
                             justifyContent: 'center',
                         }}>
@@ -295,7 +296,7 @@ const ErrorPatterns = () => {
                     <div
                         style={{
                             alignItems: 'center',
-                            background: 'rgb(189, 189, 203)',
+                            background: 'var(--cmds-docs-usage-panel-background-color)',
                             display: 'flex',
                             justifyContent: 'center',
                         }}>
@@ -345,7 +346,7 @@ const ErrorPatterns = () => {
                     <div
                         style={{
                             alignItems: 'center',
-                            background: 'rgb(189, 189, 203)',
+                            background: 'var(--cmds-docs-usage-panel-background-color)',
                             display: 'flex',
                             justifyContent: 'center',
                         }}>
@@ -354,7 +355,7 @@ const ErrorPatterns = () => {
                                 width: '95%',
                                 height: '300px',
                                 margin: '1rem',
-                                background: '#fff',
+                                background: 'transparent',
                             }}>
                             <div style={{width: '100%', background: '#000', height: '20px'}}></div>
                             <div

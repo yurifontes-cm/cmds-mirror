@@ -3,22 +3,24 @@ import React from 'react';
 const FocusStateButtonExample = () => {
     return (
         <figure id="focus-button">
-            <div style={{
+            <div
+                style={{
                 border: '1px solid var(--cmds-docs-color-border)',
                 padding: '32px',
                 pointerEvents: 'none',
                 position: 'relative',
             }}>
                 <div style={{justifyContent: 'center', display: 'flex'}}>
-                    <div style={{
-                        border: '1px solid #d2d7df',
+                    <div
+                        style={{
+                        border: '1px solid var(--cmds-g-color-border-primary)',
                         borderRadius: '3px',
-                        boxShadow: 'inset 0 1px 0 0 #fff, 0 0 0 2px #fff, 0 0 0 4px #63b1f9',
-                        color: '#434d5d',
+                        boxShadow: '0 0 0 2px var(--cmds-g-form-focus-inner-ring-color), 0 0 0 4px var(--cmds-g-form-focus-outer-ring-color)',
+                        color: 'var(--cmds-g-color-text-primary)',
                         fontWeight: '600',
                         display: 'inline-block',
                         lineHeight: '1',
-                        padding: '0.75rem 1.5rem'
+                        padding: '0.75rem 1.5rem',
                     }}>
                         Add new field
                     </div>

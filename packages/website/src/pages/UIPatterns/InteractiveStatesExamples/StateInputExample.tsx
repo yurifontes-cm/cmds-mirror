@@ -7,10 +7,10 @@ interface Props {
 }
 
 const StateInputExample = ({id, caption, state}: Props) => {
-    const boxShadowHoverStyle = 'inset 0 0 0 1px #e9ebef, 0 0 0 6px #f5f6f8';
-    const boxShadowFocusStyle = 'inset 0 0 0 1px #509cf6, 0 0 0 2px #fff, 0 0 0 4px #63b1f9';
-    const invalidBoxShadowHoverStyle = 'inset 0 0 0 1px #dd362a, 0 0 0 6px #f5f6f8';
-    const invalidBoxShadowFocusStyle = 'inset 0 0 0 1px #dd362a, 0 0 0 2px #fff, 0 0 0 4px #63b1f9';
+    const boxShadowHoverStyle = 'inset 0 0 0 1px var(--cmds-g-form-field-hover-border-color), 0 0 0 6px var(--cmds-g-form-field-hover-shadow-color)';
+    const boxShadowFocusStyle = 'inset 0 0 0 1px var(--cmds-g-form-focus-border-color), 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color), 0 0 0 4px var(--cmds-g-form-focus-outer-ring-color)';
+    const invalidBoxShadowHoverStyle = 'inset 0 0 0 1px var(--cmds-g-form-invalid-border-color), 0 0 0 6px var(--cmds-g-color-hover)';
+    const invalidBoxShadowFocusStyle = 'inset 0 0 0 1px var(--cmds-g-form-invalid-border-color), 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color), 0 0 0 4px var(--cmds-g-form-focus-outer-ring-color)';
 
     const getBoxShadowStyle = {
         'hover': boxShadowHoverStyle,
@@ -23,19 +23,22 @@ const StateInputExample = ({id, caption, state}: Props) => {
 
     return (
         <figure id={id}>
-            <div style={{
+            <div
+                style={{
                 padding: '48px',
                 pointerEvents: 'none',
                 overflow: 'hidden',
                 position: 'relative',
             }}>
                 <div>
-                    <div style={{
-                        color: '#434d5d',
+                    <div
+                        style={{
+                        color: 'var(--cmds-g-form-field-text-color)',
                         fontSize: '14px',
                         marginBottom: '8px',
                     }}>Name</div>
-                    <div style={{
+                    <div
+                        style={{
                         boxShadow: getBoxShadowStyle[state],
                         borderRadius: '3px',
                         fontSize: '14px',
@@ -46,8 +49,9 @@ const StateInputExample = ({id, caption, state}: Props) => {
                         {!isInvalid && 'Philip J. Fry'}
                     </div>
                     {isInvalid && (
-                        <div style={{
-                            color: '#dd362a',
+                        <div
+                            style={{
+                            color: 'var(--cmds-g-form-invalid-border-color)',
                             fontSize: '12px',
                             marginTop: '8px',
                         }}>

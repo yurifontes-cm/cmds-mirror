@@ -4,37 +4,42 @@ import {CopyIcon, TagIcon} from '@cmds/icon';
 const HoverStateExample = () => {
     return (
         <figure id="hover">
-            <div style={{
+            <div
+                style={{
                 padding: '32px',
                 pointerEvents: 'none',
                 overflow: 'hidden',
                 position: 'relative',
             }}>
-                <div style={{
+                <div
+                    style={{
                     transform: 'translateX(-55%)',
                 }}>
-                    <div style={{
-                        border: '1px solid #e9ebef',
+                    <div
+                        style={{
+                        border: '1px solid var(--cmds-g-color-border-secondary)',
                         borderRadius: '3px',
-                        boxShadow: '0 4px 8px -4px #bebec2',
-                        color: '#434d5d',
+                        boxShadow: 'var(--cmds-g-shadow-elevation-popup)',
+                        color: 'var(--cmds-g-color-text-primary)',
                         display: 'flex',
                         justifyContent: 'flex-end',
                     }}>
                         <div style={{display: 'flex'}}>
-                            <div style={{
+                            <div
+                                style={{
                                 alignItems: 'center',
-                                backgroundColor: '#f5f6f8',
+                                backgroundColor: 'var(--cmds-g-color-hover)',
                                 display: 'flex',
-                                padding: '1rem 1.5rem'
+                                padding: '1rem 1.5rem',
                             }}>
                                 <CopyIcon size="base" />
                                 <span style={{marginLeft: '8px'}}>Copy</span>
                             </div>
-                            <div style={{
+                            <div
+                                style={{
                                 alignItems: 'center',
                                 display: 'flex',
-                                padding: '1rem 1.5rem'
+                                padding: '1rem 1.5rem',
                             }}>
                                 <TagIcon size="base" />
                                 <span style={{marginLeft: '8px'}}>Tag</span>
