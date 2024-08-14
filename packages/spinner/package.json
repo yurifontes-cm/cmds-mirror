@@ -45,7 +45,7 @@
     "react": "^17.0.2"
   },
   "devDependencies": {
-    "@cmds/css-internal": "12.9.0",
+    "@cmds/css-internal": "12.10.0",
     "cross-env": "^7.0.3"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
