@@ -1406,10 +1406,10 @@
   dependencies:
     "@cmds/css-internal" "^8.2.0"
 
-"@cmds/css-global@^23.6.0":
-  version "23.6.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-23.6.0.tgz#ca500a13f807c4fe98c7529f921303b0bf68ec78"
-  integrity sha512-UCgykXFEpDinu8GvrdrNC8P63fTh1yhJWZCcGACRBVV8QkGoqbxf4e9nMcbD6+qo/X2KuAdsz/85ycvdEI/1pA==
+"@cmds/css-global@^23.7.0":
+  version "23.7.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-23.7.0.tgz#55d476157bf7e044667aa3dd7afa66739c78ec3f"
+  integrity sha512-RL8tg8cQeJiRsEkZYnb4X3UWZe0KjvjeVS9+hcxa4US6JgdY/DIglFqBvLzHRmhuQCUFmMGM4mP3kNMOqI913w==
   dependencies:
     "@cmds/css-internal" "^12.9.0"
     "@solar/react-preview-app" "^1.1.2"
