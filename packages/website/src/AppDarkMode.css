@@ -271,6 +271,8 @@
     --cmds-interface-typeahead-option-selected-background-color: var(--cmds-g-color-selected);
     --cmds-interface-typeahead-option-selected-text-color: var(--cmds-g-color-text-primary);
     --cmds-interface-typeahead-multi-value-background-color: #9b9bc0;
+
+    --cmds-interface-codeblock-select-color: rgba(255, 255, 255, 0.1);
 }
 
 .cmds-docs.cmds-docs--dark-mode {
