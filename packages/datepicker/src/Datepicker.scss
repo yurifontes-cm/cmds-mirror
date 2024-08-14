@@ -67,6 +67,7 @@
 }
 
 .cmds-datepicker__calendars-view {
+    animation: $cmds-g-animation-reveal;
     background: var(--cmds-g-color-background-popup);
     border: 1px solid var(--cmds-g-color-background-popup);
     border-radius: rem($cmds-datepicker-calendar-border-radius);
