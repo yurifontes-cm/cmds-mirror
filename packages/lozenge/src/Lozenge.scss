@@ -4,7 +4,7 @@
 :root {
     --cmds-interface-lozenge-background-color: $cmds-lozenge-light-background-color;
     --cmds-interface-lozenge-text-color: $cmds-lozenge-light-text-color;
-    --cmds-interface-lozenge-border: none;
+    --cmds-interface-lozenge-border-color: transparent;
     --cmds-interface-lozenge-line-height: $cmds-lozenge-line-height;
     --cmds-interface-lozenge-padding: rem($cmds-lozenge-vertical-spacing) rem($cmds-lozenge-horizontal-spacing);
     --cmds-interface-lozenge-font-size: rem($cmds-lozenge-font-size);
@@ -12,8 +12,9 @@
 
 .cmds-lozenge {
     background-color: var(--cmds-interface-lozenge-background-color);
+    border: var(--cmds-interface-loznege-border);
     border-radius: rem($cmds-lozenge-border-radius);
-    box-shadow: var(--cmds-interface-lozenge-border);
+    box-shadow: var(--cmds-interface-lozenge-border-color);
     color: var(--cmds-interface-lozenge-text-color);
     display: inline-block;
     font-size: var(--cmds-interface-lozenge-font-size);
@@ -36,7 +37,7 @@
 .cmds-lozenge.cmds-lozenge--outline {
     --cmds-interface-lozenge-background-color: transparent;
     --cmds-interface-lozenge-text-color: $cmds-g-color-text-primary;
-    --cmds-interface-lozenge-border: 0px 0px 0px 1px var(--cmds-interface-lozenge-text-color);
+    --cmds-interface-lozenge-border-color: 0px 0px 0px 1px var(--cmds-interface-lozenge-text-color);
 }
 
 .cmds-lozenge--uppercase {
