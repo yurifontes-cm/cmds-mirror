@@ -1,3 +1,6 @@
+#### 15.0.0 (14 Aug 2024)
+* Change: connect tooltip popover box-shadows to `--cmds-g-shadow-level-popup`.
+
 #### 14.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 
