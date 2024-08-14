@@ -44,7 +44,7 @@
     background-color: var(--cmds-interface-dialog-inner-wrapper-background-color);
     border: 1px solid var(--cmds-interface-dialog-inner-wrapper-border-color);
     border-radius: rem($cmds-dialog-inner-wrapper-border-radius);
-    box-shadow: var(--cmds-g-shadow-level-overlay, 0 4px 16px rgba(17,19,36,.18));
+    box-shadow: var(--cmds-g-shadow-level-overlay, 0 4px 16px rgba(17, 19, 36, 0.18));
     display: flex;
     flex-direction: column;
     justify-content: space-between;

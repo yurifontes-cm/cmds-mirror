@@ -11,14 +11,8 @@
     --solar-interface-input-border-color: var(--cmds-g-color-border-primary, $cmds-g-color-border-primary);
     --solar-interface-input-hover-border-color: var(--cmds-g-form-hover-border-color, #e9ebef);
     --solar-interface-input-hover-shadow-color: var(--cmds-g-form-hover-shadow-color, #f5f6f8);
-    --solar-interface-input-focus-inner-ring-color: var(
-        --cmds-g-form-focus-inner-ring-color,
-        #fff
-    );
-    --solar-interface-input-focus-outer-ring-color:var(
-        --cmds-g-form-focus-outer-ring-color,
-        #63b1f9
-    );
+    --solar-interface-input-focus-inner-ring-color: var(--cmds-g-form-focus-inner-ring-color, #fff);
+    --solar-interface-input-focus-outer-ring-color: var(--cmds-g-form-focus-outer-ring-color, #63b1f9);
     --solar-interface-input-padding: 0 px($cmds-g-space-small) 0 px($cmds-g-space-small);
     position: relative;
 }
@@ -29,7 +23,10 @@
 
 .cmds-calendarpicker.cmds-calendarpicker--is-invalid {
     --solar-interface-input-border-color: var(--cmds-g-color-focus-invalid, $cmds-g-form-invalid-focus-border-color);
-    --solar-interface-input-hover-border-color: var(--cmds-g-color-focus-invalid, $cmds-g-form-invalid-focus-border-color);
+    --solar-interface-input-hover-border-color: var(
+        --cmds-g-color-focus-invalid,
+        $cmds-g-form-invalid-focus-border-color
+    );
 
     --solar-interface-input-hover-inner-ring-size: 6px;
     --solar-interface-input-hover-inner-ring-color: var(--cmds-g-form-border-color, $cmds-g-form-border-color);
@@ -37,7 +34,10 @@
     --solar-interface-input-hover-outer-ring-size: 0;
 
     --solar-interface-input-focus-inner-ring-size: 2px;
-    --solar-interface-input-focus-inner-ring-color: var(--cmds-g-color-background-primary, $cmds-g-color-background-primary);
+    --solar-interface-input-focus-inner-ring-color: var(
+        --cmds-g-color-background-primary,
+        $cmds-g-color-background-primary
+    );
 
     --solar-interface-input-focus-outer-ring-size: 4px;
     --solar-interface-input-focus-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
