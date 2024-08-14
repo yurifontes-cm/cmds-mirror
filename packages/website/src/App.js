@@ -84,6 +84,7 @@ import {Navigation} from './pages/Navigation';
 import {Home} from './pages/Home';
 import {Stage} from './components/Stage';
 import {GlobalSearch} from './components/GlobalSearch';
+import { useLocalStorage } from './utils/useLocalStorage';
 
 import {
     ComponentStatus,
@@ -151,14 +152,14 @@ function App() {
     const [isMenuActive, setMenuActive] = useState(false);
 
     // light, dark, contrast
-    const [theme, setTheme] = useState('light');
+    const [localTheme, setLocalTheme] = useLocalStorage('cmds-docs-theme', 'light');
 
     useEffect(() => {
         const html = document.querySelector('html');
 
-        html.className = `cmds-docs-html cmds-docs-html--theme-${theme}`
+        html.className = `cmds-docs-html cmds-docs-html--theme-${localTheme}`;
 
-    }, [theme]);
+    }, [localTheme]);
 
 
 
@@ -172,7 +173,7 @@ function App() {
             <div
                 className={classNames({
                     'cmds-docs': true,
-                    'cmds-docs--dark-mode': theme === 'dark',
+                    'cmds-docs--dark-mode': localTheme === 'dark',
                     'is-menu-active': isMenuActive,
                 })} onClick={(event) => {
             }}>
@@ -181,13 +182,13 @@ function App() {
                         className="cmds-docs-toolbar__button"
                         type="button"
                         onClick={() => {
-                            setTheme(theme === 'dark' ? 'light' : 'dark');
+                            setLocalTheme(localTheme === 'dark' ? 'light' : 'dark');
                     }}>
 
                             <React.Fragment>
-                            {theme === 'light'
+                            {localTheme === 'light'
                             ? <LightIcon /> : null}
-                            { theme === 'dark' ? <DarkIcon /> : null}
+                            { localTheme === 'dark' ? <DarkIcon /> : null}
                         </React.Fragment>
 
                     </button>
