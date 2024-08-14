@@ -1,3 +1,6 @@
+#### 9.1.0 (14 Aug 2024)
+* Add: `$cmds-g-animation-reveal` to calendar picker popup.
+
 #### 9.0.0 (13 Aug 2024)
 * Update: box shadow to point to `--cmds-g-shadow-level-popup`.
 

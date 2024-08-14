@@ -10,7 +10,7 @@
 }
 
 .cmds-calendarpicker-popup {
-    animation: cmds-slightfade 0.4s forwards;
+    animation: $cmds-g-animation-reveal;
     background-color: var(--cmds-g-color-background-popup, $cmds-calendar-background);
     border: 1px solid var(--cmds-g-color-border-primary);
     border-radius: px(6);

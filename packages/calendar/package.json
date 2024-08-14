@@ -46,7 +46,7 @@
     "@cm-utils/is-date-within-range": "^1.0.0",
     "@cm-utils/min-max": "^1.0.0",
     "@cm-utils/react-click-outside": "^3.0.2",
-    "@cmds/css-internal": "12.10.0",
+    "@cmds/css-internal": "^12.11.0",
     "@cmds/form-hint": "8.0.0",
     "@cmds/icon": "16.0.0",
     "@solar/react-preview-app": "^1.1.2",
