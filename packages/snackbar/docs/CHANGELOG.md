@@ -1,3 +1,6 @@
+#### 4.0.0 (14 Aug 2024)
+* Change: add `--cmds-g-shadow-level-notification` box-shadow to Snackbar.
+
 #### 3.1.0 (8 Jul 2024)
 * Update: Open up focus styling to CSS custom props that use `--cmds-g-form-focus-inner-ring-color` and `--cmds-g-form-focus-outer-ring-color`.
 

@@ -27,6 +27,7 @@
     background-color: var(--cmds-interface-snackbar-background-color);
     border: 1px solid var(--cmds-interface-snackbar-border-color);
     border-radius: var(--cmds-interface-snackbar-border-radius);
+    box-shadow: var(--cmds-g-shadow-level-notification);
     color: var(--cmds-interface-snackbar-text-color);
     display: flex;
     font-size: var(--cmds-interface-snackbar-font-size);
