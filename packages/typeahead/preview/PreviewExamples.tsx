@@ -136,7 +136,7 @@ const controls = [
                 id: 'dark',
             },
         ],
-    }
+    },
 ];
 
 
@@ -198,7 +198,7 @@ const controlSetup = {
         hasCustomNoOptionsMessage: false,
         hasCustomCursor: false,
         theme: 'theme-none',
-    }
+    },
 }
 
 
@@ -261,7 +261,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const noOptionsMessage = exampleState.isNoOptionsTextVisible ? () => noOptionsMessageText : () => null;
 
     return (
-        <div className={classNames({
+        <div
+            className={classNames({
                 'c-preview-typeahead-theme': exampleState.theme === 'custom',
                 'c-preview-typeahead-dark-theme': exampleState.theme === 'dark',
             })} style={{width: '100%'}}>
@@ -284,8 +285,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 errorMessage="Please select an option"
                 isInvalid={exampleState.isInvalid}
                 noOptionsMessage={noOptionsMessage}
-                styles={exampleState.hasCustomCursor ?
-                    {
+                styles={exampleState.hasCustomCursor
+                    ? {
                         control: (typeaheadStyles) => ({
                             ...typeaheadStyles,
                             cursor: 'text',

@@ -133,6 +133,7 @@
  */
 
 .cmds-typeahead .cmds-typeahead__menu {
+    animation: $cmds-g-animation-reveal;
     background-color: var(--cmds-interface-typeahead-menu-background-color);
     border-radius: rem($cmds-typeahead-menu-border-radius);
     box-shadow: inset 0 0 0 1px var(--cmds-interface-typeahead-menu-border-color);

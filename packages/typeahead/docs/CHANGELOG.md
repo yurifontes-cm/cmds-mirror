@@ -1,3 +1,6 @@
+#### 20.1.0 (14 Aug 2024)
+* Add: `$cmds-g-animation-reveal` to typeahead open animation.
+
 #### 20.0.0 (5 Aug 2024)
 * Change: `--cmds-g-form-text-color` to `--cmds-g-form-field-text-color`.
 * Change: `--cmds-g-form-background-color` to `--cmds-g-form-field-background-color`.
