@@ -41,7 +41,7 @@
     "@cm-utils/dom-focus": "^1.0.0",
     "@cm-utils/react-click-outside": "^3.0.2",
     "@cm-utils/use-previous": "^1.0.1",
-    "@cmds/css-internal": "^12.7.0",
+    "@cmds/css-internal": "^12.11.0",
     "@solar/react-preview-app": "^1.1.2"
   },
   "devDependencies": {

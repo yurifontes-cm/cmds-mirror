@@ -1,3 +1,6 @@
+#### 9.0.0 (14 Aug 2024)
+* Change: box-shadow to point to `--cmds-g-shadow-level-popup` and add animation `$cmds-g-animation-reveal` to popup.
+
 #### 8.0.0 (6 Aug 2024)
 * Change: `--cmds-interface-inline-dialog-box-background-color` to `--cmds-g-color-background-popup`.
 * Change: `--cmds-interface-inline-dialog-box-border-color` to `--cmds-g-color-border-primary`.
