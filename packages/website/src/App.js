@@ -78,7 +78,6 @@ import './AppDarkMode.css';
 
 import {ScrollToTop} from './components/ScrollToTop';
 import {LoadingComponent} from './pages/Components';
-import {DarkModeToggle} from './components/DarkModeToggle';
 
 import {Navigation} from './pages/Navigation';
 
@@ -140,21 +139,28 @@ import {publicComponentFilter} from './utils';
 
 import {DebugTypography} from './pages/DebugTypography';
 
+import {Toolbar} from './components/Toolbar/Toolbar';
+import {LightIcon} from './components/Toolbar/LightIcon';
+import {DarkIcon} from './components/Toolbar/DarkIcon';
+import {SearchIcon} from './components/Toolbar/SearchIcon';
+import {InfoTip} from './components/InfoTip/InfoTip';
+
 function App() {
 
     const [isGlobalSearchActive, setGlobalSearchActive] = useState(false);
     const [isMenuActive, setMenuActive] = useState(false);
-    const [isDarkModeActive, setDarkModeActive] = useState(false);
+
+    // light, dark, contrast
+    const [theme, setTheme] = useState('light');
 
     useEffect(() => {
         const html = document.querySelector('html');
 
-        if (isDarkModeActive) {
-            html.className = 'cmds-docs-html cmds-docs-html--dark';
-        } else {
-            html.className = 'cmds-docs-html';
-        }
-    }, [isDarkModeActive]);
+        html.className = `cmds-docs-html cmds-docs-html--theme-${theme}`
+
+    }, [theme]);
+
+
 
     return (
         <Router>
@@ -166,16 +172,34 @@ function App() {
             <div
                 className={classNames({
                     'cmds-docs': true,
-                    'cmds-docs--dark-mode': isDarkModeActive,
+                    'cmds-docs--dark-mode': theme === 'dark',
                     'is-menu-active': isMenuActive,
                 })} onClick={(event) => {
             }}>
-                {!IS_PUBLIC ? <DarkModeToggle
-                    isActive={isDarkModeActive}
-                    onChange={() => {
-                        setDarkModeActive(!isDarkModeActive);
-                    }}
-                /> : null}
+                <Toolbar>
+                    <button
+                        className="cmds-docs-toolbar__button"
+                        type="button"
+                        onClick={() => {
+                            setTheme(theme === 'dark' ? 'light' : 'dark');
+                    }}>
+
+                            <React.Fragment>
+                            {theme === 'light'
+                            ? <LightIcon /> : null}
+                            { theme === 'dark' ? <DarkIcon /> : null}
+                        </React.Fragment>
+
+                    </button>
+                    <button
+                        className="cmds-docs-toolbar__button" type="button" onClick={() => {
+                            setGlobalSearchActive(true);
+
+                    }}>
+                        <SearchIcon />
+                    </button>
+                </Toolbar>
+
                 <HeaderNavigation
                     onMenuClick={(e) => {
                         // e.stopPropagation();

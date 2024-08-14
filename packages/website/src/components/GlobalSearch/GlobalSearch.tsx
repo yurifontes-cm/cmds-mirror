@@ -281,6 +281,12 @@ const GlobalSearch = ({isGlobalSearchActive, setGlobalSearchActive}) => {
                 setGlobalSearchActive(true);
             }
 
+            if (event.key === '/') {
+                event.stopPropagation();
+                event.preventDefault();
+                setGlobalSearchActive(true);
+            }
+
             // escape closes
             if (event.key === 'Escape') {
                 closeControlMenu();

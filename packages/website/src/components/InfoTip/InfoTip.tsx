@@ -10,15 +10,16 @@ interface InfoTipProps {
     isCssControlled?: boolean;
     textAlign?: 'left';
     width?: number;
+    position?: 'top-center' | 'bottom-center'
 }
 
-const InfoTip = ({id, infoTipSlot, infoTipTrigger, isActive, isCssControlled = true, textAlign, width}: InfoTipProps) => {
+const InfoTip = ({id, infoTipSlot, position = 'top-center', infoTipTrigger, isActive, isCssControlled = true, textAlign, width}: InfoTipProps) => {
     const convertPxToRem = (pxVal: number): string => {
         return `${(Math.floor(pxVal) / 16).toFixed(2)}rem`;
     };
 
     const classList = classNames({
-        'c-info-tip c-info-tip--top-center': true,
+        [`c-info-tip c-info-tip--${position}`]: true,
         [`c-info-tip--text-${textAlign}`]: textAlign,
         [`is-active`]: isActive,
     });

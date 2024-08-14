@@ -1,0 +1,33 @@
+.cmds-docs-toolbar {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    z-index: 2;
+    grid-template-columns: 32px 32px;
+    grid-gap: 8px;
+}
+
+.cmds-docs-toolbar svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+.cmds-docs-toolbar__button {
+    border-radius: 50%;
+    border: var(--cmds-docs-toolbar-button-border, 1px solid transparent);
+    background: var(--cmds-docs-toolbar-button-background-color, rgba(0, 0, 0, 0.1));
+    color: var(--cmds-docs-toolbar-button-text-color, rgba(0, 0, 0, 0.75));
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    transition: background 0.3s linear;
+}
+
+.cmds-docs-toolbar__button:hover {
+    background: var(--cmds-docs-toolbar-button-hover-background-color, rgba(0, 0, 0, 0.05));
+}
