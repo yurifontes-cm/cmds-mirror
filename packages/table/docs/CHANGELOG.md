@@ -1,3 +1,6 @@
+#### 27.0.0 (14 Aug 2024)
+* Change: update dev dependencies in Table, defensive major update.
+
 #### 26.0.0 (5 Aug 2024)
 * Change: `--cmds-g-color-text-secondary-medium` to `--cmds-g-color-text-secondary`.
 * Change: `--cmds-g-color-border-primary-light` to `--cmds-g-color-border-secondary`.
