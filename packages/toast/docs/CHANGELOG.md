@@ -1,3 +1,6 @@
+#### 16.0.0 (14 Aug 2024)
+* Change: connect box shadow to `--cmds-g-shadow-level-notification`.
+
 #### 15.0.0 (5 Aug 2024)
 * Change: `--cmds-interface-toast-background-color` to `--cmds-g-color-background-popup`.
 * Change: `--cmds-interface-toast-border-color` to `--cmds-g-color-border-primary`.

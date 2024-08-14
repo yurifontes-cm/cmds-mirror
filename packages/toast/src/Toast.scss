@@ -39,7 +39,7 @@
     background: var(--cmds-g-color-background-popup, $cmds-g-color-background-popup);
     border: var(--cmds-interface-toast-border-weight) solid var(--cmds-g-color-border-primary);
     border-radius: var(--cmds-interface-toast-border-radius);
-    box-shadow: var(--cmds-interface-toast-box-shadow);
+    box-shadow: var(--cmds-g-shadow-level-notification);
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     max-width: var(--cmds-interface-toast-max-width);
     text-align: left; // [2]
