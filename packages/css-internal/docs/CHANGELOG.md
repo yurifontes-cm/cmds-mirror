@@ -1,3 +1,6 @@
+#### 12.10.0 (14 Aug 2024)
+* Add `$cmds-g-transition-reveal` for showing popups.
+
 #### 12.9.0 (13 Aug 2024)
 * Add: `--cmds-g-shadow-elevation-1: 0 2px 0 0 rgba(17,19,36, 0.05)`
 * Add: `--cmds-g-shadow-elevation-2: 0 2px 4px rgba(17,19,36,.18)`
@@ -10,7 +13,10 @@
 * Add: `--cmds-g-shadow-level-overlay: 0 4px 16px rgba(17,19,36,.18)`
 
 #### 12.8.0 (23 Jul 2024)
-* Add: `--cmds-g-color-background-status-info`, `--cmds-g-color-background-status-error`, `--cmds-g-color-background-status-warning`, `--cmds-g-color-background-status-success`.
+* Add: `--cmds-g-color-background-status-info`. 
+* Add: `--cmds-g-color-background-status-error`. 
+* Add: `--cmds-g-color-background-status-warning`.
+* Add: `--cmds-g-color-background-status-success`.
 
 #### 12.7.0 (23 Jul 2024)
 * Add: `--cmds-g-form-field-focus-border-color`.

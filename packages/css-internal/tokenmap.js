@@ -164,6 +164,7 @@ const tokenMap = {
 	"$cmds-g-transition-ease-out": "cubic-bezier(0, 0, 0.58, 1)",
 	"$cmds-g-transition-ease-in": "cubic-bezier(0.42, 0, 1, 1)",
 	"$cmds-g-transition-linear": "cubic-bezier(0, 0, 1, 1)",
+	"$cmds-g-transition-reveal": "cubic-bezier(0.16, 1, 0.3, 1)",
 	"$cmds-g-transition-base": "0.4s",
 	"$cmds-g-transition-fast": "0.3s",
 	"$cmds-g-transition-instant": "0.2s",

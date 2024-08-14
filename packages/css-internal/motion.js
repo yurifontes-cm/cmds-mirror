@@ -41,6 +41,14 @@ export const easing = [
         value: 'cubic-bezier(0, 0, 1, 1)',
         keywords: ['animation', 'motion', 'easing'],
     },
+    {
+        aliasIds: [],
+        id: '$cmds-g-transition-reveal',
+        type: 'motion',
+        category: 'Motion',
+        value: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        keywords: ['animation', 'motion', 'easing', 'reveal'],
+    },
 ];
 
 export const timing = [
