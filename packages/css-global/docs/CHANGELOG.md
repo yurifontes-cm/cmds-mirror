@@ -1,3 +1,6 @@
+#### 23.7.1 (14 Aug 2024)
+* Update: internal dependency.
+
 #### 23.7.0 (14 Aug 2024)
 * Add `cmds-open-from-top` and `cmds-open-from-bottom` animations for inline dialogs and menus.
 
