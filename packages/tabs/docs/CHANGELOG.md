@@ -1,3 +1,5 @@
+#### 16.1.10 (14 Aug 2024)
+* Add: access to changing the lozenge 'border' via interface. `--cmds-interface-tabs-lozenge-border` defaults to `1px solid transparent`
 #### 16.0.0 (5 Aug 2024)
 * Change: `--cmds-g-color-stateful-selected` to `--cmds-g-color-background-focus`.
 * Change: `--cmds-g-color-bg-light` to `--cmds-g-color-hover`.

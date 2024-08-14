@@ -5,6 +5,10 @@
  * Tabs
  */
 
+:root {
+    --cmds-interface-tabs-lozenge-border: 1px solid transparent;
+}
+
 .cmds-tabs {
     display: flex;
     flex-direction: column;
@@ -89,7 +93,7 @@
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab-inner {
-    border: none;
+    border: var(--cmds-interface-tabs-lozenge-border, 1px solid transparent);
     border-radius: rem($cmds-g-border-radius-small);
     display: flex;
     transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease;

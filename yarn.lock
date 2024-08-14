@@ -1307,13 +1307,13 @@
     "@solar/react-preview-app" "^1.1.2"
     luxon "^3.3.0"
 
-"@cmds/card@^17.0.0":
-  version "17.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/card/-/card-17.0.0.tgz#b157bff788a79e8c0f3e3a7694c8dc30d8ddfd09"
-  integrity sha512-Orwi49lwwfYdBJVBwtL1S1EinqOa1Y1Wj3nPUqv7BSgR/dE8zPs243OgUCRrDjf92vRZYHjGxyR9hR5X4bHcxw==
+"@cmds/card@^18.0.0":
+  version "18.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/card/-/card-18.0.0.tgz#e06487cdcc20afafb511322a1c6e627511cc045e"
+  integrity sha512-fYqytBvLxWqZAcxkVvxpzx6XV9mv5aa+XupjCboc72pInMfDSSlM4wmQgJSoribtxHStUeY+mtPBfHNUMjyg6A==
   dependencies:
     "@cmds/checkbox" "16.0.0"
-    "@cmds/css-internal" "12.9.0"
+    "@cmds/css-internal" "12.10.0"
     "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/checkbox@16.0.0":
@@ -1407,6 +1407,15 @@
     "@cmds/css-internal" "^12.10.0"
     "@solar/react-preview-app" "^1.1.2"
 
+"@cmds/css-internal@12.10.0", "@cmds/css-internal@^12.10.0":
+  version "12.10.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.10.0.tgz#03d4db5324b3817e3b1bb6634b5316fe34aa318a"
+  integrity sha512-2VpfMdZXsPw0cYLoo8xum6fpAEmSfMY5b3x/SGNBRu6rPqQAlxLgbmMAAp6qH7IfUHN75k1xzvTzi5Ls21f9/A==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    "@solar/react-preview-app" "^1.1.2"
+    esm "^3.2.25"
+
 "@cmds/css-internal@12.3.0":
   version "12.3.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.3.0.tgz#49d8baa36cb6be2309b42f2fbfacd8b7b42b4fb9"
@@ -1438,15 +1447,6 @@
   version "12.7.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.7.0.tgz#47363a6e15dbc15196a0fb08e62f9a8fed8d9022"
   integrity sha512-k+fU16Dp+tsY4DEvdv6LxZZeR5fcrhFEshKpptcewN53SKGTrjqLXJ4rS3S3YQo/nAkB5vBjSqJZTar5NL4Csg==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    "@solar/react-preview-app" "^1.1.2"
-    esm "^3.2.25"
-
-"@cmds/css-internal@^12.10.0":
-  version "12.10.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.10.0.tgz#03d4db5324b3817e3b1bb6634b5316fe34aa318a"
-  integrity sha512-2VpfMdZXsPw0cYLoo8xum6fpAEmSfMY5b3x/SGNBRu6rPqQAlxLgbmMAAp6qH7IfUHN75k1xzvTzi5Ls21f9/A==
   dependencies:
     "@cm-utils/string-replace" "^3.2.0"
     "@solar/react-preview-app" "^1.1.2"
@@ -1662,12 +1662,12 @@
     "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
-"@cmds/snackbar@^3.1.0":
-  version "3.1.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/snackbar/-/snackbar-3.1.0.tgz#a2b2da112a6eb41505ab2b036f9a524575e866e5"
-  integrity sha512-cSHA+dvrqHbkYcsKTV1GcOOpXpts2dLhzzxaMPOcpDVTpNo766vky4q3KVxhvPn32+xoEnelZnqsOJV3iGkrfg==
+"@cmds/snackbar@^4.0.0":
+  version "4.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/snackbar/-/snackbar-4.0.0.tgz#5f2e87a306cb390ea4ba01faba8ca60616ce1f9d"
+  integrity sha512-4oqeLmC6c48lHgo+7W7xhK1IxCuqDvbAA3GHbaDG1Z5OQBnHpTzkYz2LRJH7ap+tAtdJF2ydj30xcyCpKLFCzQ==
   dependencies:
-    "@cmds/css-internal" "^12.0.0"
+    "@cmds/css-internal" "^12.11.0"
     "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/spacing@^6.0.0":
@@ -1696,12 +1696,12 @@
     "@types/react-router-dom" "^5.3.3"
     react-router-dom "5.2.0"
 
-"@cmds/table@^26.0.0":
-  version "26.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/table/-/table-26.0.0.tgz#830d6f382a9c8e9d138b641bb80b40c183fe8281"
-  integrity sha512-purZIAVameY/SCSFksvsV7dFlmMrMQ12vYRg5f249hS/W/OxTjCOUCVQaxpXDsloaPa2htpfpncQWqdm7j2ilw==
+"@cmds/table@^27.0.0":
+  version "27.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/table/-/table-27.0.0.tgz#3337b7880b635c4ea003519952bb06bc37b8400e"
+  integrity sha512-BBqx6FWIpcF9x+tOSlJxUqKoeTUa8ktWwmqe4laaPLBO8Qg60HTinYUGn/HhsrLBrYwIx6n4CyanPlJjUtJxEA==
   dependencies:
-    "@cmds/css-internal" "^12.7.0"
+    "@cmds/css-internal" "^12.11.0"
     "@solar/react-preview-app" "^1.1.2"
     es7-object-polyfill "^1.0.1"
 

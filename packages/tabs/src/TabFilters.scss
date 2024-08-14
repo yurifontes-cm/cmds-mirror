@@ -68,7 +68,7 @@
 }
 
 .cmds-tab-filters__tab {
-    border: none;
+    border: var(--cmds-interface-tabs-lozenge-border, 1px solid transparent);
     border-radius: rem($cmds-g-border-radius-small);
     font-size: rem($cmds-g-font-size);
     outline: 0;
