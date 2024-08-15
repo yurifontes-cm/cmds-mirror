@@ -1,17 +1,20 @@
 import React from 'react';
 import {Table, TableHeader, Th, Tr, Td} from '@cmds/table';
 import {tableActionsData, tableData} from '../TableData';
+import './LinkStyleHoverExample.css';
 
 const LinkStyleHoverExample = () => {
     return (
         <figure id="link-style-hover">
-            <div style={{
+            <div
+                style={{
                 padding: '48px',
                 pointerEvents: 'none',
                 overflow: 'hidden',
                 position: 'relative',
             }}>
-                <div className="cmds-docs-table-patterns-rows cmds-docs-table-patterns-rows--hover" style={{
+                <div
+                    className="cmds-docs-table-patterns-rows cmds-docs-table-patterns-rows--hover" style={{
                     color: 'var(--cmds-g-color-text-secondary-medium)',
                     pointerEvents: 'none',
                 }}>
@@ -28,16 +31,16 @@ const LinkStyleHoverExample = () => {
                                     cellSpacing="none">
                                     Campaign
                                 </Th>
-                                <Th width="13%" textAlign="right">
+                                <Th className="cmds-docs-table-patterns__column-low-priority" width="13%" textAlign="right">
                                     Opened
                                 </Th>
-                                <Th width="13%" textAlign="right">
+                                <Th className="cmds-docs-table-patterns__column-low-priority" width="13%" textAlign="right">
                                     Clicked
                                 </Th>
-                                <Th width="13%" textAlign="right">
+                                <Th className="cmds-docs-table-patterns__column-low-priority" width="13%" textAlign="right">
                                     Recipients
                                 </Th>
-                                <Th width="19%" textAlign="right" className="c-campaigns-table-sent">
+                                <Th className="cmds-docs-table-patterns__column-low-priority" width="19%" textAlign="right" className="c-campaigns-table-sent">
                                     Sent
                                 </Th>
                             </TableHeader>
@@ -80,24 +83,27 @@ const LinkStyleHoverExample = () => {
                                     label={item.campaignName}>
                                     <Td verticalAlign="middle">{item.campaignName}</Td>
                                     <Td
+                                        className="cmds-docs-table-patterns__column-low-priority"
                                         verticalAlign="middle"
                                         textAlign="right">
                                         {item.opens}
                                     </Td>
                                     <Td
+                                        className="cmds-docs-table-patterns__column-low-priority"
                                         verticalAlign="middle"
                                         textAlign="right">
                                         {item.clicks}
                                     </Td>
                                     <Td
+                                        className="cmds-docs-table-patterns__column-low-priority"
                                         verticalAlign="middle"
                                         textAlign="right">
                                         {item.recipients}
                                     </Td>
                                     <Td
+                                        className="cmds-docs-table-patterns__column-low-priority c-campaigns-table-sent"
                                         verticalAlign="middle"
-                                        textAlign="right"
-                                        className="c-campaigns-table-sent">
+                                        textAlign="right">
                                         {item.sent}
                                     </Td>
                                 </Tr>

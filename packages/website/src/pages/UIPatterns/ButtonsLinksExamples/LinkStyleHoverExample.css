@@ -1,22 +1,11 @@
 
-.link-style-hover__campaign-column {
 
-}
-
-.link-style-hover__opened-column,
-.link-style-hover__clicked-column,
-.link-style-hover__clicked-column,
-.link-style-hover__recipients-column,
-.link-style-hover__sent-column {
+.cmds-docs-table-patterns__column-low-priority  {
     display: none;
 }
 
 @media (min-width: 50rem) {
-    .link-style-hover__opened-column,
-    .link-style-hover__clicked-column,
-    .link-style-hover__clicked-column,
-    .link-style-hover__recipients-column,
-    .link-style-hover__sent-column {
+    .cmds-docs-table-patterns__column-low-priority {
         display: table-cell;
     }
 }
