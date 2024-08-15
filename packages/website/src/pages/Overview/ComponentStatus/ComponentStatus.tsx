@@ -6,6 +6,7 @@ import {ComponentStatusLabel} from '../../../components/ComponentStatusLabel';
 import {docs} from '../../../data/docs';
 import {GithubIcon} from '../../../components/Icon';
 import {publicComponentFilter} from '../../../utils';
+import './ComponentStatus.css';
 
 const sortComponents = (componentList: any) =>
     componentList.concat().sort((a: any, b: any) => (a.name < b.name ? -1 : 1));
@@ -35,7 +36,7 @@ const ComponentStatus = () => {
     const sortedComponents = sortComponents(components);
 
     return (
-        <div className="cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links cmds-docs-component-status">
             <PageHeading
                 title="Component status"
                 introduction="Quick reference for the status and version number of all CMDS components."
@@ -43,11 +44,11 @@ const ComponentStatus = () => {
             <Table>
                 <thead>
                     <Tr>
-                        <Th width="20%">Component</Th>
-                        <Th>Description</Th>
-                        <Th width="10%">Latest</Th>
-                        <Th width="15%">Status</Th>
-                        {!IS_PUBLIC ? <Th width="10%">Source</Th> : null }
+                        <Th className="cmds-docs-component-status__component">Component</Th>
+                        <Th className="cmds-docs-component-status__description">Description</Th>
+                        <Th className="cmds-docs-component-status__latest">Latest</Th>
+                        <Th className="cmds-docs-component-status__status">Status</Th>
+                        {!IS_PUBLIC ? <Th className="cmds-docs-component-status__source" width="10%">Source</Th> : null }
                     </Tr>
                 </thead>
                 <tbody>
@@ -64,12 +65,12 @@ const ComponentStatus = () => {
                         .map((component: any) => {
                             return (
                                 <Tr key={component.folderName}>
-                                    <Td>
+                                    <Td className="cmds-docs-component-status__component">
                                         <a href={`/#/components/${component.folderName}`}>{component.name}</a>
                                     </Td>
-                                    <Td>{component.shortdesc}</Td>
-                                    <Td>{component.version}</Td>
-                                    <Td>
+                                    <Td className="cmds-docs-component-status__description">{component.shortdesc}</Td>
+                                    <Td className="cmds-docs-component-status__latest">{component.version}</Td>
+                                    <Td className="cmds-docs-component-status__status">
                                         <InfoTip
                                             id={component.folderName}
                                             infoTipSlot={<span>{getStatusDescription(component.status)}</span>}
@@ -78,7 +79,7 @@ const ComponentStatus = () => {
                                             }
                                         />
                                     </Td>
-                                    {!IS_PUBLIC ? <Td verticalAlign="top">
+                                    {!IS_PUBLIC ? <Td className="cmds-docs-component-status__source" verticalAlign="top">
                                         <InfoTip
                                             id={component.folderName}
                                             infoTipSlot={<span>View source on Github</span>}

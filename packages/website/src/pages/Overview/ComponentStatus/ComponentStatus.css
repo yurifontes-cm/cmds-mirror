@@ -1,0 +1,45 @@
+
+
+.cmds-docs-component-status__source,
+.cmds-docs-component-status__description,
+.cmds-docs-component-status__status {
+    display: none;
+}
+
+@media (min-width: 30rem) {
+
+    .cmds-docs-component-status__component {
+        width: 150px;
+    }
+
+    .cmds-docs-component-status__latest {
+        display: table-cell;
+        width: 100px;
+    }
+
+    .cmds-docs-component-status__description {
+        display: table-cell;
+    }
+
+}
+
+@media (min-width: 50rem) {
+    .cmds-docs-component-status__component {
+        width: 20%;
+    }
+    
+    .cmds-docs-component-status__source {
+        display: table-cell;
+        width: 10%;
+    }
+
+    .cmds-docs-component-status__status {
+        display: table-cell;
+        width: 15%;
+    }
+
+    .cmds-docs-component-status__latest {
+        width: 10%;
+    }
+    
+}
