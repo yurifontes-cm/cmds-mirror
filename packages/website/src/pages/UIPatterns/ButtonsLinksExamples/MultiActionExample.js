@@ -4,17 +4,20 @@ import {OverflowIcon} from '@cmds/icon';
 const MultiActionExample = () => {
     return (
         <figure id="multi-action">
-            <div style={{
+            <div
+                style={{
                 padding: '48px',
                 pointerEvents: 'none',
                 overflow: 'hidden',
                 position: 'relative',
             }}>
-                <div style={{
+                <div
+                    style={{
                     display: 'flex',
                     gap: '8px',
                 }}>
-                    <div style={{
+                    <div
+                        style={{
                         background: 'var(--cmds-g-button-primary-background-color)',
                         border: '1px solid transparent',
                         borderRadius: '3px',
@@ -25,15 +28,16 @@ const MultiActionExample = () => {
                         fontWeight: '500',
                         lineHeight: '1',
                         padding: 'var(--cmds-interface-button-padding)',
-                    }}>Add new subscribers</div>
-                    <div style={{
+                    }}>Add subscribers</div>
+                    <div
+                        style={{
                         border: '1px solid var(--cmds-g-button-secondary-border-color)',
                         borderRadius: '3px',
                         color: 'var(--cmds-g-button-secondary-text-color)',
                         fontWeight: '600',
                         display: 'inline-block',
                         lineHeight: '1',
-                        padding: '0.75rem'
+                        padding: '0.75rem',
                     }}>
                         <OverflowIcon />
                     </div>

@@ -101,19 +101,19 @@ const Variables = () => {
     const categoryHeadings: {[key: string]: {heading: string; value: string}} = {
         color: {
             heading: 'Color',
-            value: 'Hex code',
+            value: 'Value',
         },
         background: {
             heading: 'Background',
-            value: 'Hex code',
+            value: 'Value',
         },
         spacing: {
             heading: 'Spacing',
-            value: 'Pixel value',
+            value: 'Value',
         },
         size: {
             heading: 'Size',
-            value: 'Pixel value',
+            value: 'Value',
         },
         border: {
             heading: 'Border',
@@ -315,10 +315,10 @@ const Variables = () => {
                             <Table key={`${categoryName}-${catIndex}`}>
                                 <thead>
                                     <tr>
-                                        <Th scope="col" width="65%">
+                                        <Th className="cmds-docs-variables__variable-name" scope="col">
                                             {categoryHeading.heading}
                                         </Th>
-                                        <Th scope="col" width="35%">
+                                        <Th className="cmds-docs-variables__variable-value" scope="col">
                                             {categoryHeading.value}
                                         </Th>
                                     </tr>

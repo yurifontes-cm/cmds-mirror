@@ -1,0 +1,22 @@
+
+.link-style-hover__campaign-column {
+
+}
+
+.link-style-hover__opened-column,
+.link-style-hover__clicked-column,
+.link-style-hover__clicked-column,
+.link-style-hover__recipients-column,
+.link-style-hover__sent-column {
+    display: none;
+}
+
+@media (min-width: 50rem) {
+    .link-style-hover__opened-column,
+    .link-style-hover__clicked-column,
+    .link-style-hover__clicked-column,
+    .link-style-hover__recipients-column,
+    .link-style-hover__sent-column {
+        display: table-cell;
+    }
+}

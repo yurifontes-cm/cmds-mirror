@@ -18,3 +18,18 @@
     font-weight: var(--cmds-docs-font-weight-light);
     padding-top: var(--cmds-docs-spacing-8);
 }
+
+.cmds-docs-variables__variable-value {
+    width: 165px;
+}
+
+@media (min-width: 28.75rem) {
+    .cmds-docs-variables__variable-name {
+        width: 65%;
+    }
+    
+    .cmds-docs-variables__variable-value {
+        width: 35%;
+    }
+    
+}
