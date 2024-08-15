@@ -4,14 +4,15 @@ import './Stage.css';
 
 interface Stage {
     children: React.ReactNode;
+    onClick: () => void;
 }
 
-const Stage = ({children}: Stage) => {
+const Stage = ({children, onClick}: Stage) => {
 
     const location = useLocation();
 
     return (
-        <div className="cmds-docs-stage" key={location.pathname}>
+        <div className="cmds-docs-stage" onClick={onClick} key={location.pathname}>
             <div className="cmds-docs-stage__inner">{children}</div>
         </div>
     );

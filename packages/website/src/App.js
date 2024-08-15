@@ -161,6 +161,12 @@ function App() {
 
     }, [localTheme]);
 
+    const handleStageClick = () => {
+        if (isMenuActive) {
+            setMenuActive(false);
+        }
+    }
+
 
 
     return (
@@ -235,7 +241,7 @@ function App() {
                 </HeaderNavigation>
                 <Navigation />
 
-                <Stage>
+                <Stage onClick={handleStageClick}>
                 <Switch>
                     {/* Home */}
                     <Route exact={true} path="/" render={() => <Home />} />

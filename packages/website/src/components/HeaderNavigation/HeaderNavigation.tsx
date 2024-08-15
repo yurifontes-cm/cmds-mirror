@@ -7,9 +7,8 @@ import './HeaderNavigation.scss';
 interface HeaderNavigationProps {
     children: React.ReactNode;
     onMenuClick: () => void;
-    onClickGlobalSearch: () => void;
 }
-const HeaderNavigation = ({onClickGlobalSearch, onMenuClick, children}: HeaderNavigationProps) => {
+const HeaderNavigation = ({onMenuClick, children}: HeaderNavigationProps) => {
     return (
         <div className="c-header-navigation">
             <div className="c-header-navigation__logo">
