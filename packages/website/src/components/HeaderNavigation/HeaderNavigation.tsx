@@ -3,9 +3,13 @@ import {NavLink} from 'react-router-dom';
 import {Logo} from '../../components/Logo';
 import {MenuIcon} from './MenuIcon';
 import './HeaderNavigation.scss';
-import {SearchIcon} from '@cmds/icon';
 
-const HeaderNavigation = ({onClickGlobalSearch, onMenuClick}) => {
+interface HeaderNavigationProps {
+    children: React.ReactNode;
+    onMenuClick: () => void;
+    onClickGlobalSearch: () => void;
+}
+const HeaderNavigation = ({onClickGlobalSearch, onMenuClick, children}: HeaderNavigationProps) => {
     return (
         <div className="c-header-navigation">
             <div className="c-header-navigation__logo">
@@ -16,8 +20,8 @@ const HeaderNavigation = ({onClickGlobalSearch, onMenuClick}) => {
             <div className="c-header-navigation__menu">
                 <button onClick={onMenuClick} type="button"><MenuIcon /><span className="cmds-g-visuallyhidden">Menu</span></button>
             </div>
-            <div className="c-header-navigation__search">
-                <button onClick={onClickGlobalSearch} type="button"><SearchIcon size="base" /><span className="cmds-g-visuallyhidden">Search</span></button>
+            <div className="c-header-navigation__toolbar">
+                {children}
             </div>
         </div>
     )

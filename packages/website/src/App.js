@@ -208,7 +208,31 @@ function App() {
                     }}
                     onClickGlobalSearch={() => {
                     setGlobalSearchActive(true);
-                }} />
+                }}>
+                    <button
+                        className="c-header-navigation__toolbar-button"
+                        type="button"
+                        onClick={() => {
+                            setLocalTheme(localTheme === 'dark' ? 'light' : 'dark');
+                    }}>
+                            <span className="cmds-g-visuallyhidden">Set theme</span>
+                            <React.Fragment>
+                            {localTheme === 'light'
+                            ? <LightIcon /> : null}
+                            { localTheme === 'dark' ? <DarkIcon /> : null}
+                        </React.Fragment>
+
+                    </button>
+                    <button
+                        className="c-header-navigation__toolbar-button" type="button" onClick={() => {
+                            setGlobalSearchActive(true);
+
+                    }}>
+                        <span className="cmds-g-visuallyhidden">Search</span>
+                        <SearchIcon />
+                    </button>
+
+                </HeaderNavigation>
                 <Navigation />
 
                 <Stage>
