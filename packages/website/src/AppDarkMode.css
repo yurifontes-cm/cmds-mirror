@@ -72,6 +72,13 @@
 
     --cmds-docs-color-code: #9c9af0;
 
+    --cmds-docs-alert-background: #18172c;
+    --cmds-docs-alert-background-error: #18172c;
+    --cmds-docs-alert-background-caution: #fffaf6;
+    --cmds-docs-alert-border-color: #8a85ff96;
+    --cmds-docs-alert-border-color-error: #f1d0d0;
+    --cmds-docs-alert-border-color-caution: peachpuff;
+
     /* cmds specific stuff */
     --cmds-g-color-text-primary: #fff;
     --cmds-g-color-text-secondary: #b4c2d7;

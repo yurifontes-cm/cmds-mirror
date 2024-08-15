@@ -22,7 +22,7 @@
 .cmds-docs-page-heading__introduction {
     color: var(--cmds-docs-color-text-light);
     line-height: var(--cmds-docs-line-height-paragraph);
-    margin: 0;
+    margin: 0 0 var(--cmds-docs-spacing-20) 0;
     font-size: var(--cmds-docs-font-size-20);
 }
 

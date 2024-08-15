@@ -2,10 +2,20 @@
     margin-top: var(--cmds-docs-spacing-32);
 }
 
+:root {
+    --cmds-docs-alert-background: #f5fbff;
+    --cmds-docs-alert-background-error: #fffbfb;
+    --cmds-docs-alert-background-caution: #fffaf6;
+    --cmds-docs-alert-border-color: #d4eafb;
+    --cmds-docs-alert-border-color-error: #f1d0d0;
+    --cmds-docs-alert-border-color-caution: peachpuff;
+}
+
 .cmds-docs-alert {
-    background-color: #f5fbff;
-    border: 1px solid var(--cmds-docs-color-link-underline);
-    border-left: 16px solid var(--cmds-docs-color-link-underline);
+    background-color: var(--cmds-docs-alert-background);
+    border: 1px solid;
+    border-left: 16px solid;
+    border-color: var(--cmds-docs-alert-border-color);
     border-radius: var(--cmds-docs-border-radius);
     display: block;
     line-height: 1.8;
@@ -14,11 +24,11 @@
 }
 
 .cmds-docs-alert.cmds-docs-alert--error {
-    background-color: #fffbfb;
-    border-color: #f1d0d0;
+    background-color: var(--cmds-docs-alert-background-error);
+    border-color: var(--cmds-docs-alert-border-color-error);
 }
 
 .cmds-docs-alert.cmds-docs-alert--caution {
-    background-color: #fffaf6;
-    border-color: peachpuff;
+    background-color: var(--cmds-docs-alert-background-caution);
+    border-color: var(--cmds-docs-alert-border-color-caution);
 }
