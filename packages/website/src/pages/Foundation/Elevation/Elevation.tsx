@@ -33,35 +33,35 @@ const Elevation = () => {
                     </p>
                 </div>
 
-                <div className="cmds-docs-elevation-group" style={{gap: '24px'}}>
+                <div className="cmds-docs-elevation-category-group">
                     <ElevationCategory categoryName="Panel">
-                        <div style={{background: '#fff', padding: '1.5rem', boxShadow: 'var(--cmds-g-shadow-level-panel', width: '100%', height: '150px'}}>
+                        <div className="cmds-docs-elevation-category-item cmds-docs-elevation-category-item--panel">
                             <p>The first layer of elevation grouping things on a page.</p>
                         </div>
                     </ElevationCategory>
 
-                    <div style={{display: 'flex', gap: '16px'}}>
+                    <div className="cmds-docs-elevation-category-group__pair">
                         <ElevationCategory categoryName="Popup">
-                            <div style={{background: '#fff', borderRadius: '6px', padding: '1.5rem', boxShadow: 'var(--cmds-g-shadow-level-popup)', width: '255px', height: '150px'}}>
+                            <div className="cmds-docs-elevation-category-item cmds-docs-elevation-category-item--popup">
                                 Pickers, and popups.
                             </div>
                         </ElevationCategory>
 
                         <ElevationCategory categoryName="Menu">
-                        <div style={{background: '#fff', borderRadius: '6px', padding: '1.5rem', boxShadow: 'var(--cmds-g-shadow-level-popup)', width: '255px', height: '150px'}}>
+                        <div className="cmds-docs-elevation-category-item cmds-docs-elevation-category-item--menu">
                             OverflowMenu and other navigation related items.
                         </div>
                         </ElevationCategory>
                     </div>
 
                     <ElevationCategory categoryName="Notification">
-                        <div style={{background: '#fff', borderRadius: '6px', padding: '1.5rem', boxShadow: 'var(--cmds-g-shadow-level-notification)', width: '255px', height: '150px'}}>
+                        <div className="cmds-docs-elevation-category-item cmds-docs-elevation-category-item--notification">
                             Toasts, Snackbars, and other page notification level items.
                         </div>
                     </ElevationCategory>
 
                     <ElevationCategory categoryName="Overlay">
-                        <div style={{background: '#fff', borderRadius: '6px', padding: '1.5rem', boxShadow: 'var(--cmds-g-shadow-level-overlay)', width: '605px', height: '150px'}}>
+                        <div className="cmds-docs-elevation-category-item cmds-docs-elevation-category-item--overlay">
                             Interruptive elements like Dialog and DrinksMenu.
                         </div>
                     </ElevationCategory>

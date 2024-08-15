@@ -6,19 +6,15 @@
     display: grid;
 }
 
-.cmds-docs-elevation-group.cmds-docs-elevation-group--four-column {
-    grid-template-columns: repeat(4, 1fr);
-}
-
 .cmds-docs-elevation-item {
     position: relative;
-    padding: 4rem 0rem;
+    padding: 2rem 0;
     display: flex;
 }
 
 .cmds-docs-elevation-item__title {
     position: absolute;
-    top: 16px;
+    top: 8px;
     left: 0;
     font-size: 14px;
 }
@@ -26,8 +22,30 @@
 .cmds-docs-elevation-item__example {
     background: #fff;
     height: 150px;
-    width: 150px;
+    width: 100%;
 }
+
+
+@media (min-width: 50rem) {
+    .cmds-docs-elevation-group.cmds-docs-elevation-group--four-column {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .cmds-docs-elevation-item { 
+        padding: 4rem 0;
+    }
+
+    .cmds-docs-elevation-item__title {
+        top: 16px;
+    }
+
+    .cmds-docs-elevation-item__example {
+        width: 150px;
+    }
+}
+
+
+
 
 .cmds-docs-elevation-item.cmds-docs-elevation-item--elevation-1 .cmds-docs-elevation-item__example {
     box-shadow: var(--cmds-g-shadow-elevation-1);
@@ -47,4 +65,50 @@
 
 .cmds-docs-elevation-category {
     font-size: 14px;
+}
+
+.cmds-docs-elevation-category-item {
+    background: #fff;
+    border-radius: 6px;
+    padding: 1.5rem;
+    height: 150px;
+    width: 255px;
+}
+
+.cmds-docs-elevation-category-item.cmds-docs-elevation-category-item--panel {
+    box-shadow: var(--cmds-g-shadow-level-panel);
+    width: 100%;
+}
+
+.cmds-docs-elevation-category-item.cmds-docs-elevation-category-item--popup,
+.cmds-docs-elevation-category-item.cmds-docs-elevation-category-item--menu {
+    box-shadow: var(--cmds-g-shadow-level-popup);
+}
+
+.cmds-docs-elevation-category-item.cmds-docs-elevation-category-item--notification {
+    box-shadow: var(--cmds-g-shadow-level-notification);
+}
+
+.cmds-docs-elevation-category-item.cmds-docs-elevation-category-item--overlay {
+    box-shadow: var(--cmds-g-shadow-level-overlay);
+    width: min(605px, 100%);
+}
+
+.cmds-docs-elevation-category-group__pair {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.cmds-docs-elevation-category-group__pair > * {
+    flex-basis: 255px;
+    flex-shrink: 0;
+}
+
+.cmds-docs-elevation-category-group {
+    background: var(--cmds-docs-ui-pattern-background-light);
+    width: 100%;
+    padding: 2rem;
+    display: grid;
+    gap: 24px;
 }
