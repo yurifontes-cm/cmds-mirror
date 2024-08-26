@@ -1,3 +1,6 @@
+#### 13.0.0 (26 Aug 2024)
+* Remove: `rem()` function calls from css-internal to ensure we don't conflict with the new `rem()` function in CSS.
+
 #### 12.11.0 (14 Aug 2024)
 * Add: `$cmds-g-animation-reveal` to make it easier to apply the popup animation consistently.
 
