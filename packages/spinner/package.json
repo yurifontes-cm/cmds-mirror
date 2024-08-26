@@ -42,7 +42,7 @@
   "private": false,
   "license": "ISC",
   "peerDependencies": {
-    "react": "^17.0.2"
+    "react": "^18.3.1"
   },
   "devDependencies": {
     "@cmds/css-internal": "12.10.0",

@@ -67,6 +67,6 @@
     "@cmds/button": "27.0.0",
     "@cmds/divider": "7.0.0",
     "@cmds/icon": "16.0.0",
-    "react": "^17.0.2"
+    "react": "^18.3.1"
   }
 }

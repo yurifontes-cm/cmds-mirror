@@ -43,7 +43,7 @@
     "cross-env": "^7.0.3"
   },
   "peerDependencies": {
-    "react": "^17.0.2"
+    "react": "^18.3.1"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "dependencies": {
