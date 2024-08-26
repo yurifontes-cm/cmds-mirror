@@ -8,7 +8,7 @@ import {InlineDialog} from '@cmds/inline-dialog';
 import {Spacing} from '@cmds/spacing';
 
 const ActionBarPreview = () => {
-    const [isInlineDialogOpen, setInlineDialogOpen] = useState(isInlineDialogOpen);
+    const [isInlineDialogOpen, setInlineDialogOpen] = useState(true);
     const [inlineDialogOffset, setInlineDialogOffset] = useState({
         top: '60px',
         bottom: 'auto',

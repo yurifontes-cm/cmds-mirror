@@ -3,24 +3,28 @@ import React from 'react';
 const ButtonAsLinkExample = () => {
     return (
         <figure id="button-as-link">
-            <div style={{
+            <div
+                style={{
                 padding: '48px',
                 pointerEvents: 'none',
                 overflow: 'hidden',
                 position: 'relative',
             }}>
-                <div style={{
+                <div
+                    style={{
                     paddingBottom: '24px',
                 }}>
                     You don’t have a card saved
                 </div>
-                <div style={{
+                <div
+                    style={{
                     border: 'dashed 2px #c7cdd6',
                     borderRadius: '3px',
                     padding: '24px',
                     textAlign: 'center',
                 }}>
-                    <span style={{
+                    <span
+                        style={{
                         color: '#428cf4',
                         textDecoration: 'underline',
                     }}>

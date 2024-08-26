@@ -17,6 +17,7 @@ const input = path.join(cwd, 'src/index.ts');
 const extensions = ['.ts', '.tsx', '.mjs', '.js', '.jsx', '.json'];
 
 const externalPlugins = [
+    'react',
     'prismjs',
     'react-dom',
     'moment',
