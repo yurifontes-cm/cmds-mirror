@@ -32,7 +32,7 @@ const config = {
                     {
                         useBuiltIns: 'entry',
                         targets: {
-                            browsers: ['Chrome >= 60', 'Safari >= 10.1', 'iOS >= 10.3', 'Firefox >= 54', 'Edge >= 15'],
+                            browsers: ['> 1%', 'last 2 versions']
                         },
                     },
                 ],
@@ -41,7 +41,7 @@ const config = {
             sourceMap: 'inline',
             plugins: [
                 testModuleResolvers,
-                '@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'],
+                '@babel/plugin-transform-class-properties'],
             ignore: ['node_modules/(?!(@cm-utils/.+/.*?\\.js$))'],
         },
         legacy: {
@@ -52,7 +52,7 @@ const config = {
                         modules: false,
                         useBuiltIns: 'entry',
                         targets: {
-                            browsers: ['> 1%', 'last 2 versions', 'Firefox ESR'],
+                            browsers: ['> 1%', 'last 2 versions'],
                         },
                     },
                 ],
@@ -81,7 +81,7 @@ const config = {
         '@babel/preset-react',
     ],
 
-    plugins: ['@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread', 'transform-react-remove-prop-types'],
+    plugins: ['@babel/plugin-transform-class-properties', 'transform-react-remove-prop-types'],
     ignore: ['node_modules/(?!(@cm-utils/.+/.*?\\.js$))'],
 };
 

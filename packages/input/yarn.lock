@@ -16,13 +16,6 @@
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
-"@cmds/form-hint@8.0.0":
-  version "8.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/form-hint/-/form-hint-8.0.0.tgz#f530445ae86cfad053583c408076ff8360baecd8"
-  integrity sha512-57PQzNC+U7jtAz4Mt7pWWO00qI4fjX54nUOATL+h0AZjWt/NSNLq02RIvewDYcFa3pkbhCdwexeXaVktJH4hbg==
-  dependencies:
-    "@solar/react-preview-app" "^1.1.2"
-
 "@solar/react-input@^1.0.0":
   version "1.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-input/-/react-input-1.0.0.tgz#1082d4ced6be1e4b6dcda859c40016c92e1dc050"

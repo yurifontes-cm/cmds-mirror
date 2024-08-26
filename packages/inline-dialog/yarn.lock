@@ -104,15 +104,6 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/form-hint/-/form-hint-4.1.0.tgz#6285f38de87fa60db5936674045b9d5cac094f82"
   integrity sha512-VQYlDd0uKL6OFSrGGUlC/zCLaSlhDmSbQsldaA8mwjotzTTC4QlNr8XZBOn5zUP/mXFCbJ68ik1hzuH7g1aDww==
 
-"@cmds/icon@16.0.0":
-  version "16.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-16.0.0.tgz#71571562ea204133aac4a3966fd8373a54b7c9b2"
-  integrity sha512-/LQWi7MBFp6H/fvaOIWRw+4jgjIjdWe8Lk3LlSSe+jgngdm+qiZSDjMUivoz3ptU2Eearva3j/FuQy88aymDTQ==
-  dependencies:
-    "@cmds/css-internal" "^12.0.0"
-    "@solar/react-preview-app" "^1.1.2"
-    prop-types "^15.7.2"
-
 "@cmds/icon@^12.7.1":
   version "12.10.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.10.1.tgz#65b104a4a3f864427f4524e9424dc43005b41a59"
