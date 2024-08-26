@@ -3,18 +3,21 @@ import React from 'react';
 const SecondaryLinkExample = () => {
     return (
         <figure id="secondary-link">
-            <div style={{
+            <div
+                style={{
                 padding: '48px',
                 pointerEvents: 'none',
                 overflow: 'hidden',
                 position: 'relative',
             }}>
-                <div style={{
+                <div
+                    style={{
                     alignItems: 'center',
                     display: 'flex',
                     gap: '24px',
                 }}>
-                    <div style={{
+                    <div
+                        style={{
                         background: 'var(--cmds-g-button-primary-background-color)',
                         border: '1px solid transparent',
                         borderRadius: '3px',
@@ -26,7 +29,8 @@ const SecondaryLinkExample = () => {
                         lineHeight: '1',
                         padding: 'var(--cmds-interface-button-padding)',
                     }}>Save changes</div>
-                    <span style={{
+                    <span
+                        style={{
                         color: 'inherit',
                         textDecoration: 'underline',
                     }}>Cancel</span>

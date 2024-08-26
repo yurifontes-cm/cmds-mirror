@@ -28,23 +28,16 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
   integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
 
-"@cmds/button@^27.1.0":
-  version "27.1.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-27.1.0.tgz#2635f5f67870c9f43c073fc157297e3c962262c8"
-  integrity sha512-MZF7Z02BMsI0r8MTVBpjB6RzaS1y2CKqrwWcUI6nwL9QA4A+srzNkOO+9VMkSg4pckLLVzKuimUdVA3o4snJqw==
+"@cmds/css-internal@12.10.0":
+  version "12.10.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.10.0.tgz#03d4db5324b3817e3b1bb6634b5316fe34aa318a"
+  integrity sha512-2VpfMdZXsPw0cYLoo8xum6fpAEmSfMY5b3x/SGNBRu6rPqQAlxLgbmMAAp6qH7IfUHN75k1xzvTzi5Ls21f9/A==
   dependencies:
-    "@cmds/css-internal" "^12.4.0"
+    "@cm-utils/string-replace" "^3.2.0"
     "@solar/react-preview-app" "^1.1.2"
+    esm "^3.2.25"
 
-"@cmds/css-global@^23.4.0":
-  version "23.6.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-23.6.0.tgz#ca500a13f807c4fe98c7529f921303b0bf68ec78"
-  integrity sha512-UCgykXFEpDinu8GvrdrNC8P63fTh1yhJWZCcGACRBVV8QkGoqbxf4e9nMcbD6+qo/X2KuAdsz/85ycvdEI/1pA==
-  dependencies:
-    "@cmds/css-internal" "^12.9.0"
-    "@solar/react-preview-app" "^1.1.2"
-
-"@cmds/css-internal@12.9.0", "@cmds/css-internal@^12.0.0", "@cmds/css-internal@^12.4.0", "@cmds/css-internal@^12.7.0", "@cmds/css-internal@^12.9.0":
+"@cmds/css-internal@^12.0.0", "@cmds/css-internal@^12.7.0":
   version "12.9.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.9.0.tgz#a95d0a8920f30469670a33689efb874ed1ba3193"
   integrity sha512-KmmBvH64p1Bf9kpoTYXDOpDJVBUqMM//fEan4MGXiU+x/JxS2X4Uqr8pxroSxYcnY4AOeXdTFoxIXcivoJjGxw==
@@ -52,13 +45,6 @@
     "@cm-utils/string-replace" "^3.2.0"
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
-
-"@cmds/input@^22.0.0":
-  version "22.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/input/-/input-22.0.0.tgz#c3581332c6d8bf073748a4deeea5ea846586148c"
-  integrity sha512-SFyHp6qDQhsyPZq6+W47yMNQKiHkfd773e2BxX/9dmB6XWL2H94B7RLCKSLApy9tWPtBV17Pg8s2mg/Javcftw==
-  dependencies:
-    "@solar/react-preview-app" "^1.1.2"
 
 "@cmds/lozenge@^8.1.0":
   version "8.1.0"

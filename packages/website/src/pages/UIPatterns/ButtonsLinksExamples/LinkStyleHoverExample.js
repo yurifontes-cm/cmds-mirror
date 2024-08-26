@@ -4,6 +4,9 @@ import {tableActionsData, tableData} from '../TableData';
 import './LinkStyleHoverExample.css';
 
 const LinkStyleHoverExample = () => {
+
+    const onSelectChange = () => {};
+
     return (
         <figure id="link-style-hover">
             <div
