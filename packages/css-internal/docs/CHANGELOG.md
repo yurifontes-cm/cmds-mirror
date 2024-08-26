@@ -1,3 +1,6 @@
+#### 13.0.1 (26 Aug 2024)
+* Fix: move `/` in font declarations to maximize compatibility with Sass.
+
 #### 13.0.0 (26 Aug 2024)
 * Remove: `rem()` function calls from css-internal to ensure we don't conflict with the new `rem()` function in CSS.
 
