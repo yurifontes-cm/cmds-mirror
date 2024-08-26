@@ -1,7 +1,7 @@
-FROM node:20.13.1-bullseye
+FROM node:20.17-bookworm
 
-ENV TEAMCITY_VERSION 2017.1.1
-ENV NPM_CONFIG_LOGLEVEL warn
+ENV TEAMCITY_VERSION="2017.1.1"
+ENV NPM_CONFIG_LOGLEVEL="warn"
 
 COPY github_creds.pem /tmp/
 RUN yarn global add lerna@2.9.0
