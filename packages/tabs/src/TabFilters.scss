@@ -5,11 +5,11 @@
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     display: flex;
     flex-direction: column;
-    font-size: rem($cmds-g-font-size--base);
+    font-size: toRem($cmds-g-font-size--base);
 }
 
 .cmds-tab-filters__tabs {
-    padding-bottom: rem($cmds-g-space-base);
+    padding-bottom: toRem($cmds-g-space-base);
 }
 
 .cmds-tab-filters__select {
@@ -69,8 +69,8 @@
 
 .cmds-tab-filters__tab {
     border: var(--cmds-interface-tabs-lozenge-border, 1px solid transparent);
-    border-radius: rem($cmds-g-border-radius-small);
-    font-size: rem($cmds-g-font-size);
+    border-radius: toRem($cmds-g-border-radius-small);
+    font-size: toRem($cmds-g-font-size);
     outline: 0;
     text-align: left;
     transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease;
@@ -85,9 +85,9 @@
 }
 
 .cmds-tab-filters__tab-inner {
-    border-radius: rem($cmds-g-border-radius-small);
+    border-radius: toRem($cmds-g-border-radius-small);
     display: flex;
-    padding: rem($cmds-tabs-tab-label-spacing-vertical) rem($cmds-tabs-tab-label-spacing-horizontal);
+    padding: toRem($cmds-tabs-tab-label-spacing-vertical) toRem($cmds-tabs-tab-label-spacing-horizontal);
     z-index: 2;
 }
 
@@ -97,7 +97,7 @@
 }
 
 .cmds-tab-filters__supplementary-text {
-    margin-left: rem($cmds-g-space-tiny);
+    margin-left: toRem($cmds-g-space-tiny);
 }
 
 .cmds-tab-filters__title {

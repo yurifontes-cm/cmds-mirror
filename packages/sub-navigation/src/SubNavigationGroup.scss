@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 .cmds-sub-navigation-group ~ .cmds-sub-navigation-group {
-    padding-top: rem($cmds-sub-navigation-group-spacing-between);
+    padding-top: toRem($cmds-sub-navigation-group-spacing-between);
 }
 
 .cmds-sub-navigation-group .cmds-sub-navigation-group__name {
@@ -10,7 +10,7 @@
 }
 
 .cmds-sub-navigation-group.cmds-sub-navigation-group--base .cmds-sub-navigation-group__title {
-    margin-bottom: rem($cmds-sub-navigation-group-title-spacing);
+    margin-bottom: toRem($cmds-sub-navigation-group-title-spacing);
 }
 
 .cmds-sub-navigation-group.cmds-sub-navigation-group--accordion .cmds-sub-navigation-group__title {
@@ -31,12 +31,12 @@
 */
 
 .cmds-sub-navigation--responsive .cmds-sub-navigation-group__list {
-    padding-left: rem($cmds-g-space-tiny);
+    padding-left: toRem($cmds-g-space-tiny);
 }
 
 .cmds-sub-navigation--responsive .cmds-sub-navigation-group__title {
     border-bottom: 1px solid var(--cmds-g-color-border-secondary, $cmds-g-color-border-secondary);
-    padding: rem($cmds-g-space-tiny) 0;
+    padding: toRem($cmds-g-space-tiny) 0;
     width: 100%;
 }
 
@@ -46,11 +46,11 @@
     margin-bottom: 0;
 }
 
-@media screen and (min-width: rem($cmds-sub-navigation-general-breakpoint-medium)) {
+@media screen and (min-width: toRem($cmds-sub-navigation-general-breakpoint-medium)) {
     .cmds-sub-navigation--responsive
         .cmds-sub-navigation-group.cmds-sub-navigation-group--base
         .cmds-sub-navigation-group__title {
-        margin-bottom: rem($cmds-g-space-small);
+        margin-bottom: toRem($cmds-g-space-small);
     }
     .cmds-sub-navigation--responsive .cmds-sub-navigation-group__title {
         border-bottom: none;

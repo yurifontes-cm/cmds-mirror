@@ -13,8 +13,8 @@
 }
 
 .cmds-file-input {
-    --solar-interface-file-input-height: rem($cmds-file-input-height);
-    --solar-interface-file-input-min-height: rem($cmds-file-input-min-height);
+    --solar-interface-file-input-height: toRem($cmds-file-input-height);
+    --solar-interface-file-input-min-height: toRem($cmds-file-input-min-height);
 
     --solar-interface-file-input-background: var(
         --cmds-g-form-field-background-color,
@@ -23,8 +23,8 @@
     --solar-interface-file-input-text-color: var(--cmds-g-form-field-text-color, $cmds-g-form-field-text-color);
 
     --solar-interface-file-input-border-color: var(--cmds-g-form-field-border-color, $cmds-g-form-field-border-color);
-    --solar-interface-file-input-button-padding: rem($cmds-file-input-padding-vertical)
-        rem($cmds-file-input-padding-horizontal);
+    --solar-interface-file-input-button-padding: toRem($cmds-file-input-padding-vertical)
+        toRem($cmds-file-input-padding-horizontal);
     --solar-interface-file-input-button-background: var(--cmds-interface-file-input-button-background-color);
     --solar-interface-file-input-button-text-color: var(--cmds-interface-file-input-button-text-color);
 

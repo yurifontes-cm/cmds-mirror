@@ -243,75 +243,75 @@ $cmds-grid: (
 */
 
 .cmds-grid--gutter-v-x-small {
-    margin-top: rem(-$cmds-g-spacing-x-small);
+    margin-top: toRem(-$cmds-g-spacing-x-small);
 }
 
 .cmds-grid--gutter-v-x-small > .cmds-grid__item {
-    padding-top: rem($cmds-g-spacing-x-small);
+    padding-top: toRem($cmds-g-spacing-x-small);
 }
 
 .cmds-grid--gutter-v-small {
-    margin-top: rem(-$cmds-g-spacing-small);
+    margin-top: toRem(-$cmds-g-spacing-small);
 }
 
 .cmds-grid--gutter-v-small > .cmds-grid__item {
-    padding-top: rem($cmds-g-spacing-small);
+    padding-top: toRem($cmds-g-spacing-small);
 }
 
 .cmds-grid--gutter-v {
-    margin-top: rem(-$cmds-g-spacing);
+    margin-top: toRem(-$cmds-g-spacing);
 }
 
 .cmds-grid--gutter-v > .cmds-grid__item {
-    padding-top: rem($cmds-g-spacing);
+    padding-top: toRem($cmds-g-spacing);
 }
 
 .cmds-grid--gutter-v-large {
-    margin-top: rem(-$cmds-g-spacing-large);
+    margin-top: toRem(-$cmds-g-spacing-large);
 }
 
 .cmds-grid--gutter-v-large > .cmds-grid__item {
-    padding-top: rem($cmds-g-spacing-large);
+    padding-top: toRem($cmds-g-spacing-large);
 }
 
 .cmds-grid--gutter-v-x-large {
-    margin-top: rem(-$cmds-g-spacing-x-large);
+    margin-top: toRem(-$cmds-g-spacing-x-large);
 }
 
 .cmds-grid--gutter-v-x-large > .cmds-grid__item {
-    padding-top: rem($cmds-g-spacing-x-large);
+    padding-top: toRem($cmds-g-spacing-x-large);
 }
 
 .cmds-grid--gutter-v-2x-large {
-    margin-top: rem(-$cmds-g-spacing-2x-large);
+    margin-top: toRem(-$cmds-g-spacing-2x-large);
 }
 
 .cmds-grid--gutter-v-2x-large > .cmds-grid__item {
-    padding-top: rem($cmds-g-spacing-2x-large);
+    padding-top: toRem($cmds-g-spacing-2x-large);
 }
 
 .cmds-grid--gutter-v-3x-large {
-    margin-top: rem(-$cmds-g-spacing-3x-large);
+    margin-top: toRem(-$cmds-g-spacing-3x-large);
 }
 
 .cmds-grid--gutter-v-3x-large > .cmds-grid__item {
-    padding-top: rem($cmds-g-spacing-3x-large);
+    padding-top: toRem($cmds-g-spacing-3x-large);
 }
 
 .cmds-grid--gutter-v-4x-large {
-    margin-top: rem(-$cmds-g-spacing-4x-large);
+    margin-top: toRem(-$cmds-g-spacing-4x-large);
 }
 
 .cmds-grid--gutter-v-4x-large > .cmds-grid__item {
-    padding-top: rem($cmds-g-spacing-4x-large);
+    padding-top: toRem($cmds-g-spacing-4x-large);
 }
 
 .cmds-grid--gutter-v-5x-large {
-    margin-top: rem(-$cmds-g-spacing-5x-large);
+    margin-top: toRem(-$cmds-g-spacing-5x-large);
 }
 
 .cmds-grid--gutter-v-5x-large > .cmds-grid__item {
-    padding-top: rem($cmds-g-spacing-5x-large);
+    padding-top: toRem($cmds-g-spacing-5x-large);
 }
 
 /**
@@ -327,73 +327,73 @@ $cmds-grid: (
 */
 
 .cmds-grid--gutter-h-x-small {
-    margin-left: rem(-$cmds-g-spacing-x-small);
+    margin-left: toRem(-$cmds-g-spacing-x-small);
 }
 
 .cmds-grid--gutter-h-x-small > .cmds-grid__item {
-    padding-left: rem($cmds-g-spacing-x-small);
+    padding-left: toRem($cmds-g-spacing-x-small);
 }
 
 .cmds-grid--gutter-h-small {
-    margin-left: rem(-$cmds-g-spacing-small);
+    margin-left: toRem(-$cmds-g-spacing-small);
 }
 
 .cmds-grid--gutter-h-small > .cmds-grid__item {
-    padding-left: rem($cmds-g-spacing-small);
+    padding-left: toRem($cmds-g-spacing-small);
 }
 
 .cmds-grid--gutter-h {
-    margin-left: rem(-$cmds-g-spacing);
+    margin-left: toRem(-$cmds-g-spacing);
 }
 
 .cmds-grid--gutter-h > .cmds-grid__item {
-    padding-left: rem($cmds-g-spacing);
+    padding-left: toRem($cmds-g-spacing);
 }
 
 .cmds-grid--gutter-h-large {
-    margin-left: rem(-$cmds-g-spacing-large);
+    margin-left: toRem(-$cmds-g-spacing-large);
 }
 
 .cmds-grid--gutter-h-large > .cmds-grid__item {
-    padding-left: rem($cmds-g-spacing-large);
+    padding-left: toRem($cmds-g-spacing-large);
 }
 
 .cmds-grid--gutter-h-x-large {
-    margin-left: rem(-$cmds-g-spacing-x-large);
+    margin-left: toRem(-$cmds-g-spacing-x-large);
 }
 
 .cmds-grid--gutter-h-x-large > .cmds-grid__item {
-    padding-left: rem($cmds-g-spacing-x-large);
+    padding-left: toRem($cmds-g-spacing-x-large);
 }
 
 .cmds-grid--gutter-h-2x-large {
-    margin-left: rem(-$cmds-g-spacing-2x-large);
+    margin-left: toRem(-$cmds-g-spacing-2x-large);
 }
 
 .cmds-grid--gutter-h-2x-large > .cmds-grid__item {
-    padding-left: rem($cmds-g-spacing-2x-large);
+    padding-left: toRem($cmds-g-spacing-2x-large);
 }
 
 .cmds-grid--gutter-h-3x-large {
-    margin-left: rem(-$cmds-g-spacing-3x-large);
+    margin-left: toRem(-$cmds-g-spacing-3x-large);
 }
 
 .cmds-grid--gutter-h-3x-large > .cmds-grid__item {
-    padding-left: rem($cmds-g-spacing-3x-large);
+    padding-left: toRem($cmds-g-spacing-3x-large);
 }
 
 .cmds-grid--gutter-h-4x-large {
-    margin-left: rem(-$cmds-g-spacing-4x-large);
+    margin-left: toRem(-$cmds-g-spacing-4x-large);
 }
 
 .cmds-grid--gutter-h-4x-large > .cmds-grid__item {
-    padding-left: rem($cmds-g-spacing-4x-large);
+    padding-left: toRem($cmds-g-spacing-4x-large);
 }
 
 .cmds-grid--gutter-h-5x-large {
-    margin-left: rem(-$cmds-g-spacing-5x-large);
+    margin-left: toRem(-$cmds-g-spacing-5x-large);
 }
 
 .cmds-grid--gutter-h-5x-large > .cmds-grid__item {
-    padding-left: rem($cmds-g-spacing-5x-large);
+    padding-left: toRem($cmds-g-spacing-5x-large);
 }

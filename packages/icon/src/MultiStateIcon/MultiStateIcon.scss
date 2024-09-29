@@ -2,11 +2,11 @@
 @import '../ComponentVariables.scss';
 
 :root {
-    --cmds-interface-multi-state-icon-size-tiny: rem($cmds-icon-size-tiny);
-    --cmds-interface-multi-state-icon-size-small: rem($cmds-icon-size-small);
-    --cmds-interface-multi-state-icon-size-base: rem($cmds-icon-size-base);
-    --cmds-interface-multi-state-icon-size-medium: rem($cmds-icon-size-medium);
-    --cmds-interface-multi-state-icon-size-x-large: rem($cmds-icon-size-x-large);
+    --cmds-interface-multi-state-icon-size-tiny: toRem($cmds-icon-size-tiny);
+    --cmds-interface-multi-state-icon-size-small: toRem($cmds-icon-size-small);
+    --cmds-interface-multi-state-icon-size-base: toRem($cmds-icon-size-base);
+    --cmds-interface-multi-state-icon-size-medium: toRem($cmds-icon-size-medium);
+    --cmds-interface-multi-state-icon-size-x-large: toRem($cmds-icon-size-x-large);
     --cmds-interface-multi-state-icon-tick-transition: $cmds-multi-state-icon-tick-transition;
     --cmds-interface-multi-state-icon-tick-delay: $cmds-multi-state-icon-tick-delay;
 }

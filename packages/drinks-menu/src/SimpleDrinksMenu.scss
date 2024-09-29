@@ -5,7 +5,7 @@
  */
 
 :root {
-    --cmds-interface-simple-drinks-menu-panel-width: rem(480);
+    --cmds-interface-simple-drinks-menu-panel-width: toRem(480);
     --cmds-interface-simple-drinks-menu-control-button-infotip-width: 80px;
     --cmds-interface-simple-drinks-menu-control-button-infotip-position-left: calc(-40px + 22px);
     --cmds-interface-simple-drinks-menu-overlay-layer: $cmds-g-layer-overlay;
@@ -22,11 +22,11 @@ $cmds-simple-drinks-menu-panel-shadow: 0 2px 8px rgba(17, 19, 36, 0.18);
 $cmds-simple-drinks-menu-panel-header-height: 80;
 
 .cmds-simple-drinks-menu.cmds-simple-drinks-menu--small {
-    --cmds-interface-simple-drinks-menu-panel-width: rem(320);
+    --cmds-interface-simple-drinks-menu-panel-width: toRem(320);
 }
 
 .cmds-simple-drinks-menu.cmds-simple-drinks-menu--large {
-    --cmds-interface-simple-drinks-menu-panel-width: rem(640);
+    --cmds-interface-simple-drinks-menu-panel-width: toRem(640);
 }
 
 .cmds-simple-drinks-menu-overlay {
@@ -54,7 +54,7 @@ $cmds-simple-drinks-menu-panel-header-height: 80;
     background: var(--cmds-g-color-background-dialog);
     border-left: var(--cmds-interface-simple-drinks-menu-panel-border-left);
     box-shadow: var(--cmds-g-shadow-level-overlay, $cmds-simple-drinks-menu-panel-shadow);
-    font-size: rem($cmds-g-font-size--base);
+    font-size: toRem($cmds-g-font-size--base);
     height: 100vh;
     pointer-events: none;
     position: fixed;
@@ -88,30 +88,30 @@ $cmds-simple-drinks-menu-panel-header-height: 80;
     align-items: center;
     border-bottom: 1px solid var(--cmds-g-color-border-secondary);
     display: flex;
-    height: rem($cmds-simple-drinks-menu-panel-header-height);
+    height: toRem($cmds-simple-drinks-menu-panel-header-height);
     justify-content: space-between;
-    padding-left: rem($cmds-g-space-medium);
-    padding-right: rem($cmds-g-space-base);
+    padding-left: toRem($cmds-g-space-medium);
+    padding-right: toRem($cmds-g-space-base);
     position: relative;
     width: var(--cmds-interface-simple-drinks-menu-panel-width);
     z-index: $cmds-g-layer-2;
 }
 
 .cmds-simple-drinks-menu-panel.cmds-simple-drinks-menu-panel--secondary .cmds-simple-drinks-menu-panel__back-button {
-    margin-left: rem(-$cmds-g-space-tiny);
+    margin-left: toRem(-$cmds-g-space-tiny);
 }
 
 .cmds-simple-drinks-menu-panel__contents {
     height: var(--cmds-interface-simple-drinks-menu-panel-scrollable-height);
     overflow-y: auto;
-    padding-bottom: rem($cmds-g-space-base);
-    padding-top: rem($cmds-g-space-base);
+    padding-bottom: toRem($cmds-g-space-base);
+    padding-top: toRem($cmds-g-space-base);
 }
 
 .cmds-simple-drinks-menu-panel.cmds-simple-drinks-menu-panel--horizontal-spacing-medium
     .cmds-simple-drinks-menu-panel__contents {
-    padding-left: rem($cmds-g-space-medium);
-    padding-right: rem($cmds-g-space-medium);
+    padding-left: toRem($cmds-g-space-medium);
+    padding-right: toRem($cmds-g-space-medium);
 }
 
 .cmds-simple-drinks-menu-panel.cmds-simple-drinks-menu-panel--horizontal-spacing-none
@@ -121,7 +121,7 @@ $cmds-simple-drinks-menu-panel-header-height: 80;
 }
 
 .cmds-simple-drinks-menu-panel__contents-inner {
-    padding-bottom: rem($cmds-g-space-base);
+    padding-bottom: toRem($cmds-g-space-base);
 }
 
 .cmds-simple-drinks-menu-panel__control-button-wrapper,
@@ -166,9 +166,9 @@ $cmds-simple-drinks-menu-panel-header-height: 80;
 
 .cmds-simple-drinks-menu-panel__controls {
     display: flex;
-    margin-right: rem(-$cmds-g-space-tiny);
+    margin-right: toRem(-$cmds-g-space-tiny);
 }
 
 .cmds-simple-drinks-menu-panel__controls > * + * {
-    margin-left: rem($cmds-g-space-micro);
+    margin-left: toRem($cmds-g-space-micro);
 }

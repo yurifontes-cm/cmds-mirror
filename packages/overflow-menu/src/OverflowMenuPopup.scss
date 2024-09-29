@@ -17,14 +17,14 @@
     animation: $cmds-g-animation-reveal;
     background-color: var(--cmds-g-color-background-primary, $cmds-g-color-background-primary);
     border: 1px solid var(--cmds-g-color-border-primary, $cmds-g-color-border-primary);
-    border-radius: rem($cmds-overflow-menu-box-border-radius);
+    border-radius: toRem($cmds-overflow-menu-box-border-radius);
     bottom: var(--cmds-interface-overflow-menu-popup-bottom);
     box-shadow: var(--cmds-g-shadow-level-popup);
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
-    font-size: rem($cmds-overflow-menu-box-font-size);
+    font-size: toRem($cmds-overflow-menu-box-font-size);
     left: var(--cmds-interface-overflow-menu-popup-left);
     min-width: var(--cmds-interface-overflow-menu-popup-width);
-    padding: rem($cmds-overflow-menu-box-vertical-spacing) 0;
+    padding: toRem($cmds-overflow-menu-box-vertical-spacing) 0;
     position: absolute;
     right: var(--cmds-interface-overflow-menu-popup-right);
     top: var(--cmds-interface-overflow-menu-popup-top);

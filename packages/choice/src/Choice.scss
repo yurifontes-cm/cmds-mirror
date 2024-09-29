@@ -49,7 +49,7 @@
         $cmds-g-form-focus-outer-ring-color
     );
 
-    margin-bottom: rem($cmds-g-space-tiny);
+    margin-bottom: toRem($cmds-g-space-tiny);
     position: relative;
 }
 
@@ -58,7 +58,7 @@
 }
 
 .cmds-choice.cmds-choice--base-panel {
-    --solar-interface-choice-panel-label-padding: rem(24);
+    --solar-interface-choice-panel-label-padding: toRem(24);
 }
 
 .cmds-choice.cmds-choice--base-panel .cmds-choice__icon {
@@ -66,7 +66,7 @@
 }
 
 .cmds-choice.cmds-choice--panel {
-    --solar-interface-choice-panel-label-padding: rem(24);
+    --solar-interface-choice-panel-label-padding: toRem(24);
     --solar-interface-choice-panel-label-height: 100%;
     --solar-interface-choice-panel-label-align-items: start;
     display: var(--cmds-interface-choice-panel-display);
@@ -75,8 +75,8 @@
 }
 
 .cmds-choice.cmds-choice--compact-panel {
-    --solar-interface-choice-panel-label-padding: rem($cmds-g-space-mini) rem($cmds-g-space-medium)
-        rem($cmds-g-space-mini) rem($cmds-g-space-mini);
+    --solar-interface-choice-panel-label-padding: toRem($cmds-g-space-mini) toRem($cmds-g-space-medium)
+        toRem($cmds-g-space-mini) toRem($cmds-g-space-mini);
 }
 
 .cmds-choice.cmds-choice--panel .cmds-choice__icon {
@@ -92,8 +92,8 @@
     opacity: 0;
     pointer-events: none;
     position: absolute;
-    right: rem($cmds-g-space-base);
-    top: rem($cmds-g-space-base);
+    right: toRem($cmds-g-space-base);
+    top: toRem($cmds-g-space-base);
     transition: all $cmds-g-transition-instant $cmds-g-transition-ease;
     visibility: hidden;
 }
@@ -108,24 +108,24 @@
 }
 
 .cmds-choice--panel .cmds-choice-heading {
-    padding-right: rem($cmds-g-space-base);
+    padding-right: toRem($cmds-g-space-base);
 }
 
 .cmds-choice-heading {
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
-    font-size: rem($cmds-choice-heading-font-size);
+    font-size: toRem($cmds-choice-heading-font-size);
     font-weight: $cmds-choice-heading-font-weight;
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
 }
 
 .cmds-choice-description {
     color: var(--cmds-g-color-text-secondary, $cmds-g-color-text-secondary);
-    font-size: rem($cmds-choice-description-font-size);
+    font-size: toRem($cmds-choice-description-font-size);
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
 }
 
 .cmds-choice-heading + .cmds-choice-description {
-    margin-top: rem(8);
+    margin-top: toRem(8);
 }
 
 /**
@@ -135,7 +135,7 @@
     align-items: center;
     display: flex;
     justify-content: center;
-    left: rem(12);
+    left: toRem(12);
     position: absolute;
     top: 0;
     transform: translateY(-50%);

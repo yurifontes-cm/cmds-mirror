@@ -8,7 +8,7 @@
 html {
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     font-family: $cmds-g-font-family;
-    font-size: rem($cmds-g-font-size--base);
+    font-size: toRem($cmds-g-font-size--base);
     font-weight: $cmds-g-font-weight-normal;
     line-height: $cmds-g-line-height;
 }
@@ -17,56 +17,56 @@ html {
    ========================================================================= */
 .cmds-typography-title-xl {
     font-family: $cmds-g-font-family-open-sans;
-    font-size: rem(42);
+    font-size: toRem(42);
     font-weight: $cmds-g-font-weight-semi-bold;
     line-height: 1.19;
 }
 
 .cmds-typography-title-1 {
     font-family: $cmds-g-font-family-open-sans;
-    font-size: rem(36);
+    font-size: toRem(36);
     font-weight: $cmds-g-font-weight-semi-bold;
     line-height: 1.17;
 }
 
 .cmds-typography-title-2 {
     font-family: $cmds-g-font-family-open-sans;
-    font-size: rem(24);
+    font-size: toRem(24);
     font-weight: $cmds-g-font-weight-semi-bold;
     line-height: 1.42;
 }
 
 .cmds-typography-subtitle {
     font-family: $cmds-g-font-family-open-sans;
-    font-size: rem(18);
+    font-size: toRem(18);
     font-weight: $cmds-g-font-weight-semi-bold;
     line-height: 1.33;
 }
 
 .cmds-typography-body {
     font-family: $cmds-g-font-family;
-    font-size: rem(16);
+    font-size: toRem(16);
     font-weight: $cmds-g-font-weight--normal;
     line-height: 1.5;
 }
 
 .cmds-typography-small {
     font-family: $cmds-g-font-family;
-    font-size: rem(14);
+    font-size: toRem(14);
     font-weight: $cmds-g-font-weight--normal;
     line-height: 1.57;
 }
 
 .cmds-typography-mini {
     font-family: $cmds-g-font-family;
-    font-size: rem(12);
+    font-size: toRem(12);
     font-weight: $cmds-g-font-weight--normal;
     line-height: 1;
 }
 
 .cmds-typography-code {
     font-family: Courier, monospace;
-    font-size: rem(16);
+    font-size: toRem(16);
     font-weight: $cmds-g-font-weight--normal;
     line-height: 1.5;
 }
@@ -75,32 +75,32 @@ html {
 /* Font sizes
    ========================================================================= */
 .cmds-font-size--x-small:not(div):not(span) {
-    font-size: rem($cmds-g-font-size--x-small);
+    font-size: toRem($cmds-g-font-size--x-small);
 }
 
 // cant do  yet because of subject line rating
 .cmds-font-size--small:not(div):not(span) {
-    font-size: rem($cmds-g-font-size--small);
+    font-size: toRem($cmds-g-font-size--small);
 }
 
 .cmds-font-size--base:not(div):not(span) {
-    font-size: rem($cmds-g-font-size);
+    font-size: toRem($cmds-g-font-size);
 }
 
 .cmds-font-size--large:not(div):not(span) {
-    font-size: rem($cmds-g-font-size--large);
+    font-size: toRem($cmds-g-font-size--large);
 }
 
 .cmds-font-size--x-large:not(div):not(span) {
-    font-size: rem($cmds-g-font-size--x-large);
+    font-size: toRem($cmds-g-font-size--x-large);
 }
 
 .cmds-font-size--2x-large:not(div):not(span) {
-    font-size: rem($cmds-g-font-size--2x-large);
+    font-size: toRem($cmds-g-font-size--2x-large);
 }
 
 .cmds-font-size--3x-large:not(div):not(span) {
-    font-size: rem($cmds-g-font-size--3x-large);
+    font-size: toRem($cmds-g-font-size--3x-large);
 }
 
 /* Font weights.
@@ -117,23 +117,23 @@ html {
 /* Titles
    ========================================================================= */
 .cmds-title--x-large:not(div):not(span) {
-    font-size: rem($cmds-g-font-size--3x-large);
+    font-size: toRem($cmds-g-font-size--3x-large);
     font-weight: $cmds-g-font-weight--medium;
-    letter-spacing: rem(-0.25);
+    letter-spacing: toRem(-0.25);
     line-height: 1.19;
 }
 
 .cmds-title--large:not(div):not(span) {
-    font-size: rem($cmds-g-font-size--2x-large);
+    font-size: toRem($cmds-g-font-size--2x-large);
     font-weight: $cmds-g-font-weight--medium;
-    letter-spacing: rem(-0.28);
+    letter-spacing: toRem(-0.28);
     line-height: 1.16;
 }
 
 .cmds-title:not(div):not(span) {
-    font-size: rem($cmds-g-font-size--x-large);
+    font-size: toRem($cmds-g-font-size--x-large);
     font-weight: $cmds-g-font-weight--medium;
-    letter-spacing: rem(-0.25);
+    letter-spacing: toRem(-0.25);
     line-height: 1.42;
 }
 
@@ -147,22 +147,22 @@ h4,
 h5,
 h6 {
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
-    font-size: rem($cmds-g-font-size);
+    font-size: toRem($cmds-g-font-size);
     font-weight: $cmds-g-font-weight-normal;
     line-height: $cmds-g-line-height;
 }
 
 .cmds-heading-headline:not(div):not(span) {
-    font-size: rem($cmds-g-font-size-x-large);
+    font-size: toRem($cmds-g-font-size-x-large);
     font-weight: $cmds-g-font-weight-bold;
 }
 
 .cmds-heading-headline--large:not(div):not(span) {
-    font-size: rem($cmds-g-font-size-2x-large);
+    font-size: toRem($cmds-g-font-size-2x-large);
 }
 
 .cmds-heading-title:not(div):not(span) {
-    font-size: rem($cmds-g-font-size-large);
+    font-size: toRem($cmds-g-font-size-large);
 }
 
 .cmds-heading-sub-title:not(div):not(span) {
@@ -176,5 +176,5 @@ h6 {
 
 .cmds-heading-supplementary:not(div):not(span) {
     color: var(--cmds-g-color-text-supplementary, $cmds-g-color-text-supplementary);
-    font-size: rem($cmds-g-font-size-small);
+    font-size: toRem($cmds-g-font-size-small);
 }

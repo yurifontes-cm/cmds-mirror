@@ -25,7 +25,7 @@
 .cmds-docs-toggle__legend {
     cursor: pointer;
     font-size: var(--cmds-docs-font-size-14);
-    margin-right: rem(10);
+    margin-right: toRem(10);
 }
 
 .cmds-docs-toggle__label {

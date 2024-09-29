@@ -41,11 +41,11 @@
 .cmds-typeahead .cmds-typeahead__control {
     background-color: var(--cmds-g-form-field-background-color, $cmds-g-form-field-background-color);
     border: 0;
-    border-radius: rem($cmds-typeahead-border-radius);
+    border-radius: toRem($cmds-typeahead-border-radius);
     box-shadow: inset 0 0 0 1px var(--cmds-g-form-field-border-color, $cmds-g-form-field-border-color);
-    font-size: rem($cmds-typeahead-control-font-size);
+    font-size: toRem($cmds-typeahead-control-font-size);
     line-height: $cmds-typeahead-control-line-height;
-    min-height: rem($cmds-typeahead-control-min-height);
+    min-height: toRem($cmds-typeahead-control-min-height);
     outline: 0;
     transition: $cmds-typeahead-transition;
     width: 100%;
@@ -89,8 +89,8 @@
  */
 
 .cmds-typeahead .cmds-typeahead__value-container {
-    padding-left: rem($cmds-typeahead-value-container-horizontal-spacing);
-    padding-right: rem($cmds-typeahead-value-container-horizontal-spacing);
+    padding-left: toRem($cmds-typeahead-value-container-horizontal-spacing);
+    padding-right: toRem($cmds-typeahead-value-container-horizontal-spacing);
 }
 
 .cmds-typeahead .cmds-typeahead__multi-value {
@@ -135,11 +135,11 @@
 .cmds-typeahead .cmds-typeahead__menu {
     animation: $cmds-g-animation-reveal;
     background-color: var(--cmds-interface-typeahead-menu-background-color);
-    border-radius: rem($cmds-typeahead-menu-border-radius);
+    border-radius: toRem($cmds-typeahead-menu-border-radius);
     box-shadow: inset 0 0 0 1px var(--cmds-interface-typeahead-menu-border-color);
     color: var(--cmds-interface-typeahead-menu-text-color);
-    font-size: rem($cmds-typeahead-menu-font-size);
-    padding: rem($cmds-typeahead-menu-inside-spacing);
+    font-size: toRem($cmds-typeahead-menu-font-size);
+    padding: toRem($cmds-typeahead-menu-inside-spacing);
 }
 
 .cmds-typeahead .cmds-typeahead__option {
@@ -174,7 +174,7 @@
 .cmds-typeahead__connect-right .cmds-input,
 .cmds-typeahead__connect-right .cmds-select,
 .cmds-typeahead__connect-right .cmds-typeahead {
-    margin-left: rem($cmds-typeahead-connect-right-spacing);
+    margin-left: toRem($cmds-typeahead-connect-right-spacing);
 }
 
 /**

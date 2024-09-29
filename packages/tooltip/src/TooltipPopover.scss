@@ -12,14 +12,14 @@
 
 .cmds-tooltip-popover.cmds-tooltip-popover--tooltip {
     --solar-interface-tooltip-background-color: $cmds-tooltip-background-color;
-    --solar-interface-tooltip-border-radius: rem($cmds-tooltip-border-radius);
+    --solar-interface-tooltip-border-radius: toRem($cmds-tooltip-border-radius);
     --solar-interface-tooltip-border-thickness: 1px;
     --solar-interface-tooltip-border-color: $cmds-tooltip-border-color;
-    --solar-interface-tooltip-font-size: rem($cmds-tooltip-font-size);
-    --solar-interface-tooltip-padding: rem($cmds-tooltip-spacing-inside);
+    --solar-interface-tooltip-font-size: toRem($cmds-tooltip-font-size);
+    --solar-interface-tooltip-padding: toRem($cmds-tooltip-spacing-inside);
     --solar-interface-tooltip-shadow: var(--cmds-g-shadow-level-popup, $cmds-tooltip-shadow);
     --solar-interface-tooltip-text-color: $cmds-tooltip-text-color;
-    --solar-interface-tooltip-width: rem($cmds-tooltip-width);
+    --solar-interface-tooltip-width: toRem($cmds-tooltip-width);
     font-weight: normal;
     text-transform: none;
 }
@@ -41,5 +41,5 @@
  */
 
 .cmds-tooltip-popover > p:not(:last-child) {
-    margin-bottom: rem($cmds-g-spacing);
+    margin-bottom: toRem($cmds-g-spacing);
 }

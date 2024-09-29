@@ -2,8 +2,8 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-checkbox-spacing-between: rem($cmds-checkbox-spacing-between);
-    --cmds-interface-checkbox-label-font-size: rem($cmds-checkbox-label-font-size);
+    --cmds-interface-checkbox-spacing-between: toRem($cmds-checkbox-spacing-between);
+    --cmds-interface-checkbox-label-font-size: toRem($cmds-checkbox-label-font-size);
 }
 
 .cmds-checkbox {
@@ -56,13 +56,13 @@
         $cmds-g-form-focus-outer-ring-color
     );
     --solar-interface-checkbox-label-font-size: var(--cmds-interface-checkbox-label-font-size);
-    --solar-interface-checkbox-box-width: rem(16);
-    --solar-interface-checkbox-box-height: rem(16);
+    --solar-interface-checkbox-box-width: toRem(16);
+    --solar-interface-checkbox-box-height: toRem(16);
     --solar-interface-checkbox-tick-color: var(--cmds-g-form-control-tick-color, $cmds-g-form-control-tick-color);
-    --solar-interface-checkbox-tick-long-tail-length: rem(10);
-    --solar-interface-checkbox-tick-short-tail-length: rem(6);
-    --solar-interface-checkbox-tick-top: rem(2);
-    --solar-interface-checkbox-tick-weight: rem(2);
+    --solar-interface-checkbox-tick-long-tail-length: toRem(10);
+    --solar-interface-checkbox-tick-short-tail-length: toRem(6);
+    --solar-interface-checkbox-tick-top: toRem(2);
+    --solar-interface-checkbox-tick-weight: toRem(2);
 }
 
 /**
@@ -71,15 +71,15 @@
  **/
 
 .cmds-checkbox.cmds-checkbox--size-20 {
-    --solar-interface-checkbox-box-width: rem($cmds-checkbox-size-20);
-    --solar-interface-checkbox-box-height: rem($cmds-checkbox-size-20);
-    --solar-interface-checkbox-box-border-radius: rem($cmds-g-border-radius-small);
+    --solar-interface-checkbox-box-width: toRem($cmds-checkbox-size-20);
+    --solar-interface-checkbox-box-height: toRem($cmds-checkbox-size-20);
+    --solar-interface-checkbox-box-border-radius: toRem($cmds-g-border-radius-small);
     --solar-interface-checkbox-box-border-weight: 2px;
     --solar-interface-checkbox-box-top: 0;
     --solar-interface-checkbox-hover-box-border-weight: 2px;
-    --solar-interface-checkbox-tick-long-tail-length: rem(11);
-    --solar-interface-checkbox-tick-short-tail-length: rem(6);
-    --solar-interface-checkbox-tick-top: rem(4);
+    --solar-interface-checkbox-tick-long-tail-length: toRem(11);
+    --solar-interface-checkbox-tick-short-tail-length: toRem(6);
+    --solar-interface-checkbox-tick-top: toRem(4);
 }
 
 .cmds-checkbox + .cmds-checkbox {

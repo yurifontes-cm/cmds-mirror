@@ -27,7 +27,7 @@
     }
 
     .cmds-table.cmds-table--is-sticky .cmds-th {
-        height: rem($cmds-th-sticky-base-height);
+        height: toRem($cmds-th-sticky-base-height);
         position: relative; // [3]
         vertical-align: middle;
     }
@@ -45,6 +45,6 @@
 
     // sticky + density x-compact
     .cmds-table.cmds-table--density-x-compact.cmds-table--is-sticky .cmds-th {
-        height: rem($cmds-th-sticky-base-compact-height);
+        height: toRem($cmds-th-sticky-base-compact-height);
     }
 }

@@ -34,7 +34,7 @@
     border-top: var(--cmds-interface-spinner-weight) solid transparent;
     color: var(--cmds-interface-spinner-color);
     display: inline-block;
-    font-size: rem($cmds-spinner-base-font-size);
+    font-size: toRem($cmds-spinner-base-font-size);
     height: var(--cmds-interface-spinner-size);
     position: relative;
     width: var(--cmds-interface-spinner-size);

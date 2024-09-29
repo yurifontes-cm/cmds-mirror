@@ -3,15 +3,15 @@
 
 .cmds-calendar {
     background: var(--cmds-g-color-background-popup, $cmds-calendar-background);
-    border-radius: rem($cmds-calendar-border-radius);
+    border-radius: toRem($cmds-calendar-border-radius);
     overflow: hidden;
     pointer-events: none;
     position: relative;
-    width: rem($cmds-calendar-visible-width);
+    width: toRem($cmds-calendar-visible-width);
 }
 
 .cmds-calendar--months-two {
-    width: calc(rem($cmds-calendar-visible-width) * 2);
+    width: calc(toRem($cmds-calendar-visible-width) * 2);
 }
 
 /**
@@ -28,13 +28,13 @@
 
 .cmds-calendar__nav-button {
     border: 1px solid transparent;
-    border-radius: rem($cmds-calendar-day-button-border-radius);
+    border-radius: toRem($cmds-calendar-day-button-border-radius);
     color: var(--cmds-g-color-text-primary, $cmds-calendar-weekday-color);
     cursor: pointer;
     opacity: 0.6;
-    padding: rem($cmds-calendar-navigation-button-padding);
+    padding: toRem($cmds-calendar-navigation-button-padding);
     position: absolute;
-    top: rem($cmds-calendar-navigation-button-spacing-above);
+    top: toRem($cmds-calendar-navigation-button-spacing-above);
     transition: opacity 0.3s linear;
     z-index: $cmds-calendar-navigation-button-layer;
 }
@@ -62,12 +62,12 @@
 }
 
 .cmds-calendar__nav-button-previous {
-    left: rem($cmds-calendar-navigation-button-spacing-from-edge);
+    left: toRem($cmds-calendar-navigation-button-spacing-from-edge);
     transform: rotate(180deg);
 }
 
 .cmds-calendar__nav-button-next {
-    right: rem($cmds-calendar-navigation-button-spacing-from-edge);
+    right: toRem($cmds-calendar-navigation-button-spacing-from-edge);
 }
 .cmds-calendar__heading {
     color: var(--cmds-g-color-text-primary, $cmds-calendar-weekday-color);
@@ -78,7 +78,7 @@
 .cmds-calendar__weekday-heading {
     color: var(--cmds-g-color-text-primary, $cmds-calendar-weekday-color);
     font-weight: $cmds-calendar-weekday-font-weight;
-    padding: rem($cmds-calendar-weekday-inside-spacing);
+    padding: toRem($cmds-calendar-weekday-inside-spacing);
     text-align: center;
 }
 
@@ -87,7 +87,7 @@
  */
 
 .cmds-calendar__grid {
-    padding-top: rem($cmds-calendar-grid-spacing-above);
+    padding-top: toRem($cmds-calendar-grid-spacing-above);
     text-align: center;
 }
 
@@ -103,7 +103,7 @@
  * Each calendar display month
  */
 .cmds-calendar__display-month {
-    padding: rem($cmds-calendar-inner-spacing);
+    padding: toRem($cmds-calendar-inner-spacing);
     pointer-events: initial;
 }
 
@@ -111,7 +111,7 @@
  * 1. Somewhat of a hack to handle the non visible months height not affecting the visible months height.
  */
 .is-month-hidden.cmds-calendar__display-month {
-    max-height: rem(300); // [1]
+    max-height: toRem(300); // [1]
 }
 
 /**
@@ -132,21 +132,21 @@
 .cmds-calendar__day-button {
     color: var(--cmds-g-color-text-secondary, $cmds-g-color-text-secondary);
     cursor: pointer;
-    height: rem($cmds-calendar-day-button-size);
+    height: toRem($cmds-calendar-day-button-size);
     outline: none;
     pointer-events: initial;
-    width: rem($cmds-calendar-day-button-size);
+    width: toRem($cmds-calendar-day-button-size);
 }
 
 .cmds-calendar__day-button:hover {
     border: 1px solid var(--cmds-g-color-border-primary, $cmds-calendar-day-button-hover-border-color);
-    border-radius: rem($cmds-calendar-day-button-border-radius);
+    border-radius: toRem($cmds-calendar-day-button-border-radius);
     cursor: pointer;
 }
 
 .cmds-calendar__day-button:focus {
     background: var(--cmds-g-color-background-focus, $cmds-calendar-day-button-selected-background-color);
-    border-radius: rem($cmds-calendar-day-button-border-radius);
+    border-radius: toRem($cmds-calendar-day-button-border-radius);
     box-shadow: inset 0 0 0 0 rgba(0, 0, 0, 0), 0 0 0 2px var(--cmds-g-color-background-primary),
         0 0 0 4px var(--cmds-g-color-focus);
     color: var(--cmds-g-color-text-primary, $cmds-calendar-day-button-color);
@@ -162,14 +162,14 @@
 
 .cmds-calendar__day-button.is-current-selected-date {
     background: var(--cmds-g-color-selected, $cmds-calendar-day-button-current-background-color);
-    border-radius: rem($cmds-calendar-day-button-border-radius);
+    border-radius: toRem($cmds-calendar-day-button-border-radius);
     color: var(--cmds-g-color-text-primary, $cmds-calendar-day-button-color);
     outline: none;
 }
 
 .cmds-calendar__day-button.is-current-selected-date:focus {
     border: 1px solid var(--cmds-g-color-border-primary, $cmds-calendar-day-button-hover-border-color);
-    border-radius: rem($cmds-calendar-day-button-border-radius);
+    border-radius: toRem($cmds-calendar-day-button-border-radius);
     color: var(--cmds-g-color-text-primary, $cmds-calendar-day-button-color);
     outline: none;
 }
@@ -180,7 +180,7 @@
 
 .cmds-calendar__day-button.is-keyboard-active {
     // background: var(--cmds-g-color-selected, $cmds-calendar-day-button-current-background-color);
-    border-radius: rem($cmds-calendar-day-button-border-radius);
+    border-radius: toRem($cmds-calendar-day-button-border-radius);
     // color: var(--cmds-g-color-text-primary, $cmds-calendar-day-button-color);
     outline: none;
 }
@@ -188,7 +188,7 @@
 .cmds-calendar__day-button.is-selected-start-date,
 .cmds-calendar__day-button.is-selected-end-date {
     background: var(--cmds-g-color-selected, $cmds-calendar-day-button-current-background-color);
-    border-radius: rem($cmds-calendar-day-button-border-radius);
+    border-radius: toRem($cmds-calendar-day-button-border-radius);
     color: var(--cmds-g-color-text-primary, $cmds-calendar-day-button-color);
     outline: none;
 }

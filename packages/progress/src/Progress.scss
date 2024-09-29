@@ -7,8 +7,8 @@
     --cmds-interface-progress-background-color-secondary: $cmds-progress-secondary-background-color;
     --cmds-interface-progress-heading-text-color: inherit;
     --cmds-interface-progress-description-text-color: $cmds-g-color-text-secondary;
-    --cmds-interface-progress-bar-height: rem(10);
-    --cmds-interface-progress-bar-border-radius: rem($cmds-progress-bar-border-radius);
+    --cmds-interface-progress-bar-height: toRem(10);
+    --cmds-interface-progress-bar-border-radius: toRem($cmds-progress-bar-border-radius);
     --cmds-interface-progress-animation-name-pulsing: CMDSProgressPulsing;
     --cmds-interface-progress-animation-speed-pulsing: 1.25s;
     --cmds-interface-progress-animation-speed-infinite: 5s;
@@ -45,9 +45,9 @@
 
 .cmds-progress__heading {
     color: var(--cmds-interface-progress-heading-text-color);
-    font-size: rem($cmds-progress-heading-font-size);
+    font-size: toRem($cmds-progress-heading-font-size);
     font-weight: $cmds-progress-heading-font-weight;
-    margin-bottom: rem($cmds-progress-heading-spacing-below);
+    margin-bottom: toRem($cmds-progress-heading-spacing-below);
 }
 
 .cmds-progress__bar-inner {
@@ -141,5 +141,5 @@
 
 .cmds-progress__details {
     color: var(--cmds-interface-progress-description-text-color);
-    margin-top: rem($cmds-g-spacing-x-small);
+    margin-top: toRem($cmds-g-spacing-x-small);
 }

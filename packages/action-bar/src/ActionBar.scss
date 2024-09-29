@@ -3,9 +3,9 @@
 
 :root {
     --cmds-interface-action-bar-button-disabled-opacity: $cmds-g-opacity-disabled;
-    --cmds-interface-action-bar-font-size: rem($cmds-actionbar-font-size);
-    --cmds-interface-action-bar-description-left-padding: rem($cmds-g-space-small);
-    --cmds-interface-action-bar-button-padding: rem($cmds-g-space-small);
+    --cmds-interface-action-bar-font-size: toRem($cmds-actionbar-font-size);
+    --cmds-interface-action-bar-description-left-padding: toRem($cmds-g-space-small);
+    --cmds-interface-action-bar-button-padding: toRem($cmds-g-space-small);
 }
 
 /**
@@ -18,7 +18,7 @@
 .cmds-action-bar {
     background-color: var(--cmds-g-color-background-popup);
     border: 1px solid var(--cmds-g-color-border-secondary);
-    border-radius: rem($cmds-g-border-radius-small);
+    border-radius: toRem($cmds-g-border-radius-small);
     box-shadow: var(--cmds-g-shadow-level-popup);
     color: var(--cmds-g-color-text-primary);
     font-size: var(--cmds-interface-action-bar-font-size);

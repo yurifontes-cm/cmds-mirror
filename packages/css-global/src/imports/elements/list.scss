@@ -5,16 +5,16 @@
 
 .cmds-list {
     list-style-type: disc;
-    margin: rem($cmds-g-spacing-large) 0 rem($cmds-g-spacing-large) rem($cmds-g-spacing-2x-large);
+    margin: toRem($cmds-g-spacing-large) 0 toRem($cmds-g-spacing-large) toRem($cmds-g-spacing-2x-large);
 }
 
 .cmds-numbered-list {
     list-style-type: decimal;
-    margin: rem($cmds-g-spacing-large) 0 rem($cmds-g-spacing-large) rem($cmds-g-spacing-2x-large);
+    margin: toRem($cmds-g-spacing-large) 0 toRem($cmds-g-spacing-large) toRem($cmds-g-spacing-2x-large);
 }
 
 .cmds-numbered-list > li {
-    padding-left: rem($cmds-g-spacing-x-small);
+    padding-left: toRem($cmds-g-spacing-x-small);
 }
 
 .cmds-list .cmds-list,

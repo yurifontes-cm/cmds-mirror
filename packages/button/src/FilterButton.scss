@@ -4,7 +4,7 @@
 :root {
     --cmds-interface-filter-button-active-text-color: $cmds-g-button-secondary-text-color;
     --cmds-interface-filter-button-active-background-color: $cmds-g-color-light-grey;
-    --cmds-interface-filter-button-padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
+    --cmds-interface-filter-button-padding: toRem($cmds-button-padding-ends) toRem($cmds-button-padding-sides);
 }
 
 .cmds-filter-button {
@@ -20,7 +20,7 @@
 .cmds-filter-button__text-btn {
     background-color: var(--cmds-g-button-secondary-background-color, $cmds-g-button-secondary-background-color);
     border: 1px solid var(--cmds-g-button-secondary-border-color, $cmds-g-button-secondary-border-color);
-    border-radius: rem($cmds-button-border-radius);
+    border-radius: toRem($cmds-button-border-radius);
     color: var(--cmds-g-button-secondary-text-color, $cmds-g-button-secondary-text-color);
     font-weight: $cmds-g-font-weight-bold;
     line-height: 1;
@@ -31,7 +31,7 @@
     background-color: var(--cmds-interface-filter-button-active-background-color);
     border-color: transparent;
     color: var(--cmds-interface-filter-button-active-text-color);
-    padding-right: rem(44);
+    padding-right: toRem(44);
 }
 
 .cmds-filter-button__text-btn:hover {
@@ -69,7 +69,7 @@
     --cmds-g-form-focus-inner-ring-color: var(--cmds-interface-filter-button-active-background-color);
     line-height: 0;
     position: absolute;
-    right: rem($cmds-g-space-small);
+    right: toRem($cmds-g-space-small);
     top: 50%;
     transform: translateY(-50%);
 }

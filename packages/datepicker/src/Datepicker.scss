@@ -17,12 +17,12 @@
 }
 
 .cmds-datepicker__nav-prev {
-    left: rem(32);
+    left: toRem(32);
     transform: rotate(180deg);
 }
 
 .cmds-datepicker__nav-next {
-    right: rem(32);
+    right: toRem(32);
 }
 
 .cmds-datepicker__nav > svg {
@@ -47,8 +47,8 @@
 
 // Required until changing to Envelope icons
 .cmds-datepicker__clear svg {
-    height: rem($cmds-datepicker-icon-clear-size);
-    width: rem($cmds-datepicker-icon-clear-size);
+    height: toRem($cmds-datepicker-icon-clear-size);
+    width: toRem($cmds-datepicker-icon-clear-size);
 }
 
 /**
@@ -62,7 +62,7 @@
 .cmds-datepicker__nav {
     opacity: 0.6;
     position: absolute;
-    top: rem(36);
+    top: toRem(36);
     z-index: 10;
 }
 
@@ -70,13 +70,13 @@
     animation: $cmds-g-animation-reveal;
     background: var(--cmds-g-color-background-popup);
     border: 1px solid var(--cmds-g-color-background-popup);
-    border-radius: rem($cmds-datepicker-calendar-border-radius);
+    border-radius: toRem($cmds-datepicker-calendar-border-radius);
     box-shadow: var(--cmds-g-shadow-level-popup);
-    height: rem($cmds-datepicker-calendar-height);
-    margin-top: rem($cmds-datepicker-calendar-top-offset);
-    min-height: rem($cmds-datepicker-calendar-min-height);
+    height: toRem($cmds-datepicker-calendar-height);
+    margin-top: toRem($cmds-datepicker-calendar-top-offset);
+    min-height: toRem($cmds-datepicker-calendar-min-height);
     overflow: hidden;
-    padding: rem($cmds-datepicker-calendar-inside-spacing);
+    padding: toRem($cmds-datepicker-calendar-inside-spacing);
     position: absolute;
     width: $cmds-datepicker-width;
     z-index: $cmds-datepicker-calendar-zindex-layer; // [1]
@@ -93,11 +93,11 @@
 }
 
 .cmds-datepicker__calendar {
-    padding: rem($cmds-datepicker-calendar-inside-spacing);
+    padding: toRem($cmds-datepicker-calendar-inside-spacing);
 }
 
 .cmds-datepicker__calendar-table {
-    margin-top: rem(10);
+    margin-top: toRem(10);
 }
 
 .cmds-datepicker__monthtitle {
@@ -107,14 +107,14 @@
 .cmds-datepicker__weekday {
     color: var(--cmds-g-color-text-secondary, #64748d);
     font-weight: $cmds-datepicker-weekday-font-weight;
-    padding: rem($cmds-datepicker-weekday-inside-spacing);
+    padding: toRem($cmds-datepicker-weekday-inside-spacing);
     text-align: center;
 }
 
 .cmds-datepicker__day--btn {
-    height: rem($cmds-datepicker-day-button-size);
+    height: toRem($cmds-datepicker-day-button-size);
     outline: none;
-    width: rem($cmds-datepicker-day-button-size);
+    width: toRem($cmds-datepicker-day-button-size);
 }
 
 .cmds-datepicker__day--btn:disabled {
@@ -123,12 +123,12 @@
 
 .cmds-datepicker__day--btn:hover {
     border: 1px solid $cmds-datepicker-day-button-hover-border-color;
-    border-radius: rem($cmds-datepicker-day-button-border-radius);
+    border-radius: toRem($cmds-datepicker-day-button-border-radius);
 }
 
 .cmds-datepicker__day--btn.is-current {
     background: $cmds-datepicker-day-button-current-background-color;
-    border-radius: rem($cmds-datepicker-day-button-border-radius);
+    border-radius: toRem($cmds-datepicker-day-button-border-radius);
     color: var(--cmds-g-color-text-primary, #000);
     outline: none;
 }
@@ -139,7 +139,7 @@
 
 .cmds-datepicker__day--btn.is-selected {
     background: $cmds-datepicker-day-button-selected-background-color;
-    border-radius: rem($cmds-datepicker-day-button-border-radius);
+    border-radius: toRem($cmds-datepicker-day-button-border-radius);
     color: var(--cmds-g-color-text-primary, #000);
     outline: none;
 }
