@@ -6,11 +6,16 @@
     --cmds-overflow-menu-trigger-border: 1px solid transparent;
     --cmds-overflow-menu-trigger-border-radius: rem($cmds-overflow-menu-border-radius);
     --cmds-overflow-menu-trigger-padding: rem($cmds-overflow-menu-icon-padding);
+    --cmds-overflow-menu-layer: 1;
 }
 
 .cmds-overflow-menu {
     display: inline-block;
     position: relative;
+}
+
+.cmds-overflow-menu.is-active {
+    z-index: var(--cmds-overflow-menu-layer);
 }
 
 .cmds-overflow-menu__trigger {

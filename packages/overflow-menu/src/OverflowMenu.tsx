@@ -287,6 +287,7 @@ const OverflowMenu= ({
 
     const classList = classNames({
         'cmds-overflow-menu': true,
+        'is-active': activeProperty,
         [`cmds-overflow-menu--default-position-${position}`]: position,
         [`cmds-overflow-menu--available-space-top`]: hasSpaceTop,
         [`cmds-overflow-menu--available-space-bottom`]: hasSpaceBottom,
@@ -316,7 +317,7 @@ const OverflowMenu= ({
         disabled: isDisabled ? true : undefined,
         'aria-haspopup': true,
         'aria-controls': prependedId,
-        'aria-expanded': isActive,
+        'aria-expanded': activeProperty,
         onKeyUp: handleButtonKeyUp,
         onKeyDown: handleButtonKeyDown,
         onClick: toggleMenu,
@@ -362,7 +363,7 @@ const OverflowMenu= ({
                         className: classNames(
                             {
                                 [`qa-button-${triggerId}`]: true,
-                                'is-active': isActive,
+                                'is-active': activeProperty,
                                 'cmds-overflow-menu__trigger': !buttonSlot.props.className,
                                 [`${buttonSlot.props.className}`]: buttonSlot.props.className,
                                 [`js-overflow-menu-trigger-${prependedId}`]: true,
