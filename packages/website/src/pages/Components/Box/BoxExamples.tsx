@@ -3,7 +3,6 @@ import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {Box} from '@cmds/box';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -60,6 +59,21 @@ const controls = [
             {
                 name: 'Dark',
                 id: 'dark',
+            },
+        ],
+    },
+    {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Enclosed',
+                id: 'enclosed',
             },
         ],
     },
@@ -130,14 +144,14 @@ const appearanceContent = {
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
  */
-const mappedOptions: {[key: string]: (state: any) => void} = {};
+const mappedOptions: { [key: string]: (state: any) => void } = {};
 
 const LightContent = () => {
     return (
         <React.Fragment>
             <h2 className="cmds-heading-sub-title">Send your first email</h2>
             <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
-            <Button id="create" onClick={() => {}} appearance="flat-primary">
+            <Button id="create" onClick={() => { }} appearance="flat-primary">
                 Create campaign
             </Button>
         </React.Fragment>
@@ -158,6 +172,7 @@ const BoxExamples = () => {
         appearance: 'light',
         spacing: 'medium',
         isDismissible: false,
+        type: 'default',
     });
 
     useEffect(() => {
@@ -178,6 +193,7 @@ const BoxExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -221,8 +237,9 @@ const BoxExamples = () => {
                                         rightSpacing: exampleState.rightSpacing,
                                         bottomSpacing: exampleState.bottomSpacing,
                                         leftSpacing: exampleState.leftSpacing,
+                                        type: exampleState.type,
                                     }}
-                                    onClose={exampleState.isDismissible ? () => {} : undefined}>
+                                    onClose={exampleState.isDismissible ? () => { } : undefined}>
                                     <Spacing between="base">
                                         {exampleState.appearance === 'light' ? <LightContent /> : <DarkContent />}
                                     </Spacing>
@@ -258,33 +275,28 @@ const Example = () => {
     return (
         <Box
             id="example-box"
-            spacing="${exampleState.spacing}" // specific top/left/bottom/right override this ${
-                    exampleState.topSpacing !== undefined
+            spacing="${exampleState.spacing}" // specific top/left/bottom/right override this ${exampleState.topSpacing !== undefined
                         ? `
             topSpacing="${exampleState.topSpacing}"`
                         : ``
-                }${
-                    exampleState.bottomSpacing !== undefined
+                    }${exampleState.bottomSpacing !== undefined
                         ? `
             bottomSpacing="${exampleState.bottomSpacing}"`
                         : ``
-                }${
-                    exampleState.leftSpacing !== undefined
+                    }${exampleState.leftSpacing !== undefined
                         ? `
             leftSpacing="${exampleState.leftSpacing}"`
                         : ``
-                }${
-                    exampleState.rightSpacing !== undefined
+                    }${exampleState.rightSpacing !== undefined
                         ? `
             rightSpacing="${exampleState.rightSpacing}"`
                         : ``
-                }
-            appearance="${exampleState.appearance}"${
-                    exampleState.isDismissible
+                    }
+            appearance="${exampleState.appearance}"${exampleState.isDismissible
                         ? `
             onClose={() => {setActive(!isActive)}} // use a hook`
                         : ''
-                }
+                    }
         >
             ${boxChildren.children}
         </Box>

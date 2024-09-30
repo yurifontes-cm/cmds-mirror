@@ -22,6 +22,7 @@ const BoxDocument = ({routeProps}: any) => {
                         </p>
                         <p>Boxes have spacing properties that allow spacing to be applied on the inside of
                            the component on all four sides, or on each side individually.</p>
+                        <p>The enclosed type is designed to be used for nested boxes, and should only be used in nested cases.</p>
                     </Guideline>
                 }
                 exampleSlot={<BoxExamples />}
