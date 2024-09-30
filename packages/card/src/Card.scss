@@ -297,8 +297,8 @@
     --solar-interface-checkbox-focus-box-border-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
     --solar-interface-checkbox-box-border-weight: 2px;
     --solar-interface-checkbox-hover-box-border-weight: var(--solar-interface-checkbox-box-border-weight);
-    --solar-interface-checkbox-box-height: px($cmds-card-checkbox-size);
-    --solar-interface-checkbox-box-width: px($cmds-card-checkbox-size);
+    --solar-interface-checkbox-box-height: toPx($cmds-card-checkbox-size);
+    --solar-interface-checkbox-box-width: toPx($cmds-card-checkbox-size);
     --solar-interface-checkbox-tick-top: 4px;
     --solar-interface-checkbox-tick-short-tail-length: 6px;
     --solar-interface-checkbox-tick-long-tail-length: 11px;

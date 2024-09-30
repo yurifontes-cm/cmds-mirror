@@ -2,9 +2,9 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-spinner-weight: em($cmds-spinner-thickness);
+    --cmds-interface-spinner-weight: toEm($cmds-spinner-thickness);
     --cmds-interface-spinner-color: $cmds-spinner-color;
-    --cmds-interface-spinner-size: em($cmds-spinner-size);
+    --cmds-interface-spinner-size: toEm($cmds-spinner-size);
 }
 
 .cmds-spinner {
@@ -42,7 +42,7 @@
 
 .cmds-spinner--large .cmds-spinner__indicator,
 .cmds-spinner--full .cmds-spinner__indicator {
-    font-size: em($cmds-spinner-large-font-size);
+    font-size: toEm($cmds-spinner-large-font-size);
 }
 
 @keyframes spin {

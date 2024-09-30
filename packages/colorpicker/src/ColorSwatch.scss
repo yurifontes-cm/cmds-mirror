@@ -2,8 +2,8 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-colorpicker-swatch-size: px($cmds-colorpicker-output-size); // 32
-    --cmds-interface-colorpicker-swatch-border-radius: px($cmds-colorpicker-inner-border-radius); // 3px
+    --cmds-interface-colorpicker-swatch-size: toPx($cmds-colorpicker-output-size); // 32
+    --cmds-interface-colorpicker-swatch-border-radius: toPx($cmds-colorpicker-inner-border-radius); // 3px
     --cmds-interface-colorpicker-swatch-border-horizontal: 1px solid rgba(0, 0, 0, 0.2);
     --cmds-interface-colorpicker-swatch-border-bottom: 1px solid rgba(0, 0, 0, 0.25);
     --cmds-interface-colorpicker-swatch-border-top: 1px solid rgba(0, 0, 0, 0.15);

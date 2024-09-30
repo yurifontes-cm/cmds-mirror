@@ -43,13 +43,13 @@ $cmds-button-transform-pressed: translateY(1px);
 
 .cmds-g-button {
     border: 1px solid transparent;
-    border-radius: px($cmds-button-border-radius);
+    border-radius: toPx($cmds-button-border-radius);
     box-shadow: none;
     display: inline-block;
     font-weight: $cmds-g-font-weight-bold;
     line-height: 1; // [1]
     outline: 0;
-    padding: px($cmds-button-padding-ends) px($cmds-button-padding-sides);
+    padding: toPx($cmds-button-padding-ends) px($cmds-button-padding-sides);
     text-decoration: none;
     // stylelint-disable-next-line max-line-length
     transition: background-color 0.1s cubic-bezier(0.42, 0, 1, 1),
@@ -124,9 +124,9 @@ $cmds-button-transform-pressed: translateY(1px);
  */
 
 .cmds-g-button.cmds-g-button--small {
-    font-size: px($cmds-button-small-font-size);
+    font-size: toPx($cmds-button-small-font-size);
     // stylelint-disable-next-line max-line-length
-    padding: px($cmds-button-small-padding-ends) px($cmds-button-small-padding-sides);
+    padding: toPx($cmds-button-small-padding-ends) px($cmds-button-small-padding-sides);
 }
 
 /**

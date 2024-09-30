@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-overflow-menu-popup-width: px(255);
+    --cmds-interface-overflow-menu-popup-width: toPx(255);
     --cmds-interface-overflow-menu-popup-top: auto;
     --cmds-interface-overflow-menu-popup-left: auto;
     --cmds-interface-overflow-menu-popup-right: auto;

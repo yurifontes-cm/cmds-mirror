@@ -44,7 +44,7 @@
 }
 
 .cmds-calendar-picker__input {
-    min-height: px($cmds-g-form-min-height);
+    min-height: toPx($cmds-g-form-min-height);
 }
 
 .cmds-calendarpicker__inner {
@@ -55,14 +55,14 @@
     bottom: 0;
     font-size: 0;
     position: absolute;
-    right: px(8);
-    top: px(8);
+    right: toPx(8);
+    top: toPx(8);
 }
 
 .cmds-calendarpicker__clear-button {
     background: transparent;
-    border-radius: px(2);
-    padding: px(8);
+    border-radius: toPx(2);
+    padding: toPx(8);
     transition: background 0.3s ease;
 }
 
@@ -77,11 +77,11 @@
 
 .cmds-calendarpicker.cmds-calendarpicker--viewport-top {
     --cmds-calendarpicker-popup-top: auto;
-    --cmds-calendarpicker-popup-bottom: px(47);
+    --cmds-calendarpicker-popup-bottom: toPx(47);
 }
 
 .cmds-calendarpicker.cmds-calendarpicker--viewport-bottom {
-    --cmds-calendarpicker-popup-top: px(47);
+    --cmds-calendarpicker-popup-top: toPx(47);
     --cmds-calendarpicker-popup-bottom: auto;
 }
 
@@ -92,5 +92,5 @@
 
 .cmds-calendarpicker.cmds-calendarpicker--viewport-right {
     --cmds-calendarpicker-popup-left: auto;
-    --cmds-calendarpicker-popup-right: px(0);
+    --cmds-calendarpicker-popup-right: toPx(0);
 }
