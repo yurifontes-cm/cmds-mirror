@@ -58,12 +58,16 @@ export interface SwatchPickerProps {
      */
     hueSliderOrientation?: 'horizontal' | 'vertical';
     /**
+     * Configure the output type of the colorpicker
+     */
+    outputType?: 'hex' | 'hexalpha';
+    /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
 }
 
-const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
+const SwatchPicker = ({buttonSlot, outputType = 'hex', id, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
 
     const triggerButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -71,6 +75,7 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
 
     const [isColorpickerActive, setColorpickerActive] = useState(false);
 
+    const [opacity, setOpacity] = useState(100);
     const [lastValidColor, setLastValidColor] = useState('#000000');
     const [pickerVerticalDirection, setPickerVerticalDirection] = useState('bottom');
     const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
@@ -89,7 +94,7 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
 
     }, [color]);
 
-    const handleColorchange = (newColor: string) => {
+    const handleColorChange = (newColor: string) => {
         if (!isColorpickerActive) {
             setColorpickerActive(true);
         }
@@ -266,9 +271,9 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
                     }}>
                         {beforeMapSlot}
                         <div className="cmds-colorpicker__panel-input-group">
-                            <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={handleColorchange} color={color} />
+                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={handleColorChange} color={color} opacity={opacity} outputType={outputType} />
                             <div className="cmds-colorpicker__panel-input">
-                                <ColorInput onChange={handleColorchange} color={color} id={`cmds-colorpicker-input-${id}`} />
+                                <ColorInput onChange={handleColorChange} color={color} id={`cmds-colorpicker-input-${id}`} />
                             </div>
                         </div>
                         {afterMapSlot}

@@ -117,7 +117,7 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
 
     const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode} = exampleState;
 
-    console.log('exampleState: ', exampleState);
+    // console.log('exampleState: ', exampleState);
 
     const updateColorWithRGB = (rgbString) => {
 

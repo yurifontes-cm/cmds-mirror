@@ -17,17 +17,21 @@ export interface ColorPanelProps extends ColorPickerHTMLAttributes {
   color: string;
   onChange: (newColor: string) => void;
   hueSliderOrientation?: 'horizontal' | 'vertical';
+  opacity: number;
+  outputType: string;
 }
 
 const ColorPanel = ({
   color = '#000',
   onChange,
   hueSliderOrientation = 'horizontal',
+  outputType,
+  opacity,
 }: ColorPanelProps) => {
 
   const normalizedColor = normalizeColorInput(color);
 
-  const [hsva, updateHsva] = useColorConversion(normalizedColor, onChange);
+  const [hsva, updateHsva] = useColorConversion(normalizedColor, outputType, opacity, onChange);
 
   return (
       <div

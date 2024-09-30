@@ -175,10 +175,12 @@ export const getViewportData = (popupElement: HTMLElement, triggerElement: HTMLE
   return viewportDetails;
 };
 
-const hexToHexAlpha = (color: string, percentage: number): string => {
+export const hexToHexAlpha = (color: string, percentage: number): string => {
     const decimal = `0${Math.round(255 * (percentage / 100)).toString(16)}`.slice(-2).toUpperCase();
 
-    return color + decimal;
+    const value = color + decimal;
+
+    return (value).toLowerCase();
   };
 
 interface GetColorOutputProps {
@@ -186,10 +188,11 @@ interface GetColorOutputProps {
   hex: string;
   opacity?: number;
 }
-export const getColorOutput = ({hex, opacity = 1, outputType = 'hex'}: GetColorOutputProps) => {
 
-  if (outputType === 'hexalpha') {
-    return hexToHexAlpha(hex, (opacity * 100));
+export const getColorOutput = ({hex, opacity = 100, outputType = 'hex'}: GetColorOutputProps) => {
+
+  if (outputType === 'hexalpha' && hex.length === 7) {
+    return hexToHexAlpha(hex, (opacity));
   }
 
   return hex;

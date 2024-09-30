@@ -68,21 +68,29 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
     const inputRef = useRef<HTMLInputElement>(null);
     const popupRef = useRef<HTMLDivElement>(null);
 
+    const [opacity, setOpacity] = useState(100);
     const [isColorpickerActive, setColorpickerActive] = useState(false);
     const [lastValidColor, setLastValidColor] = useState('#000000');
     const [pickerVerticalDirection, setPickerVerticalDirection] = useState('bottom');
     const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
 
-    const isColorValid = (colorString: string) => {
+    const isColorValid = (colorString: string, colorOutput: string = 'hex') => {
+
+        if (colorOutput === 'hexalpha') {
+            return colorString.startsWith('#') && (colorString.length === 7 || colorString.length === 9);
+        }
+
         return colorString.startsWith('#') && (colorString.length === 7 || colorString.length === 4);
     }
 
     useEffect(() => {
 
-        const normalizedColor = normalizeColorInput(color)
+        const normalizedColor = normalizeColorInput(color);
 
-        if (isColorValid(normalizedColor)) {
-            setLastValidColor(normalizedColor);
+        const parsedColor = getColorOutput({hex: normalizedColor, outputType, opacity});
+
+        if (isColorValid(parsedColor, outputType)) {
+            setLastValidColor(parsedColor);
         }
 
     }, [color]);
@@ -92,10 +100,7 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
             setColorpickerActive(true);
         }
 
-        const parsedColor = getColorOutput({hex: newColor, outputType});
-
-        console.log('new color: ', parsedColor);
-        onChange(parsedColor);
+        onChange(newColor);
     }
 
     const activatePicker = () => {
@@ -109,12 +114,12 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
 
         const normalizedColor = normalizeColorInput(color);
 
-        if (!isColorValid(normalizedColor)) {
+        const parsedColor = getColorOutput({hex: normalizedColor, outputType, opacity});
+
+        if (!isColorValid(parsedColor, outputType)) {
             onChange(lastValidColor);
             return;
         }
-
-        const parsedColor = getColorOutput({hex: normalizedColor, outputType});
 
         onChange(parsedColor);
     }
@@ -123,13 +128,13 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
 
         const normalizedColor = normalizeColorInput(color);
 
+        const parsedColor = getColorOutput({hex: normalizedColor, outputType, opacity});
+
         // if we don't get a hex value from above - we know it's not valid
-        if (!isColorValid(normalizedColor)) {
+        if (!isColorValid(parsedColor, outputType)) {
             onChange(lastValidColor);
             return;
         }
-
-        const parsedColor = getColorOutput({hex: normalizedColor, outputType});
 
         onChange(parsedColor);
 
@@ -241,7 +246,7 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
                             }
                     }}>
                         {beforeMapSlot}
-                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={handleColorChange} color={color} />
+                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={handleColorChange} color={color} opacity={opacity} outputType={outputType} />
                         {afterMapSlot}
                     </ColorPopup>
                     </ReactClickOutside> : null}
