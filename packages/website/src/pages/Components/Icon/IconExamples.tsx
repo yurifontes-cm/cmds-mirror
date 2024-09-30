@@ -98,7 +98,39 @@ const controls = [
                 name: 'Tick',
                 id: 'tick',
             },
-        ]
+        ],
+    },
+    {
+        name: 'Preset (overrides color)',
+        id: 'colorPreset',
+        viewCategories: ['component-icon'],
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Success',
+                id: 'status-success',
+            },
+            {
+                name: 'Error',
+                id: 'status-error',
+            },
+            {
+                name: 'Warning',
+                id: 'status-warning',
+            },
+            {
+                name: 'Info',
+                id: 'status-info',
+            },
+            {
+                name: 'Brand',
+                id: 'brand',
+            },
+        ],
     },
     {
         name: 'State',
@@ -443,6 +475,7 @@ const IconExamples = () => {
         symbol: 'star',
         state: 'active',
         isExactSize: false,
+        colorPreset: undefined,
     });
 
     useEffect(() => {
@@ -486,6 +519,8 @@ const IconExamples = () => {
         });
         // any time exampleState changes, change the url
     }, [exampleState]);
+
+    const {colorPreset} = exampleState;
 
     const IconByType: {[key: string]: any} = {
         // BackIcon,
@@ -606,6 +641,7 @@ export {Example};`;
             <Tag
                 color={exampleState.color}
                 size={exampleState.size}
+                colorPreset={colorPreset !== 'none' ? colorPreset : undefined}
                 isExactSize={exampleState.isExactSize}
                 {...specialProps}
             />,
