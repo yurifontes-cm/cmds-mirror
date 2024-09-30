@@ -173,7 +173,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
         setOutputColor(rgbToHex(rgbAsArray));
     }
 
-    const {variant} = exampleState;
+    const {variant, outputType} = exampleState;
 
 
 
@@ -198,6 +198,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
                 hideLabel={!exampleState.label}
                 id="example"
                 color={outputColor}
+                outputType={outputType}
                 onOpenPicker={() => {
                     setPickerActive(true);
                 }}
