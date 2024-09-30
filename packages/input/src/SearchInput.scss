@@ -30,7 +30,7 @@
     );
 
     line-height: $cmds-input-line-height;
-    min-height: rem($cmds-input-min-height);
+    min-height: toRem($cmds-input-min-height);
 }
 
 .cmds-search-input__field:focus {
@@ -53,7 +53,7 @@
 }
 
 .cmds-search-input__field {
-    padding-right: rem($cmds-input-icon-position-right-spacing);
+    padding-right: toRem($cmds-input-icon-position-right-spacing);
 }
 
 .cmds-search-input-icon {
@@ -61,14 +61,14 @@
     left: auto;
     line-height: 0; // [1]
     position: absolute;
-    right: rem($cmds-input-icon-position-offset);
+    right: toRem($cmds-input-icon-position-offset);
     top: 50%;
     transform: translateY(-50%);
     z-index: $cmds-input-icon-zindex-layer; // [2]
 }
 
 .cmds-search-input-icon.cmds-search-input-icon--is-button {
-    right: rem($cmds-search-input-icon-button-position-offset);
+    right: toRem($cmds-search-input-icon-button-position-offset);
 }
 
 .cmds-search-input-icon svg {
@@ -89,11 +89,11 @@
 }
 
 .cmds-search-input__connect-right-inner + * {
-    margin-left: rem($cmds-input-connect-right-spacing);
+    margin-left: toRem($cmds-input-connect-right-spacing);
 }
 
 .cmds-search-input__connect-right > .cmds-input {
-    font-size: rem($cmds-input-connect-right-font-size);
+    font-size: toRem($cmds-input-connect-right-font-size);
 }
 
 .cmds-search-input__connect-right > .cmds-input:focus {
@@ -103,7 +103,7 @@
 
 .cmds-search-input__connect-right > .cmds-button {
     align-self: flex-start;
-    height: rem(
+    height: toRem(
         $cmds-g-input-min-height
     ); // this could potentially be removed if it’s baked into the button, but is needed for now
 }

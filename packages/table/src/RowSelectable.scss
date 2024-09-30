@@ -57,20 +57,20 @@
     --solar-interface-checkbox-box-border-weight: 2px;
     --solar-interface-checkbox-hover-box-border-weight: var(--solar-interface-checkbox-box-border-weight);
     --solar-interface-checkbox-box-top: 0;
-    --solar-interface-checkbox-box-height: rem(20);
-    --solar-interface-checkbox-box-width: rem(20);
+    --solar-interface-checkbox-box-height: toRem(20);
+    --solar-interface-checkbox-box-width: toRem(20);
 
     --solar-interface-checkbox-tick-color: var(--cmds-g-form-control-tick-color, $cmds-g-form-control-tick-color);
-    --solar-interface-checkbox-tick-top: rem(4);
-    --solar-interface-checkbox-tick-short-tail-length: rem(6);
-    --solar-interface-checkbox-tick-long-tail-length: rem(11);
-    --solar-interface-checkbox-tick-weight: rem(2);
+    --solar-interface-checkbox-tick-top: toRem(4);
+    --solar-interface-checkbox-tick-short-tail-length: toRem(6);
+    --solar-interface-checkbox-tick-long-tail-length: toRem(11);
+    --solar-interface-checkbox-tick-weight: toRem(2);
 }
 
 .cmds-tr.is-selectable .cmds-td {
-    height: rem($cmds-td-height); // [2]
-    padding-bottom: rem($cmds-table-tr-selectable-td-vertical-spacing);
-    padding-top: rem($cmds-table-tr-selectable-td-vertical-spacing);
+    height: toRem($cmds-td-height); // [2]
+    padding-bottom: toRem($cmds-table-tr-selectable-td-vertical-spacing);
+    padding-top: toRem($cmds-table-tr-selectable-td-vertical-spacing);
 }
 
 .cmds-tr.is-selectable .cmds-td:nth-child(2) {
@@ -82,7 +82,7 @@
     display: flex;
     height: 100%;
     justify-content: center;
-    padding-right: rem($cmds-table-tr-selectable-checkbox-right-spacing);
+    padding-right: toRem($cmds-table-tr-selectable-checkbox-right-spacing);
 }
 
 .cmds-tr.is-selectable.is-selectable--hidden .cmds-td__checkbox {

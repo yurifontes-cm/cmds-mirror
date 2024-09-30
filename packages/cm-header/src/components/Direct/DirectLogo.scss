@@ -10,12 +10,12 @@ $cmds-cm-header-direct-logo-svg-width: 22;
     display: flex;
     height: $cm-header-logo-height;
     margin-left: 0;
-    max-width: rem($cmds-cm-header-direct-logo-max-width);
+    max-width: toRem($cmds-cm-header-direct-logo-max-width);
     order: 1;
     outline: 0;
     overflow: hidden;
-    padding-left: rem($cmds-g-space-small);
-    padding-right: rem($cmds-g-space-small);
+    padding-left: toRem($cmds-g-space-small);
+    padding-right: toRem($cmds-g-space-small);
     text-decoration: none;
     transition: background $cmds-g-transition-instant $cmds-g-transition-ease;
 }
@@ -23,14 +23,14 @@ $cmds-cm-header-direct-logo-svg-width: 22;
 @media (min-width: $cm-header-small-screen-breakpoint) {
     .cmds-header-direct-logo {
         order: unset;
-        margin-left: rem(-$cmds-g-space-small);
+        margin-left: toRem(-$cmds-g-space-small);
     }
 }
 
 .cmds-header-direct-logo__svg {
     color: $cm-brand-purple;
-    height: rem($cmds-cm-header-direct-logo-svg-height);
-    width: rem($cmds-cm-header-direct-logo-svg-width);
+    height: toRem($cmds-cm-header-direct-logo-svg-height);
+    width: toRem($cmds-cm-header-direct-logo-svg-width);
 }
 
 .cmds-header-direct-logo:focus {

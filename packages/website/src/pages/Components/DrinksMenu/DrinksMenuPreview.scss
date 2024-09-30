@@ -14,7 +14,7 @@ $c-suggestion-item-indicator-width: 8;
 
 .c-suggestion-item {
     border: 1px solid $cmds-g-color-border-primary-light;
-    border-radius: rem($cmds-g-border-radius-small);
+    border-radius: toRem($cmds-g-border-radius-small);
     transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
@@ -31,16 +31,16 @@ $c-suggestion-item-indicator-width: 8;
 
 .c-suggestion-item__inner {
     display: flex;
-    padding: rem($cmds-g-space-small);
+    padding: toRem($cmds-g-space-small);
 }
 
 .c-suggestion-item__indicator {
     flex-shrink: 0;
-    margin-right: rem($cmds-g-space-tiny);
+    margin-right: toRem($cmds-g-space-tiny);
     border-radius: 50%;
-    height: rem($c-suggestion-item-indicator-height);
-    margin-top: rem(1);
-    width: rem($c-suggestion-item-indicator-height);
+    height: toRem($c-suggestion-item-indicator-height);
+    margin-top: toRem(1);
+    width: toRem($c-suggestion-item-indicator-height);
 }
 
 .c-suggestion-item.c-suggestion-item--issue {
@@ -60,7 +60,7 @@ $c-suggestion-item-indicator-width: 8;
 }
 
 .c-suggestion-item__label {
-    margin-bottom: rem($cmds-g-space-small);
+    margin-bottom: toRem($cmds-g-space-small);
     text-transform: uppercase;
 }
 

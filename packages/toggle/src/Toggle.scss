@@ -16,13 +16,13 @@
     --solar-interface-toggle-font-size: 1rem;
 
     --solar-interface-toggle-track-background-color: var(--cmds-interface-toggle-track-background-color);
-    --solar-interface-toggle-height: rem($cmds-toggle-height);
-    --solar-interface-toggle-width: rem($cmds-toggle-width);
+    --solar-interface-toggle-height: toRem($cmds-toggle-height);
+    --solar-interface-toggle-width: toRem($cmds-toggle-width);
 
     --solar-interface-toggle-gap: 10px;
 
     --solar-interface-toggle-thumb-background-color: var(--cmds-interface-toggle-thumb-background-color);
-    --solar-interface-toggle-thumb-size: rem($cmds-toggle-nib-size);
+    --solar-interface-toggle-thumb-size: toRem($cmds-toggle-nib-size);
     --solar-interface-toggle-thumb-box-shadow: $cmds-toggle-nib-shadow;
     --solar-interface-toggle-thumb-transform: translateX(-0.5625rem);
 
@@ -62,7 +62,7 @@
 }
 
 .cmds-toggle.cmds-toggle--orientation-default .cmds-toggle__label {
-    margin-right: rem(10);
+    margin-right: toRem(10);
 }
 
 .cmds-toggle__label {

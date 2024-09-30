@@ -25,15 +25,15 @@
 }
 
 .cmds-tabs__tab {
-    font-size: rem($cmds-tabs-tab-label-font-size);
-    margin-right: rem($cmds-tabs-tab-spacing-right);
+    font-size: toRem($cmds-tabs-tab-label-font-size);
+    margin-right: toRem($cmds-tabs-tab-spacing-right);
     text-align: left;
 }
 
 .cmds-tabs__tab-inner {
-    border-bottom: rem($cmds-tabs-tab-label-border-thickness) solid transparent;
+    border-bottom: toRem($cmds-tabs-tab-label-border-thickness) solid transparent;
     display: block;
-    padding: rem($cmds-tabs-tab-label-spacing-vertical) rem($cmds-tabs-tab-label-spacing-horizontal);
+    padding: toRem($cmds-tabs-tab-label-spacing-vertical) toRem($cmds-tabs-tab-label-spacing-horizontal);
 }
 
 .cmds-tabs__tab:focus-visible {
@@ -45,7 +45,7 @@
 }
 
 .cmds-tabs__tab.is-active .cmds-tabs__tab-inner {
-    border-bottom: rem($cmds-tabs-tab-label-border-thickness) solid currentColor;
+    border-bottom: toRem($cmds-tabs-tab-label-border-thickness) solid currentColor;
 }
 
 .cmds-tabs__tab.is-active .cmds-tabs__title {
@@ -54,7 +54,7 @@
 
 .cmds-tabs__panel {
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
-    padding-top: rem($cmds-tabs-panel-spacing-above);
+    padding-top: toRem($cmds-tabs-panel-spacing-above);
 }
 
 .cmds-tabs__panel.cmds-tabs__panel--top-spacing-none {
@@ -80,12 +80,12 @@
 
 .cmds-tabs.cmds-tabs--appearance-lozenge {
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
-    font-size: rem($cmds-g-font-size--base);
+    font-size: toRem($cmds-g-font-size--base);
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab-list {
     border-bottom: 1px solid var(--cmds-g-color-border-primary, $cmds-g-color-border-primary);
-    padding-bottom: rem($cmds-g-space-base);
+    padding-bottom: toRem($cmds-g-space-base);
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab {
@@ -94,7 +94,7 @@
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab-inner {
     border: var(--cmds-interface-tabs-lozenge-border, 1px solid transparent);
-    border-radius: rem($cmds-g-border-radius-small);
+    border-radius: toRem($cmds-g-border-radius-small);
     display: flex;
     transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease;
 }
@@ -104,7 +104,7 @@
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__title + .cmds-tabs__supplementary {
-    margin-left: rem($cmds-g-space-tiny);
+    margin-left: toRem($cmds-g-space-tiny);
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab.is-active .cmds-tabs__tab-inner,
@@ -129,7 +129,7 @@
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__panel {
-    padding-top: rem($cmds-g-space-base);
+    padding-top: toRem($cmds-g-space-base);
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__panel.cmds-tabs__panel--top-spacing-none {

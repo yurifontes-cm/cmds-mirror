@@ -17,16 +17,16 @@
 }
 
 .cmds-avatar.cmds-avatar--size-small {
-    --solar-interface-avatar-size: rem($cmds-avatar-size-small-dimensions);
-    --solar-interface-avatar-font-size: rem($cmds-avatar-size-small-font-size);
+    --solar-interface-avatar-size: toRem($cmds-avatar-size-small-dimensions);
+    --solar-interface-avatar-font-size: toRem($cmds-avatar-size-small-font-size);
 }
 
 .cmds-avatar.cmds-avatar--size-base {
-    --solar-interface-avatar-size: rem($cmds-avatar-size-base-dimensions);
+    --solar-interface-avatar-size: toRem($cmds-avatar-size-base-dimensions);
 }
 
 .cmds-avatar.cmds-avatar--size-large {
-    --solar-interface-avatar-size: rem($cmds-avatar-size-large-dimensions);
+    --solar-interface-avatar-size: toRem($cmds-avatar-size-large-dimensions);
 }
 
 .cmds-avatar.cmds-avatar--is-inactive {

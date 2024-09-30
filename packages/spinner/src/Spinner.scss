@@ -2,9 +2,9 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-spinner-weight: em($cmds-spinner-thickness);
+    --cmds-interface-spinner-weight: toEm($cmds-spinner-thickness);
     --cmds-interface-spinner-color: $cmds-spinner-color;
-    --cmds-interface-spinner-size: em($cmds-spinner-size);
+    --cmds-interface-spinner-size: toEm($cmds-spinner-size);
 }
 
 .cmds-spinner {
@@ -34,7 +34,7 @@
     border-top: var(--cmds-interface-spinner-weight) solid transparent;
     color: var(--cmds-interface-spinner-color);
     display: inline-block;
-    font-size: rem($cmds-spinner-base-font-size);
+    font-size: toRem($cmds-spinner-base-font-size);
     height: var(--cmds-interface-spinner-size);
     position: relative;
     width: var(--cmds-interface-spinner-size);
@@ -42,7 +42,7 @@
 
 .cmds-spinner--large .cmds-spinner__indicator,
 .cmds-spinner--full .cmds-spinner__indicator {
-    font-size: em($cmds-spinner-large-font-size);
+    font-size: toEm($cmds-spinner-large-font-size);
 }
 
 @keyframes spin {

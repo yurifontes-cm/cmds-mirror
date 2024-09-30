@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-tooltip-controlled-vertical-offset: rem($cmds-g-space-small);
+    --cmds-interface-tooltip-controlled-vertical-offset: toRem($cmds-g-space-small);
 }
 
 .cmds-tooltip-controlled {
@@ -45,7 +45,7 @@
 
 .cmds-tooltip-controlled.cmds-tooltip-controlled--is-left.cmds-tooltip-controlled--position-right-middle
     .cmds-tooltip-controlled__popover {
-    margin-right: rem($cmds-g-space-small);
+    margin-right: toRem($cmds-g-space-small);
 }
 
 .cmds-tooltip-controlled.cmds-tooltip-controlled--is-right .cmds-tooltip-controlled__popover {
@@ -54,7 +54,7 @@
 
 .cmds-tooltip-controlled.cmds-tooltip-controlled--is-right.cmds-tooltip-controlled--position-left-middle
     .cmds-tooltip-controlled__popover {
-    margin-left: rem($cmds-g-space-small);
+    margin-left: toRem($cmds-g-space-small);
 }
 
 .cmds-tooltip-controlled.cmds-tooltip-controlled--is-above.cmds-tooltip-controlled--position-bottom-center
@@ -86,7 +86,7 @@
 }
 
 .cmds-tooltip-controlled.cmds-tooltip-controlled--position-right-middle .cmds-tooltip-controlled__popover {
-    margin-left: rem($cmds-g-space-small);
+    margin-left: toRem($cmds-g-space-small);
     top: 50%;
     transform: translateY(-50%);
 }
@@ -97,7 +97,7 @@
 }
 
 .cmds-tooltip-controlled.cmds-tooltip-controlled--position-left-middle .cmds-tooltip-controlled__popover {
-    margin-right: rem($cmds-g-space-small);
+    margin-right: toRem($cmds-g-space-small);
     top: 50%;
     transform: translateY(-50%);
 }

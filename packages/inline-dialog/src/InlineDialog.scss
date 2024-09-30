@@ -3,7 +3,7 @@
 
 :root {
     --cmds-interface-inline-dialog-box-animation: $cmds-g-animation-reveal;
-    --cmds-interface-inline-dialog-font-size: rem($cmds-g-font-size);
+    --cmds-interface-inline-dialog-font-size: toRem($cmds-g-font-size);
     --cmds-interface-inline-dialog-z-index: $cmds-inline-dialog-layer;
 }
 
@@ -22,7 +22,7 @@
     animation: var(--cmds-interface-inline-dialog-box-animation);
     background-color: var(--cmds-g-color-background-popup);
     border: 1px solid var(--cmds-g-color-border-primary);
-    border-radius: rem($cmds-inline-dialog-box-border-radius);
+    border-radius: toRem($cmds-inline-dialog-box-border-radius);
     box-shadow: var(--cmds-g-shadow-level-popup, $cmds-inline-dialog-box-shadow);
     color: var(--cmds-g-color-text-primary, $cmds-g-color-text-primary);
     font-size: var(--cmds-interface-inline-dialog-font-size);

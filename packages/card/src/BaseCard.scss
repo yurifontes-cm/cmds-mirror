@@ -2,19 +2,19 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-base-card-border-radius: rem($cmds-card-border-radius);
+    --cmds-interface-base-card-border-radius: toRem($cmds-card-border-radius);
     --cmds-interface-base-card-background-color: $cmds-card-background-color;
     --cmds-interface-base-card-border-color: $cmds-card-border-color;
     --cmds-interface-base-card-box-shadow: $cmds-card-box-shadow;
     --cmds-interface-base-card-transition: border $cmds-g-transition-instant $cmds-g-transition-ease-in-out,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
     --cmds-interface-base-card-text-color: $cmds-card-text-color;
-    --cmds-interface-base-card-width: rem($cmds-card-width);
-    --cmds-interface-base-card-thumbnail-height: rem($cmds-card-thumbnail-height-small);
+    --cmds-interface-base-card-width: toRem($cmds-card-width);
+    --cmds-interface-base-card-thumbnail-height: toRem($cmds-card-thumbnail-height-small);
     --cmds-interface-base-card-thumbnail-width: 100%;
     --cmds-interface-base-card-thumbnail-background-color: $cmds-card-thumbnail-background-color;
     --cmds-interface-base-card-thumbnail-text-color: $cmds-card-thumbnail-slot-text-color;
-    --cmds-interface-base-card-spacing: rem($cmds-card-content-spacing);
+    --cmds-interface-base-card-spacing: toRem($cmds-card-content-spacing);
 }
 
 /**
@@ -70,7 +70,7 @@
     align-self: center;
     color: var(--cmds-interface-base-card-thumbnail-text-color);
     display: flex;
-    font-size: rem($cmds-card-thumbnail-slot-font-size);
+    font-size: toRem($cmds-card-thumbnail-slot-font-size);
 }
 
 .cmds-base-card__thumbnail-inner:focus {

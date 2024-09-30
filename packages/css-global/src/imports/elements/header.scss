@@ -5,6 +5,6 @@
 .cmds-header {
     box-shadow: 0 1px 0 rgba($cmds-g-color-black, 0.08),
                 0 4px 0 rgba($cmds-g-color-black, 0.03);
-    padding-bottom: rem($cmds-g-spacing-small);
-    padding-top: rem($cmds-g-spacing-small);
+    padding-bottom: toRem($cmds-g-spacing-small);
+    padding-top: toRem($cmds-g-spacing-small);
 }

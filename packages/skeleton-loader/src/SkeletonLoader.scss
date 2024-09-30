@@ -4,7 +4,7 @@
 // did not include legacy skeleton loader in variables
 
 :root {
-    --cmds-interface-skeleton-loader-row-spacing: rem($cmds-skeleton-loader-row-spacing);
+    --cmds-interface-skeleton-loader-row-spacing: toRem($cmds-skeleton-loader-row-spacing);
     --cmds-interface-skeleton-loader-row-item-background-color: $cmds-skeleton-loader-row-item-background-color;
     --cmds-interface-skeleton-loader-row-item-gradient-color-1: $cmds-skeleton-loader-row-item-gradient-color-1;
     --cmds-interface-skeleton-loader-row-item-gradient-color-2: $cmds-skeleton-loader-row-item-gradient-color-2;
@@ -15,7 +15,7 @@
 }
 
 .cmds-skeleton-loader__row > * + * {
-    margin-left: rem($cmds-skeleton-loader-row-left-spacing);
+    margin-left: toRem($cmds-skeleton-loader-row-left-spacing);
 }
 
 .cmds-skeleton-loader__row + .cmds-skeleton-loader__row {
@@ -35,7 +35,7 @@
     background-size: 300% 100%;
     content: '';
     display: flex;
-    height: rem($cmds-skeleton-loader-row-item-height); // 12px – needs to be phased out
+    height: toRem($cmds-skeleton-loader-row-item-height); // 12px – needs to be phased out
 }
 
 @keyframes shimmer {

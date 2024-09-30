@@ -38,6 +38,6 @@
 */
 @media (max-width: 800px) {
     .c-preview-mq {
-        --cmds-spacing-interface-large: rem($cmds-g-space-small);
+        --cmds-spacing-interface-large: toRem($cmds-g-space-small);
     }
 }

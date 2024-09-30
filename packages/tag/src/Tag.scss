@@ -2,28 +2,28 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-tag-group-gap: rem($cmds-tag-grid-spacing);
+    --cmds-interface-tag-group-gap: toRem($cmds-tag-grid-spacing);
     --cmds-interface-tag-background-color: $cmds-g-color-light-grey;
-    --cmds-interface-tag-border-radius: rem($cmds-tag-border-radius);
-    --cmds-interface-tag-font-size: rem($cmds-tag-font-size);
+    --cmds-interface-tag-border-radius: toRem($cmds-tag-border-radius);
+    --cmds-interface-tag-font-size: toRem($cmds-tag-font-size);
     --cmds-interface-tag-text-color: $cmds-tag-text-color;
     --cmds-interface-tag-line-height: 1;
-    --cmds-interface-tag-label-height: rem($cmds-tag-height);
-    --cmds-interface-tag-label-padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
+    --cmds-interface-tag-label-height: toRem($cmds-tag-height);
+    --cmds-interface-tag-label-padding: toRem($cmds-tag-label-padding-vertical) toRem($cmds-tag-label-padding-horizontal);
     --cmds-interface-tag-label-transition: $cmds-tag-label-transition;
-    --cmds-interface-tag-remove-button-padding: rem(7) rem(6);
+    --cmds-interface-tag-remove-button-padding: toRem(7) toRem(6);
     --cmds-interface-tag-remove-button-transition: $cmds-tag-delete-button-transition;
     --cmds-interface-tag-remove-button-hover-text-color: $cmds-tag-delete-button-hover-text-color;
     --cmds-interface-tag-add-button-background-color: $cmds-g-color-light-grey;
     --cmds-interface-tag-add-button-text-color: $cmds-tag-add-button-text-color;
     --cmds-interface-tag-add-button-hover-background-color: $cmds-tag-hover-background-color;
     --cmds-interface-tag-add-button-hover-text-color: $cmds-tag-add-button-text-color;
-    --cmds-interface-tag-add-button-padding: rem($cmds-tag-label-padding-vertical)
-        rem($cmds-tag-label-padding-horizontal);
-    --cmds-interface-tag-add-button-padding-small: rem($cmds-tag-label-padding-vertical) rem(6);
-    --cmds-interface-tag-add-button-icon-size: rem(12);
+    --cmds-interface-tag-add-button-padding: toRem($cmds-tag-label-padding-vertical)
+        toRem($cmds-tag-label-padding-horizontal);
+    --cmds-interface-tag-add-button-padding-small: toRem($cmds-tag-label-padding-vertical) toRem(6);
+    --cmds-interface-tag-add-button-icon-size: toRem(12);
     --cmds-interface-tag-add-button-line-height: 1;
-    --cmds-interface-tag-add-button-inner-gap: rem($cmds-g-space-micro);
+    --cmds-interface-tag-add-button-inner-gap: toRem($cmds-g-space-micro);
     --cmds-interface-tag-add-button-transition: $cmds-tag-add-button-transition;
     --cmds-interface-tag-hover-background-color: $cmds-tag-hover-background-color;
     --cmds-interface-tag-hover-text-color: $cmds-tag-text-color;

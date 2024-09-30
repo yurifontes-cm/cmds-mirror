@@ -41,15 +41,15 @@
 }
 
 .cmds-g-layout-grouping {
-    gap: rem($cmds-g-space-base);
+    gap: toRem($cmds-g-space-base);
 }   
 
 .cmds-g-layout-grouping.cmds-g-layout-grouping--small {
-    gap: rem($cmds-g-space-small);
+    gap: toRem($cmds-g-space-small);
 }
 
 .cmds-g-layout-grouping.cmds-g-layout-grouping--tiny {
-    gap: rem($cmds-g-space-tiny);
+    gap: toRem($cmds-g-space-tiny);
 }
 
 .cmds-g-layout-grouping.cmds-g-layout-grouping--wrap {
@@ -61,59 +61,59 @@
  */
 
 .cmds-g-layout-contain-192 {
-    max-width: rem(192);
+    max-width: toRem(192);
 }
 
 .cmds-g-layout-contain-232 {
-    max-width: rem(232);
+    max-width: toRem(232);
 }
 
 .cmds-g-layout-contain-304 {
-    max-width: rem(304);
+    max-width: toRem(304);
 }
 
 .cmds-g-layout-contain-320 {
-    max-width: rem(320);
+    max-width: toRem(320);
 }
 
 .cmds-g-layout-contain-400 {
-    max-width: rem(480);
+    max-width: toRem(480);
 }
 
 .cmds-g-layout-contain-480 {
-    max-width: rem(480);
+    max-width: toRem(480);
 }
 
 .cmds-g-layout-contain-560 {
-    max-width: rem(560);
+    max-width: toRem(560);
 }
 
 .cmds-g-layout-contain-664 {
-    max-width: rem(664);
+    max-width: toRem(664);
 }
 
 .cmds-g-layout-contain-768 {
-    max-width: rem(768);
+    max-width: toRem(768);
 }
 
 .cmds-g-layout-contain-800 {
-    max-width: rem(800);
+    max-width: toRem(800);
 }
 
 .cmds-g-layout-contain-896 {
-    max-width: rem(896);
+    max-width: toRem(896);
 }
 
 .cmds-g-layout-contain-960 {
-    max-width: rem(960);
+    max-width: toRem(960);
 }
 
 .cmds-g-layout-contain-1200 {
-    max-width: rem(1200);
+    max-width: toRem(1200);
 }
 
 .cmds-g-layout-contain-1600 {
-    max-width: rem(1600);
+    max-width: toRem(1600);
 }
 
 .cmds-g-layout-contain-center {

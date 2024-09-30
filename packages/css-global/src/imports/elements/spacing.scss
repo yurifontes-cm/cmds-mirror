@@ -4,57 +4,57 @@
 
 .cmds-g-spacing--inner-2x-small,
 .cmds-spacing--inner-2x-small {
-    padding: rem($cmds-g-spacing-2x-small);
+    padding: toRem($cmds-g-spacing-2x-small);
 }
 
 .cmds-g-spacing--inner-x-small,
 .cmds-spacing--inner-x-small {
-    padding: rem($cmds-g-spacing-x-small);
+    padding: toRem($cmds-g-spacing-x-small);
 }
 
 .cmds-g-spacing--inner-small,
 .cmds-spacing--inner-small {
-    padding: rem($cmds-g-spacing-small);
+    padding: toRem($cmds-g-spacing-small);
 }
 
 .cmds-g-spacing--inner,
 .cmds-spacing--inner {
-    padding: rem($cmds-g-spacing);
+    padding: toRem($cmds-g-spacing);
 }
 
 .cmds-g-spacing--inner-large,
 .cmds-spacing--inner-large {
-    padding: rem($cmds-g-spacing-large);
+    padding: toRem($cmds-g-spacing-large);
 }
 
 .cmds-g-spacing--inner-x-large,
 .cmds-spacing--inner-x-large {
-    padding: rem($cmds-g-spacing-x-large);
+    padding: toRem($cmds-g-spacing-x-large);
 }
 
 .cmds-g-spacing--inner-2x-large,
 .cmds-spacing--inner-2x-large {
-    padding: rem($cmds-g-spacing-2x-large);
+    padding: toRem($cmds-g-spacing-2x-large);
 }
 
 .cmds-g-spacing--inner-3x-large,
 .cmds-spacing--inner-3x-large {
-    padding: rem($cmds-g-spacing-3x-large);
+    padding: toRem($cmds-g-spacing-3x-large);
 }
 
 .cmds-g-spacing--inner-4x-large,
 .cmds-spacing--inner-4x-large {
-    padding: rem($cmds-g-spacing-4x-large);
+    padding: toRem($cmds-g-spacing-4x-large);
 }
 
 .cmds-g-spacing--inner-5x-large,
 .cmds-spacing--inner-5x-large {
-    padding: rem($cmds-g-spacing-5x-large);
+    padding: toRem($cmds-g-spacing-5x-large);
 }
 
 .cmds-g-spacing--inner-6x-large,
 .cmds-spacing--inner-6x-large {
-    padding: rem($cmds-g-spacing-6x-large);
+    padding: toRem($cmds-g-spacing-6x-large);
 }
 
 /**
@@ -62,47 +62,47 @@
  */
 
 .cmds-spacing--outer-2x-small {
-    margin-bottom: rem($cmds-g-spacing-2x-small);
+    margin-bottom: toRem($cmds-g-spacing-2x-small);
 }
 
 .cmds-spacing--outer-x-small {
-    margin-bottom: rem($cmds-g-spacing-x-small);
+    margin-bottom: toRem($cmds-g-spacing-x-small);
 }
 
 .cmds-spacing--outer-small {
-    margin-bottom: rem($cmds-g-spacing-small);
+    margin-bottom: toRem($cmds-g-spacing-small);
 }
 
 .cmds-spacing--outer {
-    margin-bottom: rem($cmds-g-spacing);
+    margin-bottom: toRem($cmds-g-spacing);
 }
 
 .cmds-spacing--outer-large {
-    margin-bottom: rem($cmds-g-spacing-large);
+    margin-bottom: toRem($cmds-g-spacing-large);
 }
 
 .cmds-spacing--outer-x-large {
-    margin-bottom: rem($cmds-g-spacing-x-large);
+    margin-bottom: toRem($cmds-g-spacing-x-large);
 }
 
 .cmds-spacing--outer-2x-large {
-    margin-bottom: rem($cmds-g-spacing-2x-large);
+    margin-bottom: toRem($cmds-g-spacing-2x-large);
 }
 
 .cmds-spacing--outer-3x-large {
-    margin-bottom: rem($cmds-g-spacing-3x-large);
+    margin-bottom: toRem($cmds-g-spacing-3x-large);
 }
 
 .cmds-spacing--outer-4x-large {
-    margin-bottom: rem($cmds-g-spacing-4x-large);
+    margin-bottom: toRem($cmds-g-spacing-4x-large);
 }
 
 .cmds-spacing--outer-5x-large {
-    margin-bottom: rem($cmds-g-spacing-5x-large);
+    margin-bottom: toRem($cmds-g-spacing-5x-large);
 }
 
 .cmds-spacing--outer-6x-large {
-    margin-bottom: rem($cmds-g-spacing-6x-large);
+    margin-bottom: toRem($cmds-g-spacing-6x-large);
 }
 
 /**
@@ -111,11 +111,11 @@
  */
 
 .cmds-spacing--auto > * + * {
-    margin-top: rem($cmds-g-spacing);
+    margin-top: toRem($cmds-g-spacing);
 }
 
 .cmds-spacing--auto-large > * + * {
-    margin-top: rem($cmds-g-spacing-large);
+    margin-top: toRem($cmds-g-spacing-large);
 }
 
 /**
