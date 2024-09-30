@@ -6,7 +6,7 @@ import {ColorPanel} from './ColorPanel';
 import {SwatchInput} from './SwatchInput';
 import {normalizeColorInput} from './colorHelpers';
 import './Colorpicker.scss';
-import {getViewportData} from './colorHelpers';
+import {getViewportData, getColorOutput} from './colorHelpers';
 
 export interface ColorPickerProps {
     /**
@@ -50,6 +50,10 @@ export interface ColorPickerProps {
      */
     isColorPickerActive?: boolean;
     /**
+     * Configure the output type of the colorpicker
+     */
+    outputType?: 'hex' | 'hexalpha';
+    /**
      * Allows setting the hue slider orientation. Defaults to horizontal.
      */
     hueSliderOrientation?: 'horizontal' | 'vertical';
@@ -59,7 +63,7 @@ export interface ColorPickerProps {
     qaOverride?: string;
 }
 
-const ColorPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: ColorPickerProps) => {
+const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: ColorPickerProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
     const popupRef = useRef<HTMLDivElement>(null);
@@ -87,7 +91,11 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicke
         if (!isColorpickerActive) {
             setColorpickerActive(true);
         }
-        onChange(newColor);
+
+        const parsedColor = getColorOutput({hex: newColor, outputType});
+
+        console.log('new color: ', parsedColor);
+        onChange(parsedColor);
     }
 
     const activatePicker = () => {
@@ -106,7 +114,9 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicke
             return;
         }
 
-        onChange(normalizedColor);
+        const parsedColor = getColorOutput({hex: normalizedColor, outputType});
+
+        onChange(parsedColor);
     }
 
     const validateAndApplyColor = () => {
@@ -119,7 +129,9 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicke
             return;
         }
 
-        onChange(normalizedColor);
+        const parsedColor = getColorOutput({hex: normalizedColor, outputType});
+
+        onChange(parsedColor);
 
     }
 
