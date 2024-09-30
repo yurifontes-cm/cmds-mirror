@@ -11,9 +11,10 @@ export interface PickerInteractionProps {
   onMove: (interaction: Interaction) => void;
   onKey: (offset: Interaction) => void;
   children: React.ReactNode;
+  step?: number;
 }
 
-const PickerInteractionsBase = ({onMove, onKey, ...rest}: PickerInteractionProps) => {
+const PickerInteractionsBase = ({step = 0.05, onMove, onKey, ...rest}: PickerInteractionProps) => {
   const container = useRef<HTMLDivElement>(null);
   const onMoveCallback = useEventCallback<Interaction>(onMove);
   const onKeyCallback = useEventCallback<Interaction>(onKey);
@@ -86,9 +87,9 @@ const PickerInteractionsBase = ({onMove, onKey, ...rest}: PickerInteractionProps
 
       onKeyCallback({
         // eslint-disable-next-line
-        left: keyCode === 39 ? 0.05 : keyCode === 37 ? -0.05 : 0,
+        left: keyCode === 39 ? step : keyCode === 37 ? step * -1 : 0,
         // eslint-disable-next-line
-        top: keyCode === 40 ? 0.05 : keyCode === 38 ? -0.05 : 0,
+        top: keyCode === 40 ? step : keyCode === 38 ? step * -1 : 0,
       });
     };
 

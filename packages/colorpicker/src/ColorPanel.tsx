@@ -1,7 +1,8 @@
-import React from 'react';
+import React, {useState} from 'react';
 import classNames from 'classnames';
 import {HueSlider} from './HueSlider';
 import {SaturationMap} from './SaturationMap';
+import {OpacitySlider} from './OpacitySlider';
 import {normalizeColorInput} from './colorHelpers';
 
 import './ColorPanel.scss';
@@ -26,12 +27,11 @@ const ColorPanel = ({
   onChange,
   hueSliderOrientation = 'horizontal',
   outputType,
-  opacity,
 }: ColorPanelProps) => {
 
   const normalizedColor = normalizeColorInput(color);
 
-  const [hsva, updateHsva] = useColorConversion(normalizedColor, outputType, opacity, onChange);
+  const [hsva, updateHsva] = useColorConversion(normalizedColor, onChange);
 
   return (
       <div
@@ -41,6 +41,7 @@ const ColorPanel = ({
       })}>
         <SaturationMap hsva={hsva} onChange={updateHsva} />
         <HueSlider orientation={hueSliderOrientation} hue={hsva.h} onChange={updateHsva} />
+        {outputType === 'hexalpha' ? <OpacitySlider alpha={hsva.a} onChange={updateHsva} /> : null}
       </div>
   );
 };

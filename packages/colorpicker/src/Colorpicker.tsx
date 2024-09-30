@@ -4,9 +4,8 @@ import classNames from 'classnames';
 import {ColorPopup} from './ColorPopup';
 import {ColorPanel} from './ColorPanel';
 import {SwatchInput} from './SwatchInput';
-import {normalizeColorInput} from './colorHelpers';
 import './Colorpicker.scss';
-import {getViewportData, getColorOutput} from './colorHelpers';
+import {getViewportData, getColorOutput, normalizeColorInput} from './colorHelpers';
 
 export interface ColorPickerProps {
     /**
@@ -74,23 +73,17 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
     const [pickerVerticalDirection, setPickerVerticalDirection] = useState('bottom');
     const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
 
-    const isColorValid = (colorString: string, colorOutput: string = 'hex') => {
+    const isColorValid = (colorString: string) => {
+        return colorString.startsWith('#') && colorString.length === 4 || colorString.length === 7 || colorString.length === 9;
 
-        if (colorOutput === 'hexalpha') {
-            return colorString.startsWith('#') && (colorString.length === 7 || colorString.length === 9);
-        }
-
-        return colorString.startsWith('#') && (colorString.length === 7 || colorString.length === 4);
     }
 
     useEffect(() => {
 
         const normalizedColor = normalizeColorInput(color);
 
-        const parsedColor = getColorOutput({hex: normalizedColor, outputType, opacity});
-
-        if (isColorValid(parsedColor, outputType)) {
-            setLastValidColor(parsedColor);
+        if (isColorValid(normalizedColor)) {
+            setLastValidColor(normalizedColor);
         }
 
     }, [color]);
@@ -114,34 +107,29 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
 
         const normalizedColor = normalizeColorInput(color);
 
-        const parsedColor = getColorOutput({hex: normalizedColor, outputType, opacity});
-
-        if (!isColorValid(parsedColor, outputType)) {
+        if (!isColorValid(normalizedColor)) {
             onChange(lastValidColor);
             return;
         }
 
-        onChange(parsedColor);
+        onChange(normalizedColor);
     }
 
     const validateAndApplyColor = () => {
 
         const normalizedColor = normalizeColorInput(color);
 
-        const parsedColor = getColorOutput({hex: normalizedColor, outputType, opacity});
-
         // if we don't get a hex value from above - we know it's not valid
-        if (!isColorValid(parsedColor, outputType)) {
+        if (!isColorValid(normalizedColor)) {
             onChange(lastValidColor);
             return;
         }
 
-        onChange(parsedColor);
+        onChange(normalizedColor);
 
     }
 
     const activeProperty = isColorpickerExternallyActive !== undefined ? isColorpickerExternallyActive : isColorpickerActive;
-
 
     const getVerticalDirection = ({hasSpaceTop, hasSpaceBottom}: {hasSpaceTop: boolean; hasSpaceBottom: boolean}) => {
 

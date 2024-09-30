@@ -1,7 +1,7 @@
 import {useState, useEffect, useCallback, useRef} from 'react';
 import {useEventCallback} from '@cm-utils/use-event-callback';
-import {hsvaToHex, hexToHsva} from '@cm-utils/hsva-conversion';
-import {equalColorObjects, isEqualHex, hexToHexAlpha} from './colorHelpers';
+import {hexToHsva, hsvaToHex} from '@cm-utils/hsva-conversion';
+import {equalColorObjects, isEqualHex} from './colorHelpers';
 
 export interface HsvColor {
   h: number;
@@ -17,14 +17,13 @@ interface convertFromHsvaProps {
   h: number;
   s: number;
   v: number;
+  a: number;
 }
 
-const convertFromHsva = ({h, s, v}: convertFromHsvaProps) => hsvaToHex({h, s, v, a: 1});
+const convertFromHsva = ({h, s, v, a}: convertFromHsvaProps) => hsvaToHex({h, s, v, a});
 
 export function useColorConversion(
   color: string,
-  outputType: string,
-  opacity: number,
   onChange?: (color: string) => void,
 
 
@@ -53,14 +52,6 @@ export function useColorConversion(
       !isEqualHex((newColor = convertFromHsva(hsva)), cache.current.color)
     ) {
       cache.current = {hsva, color: newColor};
-
-      if (outputType !== 'hex') {
-
-        const hexAlpha = hexToHexAlpha(newColor, opacity);
-
-        onChangeCallback(hexAlpha);
-        return;
-      }
 
       onChangeCallback(newColor);
     }
