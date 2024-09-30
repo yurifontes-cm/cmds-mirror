@@ -53,6 +53,14 @@ export const feedbackColoursDark = [
         propertyName: '--cmds-g-color-focus-invalid',
     },
     {
+        id: 'cmds-g-color-hover',
+        color: '#706f79',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        title: 'Hover',
+        description: 'Hover',
+        propertyName: '--cmds-g-color-hover',
+    },
+    {
         id: 'stateful-selected-active',
         color: '#a2c6fa',
         title: 'Focus selected and active',
