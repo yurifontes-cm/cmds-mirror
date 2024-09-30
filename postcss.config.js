@@ -15,7 +15,7 @@ module.exports = {
         postcssRgba(),
         postcssFunction({
             functions: {
-                px(value, debug) {
+                toPx(value, debug) {
                     if (isNaN(value)) {
                         console.log(chalk.red('Error: Broken px function call'));
                         console.log(chalk.red('Value: ', value));
@@ -24,7 +24,7 @@ module.exports = {
                     }
                     return value + 'px';
                 },
-                rem(value, debug) {
+                toRem(value, debug) {
                     if (isNaN(value)) {
                         console.log(chalk.red('Error: Broken rem function call'));
                         console.log(chalk.red('Value: ', value));
@@ -33,7 +33,7 @@ module.exports = {
                     }
                     return value / 16 + 'rem';
                 },
-                em(value, debug) {
+                toEm(value, debug) {
                     if (isNaN(value, debug)) {
                         console.log(chalk.red('Error: Broken em function call'));
                         console.log(chalk.red('Value: ', value));

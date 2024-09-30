@@ -10,13 +10,13 @@
 
 .cmds-sub-navigation__menu {
     display: none;
-    padding-bottom: rem($cmds-sub-navigation-menu-spacing-bottom);
+    padding-bottom: toRem($cmds-sub-navigation-menu-spacing-bottom);
 }
 
 .cmds-sub-navigation.cmds-sub-navigation--responsive.cmds-sub-navigation--is-open
     .cmds-sub-navigation__subnavigation-list {
     display: block;
-    padding-bottom: rem($cmds-g-space-regular);
+    padding-bottom: toRem($cmds-g-space-regular);
 }
 
 .cmds-sub-navigation.cmds-sub-navigation--responsive.cmds-sub-navigation--is-open
@@ -36,7 +36,7 @@
     display: none;
 }
 
-@media screen and (min-width: rem($cmds-sub-navigation-general-breakpoint-medium)) {
+@media screen and (min-width: toRem($cmds-sub-navigation-general-breakpoint-medium)) {
     .cmds-sub-navigation--responsive .cmds-sub-navigation__subnavigation-list {
         display: block;
     }

@@ -2,12 +2,12 @@
 @import '../ComponentVariables.scss';
 
 :root {
-    --cmds-interface-icon-size-tiny: rem($cmds-icon-size-tiny);
-    --cmds-interface-icon-size-small: rem($cmds-icon-size-small);
-    --cmds-interface-icon-size-base: rem($cmds-icon-size-base);
-    --cmds-interface-icon-size-medium: rem($cmds-icon-size-medium);
-    --cmds-interface-icon-size-x-large: rem($cmds-icon-size-x-large);
-    --cmds-interface-icon-size-custom: rem($cmds-icon-size-small);
+    --cmds-interface-icon-size-tiny: toRem($cmds-icon-size-tiny);
+    --cmds-interface-icon-size-small: toRem($cmds-icon-size-small);
+    --cmds-interface-icon-size-base: toRem($cmds-icon-size-base);
+    --cmds-interface-icon-size-medium: toRem($cmds-icon-size-medium);
+    --cmds-interface-icon-size-x-large: toRem($cmds-icon-size-x-large);
+    --cmds-interface-icon-size-custom: toRem($cmds-icon-size-small);
 }
 
 .cmds-icon {
@@ -68,13 +68,13 @@
 }
 
 .cmds-icon--size-20 {
-    height: rem(20);
-    width: rem(20);
+    height: toRem(20);
+    width: toRem(20);
 }
 
 .cmds-icon--is-exact-size.cmds-icon--size-20 {
-    min-height: rem(20);
-    min-width: rem(20);
+    min-height: toRem(20);
+    min-width: toRem(20);
 }
 
 .cmds-icon--size-32,
@@ -84,13 +84,13 @@
 }
 
 .cmds-icon--size-40 {
-    height: rem(40);
-    width: rem(40);
+    height: toRem(40);
+    width: toRem(40);
 }
 
 .cmds-icon--is-exact-size.cmds-icon--size-40 {
-    min-height: rem(40);
-    min-width: rem(40);
+    min-height: toRem(40);
+    min-width: toRem(40);
 }
 
 .cmds-icon--is-exact-size.cmds-icon--size-32,

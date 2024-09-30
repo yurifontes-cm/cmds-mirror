@@ -4,26 +4,26 @@
 :root {
     --cmds-interface-toast-animation: cmds-slightfade $cmds-g-transition-slow;
     --cmds-interface-toast-border-weight: 1px;
-    --cmds-interface-toast-border-radius: rem($cmds-toast-border-radius);
+    --cmds-interface-toast-border-radius: toRem($cmds-toast-border-radius);
     --cmds-interface-toast-box-shadow: $cmds-toast-shadow;
-    --cmds-interface-toast-max-width: rem($cmds-toast-max-width);
-    --cmds-interface-toast-vertical-padding: rem($cmds-toast-padding);
+    --cmds-interface-toast-max-width: toRem($cmds-toast-max-width);
+    --cmds-interface-toast-vertical-padding: toRem($cmds-toast-padding);
     --cmds-interface-toast-left-padding: calc(
-        rem($cmds-toast-padding) + px($cmds-toast-status-line-width)
+        toRem($cmds-toast-padding) + px($cmds-toast-status-line-width)
     ); // side border width
-    --cmds-interface-toast-right-padding: rem($cmds-g-space-large);
-    --cmds-interface-toast-side-border-radius: rem($cmds-toast-status-line-border-radius);
-    --cmds-interface-toast-side-border-width: rem($cmds-toast-status-line-width);
+    --cmds-interface-toast-right-padding: toRem($cmds-g-space-large);
+    --cmds-interface-toast-side-border-radius: toRem($cmds-toast-status-line-border-radius);
+    --cmds-interface-toast-side-border-width: toRem($cmds-toast-status-line-width);
     --cmds-interface-toast-appearance-caution-background-color: $cmds-toast-status-caution-background-color;
     --cmds-interface-toast-appearance-success-background-color: $cmds-toast-status-success-background-color;
     --cmds-interface-toast-appearance-error-background-color: $cmds-toast-status-error-background-color;
-    --cmds-interface-toast-paragraph-font-size: rem($cmds-toast-paragraph-font-size);
-    --cmds-interface-toast-paragraph-spacing: rem($cmds-toast-paragraph-spacing-below);
+    --cmds-interface-toast-paragraph-font-size: toRem($cmds-toast-paragraph-font-size);
+    --cmds-interface-toast-paragraph-spacing: toRem($cmds-toast-paragraph-spacing-below);
     --cmds-interface-toast-heading-font-weight: $cmds-toast-heading-font-weight;
-    --cmds-interface-toast-heading-spacing: rem($cmds-toast-heading-spacing-below);
+    --cmds-interface-toast-heading-spacing: toRem($cmds-toast-heading-spacing-below);
 
-    --cmds-interface-toaster-spacing: rem($cmds-toaster-spacing-between);
-    --cmds-interface-toaster-position-offset-size: rem($cmds-toaster-position-offset-size);
+    --cmds-interface-toaster-spacing: toRem($cmds-toaster-spacing-between);
+    --cmds-interface-toaster-position-offset-size: toRem($cmds-toaster-position-offset-size);
 }
 
 /**
@@ -99,10 +99,10 @@
  */
 
 .cmds-toast__close {
-    --cmds-interface-icon-button-simple-padding: rem(4);
+    --cmds-interface-icon-button-simple-padding: toRem(4);
     position: absolute;
-    right: rem(7); // [1]
-    top: rem(7); // [1]
+    right: toRem(7); // [1]
+    top: toRem(7); // [1]
 }
 
 /**

@@ -2,19 +2,19 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-snackbar-padding-vertical: rem($cmds-snackbar-padding-vertical);
-    --cmds-interface-snackbar-padding-left: rem($cmds-snackbar-padding-left);
-    --cmds-interface-snackbar-padding-right: rem($cmds-snackbar-padding-right);
+    --cmds-interface-snackbar-padding-vertical: toRem($cmds-snackbar-padding-vertical);
+    --cmds-interface-snackbar-padding-left: toRem($cmds-snackbar-padding-left);
+    --cmds-interface-snackbar-padding-right: toRem($cmds-snackbar-padding-right);
     --cmds-interface-snackbar-background-color: $cmds-snackbar-background-color;
     --cmds-interface-snackbar-border-color: $cmds-snackbar-border-color;
-    --cmds-interface-snackbar-border-radius: rem($cmds-snackbar-border-radius);
+    --cmds-interface-snackbar-border-radius: toRem($cmds-snackbar-border-radius);
     --cmds-interface-snackbar-text-color: $cmds-snackbar-text-color;
-    --cmds-interface-snackbar-font-size: rem($cmds-snackbar-font-size);
-    --cmds-interface-snackbar-button-left-spacing: rem(12);
+    --cmds-interface-snackbar-font-size: toRem($cmds-snackbar-font-size);
+    --cmds-interface-snackbar-button-left-spacing: toRem(12);
     --cmds-interface-snackbar-button-text-color: $cmds-snackbar-button-color;
-    --cmds-interface-snackbar-button-font-size: rem($cmds-snackbar-button-font-size);
-    --cmds-interface-snackbar-icon-dimensions: rem($cmds-snackbar-icon-dimensions);
-    --cmds-interface-snackbar-icon-right-spacing: rem($cmds-g-space-small);
+    --cmds-interface-snackbar-button-font-size: toRem($cmds-snackbar-button-font-size);
+    --cmds-interface-snackbar-icon-dimensions: toRem($cmds-snackbar-icon-dimensions);
+    --cmds-interface-snackbar-icon-right-spacing: toRem($cmds-g-space-small);
 }
 
 /**

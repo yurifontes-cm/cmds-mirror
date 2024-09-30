@@ -29,7 +29,7 @@
         $cmds-g-form-focus-outer-ring-color
     );
 
-    --solar-interface-select-height: rem(46);
+    --solar-interface-select-height: toRem(46);
     --solar-interface-select-padding: 12px 40px 12px 16px;
 
     line-height: $cmds-select-line-height;
@@ -75,7 +75,7 @@
 
 .cmds-select__connect-right {
     display: flex;
-    gap: rem($cmds-select-connect-right-spacing);
+    gap: toRem($cmds-select-connect-right-spacing);
 }
 
 .cmds-select__connect-right .cmds-select-inner,
@@ -85,5 +85,5 @@
 
 .cmds-select__connect-right .cmds-button {
     align-self: flex-start;
-    height: rem(46);
+    height: toRem(46);
 }

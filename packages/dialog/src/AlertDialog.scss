@@ -20,11 +20,11 @@ $cmds-alert-dialog-small-screen-footer-buffer-secondary-action: 100;
 }
 
 .cmds-alert-dialog .cmds-dialog__content {
-    padding-bottom: rem($cmds-alert-dialog-small-screen-footer-buffer);
+    padding-bottom: toRem($cmds-alert-dialog-small-screen-footer-buffer);
 }
 
 .cmds-alert-dialog.cmds-alert-dialog--has-secondary-action .cmds-dialog__content {
-    padding-bottom: rem($cmds-alert-dialog-small-screen-footer-buffer-secondary-action);
+    padding-bottom: toRem($cmds-alert-dialog-small-screen-footer-buffer-secondary-action);
 }
 
 .cmds-alert-dialog__footer {
@@ -32,8 +32,8 @@ $cmds-alert-dialog-small-screen-footer-buffer-secondary-action: 100;
     border-top: 1px solid var(--cmds-interface-dialog-divider-border-color);
     bottom: 0;
     left: 0;
-    padding-bottom: rem($cmds-g-space-small);
-    padding-top: rem($cmds-g-space-small);
+    padding-bottom: toRem($cmds-g-space-small);
+    padding-top: toRem($cmds-g-space-small);
     position: fixed;
     width: 100%;
 }
@@ -43,7 +43,7 @@ $cmds-alert-dialog-small-screen-footer-buffer-secondary-action: 100;
 }
 
 .cmds-alert-dialog__actions > * + * {
-    margin-top: rem($cmds-g-space-small);
+    margin-top: toRem($cmds-g-space-small);
 }
 
 @media (min-width: $cmds-alert-dialog-medium-screen-breakpoint) {
@@ -53,7 +53,7 @@ $cmds-alert-dialog-small-screen-footer-buffer-secondary-action: 100;
 
     .cmds-alert-dialog .cmds-dialog__position {
         align-items: center;
-        padding: rem($cmds-g-space-small);
+        padding: toRem($cmds-g-space-small);
     }
 
     .cmds-alert-dialog .cmds-dialog__inner-wrapper {
@@ -69,7 +69,7 @@ $cmds-alert-dialog-small-screen-footer-buffer-secondary-action: 100;
         background: initial;
         border-top: none;
         display: flex;
-        padding-bottom: rem($cmds-g-space-base);
+        padding-bottom: toRem($cmds-g-space-base);
         padding-top: 0;
         position: relative;
     }
@@ -79,7 +79,7 @@ $cmds-alert-dialog-small-screen-footer-buffer-secondary-action: 100;
     }
 
     .cmds-alert-dialog__actions > * + * {
-        margin-left: rem($cmds-g-space-base);
+        margin-left: toRem($cmds-g-space-base);
         margin-top: initial;
     }
 }

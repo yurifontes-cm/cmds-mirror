@@ -5,9 +5,9 @@
     align-items: center;
     color: $cmds-g-color-white;
     display: grid;
-    grid-gap: rem($cmds-g-space-tiny);
+    grid-gap: toRem($cmds-g-space-tiny);
     grid-template-columns: max-content max-content;
-    height: rem(48);
+    height: toRem(48);
     text-shadow: 0 0 2px rgb(0 0 0 / 90%);
     letter-spacing: 0.41px;
     position: relative;

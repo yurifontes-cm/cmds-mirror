@@ -5,10 +5,10 @@
     --cmds-interface-button-font-size: medium;
     --cmds-interface-button-font-weight: $cmds-g-font-weight-bold;
     --cmds-interface-button-icon-size: auto;
-    --cmds-interface-button-icon-spacing: rem(12);
-    --cmds-interface-button-link-icon-spacing: rem($cmds-g-space-tiny);
-    --cmds-interface-button-border-radius: rem($cmds-button-border-radius);
-    --cmds-interface-button-padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
+    --cmds-interface-button-icon-spacing: toRem(12);
+    --cmds-interface-button-link-icon-spacing: toRem($cmds-g-space-tiny);
+    --cmds-interface-button-border-radius: toRem($cmds-button-border-radius);
+    --cmds-interface-button-padding: toRem($cmds-button-padding-ends) toRem($cmds-button-padding-sides);
     --cmds-interface-button-focus-ring-gap-weight: 2px;
     --cmds-interface-button-focus-ring-weight: 4px;
 
@@ -16,13 +16,13 @@
     --cmds-interface-button-flat-primary-box-shadow: $cmds-g-elevation-1;
     --cmds-interface-button-flat-primary-hover-box-shadow: $cmds-g-elevation-2;
 
-    --cmds-interface-button-flat-primary-border-radius: rem(4);
+    --cmds-interface-button-flat-primary-border-radius: toRem(4);
 
     /** Button text */
-    --cmds-interface-button-text-padding: rem($cmds-g-space-tiny) rem($cmds-g-space-small);
+    --cmds-interface-button-text-padding: toRem($cmds-g-space-tiny) toRem($cmds-g-space-small);
 
     /** Button outline */
-    --cmds-interface-button-outline-padding: rem($cmds-g-space-tiny) rem($cmds-g-space-small);
+    --cmds-interface-button-outline-padding: toRem($cmds-g-space-tiny) toRem($cmds-g-space-small);
 
     /** Button link secondary **/
     --cmds-interface-button-link-secondary-focus-outer-ring-color: $cmds-button-link-secondary-focus-outer-ring-color;
@@ -169,8 +169,8 @@
  */
 
 .cmds-button.cmds-button--small {
-    --solar-interface-button-padding: rem($cmds-button-small-padding-ends) rem($cmds-button-small-padding-sides);
-    font-size: rem($cmds-button-small-font-size);
+    --solar-interface-button-padding: toRem($cmds-button-small-padding-ends) toRem($cmds-button-small-padding-sides);
+    font-size: toRem($cmds-button-small-font-size);
 }
 
 .cmds-button.cmds-button.cmds-button--secondary.cmds-button--small {
@@ -330,7 +330,7 @@
 
     border: 1px solid;
     border-color: var(--cmds-g-button-outline-border-color, $cmds-g-button-outline-border-color);
-    line-height: rem(24);
+    line-height: toRem(24);
 }
 
 .cmds-button.cmds-button--outline:active {
@@ -346,10 +346,10 @@
 }
 
 .cmds-button.cmds-button--outline.cmds-button--small {
-    --solar-interface-button-padding: rem($cmds-button-small-appearance-outline-padding-ends)
-        rem($cmds-button-small-appearance-outline-padding-sides);
-    font-size: rem($cmds-g-font-size--small);
-    line-height: rem(22);
+    --solar-interface-button-padding: toRem($cmds-button-small-appearance-outline-padding-ends)
+        toRem($cmds-button-small-appearance-outline-padding-sides);
+    font-size: toRem($cmds-g-font-size--small);
+    line-height: toRem(22);
 }
 
 .cmds-button.cmds-button--outline:disabled,
@@ -401,7 +401,7 @@
     --solar-interface-button-padding: var(--cmds-interface-button-text-padding);
 
     border: 1px solid transparent;
-    line-height: rem(24);
+    line-height: toRem(24);
 }
 
 .cmds-button.cmds-button--text:hover {
@@ -409,10 +409,10 @@
 }
 
 .cmds-button.cmds-button--text.cmds-button--small {
-    --solar-interface-button-padding: rem($cmds-button-small-appearance-text-padding-ends)
-        rem($cmds-button-small-appearance-text-padding-sides);
-    font-size: rem($cmds-g-font-size--small);
-    line-height: rem(22);
+    --solar-interface-button-padding: toRem($cmds-button-small-appearance-text-padding-ends)
+        toRem($cmds-button-small-appearance-text-padding-sides);
+    font-size: toRem($cmds-g-font-size--small);
+    line-height: toRem(22);
 }
 
 .cmds-button__icon-slot {

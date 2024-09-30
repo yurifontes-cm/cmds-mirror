@@ -2,15 +2,15 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-colorpicker-input-height: px(40);
-    --cmds-interface-colorpicker-input-padding: px(16);
+    --cmds-interface-colorpicker-input-height: toPx(40);
+    --cmds-interface-colorpicker-input-padding: toPx(16);
 }
 
 .cmds-colorpicker-color-input__text {
     appearance: none;
     background: var(--cmds-g-form-field-background-color, $cmds-g-color-white);
     border: 0;
-    border-radius: px($cmds-g-border-radius-small);
+    border-radius: toPx($cmds-g-border-radius-small);
     box-shadow: inset 0 0 0 1px var(--cmds-g-color-border-primary);
     color: var(--cmds-g-form-field-text-color);
     height: var(--cmds-interface-colorpicker-input-height);

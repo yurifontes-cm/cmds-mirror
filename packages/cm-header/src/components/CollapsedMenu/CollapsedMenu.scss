@@ -15,8 +15,8 @@
     color: $cmds-g-color-white;
     height: $cm-header-logo-height;
     position: relative;
-    padding-left: rem($cmds-g-space-tiny);
-    padding-right: rem($cmds-g-space-tiny);
+    padding-left: toRem($cmds-g-space-tiny);
+    padding-right: toRem($cmds-g-space-tiny);
     transition: background $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
@@ -31,7 +31,7 @@
 
 .cmds-cm-header--agency .cmds-collapsed-menu__trigger {
     height: $cm-header-height-small;
-    width: rem(36);
+    width: toRem(36);
 }
 
 .cmds-cm-header--direct .cmds-collapsed-menu__trigger:focus,

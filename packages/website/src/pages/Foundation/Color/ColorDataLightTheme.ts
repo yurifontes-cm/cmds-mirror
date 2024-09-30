@@ -79,6 +79,13 @@ export const feedbackColours = [
         propertyName: '--cmds-g-color-background-focus',
     },
     {
+        id: 'cmds-g-color-hover',
+        color: '#f5f6f8',
+        title: 'Hover',
+        description: 'Hover',
+        propertyName: '--cmds-g-color-hover',
+    },
+    {
         id: 'cmds-g-color-focus-invalid',
         color: '#dd362a',
         textColor: 'rgba(255, 255, 255, 0.8)',

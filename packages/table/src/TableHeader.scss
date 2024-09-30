@@ -18,13 +18,13 @@
     --solar-interface-checkbox-box-border-weight: 2px;
     --solar-interface-checkbox-hover-box-border-weight: var(--solar-interface-checkbox-box-border-weight);
     --solar-interface-checkbox-box-top: 0;
-    --solar-interface-checkbox-box-height: rem(20);
-    --solar-interface-checkbox-box-width: rem(20);
+    --solar-interface-checkbox-box-height: toRem(20);
+    --solar-interface-checkbox-box-width: toRem(20);
     --solar-interface-checkbox-tick-color: var(--cmds-g-form-control-tick-color, $cmds-g-form-control-tick-color);
-    --solar-interface-checkbox-tick-top: rem(4);
-    --solar-interface-checkbox-tick-short-tail-length: rem(6);
-    --solar-interface-checkbox-tick-long-tail-length: rem(11);
-    --solar-interface-checkbox-tick-weight: rem(2);
+    --solar-interface-checkbox-tick-top: toRem(4);
+    --solar-interface-checkbox-tick-short-tail-length: toRem(6);
+    --solar-interface-checkbox-tick-long-tail-length: toRem(11);
+    --solar-interface-checkbox-tick-weight: toRem(2);
     --solar-interface-checkbox-hover-box-inner-ring-size: 4px;
     --solar-interface-checkbox-hover-box-inner-ring-color: var(
         --cmds-g-form-control-hover-shadow-color,
@@ -68,24 +68,24 @@
 }
 
 .cmds-table-header.cmds-table-header--is-indeterminate .cmds-table-header__checkbox::after {
-    border-bottom: rem(2) solid var(--cmds-g-form-control-tick-color, $cmds-g-form-control-tick-color);
+    border-bottom: toRem(2) solid var(--cmds-g-form-control-tick-color, $cmds-g-form-control-tick-color);
     content: '';
     display: flex;
     height: 0;
     justify-content: center;
-    left: rem(5);
+    left: toRem(5);
     position: absolute;
     top: calc(50% - 1px);
-    width: rem(10);
+    width: toRem(10);
 }
 
 .cmds-table-header.cmds-table-header--has-border-bottom .cmds-th {
-    height: rem($cmds-th-sticky-base-height);
+    height: toRem($cmds-th-sticky-base-height);
     position: relative;
 }
 
 .cmds-table.cmds-table--density-x-compact .cmds-table-header.cmds-table-header--has-border-bottom .cmds-th {
-    height: rem($cmds-th-sticky-base-compact-height);
+    height: toRem($cmds-th-sticky-base-compact-height);
 }
 
 .cmds-table-header.cmds-table-header--has-border-bottom .cmds-th__border-bottom {

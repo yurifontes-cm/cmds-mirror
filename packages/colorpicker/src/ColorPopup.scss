@@ -2,12 +2,12 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-colorpicker-popup-width: px(320);
-    --cmds-interface-colorpicker-popup-spacing: px($cmds-g-space-small);
-    --cmds-interface-colorpicker-popup-top: px(8);
+    --cmds-interface-colorpicker-popup-width: toPx(320);
+    --cmds-interface-colorpicker-popup-spacing: toPx($cmds-g-space-small);
+    --cmds-interface-colorpicker-popup-top: toPx(8);
     --cmds-interface-colorpicker-popup-bottom: auto;
     --cmds-interface-colorpicker-popup-right: auto;
-    --cmds-interface-colorpicker-popup-left: px(0);
+    --cmds-interface-colorpicker-popup-left: toPx(0);
 }
 
 .cmds-colorpicker-popup {
@@ -33,5 +33,5 @@
 }
 
 .cmds-colorpicker-popup__inner > * + * {
-    margin-top: px(8);
+    margin-top: toPx(8);
 }

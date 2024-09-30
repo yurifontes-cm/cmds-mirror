@@ -21,20 +21,20 @@
 
 .cmds-colorpicker.cmds-colorpicker--viewport-top {
     --cmds-interface-colorpicker-popup-top: auto;
-    --cmds-interface-colorpicker-popup-bottom: px(56);
+    --cmds-interface-colorpicker-popup-bottom: toPx(56);
 }
 
 .cmds-colorpicker.cmds-colorpicker--viewport-bottom {
-    --cmds-interface-colorpicker-popup-top: px(8);
+    --cmds-interface-colorpicker-popup-top: toPx(8);
     --cmds-interface-colorpicker-popup-bottom: auto;
 }
 
 .cmds-colorpicker.cmds-colorpicker--viewport-left {
-    --cmds-interface-colorpicker-popup-left: px(0);
+    --cmds-interface-colorpicker-popup-left: toPx(0);
     --cmds-interface-colorpicker-popup-right: auto;
 }
 
 .cmds-colorpicker.cmds-colorpicker--viewport-right {
     --cmds-interface-colorpicker-popup-left: auto;
-    --cmds-interface-colorpicker-popup-right: px(0);
+    --cmds-interface-colorpicker-popup-right: toPx(0);
 }

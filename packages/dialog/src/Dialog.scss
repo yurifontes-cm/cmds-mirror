@@ -35,7 +35,7 @@
     height: 100vh;
     justify-content: center;
     overflow: hidden;
-    padding: rem($cmds-dialog-spacing);
+    padding: toRem($cmds-dialog-spacing);
 }
 
 .cmds-dialog__inner-wrapper {
@@ -43,7 +43,7 @@
     animation: dialog-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     background-color: var(--cmds-interface-dialog-inner-wrapper-background-color);
     border: 1px solid var(--cmds-interface-dialog-inner-wrapper-border-color);
-    border-radius: rem($cmds-dialog-inner-wrapper-border-radius);
+    border-radius: toRem($cmds-dialog-inner-wrapper-border-radius);
     box-shadow: var(--cmds-g-shadow-level-overlay, 0 4px 16px rgba(17, 19, 36, 0.18));
     display: flex;
     flex-direction: column;
@@ -55,12 +55,12 @@
 }
 
 .cmds-dialog__action + .cmds-dialog__action {
-    margin-left: rem($cmds-dialog-action-between-spacing);
+    margin-left: toRem($cmds-dialog-action-between-spacing);
 }
 
 .cmds-dialog__header {
-    padding: 0 rem($cmds-dialog-horizontal-spacing);
-    padding-top: rem($cmds-dialog-vertical-spacing);
+    padding: 0 toRem($cmds-dialog-horizontal-spacing);
+    padding-top: toRem($cmds-dialog-vertical-spacing);
 }
 
 .cmds-dialog__content {
@@ -68,8 +68,8 @@
 }
 
 .cmds-dialog__footer {
-    padding: 0 rem($cmds-dialog-horizontal-spacing);
-    padding-bottom: rem($cmds-dialog-vertical-spacing);
+    padding: 0 toRem($cmds-dialog-horizontal-spacing);
+    padding-bottom: toRem($cmds-dialog-vertical-spacing);
 }
 
 /**
@@ -81,11 +81,11 @@
  */
 
 .cmds-dialog .cmds-button {
-    font-size: rem($cmds-g-font-size); // 16px
+    font-size: toRem($cmds-g-font-size); // 16px
 }
 
 .cmds-dialog .cmds-button.cmds-button--small {
-    font-size: rem($cmds-g-font-size-x-small); // 13px
+    font-size: toRem($cmds-g-font-size-x-small); // 13px
 }
 
 /**
@@ -113,15 +113,15 @@
 .cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__inner {
     display: flex;
     flex-direction: column;
-    max-height: calc(100vh - rem($cmds-dialog-spacing-double-px)); // [1]
+    max-height: calc(100vh - toRem($cmds-dialog-spacing-double-px)); // [1]
 }
 
 .cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__header {
-    padding-bottom: rem($cmds-dialog-vertical-spacing);
+    padding-bottom: toRem($cmds-dialog-vertical-spacing);
 }
 
 .cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__footer {
-    padding-top: rem($cmds-dialog-vertical-spacing);
+    padding-top: toRem($cmds-dialog-vertical-spacing);
 }
 
 .cmds-dialog.cmds-dialog--has-dividers .cmds-dialog__header + .cmds-dialog__content,
@@ -154,7 +154,7 @@
 .cmds-dialog.cmds-dialog--full-screen-height .cmds-dialog__inner {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - rem($cmds-dialog-spacing-double-px)); // [1]
+    height: calc(100vh - toRem($cmds-dialog-spacing-double-px)); // [1]
     max-height: none;
 }
 
@@ -196,10 +196,10 @@ $cmds-dialog-header-action-offset: 18;
 .cmds-dialog-header__actions {
     align-items: center;
     display: flex;
-    padding-right: rem($cmds-g-space-small);
+    padding-right: toRem($cmds-g-space-small);
     position: absolute;
     right: 0;
-    top: rem($cmds-dialog-header-action-offset);
+    top: toRem($cmds-dialog-header-action-offset);
     z-index: $cmds-dialog-close-button-zindex-layer;
 }
 

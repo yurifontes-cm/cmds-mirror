@@ -4,8 +4,8 @@
 :root {
     --cmds-g-form-hint-text-color: $cmds-form-hint-text-color;
     --cmds-g-form-hint-invalid-text-color: $cmds-form-hint-invalid-text-color;
-    --cmds-g-form-hint-font-size: rem($cmds-form-hint-font-size);
-    --cmds-g-form-hint-top-spacing: rem($cmds-form-hint-spacing-above);
+    --cmds-g-form-hint-font-size: toRem($cmds-form-hint-font-size);
+    --cmds-g-form-hint-top-spacing: toRem($cmds-form-hint-spacing-above);
 }
 
 .cmds-form-hint {

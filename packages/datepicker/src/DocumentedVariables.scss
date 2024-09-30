@@ -4,7 +4,7 @@
 :root {
 
 --cmds-datepicker-calendar-height: 368;
---cmds-datepicker-width: rem(328);
+--cmds-datepicker-width: toRem(328);
 --cmds-datepicker-icon-clear-size: 14;
 --cmds-datepicker-calendar-background: $cmds-g-color-white;
 --cmds-datepicker-calendar-border-radius: $cmds-g-border-radius-small;

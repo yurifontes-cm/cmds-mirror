@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-snackbar-wrapper-bottom-spacing: rem($cmds-snackbar-wrapper-bottom-spacing);
+    --cmds-interface-snackbar-wrapper-bottom-spacing: toRem($cmds-snackbar-wrapper-bottom-spacing);
     --cmds-interface-snackbar-wrapper-zindex-layer: $cmds-snackbar-wrapper-zindex-layer;
 }
 

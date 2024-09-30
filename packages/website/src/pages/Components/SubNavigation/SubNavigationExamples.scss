@@ -13,15 +13,15 @@ $cmds-sub-navigation-general-breakpoint-large: 768;
     bottom: 0;
     right: 0;
     background-color: #fff;
-    padding: rem($cmds-g-space-regular);
+    padding: toRem($cmds-g-space-regular);
     overflow: scroll;
     scroll-behavior: smooth;
 }
 
 .l-sidebar {
     width: 100%;
-    padding-bottom: rem($cmds-g-space-small);
-    padding-left: rem($cmds-g-space-micro);
+    padding-bottom: toRem($cmds-g-space-small);
+    padding-left: toRem($cmds-g-space-micro);
 }
 
 .l-content {
@@ -29,7 +29,7 @@ $cmds-sub-navigation-general-breakpoint-large: 768;
     width: 100%;
 }
 
-@media screen and (min-width: rem($cmds-sub-navigation-general-breakpoint-medium)) {
+@media screen and (min-width: toRem($cmds-sub-navigation-general-breakpoint-medium)) {
     .c-mini-nav {
         flex-wrap: nowrap;
         position: relative;
@@ -37,7 +37,7 @@ $cmds-sub-navigation-general-breakpoint-large: 768;
         left: auto;
         bottom: auto;
         right: auto;
-        padding: rem($cmds-g-space-regular);
+        padding: toRem($cmds-g-space-regular);
         overflow: auto;
     }
 

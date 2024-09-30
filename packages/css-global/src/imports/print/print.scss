@@ -145,6 +145,6 @@
      * Apply bottom margin to all paragraphs.
      */
     p:not(:last-child) {
-        margin-bottom: rem($cmds-g-spacing) !important;
+        margin-bottom: toRem($cmds-g-spacing) !important;
     }
 }

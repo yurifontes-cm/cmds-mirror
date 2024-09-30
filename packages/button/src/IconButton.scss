@@ -3,7 +3,7 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-icon-button-border-radius: rem($cmds-button-border-radius);
+    --cmds-interface-icon-button-border-radius: toRem($cmds-button-border-radius);
     --cmds-interface-icon-button-focus-ring-gap-weight: 2px;
     --cmds-interface-icon-button-focus-ring-weight: 4px;
     --cmds-interface-icon-button-font-size: medium;
@@ -12,14 +12,14 @@
     --cmds-interface-icon-button-none-padding: 0;
 
     /** Secondary */
-    --cmds-interface-icon-button-secondary-padding: rem(12);
+    --cmds-interface-icon-button-secondary-padding: toRem(12);
 
     /** Simple */
-    --cmds-interface-icon-button-simple-padding: rem(8);
+    --cmds-interface-icon-button-simple-padding: toRem(8);
 
     /** Flat Primary */
-    --cmds-interface-icon-button-flat-primary-border-radius: rem(4);
-    --cmds-interface-icon-button-flat-primary-padding: rem(12);
+    --cmds-interface-icon-button-flat-primary-border-radius: toRem(4);
+    --cmds-interface-icon-button-flat-primary-padding: toRem(12);
 }
 
 /**

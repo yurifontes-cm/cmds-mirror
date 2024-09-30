@@ -4,9 +4,8 @@
 :root {
     --cmds-overflow-menu-trigger-calculated-height: 32px;
     --cmds-overflow-menu-trigger-border: 1px solid transparent;
-    --cmds-overflow-menu-trigger-border-radius: rem($cmds-overflow-menu-border-radius);
-    --cmds-overflow-menu-trigger-padding: rem($cmds-overflow-menu-icon-padding);
-    --cmds-overflow-menu-layer: 1;
+    --cmds-overflow-menu-trigger-border-radius: toRem($cmds-overflow-menu-border-radius);
+    --cmds-overflow-menu-trigger-padding: toRem($cmds-overflow-menu-icon-padding);
 }
 
 .cmds-overflow-menu {
@@ -15,7 +14,7 @@
 }
 
 .cmds-overflow-menu.is-active {
-    z-index: var(--cmds-overflow-menu-layer);
+    z-index: 1;
 }
 
 .cmds-overflow-menu__trigger {
@@ -51,27 +50,27 @@
 }
 
 .cmds-overflow-menu.cmds-overflow-menu--viewport-bottom {
-    --cmds-interface-overflow-menu-popup-top: px(8);
+    --cmds-interface-overflow-menu-popup-top: toPx(8);
     --cmds-interface-overflow-menu-popup-bottom: auto;
 }
 
 .cmds-overflow-menu.cmds-overflow-menu--viewport-left {
-    --cmds-interface-overflow-menu-popup-left: px(0);
+    --cmds-interface-overflow-menu-popup-left: toPx(0);
     --cmds-interface-overflow-menu-popup-right: auto;
 }
 
 .cmds-overflow-menu.cmds-overflow-menu--viewport-right {
     --cmds-interface-overflow-menu-popup-left: auto;
-    --cmds-interface-overflow-menu-popup-right: px(0);
+    --cmds-interface-overflow-menu-popup-right: toPx(0);
 }
 
 /* Preferred positions */
 .cmds-overflow-menu--default-position-left.cmds-overflow-menu--available-space-right {
-    --cmds-interface-overflow-menu-popup-left: px(0);
+    --cmds-interface-overflow-menu-popup-left: toPx(0);
     --cmds-interface-overflow-menu-popup-right: auto;
 }
 
 .cmds-overflow-menu--default-position-right.cmds-overflow-menu--available-space-left {
     --cmds-interface-overflow-menu-popup-left: auto;
-    --cmds-interface-overflow-menu-popup-right: px(0);
+    --cmds-interface-overflow-menu-popup-right: toPx(0);
 }

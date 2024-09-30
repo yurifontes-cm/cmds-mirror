@@ -25,7 +25,7 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
     left: 0;
     opacity: 0;
     overflow: auto;
-    padding-top: rem($cmds-g-space-regular);
+    padding-top: toRem($cmds-g-space-regular);
     position: fixed;
     right: 0;
     top: 0;
@@ -55,7 +55,7 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 
 .cmds-collapsed-menu-list__item {
     opacity: 0;
-    padding: 0 rem($cmds-cm-header-collapsed-menu-list-padding) 0 rem($cmds-cm-header-collapsed-menu-list-padding);
+    padding: 0 toRem($cmds-cm-header-collapsed-menu-list-padding) 0 toRem($cmds-cm-header-collapsed-menu-list-padding);
     position: relative;
     transform: translateX(-20px);
     transition: all $cmds-g-transition-fast ease;
@@ -121,10 +121,10 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 }
 
 .cmds-collapsed-menu-list__item-link {
-    border-radius: rem($cmds-g-border-radius-small);
+    border-radius: toRem($cmds-g-border-radius-small);
     display: block;
-    font-size: rem($cmds-g-font-size--base);
-    padding: rem($cmds-g-space-small);
+    font-size: toRem($cmds-g-font-size--base);
+    padding: toRem($cmds-g-space-small);
     text-decoration: none;
     width: 100%;
     will-change: transform;
@@ -149,7 +149,7 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 
 .cmds-collapsed-menu-list__item-icon {
     display: inline-block;
-    margin-right: rem($cmds-g-space-tiny);
+    margin-right: toRem($cmds-g-space-tiny);
 }
 
 .cmds-cm-header--agency .cmds-collapsed-menu-list--light .cmds-collapsed-menu-list__item-link:focus {
@@ -189,7 +189,7 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
     background-color: $cmds-g-color-white;
     content: '';
     height: 28px;
-    left: rem($cmds-g-space-micro);
+    left: toRem($cmds-g-space-micro);
     position: absolute;
     top: 0;
     transform: translateY(50%);
@@ -219,12 +219,12 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 */
 
 .cmds-collapsed-menu-list__close-button {
-    border-radius: rem($cmds-g-border-radius-small);
+    border-radius: toRem($cmds-g-border-radius-small);
     line-height: 1;
-    padding: rem($cmds-g-space-micro);
+    padding: toRem($cmds-g-space-micro);
     position: fixed;
-    right: rem($cmds-g-space-small);
-    top: rem($cmds-g-space-small);
+    right: toRem($cmds-g-space-small);
+    top: toRem($cmds-g-space-small);
     transition: background $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
@@ -250,8 +250,8 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 
 .cmds-collapsed-menu-list__banner-slot {
     opacity: 0;
-    margin-top: rem($cmds-g-space-small);
-    margin-bottom: rem($cmds-cm-header-collapsed-menu-list-padding);
+    margin-top: toRem($cmds-g-space-small);
+    margin-bottom: toRem($cmds-cm-header-collapsed-menu-list-padding);
     transform: translateX(-20px);
     transition: all $cmds-g-transition-fast ease;
     transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-8;
@@ -259,7 +259,7 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 
 .cmds-collapsed-menu-list--is-active .cmds-collapsed-menu-list__banner-slot {
     opacity: 1;
-    margin-top: rem($cmds-g-space-small);
+    margin-top: toRem($cmds-g-space-small);
     transform: translateX(0);
 }
 
@@ -269,13 +269,13 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 
 .cmds-collapsed-menu-list__title {
     color: $cmds-g-color-grey-600;
-    padding: 0 rem(56) 0 rem(44);
+    padding: 0 toRem(56) 0 toRem(44);
     font-weight: 700;
 }
 
 .cmds-collapsed-menu-list--light .cmds-collapsed-menu-list__title {
     color: $cmds-g-color-almost-black;
-    padding: 0 rem(56);
+    padding: 0 toRem(56);
 }
 
 /**
@@ -283,18 +283,18 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 */
 
 .cmds-collapsed-menu-list__links {
-    padding: rem($cmds-g-space-regular) 0 rem($cmds-g-space-small) 0;
+    padding: toRem($cmds-g-space-regular) 0 toRem($cmds-g-space-small) 0;
 }
 
 .cmds-collapsed-menu-list__top-slot {
-    padding: rem($cmds-g-space-small) rem($cmds-cm-header-collapsed-menu-slot-padding) 0
-        rem($cmds-cm-header-collapsed-menu-slot-padding);
+    padding: toRem($cmds-g-space-small) toRem($cmds-cm-header-collapsed-menu-slot-padding) 0
+        toRem($cmds-cm-header-collapsed-menu-slot-padding);
 }
 
 .cmds-collapsed-menu-list__top-slot + .cmds-collapsed-menu-list__links {
-    padding-top: rem($cmds-g-space-small);
+    padding-top: toRem($cmds-g-space-small);
 }
 
 .cmds-collapsed-menu-list__title + .cmds-collapsed-menu-list__links {
-    padding-top: rem($cmds-g-space-small);
+    padding-top: toRem($cmds-g-space-small);
 }

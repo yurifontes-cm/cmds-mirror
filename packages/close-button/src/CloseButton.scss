@@ -8,7 +8,7 @@ $cmds-close-button-spacing-wide: 20;
 
 .cmds-close-button {
     color: $cmds-close-button-color;
-    padding: rem($cmds-close-button-default-spacing);
+    padding: toRem($cmds-close-button-default-spacing);
     position: absolute;
     right: 0;
     top: 0;
@@ -23,6 +23,6 @@ $cmds-close-button-spacing-wide: 20;
 }
 
 .cmds-close-button.cmds-close-button--wide {
-    padding-left: rem($cmds-close-button-spacing-wide);
-    padding-right: rem($cmds-close-button-spacing-wide);
+    padding-left: toRem($cmds-close-button-spacing-wide);
+    padding-right: toRem($cmds-close-button-spacing-wide);
 }

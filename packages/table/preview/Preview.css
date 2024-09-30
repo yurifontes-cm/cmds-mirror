@@ -27,7 +27,7 @@
 
 .c-list {
     list-style: disc;
-    margin: rem(8) 0 rem(16) rem(32);
+    margin: toRem(8) 0 toRem(16) toRem(32);
 }
 
 .c-list li {
@@ -35,7 +35,7 @@
 }
 
 .c-list li + li {
-    margin-top: rem(4);
+    margin-top: toRem(4);
 }
 
 /** to test sticky **/

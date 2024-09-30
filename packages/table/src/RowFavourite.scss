@@ -23,18 +23,18 @@
 }
 
 .cmds-tr__favourite-wrapper {
-    height: rem($cmds-tr-favourite-icon-dimensions); // [3]
-    margin-right: rem(16);
+    height: toRem($cmds-tr-favourite-icon-dimensions); // [3]
+    margin-right: toRem(16);
     position: relative;
-    width: rem($cmds-tr-favourite-icon-dimensions); // [3]
+    width: toRem($cmds-tr-favourite-icon-dimensions); // [3]
 }
 
 .cmds-tr__favourite-input {
     cursor: pointer;
-    height: rem($cmds-tr-favourite-icon-dimensions); // [2]
+    height: toRem($cmds-tr-favourite-icon-dimensions); // [2]
     opacity: 0;
     position: relative;
-    width: rem($cmds-tr-favourite-icon-dimensions); // [2]
+    width: toRem($cmds-tr-favourite-icon-dimensions); // [2]
     z-index: $cmds-table-tr-favourite-input-zindex-layer; // [2]
 }
 
@@ -50,16 +50,16 @@
 
 .cmds-tr__favourite-styled {
     align-items: center;
-    border-radius: rem($cmds-table-tr-favourite-border-radius);
+    border-radius: toRem($cmds-table-tr-favourite-border-radius);
     color: var(--cmds-interface-tr-favourite-color);
     display: flex;
-    height: rem($cmds-tr-favourite-icon-dimensions);
+    height: toRem($cmds-tr-favourite-icon-dimensions);
     justify-content: center;
     position: absolute;
     top: 0; // [4]
     transition: background-color 0.1s $cmds-g-transition-ease-in, color 0.1s $cmds-g-transition-ease-in,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
-    width: rem($cmds-tr-favourite-icon-dimensions);
+    width: toRem($cmds-tr-favourite-icon-dimensions);
 }
 
 .cmds-tr__favourite-styled .cmds-icon {

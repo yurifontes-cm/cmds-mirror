@@ -42,7 +42,7 @@ import {
     linksColoursDark,
     borderColoursDark,
     backgroundColoursDark,
-    formColoursDark
+    formColoursDark,
 } from './ColorDataDarkTheme';
 
 

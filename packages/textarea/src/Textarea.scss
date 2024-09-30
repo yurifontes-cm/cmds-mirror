@@ -86,19 +86,19 @@
  */
 
 .cmds-textarea.cmds-textarea--small .cmds-textarea__inner {
-    height: rem(87);
+    height: toRem(87);
 }
 
 .cmds-textarea.cmds-textarea--medium .cmds-textarea__inner {
-    height: rem(129);
+    height: toRem(129);
 }
 
 .cmds-textarea.cmds-textarea--large .cmds-textarea__inner {
-    height: rem(213);
+    height: toRem(213);
 }
 
 .cmds-textarea.cmds-textarea--x-large .cmds-textarea__inner {
-    height: rem(400);
+    height: toRem(400);
 }
 
 /**
@@ -112,9 +112,9 @@
 
 .cmds-textarea__counter {
     color: var(--cmds-g-form-hint-text-color, $cmds-textarea-counter-text-color);
-    font-size: rem($cmds-textarea-counter-font-size);
-    margin-left: rem($cmds-textarea-counter-left-spacing);
-    margin-top: rem($cmds-textarea-counter-top-spacing);
+    font-size: toRem($cmds-textarea-counter-font-size);
+    margin-left: toRem($cmds-textarea-counter-left-spacing);
+    margin-top: toRem($cmds-textarea-counter-top-spacing);
     white-space: nowrap;
 }
 
@@ -133,7 +133,7 @@
  */
 
 .cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner-focus {
-    border-radius: rem($cmds-textarea-border-radius);
+    border-radius: toRem($cmds-textarea-border-radius);
 }
 
 .cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner {
@@ -142,6 +142,6 @@
 }
 
 .cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__toolbar {
-    border-bottom-left-radius: rem($cmds-textarea-border-radius);
-    border-bottom-right-radius: rem($cmds-textarea-border-radius);
+    border-bottom-left-radius: toRem($cmds-textarea-border-radius);
+    border-bottom-right-radius: toRem($cmds-textarea-border-radius);
 }
