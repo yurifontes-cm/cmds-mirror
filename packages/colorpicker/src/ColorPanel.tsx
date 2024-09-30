@@ -4,6 +4,7 @@ import {HueSlider} from './HueSlider';
 import {SaturationMap} from './SaturationMap';
 import {OpacitySlider} from './OpacitySlider';
 import {normalizeColorInput} from './colorHelpers';
+import {hsvaToHslaString} from '@cm-utils/hsva-conversion';
 
 import './ColorPanel.scss';
 
@@ -33,8 +34,15 @@ const ColorPanel = ({
 
   const [hsva, updateHsva] = useColorConversion(normalizedColor, onChange);
 
+  const opacityStart = hsvaToHslaString({h: hsva.h, s: hsva.s, v: hsva.v, a: 0});
+  const opacityEnd = hsvaToHslaString({h: hsva.h, s: hsva.s, v: hsva.v, a: 1});
+
   return (
       <div
+          style={{
+            '--cmds-colorpicker-opacity-start': `${opacityStart}`,
+            '--cmds-colorpicker-opacity-end': `${opacityEnd}`,
+          } as React.CSSProperties}
           className={classNames({
         'cmds-colorpicker-panel': true,
         [`cmds-colorpicker-panel--hue-orientation-${hueSliderOrientation}`]: true,

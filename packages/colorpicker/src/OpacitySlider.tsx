@@ -44,7 +44,7 @@ const OpacitySlider = ({onChange, alpha}: OpacitySliderProps) => {
                     <Pointer
                         type="opacity"
                         left={alpha / 1}
-                        color={'#0000000'}
+                        color={'var(--cmds-colorpicker-opacity-end)'}
                     />
                 </PickerInteractions>
             </div>
