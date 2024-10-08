@@ -22,12 +22,12 @@
     bottom: var(--cmds-interface-colorpicker-popup-bottom);
     box-shadow: var(--cmds-g-shadow-level-popup);
     left: var(--cmds-interface-colorpicker-popup-left);
-    // spacing inside the colorpicker popup
+    /* Spacing inside the colorpicker popup */
     padding: var(--cmds-interface-colorpicker-popup-spacing);
     position: absolute;
     right: var(--cmds-interface-colorpicker-popup-right);
     top: var(--cmds-interface-colorpicker-popup-top);
-    // the actual width of the box
+    /* The actual width of the box */
     width: var(--cmds-interface-colorpicker-popup-width);
     z-index: $cmds-colorpicker-zindex-layer;
 }

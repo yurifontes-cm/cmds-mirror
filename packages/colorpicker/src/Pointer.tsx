@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 
 interface PointerProps {
-  type: 'hue' | 'saturation';
+  type: 'hue' | 'saturation' | 'opacity';
   top?: number;
   left?: number;
   color: string;

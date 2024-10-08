@@ -4,9 +4,8 @@ import classNames from 'classnames';
 import {ColorPopup} from './ColorPopup';
 import {ColorPanel} from './ColorPanel';
 import {SwatchInput} from './SwatchInput';
-import {normalizeColorInput} from './colorHelpers';
 import './Colorpicker.scss';
-import {getViewportData} from './colorHelpers';
+import {getViewportData, getColorOutput, normalizeColorInput} from './colorHelpers';
 
 export interface ColorPickerProps {
     /**
@@ -50,6 +49,10 @@ export interface ColorPickerProps {
      */
     isColorPickerActive?: boolean;
     /**
+     * Configure the output type of the colorpicker
+     */
+    outputType?: 'hex' | 'hexalpha';
+    /**
      * Allows setting the hue slider orientation. Defaults to horizontal.
      */
     hueSliderOrientation?: 'horizontal' | 'vertical';
@@ -59,23 +62,25 @@ export interface ColorPickerProps {
     qaOverride?: string;
 }
 
-const ColorPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: ColorPickerProps) => {
+const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: ColorPickerProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
     const popupRef = useRef<HTMLDivElement>(null);
 
+    const [opacity, setOpacity] = useState(100);
     const [isColorpickerActive, setColorpickerActive] = useState(false);
     const [lastValidColor, setLastValidColor] = useState('#000000');
     const [pickerVerticalDirection, setPickerVerticalDirection] = useState('bottom');
     const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
 
     const isColorValid = (colorString: string) => {
-        return colorString.startsWith('#') && (colorString.length === 7 || colorString.length === 4);
+        return colorString.startsWith('#') && colorString.length === 4 || colorString.length === 7 || colorString.length === 9;
+
     }
 
     useEffect(() => {
 
-        const normalizedColor = normalizeColorInput(color)
+        const normalizedColor = normalizeColorInput(color);
 
         if (isColorValid(normalizedColor)) {
             setLastValidColor(normalizedColor);
@@ -87,6 +92,7 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicke
         if (!isColorpickerActive) {
             setColorpickerActive(true);
         }
+
         onChange(newColor);
     }
 
@@ -124,7 +130,6 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicke
     }
 
     const activeProperty = isColorpickerExternallyActive !== undefined ? isColorpickerExternallyActive : isColorpickerActive;
-
 
     const getVerticalDirection = ({hasSpaceTop, hasSpaceBottom}: {hasSpaceTop: boolean; hasSpaceBottom: boolean}) => {
 
@@ -229,7 +234,7 @@ const ColorPicker = ({id, label, hideLabel = false, color, onChange, onOpenPicke
                             }
                     }}>
                         {beforeMapSlot}
-                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={handleColorChange} color={color} />
+                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={handleColorChange} color={color} opacity={opacity} outputType={outputType} />
                         {afterMapSlot}
                     </ColorPopup>
                     </ReactClickOutside> : null}

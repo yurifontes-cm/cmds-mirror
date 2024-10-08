@@ -1,3 +1,6 @@
+#### 11.3.0 (30 Sep 2024)
+* Add: ability to change output types. `hexalpha` can be added as an `outputType` which will produce a hex code with an alpha channel.
+
 #### 11.2.0 (14 Aug 2024)
 * Add: ability to style swatch border via `--cmds-interface-colorpicker-swatch-border-horizontal`, `--cmds-interface-colorpicker-swatch-border-bottom`, and `--cmds-interface-colorpicker-swatch-border-top`.
 Fix: `ColorSwatch` input to properly be themed as intended.
