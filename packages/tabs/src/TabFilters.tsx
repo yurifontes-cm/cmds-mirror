@@ -1,4 +1,4 @@
-import React, {useRef} from 'react';
+import React, {FormEvent, useRef} from 'react';
 import classNames from 'classnames';
 import {Select as SolarSelect} from '@solar/react-select';
 import {TabFilterItem} from './TabFilterItemDataType';
@@ -102,7 +102,7 @@ const TabFilters = ({id, tabs, onSelect, activeTabId, qaOverride}: TabFiltersPro
                     className="cmds-tab-filters__select"
                     id="tab-filters-select"
                     value={activeTabId}
-                    onChange={(event) => {
+                    onChange={(event: FormEvent<HTMLSelectElement>) => {
                         onSelect(event.currentTarget.value);
                     }}>
                     {tabs.map(({id: tabId, label, supplementaryText}, index) => {
