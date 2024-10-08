@@ -175,6 +175,30 @@ export const getViewportData = (popupElement: HTMLElement, triggerElement: HTMLE
   return viewportDetails;
 };
 
+export const hexToHexAlpha = (color: string, percentage: number): string => {
+    const decimal = `0${Math.round(255 * (percentage / 100)).toString(16)}`.slice(-2).toUpperCase();
+
+    const value = color + decimal;
+
+    return (value).toLowerCase();
+  };
+
+interface GetColorOutputProps {
+  outputType: 'hex' | 'hexalpha';
+  hex: string;
+  opacity?: number;
+}
+
+export const getColorOutput = ({hex, opacity = 100, outputType = 'hex'}: GetColorOutputProps) => {
+
+  if (outputType === 'hexalpha' && hex.length === 7) {
+    return hexToHexAlpha(hex, (opacity));
+  }
+
+  return hex;
+
+}
+
 export const getViewportDirection = (popupElement: HTMLElement | null, triggerElement: HTMLElement | null, collisionBuffer = 48) => {
 
   if (!popupElement || !triggerElement) {

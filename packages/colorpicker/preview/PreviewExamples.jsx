@@ -7,6 +7,21 @@ import classNames from 'classnames';
 
 const controls = [
     {
+        name: 'Output',
+        id: 'outputType',
+        type: 'union',
+        values: [
+            {
+                name: 'Hex',
+                id: 'hex',
+            },
+            {
+                name: 'Hex alpha',
+                id: 'hexalpha',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -91,6 +106,7 @@ const controlSetup = {
         'viewport-vertical': false,
         'viewport-horizontal': false,
         isDarkMode: false,
+        outputType: 'hex',
     },
 }
 
@@ -101,7 +117,7 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
 
     const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode} = exampleState;
 
-    console.log('exampleState: ', exampleState);
+    // console.log('exampleState: ', exampleState);
 
     const updateColorWithRGB = (rgbString) => {
 
@@ -110,7 +126,7 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
         setOutputColor(rgbToHex(rgbAsArray));
     }
 
-    const {variant} = exampleState;
+    const {variant, outputType} = exampleState;
 
     // we had on input click and onClose hooks before to ensure that manual could work
 
@@ -123,6 +139,7 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
 
         <div>
             <ColorPicker
+                outputType={outputType}
                 label="Favorite color"
                 hideLabel={!exampleState.label}
                 id="example"
@@ -156,7 +173,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
         setOutputColor(rgbToHex(rgbAsArray));
     }
 
-    const {variant} = exampleState;
+    const {variant, outputType} = exampleState;
 
 
 
@@ -181,6 +198,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
                 hideLabel={!exampleState.label}
                 id="example"
                 color={outputColor}
+                outputType={outputType}
                 onOpenPicker={() => {
                     setPickerActive(true);
                 }}

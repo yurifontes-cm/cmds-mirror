@@ -1,3 +1,6 @@
+#### 17.0.0 (30 Sep 2024)
+* Change: `border-primary-dark` to `border-primary` as `border-primary-dark` is being phased out.
+
 #### 16.1.10 (14 Aug 2024)
 * Add: access to changing the lozenge 'border' via interface. `--cmds-interface-tabs-lozenge-border` defaults to `1px solid transparent`
 #### 16.0.0 (5 Aug 2024)

@@ -5,7 +5,7 @@ import {ColorPopup} from './ColorPopup';
 import {ColorPanel} from './ColorPanel';
 import {ColorSwatch} from './ColorSwatch';
 import {ColorInput} from './ColorInput';
-import {normalizeColorInput, getViewportData} from './colorHelpers';
+import {normalizeColorInput, getViewportData, getColorOutput} from './colorHelpers';
 import './Colorpicker.scss';
 
 export interface SwatchPickerProps {
@@ -58,12 +58,16 @@ export interface SwatchPickerProps {
      */
     hueSliderOrientation?: 'horizontal' | 'vertical';
     /**
+     * Configure the output type of the colorpicker
+     */
+    outputType?: 'hex' | 'hexalpha';
+    /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
 }
 
-const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
+const SwatchPicker = ({buttonSlot, outputType = 'hex', id, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
 
     const triggerButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -71,28 +75,43 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
 
     const [isColorpickerActive, setColorpickerActive] = useState(false);
 
+    const [opacity, setOpacity] = useState(100);
     const [lastValidColor, setLastValidColor] = useState('#000000');
     const [pickerVerticalDirection, setPickerVerticalDirection] = useState('bottom');
     const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
 
     const isColorValid = (colorString: string) => {
-        return colorString.startsWith('#') && colorString.length === 7;
+        return colorString.startsWith('#') && (colorString.length === 7 || colorString.length === 9);
     }
 
     useEffect(() => {
 
         const normalizedColor = normalizeColorInput(color)
 
-        if (isColorValid(normalizedColor)) {
-            setLastValidColor(normalizedColor);
+        const parsedColor = getColorOutput({hex: normalizedColor, outputType, opacity});
+
+        if (isColorValid(parsedColor)) {
+            setLastValidColor(parsedColor);
         }
 
     }, [color]);
 
-    const handleColorchange = (newColor: string) => {
+    const handleColorChange = (newColor: string) => {
         if (!isColorpickerActive) {
             setColorpickerActive(true);
         }
+
+        const parsedColor = getColorOutput({hex: newColor, outputType, opacity});
+
+        onChange(parsedColor);
+    }
+
+    const handleColorInputChange = (newColor: string) => {
+        if (!isColorpickerActive) {
+            setColorpickerActive(true);
+        }
+
+
         onChange(newColor);
     }
 
@@ -107,25 +126,29 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
 
         const normalizedColor = normalizeColorInput(color);
 
-        if (!isColorValid(normalizedColor)) {
+        const parsedColor = getColorOutput({hex: normalizedColor, outputType, opacity});
+
+        if (!isColorValid(parsedColor)) {
             onChange(lastValidColor);
             return;
         }
 
-        onChange(normalizedColor);
+        onChange(parsedColor);
     }
 
     const validateAndApplyColor = () => {
 
         const normalizedColor = normalizeColorInput(color);
 
+        const parsedColor = getColorOutput({hex: normalizedColor, outputType, opacity});
+
         // if we don't get a hex value from above - we know it's not valid
-        if (!isColorValid(normalizedColor)) {
+        if (!isColorValid(parsedColor)) {
             onChange(lastValidColor);
             return;
         }
 
-        onChange(normalizedColor);
+        onChange(parsedColor);
 
     }
 
@@ -266,9 +289,9 @@ const SwatchPicker = ({buttonSlot, id, label, hideLabel = false, color, onChange
                     }}>
                         {beforeMapSlot}
                         <div className="cmds-colorpicker__panel-input-group">
-                            <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={handleColorchange} color={color} />
+                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={handleColorChange} color={color} opacity={opacity} outputType={outputType} />
                             <div className="cmds-colorpicker__panel-input">
-                                <ColorInput onChange={handleColorchange} color={color} id={`cmds-colorpicker-input-${id}`} />
+                                <ColorInput onChange={handleColorInputChange} color={color} id={`cmds-colorpicker-input-${id}`} />
                             </div>
                         </div>
                         {afterMapSlot}

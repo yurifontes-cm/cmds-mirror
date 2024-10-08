@@ -22,6 +22,10 @@ export interface CreateDialogPanel {
      */
     onClick: () => void;
     /**
+     * Text for lozenge that will appear over the panel
+     */
+    lozengeText?: string;
+    /**
      * Title for the panel.
      */
     title: string;

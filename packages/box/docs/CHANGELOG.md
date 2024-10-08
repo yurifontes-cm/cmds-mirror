@@ -1,3 +1,6 @@
+#### 12.0.0 (30 Sep 2024)
+* Change: rename `appearance` `light` to `default` and `dark` to `tinted` to make theming clearer.
+
 #### 11.1.1 (13 Aug 2024)
 * Fix: `--cmds-interface-box-enclosed-border` attached to both enclosed box types.
 

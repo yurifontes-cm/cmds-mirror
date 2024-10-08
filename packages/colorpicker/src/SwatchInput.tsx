@@ -40,6 +40,7 @@ const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onCh
             <ColorSwatch id={`cmds-colorpicker-swatch-${id}`} isFocusable={false} onKeyDown={handleKeys} color={color} onClick={onClick} />
 
             <input
+                autoComplete="off"
                 onClick={onClick}
                 onBlur={onBlur}
                 className="cmds-colorpicker-swatch-input__text"

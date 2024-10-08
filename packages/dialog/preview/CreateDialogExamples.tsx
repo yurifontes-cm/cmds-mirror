@@ -43,6 +43,10 @@ const controls = [
                 name: 'Disabled first item',
                 id: 'hasDisabled',
             },
+            {
+                name: 'Lozenge text',
+                id: 'hasLozengeText',
+            },
         ],
     },
     {
@@ -93,7 +97,7 @@ const InteractiveCreateDialogExample = ({controlState: exampleState}) => {
 
     const numberOfPanels = panelsToNumber[panels];
 
-    const {hasTooltip, hasDisabled} = exampleState;
+    const {hasTooltip, hasDisabled, hasLozengeText} = exampleState;
 
     const createDialogItems: CreateDialogPanel[] = [
             {
@@ -106,6 +110,7 @@ const InteractiveCreateDialogExample = ({controlState: exampleState}) => {
                 },
                 tooltipText: hasTooltip ? 'well, this is exciting' : undefined,
                 isDisabled: hasDisabled ? true : undefined,
+                lozengeText: hasLozengeText ? 'New' : undefined,
             },
             {
                 id: 'create-list',

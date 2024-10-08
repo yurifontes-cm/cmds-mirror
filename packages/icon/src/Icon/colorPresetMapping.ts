@@ -1,7 +1,7 @@
 export const colorPresetMapping = {
-    'status-success': '#61962b',
-    'status-error': '#e24437',
-    'status-warning': '#fb911b',
-    'status-info': '#104ce8',
+    'status-success': 'var(--cmds-g-color-background-status-success)',
+    'status-error': 'var(--cmds-g-color-background-status-error)',
+    'status-warning': 'var(--cmds-g-color-background-status-warning)',
+    'status-info': 'var(--cmds-g-color-background-status-info)',
     'brand': '#7856ff',
 }

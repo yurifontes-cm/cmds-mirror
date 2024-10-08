@@ -101,6 +101,13 @@ $cmds-create-dialog-width-four-panels: 1200;
     transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
+.cmds-create-dialog__lozenge-positioner {
+    position: absolute;
+    pointer-events: none;
+    right: 4px;
+    top: 4px;
+}
+
 .cmds-create-dialog__panel-button {
     --cmds-create-dialog-card-size: toRem($cmds-create-dialog-illustration-size-small);
     align-items: center;

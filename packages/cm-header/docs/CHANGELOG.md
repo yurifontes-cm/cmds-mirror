@@ -1,3 +1,6 @@
+#### 23.0.0 (30 Sep 2024)
+* Remove: `appswitcher` prop from permissions.
+
 #### 22.1.0 (14 Aug 2024)
 * Add: `$cmds-g-animation-reveal` to DropDownMenu
 * Add: connect border within menu to `--cmds-g-color-border-secondary`.

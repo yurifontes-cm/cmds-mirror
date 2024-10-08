@@ -14,7 +14,7 @@ const variables = [
     {
         description: 'Default appearance border colour', // What it is
         id: 'cmds-tabs-default-border-color', // used only for unique key
-        value: '--cmds-g-color-border-primary-dark', // the actual value to map to
+        value: '--cmds-g-color-border-primary', // the actual value to map to
         category: categories.global, // for categorization
         displayProperty: 'background', // for swatch
     },
