@@ -1,3 +1,6 @@
+#### 12.1.1 (30 Sep 2024)
+* Fix: ensure that progress has a minimum and maxium in case calculations exceed in either direction.
+
 #### 12.1.0 (6 Aug 2024)
 * Update: Internal reference for description text colour.
 * Update: `css-internal` package.
