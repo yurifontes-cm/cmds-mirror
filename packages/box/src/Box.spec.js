@@ -28,22 +28,22 @@ describe('Box', () => {
 
     it('should render with the dark appearance', () => {
         const {container} = render(
-            <Box appearance="dark">
+            <Box appearance="tinted">
                 <p>Campaign Monitor</p>
             </Box>
         );
 
-        expect(container.querySelector('.cmds-box--dark')).toBeTruthy();
+        expect(container.querySelector('.cmds-box--tinted')).toBeTruthy();
     });
 
     it('should render with the light appearance', () => {
         const {container} = render(
-            <Box appearance="light">
+            <Box appearance="default">
                 <p>Campaign Monitor</p>
             </Box>
         );
 
-        expect(container.querySelector('.cmds-box--light')).toBeTruthy();
+        expect(container.querySelector('.cmds-box--default')).toBeTruthy();
     });
 
     it('should default to the light appearance', () => {
@@ -53,7 +53,7 @@ describe('Box', () => {
             </Box>
         );
 
-        expect(container.querySelector('.cmds-box--light')).toBeTruthy();
+        expect(container.querySelector('.cmds-box--default')).toBeTruthy();
     });
 
     it('should not render an appearance we have not defined', () => {
