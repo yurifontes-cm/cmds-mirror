@@ -12,6 +12,7 @@
 @import '@cmds/banner/dist/component.css';
 @import '@cmds/input/dist/component.css';
 @import '@cmds/textarea/dist/component.css';
+@import '@cmds/lozenge/dist/component.css';
 @import '@cmds/codeblock/dist/component.css';
 @import '@cmds/choice/dist/component.css';
 @import '@cmds/divider/dist/component.css';

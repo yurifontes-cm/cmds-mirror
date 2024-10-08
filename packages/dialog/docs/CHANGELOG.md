@@ -1,3 +1,6 @@
+#### 15.1.0 (30 Sep 2024)
+* Add: ability to set `lozengeText` on `<CreateDialogPanel>`
+
 #### 15.0.0 (13 Aug 2024)
 * Change: box-shadows point to `--cmds-g-shadow-level-overlay`.
 
