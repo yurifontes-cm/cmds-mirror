@@ -4,7 +4,7 @@ import {CloseIcon} from '@cmds/icon';
 import {IconButton} from '@cmds/button';
 import './Box.scss';
 
-type Appearance = 'dark' | 'light';
+type Appearance = 'tinted' | 'default';
 
 type Sizes = 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
 
@@ -57,7 +57,7 @@ export interface BoxProps {
 }
 
 const Box = ({
-    appearance = 'light',
+    appearance = 'default',
     children,
     id,
     onClose,
@@ -71,8 +71,8 @@ const Box = ({
 }: BoxProps) => {
 
     const appearanceTypes = {
-        light: 'light',
-        dark: 'dark',
+        default: 'default',
+        tinted: 'tinted',
     };
 
     const appearanceType = appearanceTypes[appearance];

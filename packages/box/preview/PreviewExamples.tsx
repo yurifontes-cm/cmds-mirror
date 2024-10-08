@@ -50,12 +50,12 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Light (default)',
-                id: 'light',
+                name: 'Default',
+                id: 'appearance-default',
             },
             {
-                name: 'Dark',
-                id: 'dark',
+                name: 'Tinted',
+                id: 'appearance-tinted',
             },
         ],
     },
@@ -66,11 +66,11 @@ const controls = [
         values: [
             {
                 name: 'Default (bordered)',
-                id: 'default',
+                id: 'type-default',
             },
             {
                 name: 'Enclosed',
-                id: 'enclosed',
+                id: 'type-enclosed',
             },
         ],
     },
@@ -202,6 +202,11 @@ const DarkContent = () => {
 };
 
 const interactiveBox = ({controlState: exampleState}) => {
+
+    const {type, appearance} = exampleState;
+    const appearanceOption = appearance.split('-').slice(-1);
+    const typeOption = type.split('-').slice(-1);
+
     return (
         <div
             className={classNames({
@@ -216,8 +221,8 @@ const interactiveBox = ({controlState: exampleState}) => {
             <Box
                 id="interactive-example-box"
                 {...{
-                    appearance: exampleState.appearance,
-                    type: exampleState.type,
+                    appearance: appearanceOption,
+                    type: typeOption,
                     spacing: exampleState.spacing,
                     topSpacing: exampleState.topSpacing,
                     rightSpacing: exampleState.rightSpacing,
@@ -237,10 +242,11 @@ const interactiveBox = ({controlState: exampleState}) => {
 const controlSetup = {
     controls,
     defaultState: {
-        appearance: 'light',
+        appearance: 'appearance-default',
         spacing: 'medium',
         isDismissible: false,
         custom: 'none',
+        type: 'type-default',
     },
 }
 
