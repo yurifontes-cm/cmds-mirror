@@ -13,6 +13,10 @@
     position: relative;
 }
 
+.cmds-overflow-menu.is-active {
+    z-index: $cmds-overflow-menu-inner-zindex-layer;
+}
+
 .cmds-overflow-menu__trigger {
     border: var(--cmds-overflow-menu-trigger-border);
     border-radius: var(--cmds-overflow-menu-trigger-border-radius);

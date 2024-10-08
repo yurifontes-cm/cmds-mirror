@@ -1,3 +1,6 @@
+#### 16.0.0 (30 Sep 2024)
+* Change: Sets `OverflowMenu` to `z-index: 1` when it's active.
+
 #### 15.0.0 (14 Aug 2024)
 * Add: `--cmds-overflow-menu-trigger-border` to make the trigger style configurable.
 * Add: `--cmds-overflow-menu-trigger-border-radius` to make the trigger style configurable.
