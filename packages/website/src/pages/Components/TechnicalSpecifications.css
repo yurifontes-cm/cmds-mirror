@@ -45,7 +45,7 @@
     color: var(--cmds-docs-color-text-heavy);
 }
 
-.cmds-docs-component-categories .cmds-tabs__tab-list {
+.cmds-docs-component-categories > .cmds-tabs > .cmds-tabs__tab-list {
     border-bottom: 1px solid var(--cmds-docs-color-border-other);
 }
 
@@ -54,6 +54,8 @@
 }
 
 .cmds-docs-example-panel {
+    /* reset the primary border set in AppDarkMode.css so it doesn’t affect component examples */
+    --cmds-g-color-border-primary: initial;
     background: var(--cmds-docs-color-white) none repeat scroll 0% 0%;
     border: 1px solid var(--cmds-docs-color-border-other);
     border-bottom: 0;
