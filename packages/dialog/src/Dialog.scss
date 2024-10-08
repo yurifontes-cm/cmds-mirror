@@ -154,7 +154,7 @@
 .cmds-dialog.cmds-dialog--full-screen-height .cmds-dialog__inner {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - toRem($cmds-dialog-spacing-double-px)); // [1]
+    height: calc(100vh - 2px - toRem($cmds-dialog-spacing-double-px)); // [1]
     max-height: none;
 }
 

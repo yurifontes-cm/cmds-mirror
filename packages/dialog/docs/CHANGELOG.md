@@ -1,3 +1,6 @@
+#### 15.1.1 (3 Oct 2024)
+* Fix: Issue where added border caused double scrollbars on full screen height.
+
 #### 15.1.0 (30 Sep 2024)
 * Add: ability to set `lozengeText` on `<CreateDialogPanel>`
 
