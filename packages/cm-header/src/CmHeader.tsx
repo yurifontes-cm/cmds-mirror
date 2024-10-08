@@ -96,7 +96,6 @@ const CmHeader = ({
         managefeatures: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,
-        appSwitcher: false,
     },
     siteName = 'Site',
     hasErrors,

@@ -21,7 +21,6 @@ export type Permissions = {
     smssettingspage: boolean;
     managefeatures: boolean;
     [key: string]: string | boolean | ChromeOptions;
-    appSwitcher: boolean;
 };
 
 type HeaderUserData = {
