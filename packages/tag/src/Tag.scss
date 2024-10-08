@@ -9,7 +9,8 @@
     --cmds-interface-tag-text-color: $cmds-tag-text-color;
     --cmds-interface-tag-line-height: 1;
     --cmds-interface-tag-label-height: toRem($cmds-tag-height);
-    --cmds-interface-tag-label-padding: toRem($cmds-tag-label-padding-vertical) toRem($cmds-tag-label-padding-horizontal);
+    --cmds-interface-tag-label-padding: toRem($cmds-tag-label-padding-vertical)
+        toRem($cmds-tag-label-padding-horizontal);
     --cmds-interface-tag-label-transition: $cmds-tag-label-transition;
     --cmds-interface-tag-remove-button-padding: toRem(7) toRem(6);
     --cmds-interface-tag-remove-button-transition: $cmds-tag-delete-button-transition;

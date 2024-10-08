@@ -78,7 +78,7 @@ const Progress = ({
 
     const {trackColor, backgroundColor, strokeWidth, borderRadius} = theme as ProgressTheme;
 
-    const scaleAmount = percent / 100;
+    const scaleAmount = Math.min(Math.max(percent / 100, 0), 1);
 
     const isLoadingType = type === 'loading';
 
