@@ -434,7 +434,8 @@ const TableExamples = () => {
                         isFavourited={favouritedTableRows.includes(id)} // write your own function
                         onFavourite={() => onFavouriteChange(id)}` : ``} ${exampleState.isSelectable
             ? `
-                        onSelect={() => {onSelectChange(id)}} // write your own function`
+                        onSelect={() => {onSelectChange(id)}} // write your own function
+                        isSelected={isSelected} // write your own way to indicate if a row is selected or not`
             : ''
         } ${exampleState.hasCustomActions
             ? `
@@ -604,6 +605,7 @@ const Example = () => {${exampleState.isSelectable ? `
     const isAllSelected = selectedRows.length === exampleTableData.length;
     const isIndeterminateSelected = !isAllSelected && selectedRows.length !== 0;
     const toggleSelectAll = () => updateSelectedRows(isAllSelected ? [] : exampleTableData.map((row) => row.id));
+    const isSelected = selectedRows.some((selectedRow) => selectedRow.id === selectedRowId);
     ` : ''}
     return (
         <React.Fragment>
