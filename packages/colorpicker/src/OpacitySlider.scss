@@ -3,9 +3,10 @@
 }
 .cmds-sliders__opacity {
     background: repeating-conic-gradient(
-        var(--cmds-interface-colorpicker-opacity-slider-base) 0% 25%,
-        transparent 0% 50%
-    ) 50% / 10px 10px;
+            var(--cmds-interface-colorpicker-opacity-slider-base) 0% 25%,
+            transparent 0% 50%
+        )
+        50% / 10px 10px;
     height: 10px;
     position: relative;
     width: 100%;
