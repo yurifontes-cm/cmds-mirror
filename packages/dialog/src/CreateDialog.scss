@@ -102,8 +102,8 @@ $cmds-create-dialog-width-four-panels: 1200;
 }
 
 .cmds-create-dialog__lozenge-positioner {
-    position: absolute;
     pointer-events: none;
+    position: absolute;
     right: 4px;
     top: 4px;
 }

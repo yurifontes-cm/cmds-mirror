@@ -2,21 +2,28 @@
     --cmds-interface-colorpicker-opacity-slider-base: #ececed;
 }
 .cmds-sliders__opacity {
-    background: repeating-conic-gradient(var(--cmds-interface-colorpicker-opacity-slider-base) 0% 25%, transparent 0% 50%) 50% / 10px 10px;
+    background: repeating-conic-gradient(
+            var(--cmds-interface-colorpicker-opacity-slider-base) 0% 25%,
+            transparent 0% 50%
+        )
+        50% / 10px 10px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
     height: 10px;
     position: relative;
     width: 100%;
-    border-radius: 2px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .cmds-sliders__opacity-color {
-    background-image: linear-gradient(to right, var(--cmds-colorpicker-opacity-start) 0%, var(--cmds-colorpicker-opacity-end) 100%);
+    background-image: linear-gradient(
+        to right,
+        var(--cmds-colorpicker-opacity-start) 0%,
+        var(--cmds-colorpicker-opacity-end) 100%
+    );
     border-radius: inherit;
+    height: 100%;
+    left: 0;
     position: absolute;
     top: 0;
-    left: 0;
-    height: 100%;
     width: 100%;
 }
-
