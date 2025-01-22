@@ -10,6 +10,7 @@
 }
 
 .cmds-colorpicker-swatch {
+    background: currentColor;
     border-bottom: var(--cmds-interface-colorpicker-swatch-border-bottom);
     border-left: var(--cmds-interface-colorpicker-swatch-border-horizontal);
     border-radius: var(--cmds-interface-colorpicker-swatch-border-radius);
@@ -19,6 +20,28 @@
     height: var(--cmds-interface-colorpicker-swatch-size);
     position: relative;
     width: var(--cmds-interface-colorpicker-swatch-size);
+}
+
+.cmds-colorpicker-swatch::before {
+    background: repeating-conic-gradient(
+            var(--cmds-interface-colorpicker-opacity-slider-base) 0% 25%,
+            transparent 0% 50%
+        )
+        50% / 10px 10px;
+    border-radius: inherit;
+    content: '';
+    inset: 0;
+    position: absolute;
+    z-index: 1;
+}
+
+.cmds-colorpicker-swatch::after {
+    background: currentColor;
+    border-radius: inherit;
+    content: '';
+    inset: 0;
+    position: absolute;
+    z-index: 1;
 }
 
 .cmds-colorpicker-swatch:focus {

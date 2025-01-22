@@ -1,3 +1,6 @@
+#### 11.4.0 (22 Jan 2025)
+* Add: Swatch now reflects transparency.
+
 #### 11.3.0 (30 Sep 2024)
 * Add: ability to change output types. `hexalpha` can be added as an `outputType` which will produce a hex code with an alpha channel.
 
