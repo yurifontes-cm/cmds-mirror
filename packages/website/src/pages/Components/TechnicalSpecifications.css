@@ -55,12 +55,17 @@
 
 .cmds-docs-example-panel {
     /* reset the primary border set in AppDarkMode.css so it doesn’t affect component examples */
-    --cmds-g-color-border-primary: initial;
+    --cmds-g-color-border-primary: #d2d7df;
     background: var(--cmds-docs-color-white) none repeat scroll 0% 0%;
     border: 1px solid var(--cmds-docs-color-border-other);
     border-bottom: 0;
     position: relative;
     width: 100%;
+}
+
+
+.cmds-docs-html--theme-dark .cmds-docs-example-panel {
+    --cmds-g-color-border-primary: #3c3b55;
 }
 
 .cmds-docs-properties-highlight {
