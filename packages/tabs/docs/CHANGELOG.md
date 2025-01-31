@@ -1,3 +1,6 @@
+#### 18.0.0 (31 Jan 2025)
+* Change: reduce spacing between default tabs appearance from `48` to `4`.
+
 #### 17.0.0 (30 Sep 2024)
 * Change: `border-primary-dark` to `border-primary` as `border-primary-dark` is being phased out.
 
