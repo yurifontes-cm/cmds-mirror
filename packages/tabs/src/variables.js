@@ -12,7 +12,7 @@ const categories = {
 const variables = [
 	{
 		'id': '$cmds-tabs-tab-spacing-right',
-		'value': '$cmds-g-space-large',
+		'value': '$cmds-g-space-micro',
 		category: categories.spacing,
         displayProperty: 'padding',
 	},
