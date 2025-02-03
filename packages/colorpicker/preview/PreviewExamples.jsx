@@ -1,4 +1,7 @@
 import React, {useState, Component} from 'react';
+import {Lozenge} from '@cmds/lozenge';
+import {Tooltip} from '@cmds/tooltip';
+import {InfoIcon} from '@cmds/icon';
 import {ColorPicker} from '../src/Colorpicker';
 import {SwatchPicker} from '../src/Swatchpicker';
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
@@ -29,6 +32,10 @@ const controls = [
             {
                 name: 'Label',
                 id: 'label',
+            },
+            {
+                name: 'Label slot',
+                id: 'hasLabelSlot',
             },
             {
                 name: 'Manual control',
@@ -137,10 +144,18 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
         'app-dark-mode': isDarkMode,
     })}>
 
-        <div>
+        <div className="c-preview-colorpicker">
             <ColorPicker
                 outputType={outputType}
                 label="Favorite color"
+                labelSlot={exampleState.hasLabelSlot ? (
+                    <Tooltip
+                        id="colorpicker-label-tooltip"
+                        position="top-center"
+                        tooltipTriggerSlot={<InfoIcon size="small" />}
+                        tooltipSlot={<div>Page background will only show if section backgrounds have transparency.</div>}
+                    />
+                    ) : undefined}
                 hideLabel={!exampleState.label}
                 id="example"
                 color={outputColor}

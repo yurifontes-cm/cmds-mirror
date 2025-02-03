@@ -6,6 +6,10 @@
     position: relative;
 }
 
+.cmds-colorpicker__label-slot {
+    margin-bottom: toRem($cmds-g-space-tiny);
+}
+
 .cmds-colorpicker__inner {
     position: relative;
 }

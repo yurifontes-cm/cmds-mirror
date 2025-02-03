@@ -1,3 +1,6 @@
+#### 11.5.0 (3 Feb 2025)
+* Add: `labelSlot` to add content next to label.
+
 #### 11.4.0 (22 Jan 2025)
 * Add: Swatch now reflects transparency.
 

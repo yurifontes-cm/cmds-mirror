@@ -60,9 +60,13 @@ export interface ColorPickerProps {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+    /**
+     * Slot for an icon or lozenge next to the label.
+     */
+    labelSlot?: React.ReactNode;
 }
 
-const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: ColorPickerProps) => {
+const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot, labelSlot}: ColorPickerProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
     const popupRef = useRef<HTMLDivElement>(null);
@@ -209,14 +213,21 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
             [`cmds-colorpicker--hue-orientation-${hueSliderOrientation}`]: true,
             [`qa-${qaOverride}`]: qaOverride,
         })}>
-            <label
-                className={classNames({
-                    'cmds-g-visuallyhidden': hideLabel,
-                    'cmds-label': true,
-                })}
-                htmlFor={id}>
-                {label}
-            </label>
+            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                <label
+                    className={classNames({
+                        'cmds-g-visuallyhidden': hideLabel,
+                        'cmds-label': true,
+                    })}
+                    htmlFor={id}>
+                    {label}
+                </label>
+                {labelSlot && (
+                    <div className="cmds-colorpicker__label-slot">
+                        {labelSlot}
+                    </div>
+                )}
+            </div>
             <div
                 className="cmds-colorpicker__inner">
                 <SwatchInput onClose={setPickerInactive} ref={inputRef} id={id} color={color} onClick={activatePicker} onChange={handleColorChange} onBlur={validateAndApplyColor} />

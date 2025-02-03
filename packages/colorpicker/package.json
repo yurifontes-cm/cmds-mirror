@@ -60,9 +60,11 @@
     "@solar/react-preview-app": "^1.1.2"
   },
   "devDependencies": {
+    "@cmds/tooltip": "^15.0.0",
     "cross-env": "^7.0.3"
   },
   "peerDependencies": {
+    "@cmds/tooltip": "^15.0.0",
     "react": "^18.3.1"
   }
 }
