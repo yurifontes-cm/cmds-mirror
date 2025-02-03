@@ -176,7 +176,7 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
             return undefined;
         }
 
-        const viewportData = getViewportData(popupRef.current, inputRef.current);
+        const viewportData = getViewportData(popupElement, triggerElement);
 
         const {hasSpaceLeft, hasSpaceRight, hasSpaceBottom, hasSpaceTop} = viewportData;
 

@@ -161,7 +161,7 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, label, hideLabel = fa
 
     const activeProperty = isColorpickerExternallyActive !== undefined ? isColorpickerExternallyActive : isColorpickerActive;
 
-    const buttonSlotProps = buttonSlot && (buttonSlot as React.ReactElement).props;
+    const buttonSlotProps = buttonSlot && (buttonSlot as React.ReactElement).props as any;
 
     const getVerticalDirection = ({hasSpaceTop, hasSpaceBottom}: {hasSpaceTop: boolean; hasSpaceBottom: boolean}) => {
 
@@ -204,7 +204,7 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, label, hideLabel = fa
             return undefined;
         }
 
-        const viewportData = getViewportData(popupRef.current, triggerButtonRef.current);
+        const viewportData = getViewportData(popupElement, triggerElement);
 
         const {hasSpaceLeft, hasSpaceRight, hasSpaceBottom, hasSpaceTop} = viewportData;
 

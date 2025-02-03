@@ -25,7 +25,7 @@ const ColorPopup = forwardRef<HTMLDivElement, ColorPopupProps>(({children, onClo
             return;
         }
 
-        const focusableElements = getFocusableElements(popupKeyRef.current);
+        const focusableElements = getFocusableElements(popup);
 
         const {activeElement} = document;
 
