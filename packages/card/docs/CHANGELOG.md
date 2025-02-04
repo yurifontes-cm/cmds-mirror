@@ -1,3 +1,6 @@
+#### 19.0.0 (22 Jan 2025)
+* Change: Base Card and Card now have `position: relative` by default.
+
 #### 18.0.0 (14 Aug 2024)
 * Change: update dev dependencies, defensive major update.
 

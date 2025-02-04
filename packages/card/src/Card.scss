@@ -46,6 +46,7 @@
     color: var(--cmds-interface-card-text-color);
     display: flex;
     flex-direction: column;
+    position: relative;
     transition: var(--cmds-interface-card-transition);
     width: var(--cmds-interface-card-width);
 }
@@ -328,10 +329,6 @@
         $cmds-g-form-focus-inner-ring-color
     );
     --solar-interface-checkbox-checked-focus-box-outer-ring-color: var(--cmds-g-color-focus, $cmds-g-color-focus);
-}
-
-.cmds-card.is-selectable {
-    position: relative;
 }
 
 .cmds-card.is-selectable > .cmds-card__checkbox {
