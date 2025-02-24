@@ -1,3 +1,6 @@
+#### 11.6.0 (24 Feb 2025)
+* Update: Cursor for hue sliders to use `pointer`.
+
 #### 11.5.0 (3 Feb 2025)
 * Add: `labelSlot` to add content next to label.
 
