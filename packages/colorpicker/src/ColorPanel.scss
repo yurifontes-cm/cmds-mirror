@@ -10,6 +10,7 @@
     --cmds-interface-colorpicker-hue-slider-gradient-direction: to right;
     --cmds-interface-colorpicker-hue-slider-size: toPx(10);
     --cmds-interface-colorpicker-hue-slider-border-radius: toPx(3);
+    --cmds-interface-colorpicker-hue-slider-position-right: 0;
 
     --cmds-interface-colorpicker-pointer-size: toPx(16);
     --cmds-interface-colorpicker-pointer-border: 2px solid $cmds-g-color-white;
@@ -37,6 +38,13 @@
     grid-template-columns: 1fr var(--cmds-interface-colorpicker-hue-slider-size);
 }
 
+.cmds-colorpicker-panel.cmds-colorpicker-panel--hue-orientation-vertical:has(.cmds-sliders__opacity) {
+    --cmds-interface-colorpicker-hue-slider-position-right: toPx(22);
+    grid-template-columns: 1fr var(--cmds-interface-colorpicker-hue-slider-size) var(
+            --cmds-interface-colorpicker-opacity-slider-size
+        );
+}
+
 .cmds-colorpicker__saturation-map {
     background-image: linear-gradient(to top, #000, rgba(0, 0, 0, 0)),
         linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
@@ -59,7 +67,7 @@
         #f00 100%
     );
     border-radius: var(--cmds-interface-colorpicker-hue-slider-border-radius);
-    cursor: pointer;
+    cursor: ew-resize;
     height: var(--cmds-interface-colorpicker-hue-slider-size);
     position: relative;
 }
@@ -70,7 +78,7 @@
     cursor: ns-resize;
     height: 100%;
     position: absolute;
-    right: 0;
+    right: var(--cmds-interface-colorpicker-hue-slider-position-right);
     top: 0;
     width: var(--cmds-interface-colorpicker-hue-slider-size);
 }

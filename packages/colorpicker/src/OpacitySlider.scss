@@ -1,22 +1,27 @@
 :root {
     --cmds-interface-colorpicker-opacity-slider-base: #ececed;
+    --cmds-interface-colorpicker-opacity-slider-gradient-direction: to right;
+    --cmds-interface-colorpicker-opacity-slider-size: toPx(10);
+    --cmds-interface-colorpicker-opacity-slider-border-radius: toPx(3);
 }
+
 .cmds-sliders__opacity {
     background: repeating-conic-gradient(
             var(--cmds-interface-colorpicker-opacity-slider-base) 0% 25%,
             transparent 0% 50%
         )
         50% / 10px 10px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 2px;
-    height: 10px;
+    border-radius: var(--cmds-interface-colorpicker-opacity-slider-border-radius);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+    cursor: ew-resize;
+    height: var(--cmds-interface-colorpicker-opacity-slider-size);
     position: relative;
     width: 100%;
 }
 
 .cmds-sliders__opacity-color {
     background-image: linear-gradient(
-        to right,
+        var(--cmds-interface-colorpicker-opacity-slider-gradient-direction),
         var(--cmds-colorpicker-opacity-start) 0%,
         var(--cmds-colorpicker-opacity-end) 100%
     );
@@ -26,4 +31,22 @@
     position: absolute;
     top: 0;
     width: 100%;
+}
+
+.cmds-colorpicker-panel.cmds-colorpicker-panel--hue-orientation-vertical .cmds-sliders__opacity {
+    --cmds-interface-colorpicker-opacity-slider-gradient-direction: to bottom;
+    cursor: ns-resize;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    width: var(--cmds-interface-colorpicker-opacity-slider-size);
+}
+
+.cmds-colorpicker-panel.cmds-colorpicker-panel--hue-orientation-vertical .cmds-siders__opacity-color {
+    bottom: 0;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: var(--cmds-interface-colorpicker-opacity-slider-size);
 }

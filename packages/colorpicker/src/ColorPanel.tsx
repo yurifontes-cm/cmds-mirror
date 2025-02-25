@@ -49,7 +49,7 @@ const ColorPanel = ({
       })}>
         <SaturationMap hsva={hsva} onChange={updateHsva} />
         <HueSlider orientation={hueSliderOrientation} hue={hsva.h} onChange={updateHsva} />
-        {outputType === 'hexalpha' ? <OpacitySlider alpha={hsva.a} onChange={updateHsva} /> : null}
+        {outputType === 'hexalpha' ? <OpacitySlider orientation={hueSliderOrientation} alpha={hsva.a} onChange={updateHsva} /> : null}
       </div>
   );
 };

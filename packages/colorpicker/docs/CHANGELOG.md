@@ -1,3 +1,7 @@
+#### 11.7.0 (25 Feb 2025)
+* Update: Cursor for hue and hexalpha sliders to use `ew-resize` (reverted change).
+* Fix: Add vertical orientation for hexalpha slider.
+
 #### 11.6.0 (24 Feb 2025)
 * Update: Cursor for hue sliders to use `pointer`.
 
