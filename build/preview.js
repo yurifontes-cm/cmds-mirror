@@ -29,7 +29,7 @@ const preactPluginSet = [
 ];
 
 const {argv} = process;
-const [preset] = argv.slice(-1);
+const [preset = 'react'] = argv.slice(-1);
 
 const getPlugins = (presetType) => {
     return presetType === 'preact' ? preactPluginSet : [];
@@ -201,7 +201,7 @@ module.exports = function(env = 'dev') {
             port: 5001,
             publicPath: '/',
         },
-        devtool: ifProd ? 'none' : 'cheap-source-map',
+        devtool: undefined,
         entry: ['@cm-utils/polyfills', 'react-hot-loader/patch', './index.js'],
         mode: 'development',
         module: {

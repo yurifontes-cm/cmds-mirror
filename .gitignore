@@ -22,7 +22,7 @@ packages/website/src/navigationData.js
 packages/website/src/browseComponentsData.js
 packages/website/src/browseComponentsByCategory.js
 
-
+preview-output
 # Runtime data
 pids
 *.pid
