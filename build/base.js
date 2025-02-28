@@ -36,9 +36,6 @@ module.exports = function(env = 'dev') {
                     use: [
                         {
                             loader: 'babel-loader',
-                            query: {
-                                cacheDirectory: true,
-                            },
                         },
                     ],
                     include: [paths.src, `${paths.modules}/@cm-utils`, `${paths.modules}/@cmds`],
@@ -51,8 +48,11 @@ module.exports = function(env = 'dev') {
                     },
                 },
                 {
-                    loader: 'url-loader?limit=2097152', // 2MB file limit
+                    loader: 'url-loader', // 2MB file limit
                     test: /\.(gif|png|jpg)$/,
+                    options: {
+                        limit: 2097152,
+                    },
                 },
                 {
                     test: /\.(s|p)css$/,
@@ -158,21 +158,34 @@ module.exports = function(env = 'dev') {
                     NODE_ENV: '"production"',
                 },
             }),
-            new CopyWebpackPlugin([
-                {
-                    from: paths.src,
-                    to: paths.dist,
-                    ignore: ['*.spec.js', '*.ts', '*.tsx', '*.jsx', '*.scss', '*.snap', '*.DS_Store'],
-                },
-                {
-                    from: `${paths.src}/DocumentedVariables.scss`,
-                    to: paths.dist,
-                },
-                {
-                    from: `${paths.src}/ComponentVariables.scss`,
-                    to: paths.dist,
-                },
-            ]),
+            new CopyWebpackPlugin({
+                patterns: [
+                    {
+                        from: paths.src,
+                        to: paths.dist,
+                        filter: async (resourcePath) => {
+
+                            const ignorePath = ['.spec.js', '.ts', '.tsx', '.jsx', '.scss', '.snap', '.DS_Store'].some((ignoreSuffix) => {
+                                return resourcePath.endsWith(ignoreSuffix);
+                            })
+
+                            if (ignorePath) {
+                                return false;
+                            }
+
+                            return true;
+                          },
+                    },
+                    {
+                        from: `${paths.src}/DocumentedVariables.scss`,
+                        to: paths.dist,
+                    },
+                    {
+                        from: `${paths.src}/ComponentVariables.scss`,
+                        to: paths.dist,
+                    },
+                ],
+              }),
         ],
     };
 };
