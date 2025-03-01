@@ -1,0 +1,107 @@
+import React, {useEffect, useState} from 'react';
+import {PageHeading} from '../../components/PageHeading';
+import {HeadingWithLink} from '../../components/HeadingLink';
+
+const Composition = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | UI Patterns – Composition`;
+    }, []);
+
+    return (
+        <div className="cmds-docs-styled-links">
+            <PageHeading
+                title="Composition"
+                introduction="When composing UI for the app we need to ensure that the app doesn’t distract from our customers workflow and content - we aim to enhance and speed up their workflow, and elevate the content."
+            />
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Color distribution</h2>}
+                        id="color-distribution"
+                    />
+                    <p>The aim of colour use across the app is to make the content, in particular the customer’s content, take centre stage - we aim to not distract from it, or clash with those colours. This requires a certain amount of neutrality.</p>
+                    <p> We allow customers the ability to customise a portion of their UI colours - so we aim not to introduce strong colours that would clash with their choices.</p>
+                    <p>The general guide of colour distribution across the app is roughly 60% white (or base colour in dark mode), 25% grey, 15% colour. Where colour use is usually reserved for emphasis, and at times promotional material.</p>
+                    <p>On pages heavy with customer content (galleries, builders) we exclude their content from the rule and apply a similar distribution on the remaining parts of the page.</p>
+                </div>
+            </div>
+
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Page types</h2>}
+                        id="page-types"
+                    />
+                    <p>Most pages can be broken down to one of a number of the following categories: Table data, galleries, creation focus tasks, report pages, builder pages, and settings pages. </p>
+                </div>
+            </div>
+
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Table data pages</h2>}
+                        id="table-pages"
+                    />
+                    <p>These pages are a bread and butter list of items the customer has created - we need to take careful consideration of data density - not to overcrowd or distract from the data the customer uses in their workflow.   These pages usually come with infinite scrolling pagination, search and filter customisation, a set of actions for each individual items, and where possible a set of bulk actions able to be applied to the data displayed.</p>
+                </div>
+            </div>
+
+
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Focus task pages</h2>}
+                        id="focus-task-pages"
+                    />
+                    <p>The aim of a creation focus task is to get the customer to create something with minimal friction and distraction - we aim to get the customer to create something as quickly as possible. These pages usually consist of only the minimal amount of data that we need to collect to get them started, and a continue button.</p>
+                </div>
+            </div>
+
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Gallery pages</h2>}
+                        id="gallery-pages"
+                    />
+                    <p>Gallery pages are often one of two types - a set of templated items to help the customer get started with a powerful tool (like an email builder), where creating something beautiful is quite complex. Or a set of items the customer has created.</p>
+                    <p>In each instance we aim to minimise additional items and information on the page so as not to distract from what they are doing. The two most important items for customer created galleries are them being able to identify the thumbnail visually, and the name of the item.  Whereas on template pages the thumbnails are the most important items.</p>
+                </div>
+            </div>
+
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Builder pages</h2>}
+                        id="builder-pages"
+                    />
+                    <p>In builder pages, we aim to give the customer as much workable stage as possible, while still having enough room for them to work on their editing experience and settings. We typically have a header, a sidebar, and a stage.</p>
+                </div>
+            </div>
+
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Report pages</h2>}
+                        id="report-pages"
+                    />
+                    <p>Report page composition is based on a hierarchy of actionable data. This is where we’ll often see data visualisation. See our data visualisation patterns. [ Link ] on what type of data visualisation is appropriate.</p>
+                    <p>
+                    In general we don’t aim to bombard our customers with useless or vanity data. First in the hierarchy goes live or actionable items, then the most valuable items. For example with emails their engagement is most useful - as is their deliverability, all other items are considered secondary to this.
+                    </p>
+                </div>
+            </div>
+
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Settings pages</h2>}
+                        id="settings-pages"
+                    />
+                    <p>Settings pages aim for clarity on what the setting is and what it will achieve or change. These pages aim to be a flat set of sections with a heading and some description and an action to take. We attempt to categorise these settings where it makese sense.</p>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export {Composition};

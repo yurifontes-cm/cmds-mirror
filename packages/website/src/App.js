@@ -114,6 +114,7 @@ import {
     TogglesCheckboxes,
     SelectionPatterns,
     DataVisualisation,
+    Composition,
 } from './pages/UIPatterns';
 
 import {
@@ -280,6 +281,7 @@ function App() {
                     <Route exact={true} path="/ui-patterns/empty-states" render={() => <EmptyStates />} />
                     <Route exact={true} path="/ui-patterns/states" render={() => <InteractiveStates />} />
                     <Route exact={true} path="/ui-patterns/buttons-links" render={() => <ButtonsLinks />} />
+                    <Route exact={true} path="/ui-patterns/composition" render={() => <Composition />} />
                     <Route exact={true} path="/ui-patterns/toggles-checkboxes" render={() => <TogglesCheckboxes />} />
                     <Route exact={true} path="/ui-patterns/selection-patterns" render={() => <SelectionPatterns />} />
                     <Route exact={true} path="/ui-patterns/layout" render={() => <Layout />} />

@@ -11,4 +11,5 @@ export {ErrorPatterns} from './ErrorPatterns';
 export {ButtonsLinks} from './ButtonsLinks';
 export {TogglesCheckboxes} from './TogglesCheckboxes';
 export {SelectionPatterns} from './SelectionPatterns';
+export {Composition} from './Composition';
 export {DataVisualisation} from './DataVisualisation';
