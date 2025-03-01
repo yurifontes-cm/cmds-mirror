@@ -19,7 +19,7 @@ const Composition = () => {
         <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Composition"
-                introduction="When composing UI for the app we need to ensure that the app doesn’t distract from our customers workflow and content - we aim to enhance and speed up their workflow, and elevate the content."
+                introduction="Composition of our app is distraction-free, respects our customer's workflow, elevates their content through neutrality, and provide timely, relevant and concise information."
             />
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
@@ -90,6 +90,7 @@ const Composition = () => {
                     <p>These pages are a bread and butter list of items the customer has created - we need to take careful consideration of data density - not to overcrowd or distract from the data the customer uses in their workflow.</p>
                     <p>Where promotional material is concerned, we want to minimize the impact on ther customer workflow and allow our promotions to be dismissed.</p>
                     <p>These pages usually come with infinite scrolling pagination, search and filter customisation, a set of actions for each individual items, and where possible a set of bulk actions able to be applied to the data displayed.</p>
+                    <p>Where competing tables exist, prioritisation is based on the urgency and actionability for customers.</p>
                 </div>
             </div>
 
