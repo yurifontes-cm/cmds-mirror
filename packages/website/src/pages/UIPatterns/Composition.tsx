@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {PageHeading} from '../../components/PageHeading';
 import {HeadingWithLink} from '../../components/HeadingLink';
+import {UsagePanel} from '../../components/UsagePanel';
 import { Link } from 'react-router-dom';
 import gallerypage from './CompositionExamples/composition-galleries.png';
 import builderpage from './CompositionExamples/composition-builders.png';
@@ -54,6 +55,11 @@ const Composition = () => {
                     <p>Gallery pages are often one of two types - a set of templated items to help the customer get started with a powerful tool (like an email builder), where creating something beautiful is quite complex. Or a set of items the customer has created.</p>
                     <p>In each instance we aim to minimise additional items and information on the page so as not to distract from what they are doing. The two most important items for customer created galleries are them being able to identify the thumbnail visually, and the name of the item.  Whereas on template pages the thumbnails are the most important items.</p>
                 </div>
+
+                <div className="cmds-docs-usage-panel-wrapper">
+                    <UsagePanel type="correct">Give the content breathing room.</UsagePanel>
+                    <UsagePanel type="incorrect">Distract from the content with unnecessary information.</UsagePanel>
+                </div>
             </div>
 
             <div className="cmds-docs-constrained-column">
@@ -64,6 +70,11 @@ const Composition = () => {
                     />
                     <img src={builderpage} alt="Builder page" style={{border: '1px solid #ebebef'}} />
                     <p>In builder pages, we aim to give the customer as much workable stage as possible, while still having enough room for them to work on their editing experience and settings. We typically have a header, a sidebar, and a stage.</p>
+                </div>
+
+                <div className="cmds-docs-usage-panel-wrapper">
+                    <UsagePanel type="correct">Maximize the customer workspace.</UsagePanel>
+                    <UsagePanel type="incorrect">Add complexity to distract from the customer workflow.</UsagePanel>
                 </div>
             </div>
 
@@ -78,6 +89,11 @@ const Composition = () => {
                     <p>We aim to stick to relevant, actionable data. First in the hierarchy goes live or actionable items, then the most valuable items. For example with emails their engagement is most useful - as is their deliverability, all other items are considered secondary to this.
                     </p>
                 </div>
+
+                <div className="cmds-docs-usage-panel-wrapper">
+                    <UsagePanel type="correct">Prioritize the most relevant and actionable data first.</UsagePanel>
+                    <UsagePanel type="incorrect">Add vanity metrics that our customers can't easily action.</UsagePanel>
+                </div>
             </div>
 
             <div className="cmds-docs-constrained-column">
@@ -91,6 +107,11 @@ const Composition = () => {
                     <p>Where promotional material is concerned, we want to minimize the impact on ther customer workflow and allow our promotions to be dismissed.</p>
                     <p>These pages usually come with infinite scrolling pagination, search and filter customisation, a set of actions for each individual items, and where possible a set of bulk actions able to be applied to the data displayed.</p>
                     <p>Where competing tables exist, prioritisation is based on the urgency and actionability for customers.</p>
+                    <div className="cmds-docs-usage-panel-wrapper">
+                        <UsagePanel type="correct"><p>Ensure customers can easily scan their data and find what's most important to them</p>
+                        <p>Prioritize the most relevant data first.</p></UsagePanel>
+                        <UsagePanel type="incorrect"><p>Put promotional information above the customer experience.</p><p>Overcrowd the workspace with unimportnat data.</p></UsagePanel>
+                    </div>
                 </div>
             </div>
 
@@ -103,6 +124,10 @@ const Composition = () => {
                     />
                     <img src={focustaskpage} alt="focus task page" style={{border: '1px solid #ebebef'}}/>
                     <p>The aim of a creation focus task is to get the customer to create something with minimal friction and distraction - we aim to get the customer to create something as quickly as possible. These pages usually consist of only the minimal amount of data that we need to collect to get them started, and a continue button.</p>
+                    <div className="cmds-docs-usage-panel-wrapper">
+                        <UsagePanel type="correct">Use the minimum number of interactions to get the customer to create.</UsagePanel>
+                        <UsagePanel type="incorrect">Distract from the core purpose of getting a customer to create something.</UsagePanel>
+                    </div>
                 </div>
             </div>
 
@@ -115,7 +140,14 @@ const Composition = () => {
                         id="settings-pages"
                     />
                     <img src={settingspage} alt="Settings page" style={{border: '1px solid #ebebef'}}/>
-                    <p>Settings pages aim for clarity on what the setting is and what it will achieve or change. These pages aim to be a flat set of sections with a heading and some description and an action to take. We attempt to categorise these settings where it makese sense.</p>
+                    <p>Settings pages aim for clarity on what the individual setting is and what it will achieve or change. These pages aim to be a flat set of sections with a heading and some description and an action to take. We attempt to categorise these settings where it makese sense.</p>
+                
+                    <div className="cmds-docs-usage-panel-wrapper">
+                        <UsagePanel type="correct"><p>Ensure each setting is clear in what it controls.</p>
+                        <p>Ensure customers can easily find and switch any settings they need.</p>
+                        <p>Cateogirze settings in a meaningful way.</p></UsagePanel>
+                        <UsagePanel type="incorrect"><p>Put settings that don't make sense together.</p></UsagePanel>
+                    </div>
                 </div>
             </div>
         </div>
