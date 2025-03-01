@@ -42,7 +42,9 @@ const Composition = () => {
                         component={<h2 className="cmds-docs-heading-size-large">Table data pages</h2>}
                         id="table-pages"
                     />
-                    <p>These pages are a bread and butter list of items the customer has created - we need to take careful consideration of data density - not to overcrowd or distract from the data the customer uses in their workflow.   These pages usually come with infinite scrolling pagination, search and filter customisation, a set of actions for each individual items, and where possible a set of bulk actions able to be applied to the data displayed.</p>
+                    <p>These pages are a bread and butter list of items the customer has created - we need to take careful consideration of data density - not to overcrowd or distract from the data the customer uses in their workflow.</p>
+                    <p>Where promotional material is concerned, we want to minimize the impact on ther customer workflow and allow our promotions to be dismissed.</p>
+                    <p>These pages usually come with infinite scrolling pagination, search and filter customisation, a set of actions for each individual items, and where possible a set of bulk actions able to be applied to the data displayed.</p>
                 </div>
             </div>
 
