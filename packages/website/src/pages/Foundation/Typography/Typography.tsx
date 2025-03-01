@@ -34,6 +34,12 @@ const Typography = () => {
                     </Spacing>
 
                     <div className="cmds-docs-fontfamily-section">
+
+                        <FontFamily
+                            title="Open Sans Semi Bold"
+                            weight="700"
+                            exampleStyle={{fontFamily: `'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif`, fontWeight: 700}}
+                        />
                         <FontFamily
                             title="Open Sans Semi Bold"
                             weight="600"

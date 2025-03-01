@@ -16,7 +16,7 @@
     display: grid;
     grid-template-columns: 1fr;
     grid-gap: var(--cmds-docs-spacing-24);
-    max-width: var(--cmds-docs-dimensions-column-max-width);
+    max-width: 100%;
 }
 
 @media (min-width: 48rem) {
@@ -27,7 +27,7 @@
 
 @media (min-width: 60rem) {
     .cmds-docs-fontfamily-section {
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
     }
 }
 
