@@ -10,6 +10,9 @@ import tablepage from './CompositionExamples/composition-table.png';
 import focustaskpage from './CompositionExamples/composition-focus-task.png';
 import settingspage from './CompositionExamples/composition-settings.png';
 import emptypage from './CompositionExamples/composition-empty.png';
+import compositioncolor1 from './CompositionExamples/composition-color1.png';
+import compositioncolor2 from './CompositionExamples/composition-color2.png';
+import compositioncolor3 from './CompositionExamples/composition-color3.png';
 
 const Composition = () => {
     useEffect(() => {
@@ -29,9 +32,12 @@ const Composition = () => {
                         id="color-distribution"
                     />
                     <p>The aim of colour use across the app is to make the content, in particular the customer’s content, take centre stage - we aim to not distract from it, or clash with those colours. This requires a certain amount of neutrality.</p>
-                    <p> We allow customers the ability to customise a portion of their UI colours - so we aim not to introduce strong colours that would clash with their choices.</p>
+                    <img src={compositioncolor1} alt="color composition example" style={{border: '1px solid #ebebef'}} />
+                    <img src={compositioncolor2} alt="color composition example" style={{border: '1px solid #ebebef'}} />
+                    <p> We give customers the ability to customise a portion of their UI colours - so we aim not to introduce strong colours that would clash with their choices.</p>
                     <p>The general guide of colour distribution across the app is roughly 60% white (or base colour in dark mode), 25% grey, 15% colour. Where colour use is usually reserved for emphasis, and at times promotional material.</p>
                     <p>On pages heavy with customer content (galleries, builders) we exclude their content from the rule and apply a similar distribution on the remaining parts of the page.</p>
+                    <img src={compositioncolor3} alt="color composition example" style={{border: '1px solid #ebebef'}} />
                 </div>
             </div>
 
