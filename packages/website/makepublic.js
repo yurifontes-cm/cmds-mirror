@@ -17,6 +17,16 @@ const publicFileList = [
     'Graphik-Bold.ttf',
     'Graphic-Medium.ttf',
     'Graphik-Semibold.ttf',
+    'composition-builders.png',
+    'composition-color1.png',
+    'composition-color2.png',
+    'composition-color3.png',
+    'composition-empty-state.png',
+    'composition-focus-task.png',
+    'composition-galleries.png',
+    'composition-reports.png',
+    'composition-settings.png',
+    'composition-table.png',
 ];
 
 fs.readdirSync('./distpublic').filter((file) => {
