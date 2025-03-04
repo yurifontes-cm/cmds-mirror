@@ -1,0 +1,14 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+:root {
+    --cmds-testcomponent-background-color: $cmds-testcomponent-background-color;
+}
+
+/**
+ *  Test Component
+ */
+
+.cmds-testcomponent {
+    display: block;
+}

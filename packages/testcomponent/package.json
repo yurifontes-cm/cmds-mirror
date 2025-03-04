@@ -1,0 +1,53 @@
+{
+  "name": "@cmds/testcomponent",
+  "version": "0.0.1",
+  "description": "",
+  "main": "dist",
+  "module": "dist/esm/index.js",
+  "typings": "dist/index.d.ts",
+  "scripts": {
+    "define": "tsc",
+    "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+    "typescript:watch": "tsc --watch --noEmit",
+    "lint:css": "cd ../.. && yarn run lint:css",
+    "lint:js": "cd ../.. && yarn run lint:js",
+    "lint": "cd ../.. && yarn run lint && yarn run typecheck",
+    "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "test:watch": "yarn run test -- --watch",
+    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.js && npx webpack -p --config ../../build/base.js",
+    "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
+    "revars": "node -r esm ../../scripts/createjsvariables.js",
+    "vars": "node -r esm ../../scripts/createvariables.js",
+    "start": "npm run preview"
+  },
+  "keywords": [
+    "testcomponent"
+  ],
+  "files": [
+    "dist"
+  ],
+  "cmds:status": "experimental",
+  "category": "test",
+  "cmds:component": "testcomponent",
+  "cmds:menuname": "TestComponent",
+  "cmds:shortdesc": "It's a test",
+  "cmds:imports": "TestComponent",
+  "webpack:entry": "src/index.ts",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+  },
+  "private": false,
+  "license": "ISC",
+  "dependencies": {
+    "@cmds/css-internal": "12.10.0",
+    "@solar/react-preview-app": "^1.1.2"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1"
+  }
+}

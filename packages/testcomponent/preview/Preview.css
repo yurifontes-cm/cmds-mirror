@@ -1,0 +1,8 @@
+@import '@solar/react-preview-app/dist/style.css';
+@import '@cmds/css-global/dist/cmds.css';
+
+@font-face {
+    font-family: 'Open Sans';
+    font-weight: 600;
+    src: url(../../../fonts/opensans-semibold.woff2) format('woff2');
+}
