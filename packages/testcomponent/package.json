@@ -19,7 +19,11 @@
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "revars": "node -r esm ../../scripts/createjsvariables.js",
     "vars": "node -r esm ../../scripts/createvariables.js",
-    "start": "npm run preview"
+    "start": "npm run preview",
+    "release:fix": "np patch --any-branch",
+    "release:feature": "np minor --any-branch",
+    "release:breaking": "np major --any-branch",
+    "release:beta": "np prerelease --any-branch --tag=beta"
   },
   "keywords": [
     "testcomponent"
@@ -45,7 +49,8 @@
     "@solar/react-preview-app": "^1.1.2"
   },
   "devDependencies": {
-    "cross-env": "^7.0.3"
+    "cross-env": "^7.0.3",
+    "np": "3.0.4"
   },
   "peerDependencies": {
     "react": "^18.3.1"
