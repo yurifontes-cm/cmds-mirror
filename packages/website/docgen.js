@@ -22,6 +22,11 @@ const packages = fs.readdirSync('..').map((key) => {
     }
 
     const name = packageFile['cmds:component'] || key;
+
+    if (name.includes('testcomponent')) {
+        return false;
+    }
+
     const status = packageFile['cmds:status'] || status;
     const menuName = packageFile['cmds:menuname'] || name;
     const shortdesc = packageFile['cmds:shortdesc'];
