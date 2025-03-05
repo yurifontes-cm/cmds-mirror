@@ -8,13 +8,11 @@ interface CardProps {
 }
 
 const CardThumbnailIcon = ({children}: CardProps) => {
-
-
         return (
             <div className="cmds-card__thumbnail-icon-wrapper">
                 {children}
             </div>
-        )
+        );
 }
 
 export {CardThumbnailIcon};
