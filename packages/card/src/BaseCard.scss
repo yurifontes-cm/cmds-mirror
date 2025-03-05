@@ -37,6 +37,36 @@
     width: var(--cmds-interface-base-card-width);
 }
 
+.cmds-base-card.is-selectable > .cmds-card__checkbox {
+    left: toRem(-28);
+    opacity: 0;
+    position: absolute;
+    transition: opacity 0.1s $cmds-g-transition-ease-out;
+}
+
+.cmds-base-card.is-selectable:hover > .cmds-card__checkbox,
+.cmds-base-card.is-selectable:focus > .cmds-card__checkbox,
+.cmds-base-card.is-selectable > .cmds-card__checkbox:focus-within {
+    opacity: 1;
+}
+
+/**
+ * Checkboxes always visible.
+ */
+
+ .cmds-base-card.is-selectable.is-selectable--visible > .cmds-card__checkbox {
+    opacity: 1;
+}
+
+/**
+ * Checkboxes hidden.
+ */
+
+ .cmds-base-card.is-selectable.is-selectable--hidden > .cmds-card__checkbox {
+    opacity: 0;
+    pointer-events: none;
+}
+
 .cmds-base-card__thumbnail {
     --cmds-interface-spinner-color: var(--cmds-interface-base-card-thumbnail-text-color);
 
@@ -90,6 +120,11 @@
 .cmds-base-card__thumbnail.is-loading {
     align-items: center;
     width: 100%;
+}
+
+.cmds-base-card.is-selected {
+    border-color: var(--cmds-interface-card-selected-border-color);
+    box-shadow: var(--cmds-interface-card-selected-box-shadow);
 }
 
 .cmds-base-card__thumbnail img {
