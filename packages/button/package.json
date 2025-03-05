@@ -7,7 +7,6 @@
   "module": "dist/esm/index.js",
   "scripts": {
     "define": "tsc",
-    "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
@@ -18,7 +17,11 @@
     "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
-    "vars": "node -r esm ../../scripts/createvariables.js"
+    "vars": "node -r esm ../../scripts/createvariables.js",
+    "release:fix": "np patch --any-branch",
+    "release:feature": "np minor --any-branch",
+    "release:breaking": "np major --any-branch",
+    "release:beta": "np prerelease --any-branch --tag=beta"
   },
   "keywords": [
     "form",

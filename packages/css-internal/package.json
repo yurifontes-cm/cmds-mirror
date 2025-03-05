@@ -14,7 +14,10 @@
     "globaltokens": "node -r esm generateglobaltokens.js",
     "build": "yarn run tokens && yarn run globaltokens && yarn run snippets",
     "tagreset": "node ../../build/tagreset.js --tagversion",
-    "release": "cross-env-shell ../../node_modules/.bin/release-it"
+    "release:fix": "np patch --any-branch",
+    "release:feature": "np minor --any-branch",
+    "release:breaking": "np major --any-branch",
+    "release:beta": "np prerelease --any-branch --tag=beta"
   },
   "publishConfig": {
     "access": "public",

@@ -11,7 +11,6 @@
   ],
   "scripts": {
     "define": "tsc",
-    "release": "cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "lint:css": "cd ../.. && yarn run lint:css",
     "lint:js": "cd ../.. && yarn run lint:js",
@@ -20,7 +19,11 @@
     "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
     "start": "npm run preview",
     "tagreset": "node ../../build/tagreset.js --tagversion",
-    "test": "exit 0"
+    "test": "exit 0",
+    "release:fix": "np patch --any-branch",
+    "release:feature": "np minor --any-branch",
+    "release:breaking": "np major --any-branch",
+    "release:beta": "np prerelease --any-branch --tag=beta"
   },
   "publishConfig": {
     "access": "public",
