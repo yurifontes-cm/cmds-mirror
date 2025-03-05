@@ -35,7 +35,7 @@ const controls = [
                 name: 'Has href',
                 id: 'hasHref',
             },
-        ]
+        ],
     },
     {
         name: 'Thumbnail',
@@ -50,7 +50,7 @@ const controls = [
                 name: 'Slot',
                 id: 'slot',
             },
-        ]
+        ],
     },
     {
         name: 'Actions',
@@ -58,10 +58,14 @@ const controls = [
         type: 'options',
         values: [
             {
+                name: 'Selectable',
+                id: 'isSelectable',
+            },
+            {
                 name: 'Custom actions',
                 id: 'hasCustomActions',
             },
-        ]
+        ],
     },
     {
         name: 'States',
@@ -88,7 +92,7 @@ const controls = [
                 id: 'dark',
             },
         ],
-    }
+    },
 ];
 
 const controlSetup = {
@@ -107,8 +111,23 @@ const controlSetup = {
 const InteractiveBaseCardExample = ({controlState: exampleState}) => {
     const hasCardContent = exampleState.hasTitle || exampleState.hasLinkedTitle || exampleState.hasContent;
 
+    const [selectedCards, updateSelectedCards] = useState([] as any);
+        const [favouritedCards, updateFavouritedCards] = useState([] as any);
+
+        const onSelectChange = (rowId: string) => {
+            const isSelected = (selectedCards as any).includes(rowId);
+
+            if (isSelected) {
+                updateSelectedCards(selectedCards.filter((id: string) => id !== rowId));
+            } else {
+                updateSelectedCards([rowId, ...selectedCards]);
+            }
+        };
+
+
     return (
-        <div className={classNames({
+        <div
+            className={classNames({
             [`c-card-preview-${exampleState.theme}-theme`]: exampleState.theme,
         })}>
         <CardLayout>
@@ -121,9 +140,13 @@ const InteractiveBaseCardExample = ({controlState: exampleState}) => {
                         })}
                         key={`card-key-${index}`}
                         id={card.id}
+                        onSelect={exampleState.isSelectable ? () => onSelectChange('card-1') : undefined}
+                        isSelected={
+                            exampleState.isSelectable && selectedCards.includes('card-1') ? true : false
+                        }
                         thumbnailUrl={exampleState.thumbnail === 'url' ? card.thumbnailUrl : undefined}
-                        thumbnailSlot={exampleState.thumbnail === 'slot' ?
-                            <div>
+                        thumbnailSlot={exampleState.thumbnail === 'slot'
+                            ? <div>
                                 <img
                                     src="https://img.deploycreatesend.com/static/ts/r/56/11F/5B0/5611F5B0-620x760.jpg?1202115212"
                                     alt="thumbnail image"
@@ -137,7 +160,9 @@ const InteractiveBaseCardExample = ({controlState: exampleState}) => {
                                 <Button
                                     id={`select-${card.id}`}
                                     appearance="outline"
-                                    onClick={() => { console.log('do something')}}
+                                    onClick={() => {
+ console.log('do something')
+}}
                                     size="small"
                                 >
                                     Select
@@ -145,7 +170,9 @@ const InteractiveBaseCardExample = ({controlState: exampleState}) => {
                                 <Button
                                     id={`preview-${card.id}`}
                                     appearance="text"
-                                    onClick={() => { console.log('do something')}}
+                                    onClick={() => {
+ console.log('do something')
+}}
                                     size="small"
                                 >
                                     Preview

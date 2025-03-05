@@ -1,3 +1,6 @@
+#### 19.1.0 (5 Mar 2025)
+* Change: add `isSelected` and `onSelect` to Base Card
+
 #### 19.0.0 (22 Jan 2025)
 * Change: Base Card and Card now have `position: relative` by default.
 

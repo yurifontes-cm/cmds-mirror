@@ -1,6 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 import {Spinner} from '@cmds/spinner';
+import {Checkbox as SolarCheckbox} from '@solar/react-checkbox';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
 import './BaseCard.scss';
 
@@ -33,9 +34,17 @@ interface BaseCardProps {
      */
     isLoading?: boolean;
     /**
+     * Signals if the component is selected. Controls the checkbox.
+     */
+    isSelected?: boolean;
+    /**
      * Descriptive label for the component. Used for thumbnail `alt` text, if `thumbnailUrl` is used.
      */
     label?: string;
+    /**
+     * Function to pass to the component if it is a selectable card.
+     */
+    onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     /**
      * A thumbnail image or substitute message for the component, e.g. as an `img` tag with `srcset` support, a component importing an SVG, or a message in a `p`. Will override `thumbnailUrl`.
      */
@@ -57,7 +66,9 @@ const BaseCard = ({
     href,
     id,
     isLoading,
+    isSelected,
     label,
+    onSelect,
     thumbnailSlot,
     thumbnailUrl,
     qaOverride,
@@ -66,6 +77,9 @@ const BaseCard = ({
 
     const classList = classNames({
         'cmds-base-card': true,
+        'is-selectable': true,
+        'is-selectable--visible': true,
+        'is-selected': isSelected,
         [`qa-base-card-${id}`]: id && !qaOverride,
         [`qa-${qaOverride}`]: qaOverride,
     }, className);
@@ -86,6 +100,17 @@ const BaseCard = ({
 
     return (
         <div className={classList}>
+            {onSelect && (
+                <SolarCheckbox
+                    className="cmds-card__checkbox"
+                    id={`card-choice-${id}`}
+                    checked={isSelected}
+                    hideLabel={true}
+                    name="selectable-cards"
+                    label={label as string}
+                    onChange={onSelect}
+                />
+            )}
             {hasThumbnail && (
                 <div
                     className={classNames({

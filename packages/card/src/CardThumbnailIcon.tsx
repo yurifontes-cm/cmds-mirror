@@ -7,16 +7,12 @@ interface CardProps {
     children: React.ReactNode | React.ReactNode[];
 }
 
-class CardThumbnailIcon extends PureComponent<CardProps> {
-    render() {
-        const {children} = this.props;
-
+const CardThumbnailIcon = ({children}: CardProps) => {
         return (
             <div className="cmds-card__thumbnail-icon-wrapper">
                 {children}
             </div>
-        )
-    }
+        );
 }
 
 export {CardThumbnailIcon};
