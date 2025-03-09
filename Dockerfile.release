@@ -51,7 +51,7 @@ RUN yarn release:${COMPONENT_VERSION}
 # RUN git add package.json
 #  RUN git commit -am "Teamcity update package: ${COMPONENT_NAME}, version: ${COMPONENT_VERSION}"
 
-RUN export GIT_SSH=/tmp/.git_ssh.tmp && git stash && git pull --rebase && git push origin main || true;
+RUN export GIT_SSH=/tmp/.git_ssh.tmp && git stash && git pull --rebase && git push origin master || true;
 
 RUN echo "Publish complete"
 
