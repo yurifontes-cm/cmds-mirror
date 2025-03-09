@@ -1,0 +1,59 @@
+FROM node:16.20.2-bookworm
+
+ENV TEAMCITY_VERSION="2017.1.1"
+ENV NPM_CONFIG_LOGLEVEL="warn"
+ARG COMPONENT_NAME="tester"
+ARG COMPONENT_VERSION="major"
+
+# Github creds for cloning and committing
+COPY github_creds.pem /tmp/
+
+RUN mkdir -p ~/.ssh \
+    && ssh-keyscan git.campmon.com >> ~/.ssh/known_hosts \
+    && git config --global user.email "noc@campaignmonitor.com"
+
+RUN chmod 0400 /tmp/github_creds.pem \
+    && echo "ssh -i "/tmp/github_creds.pem" \"\$@\"" >/tmp/.git_ssh.tmp \
+    && chmod +x /tmp/.git_ssh.tmp
+
+# Clone repo
+RUN export GIT_SSH=/tmp/.git_ssh.tmp && git clone git@git.campmon.com:CMDS/cmds.git cmds
+
+WORKDIR /cmds
+
+RUN echo "Publishing @cmds/${COMPONENT_NAME} as ${COMPONENT_VERSION}"
+
+# Install global dependencies required for build
+
+RUN yarn global add rollup@3.29.3
+
+RUN yarn global add typescript@5.2.2
+
+RUN yarn global add cross-env@7.0.3
+
+RUN yarn install --ignore-engines
+
+WORKDIR /cmds/packages/${COMPONENT_NAME}
+
+# NPM Creds for publish
+
+COPY .npmrc_creds .npmrc
+
+RUN yarn install --ignore-engines
+
+RUN yarn prepublishOnly
+
+RUN yarn release:${COMPONENT_VERSION}
+
+# Add to git anything that changes from the build
+# RUN git add docs
+
+RUN git add package.json
+
+RUN git commit -m "Teamcity update package: ${COMPONENT_NAME}, version: ${COMPONENT_VERSION}"
+
+RUN export GIT_SSH=/tmp/.git_ssh.tmp && git stash && git pull --rebase && git push origin main || true;
+
+RUN echo "Publish complete"
+
+
