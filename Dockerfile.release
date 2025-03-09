@@ -48,8 +48,9 @@ RUN yarn release:${COMPONENT_VERSION}
 # Add to git anything that changes from the build
 # RUN git add docs
 
-# RUN git add package.json
-#  RUN git commit -am "Teamcity update package: ${COMPONENT_NAME}, version: ${COMPONENT_VERSION}"
+RUN git add package.json
+
+RUN git commit -m "Teamcity update package: ${COMPONENT_NAME}, version: ${COMPONENT_VERSION}"
 
 RUN export GIT_SSH=/tmp/.git_ssh.tmp && git stash && git pull --rebase && git push origin master || true;
 
