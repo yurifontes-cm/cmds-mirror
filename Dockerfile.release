@@ -45,6 +45,9 @@ RUN yarn prepublishOnly
 
 RUN yarn release:${COMPONENT_VERSION}
 
+# Print the version in package json
+RUN yarn version
+
 # Add to git anything that changes from the build
 # RUN git add docs
 

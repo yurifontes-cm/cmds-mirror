@@ -7,6 +7,7 @@
   "typings": "dist/index.d.ts",
   "scripts": {
     "define": "tsc",
+    "version": "echo $npm_package_version",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "lint:css": "cd ../.. && yarn run lint:css",
