@@ -207,8 +207,6 @@ const Input = forwardRef<HTMLInputElement, Props>(({
                         )}
                         <SolarInput
                             {...props}
-                            onKeyDown={onKeyDown as any}
-                            spellCheck={undefined}
                             autoCorrect={autoCorrect}
                             className={classNames({
                                 'cmds-input': true,
