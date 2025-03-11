@@ -90,6 +90,14 @@ interface Props {
      */
     onPaste?: (event: React.ClipboardEvent<HTMLInputElement>) => void;
     /**
+     * A function to capture pointer enter.
+     */
+    onPointerEnterCapture?: (event: React.PointerEvent) => void;
+    /**
+     * A function to capture pointer leave.
+     */
+    onPointerLeaveCapture?: (event: React.PointerEvent) => void;
+    /**
      * Placeholder text for the component.
      */
     placeholder?: string;
