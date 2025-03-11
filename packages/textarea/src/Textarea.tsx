@@ -58,6 +58,10 @@ interface Props {
      */
     maxLength?: number;
     /**
+     * Allows you to set a name to the textarea
+     */
+    name?: string;
+    /**
      * A function that is called when the Textarea loses focus.
      */
     onBlur?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
