@@ -10,6 +10,9 @@ interface Props {
      */
     autoFocus?: boolean;
     autoCorrect?: 'off' | 'on';
+    autoCapitalize?: 'words' | 'characters' | 'none' | 'off' | 'sentences' | 'on';
+
+    autoComplete?: string;
     /**
      * Allows you to add a component or element that appears to the right of the Input.
      */
@@ -74,6 +77,7 @@ interface Props {
      * Specifies the maximum number of characters allowed in the Input.
      */
     maxLength?: number;
+    name?: string;
     /**
      * Callback for the blur event.
      */
@@ -86,6 +90,13 @@ interface Props {
      * A function that is called when focus in the component is detected.
      */
     onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
+    /**
+     * A function that is called when a input on the component is detected.
+     */
+    onInput?: (event: React.FormEvent<HTMLInputElement>) => void;
+    onKeyDown?: (event: React.KeyboardEvent) => void;
+    onKeyUp?: (event: React.KeyboardEvent) => void;
+    onKeyPress?: (event: React.KeyboardEvent) => void;
     /**
      * A function that is called when paste in the component is detected.
      */
