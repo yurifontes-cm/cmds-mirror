@@ -30,17 +30,12 @@
   dependencies:
     any-observable "^0.3.0"
 
-"@solar/react-input@^1.0.0":
-  version "1.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-input/-/react-input-1.0.0.tgz#1082d4ced6be1e4b6dcda859c40016c92e1dc050"
-  integrity sha512-2AZXd31E78QIWKPD3NDmG6ueIC7E177f+szN+5vpKGkrWuVdW1OgEKgr2FUGEPp6n04hZ5EEKgkbXJetD7nl3w==
+"@solar/react-input@^2.1.3":
+  version "2.1.3"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-input/-/react-input-2.1.3.tgz#bf5e37ec36a3f6e968afbca7b5848098c95c0b22"
+  integrity sha512-/yHYi2XHuEngavVEQZHf2yYkIxbg0Gfw1TELBrJES+X4jzAhuB7kRyuYTGFHfhRxlYLn0I4phzZtdwSzlS2CEg==
   dependencies:
-    "@solar/react-preview-app" "0.0.14"
-
-"@solar/react-preview-app@0.0.14":
-  version "0.0.14"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-0.0.14.tgz#f46c2b3944587e8deedee4584fd838d18ba3df12"
-  integrity sha512-zaO0+WtfADyOAvqu11b0W1ua9JaDD9bStqaVA/sJn7WVAvrQJKndlh+abCyP/54uiViPpNS5d/q2dykIw1YWvA==
+    "@solar/react-preview-app" "^1.1.2"
 
 "@solar/react-preview-app@^1.1.2":
   version "1.1.2"

@@ -9,6 +9,7 @@ interface Props {
      * Allows the input to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
     autoFocus?: boolean;
+    autoCorrect?: 'off' | 'on';
     /**
      * Allows you to add a component or element that appears to the right of the Input.
      */
@@ -119,8 +120,9 @@ interface Props {
     qaOverride?: string;
 }
 
-const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
+const Input = forwardRef<HTMLInputElement, Props>(({
     autoFocus,
+    autoCorrect,
     connectRight,
     counterPosition = 'bottom',
     defaultValue,
@@ -146,7 +148,7 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
     qaOverride,
     value,
     ...props
-}: Props & React.HTMLProps<HTMLInputElement>, ref) => {
+}: Props, ref) => {
 
     const formHint = (
         <FormHint
@@ -193,6 +195,8 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                         )}
                         <SolarInput
                             {...props}
+                            spellCheck={undefined}
+                            autoCorrect={autoCorrect}
                             className={classNames({
                                 'cmds-input': true,
                                 [`qa-input-${id}`]: id && !qaOverride,
@@ -201,6 +205,7 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                                 [`qa-input-is-disabled`]: disabled,
                                 'is-invalid': isInvalid,
                             })}
+
                             aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
                             aria-invalid={isInvalid || undefined}
                             autoFocus={autoFocus}
