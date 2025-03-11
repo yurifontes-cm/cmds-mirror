@@ -93,10 +93,10 @@ interface Props {
     /**
      * A function that is called when a input on the component is detected.
      */
-    onInput?: (event: React.FormEvent<HTMLInputElement>) => void;
-    onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
-    onKeyUp?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
-    onKeyPress?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    onInput?: (event: React.FormEvent<Element>) => void;
+    onKeyDown?: (event: React.KeyboardEvent<Element>) => void;
+    onKeyUp?: (event: React.KeyboardEvent<Element>) => void;
+    onKeyPress?: (event: React.KeyboardEvent<Element>) => void;
     /**
      * A function that is called when paste in the component is detected.
      */
