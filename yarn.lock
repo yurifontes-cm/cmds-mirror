@@ -2682,10 +2682,10 @@
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
-"@solar/react-textarea@^1.0.0":
-  version "1.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-textarea/-/react-textarea-1.0.1.tgz#0e1da3006828b062adf5d2567529148f33985aa7"
-  integrity sha512-qMN+X7xKLIEmcKswX9QJlI5NcHN5Mb90q+vVFZjeDvkNzw3YMuW3Hod8yx+W5G8QWogH24Z1jkKoLm3Ki6jzCQ==
+"@solar/react-textarea@^1.1.5":
+  version "1.1.5"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-textarea/-/react-textarea-1.1.5.tgz#54f4c8ce71726a380502045d928ad86eb7583c59"
+  integrity sha512-C2Jv9jhmz308LY+X40IrOfiHpIH78JnAsTxtR8lpQVwaS44GLp4T1dlZ679ohrM5ijGfNSFcFqpW83vQJDneCQ==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 

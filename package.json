@@ -95,7 +95,7 @@
     "@solar/react-radio": "^1.0.2",
     "@solar/react-select": "^1.0.1",
     "@solar/react-slider": "^1.0.0",
-    "@solar/react-textarea": "^1.0.0",
+    "@solar/react-textarea": "^1.1.5",
     "@solar/react-toggle": "^1.0.0",
     "@solar/react-tooltip": "^1.0.1",
     "classnames": "^2.3.2",
