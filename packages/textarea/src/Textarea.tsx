@@ -103,7 +103,7 @@ interface Props {
     value: string;
 }
 
-const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTextAreaElement>>(({
+const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
     counterSlot,
     counterPosition = 'bottom',
     description,
@@ -129,7 +129,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
     toolbarSlot,
     value,
     ...props
-}: Props & React.HTMLProps<HTMLTextAreaElement>, ref) => {
+}: Props, ref) => {
 
     const textareaValue = maxLength && value ? (value as string).substring(0, maxLength) : value;
 
