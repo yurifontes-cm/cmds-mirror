@@ -43,24 +43,6 @@
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
-"@cmds/divider@7.0.0":
-  version "7.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/divider/-/divider-7.0.0.tgz#2516439c0b87ff3465ea288b1ca721cf7ef4a05b"
-  integrity sha512-7bbOBmGfHJ5gRDd6mKpb14QIL+tejBIB8gGhj+DHks5ZvnUVZoO0jvgaZRfg6paUJVirH+C9frs0mSeGGwTLUA==
-  dependencies:
-    "@cmds/css-internal" "^12.0.0"
-    "@solar/react-preview-app" "^1.1.2"
-    prop-types "^15.7.2"
-
-"@cmds/icon@16.0.0":
-  version "16.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-16.0.0.tgz#71571562ea204133aac4a3966fd8373a54b7c9b2"
-  integrity sha512-/LQWi7MBFp6H/fvaOIWRw+4jgjIjdWe8Lk3LlSSe+jgngdm+qiZSDjMUivoz3ptU2Eearva3j/FuQy88aymDTQ==
-  dependencies:
-    "@cmds/css-internal" "^12.0.0"
-    "@solar/react-preview-app" "^1.1.2"
-    prop-types "^15.7.2"
-
 "@cmds/tooltip@14.0.0":
   version "14.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tooltip/-/tooltip-14.0.0.tgz#b488b7e2ac5295efe7c37b65670f8425d9e8552c"

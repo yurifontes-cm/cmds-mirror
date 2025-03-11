@@ -30,10 +30,10 @@
   dependencies:
     any-observable "^0.3.0"
 
-"@solar/react-input@^2.1.3":
-  version "2.1.3"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-input/-/react-input-2.1.3.tgz#bf5e37ec36a3f6e968afbca7b5848098c95c0b22"
-  integrity sha512-/yHYi2XHuEngavVEQZHf2yYkIxbg0Gfw1TELBrJES+X4jzAhuB7kRyuYTGFHfhRxlYLn0I4phzZtdwSzlS2CEg==
+"@solar/react-input@^2.2.0":
+  version "2.2.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-input/-/react-input-2.2.0.tgz#64aaaa4c54b8a4c437369a6a4652b916ad2c704a"
+  integrity sha512-8CoXcpWDJ8Y9MlBcMUqVIQfqTUfohZyUKdy2V+X2OUqIPvrjeyc9NBLHyePK/kRvbO7iiYWEdW+gqDKQhKOpZA==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
