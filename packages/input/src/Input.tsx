@@ -11,7 +11,7 @@ interface Props {
     autoFocus?: boolean;
     autoCorrect?: 'off' | 'on';
     autoCapitalize?: 'words' | 'characters' | 'none' | 'off' | 'sentences' | 'on';
-
+    pattern?: string;
     autoComplete?: string;
     /**
      * Allows you to add a component or element that appears to the right of the Input.
