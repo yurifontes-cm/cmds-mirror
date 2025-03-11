@@ -1,6 +1,6 @@
 {
   "name": "@cmds/textarea",
-  "version": "20.0.0",
+  "version": "20.0.2",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -54,8 +54,9 @@
   "devDependencies": {
     "@cmds/css-internal": "^12.7.0",
     "@cmds/form-hint": "8.0.0",
-    "@solar/react-textarea": "^1.0.0",
+    "@solar/react-textarea": "^1.1.5",
     "cross-env": "^7.0.3",
+    "np": "3.0.4",
     "prop-types": "^15.7.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

@@ -51,7 +51,7 @@ interface Props {
     value?: string;
 }
 
-const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
+const Toggle = forwardRef<HTMLInputElement, Props>(({
     onClick = () => {},
     onChange = () => {},
     checked,
@@ -64,7 +64,7 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
     qaOverride,
     value,
     ...props
-}: Props & React.HTMLProps<HTMLInputElement>, ref) => {
+}: Props, ref) => {
 
     const conditionalProps = {
         ...(!isNil(checked) ? {checked} : {}),

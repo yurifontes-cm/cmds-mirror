@@ -1,3 +1,6 @@
+#### 23.0.0 (11 Mar 2025)
+* Change: Remove types extending HTML Input props for compatibility.
+
 #### 22.0.0 (6 Aug 2024)
 * Change: `--cmds-interface-input-icon-color` to `--cmds-g-color-text-secondary`. This will result in a change of colour from `#8e9aad` to `#64748d`.
 * Change: `--cmds-g-form-text-color` to `--cmds-g-form-field-text-color`.

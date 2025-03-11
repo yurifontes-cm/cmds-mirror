@@ -58,6 +58,10 @@ interface Props {
      */
     maxLength?: number;
     /**
+     * Allows you to set a name to the textarea
+     */
+    name?: string;
+    /**
      * A function that is called when the Textarea loses focus.
      */
     onBlur?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
@@ -103,7 +107,7 @@ interface Props {
     value: string;
 }
 
-const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTextAreaElement>>(({
+const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
     counterSlot,
     counterPosition = 'bottom',
     description,
@@ -129,7 +133,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
     toolbarSlot,
     value,
     ...props
-}: Props & React.HTMLProps<HTMLTextAreaElement>, ref) => {
+}: Props, ref) => {
 
     const textareaValue = maxLength && value ? (value as string).substring(0, maxLength) : value;
 

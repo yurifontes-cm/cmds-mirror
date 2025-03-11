@@ -32,6 +32,11 @@ module.exports = function(env = 'dev') {
         module: {
             rules: [
                 {
+                    test: /\.mjs$/,
+                    include: /node_modules/,
+                    type: 'javascript/auto'
+                },
+                {
                     test: /\.(t|j)sx?$/,
                     use: [
                         {

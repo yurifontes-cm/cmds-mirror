@@ -1,3 +1,6 @@
+#### 21.0.0 (11 Mar 2025)
+* Change: Remove types extending HTML Textarea props for compatibility.
+
 #### 20.0.0 (5 Aug 2024)
 * Change: `--cmds-g-form-text-color` to `--cmds-g-form-field-text-color`.
 * Change: `--cmds-g-form-background-color` to `--cmds-g-form-field-background-color`.

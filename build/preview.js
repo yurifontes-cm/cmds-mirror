@@ -176,6 +176,11 @@ const baseConfiguration = {
     module: {
         rules: [
             {
+                test: /\.mjs$/,
+                include: /node_modules/,
+                type: 'javascript/auto'
+            },
+            {
                 loader: 'file-loader',
                 options: {
                     name: '[name].[ext]',

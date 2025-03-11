@@ -10,6 +10,18 @@ interface Props {
      */
     autoFocus?: boolean;
     /**
+     * Allows turning on or off auto correct.
+     */
+    autoCorrect?: 'off' | 'on';
+    /**
+     * Allows setting autoCapitalize settings.
+     */
+    autoCapitalize?: 'words' | 'characters' | 'none' | 'off' | 'sentences' | 'on';
+    /**
+     * Allows setting autoComplete
+     */
+    autoComplete?: string;
+    /**
      * Allows you to add a component or element that appears to the right of the Input.
      */
     connectRight?: React.ReactNode | React.ReactNode[];
@@ -74,6 +86,14 @@ interface Props {
      */
     maxLength?: number;
     /**
+     * Allows setting a name on the input element.
+     */
+    name?: string;
+     /**
+     * Allows setting a pattern for validity.
+     */
+     pattern?: string;
+    /**
      * Callback for the blur event.
      */
     onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
@@ -86,9 +106,24 @@ interface Props {
      */
     onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
     /**
+     * A function that is called when a input on the component is detected.
+     */
+    onInput?: (event: React.FormEvent<HTMLInputElement>) => void;
+    onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    onKeyUp?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    onKeyPress?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    /**
      * A function that is called when paste in the component is detected.
      */
     onPaste?: (event: React.ClipboardEvent<HTMLInputElement>) => void;
+    /**
+     * A function to capture pointer enter.
+     */
+    onPointerEnterCapture?: (event: React.PointerEvent) => void;
+    /**
+     * A function to capture pointer leave.
+     */
+    onPointerLeaveCapture?: (event: React.PointerEvent) => void;
     /**
      * Placeholder text for the component.
      */
@@ -111,8 +146,9 @@ interface Props {
     qaOverride?: string;
 }
 
-const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
+const Input = forwardRef<HTMLInputElement, Props>(({
     autoFocus,
+    autoCorrect,
     connectRight,
     counterPosition = 'bottom',
     defaultValue,
@@ -137,8 +173,9 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
     placeholder,
     qaOverride,
     value,
+    onKeyDown,
     ...props
-}: Props & React.HTMLProps<HTMLInputElement>, ref) => {
+}: Props, ref) => {
 
     const formHint = (
         <FormHint
@@ -185,6 +222,7 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                         )}
                         <SolarInput
                             {...props}
+                            autoCorrect={autoCorrect}
                             className={classNames({
                                 'cmds-input': true,
                                 [`qa-input-${id}`]: id && !qaOverride,
@@ -193,6 +231,7 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                                 [`qa-input-is-disabled`]: disabled,
                                 'is-invalid': isInvalid,
                             })}
+
                             aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
                             aria-invalid={isInvalid || undefined}
                             autoFocus={autoFocus}

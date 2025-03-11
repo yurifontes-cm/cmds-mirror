@@ -112,7 +112,6 @@ const SearchInput = forwardRef<HTMLInputElement, Props>(({
                                 aria-label={label}
                                 autoFocus={autoFocus}
                                 onChange={onChange}
-                                onKeyPress={onKeyPress}
                                 onKeyDown={(event) => {
                                     if (event.key === 'Escape') {
                                         onClear();

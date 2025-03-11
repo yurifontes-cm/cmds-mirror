@@ -1,3 +1,6 @@
+#### 13.0.0 (11 Mar 2025)
+* Change: Remove types extending HTML Input props for compatibility.
+
 #### 12.0.0 (5 Aug 2024)
 * Change: `--cmds-toggle-label-text-color` to `--cmds-g-form-label-color`.
 
