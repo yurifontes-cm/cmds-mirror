@@ -23,7 +23,7 @@ const Composition = () => {
         <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Composition"
-                introduction="Composition of our app is distraction-free, respects our customer's workflow, elevates their content through neutrality, and provide timely, relevant and concise information."
+                introduction="Composition of our app is distraction-free, respects our customer's workflow, elevates their content through neutrality, and provides timely, relevant and concise information."
             />
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">

@@ -304,8 +304,7 @@ const Layout = () => {
                         be responsive down to a smaller device.
                     </p>
                     <p style={{maxWidth: '736px'}}>
-                        This layout is centered horizontally and has two variants, a maximum of 744px, or a maximum of
-                        1400px.
+                        This layout is centered horizontally has variants ranging between 744px, 1000px, and 1400px.
                     </p>
                 </Spacing>
 
@@ -360,7 +359,7 @@ const Layout = () => {
                                             isActive={isCenterLayoutSpacingActive}
                                             height="100%"
                                             width="100%"
-                                            text="744/1400"
+                                            text="744/1000/1400"
                                         />
                                     }
                                 />
