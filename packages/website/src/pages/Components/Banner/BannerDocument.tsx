@@ -18,7 +18,7 @@ const BannerDocument = ({routeProps}: any) => {
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p>
-                            There are four types of banners:
+                            There are four states for banners:
                             <ul>
                                 <li>
                                     <strong>Information</strong>: general information for the user
@@ -33,6 +33,11 @@ const BannerDocument = ({routeProps}: any) => {
                                     <strong>Error</strong>: something has gone wrong and needs attention
                                 </li>
                             </ul>
+                        </p>
+
+                        <p>
+                            There are also three different variants of the banner based on where the banner would be situated. The default banner is designed to be used in most situations, however,
+                            in tigher, and enclosed box-like spaces we recommend the enclosed banner. For a less prominent banner we would use the simple banner. The different styles shouldn't mix and match in close proximity.
                         </p>
                     </Guideline>
                 }
