@@ -286,6 +286,7 @@
     --cmds-interface-typeahead-multi-value-background-color: #9b9bc0;
 
     --cmds-interface-codeblock-select-color: rgba(255, 255, 255, 0.1);
+    --cmds-g-icon-button-simple-focus-background-color: #4f4c6e;
 }
 
 .cmds-docs.cmds-docs--dark-mode {
@@ -295,10 +296,4 @@
         --cmds-g-color-text-primary: #fff;
     }
 
-    .cmds-docs-intro-preview,
-    .cmds-docs-example-controls__items,
-    .cmds-docs-example-render__inner {
-/*        --solar-interface-checkbox-label-text-color: #fff;
-        --solar-interface-radio-label-text-color: #fff;*/
-    }
 }

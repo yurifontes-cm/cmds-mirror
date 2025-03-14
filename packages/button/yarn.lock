@@ -7,6 +7,15 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
   integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
 
+"@cmds/css-internal@^12.0.0":
+  version "12.11.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.11.0.tgz#3f694b79638f863fe5489bd0b1240e1afdd93cb7"
+  integrity sha512-RAUepqrgNwwW6rKnlc9olw1K0/kQisV8MqSlf3iN5yzeNF48f3791DwitFoyw1UYDnf12oF3SqKbSM+5e0h6Fw==
+  dependencies:
+    "@cm-utils/string-replace" "^3.2.0"
+    "@solar/react-preview-app" "^1.1.2"
+    esm "^3.2.25"
+
 "@cmds/css-internal@^12.4.0":
   version "12.4.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.4.0.tgz#863dcccfd6a25e87b241e4ca6bb51190ebdcc095"
@@ -15,6 +24,22 @@
     "@cm-utils/string-replace" "^3.2.0"
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
+
+"@cmds/icon@16.0.0":
+  version "16.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-16.0.0.tgz#71571562ea204133aac4a3966fd8373a54b7c9b2"
+  integrity sha512-/LQWi7MBFp6H/fvaOIWRw+4jgjIjdWe8Lk3LlSSe+jgngdm+qiZSDjMUivoz3ptU2Eearva3j/FuQy88aymDTQ==
+  dependencies:
+    "@cmds/css-internal" "^12.0.0"
+    "@solar/react-preview-app" "^1.1.2"
+    prop-types "^15.7.2"
+
+"@cmds/spinner@9.0.0":
+  version "9.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/spinner/-/spinner-9.0.0.tgz#85e84636d371f9a92661647c792ef2968097d126"
+  integrity sha512-QopDODmcqqetouEBfnPnD/nzeALx0EVfOIkLaXkxemwqz1GYDZbT3geNoCvzVAwY9iJ/EpDZOvVAHOU/1ugf1A==
+  dependencies:
+    "@solar/react-preview-app" "^1.1.2"
 
 "@solar/react-button@^1.0.1":
   version "1.0.1"
