@@ -5,6 +5,7 @@ import {Button} from '@cmds/button';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
+import {ModalPortal} from '../../../components/ModalPortal';
 import {CogIcon} from '@cmds/icon';
 import {Spacing} from '@cmds/spacing';
 import './DrinksMenuPreview.scss';
@@ -224,6 +225,7 @@ const DrinksMenuExamples = () => {
                                             🛎 Open Assistant example
                                         </Button>
                                     }>
+                                    <ModalPortal>
                                     <DrinksMenuPanel
                                         type="primary"
                                         heading="Assistant"
@@ -257,14 +259,15 @@ const DrinksMenuExamples = () => {
                                             <p>Choose what aspects you want help reviewing in all your campaigns.</p>
                                         </DrinksMenuPanel>
                                     )}
+                                    </ModalPortal>
                                 </DrinksMenu>
                                     : <div className="l-simple-drinks-menu-layout">
                                     <p>The Simple drinks menu is managed by state rather than context and does not require a button to be passed in to trigger.</p>
                                         <button className="c-drinks-menu-trigger-button" type="button" onClick={() => setIsOpen(true)}>Trigger one</button>
                                         <button className="c-drinks-menu-trigger-button" type="button" onClick={() => setIsOpen(true)}>Trigger two</button>
-                                        <SimpleDrinksMenu size={exampleState.size} onClose={() => setIsOpen(false)} id="assistant" heading="AI Writer" isOpen={isOpen}>
+                                        <ModalPortal><SimpleDrinksMenu size={exampleState.size} onClose={() => setIsOpen(false)} id="assistant" heading="AI Writer" isOpen={isOpen}>
                                         Hi, this is an example
-                                        </SimpleDrinksMenu>
+                                        </SimpleDrinksMenu></ModalPortal>
                                 </div>}
                             </React.Fragment>
                         }
