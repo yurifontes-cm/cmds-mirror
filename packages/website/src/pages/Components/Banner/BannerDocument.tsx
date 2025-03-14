@@ -17,9 +17,11 @@ const BannerDocument = ({routeProps}: any) => {
                 previewSlot={<BannerPreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>
+                        <div>
+                            <p>
                             There are four states for banners:
-                            <ul>
+                            </p>
+                            <ul style={{marginBottom: '16px'}}>
                                 <li>
                                     <strong>Information</strong>: general information for the user
                                 </li>
@@ -33,7 +35,7 @@ const BannerDocument = ({routeProps}: any) => {
                                     <strong>Error</strong>: something has gone wrong and needs attention
                                 </li>
                             </ul>
-                        </p>
+                        </div>
 
                         <p>
                             There are also three different variants of the banner based on where the banner would be situated. The default banner is designed to be used in most situations, however,
