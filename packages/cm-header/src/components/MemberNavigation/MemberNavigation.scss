@@ -11,6 +11,10 @@
     margin-left: 12px;
 }
 
+.cmds-member-navigation:has(.cmds-quick-menu-search-button) .cmds-notification-inbox {
+    padding-right: 0;
+}
+
 .cmds-member-navigation .cmds-member-navigation__custom-slot {
     margin-left: 0;
 }
