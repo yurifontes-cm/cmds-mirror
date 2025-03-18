@@ -20,6 +20,9 @@ import {NotificationsContext} from '../Notifications/NotificationsContext';
 import {MemberNavigationLink, memberNavigationLinks} from '../../CmHeader.paths';
 import {CollapsedMenuList} from '../CollapsedMenu';
 import {CollapsedViewPlans} from '../CollapsedViewPlans';
+import {QuickMenu} from '../QuickMenu/QuickMenu';
+import {QuickMenuSearchButton} from '../QuickMenu/QuickMenuSearchButton';
+import {IconSearch} from '../QuickMenu/IconSearch'
 
 import './MemberNavigation.scss';
 
@@ -142,6 +145,9 @@ const MemberNavigation = ({customSlot}: MemberNavigation) => {
                         <Pill link={`/account/billing/plan?s=${billingPlanSource}`} text="View Plans" />
                     </li>
                 )}
+                {(permissions as Permissions).search && (<li>
+                    <QuickMenuSearchButton />
+                </li>)}
                 {(permissions as Permissions).notificationcenter && (
                     <li>
                         <NotificationInbox actions={notificationsActions} notifications={notifications} />
