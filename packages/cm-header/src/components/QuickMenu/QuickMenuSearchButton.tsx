@@ -1,5 +1,6 @@
 import React from 'react';
 import {IconSearch} from './IconSearch';
+import './QuickMenuSearchButton.scss';
 
 const QuickMenuSearchButton = () => {
 
@@ -13,7 +14,7 @@ const QuickMenuSearchButton = () => {
     }
 
     return (
-        <button type="button" onClick={handleSearchClick}>
+        <button className="cmds-quick-menu-search-button" type="button" onClick={handleSearchClick}>
             <IconSearch />
         </button>
     )

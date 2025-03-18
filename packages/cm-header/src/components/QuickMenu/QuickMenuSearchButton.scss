@@ -1,0 +1,10 @@
+@import '@cmds/css-internal/index.scss';
+
+.cmds-quick-menu-search-button {
+    display: block;
+    transition: color 0.3s linear;
+}
+
+.cmds-quick-menu-search-button:hover {
+    color: #fff;
+}
