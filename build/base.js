@@ -4,7 +4,6 @@ const {getIfUtils} = require('webpack-config-utils');
 const autoprefixer = require('autoprefixer');
 const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const CssoWebpackPlugin = require('csso-webpack-plugin').default;
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 
 const paths = {
@@ -75,6 +74,9 @@ module.exports = function(env = 'dev') {
             ],
         },
 
+        stats: {
+            children: false,
+        },
         externals: {
             react: 'react',
             prismjs: 'prismjs',
@@ -157,7 +159,6 @@ module.exports = function(env = 'dev') {
             new MiniCssExtractPlugin({
                 filename: `component.css`,
             }),
-            new CssoWebpackPlugin(),
             new webpack.DefinePlugin({
                 'process.env': {
                     NODE_ENV: '"production"',

@@ -1,3 +1,6 @@
+#### 23.1.0 (19 Mar 2025)
+* Add: Experimental QuickMenu under `search` flag.
+ 
 #### 23.0.0 (30 Sep 2024)
 * Remove: `appswitcher` prop from permissions.
 

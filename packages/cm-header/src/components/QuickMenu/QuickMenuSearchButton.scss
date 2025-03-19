@@ -1,0 +1,25 @@
+@import '@cmds/css-internal/index.scss';
+
+.cmds-quick-menu-search-button {
+    color: #d8dee3;
+    display: block;
+    transition: opacity 0.3s linear;
+    padding: 4px;
+    border-radius: 6px;
+    transition: background 0.3s linear;
+    margin-right: 8px;
+}
+
+.cmds-quick-menu-search-button svg {
+    display: block;
+}
+
+.cmds-quick-menu-search-button:focus {
+    outline: none;
+}
+
+.cmds-quick-menu-search-button:hover,
+.cmds-quick-menu-search-button:focus {
+    background: rgba(255, 255, 255, 1);
+    color: #2a2941;
+}

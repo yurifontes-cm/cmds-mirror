@@ -54,7 +54,7 @@
  * Checkboxes always visible.
  */
 
- .cmds-base-card.is-selectable.is-selectable--visible > .cmds-card__checkbox {
+.cmds-base-card.is-selectable.is-selectable--visible > .cmds-card__checkbox {
     opacity: 1;
 }
 
@@ -62,7 +62,7 @@
  * Checkboxes hidden.
  */
 
- .cmds-base-card.is-selectable.is-selectable--hidden > .cmds-card__checkbox {
+.cmds-base-card.is-selectable.is-selectable--hidden > .cmds-card__checkbox {
     opacity: 0;
     pointer-events: none;
 }

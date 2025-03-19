@@ -5,7 +5,6 @@ const {getIfUtils, removeEmpty} = require('webpack-config-utils');
 const autoprefixer = require('autoprefixer');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const CssoWebpackPlugin = require('csso-webpack-plugin').default;
 const precss = require('precss');
 const postcssImport = require('postcss-import');
 const postcssFunction = require('postcss-functions');
@@ -108,7 +107,6 @@ module.exports = function(env = 'dev') {
             new MiniCssExtractPlugin({
                 filename: `cmds.css`,
             }),
-            new CssoWebpackPlugin(),
 
             new webpack.DefinePlugin({
                 'process.env': {

@@ -20,6 +20,7 @@ export type Permissions = {
     clientsettingsrefresh: boolean;
     smssettingspage: boolean;
     managefeatures: boolean;
+    search: boolean;
     [key: string]: string | boolean | ChromeOptions;
 };
 

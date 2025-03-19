@@ -5,7 +5,7 @@ import {NotificationInbox} from '../Notifications';
 import {MemberMenu} from './MemberMenu';
 import {ACCOUNT_TYPES} from '../../CmHeader.constants';
 import {Pill} from '../Pill/Pill';
-import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
+import {HotKeys} from 'react-hotkeys';
 import {
     focusFirstLetterElement,
     focusNextElementInList,
@@ -20,6 +20,7 @@ import {NotificationsContext} from '../Notifications/NotificationsContext';
 import {MemberNavigationLink, memberNavigationLinks} from '../../CmHeader.paths';
 import {CollapsedMenuList} from '../CollapsedMenu';
 import {CollapsedViewPlans} from '../CollapsedViewPlans';
+import {QuickMenuSearchButton} from '../QuickMenu/QuickMenuSearchButton';
 
 import './MemberNavigation.scss';
 
@@ -142,11 +143,15 @@ const MemberNavigation = ({customSlot}: MemberNavigation) => {
                         <Pill link={`/account/billing/plan?s=${billingPlanSource}`} text="View Plans" />
                     </li>
                 )}
+
                 {(permissions as Permissions).notificationcenter && (
                     <li>
                         <NotificationInbox actions={notificationsActions} notifications={notifications} />
                     </li>
                 )}
+                {(permissions as Permissions).search && (<li>
+                    <QuickMenuSearchButton />
+                </li>)}
                 {customSlot
                     ? <li className="cmds-member-navigation__custom-slot">
                         {customSlot}

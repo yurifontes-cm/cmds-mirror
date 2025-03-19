@@ -1,0 +1,74 @@
+@import '@cmds/css-internal/index.scss';
+
+:root {
+    --c-quick-menu-search-results-heading-background-color: #fafafb;
+    --c-quick-menu-search-results-heading-font-size: 12px;
+    --c-quick-menu-search-results-padding: 8px 14px;
+    --c-quick-menu-search-results-border-color: #d2d7df;
+
+     // menu items
+     --c-quick-menu-item-background-color: #fff;
+     --c-quick-menu-item-background-color-hover: #fafafb;
+     --c-quick-menu-item-background-color-active: #d1e2fc;
+     --c-quick-menu-item-icon-gap: 12px;
+     --c-quick-menu-item-padding: 0.75rem;
+     --c-quick-menu-item-font-size: 14px;
+     --c-quick-menu-item-text-color: #2a2941;
+ 
+     --c-quick-menu-item-icon-color: #bcc3ce;
+     --c-quick-menu-item-icon-color-hover: #2a2941;
+
+     --c-quick-menu-results-max-height: 450px;
+}
+
+/* Results component block */
+.c-quick-menu-results {
+    max-height: var(--c-quick-menu-results-max-height);
+    overflow: auto;
+}
+
+/* Results Item begin */
+.c-quick-menu-results__item {
+    align-items: center;
+    background: var(--c-quick-menu-item-background-color);
+    color: var(--c-quick-menu-item-text-color);
+    cursor: pointer;
+    display: flex;
+    font-size: var(--c-quick-menu-item-font-size);
+    gap: var(--c-quick-menu-item-icon-gap);
+    padding: var(--c-quick-menu-item-padding);
+    transition: background 0.3s linear;
+    width: 100%;
+}
+
+.c-quick-menu-results__item:hover {
+    background: var(--c-quick-menu-item-background-color-hover);
+}
+
+.c-quick-menu-results__item:focus-visible {
+    background: var(--c-quick-menu-item-background-color-hover);
+    outline: 0;
+}
+
+.c-quick-menu-results__item:active {
+    background: var(--c-quick-menu-item-background-color-active);
+}
+
+.c-quick-menu-results__item svg {
+    color: var(--c-quick-menu-item-icon-color);
+    transition: color 0.3s linear;
+}
+
+.c-quick-menu-results__item:hover svg {
+    color: var(--c-quick-menu-item-text-color);
+}
+/* Results item end */
+
+/* Results heading */
+.c-quick-menu-results__heading {
+    background: var(--c-quick-menu-search-results-heading-background-color);
+    border-bottom: 1px solid var(--c-quick-menu-search-results-border-color);
+    border-top: 1px solid var(--c-quick-menu-search-results-border-color);
+    font-size: var(--c-quick-menu-search-results-heading-font-size);
+    padding: var(--c-quick-menu-search-results-padding);
+}
