@@ -93,7 +93,7 @@ module.exports = function() {
             },
         },
         devtool: 'source-map',
-        entry: ['react-hot-loader/patch', './src/index.js'],
+        entry: ['react-hot-loader/patch', './src/index.jsx'],
         mode: 'development',
         output: {
             chunkFilename: '[name].bundle.js',

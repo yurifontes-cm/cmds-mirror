@@ -60,7 +60,7 @@ module.exports = function() {
 
 
     return {
-        entry: './src/index.js',
+        entry: './src/index.jsx',
         mode: 'production',
         output: {
             chunkFilename: '[name].bundle.js',
