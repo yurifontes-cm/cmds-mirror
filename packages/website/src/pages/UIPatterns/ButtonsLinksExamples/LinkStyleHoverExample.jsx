@@ -43,7 +43,7 @@ const LinkStyleHoverExample = () => {
                                 <Th className="cmds-docs-table-patterns__column-low-priority" width="13%" textAlign="right">
                                     Recipients
                                 </Th>
-                                <Th className="cmds-docs-table-patterns__column-low-priority" width="19%" textAlign="right" className="c-campaigns-table-sent">
+                                <Th className="cmds-docs-table-patterns__column-low-priority" width="19%" textAlign="right">
                                     Sent
                                 </Th>
                             </TableHeader>
