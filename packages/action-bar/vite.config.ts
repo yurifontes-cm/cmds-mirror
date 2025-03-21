@@ -1,5 +1,6 @@
 import {defineConfig} from 'vite';
-import copy from 'rollup-plugin-copy'
+const copy = require('rollup-plugin-copy');
+const {terser} = require('rollup-plugin-terser');
 
 import {entry} from './package.json';
 // https://vitejs.dev/config/
@@ -9,13 +10,13 @@ export default defineConfig({
     //     environment: 'jsdom',
     //     setupFiles: '../../test/test-config.ts',
     // },
-
     server: {
         host: '0.0.0.0',
     },
     // strip comments from the output
     esbuild: {legalComments: 'none'},
     build: {
+        emptyOutDir: false,
         minify: true,
         lib: {
             entry,
@@ -37,4 +38,17 @@ export default defineConfig({
             },
         },
     },
+    plugins: [
+        // this version of vite seems to not touch es files, so bring rollup's terser plugin in to do the job
+        terser(),
+        // we also previously sent these files across for documentation
+        copy({
+            targets: [
+              {src: 'src/variables.js', dest: 'dist'},
+              {src: 'src/theming.js', dest: 'dist'},
+              {src: 'src/ComponentVariables.scss', dest: 'dist'},
+              {src: 'src/DocumentedVariables.scss', dest: 'dist'},
+            ],
+          }),
+    ],
 });
