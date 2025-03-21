@@ -5,6 +5,7 @@
   "main": "dist",
   "module": "dist/esm/index.js",
   "typings": "dist/index.d.ts",
+  "entry": "src/index.tsx",
   "scripts": {
     "define": "tsc",
     "typescript:watch": "tsc --watch --noEmit",
@@ -13,6 +14,7 @@
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
+    "build": "npx vite build",
     "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.js && npx webpack -p --config ../../build/base.js",
     "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
     "vite:preview": "npx vite --config vite.preview-config.ts",
@@ -50,7 +52,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "12.10.0",
+    "@cmds/css-internal": "^13.0.1",
     "@solar/react-preview-app": "^1.1.2"
   },
   "devDependencies": {
