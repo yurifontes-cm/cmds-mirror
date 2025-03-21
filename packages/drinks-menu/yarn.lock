@@ -46,6 +46,13 @@
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
+"@cmds/input@^22.0.0":
+  version "22.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/input/-/input-22.0.0.tgz#c3581332c6d8bf073748a4deeea5ea846586148c"
+  integrity sha512-SFyHp6qDQhsyPZq6+W47yMNQKiHkfd773e2BxX/9dmB6XWL2H94B7RLCKSLApy9tWPtBV17Pg8s2mg/Javcftw==
+  dependencies:
+    "@solar/react-preview-app" "^1.1.2"
+
 "@cmds/lozenge@^8.1.0":
   version "8.1.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/lozenge/-/lozenge-8.1.0.tgz#da4752aa5211ba896c991cc146d85546f7a62930"
