@@ -28,7 +28,10 @@ WORKDIR ./packages/website
 
 RUN yarn install 
 
-RUN yarn run vite:deploy:ci
+# Vite build (once we get fonts sorted)
+# RUN yarn run vite:deploy:ci
+
+RUN yarn build
 
 RUN export GIT_SSH=/tmp/.git_ssh.tmp && git clone git@git.campmon.com:CMDS/cmds-website.git cmds-website
 
