@@ -28,7 +28,7 @@ WORKDIR ./packages/website
 
 RUN yarn install 
 
-RUN yarn run build
+RUN yarn run vite:deploy:ci
 
 RUN export GIT_SSH=/tmp/.git_ssh.tmp && git clone git@git.campmon.com:CMDS/cmds-website.git cmds-website
 
