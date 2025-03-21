@@ -2317,52 +2317,59 @@
   dependencies:
     "@sinonjs/commons" "^1.7.0"
 
-"@solar/react-avatar@^1.0.1":
+"@solar/react-avatar@^1.1.7":
+  version "1.1.7"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-avatar/-/react-avatar-1.1.7.tgz#c039f98f4564e13d5730471635b49b0fe09c9e89"
+  integrity sha512-4YrmfOhR2qY0OsUeKgpBRKFDlhQliUS/kwMnstP6m+EltzTdC9mVi6v4fQl+d0m3y2zHkvFx3Ph0ePZZgVsGkA==
+  dependencies:
+    "@solar/react-preview-app" "^1.1.2"
+
+"@solar/react-button@^1.1.6":
+  version "1.1.6"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-button/-/react-button-1.1.6.tgz#88b9a33ab89c9fbad6b3ec0e123803d8f490fbb2"
+  integrity sha512-FZhPKPN7qGvxunKVHNgLSiWLOli1DuHLyQuFb7RiiocE10fKnUuMeeGohGIrJLhV40nAUsL85BRarLYpPBxR/A==
+  dependencies:
+    "@solar/react-preview-app" "^1.1.2"
+
+"@solar/react-checkbox@^1.1.3":
+  version "1.1.3"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-checkbox/-/react-checkbox-1.1.3.tgz#cbdd64db1546a48b0c32f508e039ffdf21e04b07"
+  integrity sha512-tBBVr9zTN/BoTPia9iBNjEAvQNMU+1D3wgqZZoi5OHr70UrZUilPgt5CBBFE/CKw2DL3imGnrSrRrOHxcqDrtQ==
+  dependencies:
+    "@solar/react-preview-app" "^1.1.2"
+
+"@solar/react-choice-panel@^1.1.4":
   version "1.1.4"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-avatar/-/react-avatar-1.1.4.tgz#d40634b3ee67e74a9723337c6bbb15aa4806826b"
-  integrity sha512-lRb9i63B6IBfS5FVoyQdXnDSRp+aPhnAMhfZB2Oj0qYSy9JZvgsbXtrfw3l6gxz5OwI9XY0P5ANzdBeKN01gRA==
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-choice-panel/-/react-choice-panel-1.1.4.tgz#7c42ffc03c5c078ab1230f4f2c8565ef0cb2610b"
+  integrity sha512-7i5bMy0lXi+JafDEsOIs7V8zNPLdud8JWS+Uhw6QIpU/IbHm5XuU3jZlkWR6vrFuwHsUr33+d/izPOpPz3UIvg==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
-"@solar/react-button@^1.0.1":
-  version "1.1.5"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-button/-/react-button-1.1.5.tgz#8151f54d53d4225dbde33b15d22c0a0361f97531"
-  integrity sha512-yhtMmEmdFYLtyvfdNpM5UaMSUP5JGOsRZaHMBss1aSv/TL/EUUaYZMMhNoJ9pn0iSoSAWsaKFynwgnDiwBScHg==
+"@solar/react-dialog@^1.1.3":
+  version "1.1.3"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-dialog/-/react-dialog-1.1.3.tgz#c4074f7ff1ab2d150fd6d49a50efa6c194f400f9"
+  integrity sha512-gBrPKFZb0PEUQsiVxyDJvxAIagzyN8h6cIMyvn6O+nYeys0Um1QEDpa57lJ4OAdW9X6YjQTPW9YU+uO6fEXyug==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
-"@solar/react-checkbox@^1.0.3":
-  version "1.1.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-checkbox/-/react-checkbox-1.1.2.tgz#e64de34202e12a433cbfef15e15d285f5a01003b"
-  integrity sha512-kOL1wdmXTDb/Ynq7oNs+cpC34tGb5yvU36uZwjl4QqbmlIibWB5PfM3MLfAygJRdn5LPEIlD50zyWYPui7S07g==
+"@solar/react-file-input@^1.1.4":
+  version "1.1.4"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-file-input/-/react-file-input-1.1.4.tgz#ee3b1d4a227a547c03734f230371aa3c0c30f7c0"
+  integrity sha512-I9TiBK0CkNMMJpwX3la+yFhRyOtjw8LDVB8m3jBFyOJf3wOEZiIWZZRwmTPGhkf1wu216MIOwP8RIFiKdlW2gQ==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
-"@solar/react-choice-panel@^1.0.0":
-  version "1.1.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-choice-panel/-/react-choice-panel-1.1.2.tgz#e2c7f3a1d47e635427c42e15d2f973dc9e797dd6"
-  integrity sha512-9P0Lskb8+BmhEotFttLVJIepQ5uHTafrV1mb7+wzcKbbpvik3rD5fgNkc3x5qwv5JRJo18ahcZS7KOOL6DIM7w==
+"@solar/react-input@^2.2.0":
+  version "2.2.2"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-input/-/react-input-2.2.2.tgz#a0c642ff7f0c9b7e3785223f625070076929815c"
+  integrity sha512-Opi+TAcWJ7gOapZEk3zPrDklxDqmuzrOxVf1XTazXtW7dq2MgM9sa7s+hRk4b7NNcJR5CInuh+mILFqNmJKw/w==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
-"@solar/react-file-input@^1.0.0":
-  version "1.1.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-file-input/-/react-file-input-1.1.2.tgz#a26dd5b550363b2c7d9a646a23206bec7719cc75"
-  integrity sha512-9/0iJyoCNzwK1o4ZLrBXge+/WIUHkSfV/+6K3OXPQhu2FwMiwLZ3Y1sFdELE8B5AbWLf6mtA1xmEQ09oWxkN0A==
-  dependencies:
-    "@solar/react-preview-app" "^1.1.2"
-
-"@solar/react-input@^1.0.0":
-  version "1.0.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-input/-/react-input-1.0.1.tgz#bd019e0865cf1679f68acc1e90f8161ad961f68d"
-  integrity sha512-ACH1pC82s+RZXLi5Uv/fNT/DkxgIZtAUICTK8r51QjM64lgnlJgve8i19y0QCQlsp7tpP/lP6QHk9X7mMZPAGg==
-  dependencies:
-    "@solar/react-preview-app" "^1.1.2"
-
-"@solar/react-link@^1.0.1":
-  version "1.1.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-link/-/react-link-1.1.2.tgz#4b65fe4dad2662e2b21fdededd1520126bbbffbd"
-  integrity sha512-5vAh/xwTk2ATq1aUH1fisUKgFrQeST5qGBC1utcm5yY4ObSBL4/gI0dKIndfEXDxkShaCSatm6Y5uck18EfVTg==
+"@solar/react-link@^1.1.3":
+  version "1.1.3"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-link/-/react-link-1.1.3.tgz#f20aa4c26a68fb93387039b9c1859fd0b42c81bb"
+  integrity sha512-CNTuSMKmYqgf4CVEaQtK7sRzH1iwZjmnAVilwst3x/gylyE9olucxil07u7ZlmQfztrCyMeev0sB/+yb3qRc3g==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
@@ -2376,10 +2383,10 @@
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-1.1.2.tgz#1bd42121140c275d15c21aaf5ba062dd6984f652"
   integrity sha512-LA5lsC+tCmw67/WaTudw2JQWg1m08Rd578dg07CfLV85u0VZdqI6UR5xW//0dOVElHx+5+ds9XZg96Uat98oNA==
 
-"@solar/react-radio@^1.0.2":
-  version "1.1.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-radio/-/react-radio-1.1.2.tgz#7861d5a0d5c754c526a85821cd88eab2a20a4a16"
-  integrity sha512-PhUDAUj/J/y9U2zdQwA00jPYzu5LsHjg65r1oYxPKPtRLOM6UKTmTMEhimSV+N74wU3DczySLtiFLQkfMbS4ZQ==
+"@solar/react-radio@^1.1.3":
+  version "1.1.3"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-radio/-/react-radio-1.1.3.tgz#ab857ed6eac073529adcd272f1fcdc9c551dd4f8"
+  integrity sha512-CCZITgTRdidytREglCa8mls5J4vAFtWJ2N4P7h+RZoB0PnDScOFMuo0JJSJZMlPIhW9AK3PGOMxCkUwFw2Stxg==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
@@ -2397,31 +2404,38 @@
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
-"@solar/react-slider@^1.0.0":
-  version "1.2.6"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-slider/-/react-slider-1.2.6.tgz#8782f9e2ce4d56a68b5bd173e2222308c3c154c5"
-  integrity sha512-iNUS4tFrmR3+QNbT+fwLGq+9+hnrMeYvVCd4mI/Yz/o74kJ9GOGUP/PWBCwGS1BFoOqQ5QNtM0vi5rpJ+Nn1ww==
+"@solar/react-select@^1.1.4":
+  version "1.1.4"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-select/-/react-select-1.1.4.tgz#bda823fa3cea422f763bc16bf15cac21f75bb650"
+  integrity sha512-2cmjqXhF577iXXPCKqrCwENcGIN4ha7baOE1fY9aqeO4eU7t3ml/1Pwk0SK84L4Kn8V1RI0DzR3L6s+1mD8pMg==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
-"@solar/react-textarea@^1.0.0":
+"@solar/react-slider@^1.2.7":
+  version "1.2.7"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-slider/-/react-slider-1.2.7.tgz#731d73850fd6ddf6cfcc1e1290809a3aa8e1d798"
+  integrity sha512-YuLMJ6jVXbTasJb/DugdZ+jcVwyf7Euk7qUAv5fvKDYpeDEHqp+F5RRvixSAaLENU4K8/QG8k6Ogqzxlj7U6qg==
+  dependencies:
+    "@solar/react-preview-app" "^1.1.2"
+
+"@solar/react-textarea@^1.1.5":
   version "1.1.5"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-textarea/-/react-textarea-1.1.5.tgz#54f4c8ce71726a380502045d928ad86eb7583c59"
   integrity sha512-C2Jv9jhmz308LY+X40IrOfiHpIH78JnAsTxtR8lpQVwaS44GLp4T1dlZ679ohrM5ijGfNSFcFqpW83vQJDneCQ==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
-"@solar/react-toggle@^1.0.0":
-  version "1.1.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-toggle/-/react-toggle-1.1.2.tgz#d410fb20f82163a7a6da41e935ae4ca356febd56"
-  integrity sha512-R3AG4emwYxrBCFnLlR7Opoy+WBSt9zwf6UIFuRkm1LuV8KyPxmFdm16mzs4FEn8UVWiOCMCenMHLVl3AJjbRAA==
+"@solar/react-toggle@^1.1.3":
+  version "1.1.3"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-toggle/-/react-toggle-1.1.3.tgz#3cfca20c09dd6ed5cf1695eecb815897f0bb1e4c"
+  integrity sha512-BHTa6H7vbS5+WZ05sETzoMefbq7myaqlGHYlxneHG7Vie4T37HHs8pyvkbLYwoacDHwHhhumXoaJzGZI1f4hKg==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 
-"@solar/react-tooltip@^1.0.1":
-  version "1.1.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-tooltip/-/react-tooltip-1.1.2.tgz#418b949add16abd8ab3d1a559c720beb78c16dc8"
-  integrity sha512-rqM8OdujN3XLTboK47I0P0JrhtQmT45bbdk/E2Swx37qOko/vZ09YlaAIjCBBcFVyS8KW6VtjOFEiiFm4vbHWQ==
+"@solar/react-tooltip@^1.1.3":
+  version "1.1.3"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-tooltip/-/react-tooltip-1.1.3.tgz#1e15facadf792709490c3d4fb992a36a44f18f78"
+  integrity sha512-UApRRLtWjK1gjg7jXT/W6/zEq0X8Cayu+kkK6yJZi4/+ja9agbOaQ7MFONMeHg+j1aoEgOLkLfV57Oo7b4QKZw==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
 

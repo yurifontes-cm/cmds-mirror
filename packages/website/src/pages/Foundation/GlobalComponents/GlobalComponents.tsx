@@ -38,7 +38,7 @@ const GlobalComponents = () => {
                                         <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-16" fill="currentColor" viewBox="0 0 14 12">
                                             <path
                                                 d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
-                                                fill-rule="evenodd"></path>
+                                                fillRule="evenodd"></path>
                                         </svg>
                                     </span>
                                 </button>
@@ -96,32 +96,32 @@ const GlobalComponents = () => {
                                 <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-8" fill="currentColor" viewBox="0 0 14 12">
                                     <path
                                         d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
-                                        fill-rule="evenodd"></path>
+                                        fillRule="evenodd"></path>
                                 </svg>
                                 <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-16" fill="currentColor" viewBox="0 0 14 12">
                                     <path
                                         d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
-                                        fill-rule="evenodd"></path>
+                                        fillRule="evenodd"></path>
                                 </svg>
                                 <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-20" fill="currentColor" viewBox="0 0 14 12">
                                     <path
                                         d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
-                                        fill-rule="evenodd"></path>
+                                        fillRule="evenodd"></path>
                                 </svg>
                                 <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-28" fill="currentColor" viewBox="0 0 14 12">
                                     <path
                                         d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
-                                        fill-rule="evenodd"></path>
+                                        fillRule="evenodd"></path>
                                 </svg>
                                 <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-32" fill="currentColor" viewBox="0 0 14 12">
                                     <path
                                         d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
-                                        fill-rule="evenodd"></path>
+                                        fillRule="evenodd"></path>
                                 </svg>
                                 <svg aria-hidden="true" className="cmds-g-icon cmds-g-icon--size-64" fill="currentColor" viewBox="0 0 14 12">
                                     <path
                                         d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
-                                        fill-rule="evenodd"></path>
+                                        fillRule="evenodd"></path>
                                 </svg>
                             </div>
                         </DocsSpacing>
@@ -214,8 +214,8 @@ const GlobalComponents = () => {
                             <div className="cmds-g-select">
                                 <label htmlFor="genre">Choose a genre</label>
                                 <div className="cmds-g-select__inner">
-                                    <select id="genre">
-                                        <option disabled selected value="placeholder">Select...</option>
+                                    <select id="genre" defaultValue="placeholder">
+                                        <option disabled value="placeholder">Select...</option>
                                         <option value="mallsoft">mallsoft</option>
                                         <option value="bubblegum-pop">bubblegum pop</option>
                                         <option value="math-rock">math rock</option>

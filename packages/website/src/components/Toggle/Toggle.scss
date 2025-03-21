@@ -13,7 +13,7 @@
     --cmds-docs-toggle-hover-background-color: #bac1cc;
     --cmds-docs-toggle-active-background-color: var(--cmds-docs-color-border-link-sidebar-active);
     --cmds-docs-toggle-active-hover-background-color: var(--cmds-docs-color-link-underline);
-    --cmds-docs-toggle-nib-transition: transform $cmds-g-transition-fast, box-shadow $cmds-g-transition-instant;
+    --cmds-docs-toggle-nib-transition: transform 300ms, box-shadow 200ms;
 }
 
 .cmds-docs-toggle__inner {

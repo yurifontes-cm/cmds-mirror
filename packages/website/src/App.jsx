@@ -13,7 +13,7 @@ import './fonts/Hack-Regular.ttf';
 
 import {HashRouter as Router, Route, Switch, useParams, useLocation, useHistory, useRouteMatch} from 'react-router-dom';
 
-import './DocumentVariables.scss';
+// import './DocumentVariables.scss';
 import '@solar/react-avatar/css';
 import '@solar/react-button/css';
 import '@solar/react-link/css';
@@ -36,9 +36,9 @@ import '@cmds/spinner/dist/component.css';
 import '@cmds/lozenge/dist/component.css';
 import '@cmds/spacing/dist/component.css';
 import '@cmds/input/dist/component.css';
-import '@cmds/input/dist/DocumentedVariables.scss';
+// import '@cmds/input/dist/DocumentedVariables.scss';
 import '@cmds/choice/dist/component.css';
-import '@cmds/choice/dist/DocumentedVariables.scss';
+// import '@cmds/choice/dist/DocumentedVariables.scss';
 import '@cmds/banner/dist/component.css';
 import '@cmds/box/dist/component.css';
 import '@cmds/calendar/dist/component.css';

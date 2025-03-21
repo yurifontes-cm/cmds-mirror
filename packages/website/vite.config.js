@@ -4,9 +4,11 @@ import * as path from 'path';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-    // git path
-    // https://git.campmon.com/CMDS/cmds/tree/master/packages/
     // base: '/pages/CMDS/prototypes/',
+    define: {
+        IS_PUBLIC: JSON.stringify(false),
+        GIT_PATH: JSON.stringify('https://git.campmon.com/CMDS/cmds/tree/master/packages/'),
+    },
     plugins: [react()],
     resolve: {
         alias: {
@@ -16,6 +18,6 @@ export default defineConfig({
         host: '0.0.0.0',
     },
     build: {
-        outDir: 'docs',
+        outDir: 'dist',
     },
 });

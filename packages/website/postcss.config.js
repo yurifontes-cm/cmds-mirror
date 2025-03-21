@@ -8,7 +8,7 @@ const chalk = require('chalk');
 
 module.exports = {
     ident: 'postcss',
-    parser: 'postcss-scss',
+    // parser: 'postcss-scss',
     plugins: [
         postcssImport({}),
         postcssVars(),
@@ -34,7 +34,7 @@ module.exports = {
                     return value / 16 + 'rem';
                 },
                 toEm(value, debug) {
-                    if (isNaN(value, debug)) {
+                    if (isNaN(value)) {
                         console.log(chalk.red('Error: Broken em function call'));
                         console.log(chalk.red('Value: ', value));
                         console.log(chalk.red('Debug: ', debug));
