@@ -32,7 +32,7 @@ RUN yarn run vite:deploy:ci
 
 RUN export GIT_SSH=/tmp/.git_ssh.tmp && git clone git@git.campmon.com:CMDS/cmds-website.git cmds-website
 
-RUN cp ./dist/** ./cmds-website/
+RUN cp -r ./dist/** ./cmds-website/
 
 # Git commit
 WORKDIR ./cmds-website
