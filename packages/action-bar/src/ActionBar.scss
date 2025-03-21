@@ -2,10 +2,10 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-action-bar-button-disabled-opacity: $cmds-g-opacity-disabled;
-    --cmds-interface-action-bar-font-size: toRem($cmds-actionbar-font-size);
-    --cmds-interface-action-bar-description-left-padding: toRem($cmds-g-space-small);
-    --cmds-interface-action-bar-button-padding: toRem($cmds-g-space-small);
+    --cmds-interface-action-bar-button-disabled-opacity: #{$cmds-g-opacity-disabled};
+    --cmds-interface-action-bar-font-size: toRem(#{$cmds-actionbar-font-size});
+    --cmds-interface-action-bar-description-left-padding: toRem(#{$cmds-g-space-small});
+    --cmds-interface-action-bar-button-padding: toRem(#{$cmds-g-space-small});
 }
 
 /**
