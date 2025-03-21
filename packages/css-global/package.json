@@ -17,6 +17,7 @@
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "prepublishOnly": "npx rimraf dist && npx webpack -p --config ../../build/basecss.js",
     "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
+    "vite:preview": "npx vite --config vite.preview-config.ts",
     "start": "npm run preview",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "test": "exit 0",

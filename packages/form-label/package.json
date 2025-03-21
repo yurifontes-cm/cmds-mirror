@@ -12,6 +12,7 @@
     "test:watch": "yarn run test -- --watch",
     "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.js && npx webpack -p --config ../../build/base.js",
     "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
+    "vite:preview": "npx vite --config vite.preview-config.ts",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
     "release:fix": "np patch --any-branch",
