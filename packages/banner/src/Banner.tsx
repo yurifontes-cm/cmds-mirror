@@ -61,7 +61,7 @@ const Banner = ({
         [`qa-${qaOverride}`]: qaOverride,
     });
 
-    const iconAppearanceTypes: Record<string, React.ReactNode> = {
+    const iconAppearanceTypes: Record<string, any> = {
         info: InfoIcon,
         success: TickIcon,
         error: CloseCircleIcon,
