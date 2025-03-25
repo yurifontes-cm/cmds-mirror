@@ -99,7 +99,7 @@ const QuickMenuDialog = forwardRef(
                 const [matchedResult] = searchTermNavigationMatches;
                 const {path} = matchedResult;
 
-                const navigationLink = `${path}?globalSearchId=${encodeURIComponent(searchTerm)}`;
+                const navigationLink = `${path}`;
 
                 window.location.assign(navigationLink);
             }
@@ -113,7 +113,7 @@ const QuickMenuDialog = forwardRef(
                 if (foundResult) {
                     const {path} = foundResult;
 
-                    const navigationLink = `${path}?globalSearchId=${encodeURIComponent(searchTerm)}`;
+                    const navigationLink = `${path}`;
 
                     window.location.assign(navigationLink);
                 }

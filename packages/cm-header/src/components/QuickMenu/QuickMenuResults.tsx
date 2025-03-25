@@ -91,7 +91,7 @@ const QuickMenuResults = forwardRef<HTMLDivElement, SearchResultsPanelProps>(
         const onItemClicked = (itemLink: string) => (event: React.FormEvent<HTMLButtonElement>) => {
             const {id} = event.currentTarget;
 
-            window.location.assign(`${itemLink}?=globalSearchId=${encodeURIComponent(searchTerm)}`);
+            window.location.assign(`${itemLink}`);
         };
 
         return (

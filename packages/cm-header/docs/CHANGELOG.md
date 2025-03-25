@@ -1,3 +1,6 @@
+#### 24.0.1 (25 Mar 2025)
+* Fix: Remove quick menu injecting `globalSearch` query string.
+
 #### 24.0.0 (25 Mar 2025)
 * Change: menu links can now have onClick handlers which will set them up as buttons.
 
