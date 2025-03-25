@@ -48,7 +48,7 @@ const SearchHighlightText = ({initialText, searchTerm}: SearchHighlightTextProps
     const normalizedText = normalizeString(initialText);
     const normalizedSearchTerm = normalizeString(searchTerm);
 
-    if (normalizedText === undefined || !initialText.includes(searchTerm)) {
+    if (normalizedText === undefined || !initialText.includes(normalizedSearchTerm)) {
         return <React.Fragment>{initialText}</React.Fragment>;
     }
 
