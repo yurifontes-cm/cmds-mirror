@@ -7,7 +7,7 @@
     --c-quick-menu-border-color: #e9ebef;
     --c-quick-menu-box-shadow: 0 4px 16px rgba(17, 19, 36, .18);
     --c-quick-menu-dialog-footer-font-size: 12px;
-    --c-quick-menu-dialog-footer-padding: 8px 24px;
+    --c-quick-menu-dialog-footer-padding: 12px;
     --c-quick-menu-dialog-footer-min-height: 24px;
     --c-quick-menu-dialog-footer-background-color: #fafafb;
 }
@@ -48,4 +48,34 @@
     font-size: var(--c-quick-menu-dialog-footer-font-size);
     padding: var(--c-quick-menu-dialog-footer-padding);
     min-height: var( --c-quick-menu-dialog-footer-min-height);
+}
+
+.c-quick-menu-dialog__dialog-hint {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+}
+
+.c-quick-menu-dialog__hint-key {
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.1);
+    border: 1px solid transparent;
+    border-radius: 3px;
+    box-sizing: border-box;
+    color: rgba(0, 0, 0, 0.85);
+    display: inline-flex;
+    font-size: 10px;
+    height: 24px;
+    justify-content: space-around;
+    min-width: 24px;
+    padding: 4px 8px;
+    text-align: center;
+}
+
+.c-quick-menu-dialog__modifier-key {
+    text-transform: uppercase;
+}
+
+.c-quick-menu-dialog__hint-instruction {
+    color: rgba(0, 0, 0, 0.7);
 }

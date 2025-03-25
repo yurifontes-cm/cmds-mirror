@@ -1,10 +1,11 @@
-import React from 'react';
+import React, {forwardRef, useRef} from 'react';
 import classNames from 'classnames';
-import {Icon, SearchIcon} from '@cmds/icon';
+import {SearchIcon} from '@cmds/icon';
 import {IconCreate} from './IconCreate';
 import {IconLink} from './IconLink';
 import {normalizeString} from './searchUtils';
 import {QuickMenuResultsHeading} from './QuickMenuResultsHeading';
+import {GlobalSearchType, ToGlobalSearchResult, CmGlobalPathResult} from './models';
 
 import './QuickMenuResults.scss';
 
@@ -33,8 +34,9 @@ const getCreatOptions = (clientId: string) => {
 interface SearchResultsPanelProps {
     searchTerm: string;
     clientId: string;
-    navigationItems: any[];
-    searchableItems: any[];
+    searchableItems: CmGlobalPathResult[];
+    searchTermNavigationMatches: CmGlobalPathResult[];
+    onResultKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => void;
 }
 
 interface SearchHighlightTextProps {
@@ -46,7 +48,7 @@ const SearchHighlightText = ({initialText, searchTerm}: SearchHighlightTextProps
     const normalizedText = normalizeString(initialText);
     const normalizedSearchTerm = normalizeString(searchTerm);
 
-    if (normalizedText === undefined) {
+    if (normalizedText === undefined || !initialText.includes(searchTerm)) {
         return <React.Fragment>{initialText}</React.Fragment>;
     }
 
@@ -63,7 +65,7 @@ const SearchHighlightText = ({initialText, searchTerm}: SearchHighlightTextProps
     return (
         <span
             className={classNames({
-                'c-quick-menu__search-highlight': true,
+                'c-search-highlight': true,
             })}>
             {wordStart}
             <strong>{searchTermInText}</strong>
@@ -72,82 +74,98 @@ const SearchHighlightText = ({initialText, searchTerm}: SearchHighlightTextProps
     );
 };
 
-const QuickMenuResults = ({clientId, searchTerm = 'My first', navigationItems, searchableItems}: SearchResultsPanelProps) => {
+const QuickMenuResults = forwardRef<HTMLDivElement, SearchResultsPanelProps>(
+    ({clientId, searchTerm = 'My first', searchableItems, searchTermNavigationMatches, onResultKeyDown}, ref) => {
+        const isSearchTermEmpty = searchTerm.trim() === '';
 
-    const isSearchTermEmpty = searchTerm.trim() === '';
+        const SEARCH_THRESHOLD = 1;
 
-    const SEARCH_THRESHOLD = 1;
+        const isSearchWithinThreshold = searchTerm.trim().length > SEARCH_THRESHOLD;
 
-    const isSearchWithinThreshold = searchTerm.trim().length > SEARCH_THRESHOLD;
+        const CREATION_TRESHOLD = 5;
 
-    const keywordNavigationMatches = navigationItems.filter((navigationItem) => {
-        // in reality we'd just do this off keywords
-        const {displayText} = navigationItem;
+        const searchTermNavigationMatchsLength = searchTermNavigationMatches.length;
 
-        const normalizedTitle = normalizeString(displayText);
+        const remainingCreateOptions = searchTerm.length < 2 ? 5 : CREATION_TRESHOLD - searchTermNavigationMatchsLength;
 
-        const normalizedSearchTerm = normalizeString(searchTerm);
+        const onItemClicked = (itemLink: string) => (event: React.FormEvent<HTMLButtonElement>) => {
+            const {id} = event.currentTarget;
 
-        // Compare campaigns includes 'campaigns'
-        const titleIncludesSearchTerm = normalizedTitle.includes(normalizedSearchTerm);
+            window.location.assign(`${itemLink}?=globalSearchId=${encodeURIComponent(searchTerm)}`);
+        };
 
-        if (titleIncludesSearchTerm || normalizedTitle === normalizedSearchTerm) {
-            return true;
-        }
-        return false;
-    });
+        return (
+            <div className="c-quick-menu-results" ref={ref}>
+                <div className="c-quick-menu-results__section">
+                    <ul>
+                        {getCreatOptions(clientId)
+                            .slice(0, remainingCreateOptions)
+                            .map((creationOption) => {
+                                return (
+                                    <li key={creationOption.id}>
+                                        <button
+                                            tabIndex={-1}
+                                            id={creationOption.id}
+                                            type="button"
+                                            onKeyDown={onResultKeyDown}
+                                            onClick={onItemClicked(creationOption.href)}
+                                            className="c-quick-menu-results__item">
+                                            <IconCreate /> {creationOption.title}
+                                        </button>
+                                    </li>
+                                );
+                            })}
+                    </ul>
+                    {!isSearchTermEmpty && isSearchWithinThreshold ? (
+                        <div className="c-quick-menu-results__section">
+                            <ul>
+                                {searchTermNavigationMatches.map((navigationItem) => {
+                                    const {displayText} = navigationItem;
 
-    const CREATION_TRESHOLD = 5;
+                                    const isExactMatch = normalizeString(displayText) === normalizeString(searchTerm).trim();
 
-    const keywordNavigationMatchsLength = keywordNavigationMatches.length;
+                                    // TODO: migrate
+                                    const isCreateLink = displayText.toLowerCase().startsWith('create');
 
-    const remainingCreateOptions = searchTerm.length < 2 ? 5 : CREATION_TRESHOLD - keywordNavigationMatchsLength;
-
-    const onItemClicked = (itemLink: string) => (event: React.FormEvent<HTMLButtonElement>) => {
-        const {id} = event.currentTarget;
-
-        window.location.assign(itemLink);
-    };
-
-    return (
-        <div className="c-quick-menu-results">
-            <div className="c-quick-menu-results__section">
-                <ul>
-                    {getCreatOptions(clientId)
-                        .slice(0, remainingCreateOptions)
-                        .map((creationOption) => {
-                            return (
-                                <li key={creationOption.id}>
-                                    <button
-                                        id={creationOption.id}
-                                        type="button"
-                                        onClick={onItemClicked(creationOption.href)}
-                                        className="c-quick-menu-results__item">
-                                        <IconCreate /> {creationOption.title}
-                                    </button>
-                                </li>
-                            );
-                        })}
-                </ul>
+                                    return (
+                                        <li key={navigationItem.id}>
+                                            <button
+                                                tabIndex={-1}
+                                                onKeyDown={onResultKeyDown}
+                                                id={navigationItem.id}
+                                                type="button"
+                                                onClick={onItemClicked(navigationItem.path)}
+                                                className={classNames({
+                                                    'c-quick-menu-results__item': true,
+                                                    'is-exact-match': isExactMatch,
+                                                })}>
+                                                {isCreateLink ? <IconCreate /> : <IconLink />}{' '}
+                                                <SearchHighlightText initialText={displayText} searchTerm={searchTerm} />
+                                            </button>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
+                    ) : null}
+                </div>
                 {!isSearchTermEmpty && isSearchWithinThreshold ? (
                     <div className="c-quick-menu-results__section">
+                        <QuickMenuResultsHeading>Search</QuickMenuResultsHeading>
                         <ul>
-                            {keywordNavigationMatches.map((navigationItem) => {
-                                const {displayText} = navigationItem;
-
-                                const isExactMatch = normalizeString(displayText) === normalizeString(searchTerm).trim();
+                            {searchableItems.map((searchItem) => {
+                                const {searchKey, id, displayText, path} = searchItem;
 
                                 return (
-                                    <li key={navigationItem.id}>
+                                    <li key={id}>
                                         <button
-                                            id={navigationItem.id}
+                                            tabIndex={-1}
+                                            id={id}
+                                            onKeyDown={onResultKeyDown}
                                             type="button"
-                                            onClick={onItemClicked(navigationItem.path)}
-                                            className={classNames({
-                                                'c-quick-menu-results__item': true,
-                                                'is-exact-match': isExactMatch,
-                                            })}>
-                                            <IconLink /> <SearchHighlightText initialText={displayText} searchTerm={searchTerm} />
+                                            onClick={onItemClicked(`${path}?${searchKey}=${encodeURIComponent(searchTerm)}`)}
+                                            className="c-quick-menu-results__item">
+                                            <SearchIcon size="16" /> ‘{searchTerm}’ in {displayText}
                                         </button>
                                     </li>
                                 );
@@ -156,31 +174,8 @@ const QuickMenuResults = ({clientId, searchTerm = 'My first', navigationItems, s
                     </div>
                 ) : null}
             </div>
-            {!isSearchTermEmpty && isSearchWithinThreshold ? (
-                <div className="c-quick-menu-results__section">
-                    <QuickMenuResultsHeading>Search</QuickMenuResultsHeading>
-                    <ul>
-                        {searchableItems.map((searchItem) => {
-                            const {searchKey, id, displayText, path} = searchItem;
-
-
-                            return (
-                                <li key={id}>
-                                    <button
-                                        id={id}
-                                        type="button"
-                                        onClick={onItemClicked(`${path}?${searchKey}=${encodeURIComponent(searchTerm)}`)}
-                                        className="c-quick-menu-results__item">
-                                        <SearchIcon size="16" /> ‘{searchTerm}’ in {displayText}
-                                    </button>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </div>
-            ) : null}
-        </div>
-    );
-};
+        );
+    }
+);
 
 export {QuickMenuResults};

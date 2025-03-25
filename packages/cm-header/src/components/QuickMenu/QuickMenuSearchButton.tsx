@@ -1,8 +1,12 @@
 import React from 'react';
 import {IconSearch} from './IconSearch';
+import classNames from 'classnames';
 import './QuickMenuSearchButton.scss';
 
-const QuickMenuSearchButton = () => {
+interface QuickMenuSearchButtonProps {
+    isDirect: boolean;
+}
+const QuickMenuSearchButton = ({isDirect}: QuickMenuSearchButtonProps) => {
 
     const handleSearchClick = () => {
         // we can't garauntee we will open the search dialog so we're going to attach with a query selector:
@@ -14,7 +18,12 @@ const QuickMenuSearchButton = () => {
     }
 
     return (
-        <button className="cmds-quick-menu-search-button" type="button" onClick={handleSearchClick}>
+        <button
+            className={classNames({
+            'cmds-quick-menu-search-button': true,
+            'cmds-quick-menu-search-button--direct': isDirect,
+
+        })} type="button" onClick={handleSearchClick}>
             <IconSearch />
         </button>
     )

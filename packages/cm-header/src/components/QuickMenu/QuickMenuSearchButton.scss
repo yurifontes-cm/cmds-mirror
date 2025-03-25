@@ -1,13 +1,17 @@
 @import '@cmds/css-internal/index.scss';
 
 .cmds-quick-menu-search-button {
-    color: #d8dee3;
+    color: hsla(0, 0%, 100%, 0.4);
     display: block;
     transition: opacity 0.3s linear;
     padding: 4px;
     border-radius: 6px;
-    transition: background 0.3s linear;
+    transition: color 0.3s linear;
     margin-right: 8px;
+}
+
+.cmds-quick-menu-search-button.cmds-quick-menu-search-button--direct {
+    color: #70717c;
 }
 
 .cmds-quick-menu-search-button svg {
@@ -19,7 +23,6 @@
 }
 
 .cmds-quick-menu-search-button:hover,
-.cmds-quick-menu-search-button:focus {
-    background: rgba(255, 255, 255, 1);
-    color: #2a2941;
+.cmds-quick-menu-search-button:focus-visible {
+    color: hsla(0, 0%, 100%, 1);
 }

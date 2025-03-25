@@ -150,7 +150,7 @@ const MemberNavigation = ({customSlot}: MemberNavigation) => {
                     </li>
                 )}
                 {(permissions as Permissions).search && (<li>
-                    <QuickMenuSearchButton />
+                    <QuickMenuSearchButton isDirect={isDirect} />
                 </li>)}
                 {customSlot
                     ? <li className="cmds-member-navigation__custom-slot">
@@ -215,7 +215,7 @@ const MemberNavigation = ({customSlot}: MemberNavigation) => {
                                                 ],
                                             }}>
                                             <div ref={menuPanel}>
-                                                <MemberMenu links={links} />
+                                                <MemberMenu onClickMenu={closeMenu} links={links} />
                                             </div>
                                         </HotKeys>
                                     </ReactClickOutside>{' '}

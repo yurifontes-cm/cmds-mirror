@@ -12,9 +12,11 @@ interface DropDownMenuItemProps {
     hasDivider?: boolean;
     name: string;
     role?: 'presentation';
+    onClick?: () => void;
+    onClickMenu: () => void;
 }
 
-const DropDownMenuItem = ({id, keyName, hasDivider, qaHook, link, name, activeItem, role}: DropDownMenuItemProps) => {
+const DropDownMenuItem = ({id, keyName, hasDivider, qaHook, link, name, activeItem, role, onClick, onClickMenu}: DropDownMenuItemProps) => {
 
     return (
         <li
@@ -25,16 +27,26 @@ const DropDownMenuItem = ({id, keyName, hasDivider, qaHook, link, name, activeIt
             })}
             key={keyName}
             role={role}>
-            <a
-                className={classNames({
+            {onClick
+            ? <button
+                    onClick={() => {
+                        onClick();
+                        onClickMenu();
+                    }}
+                    type="button" className={classNames({
+                'cmds-drop-down-menu-item__link': true,
+                'is-active': id === activeItem,
+                [qaHook]: true})}>{name}</button>
+            : <a
+                    className={classNames({
                     'cmds-drop-down-menu-item__link': true,
                     'is-active': id === activeItem,
                     [qaHook]: true,
                 })}
-                href={link}
-                tabIndex={0}>
+                    href={link}
+                    tabIndex={0}>
                 {name}
-            </a>
+            </a>}
         </li>
     );
 };

@@ -63,6 +63,7 @@ export interface MemberNavigationLink {
     exclusions: string[];
     qaHook: string;
     isFeatureFlagged?: boolean;
+    onClick?: () => void;
 }
 
 export const memberNavigationLinks = (clientId: string): MemberNavigationLink[] => [
@@ -155,6 +156,13 @@ export const memberNavigationLinks = (clientId: string): MemberNavigationLink[] 
         qaHook: 'search',
         id: 'search',
         exclusions: [],
+        onClick: () => {
+            const quickMenu = document.querySelector('.js-quick-menu-dialog') as HTMLDialogElement;
+
+            if (quickMenu) {
+                quickMenu.showModal();
+            }
+        },
     },
     {
         link: '/help-doc/campus-home',
