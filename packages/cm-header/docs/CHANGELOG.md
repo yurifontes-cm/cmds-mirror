@@ -1,3 +1,6 @@
+#### 24.0.3 (25 Mar 2025)
+* Fix: issue where it couldn't match a highlight.
+
 #### 24.0.2 (25 Mar 2025)
 * Fix: Quick menu make icon colour more prominent and correct search icon.
 * Fix: Make focus / hover colour more prominent in search results.
