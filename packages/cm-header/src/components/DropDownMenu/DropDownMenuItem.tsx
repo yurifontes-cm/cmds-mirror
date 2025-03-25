@@ -13,7 +13,7 @@ interface DropDownMenuItemProps {
     name: string;
     role?: 'presentation';
     onClick?: () => void;
-    onClickMenu: () => void;
+    onClickMenu?: () => void;
 }
 
 const DropDownMenuItem = ({id, keyName, hasDivider, qaHook, link, name, activeItem, role, onClick, onClickMenu}: DropDownMenuItemProps) => {
@@ -31,7 +31,10 @@ const DropDownMenuItem = ({id, keyName, hasDivider, qaHook, link, name, activeIt
             ? <button
                     onClick={() => {
                         onClick();
-                        onClickMenu();
+                        if (onClickMenu) {
+                            onClickMenu();
+                        }
+
                     }}
                     type="button" className={classNames({
                 'cmds-drop-down-menu-item__link': true,
