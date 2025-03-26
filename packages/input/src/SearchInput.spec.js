@@ -22,6 +22,18 @@ describe('SearchInput', () => {
         expect(container.querySelector('.cmds-label.cmds-g-visuallyhidden')).toBeTruthy();
     });
 
+    it('should handle the keypress', () => {
+        const mockKeyPress = jest.fn();
+
+        const {container} = render(<SearchInput id="test" onKeyPress={mockKeyPress} label="Search!" />);
+
+        fireEvent.keyPress(container.querySelector('input'), {key: 'Enter', code: 13, charCode: 13});
+
+        expect(mockKeyPress).toHaveBeenCalled();
+
+
+    })
+
     it('should render and change the input value', () => {
 
         const SearchInputComponent = () => {
@@ -60,7 +72,7 @@ describe('SearchInput', () => {
         expect(container.querySelector('input').value).toBe('Ramen');
 
         fireEvent.change(container.querySelector('input'), {target: {
-            value: 'Spicy'
+            value: 'Spicy',
         }});
 
         expect(container.querySelector('input').value).toBe('Spicy');
@@ -82,7 +94,9 @@ describe('SearchInput', () => {
                         onChange={(event) => {
                             setSomeValue(event.currentTarget.value);
                         }}
-                        onClear={() => {console.log('dude')}}
+                        onClear={() => {
+console.log('dude')
+}}
                     />
                 </div>
             );
