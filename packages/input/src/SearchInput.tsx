@@ -109,6 +109,7 @@ const SearchInput = forwardRef<HTMLInputElement, Props>(({
                         <div className="cmds-search-input__icon-wrapper">
                             <SolarInput
                                 {...props}
+                                onKeyPress={onKeyPress}
                                 aria-label={label}
                                 autoFocus={autoFocus}
                                 onChange={onChange}

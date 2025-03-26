@@ -1,3 +1,6 @@
+#### 23.0.1 (27 Mar 2025)
+* Fix: missing prop `onKeyPress` is now correctly passed through.
+
 #### 23.0.0 (11 Mar 2025)
 * Change: Remove types extending HTML Input props for compatibility.
 
