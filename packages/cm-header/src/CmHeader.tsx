@@ -12,7 +12,6 @@ import {ExternalActiveLayerContextProvider} from './ExternalActiveLayerContext';
 import {NotificationsContextProvider} from './components/Notifications/NotificationsContext';
 import {SkipLinks} from './components/SkipLinks/SkipLinks';
 import {ExternalLayer} from './components/ExternalLayer';
-import {QuickMenu} from './components/QuickMenu/QuickMenu';
 
 export interface CmHeaderProps {
      /** accountType - handled by the request  */
@@ -159,8 +158,6 @@ const CmHeader = ({
                                             )}
                                         </div>
                                     )}
-                                    {search
-                                    ? <QuickMenu clientId={clientId} id="quick-menu" /> : null}
                                 </div>
                             </NotificationsContextProvider>
                         </ActiveLayerContextProvider>
