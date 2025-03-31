@@ -1,3 +1,6 @@
+#### 25.0.0 (31 Mar 2025)
+* Remove: Quick menu
+
 #### 24.0.3 (25 Mar 2025)
 * Fix: issue where it couldn't match a highlight.
 
