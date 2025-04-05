@@ -20,7 +20,7 @@ export default defineConfig({
         minify: true,
         lib: {
             entry,
-            name: 'CmdsBanner',
+            name: 'CmdsCalendar',
             formats: ['es', 'umd', 'cjs', 'iife'],
             fileName: (format) => (format === 'umd' ? 'index.js' : `cmds-calendar.${format}.js`),
         },
