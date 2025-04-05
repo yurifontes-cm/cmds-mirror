@@ -12,16 +12,17 @@
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
-    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.js && npx webpack -p --config ../../build/base.js",
     "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
     "vite:preview": "npx vite --config vite.preview-config.ts",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
     "vars": "node -r esm ../../scripts/createvariables.js",
-    "release:fix": "np patch --any-branch",
-    "release:feature": "np minor --any-branch",
-    "release:breaking": "np major --any-branch",
-    "release:beta": "np prerelease --any-branch --tag=beta"
+    "build:old": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.js && npx webpack -p --config ../../build/base.js",
+    "prepublishOnly": "npx rimraf dist && npx vite build && tsc --declaration --emitDeclarationOnly",
+    "release:patch": "yarn publish --new-version patch",
+    "release:minor": "yarn publish --new-version minor",
+    "release:major": "yarn publish --new-version major",
+    "release:beta": "yarn publish --new-version prerelease --tag beta"
   },
   "keywords": [
     "labels",
