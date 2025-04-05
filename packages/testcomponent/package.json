@@ -3,8 +3,9 @@
   "version": "0.0.13",
   "description": "",
   "main": "dist",
-  "module": "dist/esm/index.js",
+  "module": "./dist/cmds-testcomponent.es.js",
   "typings": "dist/index.d.ts",
+  "entry": "src/index.tsx",
   "scripts": {
     "define": "tsc",
     "version": "echo $npm_package_version",

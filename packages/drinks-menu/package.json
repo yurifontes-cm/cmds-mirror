@@ -3,8 +3,9 @@
   "version": "6.0.0",
   "description": "",
   "main": "dist",
-  "module": "dist/esm/index.js",
+  "module": "./dist/cmds-drinks-menu.es.js",
   "typings": "dist/index.d.ts",
+  "entry": "src/index.tsx",
   "scripts": {
     "define": "tsc",
     "typescript:watch": "tsc --watch --noEmit",

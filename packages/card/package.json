@@ -3,8 +3,9 @@
   "version": "19.1.0",
   "description": "",
   "main": "dist",
-  "module": "dist/esm/index.js",
+  "module": "./dist/cmds-card.es.js",
   "typings": "dist/index.d.ts",
+  "entry": "src/index.tsx",
   "scripts": {
     "define": "tsc",
     "typescript:watch": "tsc --watch --noEmit",

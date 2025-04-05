@@ -3,8 +3,9 @@
   "version": "5.1.0",
   "description": "A component that allows us to categorize pieces of content.",
   "main": "dist",
-  "module": "dist/esm/index.js",
+  "module": "./dist/cmds-tag.es.js",
   "typings": "dist/index.d.ts",
+  "entry": "src/index.tsx",
   "scripts": {
     "define": "tsc",
     "typescript:watch": "tsc --watch --noEmit",

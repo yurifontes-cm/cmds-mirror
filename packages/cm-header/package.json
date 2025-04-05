@@ -3,7 +3,9 @@
   "version": "23.1.0",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
+  "module": "./dist/cmds-cm-header.es.js",
   "typings": "dist/index.d.ts",
+  "entry": "src/index.tsx",
   "scripts": {
     "define": "tsc",
     "typescript:watch": "tsc --watch --noEmit",
