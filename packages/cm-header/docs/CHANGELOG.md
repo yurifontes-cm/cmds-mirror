@@ -1,3 +1,6 @@
+#### 25.0.1 (14 Apr 2025)
+* Fix: issue where quick menu search disappeared on light backgrounds.
+
 #### 25.0.0 (31 Mar 2025)
 * Remove: Quick menu
 

@@ -22,3 +22,12 @@
 .cmds-quick-menu-search-button:focus-visible {
     color: hsla(0, 0%, 100%, 1);
 }
+
+.t-light-header .cmds-quick-menu-search-button {
+    color: rgba(67, 77, 93, 0.5);
+}
+
+.t-light-header .cmds-quick-menu-search-button:hover,
+.t-light-header .cmds-quick-menu-search-button:focus-visible {
+    color: rgba(67, 77, 93, 1);
+}
