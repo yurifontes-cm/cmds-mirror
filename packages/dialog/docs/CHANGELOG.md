@@ -1,3 +1,6 @@
+#### 16.0.0 (15 Apr 2025)
+* Change: Remove outer padding for takeover appearance.
+
 #### 15.1.1 (3 Oct 2024)
 * Fix: Issue where added border caused double scrollbars on full screen height.
 
