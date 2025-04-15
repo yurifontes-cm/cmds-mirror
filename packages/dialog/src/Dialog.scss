@@ -96,10 +96,18 @@
     background: var(--cmds-interface-dialog-takeover-background-color);
 }
 
+.cmds-dialog.cmds-dialog--appearance-takeover .cmds-dialog__position {
+    padding: 0;
+}
+
 .cmds-dialog.cmds-dialog--appearance-takeover .cmds-dialog__inner-wrapper {
     animation: dialog-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     border: 0;
     box-shadow: none;
+}
+
+.cmds-dialog.cmds-dialog--appearance-takeover.cmds-dialog--full-screen-height .cmds-dialog__inner {
+    height: 100vh;
 }
 
 /**
