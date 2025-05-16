@@ -1585,6 +1585,14 @@
     "@cmds/css-internal" "^12.4.0"
     "@solar/react-preview-app" "^1.1.2"
 
+"@cmds/button@^27.2.0":
+  version "27.2.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-27.2.0.tgz#edf7cada263b2d2749b72477471f43400bc014b1"
+  integrity sha512-0IvddNcSeRQYBfbRrYVDlF/y4fZwu6ISyB4CA6hnuJrOwfbTXpHgtitawjeoG2N9JvobonR2sqiWaURfxABYwg==
+  dependencies:
+    "@cmds/css-internal" "^12.4.0"
+    "@solar/react-preview-app" "^1.1.2"
+
 "@cmds/calendar@^9.1.0":
   version "9.1.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/calendar/-/calendar-9.1.0.tgz#f085711fb591f3b5b7d05f70e5cc4f15e2eadfca"
