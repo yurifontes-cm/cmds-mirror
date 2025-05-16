@@ -11,6 +11,7 @@
     --cmds-interface-button-padding: toRem($cmds-button-padding-ends) toRem($cmds-button-padding-sides);
     --cmds-interface-button-focus-ring-gap-weight: 2px;
     --cmds-interface-button-focus-ring-weight: 4px;
+    --cmds-interface-button-width: auto;
 
     /** Flat Primary */
     --cmds-interface-button-flat-primary-box-shadow: $cmds-g-elevation-1;
@@ -37,6 +38,7 @@
 
 .cmds-button {
     --solar-interface-button-padding: var(--cmds-interface-button-padding);
+    --solar-interface-button-width: var(--cmds-interface-button-width);
     // stylelint-disable-next-line max-line-length
     --solar-interface-button-transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
@@ -182,7 +184,7 @@
  */
 
 .cmds-button--full {
-    --solar-interface-button-width: 100%;
+    --cmds-interface-button-width: 100%;
 }
 
 /**

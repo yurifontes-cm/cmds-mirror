@@ -56,6 +56,12 @@
     }
 }
 
+@media screen and (max-width: 800px) {
+    .c-responsive {
+        --cmds-interface-button-width: 100%;
+    }
+}
+
 .c-preview-button-custom-theme {
     --cmds-g-color-border-primary: forestgreen;
     --cmds-g-color-focus: orange;

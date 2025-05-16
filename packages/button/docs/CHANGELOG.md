@@ -1,3 +1,6 @@
+#### 27.2.0 (16 May 2025)
+* Add: New custom prop `--cmds-interface-button-width`.
+
 #### 27.1.0 (17 Jul 2024)
 * Update: Use global custom prop `--cmds-g-color-link-destructive` and `--cmds-g-button-link-destructive-hover-text-color` for `link-destructive` appearance.
 * Add: New custom props `--cmds-interface-button-flat-primary-box-shadow` and `--cmds-interface-button-flat-primary-hover-box-shadow` for primary button box shadow.

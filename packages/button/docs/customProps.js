@@ -16,6 +16,10 @@ const customProps = [
         description: 'Access to the padding shorthand for the button',
     },
     {
+        name: '--cmds-interface-button-width',
+        description: 'Access to the button width',
+    },
+    {
         name: '--cmds-interface-button-icon-size',
         description: 'Button icon width and height',
     },
