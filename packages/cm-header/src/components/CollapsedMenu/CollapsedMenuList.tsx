@@ -85,7 +85,7 @@ const CollapsedMenuList = ({
                     {title ? <h1 className="cmds-collapsed-menu-list__title cmds-g-truncate">{title}</h1> : null}
                     {topSlot ? <div className="cmds-collapsed-menu-list__top-slot">{topSlot}</div> : null}
                     <ul className="cmds-collapsed-menu-list__links">
-                        {links.map(({name, link, id, qaOverride, qaHook, isActive}: any) => (
+                        {links.map(({name, link, id, qaOverride, onClick, qaHook, isActive}: any) => (
                             <li
                                 key={`collapsed-site-navigation-primary-${id}`}
                                 className="cmds-collapsed-menu-list__item">
@@ -96,6 +96,11 @@ const CollapsedMenuList = ({
                                         [`qa-drop-down-menu-list-link-${qaHook}`]: true,
                                         'is-active': id === activePage || isActive,
                                     })}
+                                    onClick={onClick ? (event) => {
+                                        event.preventDefault();
+                                        onClick();
+                                        onClose();
+                                    } : undefined}
                                     href={link}
                                     title={name}>
                                     <span>{name}</span>

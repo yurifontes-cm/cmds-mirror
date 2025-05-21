@@ -150,7 +150,7 @@ export const memberNavigationLinks = (clientId: string): MemberNavigationLink[] 
     },
     {
         isFeatureFlagged: true,
-        link: '/search',
+        link: '/',
         name: 'Search',
         permissions: ['search', 'admin'],
         qaHook: 'search',
