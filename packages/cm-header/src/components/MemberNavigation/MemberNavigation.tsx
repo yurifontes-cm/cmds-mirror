@@ -135,6 +135,8 @@ const MemberNavigation = ({customSlot}: MemberNavigation) => {
 
     const isDirect = accountType === ACCOUNT_TYPES.direct;
 
+    const hasSearchAccess = (permissions as Permissions).admin && (permissions as Permissions).search;
+
     return (
         <nav aria-label="My Account navigation">
             <ul className="cmds-member-navigation">
@@ -149,7 +151,7 @@ const MemberNavigation = ({customSlot}: MemberNavigation) => {
                         <NotificationInbox actions={notificationsActions} notifications={notifications} />
                     </li>
                 )}
-                {(permissions as Permissions).search && (<li>
+                {hasSearchAccess && (<li>
                     <QuickMenuSearchButton isDirect={isDirect} />
                 </li>)}
                 {customSlot
