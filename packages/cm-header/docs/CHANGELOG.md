@@ -1,3 +1,6 @@
+#### 25.0.2 (21 May 2025)
+* Fix: Ensure search only shows it they have the search feature enabled AND they are an admin.
+
 #### 25.0.1 (14 Apr 2025)
 * Fix: issue where quick menu search disappeared on light backgrounds.
 
