@@ -11,7 +11,7 @@
     --cmds-interface-button-padding: toRem($cmds-button-padding-ends) toRem($cmds-button-padding-sides);
     --cmds-interface-button-focus-ring-gap-weight: 2px;
     --cmds-interface-button-focus-ring-weight: 4px;
-    --cmds-interface-button-width: auto;
+    --cmds-interface-button-width: fit-content;
 
     /** Flat Primary */
     --cmds-interface-button-flat-primary-box-shadow: $cmds-g-elevation-1;

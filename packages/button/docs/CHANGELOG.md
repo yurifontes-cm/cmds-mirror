@@ -1,3 +1,6 @@
+#### 27.2.1 (21 May 2025)
+* Fix: Change default for `--cmds-interface-button-width` to `fit-content`.
+
 #### 27.2.0 (16 May 2025)
 * Add: New custom prop `--cmds-interface-button-width`.
 
