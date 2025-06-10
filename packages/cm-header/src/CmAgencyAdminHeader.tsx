@@ -11,6 +11,7 @@ import {ExternalActiveLayerContextProvider} from './ExternalActiveLayerContext';
 import {NotificationsContextProvider} from './components/Notifications/NotificationsContext';
 import {SkipLinks} from './components/SkipLinks/SkipLinks';
 import {ExternalLayer} from './components/ExternalLayer';
+import {EmittedEvents} from './CmHeader.types';
 
 export interface CmAgencyAdminHeaderProps {
      /** accountType - handled by the request  */
@@ -49,6 +50,8 @@ export interface CmAgencyAdminHeaderProps {
     siteName: string;
     /** hasErrors - handled by the request */
     hasErrors?: boolean;
+    /** hooks into any events fired by CM Header for use with tracking */
+    onEventEmitted?: (eventName: EmittedEvents) => void;
 }
 
 const lowerCasePermissions = (permissions: Permissions) => {
@@ -76,6 +79,7 @@ const CmAgencyAdminHeader = ({
     clientName = '',
     logoUrl,
     notifications = [],
+    onEventEmitted = (eventName) => {},
     permissions = {
         admin: true,
         automation: true,
@@ -134,6 +138,7 @@ const CmAgencyAdminHeader = ({
         backgroundColor: backgroundHexColor,
         hasErrors,
         customSlot,
+        onEventEmitted,
     };
 
     return (
