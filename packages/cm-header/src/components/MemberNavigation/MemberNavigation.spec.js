@@ -28,7 +28,7 @@ describe('getMemberLinks', () => {
             '/logout.aspx',
         ];
 
-        const results = getMemberLinks(data.clientId, data.permissions, data.accountType);
+        const results = getMemberLinks(data.clientId, data.permissions, () => {}, data.accountType);
 
         expect(results.length).toBe(6);
         expect(expected.every((expectedLink) => results.some((result) => result.link === expectedLink))).toBeTruthy();
@@ -53,7 +53,7 @@ describe('getMemberLinks', () => {
         };
         const expected = ['/settings/', '/help-doc/campus-home', '/logout.aspx'];
 
-        const results = getMemberLinks(data.clientId, data.permissions, data.accountType);
+        const results = getMemberLinks(data.clientId, data.permissions, () => {}, data.accountType);
 
         expect(results.length).toBe(3);
         expect(expected.every((expectedLink) => results.some((result) => result.link === expectedLink))).toBeTruthy();
@@ -86,7 +86,7 @@ describe('getMemberLinks', () => {
             '/logout.aspx',
         ];
 
-        const results = getMemberLinks(data.clientId, data.permissions, data.accountType);
+        const results = getMemberLinks(data.clientId, data.permissions, () => {}, data.accountType);
 
         expect(results.length).toBe(7);
         expect(expected.every((expectedLink) => results.some((result) => result.link === expectedLink))).toBeTruthy();
@@ -112,7 +112,7 @@ describe('getMemberLinks', () => {
 
         const expected = ['/settings/', '/integrations/', '/help-doc/campus-home', '/logout.aspx'];
 
-        const results = getMemberLinks(data.clientId, data.permissions, data.accountType);
+        const results = getMemberLinks(data.clientId, data.permissions, () => {}, data.accountType);
 
         expect(results.length).toBe(4);
         expect(expected.every((expectedLink) => results.some((result) => result.link === expectedLink))).toBeTruthy();
