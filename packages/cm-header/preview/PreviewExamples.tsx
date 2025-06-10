@@ -441,6 +441,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             : '',
                         name: 'Christopher Wright',
                         siteName: SITE_NAME[exampleState.siteName] ? SITE_NAME[exampleState.siteName] : 'Campaign Monitor',
+                        onEventEmitted: (eventName) => {
+                            console.log('eventName: ', eventName);
+                            console.log('this was manually put here for the preview');
+                        },
                     }}
                 />
             </div>
@@ -502,6 +506,10 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                             : '',
                         name: 'Christopher Wright',
                         siteName: SITE_NAME[exampleState.siteName] ? SITE_NAME[exampleState.siteName] : 'Campaign Monitor',
+                        onEventEmitted: (eventName) => {
+                            console.log('eventName: ', eventName);
+                            console.log('this was manually put here for the preview');
+                        },
                     }}
                 />
             </div>

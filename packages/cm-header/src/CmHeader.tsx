@@ -3,7 +3,7 @@ import {AgencyHeader} from './components/Agency/AgencyHeader';
 import {DirectHeader} from './components/Direct/DirectHeader';
 import './CmHeader.scss';
 import {CHROME_OPTIONS_TYPES, ACCOUNT_TYPES} from './CmHeader.constants';
-import {Notification, Permissions, NotificationInboxActions, AccountType, Client} from './CmHeader.types';
+import {Notification, Permissions, NotificationInboxActions, AccountType, Client, EmittedEvents} from './CmHeader.types';
 import {ActivePage} from './CmHeader.types';
 import {ActiveLayerContextProvider} from './ActiveLayerContext';
 import {HeaderUserDataProvider} from './HeaderUserDataContext';
@@ -44,6 +44,8 @@ export interface CmHeaderProps {
     name: string;
     /** notifications - handled by the notification request */
     notifications: Notification[];
+    /** hooks into any events fired by CM Header for use with tracking */
+    onEventEmitted?: (eventName: EmittedEvents) => void;
     /** permissions - handled by the request */
     permissions: Permissions;
     /** client siteName - handled by the request */
@@ -77,6 +79,7 @@ const CmHeader = ({
     clientName,
     logoUrl,
     notifications = [],
+    onEventEmitted = (eventName) => {},
     permissions = {
         admin: false,
         automation: true,
@@ -136,6 +139,7 @@ const CmHeader = ({
     const headerProps = {
         backgroundColor: backgroundHexColor,
         hasErrors,
+        onEventEmitted,
         customSlot,
     };
 

@@ -3,13 +3,15 @@ import classNames from 'classnames';
 import {SiteNavigation, SiteNavigationPanel} from '../SiteNavigation';
 import {MemberNavigation} from '../MemberNavigation/MemberNavigation';
 import {ActiveLayerContext} from '../../ActiveLayerContext';
+import {EmittedEvents} from '../../CmHeader.types';
 
 interface DirectHeaderProps {
     hasErrors?: boolean;
     customSlot?: React.ReactNode;
+    onEventEmitted: (eventName: EmittedEvents) => void;
 }
 
-const DirectHeader = ({hasErrors, customSlot}: DirectHeaderProps) => {
+const DirectHeader = ({hasErrors, customSlot, onEventEmitted}: DirectHeaderProps) => {
     const {isHeaderLayerActive} = useContext(ActiveLayerContext);
 
     return (
@@ -25,7 +27,7 @@ const DirectHeader = ({hasErrors, customSlot}: DirectHeaderProps) => {
             role="banner">
             <SiteNavigationPanel isAgencyClient={false}>
                 <SiteNavigation hasErrors={hasErrors} />
-                <MemberNavigation customSlot={customSlot} />
+                <MemberNavigation onEventEmitted={onEventEmitted} customSlot={customSlot} />
             </SiteNavigationPanel>
         </header>
     );

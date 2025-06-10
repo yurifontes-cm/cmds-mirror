@@ -4,7 +4,7 @@
 
 import React from 'react';
 import {CogIcon} from '@cmds/icon';
-import {Permissions} from './CmHeader.types';
+import {Permissions, EmittedEvents} from './CmHeader.types';
 
 export const createSiteNavigationLinks = (clientId: string) => [
     {
@@ -66,7 +66,7 @@ export interface MemberNavigationLink {
     onClick?: () => void;
 }
 
-export const memberNavigationLinks = (clientId: string): MemberNavigationLink[] => [
+export const memberNavigationLinks = (clientId: string, onEmittedEvent: (eventName: EmittedEvents) => void): MemberNavigationLink[] => [
     {
         link: '/settings/',
         id: 'account',
@@ -157,6 +157,7 @@ export const memberNavigationLinks = (clientId: string): MemberNavigationLink[] 
         id: 'search',
         exclusions: [],
         onClick: () => {
+            onEmittedEvent(EmittedEvents.MemberMenuSearchClicked);
             const quickMenu = document.querySelector('.js-quick-menu-dialog') as HTMLDialogElement;
 
             if (quickMenu) {
