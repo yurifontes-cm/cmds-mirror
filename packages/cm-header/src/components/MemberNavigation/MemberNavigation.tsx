@@ -21,6 +21,7 @@ import {MemberNavigationLink, memberNavigationLinks} from '../../CmHeader.paths'
 import {CollapsedMenuList} from '../CollapsedMenu';
 import {CollapsedViewPlans} from '../CollapsedViewPlans';
 import {QuickMenuSearchButton} from '../QuickMenu/QuickMenuSearchButton';
+import {EmittedEvents} from '../../CmHeader.types';
 
 import './MemberNavigation.scss';
 
@@ -29,8 +30,8 @@ const MEMBER_MENU_ID = {
     [ACCOUNT_TYPES.agency]: 'agency-account-menu',
 };
 
-const getMemberLinks = (clientId: string, permissions: Permissions, accountType?: string): MemberNavigationLink[] => {
-    return memberNavigationLinks(clientId!).filter(
+const getMemberLinks = (clientId: string, permissions: Permissions, onEventEmitted: (eventName: EmittedEvents) => void, accountType?: string): MemberNavigationLink[] => {
+    return memberNavigationLinks(clientId!, onEventEmitted).filter(
         ({accountType: itemAccountType, permissions: linkPermissions, exclusions, isFeatureFlagged}) => {
             const isSameLinkType = !itemAccountType || itemAccountType === accountType;
 
@@ -56,9 +57,10 @@ const getNormalizedAccountType = (accountType: string) => {
 
 interface MemberNavigation {
     customSlot?: React.ReactNode;
+    onEventEmitted: (eventName: EmittedEvents) => void;
 }
 
-const MemberNavigation = ({customSlot}: MemberNavigation) => {
+const MemberNavigation = ({customSlot, onEventEmitted}: MemberNavigation) => {
     const {notifications, notificationsActions} = useContext(NotificationsContext);
     const {setHeaderLayer} = useContext(ActiveLayerContext);
     const {permissions, billingPlanSelected, billingPlanSource, accountType, clientId, siteName} = useContext(
@@ -67,7 +69,7 @@ const MemberNavigation = ({customSlot}: MemberNavigation) => {
 
     const normalizedAccountType = getNormalizedAccountType(accountType!);
 
-    const links = getMemberLinks(clientId!, permissions!, normalizedAccountType);
+    const links = getMemberLinks(clientId!, permissions!, onEventEmitted, normalizedAccountType);
 
     const menuPanel = useRef(null);
     const trigger = useRef(null);
@@ -152,7 +154,7 @@ const MemberNavigation = ({customSlot}: MemberNavigation) => {
                     </li>
                 )}
                 {hasSearchAccess && (<li>
-                    <QuickMenuSearchButton isDirect={isDirect} />
+                    <QuickMenuSearchButton onEmitEvent={onEventEmitted} isDirect={isDirect} />
                 </li>)}
                 {customSlot
                     ? <li className="cmds-member-navigation__custom-slot">
@@ -217,7 +219,7 @@ const MemberNavigation = ({customSlot}: MemberNavigation) => {
                                                 ],
                                             }}>
                                             <div ref={menuPanel}>
-                                                <MemberMenu onClickMenu={closeMenu} links={links} />
+                                                <MemberMenu onEventEmitted={onEventEmitted} onClickMenu={closeMenu} links={links} />
                                             </div>
                                         </HotKeys>
                                     </ReactClickOutside>{' '}

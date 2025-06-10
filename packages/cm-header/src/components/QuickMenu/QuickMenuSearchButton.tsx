@@ -1,14 +1,18 @@
 import React from 'react';
 import {IconSearch} from './IconSearch';
+import {EmittedEvents} from '../../CmHeader.types';
 import classNames from 'classnames';
 import './QuickMenuSearchButton.scss';
 
 interface QuickMenuSearchButtonProps {
     isDirect: boolean;
+    onEmitEvent: (eventName: EmittedEvents) => void;
 }
-const QuickMenuSearchButton = ({isDirect}: QuickMenuSearchButtonProps) => {
+const QuickMenuSearchButton = ({isDirect, onEmitEvent}: QuickMenuSearchButtonProps) => {
 
     const handleSearchClick = () => {
+
+        onEmitEvent(EmittedEvents.SearchButtonClicked);
         // we can't garauntee we will open the search dialog so we're going to attach with a query selector:
         const quickMenu = document.querySelector('.js-quick-menu-dialog') as HTMLDialogElement;
 

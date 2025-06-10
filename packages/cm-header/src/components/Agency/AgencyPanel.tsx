@@ -5,6 +5,7 @@ import {AgencyClientNavigation} from './AgencyClientNavigation';
 import {MemberNavigation} from '../MemberNavigation/MemberNavigation';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import {ActivePageContext} from '../../ActivePageContext';
+import {EmittedEvents} from '../../CmHeader.types';
 import './AgencyPanel.scss';
 
 const appendHashToHex = (color: string): string => (color.startsWith('#') ? color : `#${color}`);
@@ -12,9 +13,10 @@ const appendHashToHex = (color: string): string => (color.startsWith('#') ? colo
 interface AgencyPanelProps {
     backgroundColor: string;
     customSlot?: React.ReactNode;
+    onEventEmitted: (eventName: EmittedEvents) => void;
 }
 
-const AgencyPanel = ({backgroundColor, customSlot}: AgencyPanelProps) => {
+const AgencyPanel = ({backgroundColor, customSlot, onEventEmitted}: AgencyPanelProps) => {
     const {permissions} = useContext(HeaderUserDataContext);
     const {isAgencyAdminPageActive} = useContext(ActivePageContext);
 
@@ -38,7 +40,7 @@ const AgencyPanel = ({backgroundColor, customSlot}: AgencyPanelProps) => {
             <div className="cmds-header__inner">
                 <div className="cmds-header__agency-panel-inner">
                     <nav>{isAgencyPanelActive ? <AgencyAdminNavigation /> : <AgencyClientNavigation />}</nav>
-                    <MemberNavigation customSlot={customSlot} />
+                    <MemberNavigation onEventEmitted={onEventEmitted} customSlot={customSlot} />
                 </div>
             </div>
         </div>

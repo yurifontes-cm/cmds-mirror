@@ -11,6 +11,11 @@ export type Client = {
     name: string;
 };
 
+export enum EmittedEvents {
+    SearchButtonClicked = 'SearchButtonClicked',
+    MemberMenuSearchClicked = 'MemberMenuSearchClicked',
+}
+
 export type Notification = {
     title: string;
     message: string;

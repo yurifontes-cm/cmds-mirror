@@ -4,9 +4,16 @@ import {MemberNavigationLink} from '../../CmHeader.paths';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import {ActivePageContext} from '../../ActivePageContext';
 import {DropDownMenuItem} from '../DropDownMenu/DropDownMenuItem';
+import {EmittedEvents} from '../../CmHeader.types';
 import './MemberMenu.scss';
 
-const MemberMenu = ({links, onClickMenu}: {links: MemberNavigationLink[], onClickMenu: () => void}) => {
+interface MemberMenuProps {
+    links: MemberNavigationLink[];
+    onClickMenu: () => void;
+    onEventEmitted: (eventName: EmittedEvents) => void;
+}
+
+const MemberMenu = ({links, onClickMenu, onEventEmitted}: MemberMenuProps) => {
     const {activePage} = useContext(ActivePageContext);
     const {accountType} = useContext(HeaderUserDataContext);
 

@@ -6,6 +6,7 @@ import {SiteNavigation, SiteNavigationPanel} from '../SiteNavigation';
 import {ActiveLayerContext} from '../../ActiveLayerContext';
 import {ActivePageContext} from '../../ActivePageContext';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
+import {EmittedEvents} from '../../CmHeader.types';
 import './AgencyHeader.scss';
 
 const isLightHeader = (backgroundColor: string) => {
@@ -21,9 +22,10 @@ const isLightHeader = (backgroundColor: string) => {
 interface AgencyHeaderProps {
     backgroundColor: string;
     customSlot?: React.ReactNode;
+    onEventEmitted: (eventName: EmittedEvents) => void;
 }
 
-const AgencyHeader = ({backgroundColor, customSlot}: AgencyHeaderProps) => {
+const AgencyHeader = ({backgroundColor, customSlot, onEventEmitted}: AgencyHeaderProps) => {
     const {isHeaderLayerActive} = useContext(ActiveLayerContext);
     const {isTabsMode} = useContext(HeaderUserDataContext);
 
@@ -39,7 +41,7 @@ const AgencyHeader = ({backgroundColor, customSlot}: AgencyHeaderProps) => {
                 'cmds-cm-header--agency': true,
             })}
             role="banner">
-            {!isTabsMode && <AgencyPanel customSlot={customSlot} backgroundColor={backgroundColor} />}
+            {!isTabsMode && <AgencyPanel onEventEmitted={onEventEmitted} customSlot={customSlot} backgroundColor={backgroundColor} />}
             {!isAgencyAdminPageActive && (
                 <SiteNavigationPanel isAgencyClient={true}>
                     <SiteNavigation />

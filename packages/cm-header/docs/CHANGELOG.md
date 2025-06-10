@@ -1,3 +1,6 @@
+#### 25.1.0 (10 Jun 2025)
+* Add: `onEventEmitted` function for hooking into events for analytics.
+
 #### 25.0.2 (21 May 2025)
 * Fix: Ensure search only shows it they have the search feature enabled AND they are an admin.
 
