@@ -14,6 +14,7 @@ export type Client = {
 export enum EmittedEvents {
     SearchButtonClicked = 'SearchButtonClicked',
     MemberMenuSearchClicked = 'MemberMenuSearchClicked',
+    NotificationButtonClicked = 'NotificationButtonClicked',
 }
 
 export type Notification = {

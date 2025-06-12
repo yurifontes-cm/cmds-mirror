@@ -13,7 +13,7 @@ const QuickMenuSearchButton = ({isDirect, onEmitEvent}: QuickMenuSearchButtonPro
     const handleSearchClick = () => {
 
         onEmitEvent(EmittedEvents.SearchButtonClicked);
-        // we can't garauntee we will open the search dialog so we're going to attach with a query selector:
+        // we can't guarantee we will open the search dialog so we're going to attach with a query selector:
         const quickMenu = document.querySelector('.js-quick-menu-dialog') as HTMLDialogElement;
 
         if (quickMenu) {

@@ -1,3 +1,6 @@
+#### 25.2.0 (12 Jun 2025)
+* Add: `onEventEmitted` function for Notification events for analytics.
+
 #### 25.1.0 (10 Jun 2025)
 * Add: `onEventEmitted` function for hooking into events for analytics.
 
