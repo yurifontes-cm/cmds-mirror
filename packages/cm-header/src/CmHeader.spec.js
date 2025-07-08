@@ -407,6 +407,95 @@ describe('CMHeader', () => {
             expect(container.querySelector('.qa-nav-main-link-Automation')).toBeFalsy();
         });
 
+        it('should toggle visibility of Agency Overview tab and menu option based on agencyoverview permission', () => {
+            const AgencyHeaderWithoutOverview = CmHeaderWithData({
+                active: 'billing',
+                accountType: 'Agency',
+                backgroundColor: 'ffffff',
+                billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                billingPlanSelected: false,
+                clientName: 'chrisw',
+                clientId: '7A9C2FC7378FE3A5',
+                email: 'chrisw@campaignmonitor.com',
+                logoUrl: '',
+                name: 'Chris',
+                permissions: {
+                    admin: true,
+                    automation: true,
+                    campaigns: true,
+                    insights: true,
+                    integrations: true,
+                    overview: true,
+                    subscribers: true,
+                    transactional: true,
+                    agencyoverview: false,
+                },
+                siteName: 'Campaign Monitor',
+            });
+
+            const {container, rerender} = render(<AgencyHeaderWithoutOverview />);
+
+            expect(container.querySelector('.qa-nav-main-link-agency-overview')).toBeFalsy();
+            expect(container.querySelector('.qa-nav-main-link-clients')).toBeTruthy();
+            expect(container.querySelector('.qa-nav-main-link-clients')).toHaveAttribute('href', '/admin/clients/');
+
+            fireEvent.click(container.querySelector('.qa-member-menu-trigger'));
+            expect(container.querySelector('.qa-drop-down-menu-list-link-agency-overview')).toBeFalsy();
+            expect(container.querySelector('.qa-drop-down-menu-list-link-clients')).toBeTruthy();
+            expect(container.querySelector('.qa-drop-down-menu-list-link-clients')).toHaveAttribute(
+                'href',
+                '/admin/clients/'
+            );
+
+            const AgencyHeaderWithOverview = CmHeaderWithData({
+                active: 'billing',
+                accountType: 'Agency',
+                backgroundColor: 'ffffff',
+                billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                billingPlanSelected: false,
+                clientName: 'chrisw',
+                clientId: '7A9C2FC7378FE3A5',
+                email: 'chrisw@campaignmonitor.com',
+                logoUrl: '',
+                name: 'Chris',
+                permissions: {
+                    admin: true,
+                    automation: true,
+                    campaigns: true,
+                    insights: true,
+                    integrations: true,
+                    overview: true,
+                    subscribers: true,
+                    transactional: true,
+                    agencyoverview: true, // Turn this permission on
+                },
+                siteName: 'Campaign Monitor',
+            });
+
+            rerender(<AgencyHeaderWithOverview />);
+            expect(container.querySelector('.qa-nav-main-link-agency-overview')).toBeTruthy();
+            expect(container.querySelector('.qa-nav-main-link-agency-overview').textContent).toContain('Overview');
+            expect(container.querySelector('.qa-nav-main-link-agency-overview')).toHaveAttribute(
+                'href',
+                '/admin/overview/'
+            );
+            expect(container.querySelector('.qa-nav-main-link-clients')).toHaveAttribute(
+                'href',
+                '/admin/manage-clients/'
+            );
+
+            fireEvent.click(container.querySelector('.qa-member-menu-trigger'));
+            expect(container.querySelector('.qa-drop-down-menu-list-link-agency-overview')).toBeTruthy();
+            expect(container.querySelector('.qa-drop-down-menu-list-link-agency-overview')).toHaveAttribute(
+                'href',
+                '/admin/overview/'
+            );
+            expect(container.querySelector('.qa-drop-down-menu-list-link-clients')).toHaveAttribute(
+                'href',
+                '/admin/manage-clients/'
+            );
+        });
+
         it('should have the status indicator if the permission for setup guide is enabled, and the active page is not overview', () => {
 
             fetchMock.mock('/gettingstarted/api/v1/7A9C2FC7378FE3A5/status', {
