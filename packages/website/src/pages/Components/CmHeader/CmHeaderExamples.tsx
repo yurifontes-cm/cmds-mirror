@@ -273,6 +273,10 @@ const controls = [
                 id: 'smssettingspage',
                 name: 'SmsSettingsPage',
             },
+            {
+                id: 'agencyoverview',
+                name: 'AgencyOverview',
+            },
         ],
     },
 ];
@@ -342,6 +346,7 @@ const CmHeaderExamples = () => {
         transactional: true,
         clientsettingsrefresh: false,
         smssettingspage: false,
+        agencyoverview: false,
         commerce: false,
         campaigns: true,
         automation: true,
@@ -444,6 +449,7 @@ const CmHeaderExamples = () => {
                     clientsettingsrefresh: exampleState.clientsettingsrefresh,
                     smssettingspage: exampleState.smssettingspage,
                     chromeOptions: exampleState.chromeOptions,
+                    agencyoverview: exampleState.agencyoverview,
                 },
                 actions: {
                     actionOnNotification: () => {},
@@ -485,6 +491,7 @@ const CmHeaderExamples = () => {
             clientsettingsrefresh: exampleState.clientsettingsrefresh,
             smssettingspage: exampleState.smssettingspage,
             chromeOptions: exampleState.chromeOptions,
+            agencyoverview: exampleState.agencyoverview,
         },
         actions: {
             actionOnNotification: () => {},
