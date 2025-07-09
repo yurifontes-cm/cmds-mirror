@@ -93,6 +93,7 @@ const CmHeader = ({
         commerce: false,
         isCommerceInNewTab: false,
         setupguide: false,
+        agencyoverview: false,
         search: false,
         clientsettingsrefresh: false,
         smssettingspage: false,

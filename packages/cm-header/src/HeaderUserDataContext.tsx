@@ -17,6 +17,7 @@ export type Permissions = {
     chromeOptions: ChromeOptions;
     templates: boolean;
     admin: boolean;
+    agencyoverview: boolean;
     clientsettingsrefresh: boolean;
     smssettingspage: boolean;
     managefeatures: boolean;

@@ -66,7 +66,11 @@ export interface MemberNavigationLink {
     onClick?: () => void;
 }
 
-export const memberNavigationLinks = (clientId: string, onEmittedEvent: (eventName: EmittedEvents) => void): MemberNavigationLink[] => [
+export const memberNavigationLinks = (
+    clientId: string,
+    permissions: Permissions,
+    onEmittedEvent: (eventName: EmittedEvents) => void
+): MemberNavigationLink[] => [
     {
         link: '/settings/',
         id: 'account',
@@ -140,10 +144,20 @@ export const memberNavigationLinks = (clientId: string, onEmittedEvent: (eventNa
     },
     {
         accountType: 'Agency',
+        isFeatureFlagged: true,
+        permissions: ['admin', 'agencyoverview'],
+        id: 'agency-overview',
+        link: '/admin/overview/',
+        name: 'Overview',
+        qaHook: 'agency-overview',
+        exclusions: [],
+    },
+    {
+        accountType: 'Agency',
         divider: true,
         permissions: ['admin'],
         id: 'admin',
-        link: '/admin/clients/',
+        link: permissions?.agencyoverview ? '/admin/manage-clients/' : '/admin/clients/',
         name: 'Manage clients',
         qaHook: 'clients',
         exclusions: [],
@@ -195,7 +209,7 @@ interface AgencyAdminLink {
 }
 
 // passing clientId to make it possible for clientId in route
-export const createAgencyAdminLinks = (accountId: string, clientId: string): AgencyAdminLink[] => {
+export const createAgencyAdminLinks = (accountId: string, clientId: string, permissions: Permissions): AgencyAdminLink[] => {
     return [
         {
             link: `/gettingstarted/account/${accountId}/${clientId}`,
@@ -205,7 +219,14 @@ export const createAgencyAdminLinks = (accountId: string, clientId: string): Age
             qaHook: 'getstarted',
         },
         {
-            link: '/admin/clients/',
+            link: '/admin/overview/',
+            id: 'agency-overview',
+            permissions: ['admin', 'agencyoverview'],
+            name: 'Overview',
+            qaHook: 'agency-overview',
+        },
+        {
+            link: permissions?.agencyoverview ? '/admin/manage-clients/' : '/admin/clients/',
             id: 'admin',
             permissions: ['admin'],
             name: 'Clients',

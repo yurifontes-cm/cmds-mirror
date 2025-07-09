@@ -15,7 +15,7 @@ const AgencyAdminNavigation = () => {
             <li>
                 <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
             </li>
-            {createAgencyAdminLinks(accountId!, clientId!)
+            {createAgencyAdminLinks(accountId!, clientId!, permissions!)
                 .filter((item) => {
                     const hasNoPermissionRequirement = item.permissions.length === 0;
 

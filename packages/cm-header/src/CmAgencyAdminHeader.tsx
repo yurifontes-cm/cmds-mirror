@@ -96,6 +96,7 @@ const CmAgencyAdminHeader = ({
         search: false,
         clientsettingsrefresh: false,
         smssettingspage: false,
+        agencyoverview: false,
         managefeatures: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,

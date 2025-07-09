@@ -1,3 +1,7 @@
+#### 25.3.0 (07 Jul 2025)
+* Add: Overview tab for CmHeader, controlled by agencyoverview permission.
+* Change: Clients tab link now conditionally rendered based on agencyoverview permission.
+
 #### 25.2.0 (12 Jun 2025)
 * Add: `onEventEmitted` function for Notification events for analytics.
 

@@ -31,7 +31,7 @@ const MEMBER_MENU_ID = {
 };
 
 const getMemberLinks = (clientId: string, permissions: Permissions, onEventEmitted: (eventName: EmittedEvents) => void, accountType?: string): MemberNavigationLink[] => {
-    return memberNavigationLinks(clientId!, onEventEmitted).filter(
+    return memberNavigationLinks(clientId!, permissions!, onEventEmitted).filter(
         ({accountType: itemAccountType, permissions: linkPermissions, exclusions, isFeatureFlagged}) => {
             const isSameLinkType = !itemAccountType || itemAccountType === accountType;
 
