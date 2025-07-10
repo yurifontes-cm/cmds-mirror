@@ -1,3 +1,6 @@
+#### 23.0.2 (10 Jul 2025)
+* Fix: missing prop `onKeyDown` is now correctly passed through.
+
 #### 23.0.1 (27 Mar 2025)
 * Fix: missing prop `onKeyPress` is now correctly passed through.
 
