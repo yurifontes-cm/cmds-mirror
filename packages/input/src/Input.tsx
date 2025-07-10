@@ -173,7 +173,6 @@ const Input = forwardRef<HTMLInputElement, Props>(({
     placeholder,
     qaOverride,
     value,
-    onKeyDown,
     ...props
 }: Props, ref) => {
 
