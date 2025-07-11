@@ -23,7 +23,7 @@ const AgencyClientNavigation = () => {
     const [isActive, setActive] = useState(false);
     const [searchFilter, setSearchFilter] = useState('');
 
-    const {admin} = permissions as any;
+    const {admin, agencyoverview} = permissions as any;
 
     const isOnlyClient = clients!.length === 1 || clients!.length === 0;
 
@@ -97,8 +97,8 @@ const AgencyClientNavigation = () => {
                     <li className="cmds-agency-client-navigation__large-screen">
                         <a
                             className="cmds-agency-client-navigation__agency-link  qa-nav-main-link-clients"
-                            href="/admin/clients/"
-                            rel="home">
+                            href={agencyoverview ? '/admin/manage-clients/' : '/admin/clients/'}
+                            rel={agencyoverview ? undefined : 'home'}>
                             <span>Clients</span>
                             <BreadCrumbArrowIcon />
                         </a>
