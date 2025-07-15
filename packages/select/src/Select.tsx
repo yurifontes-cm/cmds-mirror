@@ -121,6 +121,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(({
             className={classNames({
             'cmds-select': true,
         })}>
+        <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
             <label
                 className={classNames({
                     'cmds-g-visuallyhidden': hideLabel,
@@ -129,12 +130,13 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(({
                 htmlFor={id}
             >
                 {label}
-                {labelSlot && (
+            </label>
+            {labelSlot && (
                     <div className="cmds-select__label-slot">
                         {labelSlot}
                     </div>
                 )}
-            </label>
+            </div>
             <div className={classNames({'cmds-select__connect-right': connectRight})}>
                 <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>
                     <span className="cmds-select-inner">

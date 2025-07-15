@@ -1,6 +1,8 @@
 import React, {Component, useState} from 'react';
 import {Select} from '../src';
 import {Button} from '@cmds/button';
+import {Tooltip} from '@cmds/tooltip';
+import {InfoIcon} from '@cmds/icon';
 
 const controls = [
     {
@@ -111,6 +113,10 @@ const controls = [
             {
                 name: 'Disabled',
                 id: 'disabled',
+            },
+            {
+                name: 'Label slot',
+                id: 'hasLabelSlot',
             },
         ],
     },
@@ -246,6 +252,14 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 isInvalid: exampleState.isInvalid,
                 value: exampleState.menu === 'pre-selected' ? 'Vegan protein shake' : undefined,
                 readOnly: exampleState.menu === 'pre-selected' && true,
+                labelSlot:exampleState.hasLabelSlot ? (
+                    <Tooltip
+                        id="colorpicker-label-tooltip"
+                        position="top-center"
+                        tooltipTriggerSlot={<InfoIcon size="small" />}
+                        tooltipSlot={<div>Page background will only show if section backgrounds have transparency.</div>}
+                    />
+                    ) : undefined,
             }}>
             {exampleState.menu === 'optgroup' ? getOptGroup : (
                 <React.Fragment>
