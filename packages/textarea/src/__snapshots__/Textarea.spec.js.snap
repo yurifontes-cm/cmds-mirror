@@ -5,12 +5,16 @@ exports[`Textarea should render focused 1`] = `
   <div
     class="cmds-textarea cmds-textarea--counter-position-bottom"
   >
-    <label
-      class="cmds-label"
-      for="focus"
+    <div
+      class="cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
     >
-      Standard with focus
-    </label>
+      <label
+        class="cmds-label"
+        for="focus"
+      >
+        Standard with focus
+      </label>
+    </div>
     <div
       class="cmds-textarea__inner-focus"
     >
@@ -29,12 +33,16 @@ exports[`Textarea should render with a hidden label 1`] = `
   <div
     class="cmds-textarea cmds-textarea--counter-position-bottom"
   >
-    <label
-      class="cmds-g-visuallyhidden cmds-label"
-      for="hidden-label"
+    <div
+      class="cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
     >
-      Standard with hidden label
-    </label>
+      <label
+        class="cmds-g-visuallyhidden cmds-label"
+        for="hidden-label"
+      >
+        Standard with hidden label
+      </label>
+    </div>
     <div
       class="cmds-textarea__inner-focus"
     >
@@ -52,12 +60,16 @@ exports[`Textarea should render with a placeholder 1`] = `
   <div
     class="cmds-textarea cmds-textarea--counter-position-bottom"
   >
-    <label
-      class="cmds-label"
-      for="placeholder"
+    <div
+      class="cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
     >
-      Standard with placeholder
-    </label>
+      <label
+        class="cmds-label"
+        for="placeholder"
+      >
+        Standard with placeholder
+      </label>
+    </div>
     <div
       class="cmds-textarea__inner-focus"
     >
@@ -76,12 +88,16 @@ exports[`Textarea should render with a placeholder and pre-filled text 1`] = `
   <div
     class="cmds-textarea cmds-textarea--counter-position-bottom"
   >
-    <label
-      class="cmds-label"
-      for="placeholder-pre-filled"
+    <div
+      class="cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
     >
-      Standard with placeholder and pre-filled text
-    </label>
+      <label
+        class="cmds-label"
+        for="placeholder-pre-filled"
+      >
+        Standard with placeholder and pre-filled text
+      </label>
+    </div>
     <div
       class="cmds-textarea__inner-focus"
     >
