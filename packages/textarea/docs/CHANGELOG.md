@@ -1,3 +1,6 @@
+#### 21.2.0 (15 Jul 2025)
+* Add: `hasFieldSizing` which will enable `field-sizing: content`.
+
 #### 21.1.0 (15 Jul 2025)
 * Add: `labelSlot` to provide an option to add in tooltips next to the label.
 

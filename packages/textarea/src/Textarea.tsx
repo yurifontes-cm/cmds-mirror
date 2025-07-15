@@ -50,6 +50,10 @@ interface Props {
      */
     isInvalid?: boolean;
     /**
+     * Sets field sizing to content
+     */
+    hasFieldSizing?: boolean;
+    /**
      * Provides a label for the component. Hide with `hideLabel`.
      */
     label: string;
@@ -118,6 +122,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
     disabled,
     errorMessage,
     height,
+    hasFieldSizing,
     hideLabel = false,
     id,
     isCounterVisible,
@@ -153,6 +158,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
                 [`cmds-textarea--resize-${resize}`]: resize,
                 [`cmds-textarea--${height}`]: height,
                 [`cmds-textarea--counter-position-${counterPosition}`]: counterPosition,
+                'cmds-textarea--has-field-sizing-content': hasFieldSizing,
             })}>
                 <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                 <label

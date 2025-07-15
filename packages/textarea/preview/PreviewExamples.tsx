@@ -142,6 +142,10 @@ const controls = [
                 id: 'hasToolbar',
             },
             {
+                name: 'Field sizing',
+                id: 'hasFieldSizing',
+            },
+            {
                 name: 'Label slot',
                 id: 'hasLabelSlot',
             },
@@ -172,6 +176,7 @@ const controlSetup = {
         hasPlaceholder: true,
         hasDescription: true,
         hasToolbar: false,
+        hasFieldSizing: false,
         resize: 'vertical',
         counterPosition: 'bottom',
     },
@@ -247,7 +252,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
         const textareaRef = React.createRef();
 
         useEffect(() => {
-            if (!textareaRef.current) return;
+            if (!textareaRef.current) {
+return;
+}
 
             console.log('ref', textareaRef);
         });
@@ -277,6 +284,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         maxLength: exampleState.isCounterVisible && 500,
         height: exampleState.height,
         resize: exampleState.resize,
+        hasFieldSizing: exampleState.hasFieldSizing,
         labelSlot:exampleState.hasLabelSlot ? (
             <Tooltip
                 id="colorpicker-label-tooltip"
@@ -301,6 +309,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 id="textarea-example"
                 label="Favourite CMDS component and why"
                 toolbarSlot={exampleState.hasToolbar && showToolbar}
+
+
                 {...textareaState}
             />,
         'type-pre-filled':
