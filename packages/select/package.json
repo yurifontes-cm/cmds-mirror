@@ -57,7 +57,8 @@
     "@cmds/form-hint": "8.0.0",
     "@cmds/icon": "16.0.0",
     "@solar/react-select": "^1.0.1",
-    "cross-env": "^7.0.3"
+    "cross-env": "^7.0.3",
+    "np": "3.0.4"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }
