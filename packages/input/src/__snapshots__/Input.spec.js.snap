@@ -5,12 +5,16 @@ exports[`Input should render correctly 1`] = `
   <div
     class="cmds-input-outer cmds-input--counter-position-bottom"
   >
-    <label
-      class="cmds-label"
-      for="yep"
+    <div
+      class="cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
     >
-      Standard input
-    </label>
+      <label
+        class="cmds-label"
+        for="yep"
+      >
+        Standard input
+      </label>
+    </div>
     <div
       class=""
     >
