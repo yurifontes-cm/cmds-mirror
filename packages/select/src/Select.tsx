@@ -49,6 +49,10 @@ interface SelectProps {
      * Provides a label for the component. Hide with `hideLabel`.
      */
     label: string;
+     /**
+     * Slot for an icon or lozenge next to the label.
+     */
+    labelSlot?: React.ReactNode;
     /**
      * Identifier a named group.
      */
@@ -100,6 +104,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(({
     isInvalid,
     hideLabel = false,
     label,
+    labelSlot,
     id,
     children,
     disabled = false,
@@ -124,6 +129,11 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(({
                 htmlFor={id}
             >
                 {label}
+                {labelSlot && (
+                    <div className="cmds-select__label-slot">
+                        {labelSlot}
+                    </div>
+                )}
             </label>
             <div className={classNames({'cmds-select__connect-right': connectRight})}>
                 <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>

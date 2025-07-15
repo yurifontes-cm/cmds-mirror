@@ -31,6 +31,10 @@
     position: relative;
 }
 
+.cmds-textarea__label-slot {
+    margin-bottom: toRem($cmds-g-space-tiny);
+}
+
 .cmds-textarea:focus-within {
     --solar-interface-textarea-border-color: var(
         --cmds-g-form-field-focus-border-color,

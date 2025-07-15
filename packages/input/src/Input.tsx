@@ -82,6 +82,10 @@ interface Props {
      */
     label: string;
     /**
+     * Slot for an icon or lozenge next to the label.
+     */
+    labelSlot?: React.ReactNode;
+    /**
      * Specifies the maximum number of characters allowed in the Input.
      */
     maxLength?: number;
@@ -165,6 +169,7 @@ const Input = forwardRef<HTMLInputElement, Props>(({
     isInvalid,
     type = 'text',
     label,
+    labelSlot,
     maxLength = 255,
     onBlur,
     onChange,
@@ -200,14 +205,21 @@ const Input = forwardRef<HTMLInputElement, Props>(({
             'cmds-input-outer': true,
             [`cmds-input--counter-position-${counterPosition}`]: counterPosition,
         })}>
-            <label
-                className={classNames({
-                    'cmds-g-visuallyhidden': hideLabel,
-                    'cmds-label': true,
-                })}
-                htmlFor={id}>
-                {label}
-            </label>
+            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                <label
+                    className={classNames({
+                        'cmds-g-visuallyhidden': hideLabel,
+                        'cmds-label': true,
+                    })}
+                    htmlFor={id}>
+                    {label}
+                </label>
+                {labelSlot && (
+                    <div className="cmds-input__label-slot">
+                        {labelSlot}
+                    </div>
+                )}
+            </div>
             <div className={classNames({'cmds-input__connect-right': connectRight})}>
                 <div className={classNames({'cmds-input__connect-right-inner': connectRight})}>
                     <div

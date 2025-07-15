@@ -54,6 +54,10 @@ interface Props {
      */
     label: string;
     /**
+     * Slot for an icon or lozenge next to the label.
+     */
+    labelSlot?: React.ReactNode;
+    /**
      * Specifies the maximum number of characters allowed in the Textarea.
      */
     maxLength?: number;
@@ -131,6 +135,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
     resize,
     qaOverride,
     toolbarSlot,
+    labelSlot,
     value,
     ...props
 }: Props, ref) => {
@@ -149,14 +154,21 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
                 [`cmds-textarea--${height}`]: height,
                 [`cmds-textarea--counter-position-${counterPosition}`]: counterPosition,
             })}>
-            <label
-                className={classNames({
-                    'cmds-g-visuallyhidden': hideLabel,
-                    'cmds-label': true,
-                })}
-                htmlFor={id}>
-                {label}
-            </label>
+                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                <label
+                    className={classNames({
+                        'cmds-g-visuallyhidden': hideLabel,
+                        'cmds-label': true,
+                    })}
+                    htmlFor={id}>
+                    {label}
+                </label>
+                {labelSlot && (
+                    <div className="cmds-textarea__label-slot">
+                        {labelSlot}
+                    </div>
+                )}
+            </div>
             <div className="cmds-textarea__inner-focus">
                 <SolarTextarea
                     {...props}

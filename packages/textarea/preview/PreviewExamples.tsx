@@ -4,6 +4,7 @@ import {Button} from '@cmds/button';
 import {Icon} from '@cmds/icon';
 import {Tooltip} from '@cmds/tooltip';
 import {InlineDialog} from '@cmds/inline-dialog';
+import {InfoIcon} from '@cmds/icon';
 
 const controls = [
     {
@@ -140,6 +141,10 @@ const controls = [
                 name: 'Toolbar',
                 id: 'hasToolbar',
             },
+            {
+                name: 'Label slot',
+                id: 'hasLabelSlot',
+            },
         ],
     },
     {
@@ -272,6 +277,14 @@ const InteractiveExample = ({controlState: exampleState}) => {
         maxLength: exampleState.isCounterVisible && 500,
         height: exampleState.height,
         resize: exampleState.resize,
+        labelSlot:exampleState.hasLabelSlot ? (
+            <Tooltip
+                id="colorpicker-label-tooltip"
+                position="top-center"
+                tooltipTriggerSlot={<InfoIcon size="small" />}
+                tooltipSlot={<div>Page background will only show if section backgrounds have transparency.</div>}
+            />
+            ) : undefined,
     }
 
     const showTextarea = {

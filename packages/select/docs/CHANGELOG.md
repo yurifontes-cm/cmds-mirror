@@ -1,3 +1,7 @@
+
+#### 19.1.0 (15 Jul 2025)
+* Add: `labelSlot` to provide an option to add in tooltips next to the label.
+
 #### 19.0.0 (6 Aug 2024)
 * Change: `--cmds-g-form-text-color` to `--cmds-g-form-field-text-color`.
 * Change: `--cmds-g-form-background-color` to `--cmds-g-form-field-background-color`.

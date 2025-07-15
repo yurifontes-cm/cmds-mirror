@@ -1,3 +1,6 @@
+#### 21.1.0 (15 Jul 2025)
+* Add: `labelSlot` to provide an option to add in tooltips next to the label.
+
 #### 21.0.0 (11 Mar 2025)
 * Change: Remove types extending HTML Textarea props for compatibility.
 

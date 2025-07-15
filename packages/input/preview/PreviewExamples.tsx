@@ -5,6 +5,8 @@ import {SearchIcon, CloseIcon} from '@cmds/icon';
 import {Select} from '@cmds/select';
 import {Banner} from '@cmds/banner';
 import {Spacing} from '@cmds/spacing';
+import {Tooltip} from '@cmds/tooltip';
+import {InfoIcon} from '@cmds/icon';
 
 const InteractiveExample = ({controlState: exampleState}) => {
     const [searchTerm, setSearchTerm] = useState('');
@@ -65,8 +67,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
     };
 
     const onClear = () => {
-        return exampleState.hasCustomRef ?
-            [
+        return exampleState.hasCustomRef
+            ? [
                 setSearchTerm('test custom ref populate input onClear.'),
                 searchInputExampleRef.current.focus(),
             ]
@@ -97,7 +99,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     exampleState.hasDescription && 'Supplying all given names is optional',
                 descriptionAction:
                     exampleState.hasDescriptionAction && <Button appearance="link-secondary">Insert personalization</Button>,
-                autoComplete: exampleState.hasAutoComplete ? "on" : undefined,
+                autoComplete: exampleState.hasAutoComplete ? 'on' : undefined,
                 errorMessage: exampleState.isInvalid && 'Please fill in this field',
                 disabled: exampleState.disabled,
                 isInvalid: exampleState.isInvalid,
@@ -106,6 +108,14 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 iconSlotLeft: exampleState.iconSlotLeft && getIcon(exampleState.isIconButton, <SearchIcon size="16" />),
                 iconSlotRight: exampleState.iconSlotRight && getIcon(exampleState.isIconButton, <CloseIcon size="16" />),
                 value: exampleState.isCounterPreFilled ? 'Give yourself a try' : undefined,
+                labelSlot:exampleState.hasLabelSlot ? (
+                    <Tooltip
+                        id="colorpicker-label-tooltip"
+                        position="top-center"
+                        tooltipTriggerSlot={<InfoIcon size="small" />}
+                        tooltipSlot={<div>Page background will only show if section backgrounds have transparency.</div>}
+                    />
+                    ) : undefined,
             }}
         />
         {exampleState.hasTwoInputs ? <Input
@@ -122,7 +132,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     exampleState.hasDescription && 'Supplying all given names is optional',
                 descriptionAction:
                     exampleState.hasDescriptionAction && <Button appearance="link-secondary">Insert personalization</Button>,
-                autoComplete: exampleState.hasAutoComplete ? "on" : undefined,
+                autoComplete: exampleState.hasAutoComplete ? 'on' : undefined,
                 errorMessage: exampleState.isInvalid && 'Please fill in this field',
                 disabled: exampleState.disabled,
                 isInvalid: exampleState.isInvalid,
@@ -131,6 +141,14 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 iconSlotLeft: exampleState.iconSlotLeft && getIcon(exampleState.isIconButton, <SearchIcon size="16" />),
                 iconSlotRight: exampleState.iconSlotRight && getIcon(exampleState.isIconButton, <CloseIcon size="16" />),
                 value: exampleState.isCounterPreFilled ? 'Give yourself a try' : undefined,
+                labelSlot:exampleState.hasLabelSlot ? (
+                    <Tooltip
+                        id="colorpicker-label-tooltip"
+                        position="top-center"
+                        tooltipTriggerSlot={<InfoIcon size="small" />}
+                        tooltipSlot={<div>Page background will only show if section backgrounds have transparency.</div>}
+                    />
+                    ) : undefined,
             }}
         /> : null}
         </div>
@@ -140,7 +158,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
         const inputRef = React.createRef();
 
         useEffect(() => {
-            if (!inputRef.current) return;
+            if (!inputRef.current) {
+return;
+}
 
             console.log('ref', inputRef);
         });
@@ -171,7 +191,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     setSearchTerm(value);
                 }}
                 onClear={onClear}
-                onKeyPress={(e) => {console.log('key press 🔑', e.currentTarget.value)}}
+                onKeyPress={(e) => {
+console.log('key press 🔑', e.currentTarget.value)
+}}
                 value={searchTerm}
                 ref={exampleState.hasCustomRef ? searchInputExampleRef : undefined}
                 {...{
@@ -331,6 +353,10 @@ const controls = [
                 name: 'Two inputs horizontal',
                 id: 'hasTwoInputs',
             },
+            {
+                name: 'Label slot',
+                id: 'hasLabelSlot',
+            },
         ],
     },
     {
@@ -391,7 +417,7 @@ const controls = [
                 id: 'hasTheme',
             },
         ],
-    }
+    },
 ];
 
 const controlSetup = {
@@ -408,7 +434,7 @@ const controlSetup = {
         hasAutoComplete: false,
         hasCustomRef: false,
         counterPosition: 'bottom',
-    }
+    },
 }
 
 const examples = [

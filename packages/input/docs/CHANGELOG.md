@@ -1,3 +1,6 @@
+#### 23.1.0 (15 Jul 2025)
+* Add: `labelSlot` to provide an option to add in tooltips next to the label.
+
 #### 23.0.2 (10 Jul 2025)
 * Fix: missing prop `onKeyDown` is now correctly passed through.
 

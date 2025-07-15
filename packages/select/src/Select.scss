@@ -40,6 +40,11 @@
     position: relative;
 }
 
+.cmds-select__label-slot {
+    margin-bottom: toRem($cmds-g-space-tiny);
+}
+
+
 /**
  * The `<select>` element.
  *
