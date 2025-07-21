@@ -1335,10 +1335,10 @@
     clipboard-copy "^3.1.0"
     prismjs "^1.20.0"
 
-"@cmds/colorpicker@^11.5.0":
-  version "11.7.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/colorpicker/-/colorpicker-11.7.0.tgz#2a963e1436f5bde961853560169d55bfe41c16be"
-  integrity sha512-7K2bMhRrhdbhdEhN6kjal6HSe0kL5ExgL3nL9OXrDu9wt1CJQpPzKtciJ6oz2c3Wq0KPqIIcgHp6TcAAMTY7vA==
+"@cmds/colorpicker@^11.8.0":
+  version "11.8.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/colorpicker/-/colorpicker-11.8.0.tgz#5599b2122e9ab3ce2d6098960c9a5dad2fbea996"
+  integrity sha512-FNJixfE8hdNlm7yKIUeDJIL+uVwY8yzSl7Q3lC9H28wKotnPZhmmZdNsz0e0Ltlo+Svu+F2Wp28+R7TYoLLsOQ==
   dependencies:
     "@cm-utils/clamp" "^3.2.0"
     "@cm-utils/color-string-to-rgb" "^3.2.0"
@@ -1719,10 +1719,10 @@
     "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
-"@cmds/typeahead@^20.1.0":
-  version "20.1.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/typeahead/-/typeahead-20.1.0.tgz#486aafca830768f7e948ea91c4a0b2181c3ccdda"
-  integrity sha512-6g8P5OBSgyz+FxP9/N+EOJOuIkY2wJrGMsFaZHkMAEOprpVWCaFcaR1HsaA+GjqKcZLNOacKrjklNwr7vSvsWA==
+"@cmds/typeahead@^20.2.0":
+  version "20.2.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/typeahead/-/typeahead-20.2.0.tgz#1da3819dc3b9d789cef700400194e722f4c91477"
+  integrity sha512-bCoj5fJz9PeMmKncwH5/aru4X3BLYmd0jGFiTC0FESW0tXfKIAgvdxoTTxkpfdJqBxvI6Q3fP28Q+Uf2JdOFuw==
   dependencies:
     "@solar/react-preview-app" "^1.1.2"
     "@types/react-select" "3.0.14"
