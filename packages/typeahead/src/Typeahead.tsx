@@ -46,6 +46,8 @@ export interface TypeaheadProps extends SelectComponentsProps {
     isCreateable?: boolean;
     /** validation */
     isValidNewOption?: (value: string) => boolean;
+    /* Maximum height of the menu before scrolling */
+    maxMenuHeight?: number;
     /* Text to display when there are no options. */
     noOptionsMessage?: (obj: {inputValue: string}) => string | null;
     /* Handle blur events on the control. */
@@ -86,6 +88,7 @@ const Typeahead = ({
     label,
     isDisabled,
     isInvalid,
+    maxMenuHeight,
     noOptionsMessage = ({inputValue: string}) => 'No options',
     prefixText = '',
     qaOverride,
@@ -137,6 +140,7 @@ const Typeahead = ({
                     'cmds-typeahead__select': true,
                     'is-invalid': isInvalid,
                 })}
+                maxMenuHeight={maxMenuHeight}
                 classNamePrefix="cmds-typeahead"
                 components={components}
                 isDisabled={isDisabled}
@@ -161,6 +165,7 @@ const Typeahead = ({
                 createOptionPosition={createOptionPosition}
                 components={components}
                 formatCreateLabel={formatCreateLabel}
+                maxMenuHeight={maxMenuHeight}
                 isDisabled={isDisabled}
                 instanceId={id}
                 noOptionsMessage={noOptionsMessage}

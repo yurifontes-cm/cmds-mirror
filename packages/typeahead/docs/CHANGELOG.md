@@ -1,3 +1,6 @@
+#### 20.2.0 (21 Jul 2025)
+* Add: `maxMenuHeight` to typeahead to control the maximum size of the drop down menu.
+
 #### 20.1.0 (14 Aug 2024)
 * Add: `$cmds-g-animation-reveal` to typeahead open animation.
 
