@@ -235,6 +235,7 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, label, hideLabel = fa
         <div
             className={classNames({
             'cmds-colorpicker': true,
+            'is-active': activeProperty,
             'cmds-colorpicker--swatchpicker': true,
             [`cmds-colorpicker--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
             [`cmds-colorpicker--viewport-${pickerHorizontalDirection}`]: pickerHorizontalDirection,

@@ -1,3 +1,6 @@
+#### 11.8.0 (21 Jul 2025)
+* Add: generic css `is-active` to `<Colorpicker>` and `<Swatchpicker>` to make it easier to manage z-index issues for apps using them.
+
 #### 11.7.0 (25 Feb 2025)
 * Update: Cursor for hue and hexalpha sliders to use `ew-resize` (reverted change).
 * Fix: Add vertical orientation for hexalpha slider.

@@ -207,6 +207,7 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
         <div
             className={classNames({
             'cmds-colorpicker': true,
+            'is-active': activeProperty,
             [`qa-colorpicker-${id}`]: id && !qaOverride,
             [`cmds-colorpicker--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
             [`cmds-colorpicker--viewport-${pickerHorizontalDirection}`]: pickerHorizontalDirection,
