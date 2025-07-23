@@ -166,7 +166,7 @@ export const memberNavigationLinks = (
         isFeatureFlagged: true,
         link: '/',
         name: 'Search',
-        permissions: ['search', 'admin'],
+        permissions: ['search'],
         qaHook: 'search',
         id: 'search',
         exclusions: [],

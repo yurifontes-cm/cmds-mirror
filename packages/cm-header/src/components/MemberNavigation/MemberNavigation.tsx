@@ -137,7 +137,7 @@ const MemberNavigation = ({customSlot, onEventEmitted}: MemberNavigation) => {
 
     const isDirect = accountType === ACCOUNT_TYPES.direct;
 
-    const hasSearchAccess = (permissions as Permissions).admin && (permissions as Permissions).search;
+    const hasSearchAccess = (permissions as Permissions).search;
 
     return (
         <nav aria-label="My Account navigation">
