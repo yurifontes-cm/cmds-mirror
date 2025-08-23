@@ -5,6 +5,7 @@
     --cmds-interface-inline-dialog-box-animation: $cmds-g-animation-reveal;
     --cmds-interface-inline-dialog-font-size: toRem($cmds-g-font-size);
     --cmds-interface-inline-dialog-z-index: $cmds-inline-dialog-layer;
+    --cmds-interface-inline-dialog-inset: 0 auto auto 0;
 }
 
 .cmds-inline-dialog {
@@ -13,6 +14,7 @@
 }
 
 .cmds-inline-dialog__positioner {
+    inset: var(--cmds-interface-inline-dialog-inset);
     outline: 0;
     position: absolute;
     z-index: var(--cmds-interface-inline-dialog-z-index);
