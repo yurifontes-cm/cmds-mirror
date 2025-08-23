@@ -9,6 +9,7 @@ interface ColorSwatchProps {
     isFocusable?: boolean;
     onKeyDown?: (event: React.KeyboardEvent) => void;
     id: string;
+    isDisabled?: boolean;
 }
 
 const normalizeHSL = (color: string) => {
@@ -19,12 +20,13 @@ const normalizeHSL = (color: string) => {
     return convertHSLStringToHex(color);
 }
 
-const ColorSwatch = forwardRef<HTMLButtonElement, ColorSwatchProps>(({id, color, onClick, isFocusable = true, onKeyDown}: ColorSwatchProps, ref) => {
+const ColorSwatch = forwardRef<HTMLButtonElement, ColorSwatchProps>(({id, color, onClick, isDisabled, isFocusable = true, onKeyDown}: ColorSwatchProps, ref) => {
 
     const normalizedColor = normalizeHSL(color);
 
     return (
         <button
+            disabled={isDisabled}
             ref={ref}
             id={id}
             onKeyDown={onKeyDown}

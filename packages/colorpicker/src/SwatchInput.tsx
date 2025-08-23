@@ -1,4 +1,5 @@
 import React, {forwardRef} from 'react';
+import classNames from 'classnames';
 import {ColorSwatch} from './ColorSwatch';
 import './SwatchInput.scss';
 
@@ -11,9 +12,10 @@ interface SwatchInputProps {
     onSelect?: () => void;
     onClose?: () => void;
     id: string;
+    isDisabled?: boolean;
 }
 
-const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onChange, onClick, onFocus, onBlur, id, onClose = () => {}}: SwatchInputProps, ref) => {
+const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onChange, onClick, onFocus, onBlur, id, isDisabled, onClose = () => {}}: SwatchInputProps, ref) => {
 
     const handleInputChange = (event: React.FormEvent<HTMLInputElement>) => {
         const {currentTarget} = event;
@@ -35,15 +37,20 @@ const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onCh
     }
 
     return (
-        <div className="cmds-colorpicker-swatch-input">
+        <div
+            className={classNames({
+            'cmds-colorpicker-swatch-input': true,
+            'is-disabled': isDisabled,
+        })}>
 
-            <ColorSwatch id={`cmds-colorpicker-swatch-${id}`} isFocusable={false} onKeyDown={handleKeys} color={color} onClick={onClick} />
+            <ColorSwatch isDisabled={isDisabled} id={`cmds-colorpicker-swatch-${id}`} isFocusable={false} onKeyDown={handleKeys} color={color} onClick={onClick} />
 
             <input
                 autoComplete="off"
                 onClick={onClick}
                 onBlur={onBlur}
                 className="cmds-colorpicker-swatch-input__text"
+                disabled={isDisabled}
                 onFocus={onFocus}
                 onSelect={onFocus}
                 onKeyDown={handleKeys}
