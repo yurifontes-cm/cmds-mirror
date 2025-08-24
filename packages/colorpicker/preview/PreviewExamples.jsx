@@ -22,6 +22,10 @@ const controls = [
                 name: 'Hex alpha',
                 id: 'hexalpha',
             },
+            {
+                name: 'Rgba',
+                id: 'rgba',
+            },
         ],
     },
     {
@@ -32,6 +36,10 @@ const controls = [
             {
                 name: 'Label',
                 id: 'label',
+            },
+            {
+                name: 'colorChange',
+                id: 'hasColorChange',
             },
             {
                 name: 'Label slot',
@@ -122,9 +130,11 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
     const [isPickerActive, setPickerActive] = useState(true);
     const [outputColor, setOutputColor] = useState('#cc0000');
 
-    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode} = exampleState;
+    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode, variant, outputType} = exampleState;
 
-    // console.log('exampleState: ', exampleState);
+    const handleColorChange = (colorInfo) => {
+        console.log(colorInfo);
+    }
 
     const updateColorWithRGB = (rgbString) => {
 
@@ -132,8 +142,6 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
 
         setOutputColor(rgbToHex(rgbAsArray));
     }
-
-    const {variant, outputType} = exampleState;
 
     // we had on input click and onClose hooks before to ensure that manual could work
 
@@ -162,6 +170,7 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
                 onOpenPicker={() => {
                     setPickerActive(true);
                 }}
+                onColorChange={handleColorChange}
                 onClosePicker={() => {
                     setPickerActive(false);
                 }}

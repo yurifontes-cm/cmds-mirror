@@ -6,6 +6,12 @@ import {ColorPanel} from './ColorPanel';
 import {SwatchInput} from './SwatchInput';
 import './Colorpicker.scss';
 import {getViewportData, getColorOutput, normalizeColorInput} from './colorHelpers';
+import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
+
+export interface ColorInfo {
+    hex: string;
+    rgba: string;
+}
 
 export interface ColorPickerProps {
     /**
@@ -33,9 +39,13 @@ export interface ColorPickerProps {
      */
     label?: string;
     /**
-     * Triggers any time a color changes, returns a color string.
+     * Triggers any time a color changes, returns a color string in the format the picker needs to update.
      */
     onChange: (color: string) => void;
+    /**
+     * Triggers any time a color changes, returns in multiple formats.
+     */
+    onColorChange?: (colorInfo: ColorInfo) => void;
     /**
      * Hooks into changes to the picker opening for manual control. Only to be used with `isColorpickerControlledOpen`.
      */
@@ -66,7 +76,7 @@ export interface ColorPickerProps {
     labelSlot?: React.ReactNode;
 }
 
-const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot, labelSlot}: ColorPickerProps) => {
+const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, onChange, onColorChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot, labelSlot}: ColorPickerProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
     const popupRef = useRef<HTMLDivElement>(null);
@@ -96,6 +106,19 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
         if (!isColorpickerActive) {
             setColorpickerActive(true);
         }
+
+        if (onColorChange) {
+
+            const rgba = colorStringToRgb(newColor);
+
+            const [r,g,b,a = 1] = rgba;
+
+            onColorChange({
+                hex: newColor,
+                rgba: `rgba(${r},${g},${b},${a})`,
+            })
+        }
+
 
         onChange(newColor);
     }
