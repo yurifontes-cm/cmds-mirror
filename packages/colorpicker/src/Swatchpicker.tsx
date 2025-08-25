@@ -34,6 +34,10 @@ export interface SwatchPickerProps {
      */
     id: string;
     /**
+     * Sets the Swatchpicker to disabled.
+     */
+    isDisabled?: boolean;
+    /**
      * Provides a label for the component. Hide with `hideLabel`.
      */
     label?: string;
@@ -67,7 +71,7 @@ export interface SwatchPickerProps {
     qaOverride?: string;
 }
 
-const SwatchPicker = ({buttonSlot, outputType = 'hex', id, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
+const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
 
     const triggerButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -260,6 +264,7 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, label, hideLabel = fa
                             onClick: activatePicker,
                             id:`cmds-colorpicker-swatch-${id}`,
                             type: 'button',
+                            disabled: isDisabled,
                             ref: triggerButtonRef,
                             style: {
                                 ...(buttonSlotProps.style || {}),
@@ -269,13 +274,14 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, label, hideLabel = fa
                                 {
                                     [`qa-cmds-colorpicker-custom-trigger-${id}`]: true,
                                     'is-active': isColorpickerActive,
+                                    'is-disabled': isDisabled,
                                     'cmds-colorpicker__custom-trigger': !buttonSlotProps.className,
                                     [`${buttonSlotProps.className}`]: buttonSlotProps.className,
                                 },
                             ),
                         })}
                     </React.Fragment>
-                    : <ColorSwatch onKeyDown={handleKeys} ref={triggerButtonRef} id={`cmds-colorpicker-swatch-${id}`} color={color} onClick={activatePicker} />}
+                    : <ColorSwatch isDisabled={isDisabled} onKeyDown={handleKeys} ref={triggerButtonRef} id={`cmds-colorpicker-swatch-${id}`} color={color} onClick={activatePicker} />}
                 {activeProperty
                  ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
                     <ColorPopup

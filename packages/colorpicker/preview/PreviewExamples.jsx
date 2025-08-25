@@ -184,7 +184,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
     const [isPickerActive, setPickerActive] = useState(true);
     const [outputColor, setOutputColor] = useState('#cc0000');
 
-    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode} = exampleState;
+    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode, isDisabled} = exampleState;
 
     const updateColorWithRGB = (rgbString) => {
 
@@ -217,6 +217,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
                 label="Favorite color"
                 hideLabel={!exampleState.label}
                 id="example"
+                isDisabled={isDisabled}
                 color={outputColor}
                 outputType={outputType}
                 onOpenPicker={() => {

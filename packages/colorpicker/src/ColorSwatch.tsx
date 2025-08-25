@@ -33,6 +33,7 @@ const ColorSwatch = forwardRef<HTMLButtonElement, ColorSwatchProps>(({id, color,
             type="button" className={classNames({
             [`qa-cmds-colorpicker-trigger-${id}`]: true,
             'cmds-colorpicker-swatch': true,
+            'is-disabled': isDisabled,
             'cmds-colorpicker-swatch--has-focus-ring': isFocusable,
         })} tabIndex={isFocusable ? undefined : -1} style={{color: normalizedColor}} onClick={onClick}>
             <span className="cmds-g-visuallyhidden">Colour selected: {color}</span>
