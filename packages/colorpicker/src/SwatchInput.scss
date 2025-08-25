@@ -20,6 +20,10 @@
     width: 100%;
 }
 
+.cmds-colorpicker-swatch-input.is-disabled {
+    opacity: $cmds-g-opacity-disabled;
+}
+
 .cmds-colorpicker-swatch-input:focus-within {
     box-shadow: inset 0 0 0 1px var(--cmds-g-form-field-focus-border-color),
         0 0 0 2px var(--cmds-g-form-focus-inner-ring-color), 0 0 0 4px var(--cmds-g-form-focus-outer-ring-color);

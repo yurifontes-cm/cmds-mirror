@@ -69,6 +69,10 @@ const controls = [
                 name: 'Dark mode',
                 id: 'isDarkMode',
             },
+            {
+                name: 'Disabled',
+                id: 'isDisabled',
+            },
         ],
     },
 ];
@@ -122,7 +126,7 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
     const [isPickerActive, setPickerActive] = useState(true);
     const [outputColor, setOutputColor] = useState('#cc0000');
 
-    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode} = exampleState;
+    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode, isDisabled} = exampleState;
 
     // console.log('exampleState: ', exampleState);
 
@@ -165,6 +169,7 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
                 onClosePicker={() => {
                     setPickerActive(false);
                 }}
+                isDisabled={isDisabled}
                 isColorpickerActive={exampleState.isManual ? isPickerActive : undefined}
                 hueSliderOrientation={hasVerticalSlider ? 'vertical' : 'horizontal'}
                 beforeMapSlot={exampleState.hasBeforeSlot ? <BeforeSlotDemo onClick={updateColorWithRGB} /> : undefined}
@@ -179,7 +184,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
     const [isPickerActive, setPickerActive] = useState(true);
     const [outputColor, setOutputColor] = useState('#cc0000');
 
-    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode} = exampleState;
+    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode, isDisabled} = exampleState;
 
     const updateColorWithRGB = (rgbString) => {
 
@@ -212,6 +217,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
                 label="Favorite color"
                 hideLabel={!exampleState.label}
                 id="example"
+                isDisabled={isDisabled}
                 color={outputColor}
                 outputType={outputType}
                 onOpenPicker={() => {

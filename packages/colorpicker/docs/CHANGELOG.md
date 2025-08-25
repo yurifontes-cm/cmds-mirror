@@ -1,3 +1,6 @@
+#### 11.9.0 (25 Aug 2025)
+* Add: `isDisabled` to disabled the colorpicker.
+
 #### 11.8.0 (21 Jul 2025)
 * Add: generic css `is-active` to `<Colorpicker>` and `<Swatchpicker>` to make it easier to manage z-index issues for apps using them.
 

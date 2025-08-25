@@ -29,6 +29,10 @@ export interface ColorPickerProps {
      */
     id: string;
     /**
+     * Sets the Colorpicker to disabled
+     */
+    isDisabled?: boolean;
+    /**
      * Provides a label for the component. Hide with `hideLabel`.
      */
     label?: string;
@@ -66,7 +70,7 @@ export interface ColorPickerProps {
     labelSlot?: React.ReactNode;
 }
 
-const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot, labelSlot}: ColorPickerProps) => {
+const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot, labelSlot, isDisabled}: ColorPickerProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
     const popupRef = useRef<HTMLDivElement>(null);
@@ -231,7 +235,7 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
             </div>
             <div
                 className="cmds-colorpicker__inner">
-                <SwatchInput onClose={setPickerInactive} ref={inputRef} id={id} color={color} onClick={activatePicker} onChange={handleColorChange} onBlur={validateAndApplyColor} />
+                <SwatchInput isDisabled={isDisabled} onClose={setPickerInactive} ref={inputRef} id={id} color={color} onClick={activatePicker} onChange={handleColorChange} onBlur={validateAndApplyColor} />
 
                 {activeProperty
                 ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>

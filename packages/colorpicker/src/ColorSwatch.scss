@@ -51,3 +51,7 @@
 .cmds-colorpicker-swatch.cmds-colorpicker-swatch--has-focus-ring:focus {
     box-shadow: 0 0 0 2px var(--cmds-g-form-focus-inner-ring-color), 0 0 0 4px var(--cmds-g-form-focus-outer-ring-color);
 }
+
+.cmds-colorpicker-swatch.is-disabled {
+    opacity: $cmds-g-opacity-disabled;
+}
