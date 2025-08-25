@@ -62,6 +62,10 @@ const controls = [
                 name: 'Vertical hue slider',
                 id: 'isHueVertical',
             },
+            {
+                name: 'Disabled',
+                id: 'isDisabled',
+            },
         ],
     },
 ];
@@ -83,6 +87,7 @@ const ColorpickerExamples = () => {
         viewCategory: 'colorpicker',
         isHueVertical: false,
         hasCustomButton: false,
+        isDisabled: false,
     });
 
     useEffect(() => {
@@ -131,7 +136,7 @@ const ColorpickerExamples = () => {
     const [isPickerActive, setPickerActive] = useState(true);
 
 
-    const {hasBeforeMapSlot, viewCategory} = exampleState;
+    const {hasBeforeMapSlot, viewCategory, isDisabled} = exampleState;
 
     const [color, setColor] = useState('#cc0000');
 
@@ -170,6 +175,7 @@ const ColorpickerExamples = () => {
                                         </div>
                                     </div> : undefined}
                                     color={color}
+                                    isDisabled={isDisabled}
                                     id="example"
                                     onChange={(newColor) => {
                                         setColor(newColor)
@@ -187,6 +193,7 @@ const ColorpickerExamples = () => {
                                         color: '#fff',
                                     }}>Aa</button> : undefined}
                                     label="Favorite color"
+                                    isDisabled={isDisabled}
                                     hueSliderOrientation={exampleState.isHueVertical ? 'vertical' : 'horizontal'}
                                     hideLabel={!exampleState.label}
                                     beforeMapSlot={hasBeforeMapSlot ? <div style={{paddingBottom: '4px'}}>
@@ -306,7 +313,8 @@ const Example = () => {
                     ? `
             label="Favorite color"`
                     : ``
-            }
+            }${exampleState.isDisabled ? `
+            isDisabled={true}` : ``}
         />
     );
 }
