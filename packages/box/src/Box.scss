@@ -29,6 +29,10 @@
     border: 1px solid var(--cmds-g-color-border-primary, $cmds-box-border-color);
 }
 
+.cmds-box.cmds-box--border-secondary {
+    border: 1px solid var(--cmds-g-color-border-secondary, $cmds-box-border-color);
+}
+
 .cmds-box.cmds-box--tinted {
     background-color: var(--cmds-g-color-background-panel-tinted);
     box-shadow: none;

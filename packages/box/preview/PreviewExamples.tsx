@@ -90,6 +90,21 @@ const controls = [
         ],
     },
     {
+        name: 'Border style',
+        id: 'borderStyle',
+        type: 'union',
+        values: [
+            {
+                name: 'Primary',
+                id: 'primary',
+            },
+            {
+                name: 'Secondary',
+                id: 'secondary',
+            },
+        ],
+    },
+    {
         name: 'Custom boxes',
         id: 'custom',
         type: 'union',
@@ -203,7 +218,7 @@ const DarkContent = () => {
 
 const interactiveBox = ({controlState: exampleState}) => {
 
-    const {type, appearance} = exampleState;
+    const {type, appearance, borderStyle} = exampleState;
     const appearanceOption = appearance.split('-').slice(-1);
     const typeOption = type.split('-').slice(-1);
 
@@ -222,6 +237,7 @@ const interactiveBox = ({controlState: exampleState}) => {
                 id="interactive-example-box"
                 {...{
                     appearance: appearanceOption,
+                    borderStyle,
                     type: typeOption,
                     spacing: exampleState.spacing,
                     topSpacing: exampleState.topSpacing,

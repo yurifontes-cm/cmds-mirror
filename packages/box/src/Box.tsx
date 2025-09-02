@@ -14,6 +14,10 @@ export interface BoxProps {
      */
     appearance: Appearance;
     /**
+     * Allows customization of the border style.
+     */
+    borderStyle?: 'primary' | 'secondary';
+    /**
      * Contents of the Box.
      */
     children: React.ReactNode | React.ReactNode[];
@@ -58,6 +62,7 @@ export interface BoxProps {
 
 const Box = ({
     appearance = 'default',
+    borderStyle = 'primary',
     children,
     id,
     onClose,
@@ -83,6 +88,7 @@ const Box = ({
             [`qa-${qaOverride}`]: qaOverride,
             [`cmds-box--${appearanceType}`]: appearanceType,
             [`cmds-box--${type}`]: type,
+            [`cmds-box--border-${borderStyle}`]: borderStyle,
             [`cmds-box--spacing-${spacing}`]: spacing,
             [`cmds-box--spacing-top-${topSpacing}`]: topSpacing,
             [`cmds-box--spacing-right-${rightSpacing}`]: rightSpacing,

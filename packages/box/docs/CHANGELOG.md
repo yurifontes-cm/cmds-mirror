@@ -1,3 +1,5 @@
+#### 12.1.0 (2 Sep 2025)
+* Add: ability to customise border with `borderStyle` to better cater to less prominent boxes.
 #### 12.0.0 (30 Sep 2024)
 * Change: rename `appearance` `light` to `default` and `dark` to `tinted` to make theming clearer.
 
