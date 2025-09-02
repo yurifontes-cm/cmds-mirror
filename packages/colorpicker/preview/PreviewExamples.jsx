@@ -137,6 +137,10 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
         setOutputColor(rgbToHex(rgbAsArray));
     }
 
+
+    const onSaveColor = (newColor) => {
+        console.log('saved color: ', newColor);
+    }
     const {variant, outputType} = exampleState;
 
     // we had on input click and onClose hooks before to ensure that manual could work
@@ -150,6 +154,7 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
 
         <div className="c-preview-colorpicker">
             <ColorPicker
+                onSaveColor={onSaveColor}
                 outputType={outputType}
                 label="Favorite color"
                 labelSlot={exampleState.hasLabelSlot ? (
@@ -195,6 +200,10 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
 
     const {variant, outputType} = exampleState;
 
+      const onSaveColor = (newColor) => {
+        console.log('saved color: ', newColor);
+    }
+
 
 
     return (<div
@@ -206,6 +215,7 @@ const InteractiveSwatchPickerExample = ({controlState: exampleState}) => {
 
         <div>
             <SwatchPicker
+                onSaveColor={onSaveColor}
                 buttonSlot={hasCustomButton ? <button
                     style={{
                     backgroundColor: '#2a2e35',

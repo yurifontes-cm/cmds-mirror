@@ -1,3 +1,6 @@
+#### 11.10.0 (2 Sep 2025)
+* Add: `onSaveColor` to communicate when either a `mouseUp` or an `onBlur` occur in the colorpicker color map or the input to give a static point in time to capture a chosen color. This is designed to help with storing used colors or enabling `undo` actions.
+
 #### 11.9.0 (25 Aug 2025)
 * Add: `isDisabled` to disabled the colorpicker.
 

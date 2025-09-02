@@ -41,6 +41,10 @@ export interface ColorPickerProps {
      */
     onChange: (color: string) => void;
     /**
+     * Triggers only when either a mouse up event is fired, or a blur event from the input is triggered. returns a color string.
+     */
+    onSaveColor?: (color: string) => void;
+    /**
      * Hooks into changes to the picker opening for manual control. Only to be used with `isColorpickerControlledOpen`.
      */
     onOpenPicker?: () => void;
@@ -70,7 +74,7 @@ export interface ColorPickerProps {
     labelSlot?: React.ReactNode;
 }
 
-const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot, labelSlot, isDisabled}: ColorPickerProps) => {
+const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, onChange, onSaveColor = () => {}, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot, labelSlot, isDisabled}: ColorPickerProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
     const popupRef = useRef<HTMLDivElement>(null);
@@ -95,6 +99,10 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
         }
 
     }, [color]);
+
+    const handleMouseUp = (newColor: string) => {
+        onSaveColor(newColor);
+    }
 
     const handleColorChange = (newColor: string) => {
         if (!isColorpickerActive) {
@@ -135,6 +143,13 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
 
         onChange(normalizedColor);
 
+    }
+
+    const handleBlur = () => {
+        validateAndApplyColor();
+        const normalizedColor = normalizeColorInput(color);
+
+        onSaveColor(normalizedColor);
     }
 
     const activeProperty = isColorpickerExternallyActive !== undefined ? isColorpickerExternallyActive : isColorpickerActive;
@@ -235,7 +250,7 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
             </div>
             <div
                 className="cmds-colorpicker__inner">
-                <SwatchInput isDisabled={isDisabled} onClose={setPickerInactive} ref={inputRef} id={id} color={color} onClick={activatePicker} onChange={handleColorChange} onBlur={validateAndApplyColor} />
+                <SwatchInput isDisabled={isDisabled} onClose={setPickerInactive} ref={inputRef} id={id} color={color} onClick={activatePicker} onChange={handleColorChange} onBlur={handleBlur} />
 
                 {activeProperty
                 ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
@@ -250,7 +265,7 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
                             }
                     }}>
                         {beforeMapSlot}
-                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={handleColorChange} color={color} opacity={opacity} outputType={outputType} />
+                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onMouseUp={handleMouseUp} onChange={handleColorChange} color={color} opacity={opacity} outputType={outputType} />
                         {afterMapSlot}
                     </ColorPopup>
                     </ReactClickOutside> : null}

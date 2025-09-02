@@ -46,6 +46,10 @@ export interface SwatchPickerProps {
      */
     onChange: (color: string) => void;
     /**
+     * Triggers only when either a mouse up event is fired, or a blur event from the input is triggered. returns a color string.
+     */
+    onSaveColor?: (color: string) => void;
+    /**
      * Hooks into changes to the picker opening for manual control. Only to be used with `isColorpickerControlledOpen`.
      */
     onOpenPicker?: () => void;
@@ -71,7 +75,7 @@ export interface SwatchPickerProps {
     qaOverride?: string;
 }
 
-const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hideLabel = false, color, onChange, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
+const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hideLabel = false, color, onChange, onSaveColor = () => {}, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
 
     const triggerButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -110,6 +114,10 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
         onChange(parsedColor);
     }
 
+    const handleMouseUp = (newColor: string) => {
+        onSaveColor(newColor);
+    }
+
     const handleColorInputChange = (newColor: string) => {
         if (!isColorpickerActive) {
             setColorpickerActive(true);
@@ -117,6 +125,10 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
 
 
         onChange(newColor);
+    }
+
+    const handleBlur = (newColor: string) => {
+        onSaveColor(newColor);
     }
 
     const activatePicker = () => {
@@ -136,6 +148,8 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
             onChange(lastValidColor);
             return;
         }
+
+        onSaveColor(parsedColor);
 
         onChange(parsedColor);
     }
@@ -296,9 +310,9 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
                     }}>
                         {beforeMapSlot}
                         <div className="cmds-colorpicker__panel-input-group">
-                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onChange={handleColorChange} color={color} opacity={opacity} outputType={outputType} />
+                        <ColorPanel onMouseUp={handleMouseUp} hueSliderOrientation={hueSliderOrientation} onChange={handleColorChange} color={color} opacity={opacity} outputType={outputType} />
                             <div className="cmds-colorpicker__panel-input">
-                                <ColorInput onChange={handleColorInputChange} color={color} id={`cmds-colorpicker-input-${id}`} />
+                                <ColorInput onBlur={handleBlur} onChange={handleColorInputChange} color={color} id={`cmds-colorpicker-input-${id}`} />
                             </div>
                         </div>
                         {afterMapSlot}

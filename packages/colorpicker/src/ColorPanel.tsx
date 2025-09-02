@@ -1,10 +1,11 @@
-import React, {useState} from 'react';
+import React, {useEffect} from 'react';
 import classNames from 'classnames';
 import {HueSlider} from './HueSlider';
 import {SaturationMap} from './SaturationMap';
 import {OpacitySlider} from './OpacitySlider';
 import {normalizeColorInput} from './colorHelpers';
 import {hsvaToHslaString} from '@cm-utils/hsva-conversion';
+import {hsvaToHex} from '@cm-utils/hsva-conversion';
 
 import './ColorPanel.scss';
 
@@ -12,12 +13,13 @@ import {useColorConversion} from './useColorConversion';
 
 type ColorPickerHTMLAttributes = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'color' | 'onChange' | 'onChangeCapture'
+  'color' | 'onChange' | 'onChangeCapture' | 'onMouseUp'
 >;
 
 export interface ColorPanelProps extends ColorPickerHTMLAttributes {
   color: string;
   onChange: (newColor: string) => void;
+  onMouseUp: (newColor: string) => void;
   hueSliderOrientation?: 'horizontal' | 'vertical';
   opacity: number;
   outputType: string;
@@ -26,6 +28,7 @@ export interface ColorPanelProps extends ColorPickerHTMLAttributes {
 const ColorPanel = ({
   color = '#000',
   onChange,
+  onMouseUp,
   hueSliderOrientation = 'horizontal',
   outputType,
 }: ColorPanelProps) => {
@@ -36,6 +39,17 @@ const ColorPanel = ({
 
   const opacityStart = hsvaToHslaString({h: hsva.h, s: hsva.s, v: hsva.v, a: 0});
   const opacityEnd = hsvaToHslaString({h: hsva.h, s: hsva.s, v: hsva.v, a: 1});
+
+  const mouseUpListener = (event: MouseEvent | TouchEvent) => {
+    onMouseUp(hsvaToHex(hsva));
+  }
+
+  useEffect(() => {
+    window.addEventListener('mouseup', mouseUpListener);
+    return () => {
+      window.removeEventListener('mouseup', mouseUpListener);
+    };
+  }, [mouseUpListener]);
 
   return (
       <div
