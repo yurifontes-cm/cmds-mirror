@@ -37,6 +37,21 @@ const controls = [
         ],
     },
     {
+        name: 'Background',
+        id: 'background',
+        type: 'union',
+        values: [
+            {
+                name: 'Light',
+                id: 'background-light',
+            },
+            {
+                name: 'Grey',
+                id: 'background-grey',
+            },
+        ],
+    },
+    {
         name: 'Theme',
         id: 'theme',
         type: 'union',
@@ -56,6 +71,7 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        background: 'background-light',
         composition: 'full-composition',
         theme: 'theme-none',
     },
@@ -63,6 +79,8 @@ const controlSetup = {
 
 const InteractiveExample = ({controlState: exampleState}) => {
     const [showLoader, setShowLoader] = useState(false);
+
+    const isGreyBackground = exampleState.background === 'background-grey';
 
     const isCurrentVersion = exampleState.composition !== 'old-shit';
 
@@ -118,7 +136,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     return (
-        <div className={`c-preview-skeleton-loader-${exampleState.theme}-theme`} style={{width: '100%'}}>
+        <div
+            className={`c-preview-skeleton-loader-${exampleState.theme}-theme`} style={{
+                backgroundColor: isGreyBackground ? '#f5f6f8' : 'transparent',
+                width: '100%'}}>
             {isCurrentVersion ? (
                 <React.Fragment>
                     <div style={{marginBottom: '1rem'}}>

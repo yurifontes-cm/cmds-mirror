@@ -6,8 +6,6 @@
 :root {
     --cmds-interface-skeleton-loader-row-spacing: toRem($cmds-skeleton-loader-row-spacing);
     --cmds-interface-skeleton-loader-row-item-background-color: $cmds-skeleton-loader-row-item-background-color;
-    --cmds-interface-skeleton-loader-row-item-gradient-color-1: $cmds-skeleton-loader-row-item-gradient-color-1;
-    --cmds-interface-skeleton-loader-row-item-gradient-color-2: $cmds-skeleton-loader-row-item-gradient-color-2;
 }
 
 .cmds-skeleton-loader__row {
@@ -27,10 +25,10 @@
     background-color: var(--cmds-interface-skeleton-loader-row-item-background-color);
     background-image: linear-gradient(
         to right,
-        var(--cmds-interface-skeleton-loader-row-item-gradient-color-1) 0%,
-        var(--cmds-interface-skeleton-loader-row-item-gradient-color-2) 20%,
-        var(--cmds-interface-skeleton-loader-row-item-gradient-color-1) 40%,
-        var(--cmds-interface-skeleton-loader-row-item-gradient-color-1) 100%
+        hsl(from var(--cmds-interface-skeleton-loader-row-item-background-color) h s calc(l - 1)) 0%,
+        var(--cmds-interface-skeleton-loader-row-item-background-color) 20%,
+        hsl(from var(--cmds-interface-skeleton-loader-row-item-background-color) h s calc(l - 4)) 40%,
+        hsl(from var(--cmds-interface-skeleton-loader-row-item-background-color) h s calc(l - 4)) 100%
     );
     background-size: 300% 100%;
     content: '';
