@@ -36,7 +36,7 @@
   "category": "navigation",
   "cmds:component": "cm-header",
   "cmds:menuname": "CmHeader",
-  "cmds:status": "under-review",
+  "cmds:status": "deprecated",
   "cmds:shortdesc": "Our main application navigation",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
