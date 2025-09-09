@@ -1,3 +1,6 @@
+#### 16.1.0 (2 Sep 2025)
+* Add: ability to add a `className` to the base `Icon` component, as this component is essentially a piece of chromeless UI that gives you set sizing, allowing className flexibility here comes at low cost.
+
 #### 16.0.0 (30 Jan 2024)
 * Update: Grey text colours `#717a8a` and `#8e9aad` to `#64748d`.
 

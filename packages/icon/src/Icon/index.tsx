@@ -27,9 +27,12 @@ interface IconProps extends BaseIconProps {
     viewBox: string;
     /** Contents of the Icon, used for custom icons with `<Icon>` wrapper. */
     children: React.ReactNode;
+    /** Allows for the ability to add a classname to the icon usually for naming */
+    className?: string;
 }
 
 const Icon = ({
+    className = '',
     color = 'currentColor',
     colorPreset,
     size = 'small',
@@ -60,6 +63,7 @@ const Icon = ({
                 'cmds-icon--block': !isInlineBlock,
                 'cmds-icon--size-custom': !isStandardSize,
                 'cmds-icon--is-exact-size': isExactSize,
+                [className]: Boolean(className),
             })}
             focusable="false"
             fill={color}
