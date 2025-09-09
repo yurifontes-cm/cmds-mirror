@@ -1,3 +1,6 @@
+#### 6.0.1 (2 Sep 2025)
+* Fix: panel is set to `opacity: 0` when off screen.
+
 #### 6.0.0 (14 Aug 2024)
 * Change: `SimpleDrinksMenu` box-shadow now points to `--cmds-g-shadow-level-overlay`.
 * Remove: `TooltipPopover` from Close button.
