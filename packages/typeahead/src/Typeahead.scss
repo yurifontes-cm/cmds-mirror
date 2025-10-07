@@ -38,6 +38,12 @@
     color: var(--cmds-interface-typeahead-group-heading-text-color);
 }
 
+.cmds-typeahead__group:not(:only-child):first-child {
+    border-bottom: 1px solid var(--cmds-g-color-border-primary);
+    margin-bottom: toRem($cmds-g-space-tiny);
+    padding-bottom: toRem($cmds-g-space-tiny);
+}
+
 .cmds-typeahead .cmds-typeahead__control {
     background-color: var(--cmds-g-form-field-background-color, $cmds-g-form-field-background-color);
     border: 0;

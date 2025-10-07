@@ -1,3 +1,6 @@
+#### 20.3.0 (7 Oct 2025)
+* Add: a border to a group, if the group is not the only child.
+
 #### 20.2.0 (21 Jul 2025)
 * Add: `maxMenuHeight` to typeahead to control the maximum size of the drop down menu.
 
