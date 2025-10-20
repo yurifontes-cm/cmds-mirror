@@ -40,8 +40,6 @@ type NavigationLink = {
 
 const getNavigationLinks = (clientId: string, permissions: Permissions) => {
     return createSiteNavigationLinks(clientId!).filter(({id}) => {
-        console.log('Checking permission for', id);
-        console.log({id, permission: permissions![id]});
         return Boolean(permissions![id]);
     });
 };
@@ -91,7 +89,6 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     const {permissions, isDirectAccount, clientId, isTabsMode, clientName} = useContext(HeaderUserDataContext);
 
     const siteLinksWithPermissions = getNavigationLinks(clientId!, permissions!);
-    console.log({siteLinksWithPermissions, permissions})
 
     const agencyClientSubNavigation = !isDirectAccount ? getAgencyClientSubNavigationLinks(clientId!, permissions!) : undefined;
 
