@@ -146,6 +146,10 @@ const controls = [
                 name: 'Customize (admin)',
                 id: 'customize',
             },
+            {
+                name: 'Marketing Monitor',
+                id: 'marketingmonitor',
+            }
         ],
     },
     {
@@ -301,6 +305,10 @@ const controls = [
                 id: 'appSwitcher',
                 name: 'AppSwitcher',
             },
+            {
+                id: 'marketingmonitor',
+                name: 'marketingmonitor',
+            }
         ],
     },
     {
@@ -363,6 +371,7 @@ const controlSetup = {
         admin: false,
         search: false,
         hasCustomZIndex: false,
+        marketingmonitor: false,
     },
 };
 
@@ -426,6 +435,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             search: exampleState.search,
                             managefeatures: exampleState.managefeatures,
                             appSwitcher: exampleState.appSwitcher,
+                            marketingmonitor: exampleState.marketingmonitor,
                         },
                         actions: {
                             actionOnNotification: () => {},

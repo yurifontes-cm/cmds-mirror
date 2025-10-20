@@ -99,6 +99,7 @@ const CmHeader = ({
         smssettingspage: false,
         managefeatures: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
+        marketingmonitor: false,
         notificationCenter: false,
     },
     siteName = 'Site',

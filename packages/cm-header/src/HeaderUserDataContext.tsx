@@ -22,6 +22,7 @@ export type Permissions = {
     smssettingspage: boolean;
     managefeatures: boolean;
     search: boolean;
+    marketingmonitor: boolean;
     [key: string]: string | boolean | ChromeOptions;
 };
 
