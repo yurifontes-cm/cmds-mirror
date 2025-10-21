@@ -1,3 +1,7 @@
+#### 25.4.0 (21 Oct 2025)
+* Add: Added Marketing monitor link to the header.
+* Change: Medium screen breakpoint increased from 1132px to 1200px to cater for the new link.
+
 #### 25.3.1 (11 Jul 2025)
 * Change: Clients nav link now conditionally rendered based on agencyoverview permission.
 

@@ -100,6 +100,7 @@ const CmAgencyAdminHeader = ({
         managefeatures: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,
+        marketingmonitor: false,
     },
     siteName = 'Site',
     hasErrors,
