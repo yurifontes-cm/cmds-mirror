@@ -147,7 +147,7 @@ const controls = [
                 id: 'customize',
             },
             {
-                name: 'Marketing Monitor',
+                name: 'Marketing monitor',
                 id: 'marketingmonitor',
             }
         ],

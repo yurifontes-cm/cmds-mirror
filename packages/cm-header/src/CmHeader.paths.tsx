@@ -51,7 +51,7 @@ export const createSiteNavigationLinks = (clientId: string) => [
     {
         id: 'marketingmonitor',
         link: `/marketingmonitor/${clientId}`,
-        name: 'Marketing Monitor',
+        name: 'Marketing monitor',
     }
 ];
 
