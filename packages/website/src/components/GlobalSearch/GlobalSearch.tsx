@@ -41,6 +41,7 @@ import {
 
 const componentsRoot = IS_PUBLIC ? `/frontend/#/components` : `/#/components`;
 const foundationRoot = IS_PUBLIC ? `/frontend/#/foundation` : `/#/foundation`;
+const overviewRoot = IS_PUBLIC ? `/frontend/#/overview` : `/#/overview`;
 const pagesRoot = IS_PUBLIC ? `/frontend/#` : `/#`;
 
 const specialKeywords = ['technical', 'design', 'examples'];
@@ -361,7 +362,7 @@ const GlobalSearch = ({isGlobalSearchActive, setGlobalSearchActive}) => {
                 return `${componentsRoot}/${identifier}/technical/custom-props`;
             }
             case 'library': {
-                return `${foundationRoot}/css-library?search=${identifier}`;
+                return `${overviewRoot}/css-library?search=${identifier}`;
             }
             case 'tokens': {
                 return `${foundationRoot}/tokens?search=${identifier}`;
@@ -465,7 +466,7 @@ const GlobalSearch = ({isGlobalSearchActive, setGlobalSearchActive}) => {
                     return;
                 }
                 case 'library': {
-                    window.location.assign(`${foundationRoot}/css-library?search=${name}`);
+                    window.location.assign(`${overviewRoot}/css-library?search=${name}`);
                     closeControlMenu();
                     break;
                 }
@@ -669,7 +670,7 @@ const GlobalSearch = ({isGlobalSearchActive, setGlobalSearchActive}) => {
                                                                 onKeyDown={onButtonKeyDown}
                                                                 onClick={() => {
                                                                     window.location.assign(
-                                                                        `${foundationRoot}/css-library?search=${item.name}`
+                                                                        `${overviewRoot}/css-library?search=${item.name}`
                                                                     );
                                                                     closeControlMenu();
                                                                 }}>
