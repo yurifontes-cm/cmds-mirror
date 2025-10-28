@@ -1,3 +1,6 @@
+#### 23.3.0 (28 Oct 2025)
+* Add: `min`, `max`, and `step` attributes to input.
+
 #### 23.2.0 (28 Oct 2025)
 * Add: `datetime-local` as a type for input.
 
