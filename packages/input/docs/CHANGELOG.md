@@ -1,3 +1,6 @@
+#### 23.2.0 (28 Oct 2025)
+* Add: `datetime-local` as a type for input.
+
 #### 23.1.0 (15 Jul 2025)
 * Add: `labelSlot` to provide an option to add in tooltips next to the label.
 

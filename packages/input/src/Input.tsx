@@ -139,7 +139,7 @@ interface Props {
     /**
      * Specifies the input type.
      */
-    type?: 'text' | 'number' | 'password' | 'email' | 'tel' | 'search' | 'time';
+    type?: 'text' | 'number' | 'password' | 'email' | 'tel' | 'search' | 'time' | 'datetime-local';
     /**
      * Specifies the value inside of the Input.
      */
