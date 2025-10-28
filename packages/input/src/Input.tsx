@@ -90,6 +90,14 @@ interface Props {
      */
     maxLength?: number;
     /**
+     * Sets the minimum value for number inputs or datetime-local inputs.
+     */
+    min?: string | number;
+    /**
+     * Sets the maximum value for number inputs or datetime-local inputs.
+     */
+    max?: string | number;
+    /**
      * Allows setting a name on the input element.
      */
     name?: string;
@@ -136,6 +144,10 @@ interface Props {
      * Sets the component to require user input for successful form submission.
      */
     required?: boolean;
+    /**
+     * Sets the step attribute for number inputs.
+     */
+    step?: string | number;
     /**
      * Specifies the input type.
      */
