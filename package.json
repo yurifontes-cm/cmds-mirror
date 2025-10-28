@@ -90,7 +90,7 @@
     "@solar/react-choice-panel": "^1.1.4",
     "@solar/react-dialog": "^1.1.3",
     "@solar/react-file-input": "^1.1.4",
-    "@solar/react-input": "^2.2.0",
+    "@solar/react-input": "^2.3.0",
     "@solar/react-link": "^1.1.3",
     "@solar/react-preview-app": "^1.1.2",
     "@solar/react-radio": "^1.1.3",
