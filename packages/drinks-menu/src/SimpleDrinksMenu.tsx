@@ -31,16 +31,18 @@ export interface SimpleDrinksMenuProps {
      */
     heading: React.ReactNode;
     /**
-     * Controls whether the overlay is shown. When false, users can interact with content outside the panel.
+     * Determines the interaction behavior of the panel.
+     * - 'default': Modal behavior with overlay, blocks interaction with page content
+     * - 'persistent': Non-modal behavior, no overlay, allows interaction with page content
      */
-    hasOverlay?: boolean;
+    type?: 'default' | 'persistent';
     /**
      * Optional submit event for the form wrapping the panel.
      */
     onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void;
 }
 
-const SimpleDrinksMenu = forwardRef<HTMLDivElement, SimpleDrinksMenuProps>(({isOpen, onClose, onSubmit, children, size, id, heading, hasOverlay = true}: SimpleDrinksMenuProps, ref) => {
+const SimpleDrinksMenu = forwardRef<HTMLDivElement, SimpleDrinksMenuProps>(({isOpen, onClose, onSubmit, children, size, id, heading, type = 'default'}: SimpleDrinksMenuProps, ref) => {
 
     const focusRef = useRef<HTMLDivElement>(null);
 
@@ -54,7 +56,7 @@ const SimpleDrinksMenu = forwardRef<HTMLDivElement, SimpleDrinksMenuProps>(({isO
             [`js-simple-drinks-menu-${id}`]: id,
             'is-open': isOpen,
         })}>
-            {hasOverlay && <div className="cmds-simple-drinks-menu-overlay" onClick={onClose} />}
+            {type === 'default' && <div className="cmds-simple-drinks-menu-overlay" onClick={onClose} />}
             <div
                 className={classNames({
                     'cmds-simple-drinks-menu-panel': true,
