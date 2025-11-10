@@ -1,3 +1,8 @@
+#### 6.1.0 (11 Nov 2025)
+* Add: `type` prop to `SimpleDrinksMenu` to control interaction behavior - 'default' (modal with overlay) or 'persistent' (non-modal, allows page interaction outside the panel).
+* Add: 'half' size option to `SimpleDrinksMenu` that sets panel width to 50vw with a minimum width of toRem(480).
+
+
 #### 6.0.1 (2 Sep 2025)
 * Fix: panel is set to `opacity: 0` when off screen.
 

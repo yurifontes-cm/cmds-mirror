@@ -21,7 +21,7 @@ export interface SimpleDrinksMenuProps {
     /**
      * Sets the size of the panel.
      */
-    size?: 'small' | 'medium' | 'large';
+    size?: 'small' | 'medium' | 'large' | 'half';
     /**
      * Unique identifier for drinks menu.
      */
@@ -31,12 +31,18 @@ export interface SimpleDrinksMenuProps {
      */
     heading: React.ReactNode;
     /**
+     * Determines the interaction behavior of the panel.
+     * - 'default': Modal behavior with overlay, blocks interaction with page content
+     * - 'persistent': Non-modal behavior, no overlay, allows interaction with page content
+     */
+    type?: 'default' | 'persistent';
+    /**
      * Optional submit event for the form wrapping the panel.
      */
     onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void;
 }
 
-const SimpleDrinksMenu = forwardRef<HTMLDivElement, SimpleDrinksMenuProps>(({isOpen, onClose, onSubmit, children, size, id, heading}: SimpleDrinksMenuProps, ref) => {
+const SimpleDrinksMenu = forwardRef<HTMLDivElement, SimpleDrinksMenuProps>(({isOpen, onClose, onSubmit, children, size, id, heading, type = 'default'}: SimpleDrinksMenuProps, ref) => {
 
     const focusRef = useRef<HTMLDivElement>(null);
 
@@ -50,7 +56,7 @@ const SimpleDrinksMenu = forwardRef<HTMLDivElement, SimpleDrinksMenuProps>(({isO
             [`js-simple-drinks-menu-${id}`]: id,
             'is-open': isOpen,
         })}>
-            <div className="cmds-simple-drinks-menu-overlay" onClick={onClose} />
+            {type === 'default' && <div className="cmds-simple-drinks-menu-overlay" onClick={onClose} />}
             <div
                 className={classNames({
                     'cmds-simple-drinks-menu-panel': true,
