@@ -1471,14 +1471,14 @@
     "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
-"@cmds/drinks-menu@^6.0.0":
-  version "6.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/drinks-menu/-/drinks-menu-6.0.0.tgz#33c5468f0280018ced21d1a0fba85d831f33774d"
-  integrity sha512-Uio9+HYBZ0NiTl69RuRyrDUouJSsEjfAtB/7LQ8c3Zgd4HCfqUCBBbguFF/JMgqhP+xDElIWYB6BDHyvRv0Rog==
+"@cmds/drinks-menu@^6.1.0":
+  version "6.1.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/drinks-menu/-/drinks-menu-6.1.0.tgz#e794d61018b33a5eaceee29e408161ab16630001"
+  integrity sha512-SOMyO4dvnN9Wob1srhLqQ2fW9FNxivxnNCS6ncpYBLhPya2Vhe1rTm16XCiYpn5vfXHNbtfF4mYn4k0yTiodXg==
   dependencies:
     "@cm-utils/dom-focus" "^1.0.0"
     "@cmds/button" "^27.1.0"
-    "@cmds/css-internal" "12.9.0"
+    "@cmds/css-internal" "12.10.0"
     "@cmds/lozenge" "^8.1.0"
     "@solar/react-preview-app" "^1.1.2"
 
