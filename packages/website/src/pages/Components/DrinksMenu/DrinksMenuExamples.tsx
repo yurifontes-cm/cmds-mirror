@@ -64,6 +64,26 @@ const controls = [
                 name: 'Large',
                 id: 'large',
             },
+            {
+                name: 'Half',
+                id: 'half',
+            },
+        ],
+    },
+    {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        viewCategories: ['simpledrinksmenu'],
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Persistent',
+                id: 'persistent',
+            },
         ],
     },
 ];
@@ -73,6 +93,7 @@ const DrinksMenuExamples = () => {
         panels: 'one',
         viewCategory: 'drinksmenu',
         size: 'medium',
+        type: 'default',
     });
 
     useEffect(() => {
@@ -188,6 +209,7 @@ const DrinksMenuExamples = () => {
 
                 <SimpleDrinksMenu 
                     size="${exampleState.size}"
+                    type="${exampleState.type}"
                     onClose={() => setIsOpen(false)} 
                     id="ai-writer" 
                     heading="AI Writer" 
@@ -265,7 +287,7 @@ const DrinksMenuExamples = () => {
                                     <p>The Simple drinks menu is managed by state rather than context and does not require a button to be passed in to trigger.</p>
                                         <button className="c-drinks-menu-trigger-button" type="button" onClick={() => setIsOpen(true)}>Trigger one</button>
                                         <button className="c-drinks-menu-trigger-button" type="button" onClick={() => setIsOpen(true)}>Trigger two</button>
-                                        <ModalPortal><SimpleDrinksMenu size={exampleState.size} onClose={() => setIsOpen(false)} id="assistant" heading="AI Writer" isOpen={isOpen}>
+                                        <ModalPortal><SimpleDrinksMenu size={exampleState.size} type={exampleState.type} onClose={() => setIsOpen(false)} id="assistant" heading="AI Writer" isOpen={isOpen}>
                                         Hi, this is an example
                                         </SimpleDrinksMenu></ModalPortal>
                                 </div>}

@@ -52,7 +52,7 @@
     "@cmds/datepicker": "^8.0.0",
     "@cmds/dialog": "^15.0.0",
     "@cmds/divider": "7.0.0",
-    "@cmds/drinks-menu": "^6.0.0",
+    "@cmds/drinks-menu": "^6.1.0",
     "@cmds/file-input": "^6.0.0",
     "@cmds/form-hint": "8.0.0",
     "@cmds/form-label": "^4.0.0",
