@@ -4,6 +4,7 @@
 :root {
     --cmds-interface-box-border-radius: toRem($cmds-box-border-radius);
     --cmds-interface-box-enclosed-border: 1px solid transparent;
+    --cmds-interface-box-height: auto;
     --cmds-interface-box-spacing-none: initial;
     --cmds-interface-box-spacing-tiny: toRem($cmds-g-space-tiny);
     --cmds-interface-box-spacing-small: toRem($cmds-g-space-small);
@@ -12,6 +13,7 @@
     --cmds-interface-box-spacing-large: toRem($cmds-g-space-large);
     --cmds-interface-box-spacing-x-large: toRem($cmds-g-space-x-large);
     --cmds-interface-box-spacing-xx-large: toRem($cmds-g-space-xx-large);
+    --cmds-interface-box-width: auto;
 }
 
 /**
@@ -22,7 +24,9 @@
     background-color: var(--cmds-g-color-background-panel);
     border-radius: var(--cmds-interface-box-border-radius);
     box-shadow: var(--cmds-g-shadow-level-panel);
+    height: var(--cmds-interface-box-height);
     position: relative;
+    width: var(--cmds-interface-box-width);
 }
 
 .cmds-box.cmds-box--default {
