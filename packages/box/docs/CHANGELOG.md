@@ -1,3 +1,8 @@
+#### 12.1.0 (27 Nov 2024)
+* Add: New properties to custom property interface to customise the height and width of the box: 
+    - `--cmds-interface-box-height` (default `auto`)
+    - `--cmds-interface-box-width` (default `auto`)
+
 #### 12.0.0 (30 Sep 2024)
 * Change: rename `appearance` `light` to `default` and `dark` to `tinted` to make theming clearer.
 
