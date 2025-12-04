@@ -73,6 +73,10 @@ const controls = [
                 name: 'Disabled',
                 id: 'isDisabled',
             },
+            {
+                name: 'Override horizontal',
+                id: 'overrideHorizontal',
+            },
         ],
     },
 ];
@@ -116,6 +120,7 @@ const controlSetup = {
         variant: 'input',
         'viewport-vertical': false,
         'viewport-horizontal': false,
+        'overrideHorizontal': false,
         isDarkMode: false,
         outputType: 'hex',
     },
@@ -126,7 +131,7 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
     const [isPickerActive, setPickerActive] = useState(true);
     const [outputColor, setOutputColor] = useState('#cc0000');
 
-    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode, isDisabled} = exampleState;
+    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider, hasCustomButton, isDarkMode, isDisabled, overrideHorizontal} = exampleState;
 
     // console.log('exampleState: ', exampleState);
 
@@ -154,6 +159,7 @@ const InteractiveColorpickerExample = ({controlState: exampleState}) => {
 
         <div className="c-preview-colorpicker">
             <ColorPicker
+                overridePopupHorizontalDirection={overrideHorizontal ? 'right' : undefined}
                 onSaveColor={onSaveColor}
                 outputType={outputType}
                 label="Favorite color"
