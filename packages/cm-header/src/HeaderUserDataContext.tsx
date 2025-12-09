@@ -23,6 +23,7 @@ export type Permissions = {
     managefeatures: boolean;
     search: boolean;
     marketingmonitor: boolean;
+    websitebuilder: boolean;
     [key: string]: string | boolean | ChromeOptions;
 };
 
