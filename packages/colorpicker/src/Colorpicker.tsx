@@ -53,6 +53,10 @@ export interface ColorPickerProps {
      */
     onClosePicker?: () => void;
     /**
+     * Override the horizontal direction of the popup
+     */
+    overridePopupHorizontalDirection?: 'left' | 'right';
+    /**
      * The option to manually manage the picker's active state instead of internally.
      */
     isColorPickerActive?: boolean;
@@ -74,7 +78,7 @@ export interface ColorPickerProps {
     labelSlot?: React.ReactNode;
 }
 
-const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, onChange, onSaveColor = () => {}, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot, labelSlot, isDisabled}: ColorPickerProps) => {
+const ColorPicker = ({id, overridePopupHorizontalDirection, outputType = 'hex', label, hideLabel = false, color, onChange, onSaveColor = () => {}, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot, labelSlot, isDisabled}: ColorPickerProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
     const popupRef = useRef<HTMLDivElement>(null);
@@ -222,6 +226,8 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
 
     }, [activeProperty]);
 
+    const horizontalDirection = overridePopupHorizontalDirection ? overridePopupHorizontalDirection : pickerHorizontalDirection;
+
     return (
         <div
             className={classNames({
@@ -229,7 +235,7 @@ const ColorPicker = ({id, outputType = 'hex', label, hideLabel = false, color, o
             'is-active': activeProperty,
             [`qa-colorpicker-${id}`]: id && !qaOverride,
             [`cmds-colorpicker--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
-            [`cmds-colorpicker--viewport-${pickerHorizontalDirection}`]: pickerHorizontalDirection,
+            [`cmds-colorpicker--viewport-${horizontalDirection}`]: horizontalDirection,
             [`cmds-colorpicker--hue-orientation-${hueSliderOrientation}`]: true,
             [`qa-${qaOverride}`]: qaOverride,
         })}>

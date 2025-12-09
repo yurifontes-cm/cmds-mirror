@@ -1,3 +1,6 @@
+#### 11.11.0 (4 Dec 2025)
+* Add: `overridePopupHorizontalDirection` to colorpicker to force the horizontal direction the colorpicker opens.
+
 #### 11.10.0 (2 Sep 2025)
 * Add: `onSaveColor` to communicate when either a `mouseUp` or an `onBlur` occur in the colorpicker color map or the input to give a static point in time to capture a chosen color. This is designed to help with storing used colors or enabling `undo` actions.
 
