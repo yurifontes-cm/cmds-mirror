@@ -1,3 +1,6 @@
+#### 25.5.0 (09 Dec 2025)
+* Add: Added Websites link to the header.
+
 #### 25.4.0 (21 Oct 2025)
 * Add: Added Marketing monitor link to the header.
 * Change: Medium screen breakpoint increased from 1132px to 1200px to cater for the new link.

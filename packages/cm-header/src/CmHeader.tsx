@@ -100,6 +100,7 @@ const CmHeader = ({
         managefeatures: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         marketingmonitor: false,
+        websitebuilder: false,
         notificationCenter: false,
     },
     siteName = 'Site',

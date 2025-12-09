@@ -16,7 +16,8 @@ export type ActivePage =
     | 'templates'
     | 'client-settings'
     | 'customize'
-    | 'marketingmonitor';
+    | 'marketingmonitor'
+    | 'websitebuilder';
 
 export interface Active {
     union: ActivePage;

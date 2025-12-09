@@ -149,6 +149,10 @@ const controls = [
             {
                 name: 'Marketing monitor',
                 id: 'marketingmonitor',
+            },
+            {
+                name: 'Website builder',
+                id: 'websitebuilder',
             }
         ],
     },
@@ -308,6 +312,10 @@ const controls = [
             {
                 id: 'marketingmonitor',
                 name: 'marketingmonitor',
+            },
+            {
+                id: 'websitebuilder',
+                name: 'websitebuilder',
             }
         ],
     },
@@ -372,6 +380,7 @@ const controlSetup = {
         search: false,
         hasCustomZIndex: false,
         marketingmonitor: false,
+        websitebuilder: false,
     },
 };
 
@@ -436,6 +445,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             managefeatures: exampleState.managefeatures,
                             appSwitcher: exampleState.appSwitcher,
                             marketingmonitor: exampleState.marketingmonitor,
+                            websitebuilder: exampleState.websitebuilder,
                         },
                         actions: {
                             actionOnNotification: () => {},
