@@ -393,6 +393,7 @@ const InteractivePromotionalExample = ({controlState}) => {
             ? <PromotionalDialog
                     hideDisplaySlot={controlState.hideDisplaySlot}
                     width="900px"
+                    hasCloseButton={controlState.hasCloseButton}
                     displaySlot={controlState.viewCategory === 'two' ? <div className="c-promotional-image"><NewCampaignIllustration /></div> : undefined} onClose={() => {
                         setDialogActive(false);
                     }} title="promo" id="promo-example">
@@ -466,6 +467,10 @@ const promotionalControls = [
                 name: 'Hide display slot on smaller viewport',
                 id: 'hideDisplaySlot',
             },
+            {
+                name: 'Has close button',
+                id: 'hasCloseButton'
+            }
         ],
     },
 ];

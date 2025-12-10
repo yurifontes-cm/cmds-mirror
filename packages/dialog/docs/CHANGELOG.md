@@ -1,3 +1,6 @@
+#### 16.1.0 (11 Dec 2025)
+* PromotionalDialog: Add `hasCloseButton`, which allows a close button to be shown.
+
 #### 16.0.0 (15 Apr 2025)
 * Change: Remove outer padding for takeover appearance.
 
