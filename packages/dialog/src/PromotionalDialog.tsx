@@ -21,6 +21,10 @@ interface PromotionalDialogProps {
      */
     isDismissibleOutside?: boolean;
     /**
+     * Signals if the close button is present or not.
+     */
+    hasCloseButton?: boolean;
+    /**
      * Allows focus locking to be disabled.
      */
     isFocusLockDisabled?: boolean;
@@ -52,6 +56,7 @@ const PromotionalDialog = ({
     onClose,
     isDismissibleOutside = true,
     isFocusLockDisabled,
+    hasCloseButton,
 }: PromotionalDialogProps) => {
     return (
       <div
@@ -65,6 +70,7 @@ const PromotionalDialog = ({
                 isDismissibleOutside={isDismissibleOutside}
                 onClose={onClose}
                 id={id}
+                hasCloseButton={hasCloseButton}
                 isFocusLockDisabled={isFocusLockDisabled}
                 width={width}
                 contentSlot={
