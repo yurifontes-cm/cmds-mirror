@@ -20,7 +20,7 @@ const Capitalization = () => {
                 <ul>
                     <li>Positions and departments (further detail below)</li>
                     <li>
-                        <Link to="/writing/brands-companies-products">Brands, companies, and products</Link>
+                        <Link to="/writing/brands-companies-products">Brands, companies, and third-party products</Link>
                     </li>
                     <li>
                         The title for a piece of work. For this, you should use title case. For example, &ldquo;The Wind

@@ -4,13 +4,13 @@ import {UsagePanel} from '../../components/UsagePanel';
 
 const BrandsCompaniesProducts = () => {
     useEffect(() => {
-        document.title = `CMDS Website | Brands, companies, and products`;
+        document.title = `CMDS Website | Brands, companies, and third-party products`;
     }, []);
 
     return (
         <div className="cmds-docs-styled-links">
             <PageHeading
-                title="Brands, companies, and products"
+                title="Brands, companies, and third-party products"
                 introduction="Companies are singular, not plural. Refer to a company as “it”, not “they”. Likewise, use “has” and not “have”."
             />
             <div className="cmds-docs-usage-panel-wrapper">
