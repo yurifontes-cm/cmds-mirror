@@ -6,6 +6,8 @@ import {Button} from '@cmds/button';
 import {Checkbox} from '@cmds/checkbox';
 import {Input} from '@cmds/input';
 import {Select} from '@cmds/select';
+import {Tooltip} from '@cmds/tooltip';
+import {InfoIcon} from '@cmds/icon';
 import {multiInteractiveExamples} from './MultiInteractiveExamples';
 import {staticExamples} from './StaticExamples';
 
@@ -91,6 +93,10 @@ const controls = [
             {
                 name: 'Label',
                 id: 'hasLabel',
+            },
+             {
+                name: 'Labelslot',
+                id: 'hasLabelSlot',
             },
             {
                 name: 'Description',
@@ -191,6 +197,7 @@ const controlSetup = {
         connectRight: 'none',
         isMulti: false,
         hasLabel: true,
+        hasLabelSlot: false,
         hasDescription: false,
         isDisabled: false,
         isInvalid: false,
@@ -271,6 +278,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 label="Default typeahead"
                 description={exampleState.hasDescription ? `We like to type ahead` : undefined}
                 hideLabel={!exampleState.hasLabel}
+                labelSlot={exampleState.hasLabelSlot ? <Tooltip
+                    id="colorpicker-label-tooltip"
+                    position="top-center"
+                    tooltipTriggerSlot={<InfoIcon size="small" />}
+                    tooltipSlot={<div>Page background will only show if section backgrounds have transparency.</div>}
+                    /> : undefined}
                 onChange={(selected) => {
                     console.log('you selected', selected);
                 }}

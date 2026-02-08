@@ -34,6 +34,8 @@ export interface TypeaheadProps extends SelectComponentsProps {
     id: string;
     /** Provides a label for the component. Hide with `hideLabel`. */
     label: string;
+    /** Slot for an icon or lozenge next to the label. */
+    labelSlot?: React.ReactNode;
     /** Signals that the component is disabled. */
     isDisabled?: boolean;
     /** Signals that the component is in an invalid state. */
@@ -92,6 +94,7 @@ const Typeahead = ({
     noOptionsMessage = ({inputValue: string}) => 'No options',
     prefixText = '',
     qaOverride,
+    labelSlot,
     styles,
     ...reactSelectProps
 }: TypeaheadProps) => {
@@ -183,14 +186,21 @@ const Typeahead = ({
                 [`qa-typeahead-is-disabled`]: isDisabled,
                 [`qa-typeahead-is-invalid`]: isInvalid,
             })}>
-            <label
-                className={classNames({
-                    'cmds-g-visuallyhidden': hideLabel,
-                    'cmds-label': true,
-                })}
-                htmlFor={`react-select-${id}-input`}>
-                {label}
-            </label>
+            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                <label
+                    className={classNames({
+                        'cmds-g-visuallyhidden': hideLabel,
+                        'cmds-label': true,
+                    })}
+                    htmlFor={`react-select-${id}-input`}>
+                    {label}
+                </label>
+                {labelSlot && (
+                    <div className="cmds-typeahead__label-slot">
+                        {labelSlot}
+                    </div>
+                )}
+                </div>
             <div className={classNames({'cmds-typeahead__connect-right': connectRight})}>
                 {isCreateable ? renderCreatableSelect() : renderSelect()}
                 {connectRight}
