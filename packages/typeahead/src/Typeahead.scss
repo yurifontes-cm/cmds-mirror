@@ -107,6 +107,10 @@
     color: var(--cmds-interface-typeahead-multi-value-text-color);
 }
 
+.cmds-typeahead__label-slot {
+    margin-bottom: toRem(8);
+}
+
 .cmds-typeahead__select.is-disabled {
     opacity: $cmds-g-opacity-disabled;
 }

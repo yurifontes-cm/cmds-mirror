@@ -1,3 +1,6 @@
+#### 20.4.0 (9 Feb 2026)
+* Add: `labelSlot` to `<Typeahead />`.
+
 #### 20.3.0 (7 Oct 2025)
 * Add: a border to a group, if the group is not the only child.
 
