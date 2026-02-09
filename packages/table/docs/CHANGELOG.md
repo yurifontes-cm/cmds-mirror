@@ -1,3 +1,6 @@
+#### 27.1.0 (10 Feb 2026)
+* Add: `isFavouriteDisabled` prop on the table row component (Tr) to disable toggling favourites, but still appear visually as a favourite.
+
 #### 27.0.0 (14 Aug 2024)
 * Change: update dev dependencies in Table, defensive major update.
 
