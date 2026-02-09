@@ -47,6 +47,10 @@ interface TrProps {
      */
     isFavourited?: boolean;
     /**
+     * Signals if toggling the favourite state (star) is disabled.
+     */
+    isFavouriteDisabled?: boolean;
+    /**
      * Signals if the component is selected. Controls the checkbox.
      *
      * Requirements:
@@ -86,6 +90,7 @@ const Tr = ({
     isActionsHidden,
     isDisabled,
     isFavourited,
+    isFavouriteDisabled = false,
     isHighlighted,
     isSelected,
     id,
@@ -155,6 +160,7 @@ const Tr = ({
                                         type="checkbox"
                                         checked={isFavourited}
                                         onChange={onFavourite}
+                                        disabled={isFavouriteDisabled}
                                     />
                                     <div className="cmds-tr__favourite-styled">
                                         {isFavourited ? <StarFilledIcon color={favouriteIconColor} /> : <StarIcon isActive={false} size="16" />}
