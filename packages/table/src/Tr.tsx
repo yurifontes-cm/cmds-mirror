@@ -147,13 +147,18 @@ const Tr = ({
                     [`${className}`]: className,
                 });
 
+                const favouriteInputWrapperClassList = classNames({
+                    'cmds-tr__favourite-wrapper': true,
+                    'is-disabled': isFavouriteDisabled,
+                });
+
                 const favouriteIconColor = `var(--cmds-interface-tr-favourite-checked-color)`;
 
                 if (isRowFavourite) {
                     return (
                         <td className={classList} key={`tableCell-id-${index}`}>
                             <div className="cmds-g-layout-vertical-center">
-                                <div className="cmds-tr__favourite-wrapper">
+                                <div className={favouriteInputWrapperClassList}>
                                     <input
                                         id={`tr-favourite-${id}`}
                                         className="cmds-tr__favourite-input"

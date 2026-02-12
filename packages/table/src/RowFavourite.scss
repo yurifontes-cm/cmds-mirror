@@ -16,6 +16,7 @@
  * 3. Set specific height for wrapper for Chrome only (🐛 it kills two pixels from height when rendered).
  * 4. Position the star in the same place as the clickable input.
  * 5. Removes vertical whitespace around the icon in an icon button.
+ * 6. Disabled appearance for disabled favourite star. 
  */
 
 .cmds-tr.is-favourite .cmds-td:first-child {
@@ -27,6 +28,10 @@
     margin-right: toRem(16);
     position: relative;
     width: toRem($cmds-tr-favourite-icon-dimensions); // [3]
+}
+
+.cmds-tr__favourite-wrapper.is-disabled {
+    opacity: $cmds-g-opacity-disabled; // [6]
 }
 
 .cmds-tr__favourite-input {

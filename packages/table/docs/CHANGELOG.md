@@ -1,3 +1,6 @@
+#### 27.2.0 (12 Feb 2026)
+* Change: Change the opacity on a favourite icon if it's disabled (conditional upon `isFavouriteDisabled` prop). This gives the favourite icon more of a clear disabled look.
+
 #### 27.1.0 (10 Feb 2026)
 * Add: `isFavouriteDisabled` prop on the table row component (Tr) to disable toggling favourites, but still appear visually as a favourite.
 
