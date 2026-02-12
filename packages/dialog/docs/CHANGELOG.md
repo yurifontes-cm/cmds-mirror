@@ -1,4 +1,4 @@
-#### 16.2.0 (12 Feb 2026)
+#### 16.3.0 (12 Feb 2026)
 * CreateDialog: Add `hasCloseButton`, which allows the close button to be hidden.
 * CreateDialog: Add `isDismissibleOutside`, which allows dismissing the dialog by clicking outside to be disabled.
 
