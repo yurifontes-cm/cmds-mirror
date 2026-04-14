@@ -52,6 +52,7 @@ export type Permissions = {
     marketingmonitor: boolean;
     websitebuilder: boolean;
     integrationsinmembernav: boolean;
+    signupforms: boolean;
     [key: string]: string | boolean | ChromeOptions;
 };
 

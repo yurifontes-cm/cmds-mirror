@@ -154,6 +154,10 @@ const controls = [
                 name: 'Website builder',
                 id: 'websitebuilder',
             },
+            {
+                name: 'Signup Forms',
+                id: 'signupforms',
+            },
         ],
     },
     {
@@ -321,6 +325,10 @@ const controls = [
                 id: 'integrationsinmembernav',
                 name: 'Integrations in Member Nav',
             },
+            {
+                id: 'signupforms',
+                name: 'Signup Forms',
+            },
         ],
     },
     {
@@ -386,6 +394,7 @@ const controlSetup = {
         marketingmonitor: false,
         websitebuilder: false,
         integrationsinmembernav: false,
+        signupforms: false,
     },
 };
 
@@ -451,6 +460,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             marketingmonitor: exampleState.marketingmonitor,
                             websitebuilder: exampleState.websitebuilder,
                             integrationsinmembernav: exampleState.integrationsinmembernav,
+                            signupforms: exampleState.signupforms,
                         },
                         actions: {
                             actionOnNotification: () => {},
@@ -520,6 +530,7 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                             managefeatures: exampleState.managefeatures,
                             appSwitcher: exampleState.appSwitcher,
                             integrationsinmembernav: exampleState.integrationsinmembernav,
+                            signupforms: exampleState.signupforms,
                         },
                         actions: {
                             actionOnNotification: () => {},
@@ -597,6 +608,7 @@ const InteractiveAgencyAdminExample = ({controlState: exampleState}) => {
                     managefeatures: exampleState.managefeatures,
                     appSwitcher: exampleState.appSwitcher,
                     integrationsinmembernav: exampleState.integrationsinmembernav,
+                    signupforms: exampleState.signupforms,
                 },
                 actions: {
                     actionOnNotification: () => {},

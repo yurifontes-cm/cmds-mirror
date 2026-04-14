@@ -110,6 +110,7 @@ const CmHeader = ({
         websitebuilder: false,
         notificationCenter: false,
         integrationsinmembernav: false,
+        signupforms: false,
     },
     siteName = 'Site',
     hasErrors,

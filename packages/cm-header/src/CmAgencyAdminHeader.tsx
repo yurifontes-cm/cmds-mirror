@@ -103,6 +103,7 @@ const CmAgencyAdminHeader = ({
         marketingmonitor: false,
         websitebuilder: false,
         integrationsinmembernav: false,
+        signupforms: false,
     },
     siteName = 'Site',
     hasErrors,

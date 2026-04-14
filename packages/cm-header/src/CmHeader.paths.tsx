@@ -34,6 +34,12 @@ export const createSiteNavigationLinks = (clientId: string, permissions: Permiss
         qaOverride: 'lists-and-subscriber',
     },
     {
+        id: 'signupforms',
+        link: `/signup-forms/${clientId}`,
+        name: 'Signup forms',
+        qaOverride: 'signup-forms',
+    },
+    {
         id: 'insights',
         link: `/insights/${clientId}/`,
         name: 'Insights',
