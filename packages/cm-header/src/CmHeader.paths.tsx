@@ -126,7 +126,7 @@ export const memberNavigationLinks = (
     },
     {
         accountType: 'Agency',
-        divider: Boolean(permissions.integrationsinmembernav) ? false : true,
+        divider: Boolean(permissions?.integrationsinmembernav) ? false : true,
         permissions: ['admin'],
         id: 'customize',
         link: '/admin/customize/',
