@@ -42,7 +42,7 @@ export const createSiteNavigationLinks = (clientId: string, permissions: Permiss
         id: 'integrations',
         link: '/integrations/',
         name: 'Integrations',
-        showOverride: permissions.integrationsinmembernav ? false : undefined,
+        showOverride: permissions.integrations && !permissions.integrationsinmembernav,
     },
     {
         id: 'commerce',
