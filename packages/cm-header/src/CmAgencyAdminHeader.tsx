@@ -14,7 +14,7 @@ import {ExternalLayer} from './components/ExternalLayer';
 import {EmittedEvents} from './CmHeader.types';
 
 export interface CmAgencyAdminHeaderProps {
-     /** accountType - handled by the request  */
+    /** accountType - handled by the request  */
     accountType: AccountType;
     /** accountId - handled by the request  */
     accountId: string;
@@ -102,6 +102,7 @@ const CmAgencyAdminHeader = ({
         notificationCenter: false,
         marketingmonitor: false,
         websitebuilder: false,
+        integrationsinmembernav: false,
     },
     siteName = 'Site',
     hasErrors,
