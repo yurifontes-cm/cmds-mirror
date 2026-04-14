@@ -139,7 +139,7 @@ export const memberNavigationLinks = (
         divider: true,
         isFeatureFlagged: true,
         permissions: ['integrations', 'integrationsinmembernav'],
-        link: '/admin/integrations/',
+        link: '/integrations/',
         name: 'Integrations',
         id: 'integrations',
         qaHook: 'integrationstore',
