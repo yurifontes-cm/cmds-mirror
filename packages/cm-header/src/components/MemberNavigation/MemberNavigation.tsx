@@ -30,13 +30,18 @@ const MEMBER_MENU_ID = {
     [ACCOUNT_TYPES.agency]: 'agency-account-menu',
 };
 
-const getMemberLinks = (clientId: string, permissions: Permissions, onEventEmitted: (eventName: EmittedEvents) => void, accountType?: string): MemberNavigationLink[] => {
+const getMemberLinks = (
+    clientId: string,
+    permissions: Permissions,
+    onEventEmitted: (eventName: EmittedEvents) => void,
+    accountType?: string
+): MemberNavigationLink[] => {
     return memberNavigationLinks(clientId!, permissions!, onEventEmitted).filter(
         ({accountType: itemAccountType, permissions: linkPermissions, exclusions, isFeatureFlagged}) => {
             const isSameLinkType = !itemAccountType || itemAccountType === accountType;
 
-            const hasAccess = (!isFeatureFlagged &&
-                permissions.admin) ||
+            const hasAccess =
+                (!isFeatureFlagged && permissions.admin) ||
                 linkPermissions.every((permission) => {
                     return permissions[permission] as boolean;
                 });
@@ -50,10 +55,9 @@ const getMemberLinks = (clientId: string, permissions: Permissions, onEventEmitt
     );
 };
 
-
 const getNormalizedAccountType = (accountType: string) => {
     return accountType !== 'Direct' ? 'Agency' : 'Direct';
-}
+};
 
 interface MemberNavigation {
     customSlot?: React.ReactNode;
@@ -94,7 +98,7 @@ const MemberNavigation = ({customSlot, onEventEmitted}: MemberNavigation) => {
 
     const closeMenu = () => {
         setActive(false);
-    }
+    };
 
     const seekItem = (event: KeyboardEvent) => {
         event!.preventDefault();
@@ -153,17 +157,17 @@ const MemberNavigation = ({customSlot, onEventEmitted}: MemberNavigation) => {
                         <NotificationInbox actions={notificationsActions} notifications={notifications} />
                     </li>
                 )}
-                {hasSearchAccess && (<li>
-                    <QuickMenuSearchButton onEmitEvent={onEventEmitted} isDirect={isDirect} />
-                </li>)}
-                {customSlot
-                    ? <li className="cmds-member-navigation__custom-slot">
-                        {customSlot}
+                {hasSearchAccess && (
+                    <li>
+                        <QuickMenuSearchButton onEmitEvent={onEventEmitted} isDirect={isDirect} />
                     </li>
-                : null}
+                )}
+                {customSlot ? <li className="cmds-member-navigation__custom-slot">{customSlot}</li> : null}
                 <li>
                     <div className="cmds-member-navigation__drop-down-menu-container" id={MEMBER_MENU_ID[accountType!]}>
-                        <HotKeys keyMap={{OPEN: ['ArrowDown', 'Enter', 'Space'], CLOSE: ['Tab', 'Shift+Tab', 'Escape']}} handlers={{OPEN: enterMenu, CLOSE: closeMenu}}>
+                        <HotKeys
+                            keyMap={{OPEN: ['ArrowDown', 'Enter', 'Space'], CLOSE: ['Tab', 'Shift+Tab', 'Escape']}}
+                            handlers={{OPEN: enterMenu, CLOSE: closeMenu}}>
                             <AvatarMenuButton isActive={isActive} ref={trigger} onClick={toggleActive} />
                         </HotKeys>
 
@@ -219,7 +223,11 @@ const MemberNavigation = ({customSlot, onEventEmitted}: MemberNavigation) => {
                                                 ],
                                             }}>
                                             <div ref={menuPanel}>
-                                                <MemberMenu onEventEmitted={onEventEmitted} onClickMenu={closeMenu} links={links} />
+                                                <MemberMenu
+                                                    onEventEmitted={onEventEmitted}
+                                                    onClickMenu={closeMenu}
+                                                    links={links}
+                                                />
                                             </div>
                                         </HotKeys>
                                     </ReactClickOutside>{' '}

@@ -6,7 +6,7 @@ import React from 'react';
 import {CogIcon} from '@cmds/icon';
 import {Permissions, EmittedEvents} from './CmHeader.types';
 
-export const createSiteNavigationLinks = (clientId: string) => [
+export const createSiteNavigationLinks = (clientId: string, permissions: Permissions) => [
     {
         id: 'overview',
         link: `/overview/${clientId}`,
@@ -34,6 +34,12 @@ export const createSiteNavigationLinks = (clientId: string) => [
         qaOverride: 'lists-and-subscriber',
     },
     {
+        id: 'signupforms',
+        link: `/signup-forms/${clientId}`,
+        name: 'Signup forms',
+        qaOverride: 'signup-forms',
+    },
+    {
         id: 'insights',
         link: `/insights/${clientId}/`,
         name: 'Insights',
@@ -42,6 +48,7 @@ export const createSiteNavigationLinks = (clientId: string) => [
         id: 'integrations',
         link: '/integrations/',
         name: 'Integrations',
+        showOverride: permissions.integrations && !permissions.integrationsinmembernav,
     },
     {
         id: 'commerce',
@@ -125,12 +132,23 @@ export const memberNavigationLinks = (
     },
     {
         accountType: 'Agency',
-        divider: true,
+        divider: Boolean(permissions?.integrationsinmembernav) ? false : true,
         permissions: ['admin'],
         id: 'customize',
         link: '/admin/customize/',
         name: 'Customize',
         qaHook: 'Customize',
+        exclusions: [],
+    },
+    {
+        accountType: 'Agency',
+        divider: true,
+        isFeatureFlagged: true,
+        permissions: ['integrations', 'integrationsinmembernav'],
+        link: '/integrations/',
+        name: 'Integrations',
+        id: 'integrations',
+        qaHook: 'integrationstore',
         exclusions: [],
     },
     {
@@ -219,7 +237,11 @@ interface AgencyAdminLink {
 }
 
 // passing clientId to make it possible for clientId in route
-export const createAgencyAdminLinks = (accountId: string, clientId: string, permissions: Permissions): AgencyAdminLink[] => {
+export const createAgencyAdminLinks = (
+    accountId: string,
+    clientId: string,
+    permissions: Permissions
+): AgencyAdminLink[] => {
     return [
         {
             link: `/gettingstarted/account/${accountId}/${clientId}`,
@@ -308,7 +330,10 @@ export const createRefreshAgencySiteSmallScreenNavigationSecondaryLinks = (clien
     },
 ];
 
-export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: string, permissions: Permissions): AgencySecondaryLink[] => [
+export const createRefreshedAgencySiteNavigationSecondaryLinks = (
+    clientId: string,
+    permissions: Permissions
+): AgencySecondaryLink[] => [
     {
         link: `/admin/settings/${clientId}/clientdetails`,
         name: 'Client details',

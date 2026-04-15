@@ -3,7 +3,14 @@ import {AgencyHeader} from './components/Agency/AgencyHeader';
 import {DirectHeader} from './components/Direct/DirectHeader';
 import './CmHeader.scss';
 import {CHROME_OPTIONS_TYPES, ACCOUNT_TYPES} from './CmHeader.constants';
-import {Notification, Permissions, NotificationInboxActions, AccountType, Client, EmittedEvents} from './CmHeader.types';
+import {
+    Notification,
+    Permissions,
+    NotificationInboxActions,
+    AccountType,
+    Client,
+    EmittedEvents,
+} from './CmHeader.types';
 import {ActivePage} from './CmHeader.types';
 import {ActiveLayerContextProvider} from './ActiveLayerContext';
 import {HeaderUserDataProvider} from './HeaderUserDataContext';
@@ -14,7 +21,7 @@ import {SkipLinks} from './components/SkipLinks/SkipLinks';
 import {ExternalLayer} from './components/ExternalLayer';
 
 export interface CmHeaderProps {
-     /** accountType - handled by the request  */
+    /** accountType - handled by the request  */
     accountType: AccountType;
     /** accountId - handled by the request  */
     accountId: string;
@@ -102,6 +109,8 @@ const CmHeader = ({
         marketingmonitor: false,
         websitebuilder: false,
         notificationCenter: false,
+        integrationsinmembernav: false,
+        signupforms: false,
     },
     siteName = 'Site',
     hasErrors,
@@ -116,7 +125,7 @@ const CmHeader = ({
 
     const lowerCaseChromeOptions = chromeOptions ? chromeOptions.toLowerCase() : chromeOptions;
 
-    const {search} = normalizedPermissions
+    const {search} = normalizedPermissions;
 
     const headerUserData = {
         accountId,

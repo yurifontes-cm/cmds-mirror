@@ -1,7 +1,7 @@
 import React from 'react';
 import './Preview.css';
 import {CmHeader} from '../src';
-import {CmAgencyAdminHeader} from '../src/CmAgencyAdminHeader'
+import {CmAgencyAdminHeader} from '../src/CmAgencyAdminHeader';
 import '../src/CmHeader.scss';
 import {staticExamples} from './StaticExamples';
 
@@ -153,7 +153,11 @@ const controls = [
             {
                 name: 'Website builder',
                 id: 'websitebuilder',
-            }
+            },
+            {
+                name: 'Signup Forms',
+                id: 'signupforms',
+            },
         ],
     },
     {
@@ -316,7 +320,15 @@ const controls = [
             {
                 id: 'websitebuilder',
                 name: 'websitebuilder',
-            }
+            },
+            {
+                id: 'integrationsinmembernav',
+                name: 'Integrations in Member Nav',
+            },
+            {
+                id: 'signupforms',
+                name: 'Signup Forms',
+            },
         ],
     },
     {
@@ -381,6 +393,8 @@ const controlSetup = {
         hasCustomZIndex: false,
         marketingmonitor: false,
         websitebuilder: false,
+        integrationsinmembernav: false,
+        signupforms: false,
     },
 };
 
@@ -397,10 +411,8 @@ const backgroundSettings: {[key: string]: string | undefined} = {
 };
 
 const Waffle = () => {
-    return (
-        <div style={{display: 'block', width: '24px', height: '24px', background: '#f0f'}} />
-    )
-}
+    return <div style={{display: 'block', width: '24px', height: '24px', background: '#f0f'}} />;
+};
 
 const InteractiveExample = ({controlState: exampleState}) => {
     const backgroundColor = backgroundSettings[exampleState.backgroundSetting];
@@ -413,10 +425,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const {hasCustomZIndex} = exampleState;
 
-    const layerObject = hasCustomZIndex ? {
-        '--cmds-g-header-zindex': 3,
-    } : {};
-
+    const layerObject = hasCustomZIndex
+        ? {
+              '--cmds-g-header-zindex': 3,
+          }
+        : {};
 
     return (
         <div style={{maxWidth: '770px', overflowX: 'scroll'}}>
@@ -446,6 +459,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             appSwitcher: exampleState.appSwitcher,
                             marketingmonitor: exampleState.marketingmonitor,
                             websitebuilder: exampleState.websitebuilder,
+                            integrationsinmembernav: exampleState.integrationsinmembernav,
+                            signupforms: exampleState.signupforms,
                         },
                         actions: {
                             actionOnNotification: () => {},
@@ -466,7 +481,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             ? 'https://secure.gravatar.com/avatar/c44f47e1f9bcc969d1b873aca4211c46?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60'
                             : '',
                         name: 'Christopher Wright',
-                        siteName: SITE_NAME[exampleState.siteName] ? SITE_NAME[exampleState.siteName] : 'Campaign Monitor',
+                        siteName: SITE_NAME[exampleState.siteName]
+                            ? SITE_NAME[exampleState.siteName]
+                            : 'Campaign Monitor',
                         onEventEmitted: (eventName) => {
                             console.log('eventName: ', eventName);
                             console.log('this was manually put here for the preview');
@@ -512,6 +529,8 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                             admin: exampleState.admin,
                             managefeatures: exampleState.managefeatures,
                             appSwitcher: exampleState.appSwitcher,
+                            integrationsinmembernav: exampleState.integrationsinmembernav,
+                            signupforms: exampleState.signupforms,
                         },
                         actions: {
                             actionOnNotification: () => {},
@@ -532,7 +551,9 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                             ? 'https://secure.gravatar.com/avatar/c44f47e1f9bcc969d1b873aca4211c46?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60'
                             : '',
                         name: 'Christopher Wright',
-                        siteName: SITE_NAME[exampleState.siteName] ? SITE_NAME[exampleState.siteName] : 'Campaign Monitor',
+                        siteName: SITE_NAME[exampleState.siteName]
+                            ? SITE_NAME[exampleState.siteName]
+                            : 'Campaign Monitor',
                         onEventEmitted: (eventName) => {
                             console.log('eventName: ', eventName);
                             console.log('this was manually put here for the preview');
@@ -555,7 +576,6 @@ const addControlSetup = (example) => {
 };
 
 const InteractiveAgencyAdminExample = ({controlState: exampleState}) => {
-
     const backgroundColor = backgroundSettings[exampleState.backgroundSetting];
 
     const clients = clientSetups[exampleState.clients];
@@ -567,51 +587,53 @@ const InteractiveAgencyAdminExample = ({controlState: exampleState}) => {
     return (
         <CmAgencyAdminHeader
             {...{
-            permissions: {
-                automation: exampleState.automation,
-                campaigns: exampleState.campaigns,
-                insights: exampleState.insights,
-                integrations: exampleState.insights,
-                overview: exampleState.overview,
-                subscribers: exampleState.subscribers,
-                transactional: exampleState.transactional,
-                commerce: exampleState.commerce,
-                notificationCenter: exampleState.notificationCenter,
-                setupguide: exampleState.setupguide,
-                agencyoverview: exampleState.agencyoverview,
-                templates: exampleState.templates,
-                clientsettingsrefresh: exampleState.clientsettingsrefresh,
-                smssettingspage: exampleState.smssettingspage,
-                chromeOptions: exampleState.chromeOptions,
-                isCommerceInNewTab: true,
-                admin: true,
-                managefeatures: exampleState.managefeatures,
-                appSwitcher: exampleState.appSwitcher,
-            },
-            actions: {
-                actionOnNotification: () => {},
-            },
-            customSlot: hasCustomSlot ? <Waffle /> : undefined,
-            notifications: notification,
-            accountId: '123',
-            active: exampleState.active,
-            clients,
-            accountType: exampleState.accountType,
-            backgroundColor,
-            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-            billingPlanSelected: !exampleState.hasViewPlans,
-            clientName: exampleState.hasLongName ? 'chrisw+agencytest@campaignmonitor.com' : 'chrisw',
-            clientId: '7A9C2FC7378FE3A5',
-            email: 'chrisw@campaignmonitor.com',
-            logoUrl: exampleState.hasLogo
-                ? 'https://secure.gravatar.com/avatar/c44f47e1f9bcc969d1b873aca4211c46?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60'
-                : '',
-            name: 'Christopher Wright',
-            siteName: SITE_NAME[exampleState.siteName] ? SITE_NAME[exampleState.siteName] : 'Campaign Monitor',
-        }} />
+                permissions: {
+                    automation: exampleState.automation,
+                    campaigns: exampleState.campaigns,
+                    insights: exampleState.insights,
+                    integrations: exampleState.insights,
+                    overview: exampleState.overview,
+                    subscribers: exampleState.subscribers,
+                    transactional: exampleState.transactional,
+                    commerce: exampleState.commerce,
+                    notificationCenter: exampleState.notificationCenter,
+                    setupguide: exampleState.setupguide,
+                    agencyoverview: exampleState.agencyoverview,
+                    templates: exampleState.templates,
+                    clientsettingsrefresh: exampleState.clientsettingsrefresh,
+                    smssettingspage: exampleState.smssettingspage,
+                    chromeOptions: exampleState.chromeOptions,
+                    isCommerceInNewTab: true,
+                    admin: true,
+                    managefeatures: exampleState.managefeatures,
+                    appSwitcher: exampleState.appSwitcher,
+                    integrationsinmembernav: exampleState.integrationsinmembernav,
+                    signupforms: exampleState.signupforms,
+                },
+                actions: {
+                    actionOnNotification: () => {},
+                },
+                customSlot: hasCustomSlot ? <Waffle /> : undefined,
+                notifications: notification,
+                accountId: '123',
+                active: exampleState.active,
+                clients,
+                accountType: exampleState.accountType,
+                backgroundColor,
+                billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                billingPlanSelected: !exampleState.hasViewPlans,
+                clientName: exampleState.hasLongName ? 'chrisw+agencytest@campaignmonitor.com' : 'chrisw',
+                clientId: '7A9C2FC7378FE3A5',
+                email: 'chrisw@campaignmonitor.com',
+                logoUrl: exampleState.hasLogo
+                    ? 'https://secure.gravatar.com/avatar/c44f47e1f9bcc969d1b873aca4211c46?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60'
+                    : '',
+                name: 'Christopher Wright',
+                siteName: SITE_NAME[exampleState.siteName] ? SITE_NAME[exampleState.siteName] : 'Campaign Monitor',
+            }}
+        />
     );
-}
-
+};
 
 const adminAgencyControlSetup = {
     controls,
@@ -646,7 +668,6 @@ const adminAgencyControlSetup = {
         hasCustomZIndex: false,
     },
 };
-
 
 const examples = [
     {

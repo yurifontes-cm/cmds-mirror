@@ -21,7 +21,8 @@ import {TakeoverAgencyClientNavigation} from '../Agency/TakeoverAgencyClientNavi
 const shouldShowIndicator = (permissions: Permissions, pageId: string, active: ActivePage): boolean =>
     Boolean(pageId === 'overview' && permissions.setupguide && active !== 'overview');
 
-const shouldOpenInNewTab = (permissions: Permissions, id: string): boolean => id === NAVIGATION_PAGE.commerce && permissions?.isCommerceInNewTab;
+const shouldOpenInNewTab = (permissions: Permissions, id: string): boolean =>
+    id === NAVIGATION_PAGE.commerce && permissions?.isCommerceInNewTab;
 
 const shouldDisplayAlternativeSettings = (permissions: Permissions) => {
     return permissions.clientsettingsrefresh;
@@ -39,8 +40,8 @@ type NavigationLink = {
 };
 
 const getNavigationLinks = (clientId: string, permissions: Permissions) => {
-    return createSiteNavigationLinks(clientId!).filter(({id}) => {
-        return Boolean(permissions![id]);
+    return createSiteNavigationLinks(clientId!, permissions).filter(({id, showOverride}) => {
+        return Boolean(showOverride ?? permissions![id]);
     });
 };
 
@@ -90,7 +91,9 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
 
     const siteLinksWithPermissions = getNavigationLinks(clientId!, permissions!);
 
-    const agencyClientSubNavigation = !isDirectAccount ? getAgencyClientSubNavigationLinks(clientId!, permissions!) : undefined;
+    const agencyClientSubNavigation = !isDirectAccount
+        ? getAgencyClientSubNavigationLinks(clientId!, permissions!)
+        : undefined;
 
     const agencyClientSmallScreenSubNavigation = shouldDisplayAlternativeSettings(permissions!)
         ? getAgencyRefreshSiteSmallSubNavigationLinks(clientId!, permissions!)
@@ -142,7 +145,10 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
                     {shouldDisplayAlternativeSettings(permissions!) ? (
                         <SettingsMenu links={getAgencyRefreshedSubNavigationLinks(clientId!, permissions!)} />
                     ) : (
-                        <nav aria-label="Sub navigation" className="qa-agency-secondary-links cmds-site-navigation__large-screen-wrapper" role="navigation">
+                        <nav
+                            aria-label="Sub navigation"
+                            className="qa-agency-secondary-links cmds-site-navigation__large-screen-wrapper"
+                            role="navigation">
                             <ul className="cmds-header__site-navigation-secondary">
                                 {agencyClientSubNavigation!.map(({name: linkName, link, qaHook, id}, index) => {
                                     return (
@@ -174,5 +180,5 @@ export {
     getNavigationLinks,
     getAgencyClientSubNavigationLinks,
     getAgencyRefreshSiteSmallSubNavigationLinks,
-    getAgencyRefreshedSubNavigationLinks
+    getAgencyRefreshedSubNavigationLinks,
 };

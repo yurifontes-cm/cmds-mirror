@@ -1,6 +1,6 @@
 {
   "name": "@cmds/cm-header",
-  "version": "25.5.0",
+  "version": "25.6.0",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -11,8 +11,8 @@
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js --env=jsdom --testURL=\"http://localhost\"",
-    "prepublishOnly": "npx rimraf dist && tsc && npx webpack -p --config ../../build/base.js",
-    "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
+    "prepublishOnly": "export NODE_OPTIONS=--openssl-legacy-provider npx rimraf dist && npx tsc && npx webpack -p --config ../../build/base.js",
+    "preview": "NODE_OPTIONS=--openssl-legacy-provider npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
     "vite:preview": "npx vite --config vite.preview-config.ts",
     "start": "npm run preview",
     "proxy": "proxyrep",

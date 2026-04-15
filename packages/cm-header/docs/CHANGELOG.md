@@ -1,3 +1,8 @@
+#### 25.6.0 (15 Apr 2026)
+* Remove: Removed Integrations link from the header.
+* Add: Add Signup Forms link to the header.
+* Add: Add Integrations link to the members nav for agencys.
+
 #### 25.5.0 (09 Dec 2025)
 * Add: Added Websites link to the header.
 
