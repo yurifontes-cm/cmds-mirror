@@ -1,0 +1,17 @@
+{
+  "name": "@cmds/mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for converting Figma designs into CMDS-compatible React frontends",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "cmds-mcp": "index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test index.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.10.1"
+  }
+}
