@@ -17,14 +17,15 @@ export type ActivePage =
     | 'client-settings'
     | 'customize'
     | 'marketingmonitor'
-    | 'websitebuilder';
+    | 'websitebuilder'
+    | 'signupforms';
 
 export interface Active {
     union: ActivePage;
 }
 
 const NoOpComponent = (props: Active) => {
-    return <div />
-}
+    return <div />;
+};
 
 export {NoOpComponent};
