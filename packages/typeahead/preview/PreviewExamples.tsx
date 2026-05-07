@@ -122,6 +122,10 @@ const controls = [
                 name: 'Disabled',
                 id: 'isDisabled',
             },
+            {
+                name: 'Force open',
+                id: 'isOpen',
+            },
         ],
     },
     {
@@ -278,6 +282,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 label="Default typeahead"
                 description={exampleState.hasDescription ? `We like to type ahead` : undefined}
                 hideLabel={!exampleState.hasLabel}
+                menuIsOpen={exampleState.isOpen}
                 labelSlot={exampleState.hasLabelSlot ? <Tooltip
                     id="colorpicker-label-tooltip"
                     position="top-center"
