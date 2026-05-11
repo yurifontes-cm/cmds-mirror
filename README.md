@@ -110,7 +110,7 @@ Prerequisite
  * Install [np](https://github.com/sindresorhus/np) version 3.0.4 - We use this version due to later versions not working with nexus/our network.
 * Go to secret server, look in Eng and look up NPM Publish. Or just go directly with [this link](https://campmon.com/SecretServer/app/#/secret/4493/general)
 
-```code ~/.npmrc```
+```code ~/.npmrc (Node 16)```
 
 Paste the following in the file:
 ```
@@ -122,8 +122,20 @@ _auth=<AUTH KEY GOES HERE>
 package-lock=false
 registry=https://nexus.dev.engr.cm/nexus/content/groups/npm-all
 ```
+
 - Replace anything with my name or email prefix to yours
 - Ensure you've installed np@3.0.4 globally (make sure you use npm and not yarn for this global install as it appears to matter, and also ensure you're on the LTS version of Node)
+
+We are in the process of switching to newer node versions in Node 18+ it will look like:
+
+```code ~/.npmrc (Node 18)```
+registry=https://nexus.dev.engr.cm/nexus/content/groups/npm-all/
+//nexus.dev.engr.cm/nexus/content/groups/npm-all/:_auth=<token>
+//nexus.dev.engr.cm/nexus/repository/cmds-components/:_auth=<token>
+//nexus.dev.engr.cm/nexus/content/groups/npm-all/:always-auth=true
+//nexus.dev.engr.cm/nexus/repository/cmds-components/:always-auth=true
+```
+This will require us to upgrade the prepublishOnly script.
 
 
 ### Performing the publish
