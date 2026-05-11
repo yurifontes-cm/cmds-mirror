@@ -54,7 +54,7 @@
   "dependencies": {
     "@cmds/checkbox": "16.0.0",
     "@cmds/css-internal": "12.10.0",
-    "@solar/react-preview-app": "^1.1.2"
+    "@solar/react-preview-app": "^3.0.0"
   },
   "devDependencies": {
     "@cmds/card-layout": "^0.3.0",
@@ -63,7 +63,7 @@
     "@cmds/overflow-menu": "^15.0.0",
     "@cmds/spinner": "^9.0.0",
     "@cmds/tooltip": "^14.0.0",
-    "@solar/react-checkbox": "^1.0.3",
+    "@solar/react-checkbox": "^2.0.0",
     "cross-env": "^7.0.3",
     "np": "3.0.4"
   },

@@ -53,7 +53,7 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/css-internal": "^12.11.0",
-    "@solar/react-preview-app": "^1.1.2"
+    "@solar/react-preview-app": "^3.0.0"
   },
   "devDependencies": {
     "cross-env": "^7.0.3"
