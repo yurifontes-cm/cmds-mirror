@@ -56,7 +56,8 @@
     "@solar/react-preview-app": "^3.0.0"
   },
   "devDependencies": {
-    "cross-env": "^7.0.3"
+    "cross-env": "^7.0.3",
+    "np": "3.0.4"
   },
   "peerDependencies": {
     "react": "^18.3.1"
