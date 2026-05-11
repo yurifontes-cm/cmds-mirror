@@ -53,8 +53,8 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/css-internal": "^12.11.0",
-    "@solar/react-preview-app": "^1.1.2",
-    "@solar/react-select": "^1.0.1"
+    "@solar/react-preview-app": "^3.0.0",
+    "@solar/react-select": "^2.0.0"
   },
   "peerDependencies": {
     "react": "^18.3.1"

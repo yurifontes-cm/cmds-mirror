@@ -46,7 +46,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@solar/react-preview-app": "^1.1.2"
+    "@solar/react-preview-app": "^3.0.0"
   },
   "peerDependencies": {
     "@cmds/form-hint": "8.0.0",
@@ -55,7 +55,7 @@
   "devDependencies": {
     "@cmds/css-internal": "^12.7.0",
     "@cmds/form-hint": "8.0.0",
-    "@solar/react-textarea": "^1.2.0",
+    "@solar/react-textarea": "^2.0.0",
     "cross-env": "^7.0.3",
     "np": "3.0.4",
     "prop-types": "^15.7.2"

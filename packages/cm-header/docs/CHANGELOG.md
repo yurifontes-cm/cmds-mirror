@@ -1,3 +1,6 @@
+#### 25.6.1 (20 Apr 2026)
+* Fix: Highlight signup forms when on signup forms.
+
 #### 25.6.0 (15 Apr 2026)
 * Remove: Removed Integrations link from the header.
 * Add: Add Signup Forms link to the header.

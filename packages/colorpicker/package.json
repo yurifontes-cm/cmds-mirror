@@ -61,7 +61,7 @@
     "@cm-utils/round": "^0.0.2",
     "@cm-utils/use-event-callback": "^0.0.2",
     "@cmds/css-internal": "^12.11.0",
-    "@solar/react-preview-app": "^1.1.2"
+    "@solar/react-preview-app": "^3.0.0"
   },
   "devDependencies": {
     "@cmds/tooltip": "^15.0.0",

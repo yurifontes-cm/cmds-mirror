@@ -54,7 +54,7 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/css-internal": "^13.0.1",
-    "@solar/react-preview-app": "^1.1.2"
+    "@solar/react-preview-app": "^3.0.0"
   },
   "devDependencies": {
     "@cmds/button": "^27.1.0",
