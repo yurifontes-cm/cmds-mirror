@@ -13,7 +13,7 @@
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
-    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.js && npx webpack -p --config ../../build/base.js",
+    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.js && NODE_OPTIONS=--openssl-legacy-provider npx webpack -p --config ../../build/base.js",
     "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
     "vite:preview": "npx vite --config vite.preview-config.ts",
     "tagreset": "node ../../build/tagreset.js --tagversion",

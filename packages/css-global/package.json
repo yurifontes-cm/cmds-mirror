@@ -15,7 +15,7 @@
     "lint:css": "cd ../.. && yarn run lint:css",
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
-    "prepublishOnly": "npx rimraf dist && npx webpack -p --config ../../build/basecss.js",
+    "prepublishOnly": "npx rimraf dist && NODE_OPTIONS=--openssl-legacy-provider npx webpack -p --config ../../build/basecss.js",
     "preview": "npx webpack-dev-server --env.dev --hot --watch --progress --config ../../build/preview.js --preset react",
     "vite:preview": "npx vite --config vite.preview-config.ts",
     "start": "npm run preview",
