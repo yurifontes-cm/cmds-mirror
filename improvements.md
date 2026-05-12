@@ -52,16 +52,6 @@ Once done, remove the `silenceDeprecations` block from both vite configs.
 
 Direct deps in root and `packages/website` that haven't shipped a release in 3+ years (last-publish dates as of 2026-05-13). Most are still functional, but unmaintained packages accumulate quiet incompatibilities with newer tooling — worth replacing or dropping as opportunity allows.
 
-### Drop entirely (modern alternatives are platform-native)
-
-- **`es7-object-polyfill`** (Oct 2019) — Polyfills `Object.entries`/`Object.values`. Both are baseline in every evergreen browser since 2017. Just delete.
-- **`resize-observer-polyfill`** (Dec 2018) — `ResizeObserver` is baseline in evergreen browsers since 2020. Just delete (the website uses it).
-- **`clipboard`** (May 2022) — clipboard.js. Replace with native `navigator.clipboard.writeText()` / `readText()` (baseline since 2021).
-- **`postcss-hexrgba`** (Jul 2022) — Converts `rgba(#ffffff, 0.5)` syntax to `rgba()`. Modern CSS supports 8-digit hex (`#ffffffaa`) directly in every browser since 2020 — rewrite call sites, drop the plugin.
-- **`@babel/plugin-proposal-object-rest-spread`** (Apr 2023, was-formerly-a-proposal) — Object rest/spread is part of ES2018. Handled automatically by `@babel/preset-env`. Drop.
-- **`@babel/plugin-proposal-class-properties`** (Apr 2023, ditto) — Class properties are part of ES2022. Handled automatically by `@babel/preset-env`. Drop.
-- **`raw-loader`** (Oct 2020) — Webpack 5 has `type: 'asset/source'` built in; vite has `?raw` imports. Inline `!raw-loader!` usages can be rewritten or replaced with the native asset type.
-
 ### Replace with a more current equivalent
 
 - **`react-hotkeys`** (Jul 2019) — Used by `cm-header` and the website. The maintained successors are [`react-hotkeys-hook`](https://github.com/JohannesKlauss/react-hotkeys-hook) (hook-based API, actively developed) or [`tinykeys`](https://github.com/jamiebuilds/tinykeys) (~700 bytes, framework-agnostic). Currently aliased to `react-hotkeys/es/index.js` in vite because the package's `module` field points at a broken CJS shim.

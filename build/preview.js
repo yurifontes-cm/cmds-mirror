@@ -11,7 +11,7 @@ const paths = {
     src: path.join(cwd, 'preview'),
 };
 
-const babelPlugins = ['@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'];
+const babelPlugins = [];
 
 const legacyBrowserList = ['last 2 versions'];
 

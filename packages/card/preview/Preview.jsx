@@ -1,6 +1,5 @@
 import React, {Component} from 'react';
 import {PreviewApp} from '@solar/react-preview-app';
-import 'es7-object-polyfill';
 import './Preview.css';
 
 

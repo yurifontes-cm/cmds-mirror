@@ -34,7 +34,6 @@ const externalPlugins = [
     'date-fns',
     'react-hotkeys',
     'react-focus-lock',
-    'es7-object-polyfill',
     // cmds
     '@cmds/datepicker',
     '@cmds/close-button',

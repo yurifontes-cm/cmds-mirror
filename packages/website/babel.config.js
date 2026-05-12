@@ -33,11 +33,7 @@ const config = {
                 '@babel/preset-react',
             ],
             sourceMap: 'inline',
-            plugins: [
-                moduleResolverPlugin,
-                '@babel/plugin-proposal-class-properties',
-                '@babel/plugin-proposal-object-rest-spread',
-            ],
+            plugins: [moduleResolverPlugin],
             // ignore: ['node_modules/(?!(@cm-utils/.+/.*?\\.js$))']
         },
     },
@@ -64,11 +60,7 @@ const config = {
         '@babel/preset-react',
     ],
 
-    plugins: [
-        moduleResolverPlugin,
-        '@babel/plugin-proposal-class-properties',
-        '@babel/plugin-proposal-object-rest-spread',
-    ],
+    plugins: [moduleResolverPlugin],
 };
 
 module.exports = config;

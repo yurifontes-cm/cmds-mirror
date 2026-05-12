@@ -7,7 +7,6 @@ const precss = require('precss');
 const postcssImport = require('postcss-import');
 const postcssFunction = require('postcss-functions');
 const postcssVars = require('postcss-advanced-variables');
-const postcssRgba = require('postcss-hexrgba');
 
 // Lightweight ANSI red helper so this CJS webpack config doesn't pull in
 // chalk 5 (ESM-only). Used only for postcss-function error output.
@@ -60,7 +59,6 @@ module.exports = function(env = 'dev') {
                                     plugins: [
                                         postcssImport({}),
                                         postcssVars(),
-                                        postcssRgba(),
                                         postcssFunction({
                                             functions: {
                                                 // all rems and ems will be converted to px here

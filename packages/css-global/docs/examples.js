@@ -1,8 +1,8 @@
 import React from 'react';
 import {GridLayout} from './GridLayout';
-import GridLayoutSrc from '!raw-loader!./GridLayout.js';
+import GridLayoutSrc from './GridLayout.js?raw';
 import {FixedHeaderLayout} from './FixedHeaderLayout';
-import FixedHeaderLayoutSrc from '!raw-loader!./FixedHeaderLayout.js';
+import FixedHeaderLayoutSrc from './FixedHeaderLayout.js?raw';
 
 export const examples = [
     {

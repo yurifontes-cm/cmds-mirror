@@ -4,7 +4,6 @@ import precss from 'precss';
 import postcssImport from 'postcss-import';
 import postcssFunction from 'postcss-functions';
 import postcssVars from 'postcss-advanced-variables';
-import postcssRgba from 'postcss-hexrgba';
 
 export default {
     ident: 'postcss',
@@ -12,7 +11,6 @@ export default {
     plugins: [
         postcssImport({}),
         postcssVars(),
-        postcssRgba(),
         postcssFunction({
             functions: {
                 toPx(value, debug) {
