@@ -1,6 +1,5 @@
 import chalk from 'chalk';
 import autoprefixer from 'autoprefixer';
-import precss from 'precss';
 import postcssImport from 'postcss-import';
 import postcssVars from 'postcss-advanced-variables';
 
@@ -52,7 +51,6 @@ export default {
         postcssImport({}),
         postcssVars(),
         customFunctions(cssFunctions),
-        precss(),
         autoprefixer({
             flexbox: 'no-2009',
             grid: false,

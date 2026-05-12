@@ -11,7 +11,6 @@ const getIfUtils = (env) => {
     };
 };
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const precss = require('precss');
 const postcssImport = require('postcss-import');
 const postcssVars = require('postcss-advanced-variables');
 
@@ -97,7 +96,6 @@ module.exports = function(env = 'dev') {
                                                 return pixel + 'px';
                                             },
                                         }),
-                                        precss(),
                                         autoprefixer({
                                             flexbox: 'no-2009',
                                             grid: false,
