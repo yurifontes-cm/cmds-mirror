@@ -30,7 +30,6 @@ const config = {
                 [
                     '@babel/preset-env',
                     {
-                        useBuiltIns: 'entry',
                         targets: {
                             browsers: ['> 1%', 'last 2 versions']
                         },
@@ -43,20 +42,6 @@ const config = {
                 testModuleResolvers,
                 '@babel/plugin-transform-class-properties'],
             ignore: ['node_modules/(?!(@cm-utils/.+/.*?\\.js$))'],
-        },
-        legacy: {
-            presets: [
-                [
-                    'env',
-                    {
-                        modules: false,
-                        useBuiltIns: 'entry',
-                        targets: {
-                            browsers: ['> 1%', 'last 2 versions'],
-                        },
-                    },
-                ],
-            ],
         },
     },
 
@@ -72,7 +57,6 @@ const config = {
             '@babel/preset-env',
             {
                 modules: false,
-                useBuiltIns: 'entry',
                 targets: {
                     browsers: ['last 2 versions'],
                 },
