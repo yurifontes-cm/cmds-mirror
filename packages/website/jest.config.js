@@ -12,6 +12,7 @@ module.exports = {
     },
     moduleNameMapper: {
         '^.+\\.(css|less|scss)$': 'identity-obj-proxy',
+        '^react-markdown$': '<rootDir>/__mocks__/react-markdown.js',
     },
     moduleFileExtensions: ['js', 'jsx', 'ts', 'tsx'],
     transform: {

@@ -38,6 +38,13 @@ export default defineConfig({
     server: {
         host: '0.0.0.0',
     },
+    css: {
+        // Strip legacy IE hacks (*zoom etc.) instead of failing the build —
+        // present in some older CMDS CSS source files.
+        lightningcss: {
+            errorRecovery: true,
+        },
+    },
     build: {
         outDir: 'dist',
         rollupOptions: {
