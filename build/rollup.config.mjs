@@ -1,19 +1,26 @@
-const {nodeResolve} = require('@rollup/plugin-node-resolve');
-const commonjs = require('@rollup/plugin-commonjs');
-const {terser} = require('rollup-plugin-terser');
-const babel = require('rollup-plugin-babel');
-const {visualizer} = require('rollup-plugin-visualizer');
-const ignoreImport = require('rollup-plugin-ignore-import');
-const path = require('path');
-const cwd = process.cwd();
-const peerDepsExternal = require('rollup-plugin-peer-deps-external');
+import {nodeResolve} from '@rollup/plugin-node-resolve';
+import commonjs from '@rollup/plugin-commonjs';
+import terser from '@rollup/plugin-terser';
+import {babel} from '@rollup/plugin-babel';
+import {visualizer} from 'rollup-plugin-visualizer';
+import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 
-const pkg = require(path.join(process.cwd(), 'package.json'));
+// Replace .scss/.css imports with an empty module — CSS is bundled separately via webpack.
+const ignoreStyles = () => ({
+    name: 'ignore-styles',
+    load(id) {
+        return /\.(scss|css)$/.test(id) ? 'export default undefined;' : null;
+    },
+});
+import path from 'path';
+import {readFileSync} from 'fs';
+
+const cwd = process.cwd();
+const pkg = JSON.parse(readFileSync(path.join(cwd, 'package.json'), 'utf8'));
 
 const output = path.join(cwd, pkg.module);
 const input = path.join(cwd, 'src/index.ts');
 
-// entry: path.join(paths.src, 'index.ts'),
 const extensions = ['.ts', '.tsx', '.mjs', '.js', '.jsx', '.json'];
 
 const externalPlugins = [
@@ -76,35 +83,29 @@ const externalPlugins = [
     '@cm-utils/react-toggle-active',
 ];
 
-module.exports = {
-        input,
-        // externalise cm utils for size benefit
-        external: externalPlugins,
-        plugins: [
-            peerDepsExternal(),
-            nodeResolve({
-                extensions,
-                skip: externalPlugins,
-            }),
-            ignoreImport({
-                // Ignore all .scss and .css file imports while building the bundle
-                extensions: ['.scss', '.css'],
-                body: 'export default undefined;'
-            }),
-            commonjs(),
-            babel({
-                extensions,
-            }),
-            terser(),
-           
-            visualizer({
-                filename: 'dist/stats.html',
-            }),
-        ],
-        output: [
-            {
-                file: output,
-                format: 'esm',
-            },
-        ],
-    };
+export default {
+    input,
+    external: externalPlugins,
+    plugins: [
+        peerDepsExternal(),
+        nodeResolve({
+            extensions,
+        }),
+        ignoreStyles(),
+        commonjs(),
+        babel({
+            extensions,
+            babelHelpers: 'bundled',
+        }),
+        terser(),
+        visualizer({
+            filename: 'dist/stats.html',
+        }),
+    ],
+    output: [
+        {
+            file: output,
+            format: 'esm',
+        },
+    ],
+};
