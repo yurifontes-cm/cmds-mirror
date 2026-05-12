@@ -4,7 +4,7 @@ BASEDIR=$(pwd)
 WEBPACK_CONFIG_BRIDGE="$BASEDIR/build/basecssbridge.js"
 WEBPACK_CONFIG="$BASEDIR/build/basecss.js"
 PKG="$1"
-LERNA="`npm bin`/lerna"
+LERNA="npx lerna"
 COMMAND1="rimraf ./dist && webpack --config $WEBPACK_CONFIG ."
 
 $LERNA exec --scope $PKG -- $COMMAND1

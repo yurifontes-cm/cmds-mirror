@@ -2,98 +2,61 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const path = require('path');
 const webpack = require('webpack');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
+const NodePolyfillPlugin = require('node-polyfill-webpack-plugin');
 
 const fontRule = {
-    type: 'javascript/auto',
-    use: [
-        {
-            loader: 'file-loader',
-            options: {
-                esModule: false,
-                name: '[name].[ext]',
-                outputPath: '/',
-                publicPath: '/',
-            },
-        },
-    ],
-
     test: /\.(otf|ttf|eot|woff|woff2)$/,
+    type: 'asset/resource',
+    generator: {
+        filename: '[name][ext]',
+        publicPath: '/',
+    },
 };
 
-// images
 const imageRule = {
-    type: 'javascript/auto',
-    use: [
-        {
-            loader: 'file-loader',
-            options: {
-                name: '[name].[ext]',
-            },
-        },
-    ],
     test: /\.(png|jpg|jpeg|gif|ico|svg)$/,
+    type: 'asset/resource',
+    generator: {
+        filename: '[name][ext]',
+    },
 };
-// css
+
 const cssRule = {
     test: /\.(scss|css)$/,
     use: [
-        'css-hot-loader',
         MiniCssExtractPlugin.loader,
         {
             loader: 'css-loader',
             options: {
                 modules: false,
                 url: false,
-              },
+            },
         },
-        {
-            loader: 'postcss-loader',
-        },
+        'postcss-loader',
     ],
 };
 
-
 module.exports = function() {
-
-
     return {
         devServer: {
             compress: true,
-            disableHostCheck: true,
+            allowedHosts: 'all',
             host: '0.0.0.0',
-            contentBase: path.join(__dirname, 'dist'),
-            // Fallback to '/index.html' for SPA's
-            historyApiFallback: true,
-            // Error overlay for console errors
-            overlay: true,
-            watchOptions: {
-                ignored: /node_modules/,
+            static: {
+                directory: path.join(__dirname, 'dist'),
             },
+            historyApiFallback: true,
             hot: true,
-            inline: true,
             open: true,
-            watchContentBase: false,
-            stats: {
-                assets: false,
-                chunks: false,
-                colors: false,
-                errors: true,
-                errorDetails: true,
-                hash: false,
-                version: false,
-                timings: false,
-                modules: false,
-                reasons: false,
-                children: false,
-                performance: false,
-                source: false,
-                publicPath: false,
-                warnings: false,
+            client: {
+                overlay: true,
             },
         },
+        watchOptions: {
+            ignored: /node_modules/,
+        },
         devtool: 'source-map',
-        entry: ['react-hot-loader/patch', './src/index.jsx'],
+        entry: './src/index.jsx',
         mode: 'development',
         output: {
             chunkFilename: '[name].bundle.js',
@@ -158,7 +121,7 @@ module.exports = function() {
                 },
                 {
                     test: /\.md$/,
-                    use: 'raw-loader',
+                    type: 'asset/source',
                 },
                 imageRule,
                 fontRule,

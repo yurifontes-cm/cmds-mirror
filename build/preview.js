@@ -11,33 +11,7 @@ const paths = {
     src: path.join(cwd, 'preview'),
 };
 
-const preactPluginSet = [
-    [
-        'module-resolver',
-        {
-            alias: {
-                react: 'preact-compat',
-                'react-dom': 'preact-compat',
-                // Not necessary unless you consume a module using `createClass`
-                'create-react-class': 'preact-compat/lib/create-react-class',
-                // Not necessary unless you consume a module requiring `react-dom-factories`
-                'react-dom-factories': 'preact-compat/lib/react-dom-factories',
-            },
-            root: ['.'],
-        },
-    ],
-];
-
-const {argv} = process;
-const [preset] = argv.slice(-1);
-
-const getPlugins = (presetType) => {
-    return presetType === 'preact' ? preactPluginSet : [];
-};
-
-const defaultPluginSet = ['@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'];
-
-const configuredPlugins = [...defaultPluginSet, ...getPlugins(preset), 'react-hot-loader/babel'];
+const babelPlugins = ['@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'];
 
 const legacyBrowserList = ['last 2 versions'];
 
@@ -78,7 +52,7 @@ const javascriptRule = {
         loader: 'babel-loader',
         options: configureBabel({
             browsers: legacyBrowserList,
-            plugins: configuredPlugins,
+            plugins: babelPlugins,
         }),
     },
 };
@@ -87,12 +61,8 @@ const cssRule = {
     test: /\.(s|p)?css$/,
     use: [
         MiniCssExtractPlugin.loader,
-        {
-            loader: 'css-loader',
-        },
-        {
-            loader: 'postcss-loader',
-        },
+        'css-loader',
+        'postcss-loader',
     ],
 };
 
@@ -115,108 +85,76 @@ const pluginBaseConfiguration = {
     },
 };
 
-const baseConfiguration = {
-    devServer: {
-        compress: true,
-        hot: true,
-        inline: true,
-        open: true,
-        disableHostCheck: true,
-        host: '0.0.0.0',
-        overlay: true,
-        stats: {
-            assets: false,
-            cached: false,
-            cachedAssets: false,
-            children: false,
-            chunks: false,
-            chunkModules: false,
-            chunkOrigins: false,
-            colors: false,
-            depth: false,
-            entrypoints: false,
-            errors: false,
-            errorDetails: false,
-            hash: false,
-            maxModules: 0,
-            modules: false,
-            performance: false,
-        },
-        watchContentBase: false,
-        watchOptions: {
-            aggregateTimeout: 50,
-            ignored: /node_modules/,
-        },
-    },
-    optimization: {
-        
-        splitChunks: {
-            cacheGroups: {
-                commons: {
-                    test: /[\\/]node_modules[\\/]/,
-                    name: 'vendors',
-                    chunks: 'all',
-                },
-            },
-        },
-    },
-    stats: {
-        colors: false,
-        hash: false,
-        timings: false,
-        assets: false,
-        chunks: false,
-        chunkModules: false,
-        modules: false,
-        children: false,
-    },
-    resolve: {
-        extensions: ['.js', '.jsx', '.css', '.ts', '.tsx', '.mjs'],
-    },
-    module: {
-        rules: [
-            {
-                test: /\.mjs$/,
-                include: /node_modules/,
-                type: 'javascript/auto'
-            },
-            {
-                loader: 'file-loader',
-                options: {
-                    name: '[name].[ext]',
-                    // outputPath: '/',
-                    // publicPath: '/',
-                },
-                test: /\.(otf|ttf|eot|woff|woff2)$/,
-            }, javascriptRule, cssRule],
-    },
-};
-
 module.exports = function(env = 'dev') {
     const {ifProd} = getIfUtils(env);
 
     return {
-        ...baseConfiguration,
         context: paths.src,
         devServer: {
-            ...baseConfiguration.devServer,
+            compress: true,
+            hot: true,
+            open: true,
+            allowedHosts: 'all',
+            host: '0.0.0.0',
+            port: 5001,
+            client: {
+                overlay: true,
+            },
+            devMiddleware: {
+                publicPath: '/',
+            },
             historyApiFallback: {
                 index: '/',
             },
-            port: 5001,
-            publicPath: '/',
         },
-        devtool: ifProd ? 'none' : 'cheap-source-map',
-        entry: ['@cm-utils/polyfills', 'react-hot-loader/patch', './index.js'],
+        watchOptions: {
+            aggregateTimeout: 50,
+            ignored: /node_modules/,
+        },
+        optimization: {
+            splitChunks: {
+                cacheGroups: {
+                    commons: {
+                        test: /[\\/]node_modules[\\/]/,
+                        name: 'vendors',
+                        chunks: 'all',
+                    },
+                },
+            },
+        },
+        stats: {
+            colors: false,
+            hash: false,
+            timings: false,
+            assets: false,
+            chunks: false,
+            chunkModules: false,
+            modules: false,
+            children: false,
+        },
+        resolve: {
+            extensions: ['.js', '.jsx', '.css', '.ts', '.tsx', '.mjs'],
+        },
+        devtool: ifProd() ? false : 'cheap-source-map',
+        entry: ['@cm-utils/polyfills', './index.js'],
         mode: 'development',
         module: {
-            rules: [{
-                loader: 'file-loader',
-                options: {
-                    name: '[name].[ext]',
+            rules: [
+                {
+                    test: /\.mjs$/,
+                    include: /node_modules/,
+                    type: 'javascript/auto',
                 },
-                test: /\.(otf|ttf|eot|woff|woff2)$/,
-                }, cssRule, javascriptRule,],
+                {
+                    test: /\.(otf|ttf|eot|woff|woff2)$/,
+                    type: 'asset/resource',
+                    generator: {
+                        filename: '[name][ext]',
+                    },
+                },
+                cssRule,
+                javascriptRule,
+            ],
         },
         output: {
             chunkFilename: '[name].bundle.js',

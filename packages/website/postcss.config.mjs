@@ -1,14 +1,13 @@
-const autoprefixer = require('autoprefixer');
-const precss = require('precss');
-const postcssImport = require('postcss-import');
-const postcssFunction = require('postcss-functions');
-const postcssVars = require('postcss-advanced-variables');
-const postcssRgba = require('postcss-hexrgba');
-const chalk = require('chalk');
+import chalk from 'chalk';
+import autoprefixer from 'autoprefixer';
+import precss from 'precss';
+import postcssImport from 'postcss-import';
+import postcssFunction from 'postcss-functions';
+import postcssVars from 'postcss-advanced-variables';
+import postcssRgba from 'postcss-hexrgba';
 
-module.exports = {
+export default {
     ident: 'postcss',
-    parser: 'postcss-scss',
     plugins: [
         postcssImport({}),
         postcssVars(),
@@ -34,7 +33,7 @@ module.exports = {
                     return value / 16 + 'rem';
                 },
                 toEm(value, debug) {
-                    if (isNaN(value, debug)) {
+                    if (isNaN(value)) {
                         console.log(chalk.red('Error: Broken em function call'));
                         console.log(chalk.red('Value: ', value));
                         console.log(chalk.red('Debug: ', debug));

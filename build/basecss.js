@@ -1,16 +1,8 @@
 const webpack = require('webpack');
 const path = require('path');
-const package = require(path.join(process.cwd(), 'package.json'));
-const {getIfUtils, removeEmpty} = require('webpack-config-utils');
-const autoprefixer = require('autoprefixer');
+const {getIfUtils} = require('webpack-config-utils');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const precss = require('precss');
-const postcssImport = require('postcss-import');
-const postcssFunction = require('postcss-functions');
-const postcssVars = require('postcss-advanced-variables');
-const postcssRgba = require('postcss-hexrgba');
-const chalk = require('chalk');
 
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
@@ -20,9 +12,7 @@ module.exports = function(env = 'dev') {
     const {ifProd, ifNotProd, ifDev} = getIfUtils(env);
 
     return {
-        // entry: {
-        //     // Based on the cwd
-        // },
+        entry: './src/index',
 
         devtool: false,
 
@@ -32,9 +22,9 @@ module.exports = function(env = 'dev') {
             rules: [
                 {
                     test: /\.(ttf|eot|woff|woff2)$/,
-                    loader: 'file-loader',
-                    options: {
-                        name: 'fonts/[name].[ext]',
+                    type: 'asset/resource',
+                    generator: {
+                        filename: 'fonts/[name][ext]',
                     },
                 },
                 {
@@ -42,7 +32,7 @@ module.exports = function(env = 'dev') {
                     use: [
                         {
                             loader: 'babel-loader',
-                            query: {
+                            options: {
                                 cacheDirectory: true,
                             },
                         },
@@ -51,14 +41,9 @@ module.exports = function(env = 'dev') {
                 {
                     test: /\.scss$/,
                     use: [
-                        'css-hot-loader',
                         MiniCssExtractPlugin.loader,
-                        {
-                            loader: 'css-loader',
-                        },
-                        {
-                            loader: 'postcss-loader',
-                        },
+                        'css-loader',
+                        'postcss-loader',
                     ],
                 },
             ],
@@ -76,42 +61,39 @@ module.exports = function(env = 'dev') {
 
         output: {
             filename: 'index.js',
-            libraryTarget: 'commonjs',
+            library: {type: 'commonjs'},
             path: paths.dist,
         },
 
         plugins: [
-            new CopyWebpackPlugin([
-                {
-                    from: {
-                        glob: `${process.cwd()}/**/**/**/*.scss`,
-                        dot: true,
+            new CopyWebpackPlugin({
+                patterns: [
+                    {
+                        from: `${process.cwd()}/**/**/**/*.scss`,
+                        to: path.join(process.cwd(), 'dist'),
+                        globOptions: {dot: true},
+                        noErrorOnMissing: true,
                     },
-                    to: path.join(process.cwd(), 'dist'),
-                },
-                {
-                    from: {
-                        glob: `${process.cwd()}/src/grid.scss`,
-                        dot: true,
+                    {
+                        from: `${process.cwd()}/src/grid.scss`,
+                        to: 'grid.scss',
+                        globOptions: {dot: true},
+                        noErrorOnMissing: true,
                     },
-                    to: 'grid.scss',
-                },
-                {
-                    from: {
-                        glob: `${process.cwd()}/cmds-csslibrary.code-snippets`,
-                        dot: true,
+                    {
+                        from: `${process.cwd()}/cmds-csslibrary.code-snippets`,
+                        to: 'cmds-csslibrary.code-snippets',
+                        globOptions: {dot: true},
+                        noErrorOnMissing: true,
                     },
-                    to: 'cmds-csslibrary.code-snippets'
-                }
-            ]),
+                ],
+            }),
             new MiniCssExtractPlugin({
                 filename: `cmds.css`,
             }),
 
             new webpack.DefinePlugin({
-                'process.env': {
-                    NODE_ENV: '"production"',
-                },
+                'process.env.NODE_ENV': JSON.stringify('production'),
             }),
         ],
     };

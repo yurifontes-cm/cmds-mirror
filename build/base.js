@@ -1,7 +1,6 @@
 const webpack = require('webpack');
 const path = require('path');
 const {getIfUtils} = require('webpack-config-utils');
-const autoprefixer = require('autoprefixer');
 const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
@@ -15,32 +14,27 @@ const paths = {
 
 module.exports = function(env = 'dev') {
     const {ifProd, ifNotProd, ifDev} = getIfUtils(env);
-    const fileHash = function(type = 'chunkhash', ext = 'js') {
-        return ifNotProd() ? `[name].${ext}` : `[name]-[${type}:8].${ext}`;
-    };
 
     return {
-        // entry: {
-        //     // Based on the cwd
-        // },
+        entry: './src/index',
 
         devtool: false,
 
-        mode: ifProd ? 'production' : 'development',
+        mode: ifProd() ? 'production' : 'development',
 
         module: {
             rules: [
                 {
                     test: /\.mjs$/,
                     include: /node_modules/,
-                    type: 'javascript/auto'
+                    type: 'javascript/auto',
                 },
                 {
                     test: /\.(t|j)sx?$/,
                     use: [
                         {
                             loader: 'babel-loader',
-                            query: {
+                            options: {
                                 cacheDirectory: true,
                             },
                         },
@@ -49,26 +43,24 @@ module.exports = function(env = 'dev') {
                 },
                 {
                     test: /\.(ttf|eot|woff|woff2)$/,
-                    loader: 'file-loader',
-                    options: {
-                        name: 'fonts/[name].[ext]',
+                    type: 'asset/resource',
+                    generator: {
+                        filename: 'fonts/[name][ext]',
                     },
                 },
                 {
-                    loader: 'url-loader?limit=2097152', // 2MB file limit
                     test: /\.(gif|png|jpg)$/,
+                    type: 'asset',
+                    parser: {
+                        dataUrlCondition: {maxSize: 2097152}, // 2MB
+                    },
                 },
                 {
                     test: /\.(s|p)css$/,
                     use: [
-                        'css-hot-loader',
                         MiniCssExtractPlugin.loader,
-                        {
-                            loader: 'css-loader',
-                        },
-                        {
-                            loader: 'postcss-loader',
-                        },
+                        'css-loader',
+                        'postcss-loader',
                     ],
                 },
             ],
@@ -84,7 +76,7 @@ module.exports = function(env = 'dev') {
             moment: 'moment',
             idb: 'idb',
             md5: 'md5',
-            'react-spring':'react-spring',
+            'react-spring': 'react-spring',
             'date-fns': 'date-fns',
             'react-hotkeys': 'react-hotkeys',
             'react-focus-lock': 'react-focus-lock',
@@ -142,7 +134,7 @@ module.exports = function(env = 'dev') {
 
         output: {
             filename: 'index.js',
-            libraryTarget: 'commonjs',
+            library: {type: 'commonjs'},
             path: paths.dist,
             pathinfo: false,
         },
@@ -160,25 +152,29 @@ module.exports = function(env = 'dev') {
                 filename: `component.css`,
             }),
             new webpack.DefinePlugin({
-                'process.env': {
-                    NODE_ENV: '"production"',
-                },
+                'process.env.NODE_ENV': JSON.stringify('production'),
             }),
-            new CopyWebpackPlugin([
-                {
-                    from: paths.src,
-                    to: paths.dist,
-                    ignore: ['*.spec.js', '*.ts', '*.tsx', '*.jsx', '*.scss', '*.snap', '*.DS_Store'],
-                },
-                {
-                    from: `${paths.src}/DocumentedVariables.scss`,
-                    to: paths.dist,
-                },
-                {
-                    from: `${paths.src}/ComponentVariables.scss`,
-                    to: paths.dist,
-                },
-            ]),
-        ],
+            new CopyWebpackPlugin({
+                patterns: [
+                    {
+                        from: paths.src,
+                        to: paths.dist,
+                        globOptions: {
+                            ignore: ['**/*.spec.js', '**/*.ts', '**/*.tsx', '**/*.jsx', '**/*.scss', '**/*.snap', '**/.DS_Store'],
+                        },
+                    },
+                    {
+                        from: `${paths.src}/DocumentedVariables.scss`,
+                        to: paths.dist,
+                        noErrorOnMissing: true,
+                    },
+                    {
+                        from: `${paths.src}/ComponentVariables.scss`,
+                        to: paths.dist,
+                        noErrorOnMissing: true,
+                    },
+                ],
+            }),
+        ].filter(Boolean),
     };
 };

@@ -4,61 +4,39 @@ const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const NodePolyfillPlugin = require('node-polyfill-webpack-plugin');
 
-
 const fontRule = {
-    type: 'javascript/auto',
-    use: [
-        {
-            loader: 'file-loader',
-            options: {
-                esModule: false,
-                name: '[name].[ext]',
-                outputPath: '/',
-                publicPath: '/',
-            },
-        },
-    ],
-
     test: /\.(otf|ttf|eot|woff|woff2)$/,
+    type: 'asset/resource',
+    generator: {
+        filename: '[name][ext]',
+        publicPath: '/',
+    },
 };
 
-// images
 const imageRule = {
-    type: 'javascript/auto',
-    use: [
-        {
-            loader: 'file-loader',
-            options: {
-                name: '[name].[ext]',
-            },
-        },
-    ],
     test: /\.(png|jpg|jpeg|gif|ico|svg)$/,
+    type: 'asset/resource',
+    generator: {
+        filename: '[name][ext]',
+    },
 };
-// css
+
 const cssRule = {
     test: /\.(scss|css)$/,
     use: [
-        'css-hot-loader',
         MiniCssExtractPlugin.loader,
         {
             loader: 'css-loader',
             options: {
                 modules: false,
                 url: false,
-              },
+            },
         },
-        {
-            loader: 'postcss-loader',
-        },
+        'postcss-loader',
     ],
 };
 
-
-
 module.exports = function() {
-
-
     return {
         entry: './src/index.jsx',
         mode: 'production',
@@ -85,7 +63,6 @@ module.exports = function() {
                 minifyJS: true,
                 preload: ['cmds-website.css', '*.js'],
                 preventAttributesEscaping: true,
-                //  prefetch: ['*.js'],
                 removeAttributeQuotes: true,
                 removeComments: true,
                 removeEmptyAttributes: true,
@@ -129,7 +106,7 @@ module.exports = function() {
                 },
                 {
                     test: /\.md$/,
-                    use: 'raw-loader',
+                    type: 'asset/source',
                 },
                 imageRule,
                 fontRule,

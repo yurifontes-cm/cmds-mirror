@@ -1,16 +1,17 @@
 const webpack = require('webpack');
 const path = require('path');
-const package = require(path.join(process.cwd(), 'package.json'));
-const {getIfUtils, removeEmpty} = require('webpack-config-utils');
+const {getIfUtils} = require('webpack-config-utils');
 const autoprefixer = require('autoprefixer');
-const CopyWebpackPlugin = require('copy-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const precss = require('precss');
 const postcssImport = require('postcss-import');
 const postcssFunction = require('postcss-functions');
 const postcssVars = require('postcss-advanced-variables');
 const postcssRgba = require('postcss-hexrgba');
-const chalk = require('chalk');
+
+// Lightweight ANSI red helper so this CJS webpack config doesn't pull in
+// chalk 5 (ESM-only). Used only for postcss-function error output.
+const red = (s) => `\x1b[31m${s}\x1b[0m`;
 
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
@@ -20,9 +21,7 @@ module.exports = function(env = 'dev') {
     const {ifProd, ifNotProd, ifDev} = getIfUtils(env);
 
     return {
-        entry: {
-            // Based on the cwd
-        },
+        entry: './src/index',
 
         devtool: false,
 
@@ -32,9 +31,9 @@ module.exports = function(env = 'dev') {
             rules: [
                 {
                     test: /\.(ttf|eot|woff|woff2)$/,
-                    loader: 'file-loader',
-                    options: {
-                        name: 'fonts/[name].[ext]',
+                    type: 'asset/resource',
+                    generator: {
+                        filename: 'fonts/[name][ext]',
                     },
                 },
                 {
@@ -42,7 +41,7 @@ module.exports = function(env = 'dev') {
                     use: [
                         {
                             loader: 'babel-loader',
-                            query: {
+                            options: {
                                 cacheDirectory: true,
                             },
                         },
@@ -51,34 +50,30 @@ module.exports = function(env = 'dev') {
                 {
                     test: /\.(s|p)css$/,
                     use: [
-                        'css-hot-loader',
                         MiniCssExtractPlugin.loader,
-                        {
-                            loader: 'css-loader',
-                        },
+                        'css-loader',
                         {
                             loader: 'postcss-loader',
                             options: {
-                                ident: 'postcss',
-                                parser: 'postcss-scss',
-                                plugins: () => {
-                                    return [
+                                postcssOptions: {
+                                    parser: 'postcss-scss',
+                                    plugins: [
                                         postcssImport({}),
                                         postcssVars(),
                                         postcssRgba(),
                                         postcssFunction({
                                             functions: {
-                                                /** all rems and ems will be converted to px here */
+                                                // all rems and ems will be converted to px here
                                                 rem(pixel) {
                                                     if (isNaN(pixel)) {
-                                                        console.log(chalk.red('Error: Broken rem function call'));
+                                                        console.log(red('Error: Broken rem function call'));
                                                         process.exit(1);
                                                     }
                                                     return pixel + 'px';
                                                 },
                                                 em(pixel) {
                                                     if (isNaN(pixel)) {
-                                                        console.log(chalk.red('Error: Broken em function call'));
+                                                        console.log(red('Error: Broken em function call'));
                                                         process.exit(1);
                                                     }
                                                     return pixel + 'px';
@@ -90,7 +85,7 @@ module.exports = function(env = 'dev') {
                                             flexbox: 'no-2009',
                                             grid: false,
                                         }),
-                                    ];
+                                    ],
                                 },
                             },
                         },
@@ -111,7 +106,7 @@ module.exports = function(env = 'dev') {
 
         output: {
             filename: 'index.js',
-            libraryTarget: 'commonjs',
+            library: {type: 'commonjs'},
             path: paths.dist,
         },
 
@@ -121,9 +116,7 @@ module.exports = function(env = 'dev') {
             }),
 
             new webpack.DefinePlugin({
-                'process.env': {
-                    NODE_ENV: '"production"',
-                },
+                'process.env.NODE_ENV': JSON.stringify('production'),
             }),
         ],
     };

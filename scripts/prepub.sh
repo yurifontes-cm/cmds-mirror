@@ -4,7 +4,7 @@ BASEDIR=$(pwd)
 WEBPACK_CONFIG="$BASEDIR/build/base.js"
 ROLLUP_CONFIG="$BASEDIR/build/rollup.config.js"
 PKG="$1"
-LERNA="`npm bin`/lerna"
-COMMAND="rimraf ./dist && npm run define && NODE_OPTIONS=--openssl-legacy-provider webpack -p --config $WEBPACK_CONFIG ."
+LERNA="npx lerna"
+COMMAND="rimraf ./dist && npm run define && webpack --mode production --config $WEBPACK_CONFIG ."
 
 NODE_ENV=production $LERNA exec --scope $PKG -- $COMMAND
