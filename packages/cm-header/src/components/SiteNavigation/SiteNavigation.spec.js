@@ -8,7 +8,7 @@ import {
     getAgencyRefreshedSubNavigationLinks,
 } from './SiteNavigation';
 import {render, screen, fireEvent} from '@testing-library/react';
-import '@testing-library/jest-dom/extend-expect';
+import '@testing-library/jest-dom';
 
 describe('Navigation', () => {
     it('should render direct correctly', () => {

@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import {CmHeader} from './CmHeader';
 import {memberNavigationLinks} from './CmHeader.paths';
 import {render, screen, fireEvent} from '@testing-library/react';
-import '@testing-library/jest-dom/extend-expect';
+import '@testing-library/jest-dom';
 import {ActiveLayerContextProvider} from './ActiveLayerContext';
 import 'whatwg-fetch';
 import fetchMock from 'fetch-mock';

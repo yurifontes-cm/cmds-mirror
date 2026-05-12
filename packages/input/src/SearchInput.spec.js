@@ -1,6 +1,6 @@
 import {render, screen, fireEvent} from '@testing-library/react';
 import {prettyDOM} from '@testing-library/dom';
-import '@testing-library/jest-dom/extend-expect';
+import '@testing-library/jest-dom';
 import {act} from 'react-dom/test-utils';
 import userEvent from '@testing-library/user-event';
 import React, {useRef, useState} from 'react';

@@ -4,7 +4,7 @@ import { SkeletonLoader } from './SkeletonLoader';
 import { SkeletonLoaderRow } from './SkeletonLoaderRow';
 import { SkeletonLoaderItem } from './SkeletonLoaderItem';
 import {render, fireEvent} from '@testing-library/react';
-import '@testing-library/jest-dom/extend-expect';
+import '@testing-library/jest-dom';
 
 /**
  * TESTS

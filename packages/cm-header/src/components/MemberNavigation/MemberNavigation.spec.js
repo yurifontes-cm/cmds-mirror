@@ -1,5 +1,5 @@
 import {getMemberLinks} from './MemberNavigation';
-import '@testing-library/jest-dom/extend-expect';
+import '@testing-library/jest-dom';
 
 describe('getMemberLinks', () => {
     it('should get links for admin agency', () => {

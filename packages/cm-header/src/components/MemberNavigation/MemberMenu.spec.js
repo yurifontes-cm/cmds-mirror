@@ -2,7 +2,7 @@ import React from 'react';
 import {HeaderUserDataProvider} from '../../HeaderUserDataContext';
 import {MemberMenu} from './MemberMenu';
 import {render, screen, fireEvent} from '@testing-library/react';
-import '@testing-library/jest-dom/extend-expect';
+import '@testing-library/jest-dom';
 
 const MEMBER_MENU_AGENCY_CLIENT = [
     {

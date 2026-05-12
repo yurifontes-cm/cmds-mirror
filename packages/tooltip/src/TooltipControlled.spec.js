@@ -1,5 +1,5 @@
 import {render, screen, fireEvent} from '@testing-library/react';
-import '@testing-library/jest-dom/extend-expect';
+import '@testing-library/jest-dom';
 import {act} from 'react-dom/test-utils';
 import React from 'react';
 import {TooltipControlled} from './TooltipControlled';

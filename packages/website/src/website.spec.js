@@ -1,6 +1,6 @@
 import React, {Component} from 'react';
 import {render, screen, fireEvent} from '@testing-library/react';
-import '@testing-library/jest-dom/extend-expect';
+import '@testing-library/jest-dom';
 import {act} from 'react-dom/test-utils';
 import {Router} from 'react-router-dom';
 import {createMemoryHistory} from 'history';

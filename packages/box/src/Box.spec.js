@@ -1,7 +1,7 @@
 import React from 'react';
 import {Box} from './Box';
 import {render, screen, fireEvent} from '@testing-library/react';
-import '@testing-library/jest-dom/extend-expect';
+import '@testing-library/jest-dom';
 
 
 describe('Box', () => {

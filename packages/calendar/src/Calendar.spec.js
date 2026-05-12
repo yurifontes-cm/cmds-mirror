@@ -1,7 +1,7 @@
 import React, {Component, useState, useRef} from 'react';
 import {render, fireEvent, prettyDOM} from '@testing-library/react';
 import {screen} from '@testing-library/dom';
-import '@testing-library/jest-dom/extend-expect';
+import '@testing-library/jest-dom';
 import {Calendar} from './index';
 import {act} from 'react-dom/test-utils';
 import userEvent from '@testing-library/user-event';
