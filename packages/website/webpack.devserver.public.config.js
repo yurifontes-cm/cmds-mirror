@@ -102,6 +102,13 @@ module.exports = function() {
             maxEntrypointSize: 500000,
         },
 
+        ignoreWarnings: [
+            {
+                module: /@cmds\/.*\/dist\/component\.css/,
+                message: /@charset must precede all other statements/,
+            },
+        ],
+
         resolve: {
             extensions: ['.js', '.jsx', '.ts', '.tsx'],
             mainFields: ['cmds:components', 'module', 'main'],

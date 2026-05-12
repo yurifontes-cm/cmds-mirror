@@ -87,6 +87,16 @@ module.exports = function() {
             maxEntrypointSize: 500000,
         },
 
+        // postcss-import 16 emits a warning for every mid-file @charset in
+        // pre-built @cmds/*/dist/component.css. Browsers ignore them; the
+        // real fix would be rebuilding every component package upstream.
+        ignoreWarnings: [
+            {
+                module: /@cmds\/.*\/dist\/component\.css/,
+                message: /@charset must precede all other statements/,
+            },
+        ],
+
         resolve: {
             extensions: ['.js', '.jsx', '.ts', '.tsx'],
             mainFields: ['cmds:components', 'module', 'main'],
