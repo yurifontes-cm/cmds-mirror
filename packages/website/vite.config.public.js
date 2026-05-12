@@ -1,5 +1,12 @@
-import {defineConfig} from 'vite';
+import {defineConfig, createLogger} from 'vite';
 import react from '@vitejs/plugin-react';
+
+const logger = createLogger();
+const originalWarn = logger.warn;
+logger.warn = (msg, options) => {
+    if (typeof msg === 'string' && msg.includes('@charset must precede')) return;
+    originalWarn(msg, options);
+};
 
 const fontFileNames = [
     'Graphik-Black.ttf',
@@ -24,6 +31,7 @@ const fontFileNames = [
 
 // https://vitejs.dev/config/
 export default defineConfig({
+    customLogger: logger,
     define: {
         IS_PUBLIC: JSON.stringify(true),
         GIT_PATH: JSON.stringify('/'),

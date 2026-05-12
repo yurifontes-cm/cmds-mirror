@@ -1,5 +1,16 @@
-import {defineConfig} from 'vite';
+import {defineConfig, createLogger} from 'vite';
 import react from '@vitejs/plugin-react';
+
+// Suppress mid-file @charset warnings emitted by postcss-import 16. The
+// published @cmds/*/dist/component.css files bake @charset in mid-file
+// (artifact of how each component package was originally built); browsers
+// ignore them. Real fix is rebuilding every component package upstream.
+const logger = createLogger();
+const originalWarn = logger.warn;
+logger.warn = (msg, options) => {
+    if (typeof msg === 'string' && msg.includes('@charset must precede')) return;
+    originalWarn(msg, options);
+};
 
 // Fonts that need stable (un-hashed) filenames because they're referenced
 // externally (e.g., the cmds-website.css consumers, CDN entries).
@@ -26,6 +37,7 @@ const fontFileNames = [
 
 // https://vitejs.dev/config/
 export default defineConfig({
+    customLogger: logger,
     define: {
         IS_PUBLIC: JSON.stringify(false),
         GIT_PATH: JSON.stringify('https://git.campmon.com/CMDS/cmds/tree/master/packages/'),
