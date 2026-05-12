@@ -127,6 +127,7 @@
         "@testing-library/user-event": "^13.0.16",
         "@types/classnames": "^2.2.10",
         "@types/jest": "^30.0.0",
+        "@types/luxon": "^3.7.1",
         "@types/md5": "^2.2.0",
         "@types/prismjs": "^1.16.1",
         "@types/react": "^18.3.4",

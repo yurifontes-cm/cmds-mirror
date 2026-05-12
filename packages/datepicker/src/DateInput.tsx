@@ -229,6 +229,7 @@ setInputVal('');
                 isInvalid={isError}
                 hideLabel={hideLabel}
                 required={false}
+                // @ts-expect-error: @cmds/input Props type doesn't declare onMouseDown but the underlying input accepts it
                 onMouseDown={onFocus}
                 type="text"
                 placeholder="yyyy-mm-dd"

@@ -1,3 +1,6 @@
+#### 9.0.0 (12 May 2026)
+* Breaking: swap date-fns for luxon. Consumers must have `luxon` (^3) available instead of `date-fns`.
+
 #### 8.0.0 (14 Aug 2024)
 * Change: add some minor theming variables.
 
