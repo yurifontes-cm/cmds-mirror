@@ -1,6 +1,12 @@
 const path = require('path');
-const {getIfUtils} = require('webpack-config-utils');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+
+const getIfUtils = (env) => {
+    const isProd = env && typeof env === 'object' && env.production === true;
+    return {
+        ifProd: (then, otherwise) => (isProd ? then : otherwise),
+    };
+};
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 const cwd = process.cwd();

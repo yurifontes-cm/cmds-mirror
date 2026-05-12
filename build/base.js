@@ -1,7 +1,18 @@
 const webpack = require('webpack');
 const path = require('path');
-const {getIfUtils} = require('webpack-config-utils');
 const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
+
+// Inline replacement for webpack-config-utils' getIfUtils — preserves the
+// same call semantics: ifProd(then, otherwise) returns `then` when env has
+// production=true, otherwise `otherwise`.
+const getIfUtils = (env) => {
+    const isProd = env && typeof env === 'object' && env.production === true;
+    return {
+        ifProd: (then, otherwise) => (isProd ? then : otherwise),
+        ifNotProd: (then, otherwise) => (!isProd ? then : otherwise),
+        ifDev: (then, otherwise) => (!isProd ? then : otherwise),
+    };
+};
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 

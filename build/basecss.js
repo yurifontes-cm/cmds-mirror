@@ -1,7 +1,15 @@
 const webpack = require('webpack');
 const path = require('path');
-const {getIfUtils} = require('webpack-config-utils');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
+
+const getIfUtils = (env) => {
+    const isProd = env && typeof env === 'object' && env.production === true;
+    return {
+        ifProd: (then, otherwise) => (isProd ? then : otherwise),
+        ifNotProd: (then, otherwise) => (!isProd ? then : otherwise),
+        ifDev: (then, otherwise) => (!isProd ? then : otherwise),
+    };
+};
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 const paths = {
