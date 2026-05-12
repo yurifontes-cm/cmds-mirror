@@ -7721,13 +7721,6 @@ postcss-font-variant@^4.0.0:
   dependencies:
     postcss "^7.0.2"
 
-postcss-functions@^4.0.2:
-  version "4.0.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/postcss-functions/-/postcss-functions-4.0.2.tgz#23a7d100f507890042fbd0305f963554e6d1ce6a"
-  integrity sha512-htDZN6t97uW4GBXquTsz/DVaNVAHtHx5tLCALquVM2u58UwHki+RwHbANKiiI0ImA8T7Iml2MnvLUM7aGtlpqA==
-  dependencies:
-    postcss-value-parser "^4.0.0"
-
 postcss-gap-properties@^2.0.0:
   version "2.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/postcss-gap-properties/-/postcss-gap-properties-2.0.0.tgz#431c192ab3ed96a3c3d09f2ff615960f902c1715"

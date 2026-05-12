@@ -13,12 +13,25 @@ const getIfUtils = (env) => {
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const precss = require('precss');
 const postcssImport = require('postcss-import');
-const postcssFunction = require('postcss-functions');
 const postcssVars = require('postcss-advanced-variables');
 
 // Lightweight ANSI red helper so this CJS webpack config doesn't pull in
-// chalk 5 (ESM-only). Used only for postcss-function error output.
+// chalk 5 (ESM-only). Used only for custom-function error output.
 const red = (s) => `\x1b[31m${s}\x1b[0m`;
+
+// Inline replacement for postcss-functions — registers rem/em CSS functions
+// that convert their argument to px (the whole point of the bridge build).
+const customFunctions = (functions) => ({
+    postcssPlugin: 'custom-functions',
+    Declaration(decl) {
+        const pattern = new RegExp(`\\b(${Object.keys(functions).join('|')})\\(([^()]*)\\)`, 'g');
+        decl.value = decl.value.replace(pattern, (_, name, argStr) => {
+            const args = argStr.split(',').map((s) => s.trim());
+            return String(functions[name](...args));
+        });
+    },
+});
+customFunctions.postcss = true;
 
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
@@ -67,23 +80,21 @@ module.exports = function(env = 'dev') {
                                     plugins: [
                                         postcssImport({}),
                                         postcssVars(),
-                                        postcssFunction({
-                                            functions: {
-                                                // all rems and ems will be converted to px here
-                                                rem(pixel) {
-                                                    if (isNaN(pixel)) {
-                                                        console.log(red('Error: Broken rem function call'));
-                                                        process.exit(1);
-                                                    }
-                                                    return pixel + 'px';
-                                                },
-                                                em(pixel) {
-                                                    if (isNaN(pixel)) {
-                                                        console.log(red('Error: Broken em function call'));
-                                                        process.exit(1);
-                                                    }
-                                                    return pixel + 'px';
-                                                },
+                                        customFunctions({
+                                            // all rems and ems will be converted to px here
+                                            rem(pixel) {
+                                                if (isNaN(pixel)) {
+                                                    console.log(red('Error: Broken rem function call'));
+                                                    process.exit(1);
+                                                }
+                                                return pixel + 'px';
+                                            },
+                                            em(pixel) {
+                                                if (isNaN(pixel)) {
+                                                    console.log(red('Error: Broken em function call'));
+                                                    process.exit(1);
+                                                }
+                                                return pixel + 'px';
                                             },
                                         }),
                                         precss(),
