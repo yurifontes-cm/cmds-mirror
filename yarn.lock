@@ -12598,13 +12598,20 @@ possible-typed-array-names@^1.0.0:
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/possible-typed-array-names/-/possible-typed-array-names-1.1.0.tgz#93e3582bc0e5426586d9d07b79ee40fc841de4ae"
   integrity sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==
 
-postcss-advanced-variables@^3.0.0, postcss-advanced-variables@^3.0.1:
+postcss-advanced-variables@^3.0.0:
   version "3.0.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/postcss-advanced-variables/-/postcss-advanced-variables-3.0.1.tgz#260a6ec1fc7256e94798824a742580249926db13"
   integrity sha512-JqVjfkmqPoazMobVeQYzbt7djcDGJfMlpwBd9abTqmzWR40tvIUMXpTU5w3riqz7h+wYPY7V6GF8BIXL/ybEfg==
   dependencies:
     "@csstools/sass-import-resolve" "^1.0.0"
     postcss "^7.0.6"
+
+postcss-advanced-variables@^5.0.0:
+  version "5.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/postcss-advanced-variables/-/postcss-advanced-variables-5.0.0.tgz#23e2b33d4d6a69085d0917364fb21dc862fd4c5e"
+  integrity sha512-g2SwNfZ1bJxoch51VqY7FMtxJ8+sJCxOqVi1vBAfzsiFgf5xRXhWIJXbUW6FXBJK0JQedOfYS5DtuVEuQLXVnQ==
+  dependencies:
+    "@csstools/sass-import-resolve" "^1.0.0"
 
 postcss-atroot@^0.1.3:
   version "0.1.3"
@@ -12823,10 +12830,10 @@ postcss-image-set-function@^3.0.1:
     postcss "^7.0.2"
     postcss-values-parser "^2.0.0"
 
-postcss-import@^14.0.2:
-  version "14.1.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/postcss-import/-/postcss-import-14.1.0.tgz#a7333ffe32f0b8795303ee9e40215dac922781f0"
-  integrity sha512-flwI+Vgm4SElObFVPpTIT7SU7R3qk2L7PyduMcokiaVKuWv9d/U+Gm/QAd8NDLuykTWTkcrjOeD2Pp1rMeBTGw==
+postcss-import@^16.1.1:
+  version "16.1.1"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/postcss-import/-/postcss-import-16.1.1.tgz#cfbe79e6c9232b0dbbe1c18f35308825cfe8ff2a"
+  integrity sha512-2xVS1NCZAfjtVdvXiyegxzJ447GyqCeEI5V7ApgQVOWnros1p5lGNovJNapwPpMombyFBfqDwt7AD3n2l0KOfQ==
   dependencies:
     postcss-value-parser "^4.0.0"
     read-cache "^1.0.0"
