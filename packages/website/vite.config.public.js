@@ -47,6 +47,11 @@ export default defineConfig({
         lightningcss: {
             errorRecovery: true,
         },
+        preprocessorOptions: {
+            scss: {
+                silenceDeprecations: ['import', 'global-builtin', 'legacy-js-api'],
+            },
+        },
     },
     build: {
         outDir: 'distpublic',

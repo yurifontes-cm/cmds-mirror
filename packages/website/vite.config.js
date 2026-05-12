@@ -58,6 +58,14 @@ export default defineConfig({
         lightningcss: {
             errorRecovery: true,
         },
+        preprocessorOptions: {
+            scss: {
+                // Sass 1.80+ deprecates @import (removal in 3.0). Migrating to
+                // @use/@forward across every .scss file is a separate project;
+                // silence until then.
+                silenceDeprecations: ['import', 'global-builtin', 'legacy-js-api'],
+            },
+        },
     },
     build: {
         outDir: 'dist',
