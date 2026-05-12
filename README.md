@@ -128,14 +128,13 @@ registry=https://nexus.dev.engr.cm/nexus/content/groups/npm-all
 
 We are in the process of switching to newer node versions in Node 18+ it will look like:
 
-```code ~/.npmrc (Node 18)```
+```code ~/.npmrc (Node 18-Node 24)```
 registry=https://nexus.dev.engr.cm/nexus/content/groups/npm-all/
 //nexus.dev.engr.cm/nexus/content/groups/npm-all/:_auth=<token>
 //nexus.dev.engr.cm/nexus/repository/cmds-components/:_auth=<token>
 //nexus.dev.engr.cm/nexus/content/groups/npm-all/:always-auth=true
 //nexus.dev.engr.cm/nexus/repository/cmds-components/:always-auth=true
 ```
-This will require us to upgrade the prepublishOnly script.
 
 
 ### Performing the publish
