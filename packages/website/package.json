@@ -22,7 +22,9 @@
     "vite:build:public": "vite build --config vite.config.public.js"
   },
   "resolutions": {
-    "**/caniuse-lite": "1.0.30001792"
+    "**/caniuse-lite": "1.0.30001792",
+    "**/react-router": "^5.3.4",
+    "**/react-router-dom": "^5.3.4"
   },
   "publishConfig": {
     "access": "public",
@@ -108,8 +110,8 @@
     "react-focus-lock": "^2.9.6",
     "react-frame-component": "^5.2.7",
     "react-markdown": "^10.1.0",
-    "react-router": "5.2.0",
-    "react-router-dom": "5.2.0",
+    "react-router": "^5.3.4",
+    "react-router-dom": "^5.3.4",
     "react-select": "^5.2.1",
     "react-spring": "^10.0.3",
     "resize-observer-polyfill": "^1.5.1",
