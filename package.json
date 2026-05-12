@@ -193,7 +193,8 @@
     "webpack-dev-server": "^5.2.3"
   },
   "resolutions": {
-    "**/caniuse-lite": "1.0.30001792"
+    "**/caniuse-lite": "1.0.30001792",
+    "**/csstype": "^3.2.3"
   },
   "browserslist": [
     "last 2 versions"
