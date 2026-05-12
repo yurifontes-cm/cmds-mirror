@@ -24,7 +24,7 @@ module.exports = {
         jestPuppeteer: true
     },
     testEnvironment: 'jsdom',
-    testResultsProcessor: 'jest-teamcity-reporter',
+    reporters: ['default', 'jest-teamcity'],
     transformIgnorePatterns: ['/.+/.+/node_modules/(?!(@cm-utils/.+/.*?\\.js$))'],
     setupFilesAfterEnv: ['../../test/rtl.testSetup.js'],
 

@@ -10427,10 +10427,10 @@ jest-snapshot@30.4.1:
     semver "^7.7.2"
     synckit "^0.11.8"
 
-jest-teamcity-reporter@^0.9.0:
-  version "0.9.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/jest-teamcity-reporter/-/jest-teamcity-reporter-0.9.0.tgz#a9f337a928a14e7e84163817456b930ecf7cbce8"
-  integrity sha512-q6W+ZaJSCIXmxC9wsY67zNn+vwG/EgKJygYJYH860jih5zS6mc2ZFc4v78gh6rgzgM9/siUtQm7SnRunYuWmVw==
+jest-teamcity@^1.12.0:
+  version "1.12.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/jest-teamcity/-/jest-teamcity-1.12.0.tgz#eb85d63e3065acfab9e960c2be88a68007788a1b"
+  integrity sha512-6NR0wHEkFj1Ke3gp6utDkq5pfsKLBI2W12iHDuAZYUtvfoBFAuZTqeQL9QBEWZV7n+KcSsdYRVMElWDaLYb/3w==
 
 jest-util@30.4.1:
   version "30.4.1"
