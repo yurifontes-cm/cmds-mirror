@@ -56,32 +56,6 @@ Direct deps in root and `packages/website` that haven't shipped a release in 3+ 
 
 - **`react-hotkeys`** (Jul 2019) — Used by `cm-header` and the website. The maintained successors are [`react-hotkeys-hook`](https://github.com/JohannesKlauss/react-hotkeys-hook) (hook-based API, actively developed) or [`tinykeys`](https://github.com/jamiebuilds/tinykeys) (~700 bytes, framework-agnostic). Currently aliased to `react-hotkeys/es/index.js` in vite because the package's `module` field points at a broken CJS shim.
 - **`react-spring`** — Note: actually maintained, but we hold it at v8 (Sep 2019) which is. The current v10 line is healthy; see the React 18→19 cluster in the modernization list.
-- **`jest-fetch-mock`** (Mar 2020) — Used in `cm-header` specs. Replace with [`msw`](https://mswjs.io) (Mock Service Worker — interception happens at network layer, works in tests + dev), or use `vi.fn()`/`jest.fn().mockResolvedValueOnce(new Response(...))` for simpler cases.
-- **`identity-obj-proxy`** (Aug 2016) — The CSS-module mock for jest. It's 33 lines and unmaintained but functionally complete. Easiest replacement is a one-line inline mock in `jest.config.js`: `moduleNameMapper: { '\\.(css|scss)$': '<rootDir>/__mocks__/styleMock.js' }` where styleMock.js is `module.exports = new Proxy({}, { get: (_, k) => k === '__esModule' ? false : k });`.
-- **`jest-teamcity-reporter`** (Jan 2018) — Used in jest config. Replace with [`jest-teamcity`](https://github.com/winterbe/jest-teamcity) (a newer fork that's still maintained) or output `jest-junit` and have TeamCity ingest the JUnit XML (TeamCity natively supports it).
-- **`postcss-functions`** (Nov 2020) — Provides `toPx`/`toRem`/`toEm` in our postcss configs. Replace with a small custom postcss plugin (~10 lines) — the API surface is trivial.
-- **`tinycolor2`** (Feb 2023) — Color manipulation in the website. Replace with [`colord`](https://github.com/omgovich/colord) (smaller, actively maintained, near-identical API) or [`culori`](https://github.com/Evercoder/culori) for proper color-space-aware work.
-- **`precss`** (Nov 2018) — A postcss preset that bundles `postcss-nested`, `postcss-simple-vars`, `postcss-color-function`, etc. Each can be installed separately and configured directly in `postcss.config.mjs`. Most of what precss bundles is no longer needed thanks to native CSS nesting and custom properties.
-- **`prop-types`** (Jan 2022) — Officially deprecated in React 19 and now produces console warnings. The codebase is already TypeScript — drop runtime PropTypes entirely and rely on TS types. Also drop `babel-plugin-transform-react-remove-prop-types` (Feb 2019, listed below) at the same time.
-- **`babel-plugin-transform-react-remove-prop-types`** (Feb 2019) — Strips `propTypes` declarations from production builds. Becomes a no-op once PropTypes are gone. Drop with the above.
-
-### Replace with inline helpers (one less dep)
-
-- **`webpack-config-utils`** (Aug 2018) — Provides `getIfUtils(env)` for `ifProd`/`ifDev` checks in our build configs. The library is ~10 lines of logic. Replace with inline:
-  ```js
-  const isProd = (env) => (typeof env === 'object' ? env.prod || env.production : env === 'prod' || env === 'production');
-  ```
-- **`rollup-plugin-peer-deps-external`** (Oct 2020) — Reads `peerDependencies` from `package.json` and adds them to rollup's `external` array. ~5 lines inline:
-  ```js
-  const externalPeers = () => {
-      const pkg = JSON.parse(readFileSync(resolve(process.cwd(), 'package.json'), 'utf8'));
-      const peers = Object.keys(pkg.peerDependencies || {});
-      return {
-          name: 'external-peers',
-          options(opts) { opts.external = [...(opts.external || []), ...peers]; return opts; },
-      };
-  };
-  ```
 
 ### Notes
 
