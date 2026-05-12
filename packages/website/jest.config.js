@@ -11,7 +11,7 @@ module.exports = {
         jestPuppeteer: true,
     },
     moduleNameMapper: {
-        '^.+\\.(css|less|scss)$': 'identity-obj-proxy',
+        '^.+\\.(css|less|scss)$': '<rootDir>/../../test/styleMock.js',
         '^react-markdown$': '<rootDir>/__mocks__/react-markdown.js',
     },
     moduleFileExtensions: ['js', 'jsx', 'ts', 'tsx'],
