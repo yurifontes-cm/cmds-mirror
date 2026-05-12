@@ -9284,11 +9284,6 @@ tiny-warning@^1.0.0:
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/tiny-warning/-/tiny-warning-1.0.3.tgz#94a30db453df4c643d0fd566060d60a875d84754"
   integrity sha512-lBN9zLN/oAf68o3zNXYrdCt1kP8WsiGW8Oo2ka41b2IM5JL/S1CTyX1rW0mb/zSuJun0ZUrDxx4sqvYS2FWzPA==
 
-tinycolor2@^1.4.1:
-  version "1.6.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/tinycolor2/-/tinycolor2-1.6.0.tgz#f98007460169b0263b97072c5ae92484ce02d09e"
-  integrity sha512-XPaBkWQJdsf3pLKJV9p4qN/S+fm2Oj8AIPo1BTUhg5oxkvm9+SVEGFdhyOz7tTdUTfvxMiAs4sp6/eZO2Ew+pw==
-
 tinyglobby@^0.2.12, tinyglobby@^0.2.16:
   version "0.2.16"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/tinyglobby/-/tinyglobby-0.2.16.tgz#1c3b7eb953fce42b226bc5a1ee06428281aff3d6"

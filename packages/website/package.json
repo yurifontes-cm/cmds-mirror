@@ -135,7 +135,6 @@
         "postcss-scss": "^4.0.9",
         "precss": "^4.0.0",
         "sass": "^1.99.0",
-        "tinycolor2": "^1.4.1",
         "vite": "^8.0.12"
     },
     "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
