@@ -31,6 +31,12 @@ export default defineConfig({
         GIT_PATH: JSON.stringify('https://git.campmon.com/CMDS/cmds/tree/master/packages/'),
     },
     plugins: [react()],
+    optimizeDeps: {
+        // react-hotkeys' "module" field points at index.es.js but that file is
+        // actually CJS (`module.exports = require(...)`). Force vite to
+        // pre-bundle it so esbuild's CJS→ESM interop handles named exports.
+        include: ['react-hotkeys'],
+    },
     server: {
         host: '0.0.0.0',
     },

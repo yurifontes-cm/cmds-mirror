@@ -29,6 +29,9 @@ export default defineConfig({
         GIT_PATH: JSON.stringify('/'),
     },
     plugins: [react()],
+    optimizeDeps: {
+        include: ['react-hotkeys'],
+    },
     server: {
         host: '0.0.0.0',
     },
