@@ -1,5 +1,5 @@
 import React, {useState, useEffect, Fragment} from 'react';
-import {format, parse} from 'date-fns';
+import {DateTime} from 'luxon';
 import {Input} from '@cmds/input';
 import {DisableDateTypes, CallbackTypes} from './Datepicker';
 import {displayDate} from './utils/calendarUtils';
@@ -63,7 +63,7 @@ export const DateInput = ({
         const [year, month, day] = value.split(/-|\//g);
 
         const currentDate = new Date(`${year}-${month}-${day}`);
-        const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
+        const parsed = DateTime.fromFormat(`${year}-${month}-${day}`, 'yyyy-MM-dd');
 
         // check disabled dates
         if (disableDates) {
@@ -107,7 +107,7 @@ export const DateInput = ({
         }
 
         try {
-            const [yearFormatted, monthFormatted, dayFormatted] = format(parsed, 'yyyy-MM-dd')
+            const [yearFormatted, monthFormatted, dayFormatted] = parsed.toFormat('yyyy-MM-dd')
                 .toLowerCase()
                 .replace(' ', '')
                 .split('-');
@@ -139,10 +139,10 @@ export const DateInput = ({
     const handleBlur = (event?: string | null) => {
         const [year, month, day] = inputVal.replace(/\//g, '-').split('-');
 
-        const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
+        const parsed = DateTime.fromFormat(`${year}-${month}-${day}`, 'yyyy-MM-dd');
 
         try {
-            const [yearFormatted, monthFormatted, dayFormatted] = format(parsed, 'yyyy-MM-dd')
+            const [yearFormatted, monthFormatted, dayFormatted] = parsed.toFormat('yyyy-MM-dd')
                 .toLowerCase()
                 .replace(' ', '')
                 .split('-');

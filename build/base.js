@@ -89,6 +89,7 @@ module.exports = function(env = 'dev') {
             md5: 'md5',
             'react-spring': 'react-spring',
             'date-fns': 'date-fns',
+            luxon: 'luxon',
             'react-hotkeys': 'react-hotkeys',
             'react-focus-lock': 'react-focus-lock',
             // add internally required dependencies

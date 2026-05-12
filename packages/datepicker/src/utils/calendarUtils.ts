@@ -1,5 +1,5 @@
 import {monthMinMax} from './monthMinMax';
-import {parse} from 'date-fns';
+import {DateTime} from 'luxon';
 
 /**
  * Calculates the number of days in a month
@@ -429,4 +429,5 @@ export const isSetDate = (disableDates: any, cal: any) => ({day, month, year}: {
     };
 
  
-export const getJsDate = (year: string, month: string, day: string) => parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
+export const getJsDate = (year: string, month: string, day: string) =>
+    DateTime.fromFormat(`${year}-${month}-${day}`, 'yyyy-MM-dd').toJSDate();
