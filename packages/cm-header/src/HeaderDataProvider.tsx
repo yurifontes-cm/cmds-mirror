@@ -1,6 +1,5 @@
 import {Component} from 'react';
 import idb from 'idb';
-import PropTypes from 'prop-types';
 import {
     CmHeaderProps,
     Notification,
@@ -69,17 +68,6 @@ const STORAGE: Storage = Object.freeze({
 class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
     dbPromise: any;
     isPrivateMode: boolean;
-
-    static propTypes = {
-        /* String for supplying the starting url for header requests */
-        baseUrl: PropTypes.string,
-        /* Error callback */
-        onHeaderDataError: PropTypes.func,
-        /* Callback when clients have loaded */
-        onClientsLoaded: PropTypes.func,
-        /* Callback once navigation has loaded */
-        onNavigationLoaded: PropTypes.func,
-    };
 
     static defaultProps = {
         baseUrl: '/header',

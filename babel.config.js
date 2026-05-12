@@ -65,7 +65,7 @@ const config = {
         '@babel/preset-react',
     ],
 
-    plugins: ['@babel/plugin-transform-class-properties', 'transform-react-remove-prop-types'],
+    plugins: ['@babel/plugin-transform-class-properties'],
     ignore: ['node_modules/(?!(@cm-utils/.+/.*?\\.js$))'],
 };
 

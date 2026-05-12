@@ -1,5 +1,4 @@
 import React, {useRef, useState, useEffect} from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import copy from 'clipboard-copy';
 import Prism from 'prismjs';

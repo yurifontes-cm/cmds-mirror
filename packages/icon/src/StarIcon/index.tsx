@@ -1,6 +1,5 @@
 import React from 'react';
 import {colorPresetMapping} from '../Icon/colorPresetMapping';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './StarIcon.scss';
 import {Icon, IconSize} from '../Icon';

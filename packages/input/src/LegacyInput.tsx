@@ -1,5 +1,4 @@
 import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {FormHint} from '@cmds/form-hint';
 import './Input.scss';
@@ -90,27 +89,6 @@ interface State {
 }
 
 class LegacyInput extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, State> {
-    static propTypes = {
-        connectRight: PropTypes.node,
-        description: PropTypes.node,
-        descriptionAction: PropTypes.node,
-        disabled: PropTypes.bool,
-        errorMessage: PropTypes.string,
-        hideLabel: PropTypes.bool,
-        icon: PropTypes.node,
-        iconPosition: PropTypes.oneOf(['left', 'right']),
-        id: PropTypes.string.isRequired,
-        isCounterVisible: PropTypes.bool,
-        isFocused: PropTypes.bool,
-        isInvalid: PropTypes.bool,
-        label: PropTypes.string.isRequired,
-        maxLength: PropTypes.string,
-        required: PropTypes.bool,
-        type: PropTypes.string,
-        value: PropTypes.string,
-        qaOverride: PropTypes.string,
-    };
-
     static defaultProps = {
         iconPosition: 'left',
         maxLength: '255',

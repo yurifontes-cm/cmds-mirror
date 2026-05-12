@@ -1,6 +1,5 @@
 import {Component} from 'react';
 import {Notification, NotificationMessageBody} from '../../CmHeader.types';
-import PropTypes from 'prop-types';
 import {
     sendNotificationApiRequest,
     hasNoNotifications,
@@ -24,10 +23,6 @@ type RenderProps = {
 };
 
 class NotificationInboxProvider extends Component<NotificationInboxProps, NotificationInboxState> {
-    static propTypes = {
-        hasNotificationCenterAccess: PropTypes.bool,
-    };
-
     static defaultProps = {
         hasNotificationCenterAccess: false,
     };

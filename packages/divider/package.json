@@ -1,59 +1,58 @@
 {
-  "name": "@cmds/divider",
-  "version": "7.0.0",
-  "description": "",
-  "main": "dist",
-  "module": "dist/esm/index.js",
-  "typings": "dist/index.d.ts",
-  "scripts": {
-    "define": "tsc",
-    "typescript:watch": "tsc --watch --noEmit",
-    "lint:css": "cd ../.. && yarn run lint:css",
-    "lint:js": "cd ../.. && yarn run lint:js",
-    "lint": "cd ../.. && yarn run lint && yarn run typecheck",
-    "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
-    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.mjs && npx webpack --mode production --config ../../build/base.js",
-    "preview": "npx webpack serve --env dev --hot --progress --config ../../build/preview.js",
-    "vite:preview": "npx vite --config vite.preview-config.ts",
-    "tagreset": "node ../../build/tagreset.js --tagversion",
-    "start": "npm run preview",
-    "vars": "node -r esm ../../scripts/createvariables.js",
-    "release:patch": "yarn publish --new-version patch",
-    "release:minor": "yarn publish --new-version minor",
-    "release:major": "yarn publish --new-version major",
-    "release:beta": "yarn publish --new-version prerelease --tag beta"
-  },
-  "keywords": [
-    "line",
-    "separator",
-    "structure",
-    "layout"
-  ],
-  "files": [
-    "dist"
-  ],
-  "category": "structure",
-  "cmds:status": "stable",
-  "cmds:component": "divider",
-  "cmds:menuname": "Divider",
-  "cmds:shortdesc": "A Divider is a component that visually separates two elements.",
-  "webpack:entry": "src/index.ts",
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-  },
-  "private": false,
-  "license": "ISC",
-  "dependencies": {
-    "@cmds/css-internal": "12.10.0",
-    "@solar/react-preview-app": "^3.0.0",
-    "prop-types": "^15.7.2"
-  },
-  "peerDependencies": {
-    "react": "^18.3.1"
-  },
-  "devDependencies": {
-    "cross-env": "^7.0.3"
-  },
-  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
+    "name": "@cmds/divider",
+    "version": "7.0.0",
+    "description": "",
+    "main": "dist",
+    "module": "dist/esm/index.js",
+    "typings": "dist/index.d.ts",
+    "scripts": {
+        "define": "tsc",
+        "typescript:watch": "tsc --watch --noEmit",
+        "lint:css": "cd ../.. && yarn run lint:css",
+        "lint:js": "cd ../.. && yarn run lint:js",
+        "lint": "cd ../.. && yarn run lint && yarn run typecheck",
+        "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
+        "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.mjs && npx webpack --mode production --config ../../build/base.js",
+        "preview": "npx webpack serve --env dev --hot --progress --config ../../build/preview.js",
+        "vite:preview": "npx vite --config vite.preview-config.ts",
+        "tagreset": "node ../../build/tagreset.js --tagversion",
+        "start": "npm run preview",
+        "vars": "node -r esm ../../scripts/createvariables.js",
+        "release:patch": "yarn publish --new-version patch",
+        "release:minor": "yarn publish --new-version minor",
+        "release:major": "yarn publish --new-version major",
+        "release:beta": "yarn publish --new-version prerelease --tag beta"
+    },
+    "keywords": [
+        "line",
+        "separator",
+        "structure",
+        "layout"
+    ],
+    "files": [
+        "dist"
+    ],
+    "category": "structure",
+    "cmds:status": "stable",
+    "cmds:component": "divider",
+    "cmds:menuname": "Divider",
+    "cmds:shortdesc": "A Divider is a component that visually separates two elements.",
+    "webpack:entry": "src/index.ts",
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {
+        "@cmds/css-internal": "12.10.0",
+        "@solar/react-preview-app": "^3.0.0"
+    },
+    "peerDependencies": {
+        "react": "^18.3.1"
+    },
+    "devDependencies": {
+        "cross-env": "^7.0.3"
+    },
+    "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }
