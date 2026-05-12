@@ -1,7 +1,8 @@
 import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
-import * as path from 'path';
 
+// Fonts that need stable (un-hashed) filenames because they're referenced
+// externally (e.g., the cmds-website.css consumers, CDN entries).
 const fontFileNames = [
     'Graphik-Black.ttf',
     'Graphik-BlackItalic.ttf',
@@ -25,35 +26,38 @@ const fontFileNames = [
 
 // https://vitejs.dev/config/
 export default defineConfig({
-    // base: '/pages/CMDS/prototypes/',
     define: {
         IS_PUBLIC: JSON.stringify(false),
         GIT_PATH: JSON.stringify('https://git.campmon.com/CMDS/cmds/tree/master/packages/'),
     },
     plugins: [react()],
-    resolve: {
-        alias: {
-        },
-    },
     server: {
         host: '0.0.0.0',
     },
     css: {
-        // Strip legacy IE hacks (*zoom etc.) instead of failing the build —
-        // present in some older CMDS CSS source files.
+        // Strip legacy IE hacks (*zoom etc.) in some older CMDS source CSS files
+        // instead of failing the lightningcss minify step.
         lightningcss: {
             errorRecovery: true,
         },
     },
     build: {
         outDir: 'dist',
+        // Single CSS bundle so makepublic.js can pick up `cmds-website.css`.
+        cssCodeSplit: false,
         rollupOptions: {
             output: {
-             assetFileNames (file) {
-              return fontFileNames.includes(file.name)
-                ? `assets/[name].[ext]`
-                : `assets/[name]-[hash].[ext]`;
-              },
+                entryFileNames: 'main.js',
+                chunkFileNames: '[name].js',
+                assetFileNames: (asset) => {
+                    if (asset.name && asset.name.endsWith('.css')) {
+                        return 'cmds-website.css';
+                    }
+                    if (asset.name && fontFileNames.includes(asset.name)) {
+                        return 'assets/[name].[ext]';
+                    }
+                    return 'assets/[name]-[hash].[ext]';
+                },
             },
         },
     },
