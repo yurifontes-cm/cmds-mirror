@@ -47,7 +47,6 @@ const externalPlugins = [
     'idb',
     'md5',
     'react-spring',
-    'date-fns',
     'luxon',
     'react-hotkeys',
     'react-focus-lock',

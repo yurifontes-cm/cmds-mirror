@@ -48,7 +48,6 @@ Once done, remove the `silenceDeprecations` block from both vite configs.
 
 - **`csstype` resolution** — `package.json` has a yarn resolution pinning `csstype` to `^3.2.3` to dedupe a stale `3.1.3` that `@cmds/calendar` had nested. Can be removed once @cmds/calendar publishes a version that uses the current csstype.
 
-- **Drop `date-fns` once `@cmds/datepicker` is republished with luxon** — Local source in `packages/datepicker` now uses luxon (`DateTime.fromFormat`/`toFormat`) instead of date-fns. But the currently-published `@cmds/datepicker@8` on Nexus still imports date-fns, so both root + website package.jsons keep `date-fns` alongside `luxon` as a transition. Once a new datepicker version is published, drop `date-fns` from root + website deps and the `'date-fns'` entry from `build/base.js` + `build/rollup.config.mjs` externals.
 
 ## Aged dependencies
 

@@ -1471,13 +1471,13 @@
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
-"@cmds/datepicker@^8.0.0":
-  version "8.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/datepicker/-/datepicker-8.0.0.tgz#7a8a7bb27a01af2f48f68028cb3c47528f49e920"
-  integrity sha512-L40v6bPOmNH+WfgLkwCJeQZFNonoaRBolWh3nTUd+6kBayZ2zBRIkkg8MXnuGO/6OjkGMYM5xzDLjYEODL0qEQ==
+"@cmds/datepicker@^9.0.0":
+  version "9.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/datepicker/-/datepicker-9.0.0.tgz#ae48200b24fa72f8a2c63a513d898fd2b7d08bc0"
+  integrity sha512-LgtcjFasX175RsJMTvltzUaBHgwdQ7v3yaEc9GuIYiMaz70nJKLqrGtvOCJ/9xYrC7dysjL6vL+H4h1b0x4yHQ==
   dependencies:
     "@cmds/css-internal" "^12.11.0"
-    "@solar/react-preview-app" "^1.1.2"
+    "@solar/react-preview-app" "^3.0.0"
 
 "@cmds/dialog@^16.3.0":
   version "16.3.0"
@@ -7105,11 +7105,6 @@ data-view-byte-offset@^1.0.1:
     call-bound "^1.0.2"
     es-errors "^1.3.0"
     is-data-view "^1.0.1"
-
-date-fns@^4.1.0:
-  version "4.1.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/date-fns/-/date-fns-4.1.0.tgz#64b3d83fff5aa80438f5b1a633c2e83b8a1c2d14"
-  integrity sha512-Ukq0owbQXxa/U3EGtsdVBkR1w7KOQ5gIBqdH2hkvknzZPYvBxb/aa6E8L7tmjFtkwZBu3UXBbjIgPo/Ez4xaNg==
 
 dateformat@^3.0.0:
   version "3.0.3"
