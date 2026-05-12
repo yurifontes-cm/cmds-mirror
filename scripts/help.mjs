@@ -7,4 +7,4 @@ console.log('# Finalizing');
 console.log(chalk.green(`Command: lerna bootstrap`));
 console.log('\n');
 console.log('# Publishing');
-console.log(chalk.green(`Use np (check NPM for the module) `));
+console.log(chalk.green(`From the package directory: yarn release:patch | release:minor | release:major | release:beta`));
