@@ -37,8 +37,10 @@ export default defineConfig({
         GIT_PATH: JSON.stringify('/'),
     },
     plugins: [react()],
-    optimizeDeps: {
-        include: ['react-hotkeys'],
+    resolve: {
+        alias: {
+            'react-hotkeys': 'react-hotkeys/es/index.js',
+        },
     },
     server: {
         host: '0.0.0.0',
