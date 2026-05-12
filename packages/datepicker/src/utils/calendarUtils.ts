@@ -131,7 +131,7 @@ const createCalendarBase = ({startDate = 0, weekNumbers = 0, weekStart = 0}) => 
     const lastDay = (lastDate - firstDate) % 7;
     const lastDatePreviousMonth = getDaysInMonth(year, month - 1);
 
-    // eslint-disable-next-line
+     
     let currentDay,
         currentDate,
         currentDateObject,
@@ -373,7 +373,7 @@ type DisableValueTypes =
 
 // set either .is-selected or .is-current in the button
 export const isSetDate = (disableDates: any, cal: any) => ({day, month, year}: {day: number; month: number; year: number}, isCurrent: boolean) => {
-        // eslint-disable-next-line
+         
         const {currentDate, currentMonth, currentYear, selectedDate, selectedMonth, selectedYear} = cal;
 
         const jsSelectedDate = new Date(selectedYear, selectedMonth, selectedDate as any);
@@ -428,5 +428,5 @@ export const isSetDate = (disableDates: any, cal: any) => ({day, month, year}: {
         return getDisableDateVal(disabledDateState as any)();
     };
 
-// eslint-disable-next-line
+ 
 export const getJsDate = (year: string, month: string, day: string) => parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());

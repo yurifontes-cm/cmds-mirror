@@ -25,4 +25,4 @@ const AddIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
 }
 
 export {AddIcon};
-/* eslint-disable max-len */
+ 

@@ -1,25 +1,29 @@
 {
     "plugins": ["stylelint-order", "stylelint-scss"],
     "extends": ["stylelint-prettier/recommended"],
+    "overrides": [
+        {
+            "files": ["**/*.scss"],
+            "customSyntax": "postcss-scss"
+        }
+    ],
     "rules": {
         "declaration-block-no-duplicate-properties": true,
         "selector-pseudo-class-no-unknown": true,
         "no-duplicate-at-import-rules": true,
         "color-no-invalid-hex": true,
-        "no-extra-semicolons": true,
-        "declaration-colon-space-after": "always",
-        "number-leading-zero": "always",
         "scss/dollar-variable-pattern": "^cmds-|^envelope-|^nth|^a|^i",
         "selector-class-pattern": "cmds-[a-z]+|is-[a-z]|envelope-[a-z]|has-[a-z]",
         "scss/selector-no-union-class-name": true,
         "max-nesting-depth": [0],
         "at-rule-no-unknown": [true, {
-        "ignoreAtRules": ["import", "container"]
+            "ignoreAtRules": ["import", "container"]
         }],
-		"order/order": [
-			"custom-properties",
-			"declarations"
-		],
-		"order/properties-alphabetical-order": true
-	}
+        "order/order": [
+            "custom-properties",
+            "declarations"
+        ],
+        "order/properties-alphabetical-order": true,
+        "prettier/prettier": [true, {"severity": "warning"}]
+    }
 }

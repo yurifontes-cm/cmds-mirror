@@ -80,7 +80,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
         return true;
     };
 
-    // eslint-disable-next-line max-statements
+     
     actionOnNotification = (action: NotificationInboxAction, notificationType: number | undefined) => {
         const {notifications} = this.state;
 

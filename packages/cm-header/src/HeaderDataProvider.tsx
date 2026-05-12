@@ -317,7 +317,7 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
         return true;
     };
 
-    // eslint-disable-next-line max-statements
+     
     actionOnNotification = (action: NotificationInboxAction, notificationType: number | undefined) => {
         const {notifications} = this.state;
 

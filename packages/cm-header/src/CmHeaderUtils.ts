@@ -99,7 +99,7 @@ export const sendNotificationApiRequest = (url: string, data: any, action: Notif
                 return;
             }
 
-            // eslint-disable-next-line dot-notation
+             
             const link = response['_links'].action.href;
 
             if (link) {
