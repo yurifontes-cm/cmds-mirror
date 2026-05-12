@@ -3,7 +3,11 @@ import commonjs from '@rollup/plugin-commonjs';
 import terser from '@rollup/plugin-terser';
 import {babel} from '@rollup/plugin-babel';
 import {visualizer} from 'rollup-plugin-visualizer';
-import peerDepsExternal from 'rollup-plugin-peer-deps-external';
+import path from 'path';
+import {readFileSync} from 'fs';
+
+const cwd = process.cwd();
+const pkg = JSON.parse(readFileSync(path.join(cwd, 'package.json'), 'utf8'));
 
 // Replace .scss/.css imports with an empty module — CSS is bundled separately via webpack.
 const ignoreStyles = () => ({
@@ -12,11 +16,23 @@ const ignoreStyles = () => ({
         return /\.(scss|css)$/.test(id) ? 'export default undefined;' : null;
     },
 });
-import path from 'path';
-import {readFileSync} from 'fs';
 
-const cwd = process.cwd();
-const pkg = JSON.parse(readFileSync(path.join(cwd, 'package.json'), 'utf8'));
+// Inline replacement for rollup-plugin-peer-deps-external — reads the
+// consumer package.json's peerDependencies and excludes them from the
+// bundle (consumers provide their own copy).
+const peerDepsExternal = () => {
+    const peers = Object.keys(pkg.peerDependencies || {});
+    return {
+        name: 'peer-deps-external',
+        options(opts) {
+            const existing = opts.external;
+            const isExternal = (id) =>
+                peers.some((p) => id === p || id.startsWith(`${p}/`)) ||
+                (typeof existing === 'function' ? existing(id) : Array.isArray(existing) && existing.includes(id));
+            return {...opts, external: isExternal};
+        },
+    };
+};
 
 const output = path.join(cwd, pkg.module);
 const input = path.join(cwd, 'src/index.ts');
