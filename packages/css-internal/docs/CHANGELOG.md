@@ -1,3 +1,7 @@
+#### 13.1.0 (13 May 2026)
+* Add: `--cmds-g-color-opens` (`#60c775`), `--cmds-g-color-delivered` (`#ffd06b`), `--cmds-g-color-comparison-1` (`#cae1fc`), `--cmds-g-color-comparison-2` (`#96c4fa`) for data-viz palette.
+* Add: `--cmds-g-color-syntax-text` (`#393a34`), `--cmds-g-color-syntax-comment` (`#008000`), `--cmds-g-color-syntax-markup-component` (`#2b91af`), `--cmds-g-color-syntax-attribute` (`#1443df`), `--cmds-g-color-syntax-css` (`#b85602`), `--cmds-g-color-syntax-css-attribute` (`#6f6f74`), `--cmds-g-color-syntax-js-class` (`#228076`) for code syntax highlighting.
+
 #### 13.0.1 (26 Aug 2024)
 * Fix: move `/` in font declarations to maximize compatibility with Sass.
 

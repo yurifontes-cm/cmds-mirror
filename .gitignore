@@ -61,3 +61,11 @@ jspm_packages
 
 # Mac
 **/.DS_Store
+
+# AI
+.claude/settings.local.json
+.mcp.json
+.vscode/mcp.json
+
+# CKG
+*.ckg-cache/

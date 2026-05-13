@@ -363,6 +363,7 @@ export const dataVizColours = [
         title: 'Opened',
         description: 'Email opens',
         textColor: 'rgba(255, 255, 255, 0.8)',
+        propertyName: '$cmds-g-color-opens',
     },
     {
         id: 'clicks',
@@ -377,6 +378,7 @@ export const dataVizColours = [
         color: '#ffd06b',
         title: 'Delivered',
         description: 'Email delivered',
+        propertyName: '$cmds-g-color-delivered',
     },
     {
         id: 'bounced',
@@ -390,12 +392,14 @@ export const dataVizColours = [
         color: '#cae1fc',
         title: 'Comparison 1',
         description: 'Similar data comparison point 1',
+        propertyName: '$cmds-g-color-comparison-1',
     },
     {
         id: 'comparison-2',
         color: '#96c4fa',
         title: 'Comparison 2',
         description: 'Similar data comparison point 2',
+        propertyName: '$cmds-g-color-comparison-2',
     },
     {
         id: 'comparison-3',
@@ -426,6 +430,7 @@ export const dataVizColours = [
         color: '#bae8cf',
         title: 'Positive background',
         description: 'Positive change',
+        propertyName: '$cmds-g-color-green-100',
     },
 
     {
@@ -451,6 +456,7 @@ export const dataVizColours = [
         color: '#ad0201',
         title: 'Negative text',
         description: 'Negative change text color',
+        propertyName: '$cmds-g-color-red-900',
     },
 
     {
@@ -477,6 +483,7 @@ export const codeColours = [
         title: 'Default text',
         textColor: 'rgba(255, 255, 255, 0.8)',
         description: 'Default text color',
+        propertyName: '$cmds-g-color-syntax-text',
     },
     {
         id: 'syntax-comment-color',
@@ -484,6 +491,7 @@ export const codeColours = [
         textColor: 'rgba(255, 255, 255, 0.8)',
         title: 'Comment text',
         description: 'Comment color',
+        propertyName: '$cmds-g-color-syntax-comment',
     },
 
     {
@@ -491,6 +499,7 @@ export const codeColours = [
         color: '#2B91AF',
         title: 'Markup text',
         description: 'Markup component color',
+        propertyName: '$cmds-g-color-syntax-markup-component',
     },
     {
         id: 'syntax-attribute-color',
@@ -498,12 +507,14 @@ export const codeColours = [
         title: 'Attribute text',
         description: 'Attribute name color',
         textColor: 'rgba(255, 255, 255, 0.8)',
+        propertyName: '$cmds-g-color-syntax-attribute',
     },
     {
         id: 'syntax-css-color',
         color: '#b85602',
         title: 'CSS text',
         description: 'CSS Color',
+        propertyName: '$cmds-g-color-syntax-css',
     },
     {
         id: 'syntax-css-attribute-color',
@@ -511,6 +522,7 @@ export const codeColours = [
         title: 'CSS attribute name text',
         description: 'CSS Attribute name color',
         textColor: 'rgba(255, 255, 255, 0.8)',
+        propertyName: '$cmds-g-color-syntax-css-attribute',
     },
     {
         id: 'syntax-js-class-color',
@@ -518,6 +530,7 @@ export const codeColours = [
         title: 'JS class name',
         description: 'JS class name color',
         textColor: 'rgba(255, 255, 255, 0.8)',
+        propertyName: '$cmds-g-color-syntax-js-class',
     },
 ];
 
