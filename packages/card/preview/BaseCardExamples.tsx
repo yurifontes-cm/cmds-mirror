@@ -204,11 +204,73 @@ const InteractiveBaseCardExample = ({controlState: exampleState}) => {
     )
 }
 
+const classNameControlSetup = {
+    controls: [
+        {
+            name: 'Theme',
+            id: 'theme',
+            type: 'union',
+            values: [
+                {name: 'None', id: 'theme-none'},
+                {name: 'Dark', id: 'dark'},
+            ],
+        },
+    ],
+    defaultState: {
+        theme: 'theme-none',
+    },
+};
+
+const BaseCardClassNameExample = ({controlState: exampleState}) => (
+    <div className={classNames({
+        [`c-card-preview-${exampleState.theme}-theme`]: exampleState.theme,
+    })}>
+        <CardLayout>
+            <BaseCard
+                className="c-preview-classy-card c-preview-classy-card--woah"
+                id="classy-card"
+                thumbnailUrl="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400"
+                href="https://cmds.campmon.com/"
+                label="Classy card"
+                actionSlot={
+                    <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+                        <Button
+                            id="classy-card-action"
+                            appearance="outline"
+                            onClick={() => console.log('clicked')}
+                            size="small"
+                        >
+                            Action
+                        </Button>
+                    </div>
+                }
+            >
+                <h3 className="cmds-typography-subtitle">BaseCard with a custom className</h3>
+                <p>
+                    <code>className</code> is supported on <code>BaseCard</code> only (not on the
+                    higher-level <code>Card</code> component). Passing{' '}
+                    <code>className="c-preview-classy-card"</code> applies that class to the root
+                    element and also generates BEM-prefixed children:{' '}
+                    <code>c-preview-classy-card__thumbnail</code>,{' '}
+                    <code>c-preview-classy-card__inner-content</code>, and{' '}
+                    <code>c-preview-classy-card__action-slot</code>.
+                </p>
+            </BaseCard>
+        </CardLayout>
+    </div>
+);
+
 export const baseCardExamples = [
     {
         name: 'Base Cards',
         category: 'Interactive',
         component: InteractiveBaseCardExample,
         controlSetup,
+    },
+    {
+        name: 'BaseCard with custom className',
+        category: 'Base Card',
+        component: BaseCardClassNameExample,
+        controlSetup: classNameControlSetup,
     },
 ]

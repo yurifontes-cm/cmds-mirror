@@ -75,6 +75,8 @@ const BaseCard = ({
 } : BaseCardProps) => {
     const hasThumbnail = thumbnailSlot || thumbnailUrl !== undefined;
 
+    const classNamePrefix = className?.trim().match(/^\S+/)?.[0] ?? undefined;
+
     const classList = classNames({
         'cmds-base-card': true,
         'is-selectable': true,
@@ -115,7 +117,7 @@ const BaseCard = ({
                 <div
                     className={classNames({
                         'cmds-base-card__thumbnail': true,
-                        [`${className}__thumbnail`]: className,
+                        [`${classNamePrefix}__thumbnail`]: className,
                         'is-loading': isLoading,
                     })}>
                     <Tag className="cmds-base-card__thumbnail-inner" href={href}>
@@ -126,7 +128,7 @@ const BaseCard = ({
             {children && (
                 <div className={classNames({
                     'cmds-base-card__inner-content': true,
-                    [`${className}__inner-content`]: className,
+                    [`${classNamePrefix}__inner-content`]: className,
                 })}>
                     {children}
                 </div>
@@ -134,7 +136,7 @@ const BaseCard = ({
             {actionSlot && (
                 <div className={classNames({
                     'cmds-base-card__action-slot': true,
-                     [`${className}__action-slot`]: className,
+                     [`${classNamePrefix}__action-slot`]: className,
                 })}>
                     {actionSlot}
                 </div>

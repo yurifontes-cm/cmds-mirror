@@ -72,6 +72,24 @@
     display: inline-block;
 }
 
+.c-preview-classy-card {
+    box-shadow: 0 0 0 2px #6a4cff inset;
+}
+
+.c-preview-classy-card__thumbnail {
+    outline: 2px dashed #ff7a00;
+    outline-offset: -2px;
+}
+
+.c-preview-classy-card__inner-content {
+    background-color: rgba(106, 76, 255, 0.05);
+}
+
+.c-preview-classy-card__action-slot {
+    background-color: rgba(255, 122, 0, 0.08);
+    padding: 0.5rem;
+}
+
 .c-card-preview-dark-theme {
     background-color: #222;
     padding: 3rem;

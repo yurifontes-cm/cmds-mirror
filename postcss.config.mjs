@@ -16,6 +16,14 @@ const customFunctions = (functions) => ({
 });
 customFunctions.postcss = true;
 
+const discardCharset = () => ({
+    postcssPlugin: 'discard-charset',
+    AtRule: {
+        charset: (atRule) => atRule.remove(),
+    },
+});
+discardCharset.postcss = true;
+
 const cssFunctions = {
     toPx(value, debug) {
         if (isNaN(value)) {
@@ -50,7 +58,9 @@ export default {
     ident: 'postcss',
     parser: 'postcss-scss',
     plugins: [
-        postcssImport({}),
+        postcssImport({
+            plugins: [discardCharset()],
+        }),
         postcssVars(),
         customFunctions(cssFunctions),
         autoprefixer({

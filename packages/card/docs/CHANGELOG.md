@@ -1,3 +1,6 @@
+#### 19.2.1 (14 May 2026)
+* Fix: add defensive structure of automatic class propagation so it doesn't do funny things with BEM modifiers.
+
 #### 19.2.0 (14 May 2026)
 * Add: propagate classname through children so that the children can be styled without overriding CMDS selectors.
 
