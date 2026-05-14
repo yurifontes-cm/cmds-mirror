@@ -133,13 +133,13 @@
     width: auto;
 }
 
-.cmds-base-card__content {
+.cmds-base-card__inner-content {
     padding-left: var(--cmds-interface-base-card-spacing);
     padding-right: var(--cmds-interface-base-card-spacing);
     padding-top: var(--cmds-interface-base-card-spacing);
 }
 
-.cmds-base-card__content:last-child {
+.cmds-base-card__inner-content:last-child {
     padding-bottom: var(--cmds-interface-base-card-spacing);
 }
 

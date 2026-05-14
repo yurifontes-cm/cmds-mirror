@@ -125,8 +125,8 @@ const BaseCard = ({
             )}
             {children && (
                 <div className={classNames({
-                    'cmds-base-card__content': true,
-                    [`${className}__content`]: className,
+                    'cmds-base-card__inner-content': true,
+                    [`${className}__inner-content`]: className,
                 })}>
                     {children}
                 </div>
