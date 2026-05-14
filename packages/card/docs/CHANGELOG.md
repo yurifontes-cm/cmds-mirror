@@ -1,3 +1,6 @@
+#### 19.2.0 (14 May 2026)
+* Add: propagate classname through children so that the children can be styled without overriding CMDS selectors.
+
 #### 19.1.0 (5 Mar 2025)
 * Change: add `isSelected` and `onSelect` to Base Card
 

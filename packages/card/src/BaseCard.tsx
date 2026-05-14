@@ -115,6 +115,7 @@ const BaseCard = ({
                 <div
                     className={classNames({
                         'cmds-base-card__thumbnail': true,
+                        [`${className}__thumbnail`]: className,
                         'is-loading': isLoading,
                     })}>
                     <Tag className="cmds-base-card__thumbnail-inner" href={href}>
@@ -123,12 +124,18 @@ const BaseCard = ({
                 </div>
             )}
             {children && (
-                <div className="cmds-base-card__content">
+                <div className={classNames({
+                    'cmds-base-card__content': true,
+                    [`${className}__content`]: className,
+                })}>
                     {children}
                 </div>
             )}
             {actionSlot && (
-                <div className="cmds-base-card__action-slot">
+                <div className={classNames({
+                    'cmds-base-card__action-slot': true,
+                     [`${className}__action-slot`]: className,
+                })}>
                     {actionSlot}
                 </div>
             )}
