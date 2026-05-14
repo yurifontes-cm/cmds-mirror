@@ -46,7 +46,7 @@
     "license": "ISC",
     "dependencies": {
         "@cm-utils/is-nil": "^3.2.0",
-        "@cmds/css-internal": "^12.7.0",
+        "@cmds/css-internal": "^13.1.0",
         "@solar/react-preview-app": "^3.0.0",
         "classnames": "^2.3.2"
     },

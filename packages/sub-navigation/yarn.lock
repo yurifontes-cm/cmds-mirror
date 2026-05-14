@@ -9,24 +9,10 @@
   dependencies:
     regenerator-runtime "^0.14.0"
 
-"@cm-utils/string-replace@^3.2.0":
-  version "3.2.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
-  integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
-
-"@cmds/css-internal@^12.7.0":
-  version "12.7.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.7.0.tgz#47363a6e15dbc15196a0fb08e62f9a8fed8d9022"
-  integrity sha512-k+fU16Dp+tsY4DEvdv6LxZZeR5fcrhFEshKpptcewN53SKGTrjqLXJ4rS3S3YQo/nAkB5vBjSqJZTar5NL4Csg==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    "@solar/react-preview-app" "^1.1.2"
-    esm "^3.2.25"
-
-"@solar/react-preview-app@^1.1.2":
-  version "1.1.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-1.1.2.tgz#1bd42121140c275d15c21aaf5ba062dd6984f652"
-  integrity sha512-LA5lsC+tCmw67/WaTudw2JQWg1m08Rd578dg07CfLV85u0VZdqI6UR5xW//0dOVElHx+5+ds9XZg96Uat98oNA==
+"@solar/react-preview-app@^3.0.0":
+  version "3.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-3.0.0.tgz#5c632d54cfaf66721f0ffe36e76f58d9abc07a72"
+  integrity sha512-eVayebTMhRyOY3pzemDGafF1wKO95WeG/H/Q+KGfh2F1py5rUhwbmzhaAgyh4pAhWCF4amohbOqdyydT/3iXNw==
 
 "@types/history@^4.7.11":
   version "4.7.11"
@@ -83,11 +69,6 @@ csstype@^3.0.2:
   version "3.1.3"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/csstype/-/csstype-3.1.3.tgz#d80ff294d114fb0e6ac500fbf85b60137d7eff81"
   integrity sha512-M1uQkMl8rQK/szD0LNhtqxIPLpimGm8sOBwU7lLnCpSbTyY3yeU1Vc7l4KT5zT4s/yOxHH5O7tIuuLOCnLADRw==
-
-esm@^3.2.25:
-  version "3.2.25"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/esm/-/esm-3.2.25.tgz#342c18c29d56157688ba5ce31f8431fbb795cc10"
-  integrity sha512-U1suiZ2oDVWv4zPO56S0NcR5QriEahGtdN2OR6FiOG4WJvcjBVFB0qI4+eKoWFH483PKGuLuu6V8Z4T5g63UVA==
 
 history@^4.9.0:
   version "4.10.1"

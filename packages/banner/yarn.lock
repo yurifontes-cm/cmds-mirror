@@ -14,15 +14,6 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/css-internal@12.8.0":
-  version "12.8.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.8.0.tgz#2554e84b6ae9a289e6e395811d1c103fef2182ee"
-  integrity sha512-AaSndqbb9XAbdR0zm7zY6S7bCGobdlZ9GOY7EcasOUbcoCmKXvayLMFPIOjCVezftkz1X85zNP5/pAoHNMK/Hw==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    "@solar/react-preview-app" "^1.1.2"
-    esm "^3.2.25"
-
 "@cmds/css-internal@^6.1.0":
   version "6.4.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.4.1.tgz#eba5c9ef46009683ccf09300b635874dd0ea732d"
@@ -31,10 +22,10 @@
     "@cm-utils/string-replace" "^3.2.0"
     esm "^3.2.25"
 
-"@solar/react-preview-app@^1.1.2":
-  version "1.1.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-1.1.2.tgz#1bd42121140c275d15c21aaf5ba062dd6984f652"
-  integrity sha512-LA5lsC+tCmw67/WaTudw2JQWg1m08Rd578dg07CfLV85u0VZdqI6UR5xW//0dOVElHx+5+ds9XZg96Uat98oNA==
+"@solar/react-preview-app@^3.0.0":
+  version "3.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-3.0.0.tgz#5c632d54cfaf66721f0ffe36e76f58d9abc07a72"
+  integrity sha512-eVayebTMhRyOY3pzemDGafF1wKO95WeG/H/Q+KGfh2F1py5rUhwbmzhaAgyh4pAhWCF4amohbOqdyydT/3iXNw==
 
 ansi-align@^2.0.0:
   version "2.0.0"

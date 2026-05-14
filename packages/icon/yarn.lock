@@ -2,24 +2,10 @@
 # yarn lockfile v1
 
 
-"@cm-utils/string-replace@^3.2.0":
-  version "3.2.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
-  integrity sha512-Zezsy11acqoWqTHowkvdUvB47sWIu0u92AVDGTionvbfvkmkyVioHS5YHlVAC223V7S2XaAta/EHPVoryxEffA==
-
-"@cmds/css-internal@12.10.0":
-  version "12.10.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.10.0.tgz#03d4db5324b3817e3b1bb6634b5316fe34aa318a"
-  integrity sha512-2VpfMdZXsPw0cYLoo8xum6fpAEmSfMY5b3x/SGNBRu6rPqQAlxLgbmMAAp6qH7IfUHN75k1xzvTzi5Ls21f9/A==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    "@solar/react-preview-app" "^1.1.2"
-    esm "^3.2.25"
-
-"@solar/react-preview-app@^1.1.2":
-  version "1.1.2"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-1.1.2.tgz#1bd42121140c275d15c21aaf5ba062dd6984f652"
-  integrity sha512-LA5lsC+tCmw67/WaTudw2JQWg1m08Rd578dg07CfLV85u0VZdqI6UR5xW//0dOVElHx+5+ds9XZg96Uat98oNA==
+"@solar/react-preview-app@^3.0.0":
+  version "3.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-3.0.0.tgz#5c632d54cfaf66721f0ffe36e76f58d9abc07a72"
+  integrity sha512-eVayebTMhRyOY3pzemDGafF1wKO95WeG/H/Q+KGfh2F1py5rUhwbmzhaAgyh4pAhWCF4amohbOqdyydT/3iXNw==
 
 cross-env@^7.0.3:
   version "7.0.3"
@@ -37,51 +23,15 @@ cross-spawn@^7.0.1:
     shebang-command "^2.0.0"
     which "^2.0.1"
 
-esm@^3.2.25:
-  version "3.2.25"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/esm/-/esm-3.2.25.tgz#342c18c29d56157688ba5ce31f8431fbb795cc10"
-  integrity sha512-U1suiZ2oDVWv4zPO56S0NcR5QriEahGtdN2OR6FiOG4WJvcjBVFB0qI4+eKoWFH483PKGuLuu6V8Z4T5g63UVA==
-
 isexe@^2.0.0:
   version "2.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/isexe/-/isexe-2.0.0.tgz#e8fbf374dc556ff8947a10dcb0572d633f2cfa10"
   integrity sha1-6PvzdNxVb/iUehDcsFctYz8s+hA=
 
-"js-tokens@^3.0.0 || ^4.0.0":
-  version "4.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/js-tokens/-/js-tokens-4.0.0.tgz#19203fb59991df98e3a287050d4647cdeaf32499"
-  integrity sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==
-
-loose-envify@^1.4.0:
-  version "1.4.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/loose-envify/-/loose-envify-1.4.0.tgz#71ee51fa7be4caec1a63839f7e682d8132d30caf"
-  integrity sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==
-  dependencies:
-    js-tokens "^3.0.0 || ^4.0.0"
-
-object-assign@^4.1.1:
-  version "4.1.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/object-assign/-/object-assign-4.1.1.tgz#2109adc7965887cfc05cbbd442cac8bfbb360863"
-  integrity sha1-IQmtx5ZYh8/AXLvUQsrIv7s2CGM=
-
 path-key@^3.1.0:
   version "3.1.1"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/path-key/-/path-key-3.1.1.tgz#581f6ade658cbba65a0d3380de7753295054f375"
   integrity sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==
-
-prop-types@^15.7.2:
-  version "15.8.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/prop-types/-/prop-types-15.8.1.tgz#67d87bf1a694f48435cf332c24af10214a3140b5"
-  integrity sha512-oj87CgZICdulUohogVAR7AjlC0327U4el4L6eAvOqCeudMDVU0NThNaV+b9Df4dXgSP1gXMTnPdhfe/2qDH5cg==
-  dependencies:
-    loose-envify "^1.4.0"
-    object-assign "^4.1.1"
-    react-is "^16.13.1"
-
-react-is@^16.13.1:
-  version "16.13.1"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/react-is/-/react-is-16.13.1.tgz#789729a4dc36de2999dc156dd6c1d9c18cea56a4"
-  integrity sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==
 
 shebang-command@^2.0.0:
   version "2.0.0"

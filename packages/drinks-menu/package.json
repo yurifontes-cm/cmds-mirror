@@ -53,7 +53,7 @@
   "dependencies": {
     "@cm-utils/dom-focus": "^1.0.0",
     "@cmds/button": "^27.1.0",
-    "@cmds/css-internal": "12.10.0",
+    "@cmds/css-internal": "13.1.0",
     "@cmds/lozenge": "^8.1.0",
     "@solar/react-preview-app": "^3.0.0"
   },

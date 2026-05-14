@@ -60,7 +60,7 @@
     "@cm-utils/rgb-to-string": "^3.2.0",
     "@cm-utils/round": "^0.0.2",
     "@cm-utils/use-event-callback": "^0.0.2",
-    "@cmds/css-internal": "^12.11.0",
+    "@cmds/css-internal": "^13.1.0",
     "@solar/react-preview-app": "^3.0.0"
   },
   "devDependencies": {

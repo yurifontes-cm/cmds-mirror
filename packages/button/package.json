@@ -71,7 +71,7 @@
         "cross-env": "^7.0.3"
     },
     "dependencies": {
-        "@cmds/css-internal": "^12.4.0",
+        "@cmds/css-internal": "^13.1.0",
         "@solar/react-preview-app": "^3.0.0"
     },
     "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

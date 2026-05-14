@@ -44,15 +44,6 @@
     "@solar/react-preview-app" "^1.1.2"
     esm "^3.2.25"
 
-"@cmds/css-internal@^12.7.0":
-  version "12.11.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-12.11.0.tgz#3f694b79638f863fe5489bd0b1240e1afdd93cb7"
-  integrity sha512-RAUepqrgNwwW6rKnlc9olw1K0/kQisV8MqSlf3iN5yzeNF48f3791DwitFoyw1UYDnf12oF3SqKbSM+5e0h6Fw==
-  dependencies:
-    "@cm-utils/string-replace" "^3.2.0"
-    "@solar/react-preview-app" "^1.1.2"
-    esm "^3.2.25"
-
 "@cmds/lozenge@8.0.0":
   version "8.0.0"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/lozenge/-/lozenge-8.0.0.tgz#8eea138144b6eb94bc702f6dfbcd6d1f7c98a63e"
@@ -62,22 +53,22 @@
     "@solar/react-preview-app" "^1.1.2"
     prop-types "^15.7.2"
 
-"@solar/react-choice-panel@^1.0.0":
-  version "1.0.0"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-choice-panel/-/react-choice-panel-1.0.0.tgz#1f25f7d13820ad3f856682b8e15fc981c4f88120"
-  integrity sha512-ZPFCB8X8/o/GHFsh/u1SQfrIbU5EVfia8d91vLPKOicw98+i0umq9M2LsVXFwoA2QRlj786s1ym/uOLEVq42NA==
+"@solar/react-choice-panel@^2.0.0":
+  version "2.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-choice-panel/-/react-choice-panel-2.0.0.tgz#aa0cfa40b00461a3d5cfc8e3cfd0d9cf42d48c63"
+  integrity sha512-Y/vELg8sfUDy8KGpyGjIFFrEz/zn0yG6otnYhoAbbRYJFHdr5V5cP0wt1HEsmgt2T6wJ1aEKTk8aSAYybLJygg==
   dependencies:
-    "@solar/react-preview-app" "^0.0.15"
-
-"@solar/react-preview-app@^0.0.15":
-  version "0.0.15"
-  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-0.0.15.tgz#3c42cf87be7b5dd8709d640bb642afdb315f2e35"
-  integrity sha512-WkSPq0YKmDOYhlWyaI3J+eQYJu9CIlx3QEXqbjiZnd4RitTM1PvIndV7gaRxd6c7KJtKzQWI1cwtrsLvyEovkg==
+    "@solar/react-preview-app" "^1.1.2"
 
 "@solar/react-preview-app@^1.1.2":
   version "1.1.2"
   resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-1.1.2.tgz#1bd42121140c275d15c21aaf5ba062dd6984f652"
   integrity sha512-LA5lsC+tCmw67/WaTudw2JQWg1m08Rd578dg07CfLV85u0VZdqI6UR5xW//0dOVElHx+5+ds9XZg96Uat98oNA==
+
+"@solar/react-preview-app@^3.0.0":
+  version "3.0.0"
+  resolved "https://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-preview-app/-/react-preview-app-3.0.0.tgz#5c632d54cfaf66721f0ffe36e76f58d9abc07a72"
+  integrity sha512-eVayebTMhRyOY3pzemDGafF1wKO95WeG/H/Q+KGfh2F1py5rUhwbmzhaAgyh4pAhWCF4amohbOqdyydT/3iXNw==
 
 "@testing-library/dom@^8.0.0":
   version "8.20.1"
