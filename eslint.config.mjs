@@ -31,6 +31,7 @@ export default [
             'packages/**/docs/',
             'packages/**/node_modules/',
             'packages/**/dist/',
+            'packages/**/lib/',
             'packages/**/src/**/*.spec.js',
             'packages/website/**/*',
             'packages/**/preview/',
