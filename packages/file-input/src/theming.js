@@ -1,7 +1,7 @@
 const categories = {
-	global: 'Global',
+    global: 'Global',
     local: 'Local',
-}
+};
 
 const variables = [
     {
@@ -16,14 +16,14 @@ const variables = [
         id: 'cmds-file-input-text-color', // used only for unique key
         value: '--cmds-g-form-text-color', // the actual value to map to
         category: categories.global, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Form hint text colour', // What it is
         id: 'cmds-file-input-form-hint-text-color', // used only for unique key
         value: '--cmds-g-form-hint-text-color', // the actual value to map to
         category: categories.global, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Border colour', // What it is

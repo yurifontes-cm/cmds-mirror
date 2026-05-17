@@ -27,18 +27,16 @@ export const SEEK_KEYS = [
     'z',
 ];
 
-export const getViewportData = (popupElement: HTMLElement, triggerElement: HTMLElement, buffers = {top: 24, bottom: 48, left: 0, right: 0}) => {
-
+export const getViewportData = (
+    popupElement: HTMLElement,
+    triggerElement: HTMLElement,
+    buffers = {top: 24, bottom: 48, left: 0, right: 0}
+) => {
     const popupDimensions = popupElement.getBoundingClientRect();
 
     const triggerDimensions = triggerElement.getBoundingClientRect();
 
-    const {
-        top: triggerTop,
-        left: triggerLeft,
-        right: triggerRight,
-        height: triggerHeight,
-    } = triggerDimensions;
+    const {top: triggerTop, left: triggerLeft, right: triggerRight, height: triggerHeight} = triggerDimensions;
 
     const {height: popupHeight, width: popupWidth} = popupDimensions;
 
@@ -85,10 +83,13 @@ export const getViewportData = (popupElement: HTMLElement, triggerElement: HTMLE
     };
 
     return viewportDetails;
-  };
+};
 
-  export const getViewportDirection = (popupElement: HTMLElement | null, triggerElement: HTMLElement | null, collisionBuffer = 48) => {
-
+export const getViewportDirection = (
+    popupElement: HTMLElement | null,
+    triggerElement: HTMLElement | null,
+    collisionBuffer = 48
+) => {
     if (!popupElement || !triggerElement) {
         return null;
     }
@@ -105,7 +106,7 @@ export const getViewportData = (popupElement: HTMLElement, triggerElement: HTMLE
 
     const availableSpaceTop = colorPickerTop - height + collisionBuffer;
 
-    const availableSpaceBottom = (colorPickerTop + height + collisionBuffer);
+    const availableSpaceBottom = colorPickerTop + height + collisionBuffer;
 
     const isOutOfBoundsTop = availableSpaceTop < 0;
 
@@ -116,11 +117,15 @@ export const getViewportData = (popupElement: HTMLElement, triggerElement: HTMLE
     const direction = shouldOpenBottom ? 'bottom' : 'top';
 
     return direction;
+};
 
-  }
-
-export const getVerticalDirection = ({hasSpaceTop, hasSpaceBottom}: {hasSpaceTop: boolean; hasSpaceBottom: boolean}) => {
-
+export const getVerticalDirection = ({
+    hasSpaceTop,
+    hasSpaceBottom,
+}: {
+    hasSpaceTop: boolean;
+    hasSpaceBottom: boolean;
+}) => {
     // in all cases if there isn't space at the top, don't open top (including if theres no space bottom)
     if (!hasSpaceTop) {
         return 'bottom';
@@ -132,10 +137,15 @@ export const getVerticalDirection = ({hasSpaceTop, hasSpaceBottom}: {hasSpaceTop
     }
 
     return 'bottom';
-}
+};
 
-export const getHorizontalDirection = ({hasSpaceLeft, hasSpaceRight}: {hasSpaceLeft: boolean; hasSpaceRight: boolean;}) => {
-
+export const getHorizontalDirection = ({
+    hasSpaceLeft,
+    hasSpaceRight,
+}: {
+    hasSpaceLeft: boolean;
+    hasSpaceRight: boolean;
+}) => {
     if (!hasSpaceRight && !hasSpaceLeft) {
         // open from left, a future adaptation of this could be to open from middle
         return 'left';
@@ -148,10 +158,9 @@ export const getHorizontalDirection = ({hasSpaceLeft, hasSpaceRight}: {hasSpaceL
 
     // open from left
     return 'left';
-}
+};
 
 export const getViewportDirections = (popupElement: HTMLElement | null, triggerElement: HTMLElement | null) => {
-
     if (!popupElement || !triggerElement) {
         return undefined;
     }
@@ -172,4 +181,4 @@ export const getViewportDirections = (popupElement: HTMLElement | null, triggerE
         hasSpaceRight,
         hasSpaceTop,
     };
-}
+};

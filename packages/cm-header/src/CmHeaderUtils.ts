@@ -99,7 +99,6 @@ export const sendNotificationApiRequest = (url: string, data: any, action: Notif
                 return;
             }
 
-             
             const link = response['_links'].action.href;
 
             if (link) {
@@ -136,17 +135,16 @@ type ClientListItem = {
 };
 
 export const getFilteredClients = (clients: ClientListItem[], searchFilter?: string) => {
-    return searchFilter === undefined ? clients : clients.filter(({name}) => {
+    return searchFilter === undefined
+        ? clients
+        : clients.filter(({name}) => {
+              const lowerCaseName = name.toLocaleLowerCase();
 
-        const lowerCaseName = name.toLocaleLowerCase();
+              const searchFilterLowerCase = searchFilter.toLowerCase();
 
-        const searchFilterLowerCase = searchFilter.toLowerCase();
-
-        return lowerCaseName.includes(searchFilterLowerCase);
-
-    });
-
-}
+              return lowerCaseName.includes(searchFilterLowerCase);
+          });
+};
 /**
  * Takes a domNode and returns an array of focusable elements. Excludes disabled.
  * @param domNode HTML Element

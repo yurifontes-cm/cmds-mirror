@@ -61,26 +61,27 @@ const Table = ({
     stickyOffset,
     qaOverride,
 }: Props) => {
-
     const stickyOffsetStyle = {
         '--cmds-interface-table-sticky-offset': stickyOffset,
     } as React.CSSProperties;
 
-    const classList = classNames(
-        {
-            'cmds-table': true,
-            [`cmds-table--is-sticky`]: isSticky,
-            [`cmds-table--density-${density}`]: density,
-            [`cmds-table--is-flexible`]: isFlexible,
-            [`cmds-table--${appearance}`]: appearance,
-            [`cmds-table--cellspacing-${cellSpacing}`]: cellSpacing,
-            [`cmds-table--has-border-bottom`]: hasBorderBottom,
-            [`qa-table-${id}`]: id && !qaOverride,
-            [`qa-${qaOverride}`]: qaOverride,
-        }
-    );
+    const classList = classNames({
+        'cmds-table': true,
+        [`cmds-table--is-sticky`]: isSticky,
+        [`cmds-table--density-${density}`]: density,
+        [`cmds-table--is-flexible`]: isFlexible,
+        [`cmds-table--${appearance}`]: appearance,
+        [`cmds-table--cellspacing-${cellSpacing}`]: cellSpacing,
+        [`cmds-table--has-border-bottom`]: hasBorderBottom,
+        [`qa-table-${id}`]: id && !qaOverride,
+        [`qa-${qaOverride}`]: qaOverride,
+    });
 
-    return <table className={classList} style={stickyOffset ? stickyOffsetStyle : undefined}>{children}</table>;
-}
+    return (
+        <table className={classList} style={stickyOffset ? stickyOffsetStyle : undefined}>
+            {children}
+        </table>
+    );
+};
 
 export {Table};

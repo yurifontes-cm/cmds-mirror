@@ -69,7 +69,6 @@ const Box = ({
     qaOverride,
     type = 'default',
 }: BoxProps) => {
-
     const appearanceTypes = {
         default: 'default',
         tinted: 'tinted',
@@ -77,38 +76,30 @@ const Box = ({
 
     const appearanceType = appearanceTypes[appearance];
 
-    const classList = classNames(
-        {
-            'cmds-box': true,
-            [`qa-${qaOverride}`]: qaOverride,
-            [`cmds-box--${appearanceType}`]: appearanceType,
-            [`cmds-box--${type}`]: type,
-            [`cmds-box--spacing-${spacing}`]: spacing,
-            [`cmds-box--spacing-top-${topSpacing}`]: topSpacing,
-            [`cmds-box--spacing-right-${rightSpacing}`]: rightSpacing,
-            [`cmds-box--spacing-bottom-${bottomSpacing}`]: bottomSpacing,
-            [`cmds-box--spacing-left-${leftSpacing}`]: leftSpacing,
-        },
-    );
+    const classList = classNames({
+        'cmds-box': true,
+        [`qa-${qaOverride}`]: qaOverride,
+        [`cmds-box--${appearanceType}`]: appearanceType,
+        [`cmds-box--${type}`]: type,
+        [`cmds-box--spacing-${spacing}`]: spacing,
+        [`cmds-box--spacing-top-${topSpacing}`]: topSpacing,
+        [`cmds-box--spacing-right-${rightSpacing}`]: rightSpacing,
+        [`cmds-box--spacing-bottom-${bottomSpacing}`]: bottomSpacing,
+        [`cmds-box--spacing-left-${leftSpacing}`]: leftSpacing,
+    });
 
     return (
         <div className={classList}>
             {children}
             {onClose && (
                 <div className="cmds-box__close">
-                    <IconButton
-                        id={`box-close-${id}`}
-                        appearance="simple"
-                        onClick={onClose}
-                        iconTitle="Close box"
-                    >
+                    <IconButton id={`box-close-${id}`} appearance="simple" onClick={onClose} iconTitle="Close box">
                         <CloseIcon size="small" />
                     </IconButton>
                 </div>
             )}
         </div>
     );
-
-}
+};
 
 export {Box};

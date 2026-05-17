@@ -3,7 +3,6 @@ import classNames from 'classnames';
 import {Radio as SolarRadio} from '@solar/react-radio';
 import './Radio.scss';
 
-
 interface RadioProps {
     /**
      * Allows the Radio to become automatically focused. Only one element in a form is permitted to have this set to `true`.
@@ -56,41 +55,46 @@ interface RadioProps {
     size?: '16' | '20';
 }
 
-const Radio = forwardRef<HTMLInputElement, RadioProps>(({
-    autoFocus,
-    checked,
-    disabled = false,
-    hideLabel = false,
-    id,
-    label,
-    name,
-    required,
-    qaOverride,
-    size = '16',
-    ...inputProps
-}: RadioProps, ref) => {
-    return (
-        <SolarRadio
-            className={classNames({
-                'cmds-radio': true,
-                [`cmds-radio--size-${size}`]: true,
-                [`qa-radio-${id}`]: !qaOverride,
-                [`qa-radio-is-checked`]: checked,
-                [`qa-radio-is-disabled`]: disabled,
-                [`qa-${qaOverride}`]: qaOverride,
-                [`cmds-radio--is-disabled`]: disabled,
-            })}
-            disabled={disabled}
-            autoFocus={autoFocus}
-            checked={checked}
-            id={id}
-            name={name}
-            ref={ref}
-            label={label}
-            hideLabel={hideLabel}
-            {...inputProps}
-        />
-    );
-});
+const Radio = forwardRef<HTMLInputElement, RadioProps>(
+    (
+        {
+            autoFocus,
+            checked,
+            disabled = false,
+            hideLabel = false,
+            id,
+            label,
+            name,
+            required,
+            qaOverride,
+            size = '16',
+            ...inputProps
+        }: RadioProps,
+        ref
+    ) => {
+        return (
+            <SolarRadio
+                className={classNames({
+                    'cmds-radio': true,
+                    [`cmds-radio--size-${size}`]: true,
+                    [`qa-radio-${id}`]: !qaOverride,
+                    [`qa-radio-is-checked`]: checked,
+                    [`qa-radio-is-disabled`]: disabled,
+                    [`qa-${qaOverride}`]: qaOverride,
+                    [`cmds-radio--is-disabled`]: disabled,
+                })}
+                disabled={disabled}
+                autoFocus={autoFocus}
+                checked={checked}
+                id={id}
+                name={name}
+                ref={ref}
+                label={label}
+                hideLabel={hideLabel}
+                {...inputProps}
+            />
+        );
+    }
+);
 
 export {Radio};

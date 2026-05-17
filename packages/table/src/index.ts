@@ -4,10 +4,4 @@ import {Tr} from './Tr';
 import {Th} from './Th';
 import {Td} from './Td';
 
-export {
-    Table,
-    TableHeader,
-    Tr,
-    Th,
-    Td
-};
+export {Table, TableHeader, Tr, Th, Td};

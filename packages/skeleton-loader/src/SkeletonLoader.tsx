@@ -21,6 +21,6 @@ const SkeletonLoader = ({children}: SkeletonLoaderProps) => {
             <div aria-hidden="true">{children}</div>
         </div>
     );
-}
+};
 
 export {SkeletonLoader};

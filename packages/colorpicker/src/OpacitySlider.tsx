@@ -11,12 +11,11 @@ interface HSVA {
     a: number;
 }
 interface OpacitySliderProps {
-    onChange: (newHue: { a: number }) => void;
+    onChange: (newHue: {a: number}) => void;
     orientation: 'horizontal' | 'vertical';
     alpha: number;
 }
 const OpacitySlider = ({onChange, orientation = 'horizontal', alpha}: OpacitySliderProps) => {
-
     const orientationProperty = orientation === 'horizontal' ? 'left' : 'top';
 
     const handleMove = (interaction: any) => {
@@ -36,14 +35,9 @@ const OpacitySlider = ({onChange, orientation = 'horizontal', alpha}: OpacitySli
 
     return (
         <div className="cmds-sliders">
-            <div
-                className="cmds-sliders__opacity">
+            <div className="cmds-sliders__opacity">
                 <div className="cmds-sliders__opacity-color"></div>
-                <PickerInteractions
-                    step={0.01}
-                    onMove={handleMove}
-                    onKey={handleKey}
-                >
+                <PickerInteractions step={0.01} onMove={handleMove} onKey={handleKey}>
                     <Pointer
                         type="opacity"
                         left={orientation === 'horizontal' ? alpha / 1 : undefined}
@@ -54,6 +48,6 @@ const OpacitySlider = ({onChange, orientation = 'horizontal', alpha}: OpacitySli
             </div>
         </div>
     );
-}
+};
 
-export {OpacitySlider}
+export {OpacitySlider};

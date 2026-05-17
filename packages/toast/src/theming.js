@@ -12,23 +12,22 @@ const variables = [
         id: 'cmds-toast-text-color', // used only for unique key
         value: '--cmds-g-color-text-primary', // the actual value to map to
         category: categories.global, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Background color', // What it is
         id: 'cmds-toast-background-color', // used only for unique key
         value: '--cmds-g-color-background-popup', // the actual value to map to
         category: categories.global, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Border color', // What it is
         id: 'cmds-toast-border-color', // used only for unique key
         value: '--cmds-g-color-border-primary', // the actual value to map to
         category: categories.global, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
-
 
     // non global
     {
@@ -36,28 +35,28 @@ const variables = [
         id: 'cmds-toast-box-shadow', // used only for unique key
         value: '--cmds-interface-toast-box-shadow', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'box-shadow',// for swatch
+        displayProperty: 'box-shadow', // for swatch
     },
     {
         description: 'Success color', // What it is
         id: 'cmds-toast-success-background-color', // used only for unique key
         value: '--cmds-interface-toast-appearance-success-background-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Caution color', // What it is
         id: 'cmds-toast-caution-background-color', // used only for unique key
         value: '--cmds-interface-toast-appearance-caution-background-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Error color', // What it is
         id: 'cmds-toast-error-background-color', // used only for unique key
         value: '--cmds-interface-toast-appearance-error-background-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
 ];
 

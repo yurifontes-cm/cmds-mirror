@@ -10,7 +10,6 @@ interface ColorInputProps {
 }
 
 const ColorInput = ({color, id, onChange, onBlur}: ColorInputProps) => {
-
     const inputRef = useRef<HTMLInputElement>(null);
 
     const handleInputChange = (event: React.FormEvent<HTMLInputElement>) => {
@@ -18,16 +17,14 @@ const ColorInput = ({color, id, onChange, onBlur}: ColorInputProps) => {
         const {value} = currentTarget;
 
         onChange(value);
-
-    }
+    };
 
     const handleBlur = (event: React.FormEvent<HTMLInputElement>) => {
         const {currentTarget} = event;
         const {value} = currentTarget;
 
         onChange(value);
-
-    }
+    };
 
     return (
         <div className="cmds-colorpicker-color-input">
@@ -43,7 +40,7 @@ const ColorInput = ({color, id, onChange, onBlur}: ColorInputProps) => {
                 id={id}
             />
         </div>
-    )
-}
+    );
+};
 
 export {ColorInput};

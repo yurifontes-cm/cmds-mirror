@@ -13,7 +13,7 @@ interface Props {
      * Contents of the Toast.
      */
     children: React.ReactNode | React.ReactNode[];
-     /**
+    /**
      * An optional heading for the component.
      */
     heading?: string;
@@ -25,7 +25,7 @@ interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
-     /**
+    /**
      * A hook to fire when the close button is clicked. To be set in the parent component.
      */
     onClose?: () => void;
@@ -61,8 +61,7 @@ const Toast = ({appearance = 'caution', children, heading, id, onClose, qaOverri
                             id={`toast-close-${id}`}
                             appearance="simple"
                             onClick={onClose}
-                            iconTitle="Close box"
-                        >
+                            iconTitle="Close box">
                             <CloseIcon size="small" />
                         </IconButton>
                     </div>
@@ -72,6 +71,6 @@ const Toast = ({appearance = 'caution', children, heading, id, onClose, qaOverri
             </div>
         </div>
     );
-}
+};
 
 export {Toast};

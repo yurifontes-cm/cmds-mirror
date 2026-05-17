@@ -8,7 +8,6 @@ interface Props extends BaseIconProps {
 }
 
 const CopyIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -34,6 +33,6 @@ const CopyIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
             />
         </Icon>
     );
-}
+};
 
 export {CopyIcon};

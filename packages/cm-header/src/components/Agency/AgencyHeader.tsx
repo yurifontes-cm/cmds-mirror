@@ -41,7 +41,13 @@ const AgencyHeader = ({backgroundColor, customSlot, onEventEmitted}: AgencyHeade
                 'cmds-cm-header--agency': true,
             })}
             role="banner">
-            {!isTabsMode && <AgencyPanel onEventEmitted={onEventEmitted} customSlot={customSlot} backgroundColor={backgroundColor} />}
+            {!isTabsMode && (
+                <AgencyPanel
+                    onEventEmitted={onEventEmitted}
+                    customSlot={customSlot}
+                    backgroundColor={backgroundColor}
+                />
+            )}
             {!isAgencyAdminPageActive && (
                 <SiteNavigationPanel isAgencyClient={true}>
                     <SiteNavigation />

@@ -37,7 +37,7 @@ export interface CreateDialogPanel {
 
 // This is here so we can force react docgen to generate a type
 const NoOpComponent = (props: CreateDialogPanel) => {
-    return <div />
-}
+    return <div />;
+};
 
 export {NoOpComponent};

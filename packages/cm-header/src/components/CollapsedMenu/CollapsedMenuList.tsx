@@ -96,11 +96,15 @@ const CollapsedMenuList = ({
                                         [`qa-drop-down-menu-list-link-${qaHook}`]: true,
                                         'is-active': id === activePage || isActive,
                                     })}
-                                    onClick={onClick ? (event) => {
-                                        event.preventDefault();
-                                        onClick();
-                                        onClose();
-                                    } : undefined}
+                                    onClick={
+                                        onClick
+                                            ? (event) => {
+                                                  event.preventDefault();
+                                                  onClick();
+                                                  onClose();
+                                              }
+                                            : undefined
+                                    }
                                     href={link}
                                     title={name}>
                                     <span>{name}</span>
@@ -109,27 +113,31 @@ const CollapsedMenuList = ({
                         ))}
                         {hasSecondaryLinks ? (
                             <React.Fragment>
-                                {secondaryLinks.map(({name, link, id, qaOverride, icon}: any, secondaryIndex: number) => (
-                                    <li
-                                        key={`collapsed-site-navigation-secondary-${id}`}
-                                        className={classNames({
-                                            'cmds-collapsed-menu-list__item': true,
-                                            [`cmds-collapsed-menu-list__item-first-item`]: secondaryIndex === 0,
-                                        })}>
-                                        <a
+                                {secondaryLinks.map(
+                                    ({name, link, id, qaOverride, icon}: any, secondaryIndex: number) => (
+                                        <li
+                                            key={`collapsed-site-navigation-secondary-${id}`}
                                             className={classNames({
-                                                'cmds-collapsed-menu-list__item-link': true,
-                                                [`qa-collapsed-nav-secondary-link-${qaOverride ?? name}`]: true,
-                                                'cmds-collapsed-menu-list__item-with-icon': icon ? true : false,
-                                                'is-active': id === activePage,
-                                            })}
-                                            href={link}
-                                            title={name}>
-                                            {icon ? <span className="cmds-collapsed-menu-list__item-icon">{icon}</span> : null}
-                                            <span>{name}</span>
-                                        </a>
-                                    </li>
-                                ))}
+                                                'cmds-collapsed-menu-list__item': true,
+                                                [`cmds-collapsed-menu-list__item-first-item`]: secondaryIndex === 0,
+                                            })}>
+                                            <a
+                                                className={classNames({
+                                                    'cmds-collapsed-menu-list__item-link': true,
+                                                    [`qa-collapsed-nav-secondary-link-${qaOverride ?? name}`]: true,
+                                                    'cmds-collapsed-menu-list__item-with-icon': icon ? true : false,
+                                                    'is-active': id === activePage,
+                                                })}
+                                                href={link}
+                                                title={name}>
+                                                {icon ? (
+                                                    <span className="cmds-collapsed-menu-list__item-icon">{icon}</span>
+                                                ) : null}
+                                                <span>{name}</span>
+                                            </a>
+                                        </li>
+                                    )
+                                )}
                             </React.Fragment>
                         ) : null}
                     </ul>

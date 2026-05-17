@@ -12,13 +12,13 @@ interface FormHintPropsProps {
     block: boolean;
     /** Allows you to extend the class */
     className?: string;
-     /** Allows you to set a descriptive text below the input */
+    /** Allows you to set a descriptive text below the input */
     description?: React.ReactNode;
     /**  Sets the error message, dependant on isInvalid */
     errorMessage?: React.ReactNode;
-     /** A unique identifier for the component. */
+    /** A unique identifier for the component. */
     id: string;
-     /** Flags whether or not to show desription or error text */
+    /** Flags whether or not to show desription or error text */
     isInvalid?: boolean;
 }
 
@@ -26,16 +26,15 @@ const FormHint = ({block = true, id, isInvalid, errorMessage, description}: Form
     return (
         <div
             className={classNames({
-            'cmds-form-hint': true,
-            'cmds-form-hint--no-block': !block,
-            'is-invalid': isInvalid,
-            [`qa-form-hint-${id}`]: true,
-        })}
-            id={`${id}-hint`}
-    >
-        {isInvalid ? errorMessage : description}
-    </div>
-    )
-}
+                'cmds-form-hint': true,
+                'cmds-form-hint--no-block': !block,
+                'is-invalid': isInvalid,
+                [`qa-form-hint-${id}`]: true,
+            })}
+            id={`${id}-hint`}>
+            {isInvalid ? errorMessage : description}
+        </div>
+    );
+};
 
 export {FormHint};

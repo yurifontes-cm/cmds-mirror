@@ -6,7 +6,11 @@ import './CalendarPopup.scss';
  * @param domNode HTML Element
  */
 export const getFocusableElements = (domNode: HTMLElement) => {
-    return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([disabled]):not([tabindex="-1"]'));
+    return Array.from(
+        domNode.querySelectorAll(
+            'input, select, textarea, a:not(.is-disabled), button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([disabled]):not([tabindex="-1"]'
+        )
+    );
 };
 
 interface CalendarPopupProps {
@@ -14,53 +18,52 @@ interface CalendarPopupProps {
     onClose: (triggerKey: string) => void;
 }
 
-const CalendarPopup = forwardRef<HTMLDivElement, CalendarPopupProps>(({children, onClose = () => {}}: CalendarPopupProps, ref) => {
+const CalendarPopup = forwardRef<HTMLDivElement, CalendarPopupProps>(
+    ({children, onClose = () => {}}: CalendarPopupProps, ref) => {
+        const popupInnerRef = useRef<HTMLDivElement>(null);
 
-    const popupInnerRef = useRef<HTMLDivElement>(null);
+        const keydownListener = (event: KeyboardEvent) => {
+            const {key} = event;
 
-    const keydownListener = (event: KeyboardEvent) => {
+            const popup = popupInnerRef.current;
 
-        const {key} = event;
+            if (!popup) {
+                return;
+            }
 
-        const popup = popupInnerRef.current;
+            if (key === 'Escape') {
+                onClose('Escape');
+                return;
+            }
 
-        if (!popup) {
-            return;
-        }
+            const focusableElements = getFocusableElements(popupInnerRef.current);
 
-        if (key === 'Escape') {
-            onClose('Escape');
-            return;
-        }
+            const {activeElement} = document;
 
-        const focusableElements = getFocusableElements(popupInnerRef.current);
+            const isLastElement = activeElement && activeElement.isSameNode(focusableElements.slice(-1)[0]);
 
-        const {activeElement} = document;
-
-        const isLastElement = activeElement && activeElement.isSameNode(focusableElements.slice(-1)[0]);
-
-        // Ensure shift tab doesn't close it
-        if (isLastElement && key === 'Tab' && !event.shiftKey) {
-            onClose('Tab');
-            return;
-        }
-
-    }
-
-    useEffect(() => {
-        window.addEventListener('keydown', keydownListener);
-        return () => {
-            window.removeEventListener('keydown', keydownListener);
+            // Ensure shift tab doesn't close it
+            if (isLastElement && key === 'Tab' && !event.shiftKey) {
+                onClose('Tab');
+                return;
+            }
         };
-    }, [keydownListener]);
 
-    return (
-        <div className="cmds-calendarpicker-popup qa-cmds-calendarpicker-popup" ref={ref}>
-            <div className="cmds-calendarpicker-popup__inner" ref={popupInnerRef}>
-                {children}
+        useEffect(() => {
+            window.addEventListener('keydown', keydownListener);
+            return () => {
+                window.removeEventListener('keydown', keydownListener);
+            };
+        }, [keydownListener]);
+
+        return (
+            <div className="cmds-calendarpicker-popup qa-cmds-calendarpicker-popup" ref={ref}>
+                <div className="cmds-calendarpicker-popup__inner" ref={popupInnerRef}>
+                    {children}
+                </div>
             </div>
-        </div>
-    )
-});
+        );
+    }
+);
 
 export {CalendarPopup};

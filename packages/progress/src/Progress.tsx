@@ -61,7 +61,6 @@ const Progress = ({
     theme = {},
     type = 'steps',
 }: Props) => {
-
     const appearanceTypes = {
         line: 'line',
         'line-top': 'line-top',
@@ -91,13 +90,14 @@ const Progress = ({
     return (
         <div
             className={classNames({
-            'cmds-progress': true,
-            [`cmds-progress--speed-${speed}`]: true,
-            [`cmds-progress--${appearanceType}`]: appearanceType,
-            [`cmds-progress--${color}`]: colorType,
-            'cmds-progress--is-animated': isAnimated,
-            [`cmds-progress--animation-style-${animationStyle}`]: animationStyle,
-        })} style={progressThemeStyles}>
+                'cmds-progress': true,
+                [`cmds-progress--speed-${speed}`]: true,
+                [`cmds-progress--${appearanceType}`]: appearanceType,
+                [`cmds-progress--${color}`]: colorType,
+                'cmds-progress--is-animated': isAnimated,
+                [`cmds-progress--animation-style-${animationStyle}`]: animationStyle,
+            })}
+            style={progressThemeStyles}>
             {descriptionSlot && appearance !== 'line-top' && (
                 <div aria-live="polite" className="cmds-progress__heading">
                     {descriptionSlot}
@@ -107,7 +107,7 @@ const Progress = ({
                 aria-label={ariaLabel}
                 aria-valuemax={isLoadingType ? stepMax : undefined}
                 aria-valuemin={isLoadingType ? 0 : undefined}
-                aria-valuenow={isLoadingType ? (stepNow || percent) : undefined}
+                aria-valuenow={isLoadingType ? stepNow || percent : undefined}
                 className={classNames({
                     'cmds-progress__bar': true,
                     [`qa-progress-bar-${id}`]: !qaOverride,
@@ -115,15 +115,17 @@ const Progress = ({
                     [`qa-${qaOverride}`]: qaOverride,
                 })}
                 role={isLoadingType ? 'progressbar' : 'presentation'}>
-                    <div className="cmds-progress__bar-inner">
-                        <div className="cmds-progress__foreground">
-                            <div
-                                className="cmds-progress__foreground-color" style={{
+                <div className="cmds-progress__bar-inner">
+                    <div className="cmds-progress__foreground">
+                        <div
+                            className="cmds-progress__foreground-color"
+                            style={{
                                 transform: `scaleX(${scaleAmount})`,
-                            }} />
-                        </div>
-                        <div className="cmds-progress__background" style={{backgroundColor}} />
+                            }}
+                        />
                     </div>
+                    <div className="cmds-progress__background" style={{backgroundColor}} />
+                </div>
             </div>
             {(percentSlot || actionSlot) && appearance !== 'line-top' && (
                 <div className="cmds-progress__details cmds-g-layout-pinned">
@@ -133,6 +135,6 @@ const Progress = ({
             )}
         </div>
     );
-}
+};
 
 export {Progress};

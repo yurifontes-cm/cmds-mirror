@@ -82,83 +82,85 @@ interface FileInputProps {
 /**
  * Write your component purpose here.
  */
-const FileInput = forwardRef<HTMLInputElement, FileInputProps & React.HTMLProps<HTMLInputElement>>(({
-    accept,
-    buttonName = 'Upload',
-    description,
-    disabled,
-    errorMessage,
-    fileName,
-    hideLabel,
-    id,
-    isInvalid,
-    label,
-    multiple = false,
-    onChange,
-    onClick,
-    onBlur,
-    placeholder,
-    qaOverride,
-    value,
-    tabIndex,
-    style,
-    ...props
-}: FileInputProps & React.HTMLProps<HTMLInputElement>, ref) => {
+const FileInput = forwardRef<HTMLInputElement, FileInputProps & React.HTMLProps<HTMLInputElement>>(
+    (
+        {
+            accept,
+            buttonName = 'Upload',
+            description,
+            disabled,
+            errorMessage,
+            fileName,
+            hideLabel,
+            id,
+            isInvalid,
+            label,
+            multiple = false,
+            onChange,
+            onClick,
+            onBlur,
+            placeholder,
+            qaOverride,
+            value,
+            tabIndex,
+            style,
+            ...props
+        }: FileInputProps & React.HTMLProps<HTMLInputElement>,
+        ref
+    ) => {
+        const showDescription = (
+            <span>
+                <span className="cmds-g-visuallyhidden">Browse your device for files.</span> {description}
+            </span>
+        );
 
-    const showDescription = (
-        <span>
-            <span className="cmds-g-visuallyhidden">Browse your device for files.</span>{' '}{description}
-        </span>
-    );
-
-    return (
-        <div
-            className={classNames({
-                'cmds-file-input': true,
-                'is-invalid': isInvalid,
-            })}
-        >
-            <label
+        return (
+            <div
                 className={classNames({
-                    'cmds-g-visuallyhidden': hideLabel,
-                    'cmds-label': true,
-                })}
-                htmlFor={id}
-            >
-                {label}
-            </label>
-            <SolarFileInput
-                {...props}
-                accept={accept}
-                className={classNames({
-                    'cmds-file-input__input': true,
-                    'qa-file-input-is-invalid': isInvalid,
-                    'qa-file-input-is-disabled': disabled,
-                })}
-                inputBoxClassName="cmds-file-input__box"
-                buttonClassName="cmds-file-input__button"
-                buttonName={buttonName}
-                disabled={disabled}
-                id={id}
-                fileName={fileName}
-                multiple={multiple}
-                onChange={onChange}
-                placeholder={placeholder}
-                qaOverride={qaOverride}
-                aria-describedby={`${id}-hint`}
-                ref={ref}
-            />
-            {Boolean(description || isInvalid) && (
-                <FormHint
-                    block={true}
-                    description={showDescription}
-                    errorMessage={errorMessage}
+                    'cmds-file-input': true,
+                    'is-invalid': isInvalid,
+                })}>
+                <label
+                    className={classNames({
+                        'cmds-g-visuallyhidden': hideLabel,
+                        'cmds-label': true,
+                    })}
+                    htmlFor={id}>
+                    {label}
+                </label>
+                <SolarFileInput
+                    {...props}
+                    accept={accept}
+                    className={classNames({
+                        'cmds-file-input__input': true,
+                        'qa-file-input-is-invalid': isInvalid,
+                        'qa-file-input-is-disabled': disabled,
+                    })}
+                    inputBoxClassName="cmds-file-input__box"
+                    buttonClassName="cmds-file-input__button"
+                    buttonName={buttonName}
+                    disabled={disabled}
                     id={id}
-                    isInvalid={isInvalid}
+                    fileName={fileName}
+                    multiple={multiple}
+                    onChange={onChange}
+                    placeholder={placeholder}
+                    qaOverride={qaOverride}
+                    aria-describedby={`${id}-hint`}
+                    ref={ref}
                 />
-            )}
-        </div>
-    );
-});
+                {Boolean(description || isInvalid) && (
+                    <FormHint
+                        block={true}
+                        description={showDescription}
+                        errorMessage={errorMessage}
+                        id={id}
+                        isInvalid={isInvalid}
+                    />
+                )}
+            </div>
+        );
+    }
+);
 
 export {FileInput};

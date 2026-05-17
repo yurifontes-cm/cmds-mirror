@@ -4,14 +4,15 @@ import {Select as SolarSelect} from '@solar/react-select';
 import {TabFilterItem} from './TabFilterItemDataType';
 import './TabFilters.scss';
 
-import {
-    focusPrevTab,
-    focusNextTab,
-} from './tabsUtils';
+import {focusPrevTab, focusNextTab} from './tabsUtils';
 
 const focusableElements = (domNode: HTMLElement) => {
-    return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([disabled]):not([tabindex="-1"]'));
-}
+    return Array.from(
+        domNode.querySelectorAll(
+            'input, select, textarea, a:not(.is-disabled), button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([disabled]):not([tabindex="-1"]'
+        )
+    );
+};
 
 interface TabFiltersProps {
     /**
@@ -51,7 +52,7 @@ const TabFilters = ({id, tabs, onSelect, activeTabId, qaOverride}: TabFiltersPro
                 focusNextTab(tablist, tabSelector);
             }
         }
-    }
+    };
 
     return (
         <div
@@ -82,12 +83,9 @@ const TabFilters = ({id, tabs, onSelect, activeTabId, qaOverride}: TabFiltersPro
                                     onSelect(tabId);
                                 }}
                                 onKeyDown={handleKeys}
-                                tabIndex={tabindex}
-                            >
+                                tabIndex={tabindex}>
                                 <span className="cmds-tab-filters__tab-inner">
-                                    <span className="cmds-tab-filters__title">
-                                        {label}
-                                    </span>
+                                    <span className="cmds-tab-filters__title">{label}</span>
                                     {supplementaryText && (
                                         <span className="cmds-tab-filters__supplementary-text">
                                             {supplementaryText}

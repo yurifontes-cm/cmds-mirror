@@ -9,7 +9,6 @@ interface Props extends BaseIconProps {
 }
 
 const SendIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -24,6 +23,6 @@ const SendIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
             <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
         </Icon>
     );
-}
+};
 
 export {SendIcon};

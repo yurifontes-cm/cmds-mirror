@@ -13,4 +13,4 @@ export const border = [
         category: 'Border',
         value: '6',
     },
-]
+];

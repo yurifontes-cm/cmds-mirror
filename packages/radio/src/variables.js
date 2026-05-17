@@ -7,12 +7,12 @@ const categories = {
     shadow: 'Shadow',
     layer: 'Layers',
     motion: 'Motion',
-}
+};
 
 const variables = [
     {
-        'id': '$cmds-radio-label-font-size',
-        'value': '$cmds-g-form-label-font-size',
+        id: '$cmds-radio-label-font-size',
+        value: '$cmds-g-form-label-font-size',
         category: categories.type,
         displayProperty: 'font-size',
     },

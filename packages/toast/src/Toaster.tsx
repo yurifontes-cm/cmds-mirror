@@ -12,22 +12,13 @@ interface ToasterProps {
     position?: 'bottom-right' | 'bottom-left' | 'top-left' | 'top-right';
 }
 
-const Toaster = ({
-    children,
-    position = 'bottom-left',
-}: ToasterProps) => {
-    const classList = classNames(
-        {
-            'cmds-toaster': true,
-            [`cmds-toaster--${position}`]: true,
-        }
-    );
+const Toaster = ({children, position = 'bottom-left'}: ToasterProps) => {
+    const classList = classNames({
+        'cmds-toaster': true,
+        [`cmds-toaster--${position}`]: true,
+    });
 
-    return (
-        <div className={classList}>
-            {children}
-        </div>
-    );
-}
+    return <div className={classList}>{children}</div>;
+};
 
 export {Toaster};

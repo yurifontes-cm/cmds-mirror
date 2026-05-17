@@ -51,29 +51,31 @@ interface Props {
     value?: string;
 }
 
-const Toggle = forwardRef<HTMLInputElement, Props>(({
-    onClick = () => {},
-    onChange = () => {},
-    checked,
-    disabled,
-    id,
-    label,
-    hideLabel,
-    name,
-    orientation,
-    qaOverride,
-    value,
-    ...props
-}: Props, ref) => {
+const Toggle = forwardRef<HTMLInputElement, Props>(
+    (
+        {
+            onClick = () => {},
+            onChange = () => {},
+            checked,
+            disabled,
+            id,
+            label,
+            hideLabel,
+            name,
+            orientation,
+            qaOverride,
+            value,
+            ...props
+        }: Props,
+        ref
+    ) => {
+        const conditionalProps = {
+            ...(!isNil(checked) ? {checked} : {}),
+        };
 
-    const conditionalProps = {
-        ...(!isNil(checked) ? {checked} : {}),
-    };
-
-    return (
-        <div
-            className={classNames(
-                {
+        return (
+            <div
+                className={classNames({
                     'cmds-toggle': true,
                     'is-disabled': disabled,
                     [`cmds-toggle--orientation-${orientation}`]: orientation,
@@ -81,35 +83,33 @@ const Toggle = forwardRef<HTMLInputElement, Props>(({
                     [`qa-toggle-is-disabled`]: disabled,
                     [`qa-toggle-is-checked`]: checked,
                     [`qa-${qaOverride}`]: qaOverride,
-                }
-            )}
-        >
-            <SolarToggle
-                {...props}
-                {...conditionalProps}
-                disabled={disabled}
-                id={id}
-                name={name}
-                onChange={onChange}
-                onClick={onClick}
-                ref={ref}
-                value={value}
-                labelSlot={
-                    <span
-                        className={classNames(
-                            {
-                                'cmds-g-visuallyhidden': hideLabel,
-                            },
-                            [`qa-toggle-label-${id}`],
-                            'cmds-toggle__label',
-                        )}
-                    >
-                        {label}
-                    </span>
-                }
-            />
-        </div>
-    );
-});
+                })}>
+                <SolarToggle
+                    {...props}
+                    {...conditionalProps}
+                    disabled={disabled}
+                    id={id}
+                    name={name}
+                    onChange={onChange}
+                    onClick={onClick}
+                    ref={ref}
+                    value={value}
+                    labelSlot={
+                        <span
+                            className={classNames(
+                                {
+                                    'cmds-g-visuallyhidden': hideLabel,
+                                },
+                                [`qa-toggle-label-${id}`],
+                                'cmds-toggle__label'
+                            )}>
+                            {label}
+                        </span>
+                    }
+                />
+            </div>
+        );
+    }
+);
 
 export {Toggle};

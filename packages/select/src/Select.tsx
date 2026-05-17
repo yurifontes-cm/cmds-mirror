@@ -49,7 +49,7 @@ interface SelectProps {
      * Provides a label for the component. Hide with `hideLabel`.
      */
     label: string;
-     /**
+    /**
      * Slot for an icon or lozenge next to the label.
      */
     labelSlot?: React.ReactNode;
@@ -95,90 +95,89 @@ interface SelectProps {
     qaOverride?: string;
 }
 
-const Select = forwardRef<HTMLSelectElement, SelectProps>(({
-    connectRight,
-    hasPlaceholder = true,
-    placeholderText = 'Select...',
-    errorMessage,
-    description,
-    isInvalid,
-    hideLabel = false,
-    label,
-    labelSlot,
-    id,
-    children,
-    disabled = false,
-    required,
-    qaOverride,
-    ...rest
-}: SelectProps, ref) => {
-    if (label === '') {
-        console.error('You must provide a label. Use hideLabel={true} to remove it visually');
-    }
+const Select = forwardRef<HTMLSelectElement, SelectProps>(
+    (
+        {
+            connectRight,
+            hasPlaceholder = true,
+            placeholderText = 'Select...',
+            errorMessage,
+            description,
+            isInvalid,
+            hideLabel = false,
+            label,
+            labelSlot,
+            id,
+            children,
+            disabled = false,
+            required,
+            qaOverride,
+            ...rest
+        }: SelectProps,
+        ref
+    ) => {
+        if (label === '') {
+            console.error('You must provide a label. Use hideLabel={true} to remove it visually');
+        }
 
-    return (
-        <div
-            className={classNames({
-            'cmds-select': true,
-        })}>
-        <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
-            <label
+        return (
+            <div
                 className={classNames({
-                    'cmds-g-visuallyhidden': hideLabel,
-                    'cmds-label': true,
-                })}
-                htmlFor={id}
-            >
-                {label}
-            </label>
-            {labelSlot && (
-                    <div className="cmds-select__label-slot">
-                        {labelSlot}
-                    </div>
-                )}
-            </div>
-            <div className={classNames({'cmds-select__connect-right': connectRight})}>
-                <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>
-                    <span className="cmds-select-inner">
-                        <SolarSelect
-                            {...rest}
-                            ref={ref}
-                            aria-invalid={isInvalid && true}
-                            className={classNames({
-                                'cmds-select__control': true,
-                                [`qa-select-${id}`]: id && !qaOverride,
-                                [`qa-select-is-invalid`]: isInvalid,
-                                [`qa-select-is-disabled`]: disabled,
-                                [`qa-${qaOverride}`]: qaOverride,
-                                'is-invalid': isInvalid,
-                            })}
-                            required={required}
-                            disabled={disabled}
-                            id={id}
-                        >
-                            {Boolean(hasPlaceholder) && (
-                                <option disabled={true} value="">
-                                    {placeholderText}
-                                </option>
-                            )}
-
-                            {children}
-                        </SolarSelect>
-                    </span>
-                    {Boolean(description || isInvalid) && (
-                        <FormHint
-                            block={true}
-                            description={description}
-                            errorMessage={errorMessage}
-                            id={`${id}-helper`}
-                            isInvalid={isInvalid}
-                        />
-                    )}
+                    'cmds-select': true,
+                })}>
+                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                    <label
+                        className={classNames({
+                            'cmds-g-visuallyhidden': hideLabel,
+                            'cmds-label': true,
+                        })}
+                        htmlFor={id}>
+                        {label}
+                    </label>
+                    {labelSlot && <div className="cmds-select__label-slot">{labelSlot}</div>}
                 </div>
-                {connectRight}
+                <div className={classNames({'cmds-select__connect-right': connectRight})}>
+                    <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>
+                        <span className="cmds-select-inner">
+                            <SolarSelect
+                                {...rest}
+                                ref={ref}
+                                aria-invalid={isInvalid && true}
+                                className={classNames({
+                                    'cmds-select__control': true,
+                                    [`qa-select-${id}`]: id && !qaOverride,
+                                    [`qa-select-is-invalid`]: isInvalid,
+                                    [`qa-select-is-disabled`]: disabled,
+                                    [`qa-${qaOverride}`]: qaOverride,
+                                    'is-invalid': isInvalid,
+                                })}
+                                required={required}
+                                disabled={disabled}
+                                id={id}>
+                                {Boolean(hasPlaceholder) && (
+                                    <option disabled={true} value="">
+                                        {placeholderText}
+                                    </option>
+                                )}
+
+                                {children}
+                            </SolarSelect>
+                        </span>
+                        {Boolean(description || isInvalid) && (
+                            <FormHint
+                                block={true}
+                                description={description}
+                                errorMessage={errorMessage}
+                                id={`${id}-helper`}
+                                isInvalid={isInvalid}
+                            />
+                        )}
+                    </div>
+                    {connectRight}
+                </div>
             </div>
-        </div>
-    );
-});
+        );
+    }
+);
 
 export {Select};

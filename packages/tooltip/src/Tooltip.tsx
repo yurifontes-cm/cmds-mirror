@@ -13,7 +13,15 @@ export type Position =
     | 'top-left'
     | 'top-right';
 
-type SolarTooltipPosition = | 'bottom-center' | 'left-middle' | 'right-middle' | 'top-center' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
+type SolarTooltipPosition =
+    | 'bottom-center'
+    | 'left-middle'
+    | 'right-middle'
+    | 'top-center'
+    | 'bottom-left'
+    | 'bottom-right'
+    | 'top-left'
+    | 'top-right';
 
 interface ToolTipVisibilityStyle {
     isCssControlled: boolean;
@@ -144,7 +152,6 @@ const Tooltip = ({
     tooltipTriggerSlot,
     textAlign,
 }: Props) => {
-
     const Tag = isInline ? 'span' : 'div';
 
     const tooltipVisibilityStyle = generateTooltipVisibilityStyle({
@@ -156,7 +163,7 @@ const Tooltip = ({
 
     const customPropsWidth = {
         '--solar-interface-tooltip-width': width,
-    }
+    };
 
     const displayTooltipTrigger = (trigger: React.ReactNode) => {
         return (
@@ -178,7 +185,7 @@ const Tooltip = ({
         'top-left': 'bottom-right',
         'left-middle': 'right-middle',
         'right-middle': 'left-middle',
-    }
+    };
 
     const classList = classNames({
         'cmds-tooltip': true,
@@ -201,7 +208,6 @@ const Tooltip = ({
         );
     };
 
-
     const displayTooltipSlot = (
         <div className={classList}>
             {displayTooltipTrigger(tooltipTriggerSlot)}
@@ -210,6 +216,6 @@ const Tooltip = ({
     );
 
     return displayTooltipSlot;
-}
+};
 
 export {Tooltip};

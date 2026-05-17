@@ -166,16 +166,10 @@ const Card = ({
             </div>
         );
 
-        const showTitleContent = (
-            <span className="cmds-card__title-display">{titleContent || title}</span>
-        );
+        const showTitleContent = <span className="cmds-card__title-display">{titleContent || title}</span>;
 
         return showCardTitleLink ? (
-            <a
-                className="cmds-card__title-link cmds-g-line-clamp"
-                href={href}
-                title={`${title}`}
-            >
+            <a className="cmds-card__title-link cmds-g-line-clamp" href={href} title={`${title}`}>
                 {showTitleIcon}
                 {showTitleContent}
             </a>
@@ -228,14 +222,8 @@ const Card = ({
                 </div>
             )}
             <div className="cmds-card__content">
-                {aboveTitleSlot && (
-                    <div className="cmds-card__above-title-slot">
-                        {aboveTitleSlot}
-                    </div>
-                )}
-                <h2 className="cmds-card__title cmds-g-break-word">
-                    {showCardTitle(isTitleLinked!, titleIcon)}
-                </h2>
+                {aboveTitleSlot && <div className="cmds-card__above-title-slot">{aboveTitleSlot}</div>}
+                <h2 className="cmds-card__title cmds-g-break-word">{showCardTitle(isTitleLinked!, titleIcon)}</h2>
                 {subtitle && <div className="cmds-card__subtitle">{subtitle}</div>}
                 {children && <div className="cmds-card__supporting-text">{children}</div>}
             </div>
@@ -251,21 +239,18 @@ const Card = ({
                                 onChange={onFavourite}
                             />
                             <div className="cmds-card__favourite-styled">
-                                {isFavourited ? <StarFilledIcon size="16" color={favouriteIconColor} /> : <StarIcon isActive={false} size="16" />}
+                                {isFavourited ? (
+                                    <StarFilledIcon size="16" color={favouriteIconColor} />
+                                ) : (
+                                    <StarIcon isActive={false} size="16" />
+                                )}
                             </div>
-                            <label
-                                className="cmds-g-visuallyhidden"
-                                htmlFor={`card-favorite-${id}`}
-                            >
+                            <label className="cmds-g-visuallyhidden" htmlFor={`card-favorite-${id}`}>
                                 Favorite {label}
                             </label>
                         </div>
                     )}
-                    {customActionSlot && (
-                        <div className="cmds-card__custom-action-slot">
-                            {customActionSlot}
-                        </div>
-                    )}
+                    {customActionSlot && <div className="cmds-card__custom-action-slot">{customActionSlot}</div>}
                     {actions &&
                         actions.length >= 0 &&
                         (!isActionsHidden ? (

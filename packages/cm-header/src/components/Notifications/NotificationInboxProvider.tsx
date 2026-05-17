@@ -75,7 +75,6 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
         return true;
     };
 
-     
     actionOnNotification = (action: NotificationInboxAction, notificationType: number | undefined) => {
         const {notifications} = this.state;
 

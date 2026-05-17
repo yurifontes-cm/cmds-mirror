@@ -16,8 +16,18 @@ interface DropDownMenuItemProps {
     onClickMenu?: () => void;
 }
 
-const DropDownMenuItem = ({id, keyName, hasDivider, qaHook, link, name, activeItem, role, onClick, onClickMenu}: DropDownMenuItemProps) => {
-
+const DropDownMenuItem = ({
+    id,
+    keyName,
+    hasDivider,
+    qaHook,
+    link,
+    name,
+    activeItem,
+    role,
+    onClick,
+    onClickMenu,
+}: DropDownMenuItemProps) => {
     return (
         <li
             className={classNames({
@@ -27,29 +37,34 @@ const DropDownMenuItem = ({id, keyName, hasDivider, qaHook, link, name, activeIt
             })}
             key={keyName}
             role={role}>
-            {onClick
-            ? <button
+            {onClick ? (
+                <button
                     onClick={() => {
                         onClick();
                         if (onClickMenu) {
                             onClickMenu();
                         }
-
                     }}
-                    type="button" className={classNames({
-                'cmds-drop-down-menu-item__link': true,
-                'is-active': id === activeItem,
-                [qaHook]: true})}>{name}</button>
-            : <a
+                    type="button"
                     className={classNames({
-                    'cmds-drop-down-menu-item__link': true,
-                    'is-active': id === activeItem,
-                    [qaHook]: true,
-                })}
+                        'cmds-drop-down-menu-item__link': true,
+                        'is-active': id === activeItem,
+                        [qaHook]: true,
+                    })}>
+                    {name}
+                </button>
+            ) : (
+                <a
+                    className={classNames({
+                        'cmds-drop-down-menu-item__link': true,
+                        'is-active': id === activeItem,
+                        [qaHook]: true,
+                    })}
                     href={link}
                     tabIndex={0}>
-                {name}
-            </a>}
+                    {name}
+                </a>
+            )}
         </li>
     );
 };

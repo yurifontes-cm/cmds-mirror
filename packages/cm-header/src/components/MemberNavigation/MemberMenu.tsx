@@ -37,11 +37,9 @@ const MemberMenu = ({links, onClickMenu, onEventEmitted}: MemberMenuProps) => {
                                 hasDivider={divider}
                                 name={name}
                                 qaHook={`qa-drop-down-menu-list-link-${qaHook ? qaHook : name}`}
-                        />
-                        )
-                    }
-
-                    )}
+                            />
+                        );
+                    })}
                 </ul>
             </DropDownMenu>
         </div>

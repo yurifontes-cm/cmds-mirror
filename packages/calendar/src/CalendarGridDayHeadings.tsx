@@ -10,7 +10,7 @@ const CalendarGridDayHeadings = () => {
                 </th>
             ))}
         </tr>
-    )
-}
+    );
+};
 
 export {CalendarGridDayHeadings};

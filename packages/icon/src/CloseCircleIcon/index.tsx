@@ -9,7 +9,6 @@ interface Props extends BaseIconProps {
 }
 
 const CloseCircleIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -40,6 +39,6 @@ const CloseCircleIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) 
             </g>
         </Icon>
     );
-}
+};
 
 export {CloseCircleIcon};

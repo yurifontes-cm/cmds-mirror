@@ -108,48 +108,51 @@ const Choice = (props: ChoiceProps) => {
     return (
         <div
             className={classNames({
-            'cmds-choice': true,
-            [`cmds-choice--${appearanceType}`]: true,
-        })}>
-        {badgeSlot ? <div className="cmds-choice__badge">{badgeSlot}</div> : undefined}
-        <SolarChoicePanel
-            className={choicePanelClasseNames}
-            inputClassName="cmds-choice__input"
-            labelClassName="cmds-choice__label"
-            iconClassName="cmds-choice__icon"
-            id={id}
-            name={name}
-            checked={checked}
-            type={type}
-            label={
-                appearanceType !== 'panel' ? label
-                : <span>
-                    <h2
-                        className={classNames({
-                            'cmds-g-visuallyhidden': label && !heading && hideLabel,
-                            'cmds-choice-heading': true,
-                        })}>
-                        {heading ? heading : label}
-                    </h2>
-                    {heading && label && (
-                        <p
-                            className={classNames({
-                                'cmds-g-visuallyhidden': hideLabel,
-                                'cmds-choice-description': true,
-                            })}>
-                            {label}
-                        </p>
-                    )}
-                    <span className="cmds-choice__panel-icon">
-                        <CheckIcon />
-                    </span>
-                </span>
-            }
-            disabled={disabled}
-            {...inputProps}
-        />
+                'cmds-choice': true,
+                [`cmds-choice--${appearanceType}`]: true,
+            })}>
+            {badgeSlot ? <div className="cmds-choice__badge">{badgeSlot}</div> : undefined}
+            <SolarChoicePanel
+                className={choicePanelClasseNames}
+                inputClassName="cmds-choice__input"
+                labelClassName="cmds-choice__label"
+                iconClassName="cmds-choice__icon"
+                id={id}
+                name={name}
+                checked={checked}
+                type={type}
+                label={
+                    appearanceType !== 'panel' ? (
+                        label
+                    ) : (
+                        <span>
+                            <h2
+                                className={classNames({
+                                    'cmds-g-visuallyhidden': label && !heading && hideLabel,
+                                    'cmds-choice-heading': true,
+                                })}>
+                                {heading ? heading : label}
+                            </h2>
+                            {heading && label && (
+                                <p
+                                    className={classNames({
+                                        'cmds-g-visuallyhidden': hideLabel,
+                                        'cmds-choice-description': true,
+                                    })}>
+                                    {label}
+                                </p>
+                            )}
+                            <span className="cmds-choice__panel-icon">
+                                <CheckIcon />
+                            </span>
+                        </span>
+                    )
+                }
+                disabled={disabled}
+                {...inputProps}
+            />
         </div>
-    )
-}
+    );
+};
 
 export {Choice};

@@ -8,7 +8,6 @@ interface Props extends BaseIconProps {
 }
 
 const CloseIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -22,6 +21,6 @@ const CloseIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
             />
         </Icon>
     );
-}
+};
 
 export {CloseIcon};

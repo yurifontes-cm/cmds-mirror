@@ -53,7 +53,7 @@ export const getArrowPosition = (position: Position, showOpposingArrow: boolean)
         'bottom-right': 'top-left',
         'left-middle': 'right-middle',
         'right-middle': 'left-middle',
-    }
+    };
 
     const opposingArrowDirection: ArrowDirectionDictionary = {
         'top-left': 'top-right',
@@ -64,11 +64,11 @@ export const getArrowPosition = (position: Position, showOpposingArrow: boolean)
         'bottom-right': 'bottom-left',
         'left-middle': 'left-middle',
         'right-middle': 'right-middle',
-    }
+    };
 
     if (showOpposingArrow) {
         return opposingArrowDirection[position];
     }
 
     return arrowDirection[position];
-}
+};

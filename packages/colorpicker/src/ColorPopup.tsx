@@ -6,54 +6,53 @@ interface ColorPopupProps {
     children: React.ReactNode;
     onClose: (triggerKey: string) => void;
 }
-const ColorPopup = forwardRef<HTMLDivElement, ColorPopupProps>(({children, onClose = () => {}}: ColorPopupProps, ref) => {
+const ColorPopup = forwardRef<HTMLDivElement, ColorPopupProps>(
+    ({children, onClose = () => {}}: ColorPopupProps, ref) => {
+        const popupKeyRef = useRef<HTMLDivElement>(null);
 
-    const popupKeyRef = useRef<HTMLDivElement>(null);
+        const keydownListener = (event: KeyboardEvent) => {
+            const {key} = event;
 
-    const keydownListener = (event: KeyboardEvent) => {
+            const popup = popupKeyRef.current;
 
-        const {key} = event;
+            if (!popup) {
+                return;
+            }
 
-        const popup = popupKeyRef.current;
+            if (key === 'Escape') {
+                onClose('Escape');
+                return;
+            }
 
-        if (!popup) {
-            return;
-        }
+            const focusableElements = getFocusableElements(popup);
 
-        if (key === 'Escape') {
-            onClose('Escape');
-            return;
-        }
+            const {activeElement} = document;
 
-        const focusableElements = getFocusableElements(popup);
+            const isLastElement = activeElement && activeElement.isSameNode(focusableElements.slice(-1)[0]);
 
-        const {activeElement} = document;
+            // Ensure shift tab doesn't close it
 
-        const isLastElement = activeElement && activeElement.isSameNode(focusableElements.slice(-1)[0]);
-
-        // Ensure shift tab doesn't close it
-
-        if (isLastElement && key === 'Tab' && !event.shiftKey) {
-            onClose('Tab');
-            return;
-        }
-
-    }
-
-    useEffect(() => {
-        window.addEventListener('keydown', keydownListener);
-        return () => {
-          window.removeEventListener('keydown', keydownListener);
+            if (isLastElement && key === 'Tab' && !event.shiftKey) {
+                onClose('Tab');
+                return;
+            }
         };
-      }, [keydownListener]);
 
-    return (
-        <div className="cmds-colorpicker-popup" ref={popupKeyRef}>
-            <div className="cmds-colorpicker-popup__inner" ref={ref}>
-                {children}
+        useEffect(() => {
+            window.addEventListener('keydown', keydownListener);
+            return () => {
+                window.removeEventListener('keydown', keydownListener);
+            };
+        }, [keydownListener]);
+
+        return (
+            <div className="cmds-colorpicker-popup" ref={popupKeyRef}>
+                <div className="cmds-colorpicker-popup__inner" ref={ref}>
+                    {children}
+                </div>
             </div>
-        </div>
-    )
-});
+        );
+    }
+);
 
 export {ColorPopup};

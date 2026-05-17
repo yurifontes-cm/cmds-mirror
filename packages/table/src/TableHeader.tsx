@@ -63,22 +63,20 @@ const TableHeader = ({
         }
 
         return undefined;
-    }
+    };
 
     return (
         <tr
-            className={classNames({
-                'cmds-table-header': true,
-                'cmds-table-header--is-indeterminate': isSelectAllIndeterminate,
-                'cmds-table-header--has-border-bottom': hasBorderBottom,
-            }, className)}
-        >
+            className={classNames(
+                {
+                    'cmds-table-header': true,
+                    'cmds-table-header--is-indeterminate': isSelectAllIndeterminate,
+                    'cmds-table-header--has-border-bottom': hasBorderBottom,
+                },
+                className
+            )}>
             {onSelectAllChange && (
-                <Th
-                    width="2.25rem"
-                    verticalAlign="middle"
-                    cellSpacing="none"
-                >
+                <Th width="2.25rem" verticalAlign="middle" cellSpacing="none">
                     <div className="cmds-table-header__checkbox">
                         <SolarCheckbox
                             aria-checked={getCheckedAriaState()}
@@ -100,6 +98,6 @@ const TableHeader = ({
             )}
         </tr>
     );
-}
+};
 
 export {TableHeader};

@@ -7,16 +7,17 @@ interface ExternalLayerProps {
     children: React.ReactNode;
 }
 const ExternalLayer = ({children}: ExternalLayerProps) => {
-
     const {isHeaderLayerActive} = useContext(ExternalActiveLayerContext);
 
     return (
         <div
             className={classNames({
-            'cmds-header-external-layer': true,
-            'is-active': isHeaderLayerActive,
-        })}>{children}</div>
-    )
-}
+                'cmds-header-external-layer': true,
+                'is-active': isHeaderLayerActive,
+            })}>
+            {children}
+        </div>
+    );
+};
 
 export {ExternalLayer};

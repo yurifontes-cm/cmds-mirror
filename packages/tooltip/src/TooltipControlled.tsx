@@ -61,7 +61,6 @@ const TooltipControlled = ({
     textAlign = 'left',
     qaOverride,
 }: ControlledTooltipProps) => {
-
     const tooltipPopoverRef = useRef<HTMLDivElement>(null);
     const [isTooltipAbove, setIsTooltipAbove] = useState(false);
     const [isTooltipBelow, setIsTooltipBelow] = useState(false);
@@ -69,17 +68,9 @@ const TooltipControlled = ({
     const [isTooltipRightSide, setIsTooltipRightSide] = useState(false);
     const [isTooltipActive, setTooltipActive] = useState(false);
 
-    const abovePositions = [
-        'top-left',
-        'top-center',
-        'top-right',
-    ];
+    const abovePositions = ['top-left', 'top-center', 'top-right'];
 
-    const belowPositions = [
-        'bottom-left',
-        'bottom-center',
-        'bottom-right',
-    ];
+    const belowPositions = ['bottom-left', 'bottom-center', 'bottom-right'];
 
     const isPositionAboveTrigger = abovePositions.includes(position);
     const isPositionBelowTrigger = belowPositions.includes(position);
@@ -96,17 +87,14 @@ const TooltipControlled = ({
         const hasNoSpaceBelow =
             isVerticalPosition &&
             boundingRect !== undefined &&
-            ((boundingRect.y + boundingRect.height) > window.innerHeight);
+            boundingRect.y + boundingRect.height > window.innerHeight;
 
-        const hasNoSpaceLeftSide =
-            !isVerticalPosition &&
-            boundingRect !== undefined &&
-            boundingRect.x <= 0;
+        const hasNoSpaceLeftSide = !isVerticalPosition && boundingRect !== undefined && boundingRect.x <= 0;
 
         const hasNoSpaceRightSide =
             !isVerticalPosition &&
             boundingRect !== undefined &&
-            ((boundingRect.x + boundingRect.width) > window.innerWidth);
+            boundingRect.x + boundingRect.width > window.innerWidth;
 
         if (hasNoSpaceAbove) {
             setIsTooltipBelow(true);
@@ -136,13 +124,13 @@ const TooltipControlled = ({
     return (
         <div
             className={classNames({
-            'cmds-tooltip-controlled': true,
-            'cmds-tooltip-controlled--is-below': isTooltipBelow && isVerticalPosition,
-            'cmds-tooltip-controlled--is-above': isTooltipAbove && isVerticalPosition,
-            'cmds-tooltip-controlled--is-left': isTooltipLeftSide,
-            'cmds-tooltip-controlled--is-right': isTooltipRightSide,
-            [`cmds-tooltip-controlled--position-${position}`]: position,
-        })}>
+                'cmds-tooltip-controlled': true,
+                'cmds-tooltip-controlled--is-below': isTooltipBelow && isVerticalPosition,
+                'cmds-tooltip-controlled--is-above': isTooltipAbove && isVerticalPosition,
+                'cmds-tooltip-controlled--is-left': isTooltipLeftSide,
+                'cmds-tooltip-controlled--is-right': isTooltipRightSide,
+                [`cmds-tooltip-controlled--position-${position}`]: position,
+            })}>
             <div className="cmds-tooltip-controlled__inner">
                 {React.cloneElement(buttonSlot as ReactElement, {
                     type: 'button',
@@ -150,27 +138,25 @@ const TooltipControlled = ({
                     onClick: (event: React.FormEvent<HTMLButtonElement>) => {
                         onClick(event);
                         setTooltipActive(!isTooltipActive);
-                    }})}
+                    },
+                })}
                 {isTooltipActive && (
                     <ReactClickOutside
                         className="cmds-tooltip-controlled__click-outside"
                         id={id}
                         excludeIds={[`cmds-tooltip-controlled-trigger-${id}`]}
-                        callback={() => setTooltipActive(false)}
-                    >
+                        callback={() => setTooltipActive(false)}>
                         <div
                             ref={tooltipPopoverRef}
                             className="cmds-tooltip-controlled__popover"
-                            style={tooltipPopoverStyle}
-                        >
+                            style={tooltipPopoverStyle}>
                             <TooltipPopover
                                 qaOverride={qaOverride}
                                 textAlign={textAlign}
                                 type={type}
                                 width={width}
                                 id={`${id}`}
-                                arrowPosition={getArrowPosition(position, shouldShowOpposingArrow)}
-                            >
+                                arrowPosition={getArrowPosition(position, shouldShowOpposingArrow)}>
                                 {tooltipSlot}
                             </TooltipPopover>
                         </div>
@@ -178,7 +164,7 @@ const TooltipControlled = ({
                 )}
             </div>
         </div>
-    )
-}
+    );
+};
 
-export {TooltipControlled}
+export {TooltipControlled};

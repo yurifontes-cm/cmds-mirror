@@ -9,7 +9,6 @@ interface Props extends BaseIconProps {
 }
 
 const ClockIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -20,12 +19,11 @@ const ClockIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
             strokeLinejoin="round"
             {...rest}
             fill="none"
-            stroke={parsedColor}
-        >
+            stroke={parsedColor}>
             <circle cx="12" cy="12" r="10" />
             <path d="M12 6v6l4 2" />
         </Icon>
     );
-}
+};
 
 export {ClockIcon};

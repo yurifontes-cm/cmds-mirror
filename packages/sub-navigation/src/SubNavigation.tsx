@@ -46,13 +46,16 @@ const SubNavigation = ({children, qaClass, responsive, links}: SubNavigationProp
 
     const menuName = useMemo(() => {
         const getActiveItem = (navigationItems: SubNavigationLinkType[]): SubNavigationLinkType | null => {
-            return navigationItems.reduce((acc, item) => {
-                if (location.pathname.toLowerCase().includes(item.to.toLowerCase())) {
-                    return acc !== null && acc.to.length > item.to.length ? acc : item;
-                }
+            return navigationItems.reduce(
+                (acc, item) => {
+                    if (location.pathname.toLowerCase().includes(item.to.toLowerCase())) {
+                        return acc !== null && acc.to.length > item.to.length ? acc : item;
+                    }
 
-                return acc;
-            }, null as SubNavigationLinkType | null);
+                    return acc;
+                },
+                null as SubNavigationLinkType | null
+            );
         };
 
         const activeItem = getActiveItem(links ?? []);

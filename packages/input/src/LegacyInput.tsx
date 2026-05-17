@@ -182,9 +182,7 @@ class LegacyInput extends PureComponent<Props & React.HTMLProps<HTMLInputElement
                             <div>{Boolean(description || isInvalid) && formHint}</div>
                             {(descriptionAction || isCounterVisible) && (
                                 <div className="cmds-input__below-actions">
-                                    {descriptionAction && (
-                                        <div>{descriptionAction}</div>
-                                    )}
+                                    {descriptionAction && <div>{descriptionAction}</div>}
                                     {isCounterVisible && (
                                         <div className="cmds-input__counter">
                                             {this.props.value ? this.props.value.length : 0} / {maxLength}

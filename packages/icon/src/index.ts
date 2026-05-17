@@ -57,7 +57,6 @@ export {TableIcon} from './TableIcon';
 export {ThumbsUpIcon} from './ThumbsUpIcon';
 export {ThumbsDownIcon} from './ThumbsDownIcon';
 
-
 export {CloseIconDeprecated} from './CloseIconDeprecated';
 export {SearchIconDeprecated} from './SearchIconDeprecated';
 export {AddIconDeprecated} from './AddIconDeprecated';

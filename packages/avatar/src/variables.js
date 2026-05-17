@@ -7,42 +7,42 @@ const categories = {
     shadow: 'Shadow',
     layer: 'Layers',
     motion: 'Motion',
-}
+};
 
 const variables = [
     {
-        'id': '$cmds-avatar-background-color',
-        'value': '$cmds-g-color-bg-dark',
+        id: '$cmds-avatar-background-color',
+        value: '$cmds-g-color-bg-dark',
         category: categories.color,
         displayProperty: 'background',
     },
     {
-        'id': '$cmds-avatar-text-color',
-        'value': '$cmds-g-color-white',
+        id: '$cmds-avatar-text-color',
+        value: '$cmds-g-color-white',
         category: categories.color,
         displayProperty: 'background',
     },
     {
-        'id': '$cmds-avatar-size-small-dimensions',
-        'value': 30,
+        id: '$cmds-avatar-size-small-dimensions',
+        value: 30,
         category: categories.spacing,
         displayProperty: 'padding',
     },
     {
-        'id': '$cmds-avatar-size-base-dimensions',
-        'value': 48,
+        id: '$cmds-avatar-size-base-dimensions',
+        value: 48,
         category: categories.spacing,
         displayProperty: 'padding',
     },
     {
-        'id': '$cmds-avatar-size-large-dimensions',
-        'value': 60,
+        id: '$cmds-avatar-size-large-dimensions',
+        value: 60,
         category: categories.spacing,
         displayProperty: 'padding',
     },
     {
-        'id': '$cmds-avatar-size-small-font-size',
-        'value': '$cmds-g-font-size--x-small',
+        id: '$cmds-avatar-size-small-font-size',
+        value: '$cmds-g-font-size--x-small',
         category: categories.type,
         displayProperty: 'font-size',
     },

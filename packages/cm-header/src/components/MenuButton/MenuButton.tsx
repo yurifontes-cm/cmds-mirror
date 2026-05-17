@@ -84,83 +84,84 @@ const MenuButton = ({children, id, triggerSlot, className, onToggleMenu = () => 
 
     const closeMenu = () => {
         setActive(false);
-    }
+    };
 
     return (
         <div
-            className={classNames({
-            'cmds-menu-button': true,
-            'qa-settings-menu-button': true,
-        }, className)}>
-            <HotKeys
-                keyMap={{CLOSE: ['Tab', 'Shift+Tab', 'Escape'],
-                OPEN: ['ArrowDown', 'Enter', 'Space']}}
-                handlers={{OPEN: enterMenu, CLOSE: closeMenu}}>
-                    {React.cloneElement(triggerSlot as React.ReactElement, {
-                        id: `cm-header-menu-button-trigger-${id}`,
-                        type: 'button',
-                        onClick: toggleMenu,
-                        ref: trigger,
-                    })}
-            </HotKeys>
-            {isActive
-        ? <ReactClickOutside
-                id="cmds-menu-button-clicker"
-                excludeSelectors={[`#cm-header-menu-button-trigger-${id}`]}
-                callback={toggleMenu}>
-        <HotKeys
-            handlers={
+            className={classNames(
                 {
-                    CLOSE: toggleMenu,
-                    UP: upMenu,
-                    DOWN: downMenu,
-                    SEEK: seekItem,
-                    SPACE: preventScroll,
-                } as {[key: string]: (event?: KeyboardEvent) => void}
-            }
-            keyMap={{
-                CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
-                SPACE: ['Space'],
-                DOWN: ['ArrowDown'],
-                UP: ['ArrowUp'],
-                SEEK: [
-                    'a',
-                    'b',
-                    'c',
-                    'd',
-                    'e',
-                    'f',
-                    'g',
-                    'h',
-                    'i',
-                    'j',
-                    'k',
-                    'l',
-                    'm',
-                    'n',
-                    'o',
-                    'p',
-                    'q',
-                    'r',
-                    's',
-                    't',
-                    'u',
-                    'v',
-                    'w',
-                    'x',
-                    'y',
-                    'z',
-                ],
-            }}>
-            <div ref={menuPanel}>
-                <div className="cmds-menu-button__popup qa-menu-button-popup">
-                    {children}
-                </div>
-            </div>
-        </HotKeys>
-    </ReactClickOutside> : null}
-    </div>
-    )
-}
+                    'cmds-menu-button': true,
+                    'qa-settings-menu-button': true,
+                },
+                className
+            )}>
+            <HotKeys
+                keyMap={{CLOSE: ['Tab', 'Shift+Tab', 'Escape'], OPEN: ['ArrowDown', 'Enter', 'Space']}}
+                handlers={{OPEN: enterMenu, CLOSE: closeMenu}}>
+                {React.cloneElement(triggerSlot as React.ReactElement, {
+                    id: `cm-header-menu-button-trigger-${id}`,
+                    type: 'button',
+                    onClick: toggleMenu,
+                    ref: trigger,
+                })}
+            </HotKeys>
+            {isActive ? (
+                <ReactClickOutside
+                    id="cmds-menu-button-clicker"
+                    excludeSelectors={[`#cm-header-menu-button-trigger-${id}`]}
+                    callback={toggleMenu}>
+                    <HotKeys
+                        handlers={
+                            {
+                                CLOSE: toggleMenu,
+                                UP: upMenu,
+                                DOWN: downMenu,
+                                SEEK: seekItem,
+                                SPACE: preventScroll,
+                            } as {[key: string]: (event?: KeyboardEvent) => void}
+                        }
+                        keyMap={{
+                            CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
+                            SPACE: ['Space'],
+                            DOWN: ['ArrowDown'],
+                            UP: ['ArrowUp'],
+                            SEEK: [
+                                'a',
+                                'b',
+                                'c',
+                                'd',
+                                'e',
+                                'f',
+                                'g',
+                                'h',
+                                'i',
+                                'j',
+                                'k',
+                                'l',
+                                'm',
+                                'n',
+                                'o',
+                                'p',
+                                'q',
+                                'r',
+                                's',
+                                't',
+                                'u',
+                                'v',
+                                'w',
+                                'x',
+                                'y',
+                                'z',
+                            ],
+                        }}>
+                        <div ref={menuPanel}>
+                            <div className="cmds-menu-button__popup qa-menu-button-popup">{children}</div>
+                        </div>
+                    </HotKeys>
+                </ReactClickOutside>
+            ) : null}
+        </div>
+    );
+};
 
 export {MenuButton};

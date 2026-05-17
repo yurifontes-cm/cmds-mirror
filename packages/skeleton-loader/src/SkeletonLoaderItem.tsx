@@ -10,9 +10,7 @@ const SkeletonLoaderItem = ({width}: SkeletonLoaderItemProps) => {
         width,
     };
 
-    return (
-        <div className="cmds-skeleton-loader__row-item" style={itemWidth} />
-    );
-}
+    return <div className="cmds-skeleton-loader__row-item" style={itemWidth} />;
+};
 
 export {SkeletonLoaderItem};

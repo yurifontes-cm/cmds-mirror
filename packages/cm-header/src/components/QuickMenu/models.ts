@@ -20,7 +20,10 @@ export interface GlobalSearchResult {
     searchType: string;
 }
 
-export const ToGlobalSearchResult = (globalPathResult: CmGlobalPathResult, globalSearchType?: GlobalSearchType): GlobalSearchResult => {
+export const ToGlobalSearchResult = (
+    globalPathResult: CmGlobalPathResult,
+    globalSearchType?: GlobalSearchType
+): GlobalSearchResult => {
     return {
         id: globalPathResult.id,
         displayText: globalPathResult.displayText,

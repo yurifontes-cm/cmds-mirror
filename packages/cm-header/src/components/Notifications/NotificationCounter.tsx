@@ -6,11 +6,7 @@ interface NotificationCounterProps {
 }
 
 const NotificationCounter = ({notifications}: NotificationCounterProps) => {
-    return (
-        <div className="cmds-notification-inbox__count">
-            {notifications.filter((x) => !x.seen).length}
-        </div>
-    )
-}
+    return <div className="cmds-notification-inbox__count">{notifications.filter((x) => !x.seen).length}</div>;
+};
 
 export {NotificationCounter};

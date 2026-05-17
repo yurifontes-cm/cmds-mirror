@@ -15,6 +15,6 @@ const SearchIconDeprecated = (props: Props) => {
             />
         </Icon>
     );
-}
+};
 
 export {SearchIconDeprecated};

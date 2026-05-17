@@ -59,14 +59,19 @@ class AgencyClientMenuBase extends Component<AgencyClientMenuProps, AgencyClient
             }
 
             return `/?${params.toString()}`;
-        }
+        };
 
         return (
             <DropDownMenu offsetLeft={16} offsetTop={-16} id="menu-button-target-1">
                 <div ref={innerRef}>
                     {clientFilterEnabled && (
                         <HotKeys keyMap={{NAVIGATE: ['Enter']}} handlers={{NAVIGATE: this.navigateToClient}}>
-                            <SearchFilter onChange={handleFilter} filterText={searchFilter} results={clientAmount} autoFocus={true} />
+                            <SearchFilter
+                                onChange={handleFilter}
+                                filterText={searchFilter}
+                                results={clientAmount}
+                                autoFocus={true}
+                            />
                         </HotKeys>
                     )}
                     <HotKeys

@@ -33,16 +33,13 @@ const AlertDialog = ({title, message, id = 'alert', primaryButtonSlot, secondary
             className={classNames({
                 'cmds-alert-dialog': true,
                 'cmds-alert-dialog--has-secondary-action': Boolean(secondaryButtonSlot),
-            })}
-        >
+            })}>
             <Dialog
                 ariaLabel={title}
                 id={id}
                 hasCloseButton={false}
                 width="640px"
-                headingSlot={
-                    <h1 className="cmds-typography-subtitle">{title}</h1>
-                }
+                headingSlot={<h1 className="cmds-typography-subtitle">{title}</h1>}
                 contentSlot={
                     <Spacing horizontal="base" vertical="small">
                         <div>{message}</div>
@@ -61,6 +58,6 @@ const AlertDialog = ({title, message, id = 'alert', primaryButtonSlot, secondary
             />
         </div>
     );
-}
+};
 
 export {AlertDialog};

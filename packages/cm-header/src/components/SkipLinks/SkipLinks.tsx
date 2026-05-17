@@ -14,6 +14,6 @@ const SkipLinks = () => {
             </li>
         </ul>
     );
-}
+};
 
 export {SkipLinks};

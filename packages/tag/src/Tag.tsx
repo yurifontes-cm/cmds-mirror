@@ -31,7 +31,6 @@ interface TagProps {
 }
 
 const Tag = ({children, id, isDismissible, onDismiss = () => {}, ariaLabel, qaOverride}: TagProps) => {
-
     const hasChildren = Boolean((children as React.ReactElement).props);
 
     return (

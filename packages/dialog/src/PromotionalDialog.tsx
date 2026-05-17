@@ -59,11 +59,11 @@ const PromotionalDialog = ({
     hasCloseButton,
 }: PromotionalDialogProps) => {
     return (
-      <div
-          className={classNames({
-            'cmds-promotional-dialog': true,
-            'cmds-promotional-dialog--hide-display-slot': hideDisplaySlot,
-        })}>
+        <div
+            className={classNames({
+                'cmds-promotional-dialog': true,
+                'cmds-promotional-dialog--hide-display-slot': hideDisplaySlot,
+            })}>
             <Dialog
                 ariaLabel={title}
                 hasDividers={true}
@@ -75,13 +75,21 @@ const PromotionalDialog = ({
                 width={width}
                 contentSlot={
                     <div className="cmds-promotional-dialog__layout">
-                        {children ? <div className="cmds-promotional-dialog__layout-slot cmds-promotional-dialog__content-slot">{children}</div> : null}
-                        {displaySlot ? <div className="cmds-promotional-dialog__layout-slot cmds-promotional-dialog__promotional-slot">{displaySlot}</div> : null}
+                        {children ? (
+                            <div className="cmds-promotional-dialog__layout-slot cmds-promotional-dialog__content-slot">
+                                {children}
+                            </div>
+                        ) : null}
+                        {displaySlot ? (
+                            <div className="cmds-promotional-dialog__layout-slot cmds-promotional-dialog__promotional-slot">
+                                {displaySlot}
+                            </div>
+                        ) : null}
                     </div>
                 }
             />
-      </div>
+        </div>
     );
-}
+};
 
 export {PromotionalDialog};

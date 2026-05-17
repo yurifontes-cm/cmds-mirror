@@ -8,7 +8,6 @@ interface Props extends BaseIconProps {
 }
 
 const ListIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -22,6 +21,6 @@ const ListIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
             />
         </Icon>
     );
-}
+};
 
 export {ListIcon};

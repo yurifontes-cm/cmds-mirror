@@ -23,7 +23,7 @@ export interface BannerProps {
      * An optional heading for the component.
      */
     heading?: string;
-     /**
+    /**
      * A unique identifier for the component.
      */
     id: string;
@@ -51,7 +51,6 @@ const Banner = ({
     type = 'default',
     qaOverride,
 }: BannerProps) => {
-
     const classList = classNames({
         'cmds-banner': true,
         'cmds-banner--has-close-button': onClose,
@@ -73,10 +72,7 @@ const Banner = ({
     const isAlertBanner = appearance === 'error';
 
     return (
-        <div
-            className={classList}
-            role={isAlertBanner ? 'alert' : undefined}
-        >
+        <div className={classList} role={isAlertBanner ? 'alert' : undefined}>
             <div className="cmds-banner__inner">
                 {appearance && hasIcon && (
                     <div className="cmds-banner__icon">
@@ -94,14 +90,13 @@ const Banner = ({
                         id={`banner-close-${id}`}
                         appearance="simple"
                         onClick={onClose}
-                        iconTitle="Close the banner"
-                    >
+                        iconTitle="Close the banner">
                         <CloseIcon size="small" />
                     </IconButton>
                 </div>
             )}
         </div>
     );
-}
+};
 
 export {Banner};

@@ -9,12 +9,7 @@ interface SnackbarWrapperProps {
 }
 
 const SnackbarWrapper = ({children}: SnackbarWrapperProps) => {
-    return (
-        <div className="cmds-snackbar-wrapper">
-            {children}
-        </div>
-    );
+    return <div className="cmds-snackbar-wrapper">{children}</div>;
 };
-
 
 export {SnackbarWrapper};

@@ -11,7 +11,14 @@ interface QuickMenuSearchInputProps {
     onKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 
-const QuickMenuSearchInput = ({inputRef, onInputChange, value, clearButtonRef, onClearButtonClick, onKeyDown}: QuickMenuSearchInputProps) => {
+const QuickMenuSearchInput = ({
+    inputRef,
+    onInputChange,
+    value,
+    clearButtonRef,
+    onClearButtonClick,
+    onKeyDown,
+}: QuickMenuSearchInputProps) => {
     return (
         <div className="c-quick-menu-form">
             <label className="cmds-g-visuallyhidden" htmlFor="global-search">
@@ -29,7 +36,11 @@ const QuickMenuSearchInput = ({inputRef, onInputChange, value, clearButtonRef, o
                 onKeyDown={onKeyDown}
             />
             {value !== '' ? (
-                <button ref={clearButtonRef} className="c-quick-menu-form__button" type="button" onClick={onClearButtonClick}>
+                <button
+                    ref={clearButtonRef}
+                    className="c-quick-menu-form__button"
+                    type="button"
+                    onClick={onClearButtonClick}>
                     <CloseCircleIcon size="16" />
                 </button>
             ) : null}

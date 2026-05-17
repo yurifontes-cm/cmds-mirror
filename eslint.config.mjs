@@ -69,6 +69,7 @@ export default [
             polyfills: ['Promise', 'fetch'],
         },
         rules: {
+            'prettier/prettier': 'error',
             'react/jsx-no-undef': 2,
             'react/jsx-uses-react': 2,
             'react/no-direct-mutation-state': 2,

@@ -2,11 +2,7 @@ import React, {useState, useRef} from 'react';
 import classNames from 'classnames';
 import './Tabs.scss';
 
-import {
-    getTabElements,
-    focusPrevTab,
-    focusNextTab,
-} from './tabsUtils';
+import {getTabElements, focusPrevTab, focusNextTab} from './tabsUtils';
 
 interface TabsProps {
     /**
@@ -71,7 +67,7 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
                 focusNextTab(tablist, tabSelector);
             }
         }
-    }
+    };
 
     return (
         <div
@@ -107,13 +103,9 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
                             role="tab"
                             aria-controls={`tab-${tabId}`}
                             aria-selected={ariaSelected}
-                            onKeyDown={handleKeys}
-                        >
+                            onKeyDown={handleKeys}>
                             <span className="cmds-tabs__tab-inner">
-                                <span
-                                    className="cmds-tabs__title"
-                                    title={title}
-                                >
+                                <span className="cmds-tabs__title" title={title}>
                                     {title}
                                 </span>
                                 {supplementaryText && (
@@ -130,12 +122,10 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
 
                 const isCurrentTab = index === currentTab || tabId === currentTab;
 
-                return isCurrentTab ? (
-                    <React.Fragment key={tabId}>{item}</React.Fragment>
-                ) : null
+                return isCurrentTab ? <React.Fragment key={tabId}>{item}</React.Fragment> : null;
             })}
         </div>
     );
-}
+};
 
 export {Tabs};

@@ -75,8 +75,24 @@ export interface SwatchPickerProps {
     qaOverride?: string;
 }
 
-const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hideLabel = false, color, onChange, onSaveColor = () => {}, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot}: SwatchPickerProps) => {
-
+const SwatchPicker = ({
+    buttonSlot,
+    outputType = 'hex',
+    id,
+    isDisabled,
+    label,
+    hideLabel = false,
+    color,
+    onChange,
+    onSaveColor = () => {},
+    onOpenPicker = () => {},
+    onClosePicker = () => {},
+    qaOverride,
+    hueSliderOrientation = 'horizontal',
+    isColorPickerActive: isColorpickerExternallyActive,
+    beforeMapSlot,
+    afterMapSlot,
+}: SwatchPickerProps) => {
     const triggerButtonRef = useRef<HTMLButtonElement>(null);
 
     const popupRef = useRef<HTMLDivElement>(null);
@@ -90,18 +106,16 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
 
     const isColorValid = (colorString: string) => {
         return colorString.startsWith('#') && (colorString.length === 7 || colorString.length === 9);
-    }
+    };
 
     useEffect(() => {
-
-        const normalizedColor = normalizeColorInput(color)
+        const normalizedColor = normalizeColorInput(color);
 
         const parsedColor = getColorOutput({hex: normalizedColor, outputType, opacity});
 
         if (isColorValid(parsedColor)) {
             setLastValidColor(parsedColor);
         }
-
     }, [color]);
 
     const handleColorChange = (newColor: string) => {
@@ -112,29 +126,28 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
         const parsedColor = getColorOutput({hex: newColor, outputType, opacity});
 
         onChange(parsedColor);
-    }
+    };
 
     const handleMouseUp = (newColor: string) => {
         onSaveColor(newColor);
-    }
+    };
 
     const handleColorInputChange = (newColor: string) => {
         if (!isColorpickerActive) {
             setColorpickerActive(true);
         }
 
-
         onChange(newColor);
-    }
+    };
 
     const handleBlur = (newColor: string) => {
         onSaveColor(newColor);
-    }
+    };
 
     const activatePicker = () => {
         setColorpickerActive(true);
         onOpenPicker();
-    }
+    };
 
     const setPickerInactive = () => {
         setColorpickerActive(false);
@@ -152,10 +165,9 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
         onSaveColor(parsedColor);
 
         onChange(parsedColor);
-    }
+    };
 
     const validateAndApplyColor = () => {
-
         const normalizedColor = normalizeColorInput(color);
 
         const parsedColor = getColorOutput({hex: normalizedColor, outputType, opacity});
@@ -167,22 +179,20 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
         }
 
         onChange(parsedColor);
-
-    }
+    };
 
     const handleKeys = (event: React.KeyboardEvent) => {
-
         if (event.key === 'Tab' && event.shiftKey) {
             setPickerInactive();
         }
-    }
+    };
 
-    const activeProperty = isColorpickerExternallyActive !== undefined ? isColorpickerExternallyActive : isColorpickerActive;
+    const activeProperty =
+        isColorpickerExternallyActive !== undefined ? isColorpickerExternallyActive : isColorpickerActive;
 
-    const buttonSlotProps = buttonSlot && (buttonSlot as React.ReactElement).props as any;
+    const buttonSlotProps = buttonSlot && ((buttonSlot as React.ReactElement).props as any);
 
     const getVerticalDirection = ({hasSpaceTop, hasSpaceBottom}: {hasSpaceTop: boolean; hasSpaceBottom: boolean}) => {
-
         // in all cases if there isn't space at the top, don't open top (including if theres no space bottom)
         if (!hasSpaceTop) {
             return 'bottom';
@@ -194,10 +204,9 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
         }
 
         return 'bottom';
-    }
+    };
 
-    const getHorizontalDirection = ({hasSpaceLeft, hasSpaceRight}: {hasSpaceLeft: boolean; hasSpaceRight: boolean;}) => {
-
+    const getHorizontalDirection = ({hasSpaceLeft, hasSpaceRight}: {hasSpaceLeft: boolean; hasSpaceRight: boolean}) => {
         if (!hasSpaceRight && !hasSpaceLeft) {
             // open from left, a future adaptation of this could be to open from middle
             return 'left';
@@ -210,10 +219,9 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
 
         // open from left
         return 'left';
-    }
+    };
 
     const getViewportDirections = () => {
-
         const popupElement = popupRef.current;
 
         const triggerElement = triggerButtonRef.current;
@@ -234,10 +242,9 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
             vertical,
             horizontal,
         };
-    }
+    };
 
     useLayoutEffect(() => {
-
         const viewportDirections = getViewportDirections();
 
         if (viewportDirections) {
@@ -246,21 +253,20 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
             setPickerHorizontalDirection(horizontal);
             setPickerVerticalDirection(vertical);
         }
-
     }, [activeProperty]);
 
     return (
         <div
             className={classNames({
-            'cmds-colorpicker': true,
-            'is-active': activeProperty,
-            'cmds-colorpicker--swatchpicker': true,
-            [`cmds-colorpicker--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
-            [`cmds-colorpicker--viewport-${pickerHorizontalDirection}`]: pickerHorizontalDirection,
-            [`qa-colorpicker-${id}`]: id && !qaOverride,
-            [`cmds-colorpicker--hue-orientation-${hueSliderOrientation}`]: true,
-            [`qa-${qaOverride}`]: qaOverride,
-        })}>
+                'cmds-colorpicker': true,
+                'is-active': activeProperty,
+                'cmds-colorpicker--swatchpicker': true,
+                [`cmds-colorpicker--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
+                [`cmds-colorpicker--viewport-${pickerHorizontalDirection}`]: pickerHorizontalDirection,
+                [`qa-colorpicker-${id}`]: id && !qaOverride,
+                [`cmds-colorpicker--hue-orientation-${hueSliderOrientation}`]: true,
+                [`qa-${qaOverride}`]: qaOverride,
+            })}>
             <label
                 className={classNames({
                     'cmds-g-visuallyhidden': hideLabel,
@@ -269,14 +275,13 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
                 htmlFor={id}>
                 {label}
             </label>
-            <div
-                className="cmds-colorpicker__inner">
-                    {buttonSlot
-                    ? <React.Fragment>
+            <div className="cmds-colorpicker__inner">
+                {buttonSlot ? (
+                    <React.Fragment>
                         {React.cloneElement(buttonSlot as React.ReactElement, {
                             ...(buttonSlotProps || {}),
                             onClick: activatePicker,
-                            id:`cmds-colorpicker-swatch-${id}`,
+                            id: `cmds-colorpicker-swatch-${id}`,
                             type: 'button',
                             disabled: isDisabled,
                             ref: triggerButtonRef,
@@ -284,43 +289,63 @@ const SwatchPicker = ({buttonSlot, outputType = 'hex', id, isDisabled, label, hi
                                 ...(buttonSlotProps.style || {}),
                                 '--cmds-button-slot-color': color,
                             },
-                            className: classNames(
-                                {
-                                    [`qa-cmds-colorpicker-custom-trigger-${id}`]: true,
-                                    'is-active': isColorpickerActive,
-                                    'is-disabled': isDisabled,
-                                    'cmds-colorpicker__custom-trigger': !buttonSlotProps.className,
-                                    [`${buttonSlotProps.className}`]: buttonSlotProps.className,
-                                },
-                            ),
+                            className: classNames({
+                                [`qa-cmds-colorpicker-custom-trigger-${id}`]: true,
+                                'is-active': isColorpickerActive,
+                                'is-disabled': isDisabled,
+                                'cmds-colorpicker__custom-trigger': !buttonSlotProps.className,
+                                [`${buttonSlotProps.className}`]: buttonSlotProps.className,
+                            }),
                         })}
                     </React.Fragment>
-                    : <ColorSwatch isDisabled={isDisabled} onKeyDown={handleKeys} ref={triggerButtonRef} id={`cmds-colorpicker-swatch-${id}`} color={color} onClick={activatePicker} />}
-                {activeProperty
-                 ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
-                    <ColorPopup
-                        ref={popupRef}
-                        onClose={(triggerKey) => {
-                        setColorpickerActive(false);
-                        onClosePicker();
-                        validateAndApplyColor();
-                        if (triggerKey === 'Escape' && triggerButtonRef && triggerButtonRef.current) {
-                            triggerButtonRef.current.focus();
-                        }
-                    }}>
-                        {beforeMapSlot}
-                        <div className="cmds-colorpicker__panel-input-group">
-                        <ColorPanel onMouseUp={handleMouseUp} hueSliderOrientation={hueSliderOrientation} onChange={handleColorChange} color={color} opacity={opacity} outputType={outputType} />
-                            <div className="cmds-colorpicker__panel-input">
-                                <ColorInput onBlur={handleBlur} onChange={handleColorInputChange} color={color} id={`cmds-colorpicker-input-${id}`} />
+                ) : (
+                    <ColorSwatch
+                        isDisabled={isDisabled}
+                        onKeyDown={handleKeys}
+                        ref={triggerButtonRef}
+                        id={`cmds-colorpicker-swatch-${id}`}
+                        color={color}
+                        onClick={activatePicker}
+                    />
+                )}
+                {activeProperty ? (
+                    <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
+                        <ColorPopup
+                            ref={popupRef}
+                            onClose={(triggerKey) => {
+                                setColorpickerActive(false);
+                                onClosePicker();
+                                validateAndApplyColor();
+                                if (triggerKey === 'Escape' && triggerButtonRef && triggerButtonRef.current) {
+                                    triggerButtonRef.current.focus();
+                                }
+                            }}>
+                            {beforeMapSlot}
+                            <div className="cmds-colorpicker__panel-input-group">
+                                <ColorPanel
+                                    onMouseUp={handleMouseUp}
+                                    hueSliderOrientation={hueSliderOrientation}
+                                    onChange={handleColorChange}
+                                    color={color}
+                                    opacity={opacity}
+                                    outputType={outputType}
+                                />
+                                <div className="cmds-colorpicker__panel-input">
+                                    <ColorInput
+                                        onBlur={handleBlur}
+                                        onChange={handleColorInputChange}
+                                        color={color}
+                                        id={`cmds-colorpicker-input-${id}`}
+                                    />
+                                </div>
                             </div>
-                        </div>
-                        {afterMapSlot}
-                    </ColorPopup>
-                    </ReactClickOutside> : null}
+                            {afterMapSlot}
+                        </ColorPopup>
+                    </ReactClickOutside>
+                ) : null}
             </div>
         </div>
-    )
-}
+    );
+};
 
 export {SwatchPicker};

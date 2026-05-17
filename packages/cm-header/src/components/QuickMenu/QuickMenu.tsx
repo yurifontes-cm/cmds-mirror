@@ -43,7 +43,13 @@ const QuickMenu = ({clientId, id = 'quick-menu'}: QuickMenuProps) => {
 
     /* The following should be done server side */
 
-    const SEARCHABLE_PAGES = ['campaigns-overview', 'automation-overview', 'audience-lists', 'audience-subscribers', 'audience-suppressions'];
+    const SEARCHABLE_PAGES = [
+        'campaigns-overview',
+        'automation-overview',
+        'audience-lists',
+        'audience-subscribers',
+        'audience-suppressions',
+    ];
 
     const searchableItemsDisplayNames: {[key: string]: string} = {
         'campaigns-overview': 'Campaigns',

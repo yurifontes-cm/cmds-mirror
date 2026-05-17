@@ -94,17 +94,14 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                     setPanelOpen(false);
 
                     // SELECT the trigger (probably should do this as a ref)
-                    const triggerButton = document.querySelector(
-                        '.js-drinks-menu button'
-                    );
+                    const triggerButton = document.querySelector('.js-drinks-menu button');
 
                     // FOCUS the trigger
                     if (triggerButton) {
                         (triggerButton as HTMLButtonElement).focus();
                     }
                 }}
-                iconTitle="Close panel"
-            >
+                iconTitle="Close panel">
                 <CloseIcon size="20" />
             </IconButton>
         );
@@ -146,8 +143,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                             onClick={() => {
                                                 setActivePanelKey('');
                                             }}
-                                            iconTitle="Go back"
-                                        >
+                                            iconTitle="Go back">
                                             <BackIcon size="20" />
                                         </IconButton>
                                     </div>
@@ -163,7 +159,12 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                              * actually pass them in.
                                              */
 
-                                            const {controlsPanelKey, PanelIcon, ariaLabel = 'control button', infotipText} = action;
+                                            const {
+                                                controlsPanelKey,
+                                                PanelIcon,
+                                                ariaLabel = 'control button',
+                                                infotipText,
+                                            } = action;
 
                                             const showButton = (
                                                 <IconButton
@@ -173,8 +174,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                                     onClick={() => {
                                                         setActivePanelKey(controlsPanelKey);
                                                     }}
-                                                    iconTitle={ariaLabel}
-                                                >
+                                                    iconTitle={ariaLabel}>
                                                     {PanelIcon}
                                                 </IconButton>
                                             );
@@ -182,17 +182,17 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                             const showButtonWithInfotip = (
                                                 <div
                                                     key={index}
-                                                    className="cmds-drinks-menu-panel__control-button-wrapper"
-                                                >
-                                                    <div className="cmds-drinks-menu-panel__control-button">{showButton}</div>
+                                                    className="cmds-drinks-menu-panel__control-button-wrapper">
+                                                    <div className="cmds-drinks-menu-panel__control-button">
+                                                        {showButton}
+                                                    </div>
                                                     <div className="cmds-drinks-menu-panel__control-button-infotip">
                                                         <TooltipPopover
                                                             id={`drinks-menu-panel-icon-${index}-tip`}
                                                             arrowPosition="top-center"
                                                             type="infotip"
                                                             textAlign="center"
-                                                            width="auto"
-                                                        >
+                                                            width="auto">
                                                             {infotipText}
                                                         </TooltipPopover>
                                                     </div>
@@ -207,7 +207,6 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                             <DrinksMenuCloseButton />
                                         </div>
                                     </div>
-
                                 </div>
                             </div>
                             <div className="cmds-drinks-menu-panel__contents">

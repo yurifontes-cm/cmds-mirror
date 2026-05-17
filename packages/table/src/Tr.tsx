@@ -101,7 +101,6 @@ const Tr = ({
     onSelect,
     ...props
 }: TrProps) => {
-
     return (
         <tr
             {...props}
@@ -168,15 +167,17 @@ const Tr = ({
                                         disabled={isFavouriteDisabled}
                                     />
                                     <div className="cmds-tr__favourite-styled">
-                                        {isFavourited ? <StarFilledIcon color={favouriteIconColor} /> : <StarIcon isActive={false} size="16" />}
+                                        {isFavourited ? (
+                                            <StarFilledIcon color={favouriteIconColor} />
+                                        ) : (
+                                            <StarIcon isActive={false} size="16" />
+                                        )}
                                     </div>
                                     <label className="cmds-g-visuallyhidden" htmlFor={`tr-favourite-${id}`}>
                                         Favorite {label}
                                     </label>
                                 </div>
-                                <div>
-                                    {hasRowHref && !isDisabled ? <a href={href}>{cellContent}</a> : cellContent}
-                                </div>
+                                <div>{hasRowHref && !isDisabled ? <a href={href}>{cellContent}</a> : cellContent}</div>
                             </div>
                         </td>
                     );
@@ -196,13 +197,12 @@ const Tr = ({
                         'cmds-td--vertical-align-middle': true,
                         'cmds-td--min-height': true,
                         'cmds-td--has-custom-action-slot': customRowActionSlot,
-                    })}
-                >
-                    {customRowActionSlot
-                        ? <div className="cmds-td__custom-action-slot qa-table-custom-action-slot">
+                    })}>
+                    {customRowActionSlot ? (
+                        <div className="cmds-td__custom-action-slot qa-table-custom-action-slot">
                             {customRowActionSlot}
-                        </div> : null
-                    }
+                        </div>
+                    ) : null}
                     {!isActionsHidden && !isDisabled ? (
                         <div className="cmds-td__overflow-actions-menu">
                             <div className="cmds-td__overflow-actions-menu-inner">
@@ -230,6 +230,6 @@ const Tr = ({
             )}
         </tr>
     );
-}
+};
 
 export {Tr};

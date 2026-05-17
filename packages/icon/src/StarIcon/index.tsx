@@ -14,16 +14,13 @@ interface Props extends BaseIconProps {
 }
 
 const StarIcon = ({isActive = false, colorPreset, color = 'currentColor', ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
-    const classList = classNames(
-        {
-            'cmds-icon-wrapper': true,
-            'cmds-icon-wrapper--star': true,
-            'is-active': isActive,
-        }
-    );
+    const classList = classNames({
+        'cmds-icon-wrapper': true,
+        'cmds-icon-wrapper--star': true,
+        'is-active': isActive,
+    });
 
     return (
         <span className={classList}>
@@ -44,6 +41,6 @@ const StarIcon = ({isActive = false, colorPreset, color = 'currentColor', ...res
             )}
         </span>
     );
-}
+};
 
 export {StarIcon};

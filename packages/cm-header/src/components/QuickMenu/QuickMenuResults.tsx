@@ -122,7 +122,8 @@ const QuickMenuResults = forwardRef<HTMLDivElement, SearchResultsPanelProps>(
                                 {searchTermNavigationMatches.map((navigationItem) => {
                                     const {displayText} = navigationItem;
 
-                                    const isExactMatch = normalizeString(displayText) === normalizeString(searchTerm).trim();
+                                    const isExactMatch =
+                                        normalizeString(displayText) === normalizeString(searchTerm).trim();
 
                                     // TODO: migrate
                                     const isCreateLink = displayText.toLowerCase().startsWith('create');
@@ -140,7 +141,10 @@ const QuickMenuResults = forwardRef<HTMLDivElement, SearchResultsPanelProps>(
                                                     'is-exact-match': isExactMatch,
                                                 })}>
                                                 {isCreateLink ? <IconCreate /> : <IconLink />}{' '}
-                                                <SearchHighlightText initialText={displayText} searchTerm={searchTerm} />
+                                                <SearchHighlightText
+                                                    initialText={displayText}
+                                                    searchTerm={searchTerm}
+                                                />
                                             </button>
                                         </li>
                                     );
@@ -163,7 +167,9 @@ const QuickMenuResults = forwardRef<HTMLDivElement, SearchResultsPanelProps>(
                                             id={id}
                                             onKeyDown={onResultKeyDown}
                                             type="button"
-                                            onClick={onItemClicked(`${path}?${searchKey}=${encodeURIComponent(searchTerm)}`)}
+                                            onClick={onItemClicked(
+                                                `${path}?${searchKey}=${encodeURIComponent(searchTerm)}`
+                                            )}
                                             className="c-quick-menu-results__item">
                                             <SearchIcon size="16" /> ‘{searchTerm}’ in {displayText}
                                         </button>

@@ -20,14 +20,7 @@ interface Props {
     verticalAlign?: string;
 }
 
-const Td = ({
-    children,
-    className,
-    textAlign = 'left',
-    verticalAlign = 'top',
-    ...props
-}: Props) => {
-
+const Td = ({children, className, textAlign = 'left', verticalAlign = 'top', ...props}: Props) => {
     const classList = classNames(
         {
             'cmds-td': true,
@@ -43,6 +36,6 @@ const Td = ({
             {children}
         </td>
     );
-}
+};
 
 export {Td};

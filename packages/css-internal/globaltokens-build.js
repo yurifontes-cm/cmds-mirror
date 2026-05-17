@@ -129,7 +129,7 @@ const extractTokenValue = (tokenSet, tokenId) => {
 
     const {value} = tokenMatch;
 
-    const variableRegex = /\$[a-z-0-9]+/ig;
+    const variableRegex = /\$[a-z-0-9]+/gi;
 
     const matchingVariable = value.match(variableRegex);
 
@@ -1262,7 +1262,6 @@ const layerTokens = [
 ];
 
 const shadowTokens = [
-
     createGlobalToken({
         id: '$cmds-g-shadow-elevation-1',
         displayProperty: 'shadow',
@@ -1343,8 +1342,7 @@ const shadowTokens = [
         category: categories.shadow,
         description: 'Shadow for panel level for Dialogs and DrinksMenus',
     }),
-
-]
+];
 
 export const globalTokens = [
     ...textTokens,

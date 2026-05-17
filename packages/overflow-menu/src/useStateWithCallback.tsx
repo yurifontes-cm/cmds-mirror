@@ -15,6 +15,6 @@ const useStateWithCallback = (initialValue: any) => {
     };
 
     return [value, setValueAndCallback];
-}
+};
 
 export {useStateWithCallback};

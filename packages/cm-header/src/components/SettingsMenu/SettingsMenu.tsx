@@ -8,7 +8,6 @@ import './SettingsMenu.scss';
 import {MenuButton} from '../MenuButton';
 import {SettingsMenuTrigger} from './SettingsMenuTrigger';
 
-
 interface SettingsMenuProps {
     links: AgencySecondaryLink[];
 }
@@ -26,7 +25,7 @@ const SettingsMenu = ({links}: SettingsMenuProps) => {
             onToggleMenu={(isOpen) => {
                 setHeaderLayer(isOpen);
             }}
-            triggerSlot={<SettingsMenuTrigger isActive={isActive}/>}>
+            triggerSlot={<SettingsMenuTrigger isActive={isActive} />}>
             <DropDownMenu
                 id="dropdown-menu-settings"
                 offsetTop={-3}
@@ -46,13 +45,12 @@ const SettingsMenu = ({links}: SettingsMenuProps) => {
                                 name={settingsLink.name}
                                 qaHook={`qa-drop-down-menu-list-link-${settingsLink.qaHook}`}
                             />
-                        )
+                        );
                     })}
                 </ul>
             </DropDownMenu>
         </MenuButton>
-
-    )
-}
+    );
+};
 
 export {SettingsMenu};

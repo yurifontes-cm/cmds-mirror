@@ -17,7 +17,7 @@ interface LozengeProps {
     theme?: Partial<{
         color: string;
         backgroundColor: string;
-    }>
+    }>;
     /**
      * Specifies if the component’s text is uppercase.
      */
@@ -25,16 +25,17 @@ interface LozengeProps {
 }
 
 const Lozenge = ({appearance = 'light', children, theme = {}, isUppercase = true}: LozengeProps) => {
-    const classList = classNames(
-        {
-            'cmds-lozenge': true,
-            [`cmds-lozenge--${appearance}`]: appearance,
-            [`cmds-lozenge--uppercase`]: isUppercase,
-        },
-    );
+    const classList = classNames({
+        'cmds-lozenge': true,
+        [`cmds-lozenge--${appearance}`]: appearance,
+        [`cmds-lozenge--uppercase`]: isUppercase,
+    });
 
-    return (<span
-        style={{...theme}} className={classList}>{children}</span>);
-}
+    return (
+        <span style={{...theme}} className={classList}>
+            {children}
+        </span>
+    );
+};
 
 export {Lozenge};

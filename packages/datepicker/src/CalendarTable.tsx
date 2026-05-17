@@ -42,13 +42,18 @@ const CalendarTable = ({
 }: CalendarTableProps) => {
     const checkDisabled = ({day, selectedMonth: month, selectedYear: year}: SelectedDateType) => {
         if (disableDates !== null) {
-            const {past, future} = disableDates || {} as DisableDateTypes;
+            const {past, future} = disableDates || ({} as DisableDateTypes);
 
             const currentDate = new Date(year, month + 1, toInt(displayDate(day)!));
 
             // disable past dates
             if (past) {
-                const pastDate = new Date(parseInt(past.year, 10), parseInt(past.month, 10), parseInt(past.day, 10), 10);
+                const pastDate = new Date(
+                    parseInt(past.year, 10),
+                    parseInt(past.month, 10),
+                    parseInt(past.day, 10),
+                    10
+                );
 
                 if (currentDate < pastDate) {
                     return true;
@@ -57,7 +62,12 @@ const CalendarTable = ({
 
             // disable future dates
             if (future) {
-                const futureDate = new Date(parseInt(future.year, 10), parseInt(future.month, 10), parseInt(future.day, 10), 10);
+                const futureDate = new Date(
+                    parseInt(future.year, 10),
+                    parseInt(future.month, 10),
+                    parseInt(future.day, 10),
+                    10
+                );
 
                 if (currentDate > futureDate) {
                     return true;
@@ -83,7 +93,7 @@ const CalendarTable = ({
                 {calendar.map((row: any, index) => (
                     <tr key={index}>
                         {row.map(({day, siblingMonth}: {day: number; siblingMonth: number}, rIndex: number) =>
-                            (siblingMonth ? (
+                            siblingMonth ? (
                                 <td key={rIndex} />
                             ) : (
                                 <td key={rIndex}>
@@ -127,7 +137,7 @@ const CalendarTable = ({
                                         {day}
                                     </button>
                                 </td>
-                            ))
+                            )
                         )}
                     </tr>
                 ))}

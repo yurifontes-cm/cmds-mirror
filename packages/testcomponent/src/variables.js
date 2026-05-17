@@ -7,12 +7,12 @@ const categories = {
     shadow: 'Shadow',
     layer: 'Layers',
     motion: 'Motion',
-}
+};
 
 const variables = [
     {
-        'id': '$cmds-testcomponent-background-color',
-        'value': '$cmds-g-color-bg-dark',
+        id: '$cmds-testcomponent-background-color',
+        value: '$cmds-g-color-bg-dark',
         category: categories.color,
         displayProperty: 'background',
     },

@@ -60,105 +60,105 @@ interface Props {
     qaOverride?: string;
 }
 
-const SearchInput = forwardRef<HTMLInputElement, Props>(({
-    autoFocus,
-    connectRight,
-    hideLabel = true,
-    id,
-    label,
-    onChange,
-    onClear,
-    onKeyPress,
-    onSubmit,
-    qaOverride,
-    value,
-    ...props
-}: Props, ref) => {
+const SearchInput = forwardRef<HTMLInputElement, Props>(
+    (
+        {
+            autoFocus,
+            connectRight,
+            hideLabel = true,
+            id,
+            label,
+            onChange,
+            onClear,
+            onKeyPress,
+            onSubmit,
+            qaOverride,
+            value,
+            ...props
+        }: Props,
+        ref
+    ) => {
+        const inputRef = useRef<HTMLInputElement>(null);
 
-    const inputRef = useRef<HTMLInputElement>(null);
+        const inputFocus = () => {
+            if (inputRef && inputRef.current) {
+                const inputWrapper = inputRef.current;
 
-    const inputFocus = () => {
-        if (inputRef && inputRef.current) {
-            const inputWrapper = inputRef.current;
+                const input = inputWrapper.querySelector('input');
 
-            const input = inputWrapper.querySelector('input');
+                input!.focus();
+            }
+        };
 
-            input!.focus();
-        }
-    }
-
-    return (
-        <div className="cmds-search-input">
-            <form role="search" onSubmit={onSubmit}>
-                <label
-                    className={classNames({
-                        'cmds-g-visuallyhidden': hideLabel,
-                        'cmds-label': true,
-                    })}
-                    htmlFor={id}>
-                    {label}
-                </label>
-                <div className={classNames({'cmds-search-input__connect-right': connectRight})}>
-                    <div
+        return (
+            <div className="cmds-search-input">
+                <form role="search" onSubmit={onSubmit}>
+                    <label
                         className={classNames({
-                            'cmds-search-input__inner': true,
-                            'cmds-search-input__connect-right-inner': connectRight,
+                            'cmds-g-visuallyhidden': hideLabel,
+                            'cmds-label': true,
                         })}
-                        ref={inputRef}
-                    >
-                        <div className="cmds-search-input__icon-wrapper">
-                            <SolarInput
-                                {...props}
-                                onKeyPress={onKeyPress}
-                                aria-label={label}
-                                autoFocus={autoFocus}
-                                onChange={onChange}
-                                onKeyDown={(event) => {
-                                    if (event.key === 'Escape') {
-                                        onClear();
-                                    }
-                                }}
-                                placeholder={label}
-                                className={classNames({
-                                    'cmds-search-input__field': true,
-                                    [`qa-search-input-${id}`]: id && !qaOverride,
-                                    [`qa-${qaOverride}`]: qaOverride,
-                                })}
-                                id={id}
-                                type="search"
-                                value={value}
-                                ref={ref}
-                            />
-                            <div
-                                className={classNames({
-                                    'cmds-search-input-icon': true,
-                                    'cmds-search-input-icon--is-button': value,
-                                })}>
-                                {value ? (
-                                    <IconButton
-                                        appearance="simple"
-                                        onClick={
-                                            () => {
+                        htmlFor={id}>
+                        {label}
+                    </label>
+                    <div className={classNames({'cmds-search-input__connect-right': connectRight})}>
+                        <div
+                            className={classNames({
+                                'cmds-search-input__inner': true,
+                                'cmds-search-input__connect-right-inner': connectRight,
+                            })}
+                            ref={inputRef}>
+                            <div className="cmds-search-input__icon-wrapper">
+                                <SolarInput
+                                    {...props}
+                                    onKeyPress={onKeyPress}
+                                    aria-label={label}
+                                    autoFocus={autoFocus}
+                                    onChange={onChange}
+                                    onKeyDown={(event) => {
+                                        if (event.key === 'Escape') {
+                                            onClear();
+                                        }
+                                    }}
+                                    placeholder={label}
+                                    className={classNames({
+                                        'cmds-search-input__field': true,
+                                        [`qa-search-input-${id}`]: id && !qaOverride,
+                                        [`qa-${qaOverride}`]: qaOverride,
+                                    })}
+                                    id={id}
+                                    type="search"
+                                    value={value}
+                                    ref={ref}
+                                />
+                                <div
+                                    className={classNames({
+                                        'cmds-search-input-icon': true,
+                                        'cmds-search-input-icon--is-button': value,
+                                    })}>
+                                    {value ? (
+                                        <IconButton
+                                            appearance="simple"
+                                            onClick={() => {
                                                 onClear();
                                                 inputFocus();
-                                            }
-                                        }
-                                        id={`clear-search-${id}`}
-                                        iconTitle="Clear search term"
-                                    >
-                                        <CloseIcon isExactSize={true} size="16" />
-                                    </IconButton>
-                                ) : (
-                                    <SearchIcon size="16" />
-                                )}
+                                            }}
+                                            id={`clear-search-${id}`}
+                                            iconTitle="Clear search term">
+                                            <CloseIcon isExactSize={true} size="16" />
+                                        </IconButton>
+                                    ) : (
+                                        <SearchIcon size="16" />
+                                    )}
+                                </div>
                             </div>
                         </div>
+                        {connectRight}
                     </div>
-                    {connectRight}
-                </div>
-            </form>
-        </div>
-    );
-});
+                </form>
+            </div>
+        );
+    }
+);
 
 export {SearchInput};

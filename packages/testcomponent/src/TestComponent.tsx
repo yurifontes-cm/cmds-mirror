@@ -9,18 +9,11 @@ interface TestComponentProps {
     children: React.ReactNode;
 }
 
-
 /**
  * The TestComponent exists to test publishing in CMDS.
  */
-const TestComponent = ({
-    children,
-}: TestComponentProps) => {
-
-    return (
-        <div>{children}</div>
-    )
-}
-
+const TestComponent = ({children}: TestComponentProps) => {
+    return <div>{children}</div>;
+};
 
 export {TestComponent};

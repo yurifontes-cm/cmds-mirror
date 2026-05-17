@@ -17,8 +17,8 @@ const variables = [
         displayProperty: 'box-shadow',
     },
     {
-        'id': '$cmds-actionbar-font-size',
-        'value': '$cmds-g-font-size--base',
+        id: '$cmds-actionbar-font-size',
+        value: '$cmds-g-font-size--base',
         category: categories.type,
         displayProperty: 'font-size',
     },

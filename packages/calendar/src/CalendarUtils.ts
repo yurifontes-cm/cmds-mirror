@@ -10,40 +10,51 @@ export interface DateObject extends DateType {
     weekNumber?: number;
 }
 
-export const isDisabledDate = ({day, month, year}: DateType, disabledDatesBefore?: DateType, disabledDatesAfter?: DateType): boolean => {
+export const isDisabledDate = (
+    {day, month, year}: DateType,
+    disabledDatesBefore?: DateType,
+    disabledDatesAfter?: DateType
+): boolean => {
+    const disabledDateBeforeDifference = disabledDatesBefore
+        ? getDateDifferential({
+              comparisonDateA: {
+                  day,
+                  month,
+                  year,
+              },
+              comparisonDateB: disabledDatesBefore,
+          })
+        : 0;
 
-        const disabledDateBeforeDifference = disabledDatesBefore ? getDateDifferential({
-            comparisonDateA: {
-                day,
-                month,
-                year,
-            },
-            comparisonDateB: disabledDatesBefore,
-        }) : 0;
+    const disabledDateAfterDifference = disabledDatesAfter
+        ? getDateDifferential({
+              comparisonDateA: {
+                  day,
+                  month,
+                  year,
+              },
+              comparisonDateB: disabledDatesAfter,
+          })
+        : 0;
 
-        const disabledDateAfterDifference = disabledDatesAfter ? getDateDifferential({
-            comparisonDateA: {
-                day,
-                month,
-                year,
-            },
-            comparisonDateB: disabledDatesAfter,
-        }) : 0;
+    // is the date after the disable date - return true
+    if (disabledDateBeforeDifference < 0) {
+        return true;
+    }
 
-        // is the date after the disable date - return true
-        if (disabledDateBeforeDifference < 0) {
-            return true;
-        }
+    // is the date before the disabled date - return true
+    if (disabledDateAfterDifference > 0) {
+        return true;
+    }
 
-        // is the date before the disabled date - return true
-        if (disabledDateAfterDifference > 0) {
-            return true;
-        }
+    return false;
+};
 
-        return false;
-}
-
-export const getEnabledFirstDate = ({day, month, year}: DateType, disabledDatesBefore?: DateType, disabledDatesAfter?: DateType) => {
+export const getEnabledFirstDate = (
+    {day, month, year}: DateType,
+    disabledDatesBefore?: DateType,
+    disabledDatesAfter?: DateType
+) => {
     // if it's not disabled return the date
     if (!isDisabledDate({day, month, year}, disabledDatesBefore, disabledDatesAfter)) {
         return {day, month, year};
@@ -60,15 +71,19 @@ export const getEnabledFirstDate = ({day, month, year}: DateType, disabledDatesB
 
     // if they disable all, don't do anything
     return null;
+};
 
-}
-
-export const isSelectedDate = ({day, month, year}: DateType, {day: selectedDay, month: selectedMonth, year: selectedYear}: Partial<DateType>): boolean => {
+export const isSelectedDate = (
+    {day, month, year}: DateType,
+    {day: selectedDay, month: selectedMonth, year: selectedYear}: Partial<DateType>
+): boolean => {
     return selectedYear === year && selectedMonth === month && selectedDay === day;
-}
+};
 
-export const isKeyboardSelectedDate = ({day, month, year}: DateType, keyboardSelected: Partial<DateType> | null | undefined): boolean => {
-
+export const isKeyboardSelectedDate = (
+    {day, month, year}: DateType,
+    keyboardSelected: Partial<DateType> | null | undefined
+): boolean => {
     if (keyboardSelected === null || keyboardSelected === undefined) {
         return false;
     }
@@ -78,10 +93,9 @@ export const isKeyboardSelectedDate = ({day, month, year}: DateType, keyboardSel
     }
 
     return false;
-}
+};
 
 export const daysList = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-
 
 interface CalendarItem {
     day: number;
@@ -152,98 +166,97 @@ interface CreateCalender {
     month: number;
 }
 
-export const createCalendarBase = ({weekNumbers = false, weekStart = 0}: CalendarBase) => ({
-    year,
-    month,
-}: CreateCalender) => {
-    const date = new Date(Date.UTC(year, month, 1, 0, 0, 0, 0));
+export const createCalendarBase =
+    ({weekNumbers = false, weekStart = 0}: CalendarBase) =>
+    ({year, month}: CreateCalender) => {
+        const date = new Date(Date.UTC(year, month, 1, 0, 0, 0, 0));
 
-    year = date.getUTCFullYear();
-    month = date.getUTCMonth();
+        year = date.getUTCFullYear();
+        month = date.getUTCMonth();
 
-    const calendar = [];
-    const firstDay = date.getUTCDay();
-    const firstDate = -((7 - weekStart + firstDay) % 7);
-    const lastDate = getDaysInMonth({year, month: month + 1});
-    const lastDay = (lastDate - firstDate) % 7;
-    const lastDatePreviousMonth = getDaysInMonth({year, month});
+        const calendar = [];
+        const firstDay = date.getUTCDay();
+        const firstDate = -((7 - weekStart + firstDay) % 7);
+        const lastDate = getDaysInMonth({year, month: month + 1});
+        const lastDay = (lastDate - firstDate) % 7;
+        const lastDatePreviousMonth = getDaysInMonth({year, month});
 
-    let currentDay;
-    let currentDate;
-    let currentDateObject;
-    let currentWeekNumber = null;
-    let otherMonth;
-    let otherYear;
+        let currentDay;
+        let currentDate;
+        let currentDateObject;
+        let currentWeekNumber = null;
+        let otherMonth;
+        let otherYear;
 
-    const max = lastDate - firstDate + (lastDay !== 0 ? 7 - lastDay : 0) + firstDate;
+        const max = lastDate - firstDate + (lastDay !== 0 ? 7 - lastDay : 0) + firstDate;
 
-    for (let i = firstDate; i < max; i+=1) {
-        currentDate = i + 1;
-        currentDay = ((i < 1 ? 7 + i : i) + firstDay) % 7;
+        for (let i = firstDate; i < max; i += 1) {
+            currentDate = i + 1;
+            currentDay = ((i < 1 ? 7 + i : i) + firstDay) % 7;
 
-        const isCurrentDateOutOfBounds = currentDate < 1 || currentDate > lastDate;
+            const isCurrentDateOutOfBounds = currentDate < 1 || currentDate > lastDate;
 
-        // determine the sibling months
-        if (isCurrentDateOutOfBounds) {
-            if (currentDate < 1) {
-                otherMonth = month - 1;
-                otherYear = year;
-                // eslint-disable-next-line max-depth
-                if (otherMonth < 0) {
-                    otherMonth = 11;
-                    otherYear-=1;
+            // determine the sibling months
+            if (isCurrentDateOutOfBounds) {
+                if (currentDate < 1) {
+                    otherMonth = month - 1;
+                    otherYear = year;
+                    // eslint-disable-next-line max-depth
+                    if (otherMonth < 0) {
+                        otherMonth = 11;
+                        otherYear -= 1;
+                    }
+                    currentDate = lastDatePreviousMonth + currentDate;
+                } else if (currentDate > lastDate) {
+                    otherMonth = month + 1;
+                    otherYear = year;
+
+                    // eslint-disable-next-line max-depth
+                    if (otherMonth > 11) {
+                        otherMonth = 0;
+                        otherYear += 1;
+                    }
+                    currentDate = i - lastDate + 1;
                 }
-                currentDate = lastDatePreviousMonth + currentDate;
-            } else if (currentDate > lastDate) {
-                otherMonth = month + 1;
-                otherYear = year;
-
-                // eslint-disable-next-line max-depth
-                if (otherMonth > 11) {
-                    otherMonth = 0;
-                    otherYear+=1;
-                }
-                currentDate = i - lastDate + 1;
+                currentDateObject = {
+                    day: currentDate,
+                    weekDay: currentDay,
+                    month: otherMonth,
+                    year: otherYear,
+                    siblingMonth: true,
+                };
+            } else {
+                // is not a sibling month
+                currentDateObject = {
+                    day: currentDate,
+                    weekDay: currentDay,
+                    month,
+                    year,
+                };
             }
-            currentDateObject = {
-                day: currentDate,
-                weekDay: currentDay,
-                month: otherMonth,
-                year: otherYear,
-                siblingMonth: true,
-            };
-        } else {
-            // is not a sibling month
-            currentDateObject = {
-                day: currentDate,
-                weekDay: currentDay,
-                month,
-                year,
-            };
+
+            if (currentDateObject && weekNumbers) {
+                if (currentWeekNumber === null) {
+                    currentWeekNumber = calculateWeekNumber(currentDateObject as DateObject);
+                } else if (currentDay === 1 && currentWeekNumber === 52) {
+                    currentWeekNumber = 1;
+                } else if (currentDay === 1) {
+                    currentWeekNumber += 1;
+                }
+                (currentDateObject as DateObject).weekNumber = currentWeekNumber;
+            }
+
+            calendar.push(currentDateObject);
         }
 
-        if (currentDateObject && weekNumbers) {
-            if (currentWeekNumber === null) {
-                currentWeekNumber = calculateWeekNumber(currentDateObject as DateObject);
-            } else if (currentDay === 1 && currentWeekNumber === 52) {
-                currentWeekNumber = 1;
-            } else if (currentDay === 1) {
-                currentWeekNumber+=1;
-            }
-            (currentDateObject as DateObject).weekNumber = currentWeekNumber;
-        }
-
-        calendar.push(currentDateObject);
-    }
-
-    return calendar;
-};
+        return calendar;
+    };
 
 export const toHumanMonth = (month: number) => month + 1;
 
 export const toJsMonth = (month: number) => month - 1;
 
-export const getInitialCalendar = ({month, year}: {month?: number, year?: number}) => {
+export const getInitialCalendar = ({month, year}: {month?: number; year?: number}) => {
     const today = new Date();
 
     const calendarMonth = month === undefined ? today.getUTCMonth() : toJsMonth(month);
@@ -251,8 +264,8 @@ export const getInitialCalendar = ({month, year}: {month?: number, year?: number
     return {
         year: year || today.getUTCFullYear(),
         month: calendarMonth,
-    }
-}
+    };
+};
 
 export const convertDateObjectToJsDate = (dateObject?: DateType) => {
     if (dateObject === undefined) {
@@ -263,11 +276,11 @@ export const convertDateObjectToJsDate = (dateObject?: DateType) => {
         year: dateObject.year,
         month: toJsMonth(dateObject.month),
         day: dateObject.day,
-    }
-}
+    };
+};
 
 export const convertKeyboardDateToJsDate = (dateObject?: DateType | null) => {
- if (dateObject === null || dateObject === undefined) {
+    if (dateObject === null || dateObject === undefined) {
         return dateObject;
     }
 
@@ -275,9 +288,8 @@ export const convertKeyboardDateToJsDate = (dateObject?: DateType | null) => {
         year: dateObject.year,
         month: toJsMonth(dateObject.month),
         day: dateObject.day,
-    }
-}
-
+    };
+};
 
 interface YearMonth {
     month: number;
@@ -293,8 +305,8 @@ export const getPreviousCalendarMonth = ({month, year}: YearMonth): YearMonth =>
     return {
         year: previousYear,
         month: previousMonth,
-    }
-}
+    };
+};
 
 export const getNextCalendarMonth = ({month, year}: YearMonth): YearMonth => {
     const nextMonth = monthMinMax(month + 1);
@@ -303,12 +315,10 @@ export const getNextCalendarMonth = ({month, year}: YearMonth): YearMonth => {
     return {
         year: nextYear,
         month: nextMonth,
-    }
-}
-
+    };
+};
 
 export const generateCalendars = ({month, year}: YearMonth) => {
-
     const previousCalendarMonth = getPreviousCalendarMonth({month, year});
     const nextCalendarMonth = getNextCalendarMonth({month, year});
 
@@ -320,7 +330,10 @@ export const generateCalendars = ({month, year}: YearMonth) => {
     const nextCalendar = createCalendar({year: nextCalendarMonth.year, month: nextCalendarMonth.month});
     const previousCalendar = createCalendar({year: previousCalendarMonth.year, month: previousCalendarMonth.month});
 
-    const monthAfterNextCalendar = createCalendar({year: monthAfterNextCalendarMonth.year, month: monthAfterNextCalendarMonth.month});
+    const monthAfterNextCalendar = createCalendar({
+        year: monthAfterNextCalendarMonth.year,
+        month: monthAfterNextCalendarMonth.month,
+    });
 
     // we are generating all of these for animation in the future. Otherwise we'd just generate what you can see
     return [
@@ -346,14 +359,17 @@ export const generateCalendars = ({month, year}: YearMonth) => {
             dayRows: generateCalendarTableArray(monthAfterNextCalendar as CalendarItem[]),
             month: monthAfterNextCalendarMonth.month,
             year: monthAfterNextCalendarMonth.year,
-            daysInMonth: getDaysInMonth({year: monthAfterNextCalendarMonth.year, month: monthAfterNextCalendarMonth.month + 1}),
+            daysInMonth: getDaysInMonth({
+                year: monthAfterNextCalendarMonth.year,
+                month: monthAfterNextCalendarMonth.month + 1,
+            }),
         },
-    ]
-}
+    ];
+};
 
 export const padDate = (num: number): string => {
     return `${num}`.padStart(2, '0');
-}
+};
 
 export interface SimpleDateObject {
     day: number;
@@ -368,19 +384,18 @@ export const convertISOStringToDateObject = (dateString: string): SimpleDateObje
     const {day, month, year} = luxonObj as SimpleDateObject;
 
     return {day, month, year};
-}
+};
 
 export const convertDateObjectToISOString = (dateObject: SimpleDateObject): string => {
-
     const {day, month, year} = dateObject;
 
     const newISOString = `${year}-${padDate(month)}-${padDate(day)}`;
 
     return newISOString;
-}
+};
 
 export const getDefaultDate = () => {
-   const now = DateTime.now();
+    const now = DateTime.now();
 
     const {day, month, year} = now;
 
@@ -388,41 +403,41 @@ export const getDefaultDate = () => {
         dateObject: {day, month, year},
         dateString: now.toISODate(),
     };
-}
+};
 
 export const isISOStringValid = (dateString: string) => {
-
     if (dateString === undefined || dateString.length !== 10) {
         return false;
     }
 
-     const luxonObj = DateTime.fromISO(dateString);
+    const luxonObj = DateTime.fromISO(dateString);
 
-     return luxonObj.isValid;
-}
+    return luxonObj.isValid;
+};
 
 interface Comparisons {
     disabledDatesBefore?: SimpleDateObject;
-    disabledDatesAfter?: SimpleDateObject
+    disabledDatesAfter?: SimpleDateObject;
     disabledDatesBy?: (dateObj: SimpleDateObject) => boolean;
 }
 export const isDateDisabled = (dateObject: SimpleDateObject, comparisons: Comparisons) => {
-
     const {disabledDatesBefore, disabledDatesAfter, disabledDatesBy} = comparisons;
 
     const luxonDateString = DateTime.fromObject(dateObject);
 
-    const luxonDisabledBeforeDate = disabledDatesBefore === undefined ? undefined : DateTime.fromObject(disabledDatesBefore);
+    const luxonDisabledBeforeDate =
+        disabledDatesBefore === undefined ? undefined : DateTime.fromObject(disabledDatesBefore);
 
-    const luxonDisabledAfterDate = disabledDatesAfter === undefined ? undefined : DateTime.fromObject(disabledDatesAfter);
+    const luxonDisabledAfterDate =
+        disabledDatesAfter === undefined ? undefined : DateTime.fromObject(disabledDatesAfter);
 
     // the date has been passed through and the string passed is before the disabled before date
-    if (luxonDisabledBeforeDate && (luxonDateString < luxonDisabledBeforeDate)) {
+    if (luxonDisabledBeforeDate && luxonDateString < luxonDisabledBeforeDate) {
         return true;
     }
 
     // the date has been passed through and the string passed is after the disabled after date
-    if (luxonDisabledAfterDate && (luxonDateString > luxonDisabledAfterDate)) {
+    if (luxonDisabledAfterDate && luxonDateString > luxonDisabledAfterDate) {
         return true;
     }
 
@@ -431,20 +446,18 @@ export const isDateDisabled = (dateObject: SimpleDateObject, comparisons: Compar
     }
 
     return false;
-}
+};
 
-export const getViewportData = (popupElement: HTMLDivElement, triggerElement: HTMLDivElement, buffers = {top: 24, bottom: 48, left: 0, right: 0}) => {
-
+export const getViewportData = (
+    popupElement: HTMLDivElement,
+    triggerElement: HTMLDivElement,
+    buffers = {top: 24, bottom: 48, left: 0, right: 0}
+) => {
     const popupDimensions = popupElement.getBoundingClientRect();
 
     const triggerDimensions = triggerElement.getBoundingClientRect();
 
-    const {
-        top: triggerTop,
-        left: triggerLeft,
-        right: triggerRight,
-        height: triggerHeight,
-    } = triggerDimensions;
+    const {top: triggerTop, left: triggerLeft, right: triggerRight, height: triggerHeight} = triggerDimensions;
 
     const {height: popupHeight, width: popupWidth} = popupDimensions;
 
@@ -493,9 +506,11 @@ export const getViewportData = (popupElement: HTMLDivElement, triggerElement: HT
     return viewportDetails;
 };
 
-
-export const getViewportDirection = (popupElement: HTMLElement | null, triggerElement: HTMLElement | null, collisionBuffer = 48) => {
-
+export const getViewportDirection = (
+    popupElement: HTMLElement | null,
+    triggerElement: HTMLElement | null,
+    collisionBuffer = 48
+) => {
     if (!popupElement || !triggerElement) {
         return null;
     }
@@ -512,7 +527,7 @@ export const getViewportDirection = (popupElement: HTMLElement | null, triggerEl
 
     const availableSpaceTop = calendarPickerTop - height + collisionBuffer;
 
-    const availableSpaceBottom = (calendarPickerTop + height + collisionBuffer);
+    const availableSpaceBottom = calendarPickerTop + height + collisionBuffer;
 
     const isOutOfBoundsTop = availableSpaceTop < 0;
 
@@ -523,5 +538,4 @@ export const getViewportDirection = (popupElement: HTMLElement | null, triggerEl
     const direction = shouldOpenBottom ? 'bottom' : 'top';
 
     return direction;
-
-}
+};

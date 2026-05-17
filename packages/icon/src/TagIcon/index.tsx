@@ -8,7 +8,6 @@ interface Props extends BaseIconProps {
 }
 
 const TagIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -22,7 +21,6 @@ const TagIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
             />
         </Icon>
     );
-
-}
+};
 
 export {TagIcon};

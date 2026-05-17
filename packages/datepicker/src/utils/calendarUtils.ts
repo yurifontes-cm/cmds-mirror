@@ -111,106 +111,101 @@ export const getLastDayIndex = (dayArray: any) => {
 };
 
 interface Calendar {}
-const createCalendarBase = ({startDate = 0, weekNumbers = 0, weekStart = 0}) => ({
-    year,
-    month,
-}: {
-    year: number;
-    month: number;
-}) => {
-    // eslint-disable-next-line
+const createCalendarBase =
+    ({startDate = 0, weekNumbers = 0, weekStart = 0}) =>
+    ({year, month}: {year: number; month: number}) => {
+        // eslint-disable-next-line
     var date = new Date(Date.UTC(year, month, 1, 0, 0, 0, 0));
 
-    year = date.getUTCFullYear();
-    month = date.getUTCMonth();
+        year = date.getUTCFullYear();
+        month = date.getUTCMonth();
 
-    const calendar = [];
-    const firstDay = date.getUTCDay();
-    const firstDate = -((7 - weekStart + firstDay) % 7);
-    const lastDate = getDaysInMonth(year, month);
-    const lastDay = (lastDate - firstDate) % 7;
-    const lastDatePreviousMonth = getDaysInMonth(year, month - 1);
+        const calendar = [];
+        const firstDay = date.getUTCDay();
+        const firstDate = -((7 - weekStart + firstDay) % 7);
+        const lastDate = getDaysInMonth(year, month);
+        const lastDay = (lastDate - firstDate) % 7;
+        const lastDatePreviousMonth = getDaysInMonth(year, month - 1);
 
-     
-    let currentDay,
-        currentDate,
-        currentDateObject,
-        currentWeekNumber = null,
-        otherMonth,
-        otherYear;
+        let currentDay,
+            currentDate,
+            currentDateObject,
+            currentWeekNumber = null,
+            otherMonth,
+            otherYear;
 
-    const max = lastDate - firstDate + (lastDay !== 0 ? 7 - lastDay : 0) + firstDate;
+        const max = lastDate - firstDate + (lastDay !== 0 ? 7 - lastDay : 0) + firstDate;
 
-    // eslint-disable-next-line
+        // eslint-disable-next-line
     for (let i = firstDate; i < max; i++) {
-        currentDate = i + 1;
-        currentDay = ((i < 1 ? 7 + i : i) + firstDay) % 7;
+            currentDate = i + 1;
+            currentDay = ((i < 1 ? 7 + i : i) + firstDay) % 7;
 
-        const isCurrentDateOutOfBounds = currentDate < 1 || currentDate > lastDate;
+            const isCurrentDateOutOfBounds = currentDate < 1 || currentDate > lastDate;
 
-        // determine the sibling months
-        if (isCurrentDateOutOfBounds) {
-            if (currentDate < 1) {
-                otherMonth = month - 1;
-                otherYear = year;
-                // eslint-disable-next-line
+            // determine the sibling months
+            if (isCurrentDateOutOfBounds) {
+                if (currentDate < 1) {
+                    otherMonth = month - 1;
+                    otherYear = year;
+                    // eslint-disable-next-line
                 if (otherMonth < 0) {
-                    otherMonth = 11;
-                    // eslint-disable-next-line
+                        otherMonth = 11;
+                        // eslint-disable-next-line
                     otherYear--;
-                }
-                currentDate = lastDatePreviousMonth + currentDate;
-            } else if (currentDate > lastDate) {
-                otherMonth = month + 1;
-                otherYear = year;
-                // eslint-disable-next-line
-                if (otherMonth > 11) {
-                    otherMonth = 0;
+                    }
+                    currentDate = lastDatePreviousMonth + currentDate;
+                } else if (currentDate > lastDate) {
+                    otherMonth = month + 1;
+                    otherYear = year;
                     // eslint-disable-next-line
+                if (otherMonth > 11) {
+                        otherMonth = 0;
+                        // eslint-disable-next-line
                     otherYear++;
+                    }
+                    currentDate = i - lastDate + 1;
                 }
-                currentDate = i - lastDate + 1;
-            }
-            currentDateObject = {
-                day: currentDate,
-                weekDay: currentDay,
-                month: otherMonth,
-                year: otherYear,
-                siblingMonth: true,
-            };
-        } else {
-            // is not a sibling month
-            currentDateObject = {
-                day: currentDate,
-                weekDay: currentDay,
-                // eslint-disable-next-line
+                currentDateObject = {
+                    day: currentDate,
+                    weekDay: currentDay,
+                    month: otherMonth,
+                    year: otherYear,
+                    siblingMonth: true,
+                };
+            } else {
+                // is not a sibling month
+                currentDateObject = {
+                    day: currentDate,
+                    weekDay: currentDay,
+                    // eslint-disable-next-line
                 month: month,
-                // eslint-disable-next-line
+                    // eslint-disable-next-line
                 year: year,
-            };
-        }
-
-        if (currentDateObject && weekNumbers) {
-            if (currentWeekNumber === null) {
-                currentWeekNumber = calculateWeekNumber(currentDateObject as any);
-            } else if (currentDay === 1 && currentWeekNumber === 52) {
-                currentWeekNumber = 1;
-            } else if (currentDay === 1) {
-                // eslint-disable-next-line
-                currentWeekNumber++;
+                };
             }
-            (currentDateObject as any).weekNumber = currentWeekNumber;
+
+            if (currentDateObject && weekNumbers) {
+                if (currentWeekNumber === null) {
+                    currentWeekNumber = calculateWeekNumber(currentDateObject as any);
+                } else if (currentDay === 1 && currentWeekNumber === 52) {
+                    currentWeekNumber = 1;
+                } else if (currentDay === 1) {
+                    // eslint-disable-next-line
+                currentWeekNumber++;
+                }
+                (currentDateObject as any).weekNumber = currentWeekNumber;
+            }
+
+            if (currentDateObject && startDate) {
+                (currentDateObject as any).selected = isDateSelected(currentDateObject as any);
+            }
+
+            calendar.push(currentDateObject);
         }
 
-        if (currentDateObject && startDate) {
-            (currentDateObject as any).selected = isDateSelected(currentDateObject as any);
-        }
-
-        calendar.push(currentDateObject);
-    }
-
-    return calendar;
-};
+        return calendar;
+    };
 
 export {createCalendarBase};
 
@@ -232,7 +227,6 @@ export const months = [
 export const daysList = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 export const displayDate = (date: number) => {
-
     // safe guard for when `date` is undefined
     if (date === null) {
         return;
@@ -241,8 +235,6 @@ export const displayDate = (date: number) => {
     // eslint-disable-next-line
     return date.toString().padStart(2, '0');
 };
-
-
 
 export const getCalDetails = (
     calendar: [],
@@ -286,14 +278,13 @@ export const getCalDetails = (
 };
 
 export const datesAreOnSameDay = (first: Date, second: Date) =>
-        first.getFullYear() === second.getFullYear() &&
-        first.getMonth() === second.getMonth() &&
-        first.getDate() === second.getDate();
+    first.getFullYear() === second.getFullYear() &&
+    first.getMonth() === second.getMonth() &&
+    first.getDate() === second.getDate();
 
 export const checkIfNan = (val: string) => {
     return isNaN(parseInt(val, 10)) ? 0 : parseInt(val, 10);
 };
-
 
 export type DisableDateTypes = {
     past?: {
@@ -310,58 +301,57 @@ export type DisableDateTypes = {
 
 // eslint-disable-next-line
 export const checkDisabledDate = (disableDates: DisableDateTypes, jsSelectedDate: Date) => {
-        if (disableDates) {
-            if (disableDates.past) {
-                const jsDisablePastDate = new Date(
-                    parseInt(disableDates.past.year, 10),
-                    parseInt(disableDates.past.month, 10) - 1,
-                    parseInt(disableDates.past.day, 10)
-                );
+    if (disableDates) {
+        if (disableDates.past) {
+            const jsDisablePastDate = new Date(
+                parseInt(disableDates.past.year, 10),
+                parseInt(disableDates.past.month, 10) - 1,
+                parseInt(disableDates.past.day, 10)
+            );
 
-                const jsDisablePastDateOn = new Date(
-                    parseInt(disableDates.past.year, 10),
-                    parseInt(disableDates.past.month, 10) - 1,
-                    parseInt(disableDates.past.day, 10) - 1
-                );
+            const jsDisablePastDateOn = new Date(
+                parseInt(disableDates.past.year, 10),
+                parseInt(disableDates.past.month, 10) - 1,
+                parseInt(disableDates.past.day, 10) - 1
+            );
 
-                // when the selected date is on the disablePastDate
-                if (datesAreOnSameDay(jsDisablePastDateOn, jsSelectedDate)) {
-                    return 'disabledPastOn';
-                }
-
-                // when the selected date is before the disablePastDate
-                if (jsDisablePastDate > jsSelectedDate) {
-                    return 'disabledPastBefore';
-                }
+            // when the selected date is on the disablePastDate
+            if (datesAreOnSameDay(jsDisablePastDateOn, jsSelectedDate)) {
+                return 'disabledPastOn';
             }
 
-            // if disabled future date is passed
-            if (disableDates.future) {
-                const jsDisableFutureDate = new Date(
-                    parseInt(disableDates.future.year, 10),
-                    parseInt(disableDates.future.month, 10) - 1,
-                    parseInt(disableDates.future.day, 10)
-                );
-
-                const jsDisableFutureDateOn = new Date(
-                    parseInt(disableDates.future.year, 10),
-                    parseInt(disableDates.future.month, 10) - 1,
-                    parseInt(disableDates.future.day, 10) + 1
-                );
-
-                // when the selected date is on the disableFutureDate
-                if (datesAreOnSameDay(jsDisableFutureDateOn, jsSelectedDate)) {
-                    return 'disabledFutureOn';
-                }
-
-                // when the selected date is after the disableFutureDate
-                if (jsDisableFutureDate < jsSelectedDate) {
-                    return 'disabledFutureBefore';
-                }
+            // when the selected date is before the disablePastDate
+            if (jsDisablePastDate > jsSelectedDate) {
+                return 'disabledPastBefore';
             }
         }
-    };
 
+        // if disabled future date is passed
+        if (disableDates.future) {
+            const jsDisableFutureDate = new Date(
+                parseInt(disableDates.future.year, 10),
+                parseInt(disableDates.future.month, 10) - 1,
+                parseInt(disableDates.future.day, 10)
+            );
+
+            const jsDisableFutureDateOn = new Date(
+                parseInt(disableDates.future.year, 10),
+                parseInt(disableDates.future.month, 10) - 1,
+                parseInt(disableDates.future.day, 10) + 1
+            );
+
+            // when the selected date is on the disableFutureDate
+            if (datesAreOnSameDay(jsDisableFutureDateOn, jsSelectedDate)) {
+                return 'disabledFutureOn';
+            }
+
+            // when the selected date is after the disableFutureDate
+            if (jsDisableFutureDate < jsSelectedDate) {
+                return 'disabledFutureBefore';
+            }
+        }
+    }
+};
 
 type DisableValueTypes =
     | 'disabledPastOn'
@@ -370,10 +360,10 @@ type DisableValueTypes =
     | 'disabledFutureBefore'
     | 'default';
 
-
 // set either .is-selected or .is-current in the button
-export const isSetDate = (disableDates: any, cal: any) => ({day, month, year}: {day: number; month: number; year: number}, isCurrent: boolean) => {
-         
+export const isSetDate =
+    (disableDates: any, cal: any) =>
+    ({day, month, year}: {day: number; month: number; year: number}, isCurrent: boolean) => {
         const {currentDate, currentMonth, currentYear, selectedDate, selectedMonth, selectedYear} = cal;
 
         const jsSelectedDate = new Date(selectedYear, selectedMonth, selectedDate as any);
@@ -428,6 +418,5 @@ export const isSetDate = (disableDates: any, cal: any) => ({day, month, year}: {
         return getDisableDateVal(disabledDateState as any)();
     };
 
- 
 export const getJsDate = (year: string, month: string, day: string) =>
     DateTime.fromFormat(`${year}-${month}-${day}`, 'yyyy-MM-dd').toJSDate();

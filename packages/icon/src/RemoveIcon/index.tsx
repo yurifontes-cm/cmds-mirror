@@ -8,7 +8,6 @@ interface Props extends BaseIconProps {
 }
 
 const RemoveIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -16,6 +15,6 @@ const RemoveIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
             <path d="M1 4h8v2H1z" />
         </Icon>
     );
-}
+};
 
 export {RemoveIcon};

@@ -1,5 +1,7 @@
 export const getFocusableElements = (domNode: HTMLElement) => {
-    const focusableElements = Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled])'));
+    const focusableElements = Array.from(
+        domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled])')
+    );
 
     return focusableElements;
 };

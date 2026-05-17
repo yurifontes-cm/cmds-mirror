@@ -4,9 +4,7 @@ import classNames from 'classnames';
 import './Avatar.scss';
 import {UserIcon} from '@cmds/icon';
 
-import {
-    getNameInitials,
-} from './avatarUtils';
+import {getNameInitials} from './avatarUtils';
 
 interface AvatarProps {
     /**
@@ -58,20 +56,19 @@ const Avatar = ({
     qaOverride,
     size = 'base',
 }: AvatarProps) => {
-
     const initials = getNameInitials(name);
 
     const showInitials = {
-        'small': initials.substring(0, 1),
-        'base': initials,
-        'large': initials,
-    }
+        small: initials.substring(0, 1),
+        base: initials,
+        large: initials,
+    };
 
     const iconSize = {
-        'small': 'small',
-        'base': 'base',
-        'large': 'base',
-    }
+        small: 'small',
+        base: 'base',
+        large: 'base',
+    };
 
     const showFallback = customFallback ? customFallback : <UserIcon size={iconSize[size] as IconSize} />;
 
@@ -81,15 +78,15 @@ const Avatar = ({
             initials={showInitials[size]}
             fallbackIcon={showFallback}
             className={classNames({
-            'cmds-avatar': true,
-            [`cmds-avatar--size-${size}`]: size,
-            'cmds-avatar--is-inactive': !isActive,
-            'cmds-avatar--is-gravatar-active': hasValidAvatarUrl,
-            [`qa-avatar-${id}`]: id && !qaOverride,
-            [`qa-${qaOverride}`]: qaOverride,
-        })} />
-    )
-}
-
+                'cmds-avatar': true,
+                [`cmds-avatar--size-${size}`]: size,
+                'cmds-avatar--is-inactive': !isActive,
+                'cmds-avatar--is-gravatar-active': hasValidAvatarUrl,
+                [`qa-avatar-${id}`]: id && !qaOverride,
+                [`qa-${qaOverride}`]: qaOverride,
+            })}
+        />
+    );
+};
 
 export {Avatar};

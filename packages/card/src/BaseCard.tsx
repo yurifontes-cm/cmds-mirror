@@ -72,19 +72,22 @@ const BaseCard = ({
     thumbnailSlot,
     thumbnailUrl,
     qaOverride,
-} : BaseCardProps) => {
+}: BaseCardProps) => {
     const hasThumbnail = thumbnailSlot || thumbnailUrl !== undefined;
 
     const classNamePrefix = className?.trim().match(/^\S+/)?.[0] ?? undefined;
 
-    const classList = classNames({
-        'cmds-base-card': true,
-        'is-selectable': true,
-        'is-selectable--visible': true,
-        'is-selected': isSelected,
-        [`qa-base-card-${id}`]: id && !qaOverride,
-        [`qa-${qaOverride}`]: qaOverride,
-    }, className);
+    const classList = classNames(
+        {
+            'cmds-base-card': true,
+            'is-selectable': true,
+            'is-selectable--visible': true,
+            'is-selected': isSelected,
+            [`qa-base-card-${id}`]: id && !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
+        },
+        className
+    );
 
     const showLoadingState = (
         <CardThumbnailIcon>
@@ -126,18 +129,20 @@ const BaseCard = ({
                 </div>
             )}
             {children && (
-                <div className={classNames({
-                    'cmds-base-card__inner-content': true,
-                    [`${classNamePrefix}__inner-content`]: className,
-                })}>
+                <div
+                    className={classNames({
+                        'cmds-base-card__inner-content': true,
+                        [`${classNamePrefix}__inner-content`]: className,
+                    })}>
                     {children}
                 </div>
             )}
             {actionSlot && (
-                <div className={classNames({
-                    'cmds-base-card__action-slot': true,
-                     [`${classNamePrefix}__action-slot`]: className,
-                })}>
+                <div
+                    className={classNames({
+                        'cmds-base-card__action-slot': true,
+                        [`${classNamePrefix}__action-slot`]: className,
+                    })}>
                     {actionSlot}
                 </div>
             )}

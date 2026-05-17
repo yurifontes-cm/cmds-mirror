@@ -4,7 +4,13 @@ import {QuickMenuFooter} from './QuickMenuFooter';
 import {QuickMenuSearchInput} from './QuickMenuSearchInput';
 import {normalizeString} from './searchUtils';
 import {GlobalSearchResult} from './models';
-import {focusFirstElement, focusFirstLetterElement, focusNextElementInList, focusPreviousElementInList, getFocusableElements} from './focusUtils';
+import {
+    focusFirstElement,
+    focusFirstLetterElement,
+    focusNextElementInList,
+    focusPreviousElementInList,
+    getFocusableElements,
+} from './focusUtils';
 import {GlobalSearchType, ToGlobalSearchResult, CmGlobalPathResult} from './models';
 import './QuickMenuDialog.scss';
 
@@ -12,33 +18,37 @@ const createKeywordMapping = (navigationItems: CmGlobalPathResult[]) => {
     // flatten all keywords in a deduped array
     const keywordsDeduped = new Set(navigationItems.map((item) => item.keywords).flat());
 
-    const keywordMapping = Array.from(keywordsDeduped).reduce((keywordDictionary: Record<string, string[]>, keyword) => {
-        // map out different keywords to item ids.
+    const keywordMapping = Array.from(keywordsDeduped).reduce(
+        (keywordDictionary: Record<string, string[]>, keyword) => {
+            // map out different keywords to item ids.
 
-        const itemIdsWithKeyword = navigationItems.filter((item) => item.keywords.includes(keyword)).map((item) => item.id);
+            const itemIdsWithKeyword = navigationItems
+                .filter((item) => item.keywords.includes(keyword))
+                .map((item) => item.id);
 
-        if (itemIdsWithKeyword.length === 0) {
-            return keywordDictionary;
-        }
+            if (itemIdsWithKeyword.length === 0) {
+                return keywordDictionary;
+            }
 
-        const keywordExistsInDictionary = Object.prototype.hasOwnProperty.call(keywordDictionary, keyword);
+            const keywordExistsInDictionary = Object.prototype.hasOwnProperty.call(keywordDictionary, keyword);
 
-        const newDictionary = keywordExistsInDictionary
-            ? {
-                  ...keywordDictionary,
-                  [keyword]: [...keywordDictionary[keyword], ...itemIdsWithKeyword],
-              }
-            : {
-                  ...keywordDictionary,
-                  [keyword]: itemIdsWithKeyword,
-              };
+            const newDictionary = keywordExistsInDictionary
+                ? {
+                      ...keywordDictionary,
+                      [keyword]: [...keywordDictionary[keyword], ...itemIdsWithKeyword],
+                  }
+                : {
+                      ...keywordDictionary,
+                      [keyword]: itemIdsWithKeyword,
+                  };
 
-        return newDictionary;
-    }, {});
+            return newDictionary;
+        },
+        {}
+    );
 
     return keywordMapping;
 };
-
 
 interface QuickMenuDialogProps {
     id: string;
@@ -49,7 +59,10 @@ interface QuickMenuDialogProps {
     searchableItems: GlobalSearchResult[];
 }
 const QuickMenuDialog = forwardRef(
-    ({searchableItems, navigationItems, clientId, id, searchTerm, setSearchTerm}: QuickMenuDialogProps, ref: React.Ref<HTMLDialogElement>) => {
+    (
+        {searchableItems, navigationItems, clientId, id, searchTerm, setSearchTerm}: QuickMenuDialogProps,
+        ref: React.Ref<HTMLDialogElement>
+    ) => {
         const inputRef = useRef(null);
         const resultsPanelRef = useRef(null);
 
@@ -59,7 +72,9 @@ const QuickMenuDialog = forwardRef(
 
         const savedKeywords = Object.keys(keywordMapping);
 
-        const possibleKeywords = savedKeywords.filter((savedKeyword) => savedKeyword.includes(searchTerm.trim().toLowerCase()));
+        const possibleKeywords = savedKeywords.filter((savedKeyword) =>
+            savedKeyword.includes(searchTerm.trim().toLowerCase())
+        );
 
         // possibly might need to dedupe this
         const keywordIds = possibleKeywords.map((possibleKeyword) => keywordMapping[possibleKeyword]).flat();

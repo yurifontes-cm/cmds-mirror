@@ -1,7 +1,7 @@
 const categories = {
     global: 'Global',
     local: 'Local',
-}
+};
 
 const variables = [
     {
@@ -51,7 +51,7 @@ const variables = [
         id: 'cmds-tab-filter-select-text-color', // used only for unique key
         value: '--cmds-g-form-text-color', // the actual value to map to
         category: categories.global, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'TabFilters select border colour', // What it is

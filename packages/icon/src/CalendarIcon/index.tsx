@@ -8,7 +8,6 @@ interface Props extends BaseIconProps {
 }
 
 const CalendarIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -34,6 +33,6 @@ const CalendarIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => 
             />
         </Icon>
     );
-}
+};
 
 export {CalendarIcon};

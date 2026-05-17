@@ -45,7 +45,9 @@ const TagAddButton = React.forwardRef<HTMLButtonElement, TagAddButtonProps>(
                     [`qa-${qaOverride}`]: qaOverride,
                 })}>
                 <span className="cmds-tag-add-button__inner">
-                    <span className="cmds-tag-add-button__icon"><TagAddIcon /></span>
+                    <span className="cmds-tag-add-button__icon">
+                        <TagAddIcon />
+                    </span>
                     {children && <span>{children}</span>}
                 </span>
             </button>

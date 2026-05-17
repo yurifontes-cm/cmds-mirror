@@ -4,7 +4,7 @@ import React from 'react';
  * Returns true if value is a letter of the alphabet
  * @param string of text
  */
-export const isAlpha = (char: string) => (/^[a-zA-Z]$/).exec(char);
+export const isAlpha = (char: string) => /^[a-zA-Z]$/.exec(char);
 
 /**
  * Returns true if value contains a character
@@ -13,7 +13,7 @@ export const isAlpha = (char: string) => (/^[a-zA-Z]$/).exec(char);
  */
 export const valueIncludes = (value: string, character: string) => {
     return value.includes(character);
-}
+};
 
 /**
  * Checks if value is lowercase
@@ -33,7 +33,7 @@ export const splitValueByCharacter = (value: string, character: string) => value
  * @param string of text
  * @param string representing character
  */
-export const getFirstLetters = (array: string[]) => array.map(arrayItem => arrayItem[0]).join('');
+export const getFirstLetters = (array: string[]) => array.map((arrayItem) => arrayItem[0]).join('');
 
 /**
  * Filters and returns initials based on a given string
@@ -67,7 +67,7 @@ export const getNameInitials = (name: string) => {
                 const splitBySpace = splitValueByCharacter(lastName, ' ');
                 const splitNameInitials = getFirstLetters(splitBySpace);
 
-                return (splitBySpace.length <= initialLimit)
+                return splitBySpace.length <= initialLimit
                     ? `${firstInitial}${splitNameInitials}`.toUpperCase()
                     : showTwoInitials;
             }
@@ -76,7 +76,7 @@ export const getNameInitials = (name: string) => {
                 const hyphenatedLastName = splitValueByCharacter(lastName, '-');
                 const hyphenatedInitials = getFirstLetters(splitValueByCharacter(lastName, '-'));
 
-                return (hyphenatedLastName.length <= initialLimit)
+                return hyphenatedLastName.length <= initialLimit
                     ? `${firstInitial}`.toUpperCase() + `${hyphenatedInitials}`
                     : showTwoInitials;
             }
@@ -85,19 +85,19 @@ export const getNameInitials = (name: string) => {
                 const multiLastName = splitValueByCharacter(lastName, ' ');
                 const multiLastNameInitials = getFirstLetters(multiLastName);
                 const multiLastInitial = multiLastName[multiLastName.length - 1].charAt(0);
-                const hasInitialsNonAlpha = multiLastName.some(arrayItem => !isAlpha(arrayItem.charAt(0)));
+                const hasInitialsNonAlpha = multiLastName.some((arrayItem) => !isAlpha(arrayItem.charAt(0)));
 
                 if (hasInitialsNonAlpha) {
                     return '';
                 }
 
-                return (multiLastName.length <= initialLimit)
+                return multiLastName.length <= initialLimit
                     ? `${firstInitial}${multiLastNameInitials}`.toUpperCase()
                     : `${firstInitial}${multiLastInitial}`.toUpperCase();
             }
 
             return showTwoInitials;
-        }
+        };
 
         return getInitials();
     }

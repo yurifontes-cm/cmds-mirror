@@ -49,7 +49,6 @@ export const DateInput = ({
     const [errorMessage, setErrorMessage] = useState(validateErrorMessage);
 
     const handleChange = (e: React.FormEvent<HTMLInputElement>) => {
-
         const {currentTarget} = e;
         const {value} = currentTarget;
 
@@ -107,7 +106,8 @@ export const DateInput = ({
         }
 
         try {
-            const [yearFormatted, monthFormatted, dayFormatted] = parsed.toFormat('yyyy-MM-dd')
+            const [yearFormatted, monthFormatted, dayFormatted] = parsed
+                .toFormat('yyyy-MM-dd')
                 .toLowerCase()
                 .replace(' ', '')
                 .split('-');
@@ -142,7 +142,8 @@ export const DateInput = ({
         const parsed = DateTime.fromFormat(`${year}-${month}-${day}`, 'yyyy-MM-dd');
 
         try {
-            const [yearFormatted, monthFormatted, dayFormatted] = parsed.toFormat('yyyy-MM-dd')
+            const [yearFormatted, monthFormatted, dayFormatted] = parsed
+                .toFormat('yyyy-MM-dd')
                 .toLowerCase()
                 .replace(' ', '')
                 .split('-');
@@ -196,8 +197,8 @@ export const DateInput = ({
 
     useEffect(() => {
         if (inputFlag) {
-setInputVal(dateValue);
-}
+            setInputVal(dateValue);
+        }
     }, [dateValue]);
 
     // Update the error message
@@ -208,8 +209,8 @@ setInputVal(dateValue);
     useEffect(() => {
         // safe guard when keypressdown on date (button)
         if (inputVal === '-undefined-undefined') {
-setInputVal('');
-}
+            setInputVal('');
+        }
     });
 
     return (

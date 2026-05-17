@@ -21,7 +21,7 @@ export interface Size {
 
 // This is here so we can force react docgen to generate a type
 const NoOpComponent = (props: Size) => {
-    return <div />
-}
+    return <div />;
+};
 
 export {NoOpComponent};

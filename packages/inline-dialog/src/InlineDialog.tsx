@@ -62,309 +62,311 @@ interface InlineDialogProps {
     width?: string;
 }
 
-const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
-    isDialogControlledOpen,
-    buttonSlot,
-    contentSlot,
-    onClose = () => {},
-    onTriggerClick = () => {},
-    onKeyDown = () => {},
-    checkViewportOnPropChange,
-    id,
-    autofocus = true,
-    isFocusTrapEnabled = true,
-    width: boxWidth = 'auto',
-}: InlineDialogProps, ref) => {
+const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(
+    (
+        {
+            isDialogControlledOpen,
+            buttonSlot,
+            contentSlot,
+            onClose = () => {},
+            onTriggerClick = () => {},
+            onKeyDown = () => {},
+            checkViewportOnPropChange,
+            id,
+            autofocus = true,
+            isFocusTrapEnabled = true,
+            width: boxWidth = 'auto',
+        }: InlineDialogProps,
+        ref
+    ) => {
+        const [isDialogOpen, setDialogOpen] = useState(false);
+        const prevDialogOpen = usePrevious(isDialogOpen);
+        const buttonContainerRef = useRef<HTMLDivElement>(null!);
+        const innerDialogBoxRef = useRef<HTMLDivElement>(null!);
 
-    const [isDialogOpen, setDialogOpen] = useState(false);
-    const prevDialogOpen = usePrevious(isDialogOpen);
-    const buttonContainerRef = useRef<HTMLDivElement>(null!);
-    const innerDialogBoxRef = useRef<HTMLDivElement>(null!);
+        const getViewportDetails = () => {
+            const dialogElement = innerDialogBoxRef.current;
+            const triggerButton = buttonContainerRef.current;
 
-    const getViewportDetails = () => {
-        const dialogElement = innerDialogBoxRef.current;
-        const triggerButton = buttonContainerRef.current;
+            const dialogBoxDimensions = dialogElement.getBoundingClientRect();
 
-        const dialogBoxDimensions = dialogElement.getBoundingClientRect();
+            const triggerDimensions = triggerButton.getBoundingClientRect();
 
-        const triggerDimensions = triggerButton.getBoundingClientRect();
+            const {top: triggerTop, left: triggerLeft, right: triggerRight, height: triggerHeight} = triggerDimensions;
 
-        const {top: triggerTop, left: triggerLeft, right: triggerRight, height: triggerHeight} = triggerDimensions;
+            const {height: dialogBoxHeight, width: dialogBoxWidth} = dialogBoxDimensions;
 
-        const {height: dialogBoxHeight, width: dialogBoxWidth} = dialogBoxDimensions;
+            const viewportHeight = window.innerHeight;
 
-        const viewportHeight = window.innerHeight;
+            const viewportWidth = window.innerWidth;
 
-        const viewportWidth = window.innerWidth;
+            // the available space needed to render upward
+            const pixelsRequiredToOpenTop = triggerTop - dialogBoxHeight + TOP_COLLISION_BUFFER;
 
-        // the available space needed to render upward
-        const pixelsRequiredToOpenTop = triggerTop - dialogBoxHeight + TOP_COLLISION_BUFFER;
+            // available space needed to render downward
+            const pixelsRequiredToOpenBottom = triggerTop + dialogBoxHeight + BOTTOM_COLLISION_BUFFER;
 
-        // available space needed to render downward
-        const pixelsRequiredToOpenBottom = (triggerTop + dialogBoxHeight + BOTTOM_COLLISION_BUFFER);
+            // the available space needed to render in the left direction
+            const pixelsRequiredToOpenLeft = triggerRight - dialogBoxWidth;
 
-        // the available space needed to render in the left direction
-        const pixelsRequiredToOpenLeft = triggerRight - dialogBoxWidth;
+            // the available space needed to render in the right direction
+            const pixelsRequiredToOpenRight = triggerLeft + dialogBoxWidth;
 
-        // the available space needed to render in the right direction
-        const pixelsRequiredToOpenRight = triggerLeft + dialogBoxWidth;
+            const viewportDetails = {
+                triggerTop,
+                triggerLeft,
+                triggerHeight,
+                dialogBoxWidth,
+                dialogBoxHeight,
+                pixelsRequiredToOpenTop,
+                pixelsRequiredToOpenBottom,
+                pixelsRequiredToOpenLeft,
+                pixelsRequiredToOpenRight,
+                viewportWidth,
+                viewportHeight,
+            };
 
-        const viewportDetails = {
-            triggerTop,
-            triggerLeft,
-            triggerHeight,
-            dialogBoxWidth,
-            dialogBoxHeight,
-            pixelsRequiredToOpenTop,
-            pixelsRequiredToOpenBottom,
-            pixelsRequiredToOpenLeft,
-            pixelsRequiredToOpenRight,
-            viewportWidth,
-            viewportHeight,
+            return viewportDetails;
         };
 
-        return viewportDetails;
-    };
+        const getHorizontalPosition = (viewportDetails: {
+            triggerLeft: number;
+            viewportWidth: number;
+            pixelsRequiredToOpenLeft: number;
+            pixelsRequiredToOpenRight: number;
+        }) => {
+            const {triggerLeft, viewportWidth, pixelsRequiredToOpenLeft, pixelsRequiredToOpenRight} = viewportDetails;
 
-
-    const getHorizontalPosition = (viewportDetails: {triggerLeft: number; viewportWidth: number; pixelsRequiredToOpenLeft: number; pixelsRequiredToOpenRight: number}) => {
-
-        const {triggerLeft, viewportWidth, pixelsRequiredToOpenLeft, pixelsRequiredToOpenRight} = viewportDetails;
-
-        // we need to open from the right edge of the trigger
-        if (pixelsRequiredToOpenRight >= viewportWidth && pixelsRequiredToOpenLeft >= 0) {
-            return {
-                right: '0px',
-                left: 'auto',
+            // we need to open from the right edge of the trigger
+            if (pixelsRequiredToOpenRight >= viewportWidth && pixelsRequiredToOpenLeft >= 0) {
+                return {
+                    right: '0px',
+                    left: 'auto',
+                };
             }
-        }
 
-        // there isn't enough room left or right, so we try and open the dialog box on the left edge of the screen
-        if (pixelsRequiredToOpenRight >= viewportWidth && pixelsRequiredToOpenLeft < 0) {
+            // there isn't enough room left or right, so we try and open the dialog box on the left edge of the screen
+            if (pixelsRequiredToOpenRight >= viewportWidth && pixelsRequiredToOpenLeft < 0) {
+                return {
+                    left: `-${triggerLeft}px`,
+                    right: 'auto',
+                };
+            }
+
+            // we need to open from the left edge of the trigger
             return {
-                left: `-${triggerLeft}px`,
+                left: '0px',
                 right: 'auto',
-            }
-        }
-
-        // we need to open from the left edge of the trigger
-        return {
-            left: '0px',
-            right: 'auto',
-        }
-
-    }
-
-    const [offset, setOffset] = useState({});
-
-    const setInitialOffset = () => {
-        const inlineDialog = buttonContainerRef.current;
-
-        if (!inlineDialog) {
-            return;
-        }
-
-        // without being open, the inline dialog matches the trigger
-        const triggerDimensions = inlineDialog.getBoundingClientRect();
-
-        const {height: triggerHeight} = triggerDimensions;
-
-        const defaultTopPosition = `${triggerHeight + TRIGGER_DIALOG_SPACE}px`;
-
-        const defaultPosition = {
-            top: defaultTopPosition,
-            bottom: 'auto',
-            right: 'auto',
-            left: '0px',
+            };
         };
 
-        setOffset(defaultPosition);
-    }
+        const [offset, setOffset] = useState({});
 
-    useEffect(() => {
-        setInitialOffset();
-    }, [])
+        const setInitialOffset = () => {
+            const inlineDialog = buttonContainerRef.current;
 
+            if (!inlineDialog) {
+                return;
+            }
 
-    const setFocusToDialog = () => {
-        const dialogElement = innerDialogBoxRef.current;
+            // without being open, the inline dialog matches the trigger
+            const triggerDimensions = inlineDialog.getBoundingClientRect();
 
-        if (dialogElement && autofocus) {
-            // this is to manage the jump when it focuses, yeah i hate this too
-            window.setTimeout(() => {
-                dialogElement.focus();
-            }, 0);
-        }
-    };
+            const {height: triggerHeight} = triggerDimensions;
 
-    const getViewportOffset = () => {
+            const defaultTopPosition = `${triggerHeight + TRIGGER_DIALOG_SPACE}px`;
 
-        const dialogElement = innerDialogBoxRef.current;
-        const triggerButton = buttonContainerRef.current;
+            const defaultPosition = {
+                top: defaultTopPosition,
+                bottom: 'auto',
+                right: 'auto',
+                left: '0px',
+            };
 
-        if (!dialogElement || !triggerButton) {
-            return {};
-        }
+            setOffset(defaultPosition);
+        };
 
-        const viewportDetails = getViewportDetails();
+        useEffect(() => {
+            setInitialOffset();
+        }, []);
 
-        const {viewportHeight, pixelsRequiredToOpenBottom, pixelsRequiredToOpenTop, triggerHeight} = viewportDetails;
+        const setFocusToDialog = () => {
+            const dialogElement = innerDialogBoxRef.current;
 
-        const defaultTopPosition = `${triggerHeight + TRIGGER_DIALOG_SPACE}px`;
+            if (dialogElement && autofocus) {
+                // this is to manage the jump when it focuses, yeah i hate this too
+                window.setTimeout(() => {
+                    dialogElement.focus();
+                }, 0);
+            }
+        };
 
-        const horizontalPosition = getHorizontalPosition(viewportDetails);
+        const getViewportOffset = () => {
+            const dialogElement = innerDialogBoxRef.current;
+            const triggerButton = buttonContainerRef.current;
 
-        // it should open bottom if it has space to open bottom
-        const hasSpaceToOpenBottom = pixelsRequiredToOpenBottom <= viewportHeight;
-        // and if there's no space either side
-        const hasNoSpaceEitherTopOrBottom = pixelsRequiredToOpenBottom > viewportHeight && pixelsRequiredToOpenTop < 0;
+            if (!dialogElement || !triggerButton) {
+                return {};
+            }
 
-        if (hasSpaceToOpenBottom || hasNoSpaceEitherTopOrBottom) {
+            const viewportDetails = getViewportDetails();
+
+            const {viewportHeight, pixelsRequiredToOpenBottom, pixelsRequiredToOpenTop, triggerHeight} =
+                viewportDetails;
+
+            const defaultTopPosition = `${triggerHeight + TRIGGER_DIALOG_SPACE}px`;
+
+            const horizontalPosition = getHorizontalPosition(viewportDetails);
+
+            // it should open bottom if it has space to open bottom
+            const hasSpaceToOpenBottom = pixelsRequiredToOpenBottom <= viewportHeight;
+            // and if there's no space either side
+            const hasNoSpaceEitherTopOrBottom =
+                pixelsRequiredToOpenBottom > viewportHeight && pixelsRequiredToOpenTop < 0;
+
+            if (hasSpaceToOpenBottom || hasNoSpaceEitherTopOrBottom) {
+                return {
+                    top: defaultTopPosition,
+                    bottom: 'auto',
+                    ...horizontalPosition,
+                };
+            }
+
+            if (!hasSpaceToOpenBottom) {
+                return {
+                    top: 'auto',
+                    bottom: defaultTopPosition,
+                    ...horizontalPosition,
+                };
+            }
+
             return {
                 top: defaultTopPosition,
                 bottom: 'auto',
                 ...horizontalPosition,
-            }
-        }
-
-        if (!hasSpaceToOpenBottom) {
-            return {
-                top: 'auto',
-                bottom: defaultTopPosition,
-                ...horizontalPosition,
-            }
-        }
-
-        return {
-            top: defaultTopPosition,
-            bottom: 'auto',
-            ...horizontalPosition,
+            };
         };
-    }
 
+        // if the user controls the dialog open and close
+        useEffect(() => {
+            if (isDialogControlledOpen !== undefined) {
+                setDialogOpen(isDialogControlledOpen);
+            }
+            // any time this changes, make sure our dialog open matches
+        }, [isDialogControlledOpen]);
 
-    // if the user controls the dialog open and close
-    useEffect(() => {
-        if (isDialogControlledOpen !== undefined) {
-            setDialogOpen(isDialogControlledOpen);
-        }
-        // any time this changes, make sure our dialog open matches
-    }, [isDialogControlledOpen]);
+        // if the dialog opens set focus, and calculate the offset of the dialog
+        useLayoutEffect(() => {
+            if (prevDialogOpen === false) {
+                setFocusToDialog();
 
-    // if the dialog opens set focus, and calculate the offset of the dialog
-    useLayoutEffect(() => {
+                const viewportOffset = getViewportOffset();
 
-        if (prevDialogOpen === false) {
-            setFocusToDialog();
+                setOffset(viewportOffset);
+            }
+        }, [isDialogOpen]);
 
+        // subscribe to the propChange for recalculations
+        useEffect(() => {
             const viewportOffset = getViewportOffset();
 
             setOffset(viewportOffset);
+        }, [checkViewportOnPropChange]);
 
-        }
-    }, [isDialogOpen]);
+        // when the dialog closes via keyboard, the trigger should always get its focus returned
+        const returnFocusToButton = () => {
+            const dialogButton = buttonContainerRef.current && buttonContainerRef.current.querySelector('button');
 
-    // subscribe to the propChange for recalculations
-    useEffect(() => {
-        const viewportOffset = getViewportOffset();
+            if (dialogButton) {
+                dialogButton.focus();
+            }
+        };
 
-        setOffset(viewportOffset);
+        const handleOnClose = () => {
+            setDialogOpen(false);
+            onClose();
+        };
 
-    }, [checkViewportOnPropChange])
+        const isDialogControlled = isDialogControlledOpen !== undefined;
 
-    // when the dialog closes via keyboard, the trigger should always get its focus returned
-    const returnFocusToButton = () => {
-        const dialogButton = buttonContainerRef.current && buttonContainerRef.current.querySelector('button');
+        const buttonSlotProps = buttonSlot && (buttonSlot as React.ReactElement).props;
 
-        if (dialogButton) {
-            dialogButton.focus();
-        }
-    };
-
-    const handleOnClose = () => {
-        setDialogOpen(false);
-        onClose();
-    };
-
-    const isDialogControlled = isDialogControlledOpen !== undefined;
-
-    const buttonSlotProps = buttonSlot && (buttonSlot as React.ReactElement).props;
-
-    // allow for a custom width
-    const inlineDialogBoxStyles = (value: string) => {
-        if (value === 'auto') {
+        // allow for a custom width
+        const inlineDialogBoxStyles = (value: string) => {
+            if (value === 'auto') {
+                return {
+                    minWidth: '255px',
+                    width: value,
+                };
+            }
             return {
-                minWidth: '255px',
                 width: value,
             };
-        }
-        return {
-            width: value,
         };
-    };
 
-    return (
-        <div
-            className="cmds-inline-dialog"
-            ref={buttonContainerRef}>
-            {Boolean(buttonSlot) &&
-            <React.Fragment>
-                {React.cloneElement(buttonSlot as React.ReactElement, {
-                    ...(buttonSlotProps || {}),
-                    onClick: () => {
-                        onTriggerClick(!isDialogOpen);
-                        setDialogOpen(!isDialogOpen);
-                    },
-                    onKeyDown: (event: KeyboardEvent) => {
-                        if (event.key === 'Escape') {
-                            handleOnClose();
-                        }
-                    },
-                    id: `cmds-inline-dialog-trigger-button-${id}`,
-                    type: 'button',
-                    className: classNames({
-                        'cmds-inline-dialog__trigger': !buttonSlotProps.className,
-                        [`${((buttonSlot as React.ReactElement<HTMLButtonElement>))!.props.className}`]: ((buttonSlot as React.ReactElement<HTMLButtonElement>)).props.className,
-                        'is-active': isDialogOpen,
-                    }),
-                })}
-            </React.Fragment>
-            }
-            {(isDialogControlled && isDialogControlledOpen) ||
-            (isDialogOpen && isDialogControlledOpen === undefined) ? (
-                <div ref={ref}>
-                    <ReactClickOutside
-                        excludeIds={[`cmds-inline-dialog-box-${id}`, `cmds-inline-dialog-trigger-button-${id}`]}
-                        id={`cmds-inline-dialog-box-${id}`}
-                        callback={() => {
-                            handleOnClose();
-                        }}>
-                        <div
-                            tabIndex={0}
-                            onKeyDown={(event: React.KeyboardEvent) => {
+        return (
+            <div className="cmds-inline-dialog" ref={buttonContainerRef}>
+                {Boolean(buttonSlot) && (
+                    <React.Fragment>
+                        {React.cloneElement(buttonSlot as React.ReactElement, {
+                            ...(buttonSlotProps || {}),
+                            onClick: () => {
+                                onTriggerClick(!isDialogOpen);
+                                setDialogOpen(!isDialogOpen);
+                            },
+                            onKeyDown: (event: KeyboardEvent) => {
                                 if (event.key === 'Escape') {
                                     handleOnClose();
-                                    returnFocusToButton();
                                 }
+                            },
+                            id: `cmds-inline-dialog-trigger-button-${id}`,
+                            type: 'button',
+                            className: classNames({
+                                'cmds-inline-dialog__trigger': !buttonSlotProps.className,
+                                [`${(buttonSlot as React.ReactElement<HTMLButtonElement>)!.props.className}`]: (
+                                    buttonSlot as React.ReactElement<HTMLButtonElement>
+                                ).props.className,
+                                'is-active': isDialogOpen,
+                            }),
+                        })}
+                    </React.Fragment>
+                )}
+                {(isDialogControlled && isDialogControlledOpen) ||
+                (isDialogOpen && isDialogControlledOpen === undefined) ? (
+                    <div ref={ref}>
+                        <ReactClickOutside
+                            excludeIds={[`cmds-inline-dialog-box-${id}`, `cmds-inline-dialog-trigger-button-${id}`]}
+                            id={`cmds-inline-dialog-box-${id}`}
+                            callback={() => {
+                                handleOnClose();
+                            }}>
+                            <div
+                                tabIndex={0}
+                                onKeyDown={(event: React.KeyboardEvent) => {
+                                    if (event.key === 'Escape') {
+                                        handleOnClose();
+                                        returnFocusToButton();
+                                    }
 
-                                if (isFocusTrapEnabled) {
-                                    focusTrap(innerDialogBoxRef.current, event);
-                                }
+                                    if (isFocusTrapEnabled) {
+                                        focusTrap(innerDialogBoxRef.current, event);
+                                    }
 
-                                onKeyDown(event);
-                            }}
-                            style={offset}
-                            ref={innerDialogBoxRef}
-                            className="cmds-inline-dialog__positioner">
-                            <div className="cmds-inline-dialog__box" style={inlineDialogBoxStyles(boxWidth)}>
-                                {contentSlot}
+                                    onKeyDown(event);
+                                }}
+                                style={offset}
+                                ref={innerDialogBoxRef}
+                                className="cmds-inline-dialog__positioner">
+                                <div className="cmds-inline-dialog__box" style={inlineDialogBoxStyles(boxWidth)}>
+                                    {contentSlot}
+                                </div>
                             </div>
-                        </div>
-                    </ReactClickOutside>
-                </div>
-            ) : null}
-        </div>
-    );
-});
+                        </ReactClickOutside>
+                    </div>
+                ) : null}
+            </div>
+        );
+    }
+);
 
 export {InlineDialog};

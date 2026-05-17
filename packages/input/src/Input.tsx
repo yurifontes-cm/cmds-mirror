@@ -101,10 +101,10 @@ interface Props {
      * Allows setting a name on the input element.
      */
     name?: string;
-     /**
+    /**
      * Allows setting a pattern for validity.
      */
-     pattern?: string;
+    pattern?: string;
     /**
      * Callback for the blur event.
      */
@@ -162,143 +162,139 @@ interface Props {
     qaOverride?: string;
 }
 
-const Input = forwardRef<HTMLInputElement, Props>(({
-    autoFocus,
-    autoCorrect,
-    connectRight,
-    counterPosition = 'bottom',
-    defaultValue,
-    description,
-    descriptionAction,
-    disabled,
-    errorMessage,
-    required = false,
-    hideLabel = false,
-    iconSlotLeft,
-    iconSlotRight,
-    id,
-    isCounterVisible,
-    isInvalid,
-    type = 'text',
-    label,
-    labelSlot,
-    maxLength = 255,
-    onBlur,
-    onChange,
-    onFocus,
-    onPaste,
-    placeholder,
-    qaOverride,
-    value,
-    ...props
-}: Props, ref) => {
+const Input = forwardRef<HTMLInputElement, Props>(
+    (
+        {
+            autoFocus,
+            autoCorrect,
+            connectRight,
+            counterPosition = 'bottom',
+            defaultValue,
+            description,
+            descriptionAction,
+            disabled,
+            errorMessage,
+            required = false,
+            hideLabel = false,
+            iconSlotLeft,
+            iconSlotRight,
+            id,
+            isCounterVisible,
+            isInvalid,
+            type = 'text',
+            label,
+            labelSlot,
+            maxLength = 255,
+            onBlur,
+            onChange,
+            onFocus,
+            onPaste,
+            placeholder,
+            qaOverride,
+            value,
+            ...props
+        }: Props,
+        ref
+    ) => {
+        const formHint = (
+            <FormHint
+                block={true}
+                description={description}
+                errorMessage={errorMessage}
+                id={`${id}-hint`}
+                isInvalid={isInvalid}
+            />
+        );
 
-    const formHint = (
-        <FormHint
-            block={true}
-            description={description}
-            errorMessage={errorMessage}
-            id={`${id}-hint`}
-            isInvalid={isInvalid}
-        />
-    );
+        if (label === '') {
+            console.error('You must provide a label. Use hideLabel={true} to remove it visually');
+        }
 
-    if (label === '') {
-        console.error('You must provide a label. Use hideLabel={true} to remove it visually');
-    }
+        const shouldShowFormHint = Boolean(description || isInvalid);
+        const shouldShowActionsBelowInput = Boolean(descriptionAction || isCounterVisible);
+        const shouldShowBelowInputDiv = shouldShowFormHint || shouldShowActionsBelowInput;
 
-    const shouldShowFormHint = Boolean(description || isInvalid);
-    const shouldShowActionsBelowInput = Boolean(descriptionAction || isCounterVisible);
-    const shouldShowBelowInputDiv = shouldShowFormHint || shouldShowActionsBelowInput;
-
-    return (
-        <div
-            className={classNames({
-            'cmds-input-outer': true,
-            [`cmds-input--counter-position-${counterPosition}`]: counterPosition,
-        })}>
-            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
-                <label
-                    className={classNames({
-                        'cmds-g-visuallyhidden': hideLabel,
-                        'cmds-label': true,
-                    })}
-                    htmlFor={id}>
-                    {label}
-                </label>
-                {labelSlot && (
-                    <div className="cmds-input__label-slot">
-                        {labelSlot}
-                    </div>
-                )}
-            </div>
-            <div className={classNames({'cmds-input__connect-right': connectRight})}>
-                <div className={classNames({'cmds-input__connect-right-inner': connectRight})}>
-                    <div
+        return (
+            <div
+                className={classNames({
+                    'cmds-input-outer': true,
+                    [`cmds-input--counter-position-${counterPosition}`]: counterPosition,
+                })}>
+                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                    <label
                         className={classNames({
-                            'cmds-input-icon-wrapper': iconSlotLeft || iconSlotRight,
-                            'cmds-input-icon-wrapper--position-left': iconSlotLeft,
-                            'cmds-input-icon-wrapper--position-right': iconSlotRight,
-                        })}>
-                        {iconSlotLeft && (
-                            <div className="cmds-input__icon cmds-input__icon--position-left">{iconSlotLeft}</div>
-                        )}
-                        <SolarInput
-                            {...props}
-                            autoCorrect={autoCorrect}
+                            'cmds-g-visuallyhidden': hideLabel,
+                            'cmds-label': true,
+                        })}
+                        htmlFor={id}>
+                        {label}
+                    </label>
+                    {labelSlot && <div className="cmds-input__label-slot">{labelSlot}</div>}
+                </div>
+                <div className={classNames({'cmds-input__connect-right': connectRight})}>
+                    <div className={classNames({'cmds-input__connect-right-inner': connectRight})}>
+                        <div
                             className={classNames({
-                                'cmds-input': true,
-                                [`qa-input-${id}`]: id && !qaOverride,
-                                [`qa-${qaOverride}`]: qaOverride,
-                                [`qa-input-is-invalid`]: isInvalid,
-                                [`qa-input-is-disabled`]: disabled,
-                                'is-invalid': isInvalid,
-                            })}
-
-                            aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
-                            aria-invalid={isInvalid || undefined}
-                            autoFocus={autoFocus}
-                            defaultValue={defaultValue}
-                            disabled={disabled}
-                            id={id}
-                            maxLength={maxLength}
-                            onBlur={onBlur}
-                            onChange={onChange}
-                            onFocus={onFocus}
-                            onPaste={onPaste}
-                            placeholder={placeholder}
-                            required={required}
-                            type={type}
-                            ref={ref}
-                            value={value}
-                        />
-                        {iconSlotRight && (
-                            <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight}</div>
-                        )}
-                    </div>
-                    {shouldShowBelowInputDiv &&
-                        <div className="cmds-input__below">
-                            <div>{shouldShowFormHint && formHint}</div>
-                            {shouldShowActionsBelowInput && (
-                                <div className="cmds-input__below-actions">
-                                    {descriptionAction && (
-                                        <div>{descriptionAction}</div>
-                                    )}
-                                    {isCounterVisible && (
-                                        <div className="cmds-input__counter">
-                                            {value ? value.length : 0} / {maxLength}
-                                        </div>
-                                    )}
-                                </div>
+                                'cmds-input-icon-wrapper': iconSlotLeft || iconSlotRight,
+                                'cmds-input-icon-wrapper--position-left': iconSlotLeft,
+                                'cmds-input-icon-wrapper--position-right': iconSlotRight,
+                            })}>
+                            {iconSlotLeft && (
+                                <div className="cmds-input__icon cmds-input__icon--position-left">{iconSlotLeft}</div>
+                            )}
+                            <SolarInput
+                                {...props}
+                                autoCorrect={autoCorrect}
+                                className={classNames({
+                                    'cmds-input': true,
+                                    [`qa-input-${id}`]: id && !qaOverride,
+                                    [`qa-${qaOverride}`]: qaOverride,
+                                    [`qa-input-is-invalid`]: isInvalid,
+                                    [`qa-input-is-disabled`]: disabled,
+                                    'is-invalid': isInvalid,
+                                })}
+                                aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
+                                aria-invalid={isInvalid || undefined}
+                                autoFocus={autoFocus}
+                                defaultValue={defaultValue}
+                                disabled={disabled}
+                                id={id}
+                                maxLength={maxLength}
+                                onBlur={onBlur}
+                                onChange={onChange}
+                                onFocus={onFocus}
+                                onPaste={onPaste}
+                                placeholder={placeholder}
+                                required={required}
+                                type={type}
+                                ref={ref}
+                                value={value}
+                            />
+                            {iconSlotRight && (
+                                <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight}</div>
                             )}
                         </div>
-                    }
+                        {shouldShowBelowInputDiv && (
+                            <div className="cmds-input__below">
+                                <div>{shouldShowFormHint && formHint}</div>
+                                {shouldShowActionsBelowInput && (
+                                    <div className="cmds-input__below-actions">
+                                        {descriptionAction && <div>{descriptionAction}</div>}
+                                        {isCounterVisible && (
+                                            <div className="cmds-input__counter">
+                                                {value ? value.length : 0} / {maxLength}
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                    {connectRight}
                 </div>
-                {connectRight}
             </div>
-        </div>
-    );
-
-});
+        );
+    }
+);
 
 export {Input};

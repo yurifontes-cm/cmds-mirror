@@ -8,15 +8,14 @@ import {color} from './color';
 const globalTokens = rawGlobaltokens;
 
 const generateProp = ({name, id, value}) => {
+    // grab the id and split by `-` to get the prefix
 
-  // grab the id and split by `-` to get the prefix
+    const prefix = name.split('-');
 
-  const prefix = name.split('-');
-
-  return {
-    [`${name}`]: `${value}`,
-  }
-}
+    return {
+        [`${name}`]: `${value}`,
+    };
+};
 
 const createSnippetsFile = () => {
     const targetFile = './cmds-tokens.json';
@@ -37,7 +36,7 @@ const createSnippetsFile = () => {
         return {
             ...acc,
             ...generatedSnippetCode,
-        }
+        };
     }, {});
 
     const colorMap = color.reduce((acc, curr) => {
@@ -54,7 +53,7 @@ const createSnippetsFile = () => {
         return {
             ...acc,
             [rawId]: `${value}`,
-        }
+        };
     }, {});
 
     const borderMap = border.reduce((acc, curr) => {
@@ -65,7 +64,7 @@ const createSnippetsFile = () => {
         return {
             ...acc,
             [rawId]: `${value}`,
-        }
+        };
     }, {});
 
     const spacingMap = spacing.reduce((acc, curr) => {
@@ -82,7 +81,7 @@ const createSnippetsFile = () => {
         return {
             ...acc,
             [rawId]: `${value}`,
-        }
+        };
     }, {});
 
     const fontFamilyMap = fontFamily.reduce((acc, curr) => {
@@ -99,7 +98,7 @@ const createSnippetsFile = () => {
         return {
             ...acc,
             [rawId]: `${value}`,
-        }
+        };
     }, {});
 
     const fontWeightMap = fontWeight.reduce((acc, curr) => {
@@ -116,7 +115,7 @@ const createSnippetsFile = () => {
         return {
             ...acc,
             [rawId]: `${value}`,
-        }
+        };
     }, {});
 
     const fontSizeMap = fontSize.reduce((acc, curr) => {
@@ -133,7 +132,7 @@ const createSnippetsFile = () => {
         return {
             ...acc,
             [rawId]: `${value}`,
-        }
+        };
     }, {});
 
     const fontMap = font.reduce((acc, curr) => {
@@ -150,7 +149,7 @@ const createSnippetsFile = () => {
         return {
             ...acc,
             [rawId]: `${value}`,
-        }
+        };
     }, {});
 
     const tokenMapCombined = {
@@ -162,7 +161,7 @@ const createSnippetsFile = () => {
         ...fontWeightMap,
         ...fontMap,
         ...colorMap,
-    }
+    };
 
     const tokenMapString = JSON.stringify(tokenMapCombined, null, '\t');
 
@@ -170,8 +169,6 @@ const createSnippetsFile = () => {
 
     fs.writeFileSync(targetFile, tokenFileString);
     console.log('Snippets file created');
-
-}
+};
 
 createSnippetsFile();
-

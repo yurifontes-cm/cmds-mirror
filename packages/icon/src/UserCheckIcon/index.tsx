@@ -8,7 +8,6 @@ interface Props extends BaseIconProps {
 }
 
 const UserCheckIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -20,6 +19,6 @@ const UserCheckIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) =>
             />
         </Icon>
     );
-}
+};
 
 export {UserCheckIcon};

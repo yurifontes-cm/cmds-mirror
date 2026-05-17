@@ -8,7 +8,6 @@ interface Props extends BaseIconProps {
 }
 
 const SearchIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -31,6 +30,6 @@ const SearchIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
             />
         </Icon>
     );
-}
+};
 
 export {SearchIcon};

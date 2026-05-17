@@ -1,7 +1,7 @@
 const categories = {
     global: 'Global',
     local: 'Local',
-}
+};
 
 const variables = [
     {
@@ -16,7 +16,7 @@ const variables = [
         id: 'cmds-typeahead-text-color', // used only for unique key
         value: '--cmds-g-form-field-text-color', // the actual value to map to
         category: categories.global, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Border colour', // What it is

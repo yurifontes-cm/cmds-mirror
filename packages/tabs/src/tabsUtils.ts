@@ -32,7 +32,7 @@ export const focusPrevTab = (domNode: HTMLElement, tabSelector: string) => {
     const nextFocusableElement = focusableElements[currentIndex - 1];
 
     (nextFocusableElement as HTMLElement).focus();
-}
+};
 
 /**
  * Moves focus to the next tab within a tablist.
@@ -54,4 +54,4 @@ export const focusNextTab = (domNode: HTMLElement, tabSelector: string) => {
     const nextFocusableElement = focusableElements[currentIndex + 1];
 
     (nextFocusableElement as HTMLElement).focus();
-}
+};

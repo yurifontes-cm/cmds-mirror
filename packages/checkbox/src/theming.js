@@ -1,7 +1,7 @@
 const categories = {
-	global: 'Global',
+    global: 'Global',
     local: 'Local',
-}
+};
 
 const variables = [
     {

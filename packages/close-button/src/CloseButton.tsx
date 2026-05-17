@@ -10,22 +10,29 @@ interface CloseButtonProps {
     qaHook?: string;
     size?: 'small' | 'large';
     className?: string;
-    spacing: 'even' | 'wide',
+    spacing: 'even' | 'wide';
 }
-const CloseButton = ({spacing = 'even', className, size = 'small', qaHook, onClick, ariaLabel = 'Close Button'}: CloseButtonProps) => {
+const CloseButton = ({
+    spacing = 'even',
+    className,
+    size = 'small',
+    qaHook,
+    onClick,
+    ariaLabel = 'Close Button',
+}: CloseButtonProps) => {
     return (
-    <button
-        aria-label={ariaLabel}
-        className={
-            classNames({
+        <button
+            aria-label={ariaLabel}
+            className={classNames({
                 'cmds-close-button': true,
                 [`qa-${qaHook}`]: qaHook,
                 [`${className}`]: className,
                 [`cmds-close-button--${spacing}`]: spacing,
-            })
-        } onClick={onClick}>
+            })}
+            onClick={onClick}>
             {size === 'small' ? <CloseIcon size="16" /> : <LargeCloseIcon />}
-    </button>);
-}
+        </button>
+    );
+};
 
 export {CloseButton};

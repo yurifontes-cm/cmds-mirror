@@ -8,7 +8,6 @@ interface Props extends BaseIconProps {
 }
 
 const CaretIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -20,6 +19,6 @@ const CaretIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
             />
         </Icon>
     );
-}
+};
 
 export {CaretIcon};

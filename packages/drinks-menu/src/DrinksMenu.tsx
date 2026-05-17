@@ -18,7 +18,7 @@ type ActiveDrinksPanelContextProps = {
     setPanelOpen: (openState: boolean) => void;
     setActivePanelKey: (key: string) => void;
     id: string;
-}
+};
 
 export const ActiveDrinksPanelContext = React.createContext<ActiveDrinksPanelContextProps>({
     activePanelKey: '',
@@ -56,10 +56,16 @@ interface DrinksMenuProps {
      * Sets the size of the panel.
      */
     size?: 'small' | 'medium' | 'large';
-
 }
 
-const DrinksMenu = ({buttonSlot, children, id, isOpenOnLoad, onDrinksMenuChange = () => {}, size = 'medium'}: DrinksMenuProps) => {
+const DrinksMenu = ({
+    buttonSlot,
+    children,
+    id,
+    isOpenOnLoad,
+    onDrinksMenuChange = () => {},
+    size = 'medium',
+}: DrinksMenuProps) => {
     const drinksMenuTrigger = useRef<HTMLButtonElement>(null);
     // the primary panel is always active when open, the secondary panels will open on top of them
 
@@ -183,7 +189,6 @@ const DrinksMenu = ({buttonSlot, children, id, isOpenOnLoad, onDrinksMenuChange 
                     if (panel) {
                         (panel as HTMLElement).focus();
                     }
-
                 },
             }}>
             <div

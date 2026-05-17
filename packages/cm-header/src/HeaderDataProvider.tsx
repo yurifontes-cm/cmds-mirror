@@ -200,7 +200,7 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
     fetchHeader = (clientId: string) => {
         const {baseUrl, onNavigationLoaded} = this.props;
 
-       fetch(`${baseUrl}/${clientId}`, {
+        fetch(`${baseUrl}/${clientId}`, {
             credentials: 'include',
         })
             .then((response) => {
@@ -305,7 +305,6 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
         return true;
     };
 
-     
     actionOnNotification = (action: NotificationInboxAction, notificationType: number | undefined) => {
         const {notifications} = this.state;
 

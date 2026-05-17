@@ -8,7 +8,6 @@ interface Props extends BaseIconProps {
 }
 
 const ThumbnailIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -22,6 +21,6 @@ const ThumbnailIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) =>
             />
         </Icon>
     );
-}
+};
 
 export {ThumbnailIcon};

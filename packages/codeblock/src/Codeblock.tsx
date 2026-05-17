@@ -79,7 +79,7 @@ const Codeblock = ({
         }
 
         setCodeSelected(true);
-    }
+    };
 
     useEffect(() => {
         if (isCodeSelected) {
@@ -106,9 +106,10 @@ const Codeblock = ({
                 [`qa-codeblock-button qa-codeblock-button-${id}`]: id && !qaOverride,
             })}
             type="button"
-            onClick={copyCode}
-        >
-            <span aria-hidden={true} ref={copyCodeButtonRef}>Copy</span>
+            onClick={copyCode}>
+            <span aria-hidden={true} ref={copyCodeButtonRef}>
+                Copy
+            </span>
             <span className="cmds-g-visuallyhidden">Copy code snippet to clipboard</span>
         </button>
     );
@@ -124,8 +125,7 @@ const Codeblock = ({
                 [`qa-codeblock qa-codeblock-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
                 'cmds-codeblock--no-syntax': !hasLanguageSet,
-            })}
-        >
+            })}>
             <figcaption className="cmds-g-visuallyhidden">
                 {description ? `Code snippet for ${description}` : 'Code snippet'}
             </figcaption>
@@ -134,8 +134,7 @@ const Codeblock = ({
                     'cmds-codeblock__inner': true,
                     'cmds-g-break-word': !isScrollable,
                     [`language-${language}`]: hasLanguageSet,
-                })}
-            >
+                })}>
                 <div className="cmds-codeblock__button-wrapper">
                     {copyCodeButton}
                     <span role="alert" className="cmds-g-visuallyhidden" ref={screenReaderRef}></span>
@@ -162,14 +161,11 @@ const Codeblock = ({
                             'cmds-codeblock__code': true,
                             'is-selected': isCodeSelected,
                         })}
-                        ref={codeSnippetRef}
-                    >
+                        ref={codeSnippetRef}>
                         {children}
                     </span>
                 )}
-                {(language === 'none' && suffixText) && (
-                    <span className="cmds-codeblock__suffix-text">{suffixText}</span>
-                )}
+                {language === 'none' && suffixText && <span className="cmds-codeblock__suffix-text">{suffixText}</span>}
             </pre>
         </figure>
     );

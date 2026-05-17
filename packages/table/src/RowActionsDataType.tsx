@@ -37,7 +37,7 @@ export interface RowActionsData {
 
 // This is here so we can force react docgen to generate a type
 const NoOpComponent = (props: RowActionsData) => {
-    return <div />
-}
+    return <div />;
+};
 
 export {NoOpComponent};

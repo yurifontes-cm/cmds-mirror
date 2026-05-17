@@ -1,7 +1,7 @@
 const categories = {
-	global: 'Global',
+    global: 'Global',
     local: 'Local',
-}
+};
 
 const variables = [
     {
@@ -9,105 +9,105 @@ const variables = [
         id: 'cmds-card-text-color', // used only for unique key
         value: '--cmds-interface-card-text-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Background colour', // What it is
         id: 'cmds-card-background-color', // used only for unique key
         value: '--cmds-interface-card-background-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Border colour', // What it is
         id: 'cmds-card-border-color', // used only for unique key
         value: '--cmds-interface-card-border-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Box shadow', // What it is
         id: 'cmds-card-box-shadow', // used only for unique key
         value: '--cmds-interface-card-box-shadow', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'box-shadow',// for swatch
+        displayProperty: 'box-shadow', // for swatch
     },
     {
         description: 'Thumbnail text colour', // What it is
         id: 'cmds-card-thumbnail-text-color', // used only for unique key
         value: '--cmds-interface-card-thumbnail-text-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Thumbnail background colour', // What it is
         id: 'cmds-card-thumbnail-background-color', // used only for unique key
         value: '--cmds-interface-card-thumbnail-background-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Active border colour', // What it is
         id: 'cmds-card-active-border-color', // used only for unique key
         value: '--cmds-interface-card-active-border-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Selected border colour', // What it is
         id: 'cmds-card-selected-border-color', // used only for unique key
         value: '--cmds-interface-card-selected-border-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Selected box shadow', // What it is
         id: 'cmds-card-selected-box-shadow', // used only for unique key
         value: '--cmds-interface-card-selected-box-shadow', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'box-shadow',// for swatch
+        displayProperty: 'box-shadow', // for swatch
     },
     {
         description: 'Title link hover colour', // What it is
         id: 'cmds-card-title-link-hover-color', // used only for unique key
         value: '--cmds-interface-card-title-link-hover-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Title link focus colour', // What it is
         id: 'cmds-card-title-link-focus-color', // used only for unique key
         value: '--cmds-interface-card-title-link-focus-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Highlighted background colour', // What it is
         id: 'cmds-card-highlighted-background-color', // used only for unique key
         value: '--cmds-interface-card-highlighted-background-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Favourite colour', // What it is
         id: 'cmds-card-favourite-color', // used only for unique key
         value: '--cmds-interface-card-favourite-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Favourite hover colour', // What it is
         id: 'cmds-card-favourite-hover-color', // used only for unique key
         value: '--cmds-interface-card-favourite-hover-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Favourite checked colour', // What it is
         id: 'cmds-card-favourite-checked-color', // used only for unique key
         value: '--cmds-interface-card-favourite-checked-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Checkbox border colour', // What it is

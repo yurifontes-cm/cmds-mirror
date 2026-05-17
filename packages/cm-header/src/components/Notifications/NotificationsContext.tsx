@@ -14,13 +14,12 @@ const NotificationsContext = React.createContext<NotificationsContextProps>({
 });
 
 interface NotificationsContextProvider {
-    children: React.ReactNode,
-    notificationsActions: NotificationInboxActions,
+    children: React.ReactNode;
+    notificationsActions: NotificationInboxActions;
     notifications: Notification[];
 }
 
 function NotificationsContextProvider({children, notificationsActions, notifications}: NotificationsContextProvider) {
-
     return (
         <NotificationsContext.Provider
             value={{
@@ -29,7 +28,7 @@ function NotificationsContextProvider({children, notificationsActions, notificat
             }}>
             {children}
         </NotificationsContext.Provider>
-    )
+    );
 }
 
 export {NotificationsContextProvider, NotificationsContext};

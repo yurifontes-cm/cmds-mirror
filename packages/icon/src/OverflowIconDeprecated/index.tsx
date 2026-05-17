@@ -15,6 +15,6 @@ const OverflowIconDeprecated = (props: Props) => {
             />
         </Icon>
     );
-}
+};
 
 export {OverflowIconDeprecated};

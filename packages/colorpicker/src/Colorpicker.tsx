@@ -78,8 +78,25 @@ export interface ColorPickerProps {
     labelSlot?: React.ReactNode;
 }
 
-const ColorPicker = ({id, overridePopupHorizontalDirection, outputType = 'hex', label, hideLabel = false, color, onChange, onSaveColor = () => {}, onOpenPicker = () => {}, onClosePicker = () => {}, qaOverride, hueSliderOrientation = 'horizontal', isColorPickerActive: isColorpickerExternallyActive, beforeMapSlot, afterMapSlot, labelSlot, isDisabled}: ColorPickerProps) => {
-
+const ColorPicker = ({
+    id,
+    overridePopupHorizontalDirection,
+    outputType = 'hex',
+    label,
+    hideLabel = false,
+    color,
+    onChange,
+    onSaveColor = () => {},
+    onOpenPicker = () => {},
+    onClosePicker = () => {},
+    qaOverride,
+    hueSliderOrientation = 'horizontal',
+    isColorPickerActive: isColorpickerExternallyActive,
+    beforeMapSlot,
+    afterMapSlot,
+    labelSlot,
+    isDisabled,
+}: ColorPickerProps) => {
     const inputRef = useRef<HTMLInputElement>(null);
     const popupRef = useRef<HTMLDivElement>(null);
 
@@ -90,23 +107,24 @@ const ColorPicker = ({id, overridePopupHorizontalDirection, outputType = 'hex', 
     const [pickerHorizontalDirection, setPickerHorizontalDirection] = useState('left');
 
     const isColorValid = (colorString: string) => {
-        return colorString.startsWith('#') && colorString.length === 4 || colorString.length === 7 || colorString.length === 9;
-
-    }
+        return (
+            (colorString.startsWith('#') && colorString.length === 4) ||
+            colorString.length === 7 ||
+            colorString.length === 9
+        );
+    };
 
     useEffect(() => {
-
         const normalizedColor = normalizeColorInput(color);
 
         if (isColorValid(normalizedColor)) {
             setLastValidColor(normalizedColor);
         }
-
     }, [color]);
 
     const handleMouseUp = (newColor: string) => {
         onSaveColor(newColor);
-    }
+    };
 
     const handleColorChange = (newColor: string) => {
         if (!isColorpickerActive) {
@@ -114,12 +132,12 @@ const ColorPicker = ({id, overridePopupHorizontalDirection, outputType = 'hex', 
         }
 
         onChange(newColor);
-    }
+    };
 
     const activatePicker = () => {
         setColorpickerActive(true);
         onOpenPicker();
-    }
+    };
 
     const setPickerInactive = () => {
         setColorpickerActive(false);
@@ -133,10 +151,9 @@ const ColorPicker = ({id, overridePopupHorizontalDirection, outputType = 'hex', 
         }
 
         onChange(normalizedColor);
-    }
+    };
 
     const validateAndApplyColor = () => {
-
         const normalizedColor = normalizeColorInput(color);
 
         // if we don't get a hex value from above - we know it's not valid
@@ -146,20 +163,19 @@ const ColorPicker = ({id, overridePopupHorizontalDirection, outputType = 'hex', 
         }
 
         onChange(normalizedColor);
-
-    }
+    };
 
     const handleBlur = () => {
         validateAndApplyColor();
         const normalizedColor = normalizeColorInput(color);
 
         onSaveColor(normalizedColor);
-    }
+    };
 
-    const activeProperty = isColorpickerExternallyActive !== undefined ? isColorpickerExternallyActive : isColorpickerActive;
+    const activeProperty =
+        isColorpickerExternallyActive !== undefined ? isColorpickerExternallyActive : isColorpickerActive;
 
     const getVerticalDirection = ({hasSpaceTop, hasSpaceBottom}: {hasSpaceTop: boolean; hasSpaceBottom: boolean}) => {
-
         // in all cases if there isn't space at the top, don't open top (including if theres no space bottom)
         if (!hasSpaceTop) {
             return 'bottom';
@@ -171,10 +187,9 @@ const ColorPicker = ({id, overridePopupHorizontalDirection, outputType = 'hex', 
         }
 
         return 'bottom';
-    }
+    };
 
-    const getHorizontalDirection = ({hasSpaceLeft, hasSpaceRight}: {hasSpaceLeft: boolean; hasSpaceRight: boolean;}) => {
-
+    const getHorizontalDirection = ({hasSpaceLeft, hasSpaceRight}: {hasSpaceLeft: boolean; hasSpaceRight: boolean}) => {
         if (!hasSpaceRight && !hasSpaceLeft) {
             // open from left, a future adaptation of this could be to open from middle
             return 'left';
@@ -187,10 +202,9 @@ const ColorPicker = ({id, overridePopupHorizontalDirection, outputType = 'hex', 
 
         // open from left
         return 'left';
-    }
+    };
 
     const getViewportDirections = () => {
-
         const popupElement = popupRef.current;
 
         const triggerElement = inputRef.current;
@@ -211,10 +225,9 @@ const ColorPicker = ({id, overridePopupHorizontalDirection, outputType = 'hex', 
             vertical,
             horizontal,
         };
-    }
+    };
 
     useEffect(() => {
-
         const viewportDirections = getViewportDirections();
 
         if (viewportDirections) {
@@ -223,22 +236,23 @@ const ColorPicker = ({id, overridePopupHorizontalDirection, outputType = 'hex', 
             setPickerHorizontalDirection(horizontal);
             setPickerVerticalDirection(vertical);
         }
-
     }, [activeProperty]);
 
-    const horizontalDirection = overridePopupHorizontalDirection ? overridePopupHorizontalDirection : pickerHorizontalDirection;
+    const horizontalDirection = overridePopupHorizontalDirection
+        ? overridePopupHorizontalDirection
+        : pickerHorizontalDirection;
 
     return (
         <div
             className={classNames({
-            'cmds-colorpicker': true,
-            'is-active': activeProperty,
-            [`qa-colorpicker-${id}`]: id && !qaOverride,
-            [`cmds-colorpicker--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
-            [`cmds-colorpicker--viewport-${horizontalDirection}`]: horizontalDirection,
-            [`cmds-colorpicker--hue-orientation-${hueSliderOrientation}`]: true,
-            [`qa-${qaOverride}`]: qaOverride,
-        })}>
+                'cmds-colorpicker': true,
+                'is-active': activeProperty,
+                [`qa-colorpicker-${id}`]: id && !qaOverride,
+                [`cmds-colorpicker--viewport-${pickerVerticalDirection}`]: pickerVerticalDirection,
+                [`cmds-colorpicker--viewport-${horizontalDirection}`]: horizontalDirection,
+                [`cmds-colorpicker--hue-orientation-${hueSliderOrientation}`]: true,
+                [`qa-${qaOverride}`]: qaOverride,
+            })}>
             <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                 <label
                     className={classNames({
@@ -248,36 +262,48 @@ const ColorPicker = ({id, overridePopupHorizontalDirection, outputType = 'hex', 
                     htmlFor={id}>
                     {label}
                 </label>
-                {labelSlot && (
-                    <div className="cmds-colorpicker__label-slot">
-                        {labelSlot}
-                    </div>
-                )}
+                {labelSlot && <div className="cmds-colorpicker__label-slot">{labelSlot}</div>}
             </div>
-            <div
-                className="cmds-colorpicker__inner">
-                <SwatchInput isDisabled={isDisabled} onClose={setPickerInactive} ref={inputRef} id={id} color={color} onClick={activatePicker} onChange={handleColorChange} onBlur={handleBlur} />
+            <div className="cmds-colorpicker__inner">
+                <SwatchInput
+                    isDisabled={isDisabled}
+                    onClose={setPickerInactive}
+                    ref={inputRef}
+                    id={id}
+                    color={color}
+                    onClick={activatePicker}
+                    onChange={handleColorChange}
+                    onBlur={handleBlur}
+                />
 
-                {activeProperty
-                ? <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
-                    <ColorPopup
-                        ref={popupRef}
-                        onClose={(triggerKey) => {
-                            setColorpickerActive(false);
-                            onClosePicker();
-                            validateAndApplyColor();
-                            if (triggerKey === 'Escape' && inputRef && inputRef.current) {
-                                inputRef.current.focus();
-                            }
-                    }}>
-                        {beforeMapSlot}
-                        <ColorPanel hueSliderOrientation={hueSliderOrientation} onMouseUp={handleMouseUp} onChange={handleColorChange} color={color} opacity={opacity} outputType={outputType} />
-                        {afterMapSlot}
-                    </ColorPopup>
-                    </ReactClickOutside> : null}
+                {activeProperty ? (
+                    <ReactClickOutside id={`click-colorpicker-${id}`} callback={setPickerInactive}>
+                        <ColorPopup
+                            ref={popupRef}
+                            onClose={(triggerKey) => {
+                                setColorpickerActive(false);
+                                onClosePicker();
+                                validateAndApplyColor();
+                                if (triggerKey === 'Escape' && inputRef && inputRef.current) {
+                                    inputRef.current.focus();
+                                }
+                            }}>
+                            {beforeMapSlot}
+                            <ColorPanel
+                                hueSliderOrientation={hueSliderOrientation}
+                                onMouseUp={handleMouseUp}
+                                onChange={handleColorChange}
+                                color={color}
+                                opacity={opacity}
+                                outputType={outputType}
+                            />
+                            {afterMapSlot}
+                        </ColorPopup>
+                    </ReactClickOutside>
+                ) : null}
             </div>
         </div>
-    )
-}
+    );
+};
 
 export {ColorPicker};

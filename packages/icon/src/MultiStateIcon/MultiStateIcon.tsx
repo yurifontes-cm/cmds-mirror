@@ -29,20 +29,11 @@ interface Props extends BaseIconProps {
     symbol: 'star' | 'tick';
 }
 
-const MultiStateIcon = (({
-    isInlineBlock,
-    label,
-    size,
-    state,
-    symbol,
-}: Props) => {
-
-    const classList = classNames(
-        {
-            'cmds-multi-state-icon': true,
-            [`cmds-multi-state-icon--state-${state}`]: true,
-        }
-    );
+const MultiStateIcon = ({isInlineBlock, label, size, state, symbol}: Props) => {
+    const classList = classNames({
+        'cmds-multi-state-icon': true,
+        [`cmds-multi-state-icon--state-${state}`]: true,
+    });
 
     const iconOutput: {[key: string]: any} = {
         star: {
@@ -69,7 +60,7 @@ const MultiStateIcon = (({
                 color: '',
             },
         },
-    }
+    };
 
     const iconSymbol = iconOutput[symbol];
 
@@ -79,18 +70,11 @@ const MultiStateIcon = (({
 
     return (
         <span className={classList}>
-            <Icon
-                color={color}
-                isInlineBlock={isInlineBlock}
-                label={label}
-                size={size}
-                viewBox={viewBox}
-            >
+            <Icon color={color} isInlineBlock={isInlineBlock} label={label} size={size} viewBox={viewBox}>
                 {displayIcon}
             </Icon>
         </span>
     );
-
-});
+};
 
 export {MultiStateIcon};

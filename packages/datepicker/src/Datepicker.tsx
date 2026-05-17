@@ -3,7 +3,15 @@ import classNames from 'classnames';
 import {IconButton} from '@cmds/button';
 import {CloseIcon} from '@cmds/icon';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {getJsDate, createCalendarBase, displayDate, getCalDetails, checkIfNan, checkDisabledDate, isSetDate} from './utils/calendarUtils';
+import {
+    getJsDate,
+    createCalendarBase,
+    displayDate,
+    getCalDetails,
+    checkIfNan,
+    checkDisabledDate,
+    isSetDate,
+} from './utils/calendarUtils';
 import {dateObjectToState} from './utils/dateObjectToState';
 import {monthMinMax} from './utils/monthMinMax';
 import {CalendarTable} from './CalendarTable';
@@ -321,67 +329,67 @@ const Datepicker = ({
     };
 
     // when choosing the date and update the focus on the date in the calendar
-    const onSelectDate = (
-        {day, month, year}: {day: number; month: number; year: number},
-        initCal: boolean,
-        inputChange: boolean
-    ) => () => {
-        setCal({
-            ...cal,
-            ...(initCal && {
-                calendar: initialCalendar({
-                    year,
-                    month,
+    const onSelectDate =
+        ({day, month, year}: {day: number; month: number; year: number}, initCal: boolean, inputChange: boolean) =>
+        () => {
+            setCal({
+                ...cal,
+                ...(initCal && {
+                    calendar: initialCalendar({
+                        year,
+                        month,
+                    }),
                 }),
-            }),
-            selectedDate: day,
-            selectedMonth: month,
-            selectedYear: year,
-            ...(!inputChange && {
-                currentDate: day,
-                currentMonth: month + 1,
-                currentYear: year,
-            }),
-        });
+                selectedDate: day,
+                selectedMonth: month,
+                selectedYear: year,
+                ...(!inputChange && {
+                    currentDate: day,
+                    currentMonth: month + 1,
+                    currentYear: year,
+                }),
+            });
 
-        // update curCal
-        setCurCal({day, month: month + 1, year} as any);
+            // update curCal
+            setCurCal({day, month: month + 1, year} as any);
 
-        if (inputChange) {
-            setDateValue(`${year.toString()}-${(month + 1).toString()}-${day.toString()}`);
+            if (inputChange) {
+                setDateValue(`${year.toString()}-${(month + 1).toString()}-${day.toString()}`);
 
-            // tell the input field not to update the target value, the target value will be controlled by its own state (controlled)
-            setInputFlag(false);
-        } else {
-            setDateValue(`${year.toString()}-${displayDate(month + 1)!.toString()}-${displayDate(day)!.toString()}`);
+                // tell the input field not to update the target value, the target value will be controlled by its own state (controlled)
+                setInputFlag(false);
+            } else {
+                setDateValue(
+                    `${year.toString()}-${displayDate(month + 1)!.toString()}-${displayDate(day)!.toString()}`
+                );
 
-            // tell the input field to update the target value
-            setInputFlag(true);
-        }
+                // tell the input field to update the target value
+                setInputFlag(true);
+            }
 
-        const jsDate = new Date(year, month, day);
+            const jsDate = new Date(year, month, day);
 
-        onInputChange(`${year.toString()}-${displayDate(month + 1)!.toString()}-${displayDate(day)!.toString()}`);
+            onInputChange(`${year.toString()}-${displayDate(month + 1)!.toString()}-${displayDate(day)!.toString()}`);
 
-        onDateChange({
-            id,
-            day: displayDate(day)!.toString(),
-            month: displayDate(month + 1)!.toString(),
-            year: year.toString(),
-            jsDate,
-            errorCode: !isNaN(jsDate as any) ? ErrorCodes.None : ErrorCodes.Error,
-        });
+            onDateChange({
+                id,
+                day: displayDate(day)!.toString(),
+                month: displayDate(month + 1)!.toString(),
+                year: year.toString(),
+                jsDate,
+                errorCode: !isNaN(jsDate as any) ? ErrorCodes.None : ErrorCodes.Error,
+            });
 
-        // if choosing the date from the cal and when the date is valid, remove the validation error
-        if (inputChange === null) {
-            setIsError(false);
-        }
+            // if choosing the date from the cal and when the date is valid, remove the validation error
+            if (inputChange === null) {
+                setIsError(false);
+            }
 
-        // close the calendar
-        if (!inputChange) {
-            closeCal();
-        }
-    };
+            // close the calendar
+            if (!inputChange) {
+                closeCal();
+            }
+        };
 
     // Change date in the input field
     const onChangeDate = (
@@ -421,71 +429,71 @@ const Datepicker = ({
      */
 
     // when pressed keyboard key on each date
-    const onButtonKeys = ({day, month, year}: {day: number; month: number; year: number}) => (
-        event: React.KeyboardEvent<HTMLDivElement>
-    ) => {
-        // update the focusFlag first
-        setFocusFlat(false);
+    const onButtonKeys =
+        ({day, month, year}: {day: number; month: number; year: number}) =>
+        (event: React.KeyboardEvent<HTMLDivElement>) => {
+            // update the focusFlag first
+            setFocusFlat(false);
 
-        const {key} = event;
+            const {key} = event;
 
-        // prevent scroll when pressing arrow buttons
-        if (key === 'ArrowDown' || key === 'ArrowUp' || key === 'ArrowLeft' || key === 'ArrowRight') {
-            event.preventDefault();
-        }
+            // prevent scroll when pressing arrow buttons
+            if (key === 'ArrowDown' || key === 'ArrowUp' || key === 'ArrowLeft' || key === 'ArrowRight') {
+                event.preventDefault();
+            }
 
-        const arrowControls: {[key: string]: number} = {
-            ArrowUp: day - 7,
-            ArrowDown: day + 7,
-            ArrowLeft: day - 1,
-            ArrowRight: day + 1,
+            const arrowControls: {[key: string]: number} = {
+                ArrowUp: day - 7,
+                ArrowDown: day + 7,
+                ArrowLeft: day - 1,
+                ArrowRight: day + 1,
+            };
+
+            // close the calendar with esc
+            if (key === 'Escape') {
+                closeCal();
+                return;
+            }
+
+            if (!arrowControls.hasOwnProperty(key)) {
+                return;
+            }
+
+            // for current month
+            let updatedDay = arrowControls[key];
+            let updatedMonth = month;
+            let updatedYear = year;
+
+            const jsSelectedDate = new Date(updatedYear, updatedMonth, updatedDay);
+            const disabledDateState = checkDisabledDate(disableDates as any, jsSelectedDate);
+
+            // for prev month
+            if (updatedDay < 1) {
+                updatedDay = prevSelectedMonthLastDate;
+                updatedMonth = prevSelectedMonth;
+                updatedYear = prevSelectedYear;
+
+                if (disabledDateState !== 'disabledPastOn' && disabledDateState !== 'disabledPastBefore') {
+                    onCalChange(updatedDay, updatedMonth, updatedYear, 'prev');
+                }
+            } else if (updatedDay > selectedMonthLastDate) {
+                updatedDay = 1;
+                updatedMonth = nextSelectedMonth;
+                updatedYear = nextSelectedYear;
+
+                if (disabledDateState !== 'disabledFutureOn' && disabledDateState !== 'disabledFutureBefore') {
+                    onCalChange(updatedDay, updatedMonth, updatedYear, 'next');
+                }
+            } else {
+                // update cal state
+                setCal({
+                    ...cal,
+                    selectedDate: updatedDay,
+                    selectedMonth: updatedMonth,
+                    selectedYear: updatedYear,
+                });
+            }
         };
-
-        // close the calendar with esc
-        if (key === 'Escape') {
-            closeCal();
-            return;
-        }
-
-        if (!arrowControls.hasOwnProperty(key)) {
-            return;
-        }
-
-        // for current month
-        let updatedDay = arrowControls[key];
-        let updatedMonth = month;
-        let updatedYear = year;
-
-        const jsSelectedDate = new Date(updatedYear, updatedMonth, updatedDay);
-        const disabledDateState = checkDisabledDate(disableDates as any, jsSelectedDate);
-
-        // for prev month
-        if (updatedDay < 1) {
-            updatedDay = prevSelectedMonthLastDate;
-            updatedMonth = prevSelectedMonth;
-            updatedYear = prevSelectedYear;
-
-            if (disabledDateState !== 'disabledPastOn' && disabledDateState !== 'disabledPastBefore') {
-                onCalChange(updatedDay, updatedMonth, updatedYear, 'prev');
-            }
-        } else if (updatedDay > selectedMonthLastDate) {
-            updatedDay = 1;
-            updatedMonth = nextSelectedMonth;
-            updatedYear = nextSelectedYear;
-
-            if (disabledDateState !== 'disabledFutureOn' && disabledDateState !== 'disabledFutureBefore') {
-                onCalChange(updatedDay, updatedMonth, updatedYear, 'next');
-            }
-        } else {
-            // update cal state
-            setCal({
-                ...cal,
-                selectedDate: updatedDay,
-                selectedMonth: updatedMonth,
-                selectedYear: updatedYear,
-            });
-        }
-    };
 
     const handlePrevious = () => {
         onCalChange(prevSelectedMonthLastDate, prevSelectedMonth, prevSelectedYear, 'prev');
@@ -553,7 +561,7 @@ const Datepicker = ({
 
         const availableSpaceTop = datePickerTop - height + COLLISION_BUFFER;
 
-        const availableSpaceBottom = (datePickerTop + height + COLLISION_BUFFER);
+        const availableSpaceBottom = datePickerTop + height + COLLISION_BUFFER;
 
         const isOutOfBoundsTop = availableSpaceTop < 0;
 
@@ -564,8 +572,7 @@ const Datepicker = ({
         const direction = shouldOpenBottom ? 'bottom' : 'top';
 
         setPopupDirection(direction);
-
-    }
+    };
 
     // set the initial height of the calendar
     // mark the current date in the calendar
@@ -585,9 +592,8 @@ const Datepicker = ({
         // trigger callback if the calendar opens
         if (showCal === true) {
             manageViewport();
-           onOpen();
+            onOpen();
         }
-
     }, [showCal]);
 
     // Update the error message
@@ -613,9 +619,10 @@ const Datepicker = ({
         <ReactClickOutside id={`datepicker-${calId}`} callback={handleClickOutside}>
             <div
                 ref={datePickerRef}
-                className={datepickerClassNames} onKeyDown={(event) => {
-                onKeyChange(event);
-            }}>
+                className={datepickerClassNames}
+                onKeyDown={(event) => {
+                    onKeyChange(event);
+                }}>
                 <div className="cmds-datepicker__input-wrapper">
                     <DateInput
                         onChangeDate={onChangeDate}
@@ -643,8 +650,10 @@ const Datepicker = ({
                 </div>
                 {showCal && (
                     <Fragment>
-                        <div ref={datepickerPopupRef} className={`qa-cmds-datepicker-calendar-view-${id} cmds-datepicker__calendars-view`}>
-                        <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
+                        <div
+                            ref={datepickerPopupRef}
+                            className={`qa-cmds-datepicker-calendar-view-${id} cmds-datepicker__calendars-view`}>
+                            <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
                             <div ref={calendars} className="cmds-datepicker__calendars">
                                 <div ref={prevCal} className="cmds-datepicker__calendar">
                                     <CalendarHeader monthTitle={`${prevSelectedDisplayMonth} ${prevSelectedYear}`} />

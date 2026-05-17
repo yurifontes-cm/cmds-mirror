@@ -16,14 +16,14 @@ const variables = [
         id: 'cmds-textarea-text-color', // used only for unique key
         value: '--cmds-g-form-text-color', // the actual value to map to
         category: categories.global, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Form hint text color', // What it is
         id: 'cmds-textarea-form-hint-text-color', // used only for unique key
         value: '--cmds-g-form-hint-text-color', // the actual value to map to
         category: categories.global, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Border color', // What it is

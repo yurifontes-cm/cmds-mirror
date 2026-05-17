@@ -29,6 +29,6 @@ const Divider = ({spacing = 'none'}: DividerProps) => {
     });
 
     return <div className={classList} />;
-}
+};
 
 export {Divider};

@@ -13,7 +13,15 @@ type ArrowPosition =
     | 'top-left'
     | 'top-right';
 
-type SolarTooltipPosition = | 'bottom-center' | 'left-middle' | 'right-middle' | 'top-center' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
+type SolarTooltipPosition =
+    | 'bottom-center'
+    | 'left-middle'
+    | 'right-middle'
+    | 'top-center'
+    | 'bottom-left'
+    | 'bottom-right'
+    | 'top-left'
+    | 'top-right';
 
 interface Props {
     /**
@@ -46,46 +54,45 @@ interface Props {
     type?: 'tooltip' | 'infotip';
 }
 
-const TooltipPopover = forwardRef<HTMLSpanElement, Props>(({
-        arrowPosition = 'top-center',
-        children,
-        id,
-        width = '268px',
-        qaOverride,
-        textAlign,
-        type = 'tooltip',
-}: Props, ref) => {
+const TooltipPopover = forwardRef<HTMLSpanElement, Props>(
+    (
+        {arrowPosition = 'top-center', children, id, width = '268px', qaOverride, textAlign, type = 'tooltip'}: Props,
+        ref
+    ) => {
+        const classList = classNames({
+            'cmds-tooltip-popover': true,
+            'cmds-tooltip-popover--nowrap': width === 'auto',
+            [`cmds-tooltip-popover--${arrowPosition}`]: arrowPosition,
+            [`cmds-tooltip-popover--text-align-${textAlign}`]: textAlign,
+            [`cmds-tooltip-popover--${type}`]: type,
+            [`qa-tooltip-popover-${id}`]: id && !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
+        });
 
-    const classList = classNames({
-        'cmds-tooltip-popover': true,
-        'cmds-tooltip-popover--nowrap': width === 'auto',
-        [`cmds-tooltip-popover--${arrowPosition}`]: arrowPosition,
-        [`cmds-tooltip-popover--text-align-${textAlign}`]: textAlign,
-        [`cmds-tooltip-popover--${type}`]: type,
-        [`qa-tooltip-popover-${id}`]: id && !qaOverride,
-        [`qa-${qaOverride}`]: qaOverride,
-    });
+        const tooltipPopoverStyle = {width, '--solar-interface-tooltip-width': width};
 
-    const tooltipPopoverStyle = {width, '--solar-interface-tooltip-width': width};
+        const arrowPositions: {[key: string]: SolarTooltipPosition} = {
+            'bottom-center': 'bottom-center',
+            'top-center': 'top-center',
+            'top-right': 'top-right',
+            'bottom-right': 'bottom-right',
+            'bottom-left': 'bottom-left',
+            'top-left': 'top-left',
+            'left-middle': 'left-middle',
+            'right-middle': 'right-middle',
+        };
 
-    const arrowPositions: {[key: string]: SolarTooltipPosition} = {
-        'bottom-center': 'bottom-center',
-        'top-center': 'top-center',
-        'top-right': 'top-right',
-        'bottom-right': 'bottom-right',
-        'bottom-left': 'bottom-left',
-        'top-left': 'top-left',
-        'left-middle': 'left-middle',
-        'right-middle': 'right-middle',
+        return (
+            <span ref={ref} className={classList} id={id} style={tooltipPopoverStyle}>
+                <SolarTooltip
+                    className="cmds-tooltip-popover__solar-tooltip"
+                    arrowPosition={arrowPositions[arrowPosition]}
+                    id={`tooltip-popover-${id}`}>
+                    {children}
+                </SolarTooltip>
+            </span>
+        );
     }
-
-    return (
-        <span ref={ref} className={classList} id={id} style={tooltipPopoverStyle}>
-            <SolarTooltip className="cmds-tooltip-popover__solar-tooltip" arrowPosition={arrowPositions[arrowPosition]} id={`tooltip-popover-${id}`}>
-                {children}
-            </SolarTooltip>
-        </span>
-    );
-});
+);
 
 export {TooltipPopover};

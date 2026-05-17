@@ -76,9 +76,9 @@ const ChoiceDialog = ({
     return (
         <div
             className={classNames({
-            'cmds-choice-dialog': true,
-            'cmds-choice-dialog--is-footer-sticky': isFooterSticky,
-        })}>
+                'cmds-choice-dialog': true,
+                'cmds-choice-dialog--is-footer-sticky': isFooterSticky,
+            })}>
             <Dialog
                 ariaLabel={title}
                 hasCloseButton={hasCloseButton}
@@ -89,12 +89,12 @@ const ChoiceDialog = ({
                 id={id}
                 isFocusLockDisabled={isFocusLockDisabled}
                 width={width}
-                contentSlot={<Spacing inside="base">
-                    {children}
-                </Spacing>}
+                contentSlot={<Spacing inside="base">{children}</Spacing>}
                 footerSlot={
                     <Spacing horizontal="base" vertical="small">
-                        {showFooterSlot ? footerSlot : (
+                        {showFooterSlot ? (
+                            footerSlot
+                        ) : (
                             <div className="cmds-choice-dialog__actions">
                                 {primaryButtonSlot}
                                 {secondaryButtonSlot}
@@ -103,7 +103,8 @@ const ChoiceDialog = ({
                     </Spacing>
                 }
             />
-        </div>)
-}
+        </div>
+    );
+};
 
 export {ChoiceDialog};

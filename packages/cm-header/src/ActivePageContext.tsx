@@ -18,15 +18,13 @@ interface ActivePageContextProvider {
 }
 
 function ActivePageContextProvider({children, activePage}: ActivePageContextProvider) {
-
     const isAgencyAdminPageActive = AGENCY_ADMIN_PAGES.includes(activePage);
 
     return (
-        <ActivePageContext.Provider
-            value={{activePage, isAgencyAdminPageActive}}>
+        <ActivePageContext.Provider value={{activePage, isAgencyAdminPageActive}}>
             {children}
         </ActivePageContext.Provider>
-    )
+    );
 }
 
 export {ActivePageContextProvider, ActivePageContext};

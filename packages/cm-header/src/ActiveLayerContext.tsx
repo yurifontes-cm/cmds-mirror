@@ -19,17 +19,17 @@ function ActiveLayerContextProvider({children}: ActiveLayerContextProviderProps)
 
     const setHeaderLayer = (value: boolean) => {
         setActiveLayer(value);
-    }
+    };
 
     return (
         <ActiveLayerContext.Provider
             value={{
-            isHeaderLayerActive,
-            setHeaderLayer,
-        }}>
+                isHeaderLayerActive,
+                setHeaderLayer,
+            }}>
             {children}
         </ActiveLayerContext.Provider>
-    )
+    );
 }
 
 export {ActiveLayerContextProvider, ActiveLayerContext};

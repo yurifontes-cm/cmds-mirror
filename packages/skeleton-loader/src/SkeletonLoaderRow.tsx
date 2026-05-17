@@ -6,11 +6,7 @@ interface SkeletonLoaderRowProps {
 }
 
 const SkeletonLoaderRow = ({children}: SkeletonLoaderRowProps) => {
-    return (
-        <div className="cmds-skeleton-loader__row">
-            {children}
-        </div>
-    );
-}
+    return <div className="cmds-skeleton-loader__row">{children}</div>;
+};
 
 export {SkeletonLoaderRow};

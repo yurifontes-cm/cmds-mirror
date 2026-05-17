@@ -500,7 +500,13 @@ export const color = [
         keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
     },
     {
-        aliasIds: ['$cmds-g-color-text-supplementary', '$cmds-g-color-text-secondary', '$cmds-g-color-text-secondary-medium', '$cmds-g-color-text-secondary-dark', '$cmds-g-color-link-secondary'],
+        aliasIds: [
+            '$cmds-g-color-text-supplementary',
+            '$cmds-g-color-text-secondary',
+            '$cmds-g-color-text-secondary-medium',
+            '$cmds-g-color-text-secondary-dark',
+            '$cmds-g-color-link-secondary',
+        ],
         id: '$cmds-g-color-grey-distinct',
         type: 'color',
         value: '#64748d',

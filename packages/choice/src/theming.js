@@ -1,7 +1,7 @@
 const categories = {
-	global: 'Global',
+    global: 'Global',
     local: 'Local',
-}
+};
 
 const variables = [
     {
@@ -16,7 +16,7 @@ const variables = [
         id: 'cmds-choice-text-color', // used only for unique key
         value: '--cmds-g-form-field-text-color', // the actual value to map to
         category: categories.global, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Border colour', // What it is
@@ -58,28 +58,28 @@ const variables = [
         id: 'cmds-choice-heading-color', // used only for unique key
         value: '--cmds-g-color-text-primary', // the actual value to map to
         category: categories.global, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Description text colour', // What it is
         id: 'cmds-choice-description-color', // used only for unique key
         value: '--cmds-g-color-text-secondary', // the actual value to map to
         category: categories.global, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Icon colour', // What it is
         id: 'cmds-choice-icon-color', // used only for unique key
         value: '--cmds-interface-choice-icon-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
     {
         description: 'Checked icon and border colour', // What it is
         id: 'cmds-choice-checked-color', // used only for unique key
         value: '--cmds-interface-choice-checked-color', // the actual value to map to
         category: categories.local, // for categorization
-        displayProperty: 'background',// for swatch
+        displayProperty: 'background', // for swatch
     },
 ];
 

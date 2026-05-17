@@ -15,6 +15,6 @@ const CloseIconDeprecated = (props: Props) => {
             />
         </Icon>
     );
-}
+};
 
 export {CloseIconDeprecated};

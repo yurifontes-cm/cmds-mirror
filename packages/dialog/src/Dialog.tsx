@@ -250,7 +250,11 @@ const Dialog = forwardRef<DialogHandle, DialogProps>(
                                                         <span className="cmds-dialog__action" key={index}>
                                                             <Button
                                                                 {...actionProps}
-                                                                appearance={buttonAppearance === 'link' ? 'link-secondary' : buttonAppearance}
+                                                                appearance={
+                                                                    buttonAppearance === 'link'
+                                                                        ? 'link-secondary'
+                                                                        : buttonAppearance
+                                                                }
                                                                 id={`dialog-button-${id}-${index}`}
                                                                 key={index}
                                                                 onClick={onClick}>
@@ -267,8 +271,7 @@ const Dialog = forwardRef<DialogHandle, DialogProps>(
                                                 appearance="simple"
                                                 id={`dialog-${id}-close`}
                                                 iconTitle="Close dialog"
-                                                onClick={onClose}
-                                            >
+                                                onClick={onClose}>
                                                 <CloseIcon size="20" />
                                             </IconButton>
                                         </div>

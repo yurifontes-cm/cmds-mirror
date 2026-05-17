@@ -42,7 +42,6 @@ const Th = ({
     width,
     ...props
 }: Props) => {
-
     const classList = classNames(
         {
             'cmds-th': true,
@@ -60,13 +59,10 @@ const Th = ({
 
     return (
         <th className={classList} scope="col" style={cellStyle} {...props}>
-            <div className="cmds-th__inner">
-                {children}
-            </div>
+            <div className="cmds-th__inner">{children}</div>
             <span className="cmds-th__border-bottom"></span>
         </th>
     );
-}
-
+};
 
 export {Th};

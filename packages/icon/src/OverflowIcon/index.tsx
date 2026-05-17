@@ -8,7 +8,6 @@ interface Props extends BaseIconProps {
 }
 
 const OverflowIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -42,6 +41,6 @@ const OverflowIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => 
             />
         </Icon>
     );
-}
+};
 
 export {OverflowIcon};

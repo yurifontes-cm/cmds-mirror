@@ -67,9 +67,8 @@ interface MemberNavigation {
 const MemberNavigation = ({customSlot, onEventEmitted}: MemberNavigation) => {
     const {notifications, notificationsActions} = useContext(NotificationsContext);
     const {setHeaderLayer} = useContext(ActiveLayerContext);
-    const {permissions, billingPlanSelected, billingPlanSource, accountType, clientId, siteName} = useContext(
-        HeaderUserDataContext
-    );
+    const {permissions, billingPlanSelected, billingPlanSource, accountType, clientId, siteName} =
+        useContext(HeaderUserDataContext);
 
     const normalizedAccountType = getNormalizedAccountType(accountType!);
 
@@ -246,9 +245,7 @@ const MemberNavigation = ({customSlot, onEventEmitted}: MemberNavigation) => {
                                                     <CollapsedViewPlans
                                                         link={`/account/billing/plan?s=${billingPlanSource}`}
                                                     />
-                                                ) : (
-                                                    undefined
-                                                )
+                                                ) : undefined
                                             }
                                         />
                                     </ReactClickOutside>

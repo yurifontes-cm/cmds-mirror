@@ -16,7 +16,7 @@ export interface KeyDateInformation extends DateType {
 }
 
 interface CalendarGridProps {
-    type: CalendarType,
+    type: CalendarType;
     // an array of arrays
     calendar: CalendarRow[][];
     // there might be nothing selected
@@ -61,7 +61,6 @@ const CalendarGrid = ({
     isSiblingMonthsVisible,
     calendarDate,
 }: CalendarGridProps) => {
-
     return (
         <table role="presentation" className="cmds-calendar__grid">
             <thead>
@@ -71,78 +70,97 @@ const CalendarGrid = ({
                 {calendar.map((row, calendarIndex) => (
                     <tr key={calendarIndex}>
                         {row.map(({day, month, year, siblingMonth}: CalendarRow, rowIndex: number) => {
-
                             const date = {
                                 day,
                                 month,
                                 year,
                             };
 
-                            const isWithinRange = type === 'single-date' || (startDate.month === undefined || endDate.month === undefined) ? false : isDateWithinRange({
-                                date,
-                                comparisonStartDate: {
-                                    day: startDate.day,
-                                    month: toJsMonth(startDate.month),
-                                    year: startDate.year,
-                                },
-                                comparisonEndDate: {
-                                    day: endDate.day,
-                                    month: toJsMonth(endDate.month),
-                                    year: endDate.year,
-                                },
-                            });
+                            const isWithinRange =
+                                type === 'single-date' || startDate.month === undefined || endDate.month === undefined
+                                    ? false
+                                    : isDateWithinRange({
+                                          date,
+                                          comparisonStartDate: {
+                                              day: startDate.day,
+                                              month: toJsMonth(startDate.month),
+                                              year: startDate.year,
+                                          },
+                                          comparisonEndDate: {
+                                              day: endDate.day,
+                                              month: toJsMonth(endDate.month),
+                                              year: endDate.year,
+                                          },
+                                      });
 
-                            const isSelectedStartDate = type === 'single-date' || isWithinRange || startDate.month === undefined ? false : isSelectedDate(date, {
-                                day: startDate.day,
-                                month: toJsMonth(startDate.month),
-                                year: startDate.year,
-                            });
+                            const isSelectedStartDate =
+                                type === 'single-date' || isWithinRange || startDate.month === undefined
+                                    ? false
+                                    : isSelectedDate(date, {
+                                          day: startDate.day,
+                                          month: toJsMonth(startDate.month),
+                                          year: startDate.year,
+                                      });
 
-                            const isSelectedEndDate = type === 'single-date' || isWithinRange || endDate.month === undefined ? false : isSelectedDate(date, {
-                                day: endDate.day,
-                                month: toJsMonth(endDate.month),
-                                year: endDate.year,
-                            });
+                            const isSelectedEndDate =
+                                type === 'single-date' || isWithinRange || endDate.month === undefined
+                                    ? false
+                                    : isSelectedDate(date, {
+                                          day: endDate.day,
+                                          month: toJsMonth(endDate.month),
+                                          year: endDate.year,
+                                      });
 
-                            const isCurrentlySelectedDate = type === 'multi-date' ? false : isSelectedDate(date, {day: selectedDay, month: selectedMonth, year: selectedYear});
+                            const isCurrentlySelectedDate =
+                                type === 'multi-date'
+                                    ? false
+                                    : isSelectedDate(date, {
+                                          day: selectedDay,
+                                          month: selectedMonth,
+                                          year: selectedYear,
+                                      });
 
                             const {month: calendarDateMonth, year: calendarDateYear} = calendarDate;
 
-                            const isVisibleFirstDate = calendarDateMonth === month && calendarDateYear === year && day === 1;
+                            const isVisibleFirstDate =
+                                calendarDateMonth === month && calendarDateYear === year && day === 1;
 
                             const isKeyboardSelected = isKeyboardSelectedDate(date, keyboardSelected);
 
-                            const shouldKeyboardSelectFirstDay = selectedDay === undefined && keyboardSelected === null && isVisibleFirstDate;
+                            const shouldKeyboardSelectFirstDay =
+                                selectedDay === undefined && keyboardSelected === null && isVisibleFirstDate;
 
-                            const isDisabled = disabledDatesBy(date) || isDisabledDate(date, disabledDatesBefore, disabledDatesAfter);
+                            const isDisabled =
+                                disabledDatesBy(date) || isDisabledDate(date, disabledDatesBefore, disabledDatesAfter);
 
-                            return (siblingMonth ? (
+                            return siblingMonth ? (
                                 <React.Fragment key={`${year}-${toHumanMonth(month)}-${day}`}>
-                                    {isSiblingMonthsVisible ? <td
-                                        key={rowIndex}
-                                        className={classNames({
-                                        'cmds-calendar__day-button': true,
-                                        'is-keyboard-active': false,
-                                        'is-cell-button': true,
-                                        [`qa-cmds-calendar-cell-${year}-${toHumanMonth(month)}-${day}`]: true,
-                                    })}
-                                    >
-                                    <button
-                                        type="button"
-                                        disabled={true}
-                                        tabIndex={-1}
-                                        className={classNames(
-                                            {
+                                    {isSiblingMonthsVisible ? (
+                                        <td
+                                            key={rowIndex}
+                                            className={classNames({
                                                 'cmds-calendar__day-button': true,
-                                                [`js-cmds-calendar-month-${toHumanMonth(month)}`]: true,
-                                                [`js-cmds-calendar-day-${day}`]: true,
-                                                'is-sibling-month': true,
-                                                [`qa-cmds-calendar-${year}-${toHumanMonth(month)}-${day}`]: true,
-                                            },
-                                        )}>
-                                        {day}
-                                    </button>
-                                </td>: <td key={rowIndex} />}
+                                                'is-keyboard-active': false,
+                                                'is-cell-button': true,
+                                                [`qa-cmds-calendar-cell-${year}-${toHumanMonth(month)}-${day}`]: true,
+                                            })}>
+                                            <button
+                                                type="button"
+                                                disabled={true}
+                                                tabIndex={-1}
+                                                className={classNames({
+                                                    'cmds-calendar__day-button': true,
+                                                    [`js-cmds-calendar-month-${toHumanMonth(month)}`]: true,
+                                                    [`js-cmds-calendar-day-${day}`]: true,
+                                                    'is-sibling-month': true,
+                                                    [`qa-cmds-calendar-${year}-${toHumanMonth(month)}-${day}`]: true,
+                                                })}>
+                                                {day}
+                                            </button>
+                                        </td>
+                                    ) : (
+                                        <td key={rowIndex} />
+                                    )}
                                 </React.Fragment>
                             ) : (
                                 <td
@@ -155,42 +173,45 @@ const CalendarGrid = ({
                                         'is-keyboard-active': isKeyboardSelected && isDisabled,
                                         'is-cell-button': isDisabled,
                                         [`qa-cmds-calendar-cell-${year}-${toHumanMonth(month)}-${day}`]: true,
-                                    })}
-                                    >
+                                    })}>
                                     <button
                                         type="button"
                                         disabled={isDisabled}
-                                        tabIndex={((keyboardSelected === null && isVisibleFirstDate)|| isKeyboardSelected) ? 0 : -1}
-                                        className={classNames(
-                                            {
-                                                'cmds-calendar__day-button': true,
-                                                'is-first-visible-day': isVisibleFirstDate,
-                                                'is-keyboard-active': (isKeyboardSelected || shouldKeyboardSelectFirstDay) && !isDisabled,
-                                                [`js-cmds-calendar-month-${toHumanMonth(month)}`]: true,
-                                                [`js-cmds-calendar-day-${day}`]: true,
-                                                'is-within-date-range': isWithinRange && !isDisabled,
-                                                'is-selected-start-date': isSelectedStartDate && !isDisabled,
-                                                'is-selected-end-date': isSelectedEndDate && !isDisabled,
-                                                'is-current-selected-date': isCurrentlySelectedDate && !isDisabled && type !== 'multi-date',
-                                                [`qa-cmds-calendar-${year}-${toHumanMonth(month)}-${day}`]: true,
-                                            },
-                                        )}
+                                        tabIndex={
+                                            (keyboardSelected === null && isVisibleFirstDate) || isKeyboardSelected
+                                                ? 0
+                                                : -1
+                                        }
+                                        className={classNames({
+                                            'cmds-calendar__day-button': true,
+                                            'is-first-visible-day': isVisibleFirstDate,
+                                            'is-keyboard-active':
+                                                (isKeyboardSelected || shouldKeyboardSelectFirstDay) && !isDisabled,
+                                            [`js-cmds-calendar-month-${toHumanMonth(month)}`]: true,
+                                            [`js-cmds-calendar-day-${day}`]: true,
+                                            'is-within-date-range': isWithinRange && !isDisabled,
+                                            'is-selected-start-date': isSelectedStartDate && !isDisabled,
+                                            'is-selected-end-date': isSelectedEndDate && !isDisabled,
+                                            'is-current-selected-date':
+                                                isCurrentlySelectedDate && !isDisabled && type !== 'multi-date',
+                                            [`qa-cmds-calendar-${year}-${toHumanMonth(month)}-${day}`]: true,
+                                        })}
                                         onClick={() => {
                                             onClickDate({day, month, year});
                                         }}
-                                        onKeyDown={!isDisabled ? onNavigateKeys({day, month, year, daysInMonth}) : () => {}}>
+                                        onKeyDown={
+                                            !isDisabled ? onNavigateKeys({day, month, year, daysInMonth}) : () => {}
+                                        }>
                                         {day}
                                     </button>
                                 </td>
-                            ))
-                        }
-
-                        )}
+                            );
+                        })}
                     </tr>
                 ))}
             </tbody>
         </table>
-    )
-}
+    );
+};
 
 export {CalendarGrid};

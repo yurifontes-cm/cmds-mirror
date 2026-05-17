@@ -67,8 +67,8 @@ const TakeoverAgencyClientNavigation = () => {
                     <button
                         className="cmds-takeover-agency-client-navigation__trigger qa-takeover-agency-client-navigation-trigger"
                         onClick={() => setIsActive(!isActive)}>
-                            <span className="cmds-g-truncate">{clientName}</span>
-                            <OpenDropdownIcon size="small" isInlineBlock={true} />
+                        <span className="cmds-g-truncate">{clientName}</span>
+                        <OpenDropdownIcon size="small" isInlineBlock={true} />
                     </button>
                     {isActive ? (
                         <CollapsedMenuList

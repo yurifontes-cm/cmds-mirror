@@ -8,9 +8,7 @@ interface Props extends BaseIconProps {
     size: IconSize;
 }
 
-
 const CautionIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -41,6 +39,6 @@ const CautionIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
             </g>
         </Icon>
     );
-}
+};
 
 export {CautionIcon};

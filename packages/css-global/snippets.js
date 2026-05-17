@@ -2,19 +2,16 @@ const fs = require('fs');
 const css = require('css');
 
 const generateSnippet = ({name, prefix, body = [], description}) => {
-
     return {
-      [`${name}`] :{
-        prefix,
-        description,
-        body,
-      },
-    }
-  }
-
+        [`${name}`]: {
+            prefix,
+            description,
+            body,
+        },
+    };
+};
 
 const createLibrarySnippets = () => {
-
     console.log(`Creating snippets from cmds.css in ./dist, please make sure you've built before you run this.`);
 
     const rawCSS = fs.readFileSync('./dist/cmds.css', 'utf8');
@@ -28,42 +25,42 @@ const createLibrarySnippets = () => {
 
     const {rules} = stylesheet;
 
-    const approvedRules = rules.filter((rule) => {
-        // only rules of type rule, and we don't want the root cmds variables
-        return rule.type === 'rule' && !rule.selectors.includes(':root')
-    }).map((rule) => {
+    const approvedRules = rules
+        .filter((rule) => {
+            // only rules of type rule, and we don't want the root cmds variables
+            return rule.type === 'rule' && !rule.selectors.includes(':root');
+        })
+        .map((rule) => {
+            const {selectors} = rule;
 
-       const {selectors} = rule;
+            return selectors.map((selector) => {
+                const rawSelector = selector.slice(1);
 
-       return selectors.map(selector => {
-        const rawSelector = selector.slice(1);
+                if (rawSelector.includes('.')) {
+                    const selectorSplit = selector.split('.');
 
-        if (rawSelector.includes('.')) {
-            const selectorSplit = selector.split('.');
+                    const [lastSelector] = selectorSplit.slice(-1);
 
-            const [lastSelector] = selectorSplit.slice(-1);
+                    return `.${lastSelector}`;
+                }
 
-            return `.${lastSelector}`;
-        }
+                return selector;
+            });
+        })
+        .flat()
+        .filter((rule) => {
+            if (!rule.startsWith('.')) {
+                return false;
+            }
 
-        return selector;
-       })
+            const disallowedContentList = [`[`, `]`, ' ', '*', '>', ':'];
 
-    }).flat().filter((rule) => {
-
-        if (!rule.startsWith('.')) {
-            return false;
-        }
-
-        const disallowedContentList = [`[`, `]`, ' ', '*', '>', ':'];
-
-        return !disallowedContentList.some((listItem) => {
-            return rule.includes(listItem);
+            return !disallowedContentList.some((listItem) => {
+                return rule.includes(listItem);
+            });
         });
-    });
 
     const createdSnippets = approvedRules.reduce((acc, curr) => {
-
         const rawValue = curr.slice(1);
 
         const snippetForStartString = generateSnippet({
@@ -85,8 +82,7 @@ const createLibrarySnippets = () => {
             ...acc,
             ...snippetForStartString,
             ...snippetForEndString,
-        }
-
+        };
     }, {});
 
     const targetFile = './cmds-csslibrary.code-snippets';
@@ -95,8 +91,6 @@ const createLibrarySnippets = () => {
 
     fs.writeFileSync(targetFile, snippetContents);
     console.log('Snippet created');
-
-}
-
+};
 
 createLibrarySnippets();

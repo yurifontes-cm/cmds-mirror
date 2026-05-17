@@ -101,16 +101,18 @@ const Typeahead = ({
     const {isCreateable} = reactSelectProps;
 
     const prefixTextStyles = (prefix?: string) => {
-        return prefix === '' ? {} : {
-            alignItems: 'center',
-            display: 'flex',
+        return prefix === ''
+            ? {}
+            : {
+                  alignItems: 'center',
+                  display: 'flex',
 
-            ':before': {
-                content: `"${prefix}"`,
-                display: 'block',
-                marginRight: 8,
-            },
-        }
+                  ':before': {
+                      content: `"${prefix}"`,
+                      display: 'block',
+                      marginRight: 8,
+                  },
+              };
     };
 
     const presetStyles = {
@@ -195,17 +197,13 @@ const Typeahead = ({
                     htmlFor={`react-select-${id}-input`}>
                     {label}
                 </label>
-                {labelSlot && (
-                    <div className="cmds-typeahead__label-slot">
-                        {labelSlot}
-                    </div>
-                )}
-                </div>
+                {labelSlot && <div className="cmds-typeahead__label-slot">{labelSlot}</div>}
+            </div>
             <div className={classNames({'cmds-typeahead__connect-right': connectRight})}>
                 {isCreateable ? renderCreatableSelect() : renderSelect()}
                 {connectRight}
             </div>
-            {Boolean(description || isInvalid) &&
+            {Boolean(description || isInvalid) && (
                 <FormHint
                     block={true}
                     errorMessage={errorMessage}
@@ -213,7 +211,7 @@ const Typeahead = ({
                     isInvalid={isInvalid}
                     description={description}
                 />
-            }
+            )}
         </div>
     );
 };

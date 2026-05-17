@@ -14,7 +14,7 @@ type FormLabelProps = {
      * Either single for `label`, or multi for `legend`.
      */
     type: 'single' | 'multi';
-}
+};
 
 enum LabelTypes {
     Single = 'single',

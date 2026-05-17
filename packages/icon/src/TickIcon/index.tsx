@@ -11,16 +11,13 @@ interface Props extends BaseIconProps {
 }
 
 const TickIcon = ({isActive = true, color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
-    const classList = classNames(
-        {
-            'cmds-icon-wrapper': true,
-            'cmds-icon-wrapper--tick': true,
-            'is-active': isActive,
-        }
-    );
+    const classList = classNames({
+        'cmds-icon-wrapper': true,
+        'cmds-icon-wrapper--tick': true,
+        'is-active': isActive,
+    });
 
     return (
         <span className={classList}>
@@ -42,6 +39,6 @@ const TickIcon = ({isActive = true, color = 'currentColor', colorPreset, ...rest
             </Icon>
         </span>
     );
-}
+};
 
 export {TickIcon};

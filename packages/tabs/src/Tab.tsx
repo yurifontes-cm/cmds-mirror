@@ -28,26 +28,17 @@ interface TabProps {
  * Individual Tab for the Tabs component.
  */
 const Tab = ({children, id, supplementaryText, title, topSpacing, ...props}: TabProps) => {
-
-    const classList = classNames(
-        {
-            'cmds-tabs__panel': true,
-            [`qa-tab-${id}`]: true,
-            [`cmds-tabs__panel--top-spacing-${topSpacing}`]: topSpacing,
-        }
-    );
+    const classList = classNames({
+        'cmds-tabs__panel': true,
+        [`qa-tab-${id}`]: true,
+        [`cmds-tabs__panel--top-spacing-${topSpacing}`]: topSpacing,
+    });
 
     return (
-        <div
-            aria-labelledby={`button-${id}`}
-            className={classList}
-            id={`tab-${id}`}
-            role="tabpanel"
-            {...props}
-        >
+        <div aria-labelledby={`button-${id}`} className={classList} id={`tab-${id}`} role="tabpanel" {...props}>
             {children}
         </div>
     );
-}
+};
 
 export {Tab};

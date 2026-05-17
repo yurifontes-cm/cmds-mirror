@@ -8,7 +8,6 @@ interface Props extends BaseIconProps {
 }
 
 const LineTickIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => {
-
     const parsedColor = colorPreset ? colorPresetMapping[colorPreset] : color;
 
     return (
@@ -19,13 +18,10 @@ const LineTickIcon = ({color = 'currentColor', colorPreset, ...rest}: Props) => 
             strokeLinejoin="round"
             viewBox="0 0 24 24"
             {...rest}
-            fill="none"
-    >
-        <polyline points="20 6 9 17 4 12" />
-    </Icon>
-
+            fill="none">
+            <polyline points="20 6 9 17 4 12" />
+        </Icon>
     );
-
-}
+};
 
 export {LineTickIcon};

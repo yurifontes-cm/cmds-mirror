@@ -51,7 +51,7 @@ function useHTMLDialog(props: UseHTMLDialogProps) {
         const {newState, oldState} = event;
 
         setDialogOpen(newState === 'open');
-    }
+    };
 
     useEffect(() => {
         const dialogElement = dialogRef.current;
@@ -71,7 +71,6 @@ function useHTMLDialog(props: UseHTMLDialogProps) {
                 dialogElement.removeEventListener('click', handleDialogClickOutside);
                 dialogElement.removeEventListener('close', handleClose);
             }
-
         };
     }, []);
 

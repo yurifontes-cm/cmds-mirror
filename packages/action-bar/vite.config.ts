@@ -21,7 +21,7 @@ export default defineConfig({
             external: ['react', 'react-dom', /^lit/],
             output: {
                 globals: {
-                    'react': 'React',
+                    react: 'React',
                 },
             },
         },

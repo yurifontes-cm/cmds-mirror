@@ -1,31 +1,31 @@
 export interface RgbColor {
-  r: number;
-  g: number;
-  b: number;
+    r: number;
+    g: number;
+    b: number;
 }
 
 export interface RgbaColor extends RgbColor {
-  a: number;
+    a: number;
 }
 
 export interface HslColor {
-  h: number;
-  s: number;
-  l: number;
+    h: number;
+    s: number;
+    l: number;
 }
 
 export interface HslaColor extends HslColor {
-  a: number;
+    a: number;
 }
 
 export interface HsvColor {
-  h: number;
-  s: number;
-  v: number;
+    h: number;
+    s: number;
+    v: number;
 }
 
 export interface HsvaColor extends HsvColor {
-  a: number;
+    a: number;
 }
 
 export type AllColors = RgbColor | HslColor | HsvColor | RgbaColor | HslaColor | HsvaColor;

@@ -21,17 +21,17 @@ function ExternalActiveLayerContextProvider({children}: ActiveLayerContextProvid
 
     const setHeaderLayer = (value: boolean) => {
         setActiveLayer(value);
-    }
+    };
 
     return (
         <ExternalActiveLayerContext.Provider
             value={{
-            isHeaderLayerActive,
-            setHeaderLayer,
-        }}>
+                isHeaderLayerActive,
+                setHeaderLayer,
+            }}>
             {children}
         </ExternalActiveLayerContext.Provider>
-    )
+    );
 }
 
 export {ExternalActiveLayerContextProvider, ExternalActiveLayerContext};

@@ -13,7 +13,7 @@ export interface SnackbarAction {
 
 // This is here so we can force react docgen to generate a type
 const NoOpComponent = (props: SnackbarAction) => {
-    return <div />
-}
+    return <div />;
+};
 
 export {NoOpComponent};

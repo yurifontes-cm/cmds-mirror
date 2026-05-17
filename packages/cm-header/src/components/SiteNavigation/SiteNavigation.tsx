@@ -180,5 +180,5 @@ export {
     getNavigationLinks,
     getAgencyClientSubNavigationLinks,
     getAgencyRefreshSiteSmallSubNavigationLinks,
-    getAgencyRefreshedSubNavigationLinks
+    getAgencyRefreshedSubNavigationLinks,
 };

@@ -11,20 +11,14 @@ export interface SpinnerProps {
 const Spinner = ({size = 'small'}: SpinnerProps) => {
     return (
         <div
-            className={classNames(
-                {
-                    'cmds-spinner': true,
-                    'qa-spinner': true,
-                    [`cmds-spinner--${size}`]: size,
-                }
-            )}
-        >
-            <div
-                aria-hidden={true}
-                className="cmds-spinner__indicator"
-            />
+            className={classNames({
+                'cmds-spinner': true,
+                'qa-spinner': true,
+                [`cmds-spinner--${size}`]: size,
+            })}>
+            <div aria-hidden={true} className="cmds-spinner__indicator" />
         </div>
     );
-}
+};
 
 export {Spinner};

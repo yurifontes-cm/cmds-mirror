@@ -11,7 +11,6 @@ interface AutoSuggestTypeaheadState {
 }
 
 class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, AutoSuggestTypeaheadState> {
-
     constructor(props: AutoSuggestTypeaheadProps) {
         super(props);
 
@@ -103,7 +102,6 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
 
     // nope, can't be null
     creatableHandleChange = (newValue: {label: string}) => {
-
         this.setState({
             ...this.state,
             value: newValue.label,
@@ -116,27 +114,23 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
     };
 
     render() {
-
-        const {
-            noOptionsMessage = (inputObj: {inputValue: string}) => null,
-            ...reactSelectProps
-        } = this.props;
+        const {noOptionsMessage = (inputObj: {inputValue: string}) => null, ...reactSelectProps} = this.props;
 
         const {inputValue, value} = this.state;
 
         return (
-                <Typeahead
-                    {...reactSelectProps}
-                    isCreateable={true}
-                    value={{value: value as string, label: value as string}}
-                    inputValue={inputValue}
-                    noOptionsMessage={noOptionsMessage}
-                    onBlur={this.creatableHandleBlur as any}
-                    onFocus={this.creatableHandleFocus as any}
-                    onInputChange={this.creatableHandleInputChange as any}
-                    onChange={this.creatableHandleChange as any}
-                />
-        )
+            <Typeahead
+                {...reactSelectProps}
+                isCreateable={true}
+                value={{value: value as string, label: value as string}}
+                inputValue={inputValue}
+                noOptionsMessage={noOptionsMessage}
+                onBlur={this.creatableHandleBlur as any}
+                onFocus={this.creatableHandleFocus as any}
+                onInputChange={this.creatableHandleInputChange as any}
+                onChange={this.creatableHandleChange as any}
+            />
+        );
     }
 }
 
