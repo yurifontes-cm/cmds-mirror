@@ -1,1 +1,0 @@
-const categories={global:"Global",local:"Local"},variables=[{description:"Divider colour",id:"cmds-divider-color",value:"--cmds-interface-divider-color",category:categories.local,displayProperty:"background"}];module.exports=variables;
