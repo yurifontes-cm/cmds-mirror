@@ -13,9 +13,8 @@
     "lint:css": "cd ../.. && yarn run lint:css",
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
-    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.mjs && npx webpack --mode production --config ../../build/base.js",
-    "preview": "npx webpack serve --env dev --hot --progress --config ../../build/preview.js",
-    "vite:preview": "npx vite --config vite.preview-config.ts",
+    "prepublishOnly": "npx rimraf dist && tsc && npx vite build --config ../../build/vite.lib.config.mjs",
+    "preview": "npx vite --config ../../build/vite.preview.config.mjs",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "vars": "node -r esm ../../scripts/createvariables.js",
     "revars": "node -r esm ../../scripts/createjsvariables.js",
@@ -38,7 +37,6 @@
   "cmds:component": "dialog",
   "cmds:menuname": "Dialog",
   "cmds:shortdesc": "A secondary window with information that catches the attention of the user and temporarily covers the content of the page, but is still within the context of the task.",
-  "webpack:entry": "src/index.ts",
   "cmds:imports": "Dialog, AlertDialog, CreateDialog, ChoiceDialog",
   "cmds:childcomponents": [
     "alert-dialog",
@@ -57,14 +55,14 @@
     "@solar/react-preview-app": "^3.0.0"
   },
   "devDependencies": {
-    "@cmds/button": "^27.1.0",
-    "@cmds/inline-dialog": "7.0.0",
-    "@cmds/overflow-menu": "13.0.0",
-    "@cmds/tooltip": "^14.0.0",
+    "@cmds/button": "^27.2.1",
+    "@cmds/inline-dialog": "9.0.0",
+    "@cmds/overflow-menu": "16.0.0",
+    "@cmds/tooltip": "^15.0.0",
     "cross-env": "^7.0.3",
     "np": "3.0.4"
   },
   "peerDependencies": {
-    "react": "^18.3.1"
+    "react": "^18.3.1 || ^19.0.0"
   }
 }

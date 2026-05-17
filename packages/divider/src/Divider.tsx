@@ -4,9 +4,9 @@ import './Divider.scss';
 
 export interface DividerProps {
     /**
-     * Specifies amount of spacing above and below the Divider.
+     * Specifies amount of spacing above and below the Divider. Defaults to `'none'`.
      */
-    spacing: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
+    spacing?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
 }
 
 const Divider = ({spacing = 'none'}: DividerProps) => {

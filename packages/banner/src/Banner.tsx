@@ -61,14 +61,14 @@ const Banner = ({
         [`qa-${qaOverride}`]: qaOverride,
     });
 
-    const iconAppearanceTypes: Record<string, React.ReactNode> = {
+    const iconAppearanceTypes: Record<string, React.ComponentType<any>> = {
         info: InfoIcon,
         success: TickIcon,
         error: CloseCircleIcon,
         caution: CautionIcon,
     };
 
-    const AppearanceIcon = iconAppearanceTypes[appearance] as any || InfoIcon;
+    const AppearanceIcon = iconAppearanceTypes[appearance] || InfoIcon;
 
     const isAlertBanner = appearance === 'error';
 

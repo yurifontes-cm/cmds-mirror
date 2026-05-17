@@ -1,6 +1,6 @@
-import {ActivePage} from './ActivePageType';
+import type {ActivePage} from './ActivePageType';
 
-export {ActivePage};
+export type {ActivePage};
 
 export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
 

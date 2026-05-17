@@ -13,9 +13,8 @@
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
-    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.mjs && npx webpack --mode production --config ../../build/base.js",
-    "preview": "npx webpack serve --env dev --hot --progress --config ../../build/preview.js",
-    "vite:preview": "npx vite --config vite.preview-config.ts",
+    "prepublishOnly": "npx rimraf dist && tsc && npx vite build --config ../../build/vite.lib.config.mjs",
+    "preview": "npx vite --config ../../build/vite.preview.config.mjs",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
     "vars": "node -r esm ../../scripts/createvariables.js",
@@ -39,7 +38,6 @@
   "cmds:component": "banner",
   "cmds:menuname": "Banner",
   "cmds:shortdesc": "The Banner is a notification box displaying different types of status messages.",
-  "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
     "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
@@ -52,7 +50,7 @@
   "peerDependencies": {
     "@cmds/close-button": "1.0.9",
     "@cmds/icon": "16.0.0",
-    "react": "^18.3.1"
+    "react": "^18.3.1 || ^19.0.0"
   },
   "devDependencies": {
     "@cmds/close-button": "1.0.9",

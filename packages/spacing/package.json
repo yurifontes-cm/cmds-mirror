@@ -12,9 +12,8 @@
         "lint:js": "cd ../.. && yarn run lint:js",
         "lint": "cd ../.. && yarn run lint && yarn run typecheck",
         "test": "../../node_modules/.bin/cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.mjs && npx webpack --mode production --config ../../build/base.js",
-        "preview": "npx webpack serve --env dev --hot --progress --config ../../build/preview.js",
-        "vite:preview": "npx vite --config vite.preview-config.ts",
+        "prepublishOnly": "npx rimraf dist && tsc && npx vite build --config ../../build/vite.lib.config.mjs",
+        "preview": "npx vite --config ../../build/vite.preview.config.mjs",
         "tagreset": "node ../../build/tagreset.js --tagversion",
         "start": "npm run preview",
         "vars": "node -r esm ../../scripts/createvariables.js",
@@ -37,7 +36,6 @@
     "cmds:menuname": "Spacing",
     "cmds:shortdesc": "Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.",
     "category": "layout",
-    "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
         "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
@@ -49,7 +47,7 @@
         "@solar/react-preview-app": "^3.0.0"
     },
     "peerDependencies": {
-        "react": "^18.3.1"
+        "react": "^18.3.1 || ^19.0.0"
     },
     "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
     "devDependencies": {

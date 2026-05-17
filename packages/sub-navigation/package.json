@@ -13,9 +13,8 @@
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
-    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.mjs && npx webpack --mode production --config ../../build/base.js",
-    "preview": "npx webpack serve --env dev --hot --progress --config ../../build/preview.js",
-    "vite:preview": "npx vite --config vite.preview-config.ts",
+    "prepublishOnly": "npx rimraf dist && tsc && npx vite build --config ../../build/vite.lib.config.mjs",
+    "preview": "npx vite --config ../../build/vite.preview.config.mjs",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "revars": "node -r esm ../../scripts/createjsvariables.js",
     "vars": "node -r esm ../../scripts/createvariables.js",
@@ -37,7 +36,6 @@
   "cmds:component": "sub-navigation",
   "cmds:menuname": "SubNavigation",
   "cmds:shortdesc": "A list of navigation links. This should be used for sub navigation in the sidebar.",
-  "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
     "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
@@ -51,11 +49,11 @@
     "react-router-dom": "5.2.0"
   },
   "devDependencies": {
-    "@cmds/button": "^27.1.0",
+    "@cmds/button": "^27.2.1",
     "@cmds/icon": "16.0.0",
     "cross-env": "^7.0.3"
   },
   "peerDependencies": {
-    "react": "^18.3.1"
+    "react": "^18.3.1 || ^19.0.0"
   }
 }

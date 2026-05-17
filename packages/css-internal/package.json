@@ -5,7 +5,6 @@
   "main": "index.js",
   "scripts": {
     "preview": "cd ../.. && npm run preview @cmds/css-internal react",
-    "vite:preview": "npx vite --config vite.preview-config.ts",
     "start": "npm run preview",
     "test": "node noop.js",
     "lint:css": "cd ../.. && yarn run lint:css",

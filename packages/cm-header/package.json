@@ -11,9 +11,8 @@
         "lint:js": "cd ../.. && yarn run lint:js",
         "lint": "cd ../.. && yarn run lint && yarn run typecheck",
         "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js --env=jsdom --testURL=\"http://localhost\"",
-        "prepublishOnly": "npx rimraf dist && npx tsc && npx webpack --mode production --config ../../build/base.js",
-        "preview": "npx webpack serve --env dev --hot --progress --config ../../build/preview.js",
-        "vite:preview": "npx vite --config vite.preview-config.ts",
+        "prepublishOnly": "npx rimraf dist && tsc && npx vite build --config ../../build/vite.lib.config.mjs",
+        "preview": "npx vite --config ../../build/vite.preview.config.mjs",
         "start": "npm run preview",
         "proxy": "proxyrep",
         "proxyagency": "proxyrep --id agency",
@@ -38,7 +37,6 @@
     "cmds:menuname": "CmHeader",
     "cmds:status": "deprecated",
     "cmds:shortdesc": "Our main application navigation",
-    "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
         "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
@@ -61,14 +59,14 @@
     "peerDependencies": {
         "@cmds/divider": "7.0.0",
         "@cmds/icon": "16.0.0",
-        "@cmds/input": "21.0.1"
+        "@cmds/input": "23.3.0"
     },
     "devDependencies": {
         "@cmds/css-global": "^23.7.1",
         "@cmds/css-internal": "^13.1.0",
         "@cmds/divider": "7.0.0",
         "@cmds/icon": "16.0.0",
-        "@cmds/input": "21.0.1",
+        "@cmds/input": "23.3.0",
         "cross-env": "^7.0.3",
         "fetch-mock": "^9.10.3",
         "idb": "^2.1.3",

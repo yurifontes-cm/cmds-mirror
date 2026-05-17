@@ -10,9 +10,8 @@
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
-    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.mjs && npx webpack --mode production --config ../../build/base.js",
-    "preview": "npx webpack serve --env dev --hot --progress --config ../../build/preview.js",
-    "vite:preview": "npx vite --config vite.preview-config.ts",
+    "prepublishOnly": "npx rimraf dist && tsc && npx vite build --config ../../build/vite.lib.config.mjs",
+    "preview": "npx vite --config ../../build/vite.preview.config.mjs",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "vars": "node -r esm ../../scripts/createvariables.js",
     "start": "npm run preview",
@@ -34,7 +33,6 @@
     "inlnie-dialog",
     "inline-dialog-button"
   ],
-  "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
     "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
@@ -49,12 +47,12 @@
     "@solar/react-preview-app": "^3.0.0"
   },
   "devDependencies": {
-    "@cmds/calendar": "7.0.0",
+    "@cmds/calendar": "9.1.0",
     "@cmds/icon": "16.0.0",
     "cross-env": "^7.0.3"
   },
   "peerDependencies": {
     "@cmds/icon": "16.0.0",
-    "react": "^18.3.1"
+    "react": "^18.3.1 || ^19.0.0"
   }
 }

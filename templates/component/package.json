@@ -17,8 +17,8 @@
         "lint": "cd ../.. && yarn run lint && yarn run typecheck",
         "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
         "test:watch": "yarn run test -- --watch",
-        "prepublishOnly": "cd ../.. && npm run prepub @cmds/{{KebabName}}",
-        "preview": "cd ../.. && npm run preview @cmds/{{KebabName}} react",
+        "prepublishOnly": "npx rimraf dist && tsc && npx vite build --config ../../build/vite.lib.config.mjs",
+        "preview": "npx vite --config ../../build/vite.preview.config.mjs",
         "tagreset": "node ../../build/tagreset.js --tagversion",
         "revars": "node -r esm ../../scripts/createjsvariables.js",
         "vars": "node -r esm ../../scripts/createvariables.js",
@@ -41,7 +41,7 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/css-internal": "12.8.0"
+        "@cmds/css-internal": "13.1.0"
     },
     "devDependencies": {
         "cross-env": "^5.2.0"

@@ -12,9 +12,8 @@
         "lint:js": "cd ../.. && yarn run lint:js",
         "lint": "cd ../.. && yarn run lint && yarn run typecheck",
         "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
-        "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.mjs && npx webpack --mode production --config ../../build/base.js",
-        "preview": "npx webpack serve --env dev --hot --progress --config ../../build/preview.js",
-        "vite:preview": "npx vite --config vite.preview-config.ts",
+        "prepublishOnly": "npx rimraf dist && tsc && npx vite build --config ../../build/vite.lib.config.mjs",
+        "preview": "npx vite --config ../../build/vite.preview.config.mjs",
         "tagreset": "node ../../build/tagreset.js --tagversion",
         "start": "npm run preview",
         "vars": "node -r esm ../../scripts/createvariables.js",
@@ -37,7 +36,6 @@
     "cmds:status": "stable",
     "cmds:component": "typeahead",
     "cmds:menuname": "Typeahead",
-    "webpack:entry": "./src/index.ts",
     "publishConfig": {
         "access": "public",
         "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
@@ -56,10 +54,10 @@
         "react-select": ">=3.1.0"
     },
     "devDependencies": {
-        "@cmds/button": "^22.0.0",
+        "@cmds/button": "^27.2.1",
         "@cmds/css-internal": "^13.1.0",
-        "@cmds/form-hint": "^5.0.0",
-        "@cmds/input": "^17.0.0",
+        "@cmds/form-hint": "^8.0.0",
+        "@cmds/input": "^23.3.0",
         "cross-env": "^7.0.2",
         "np": "3.0.4"
     },
