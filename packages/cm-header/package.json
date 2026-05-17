@@ -4,6 +4,7 @@
     "description": "The Campaign Monitor Application global header for navigating the site.",
     "main": "dist",
     "typings": "dist/index.d.ts",
+    "module": "dist/esm/index.js",
     "scripts": {
         "define": "tsc",
         "typescript:watch": "tsc --watch --noEmit",

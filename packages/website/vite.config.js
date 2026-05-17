@@ -51,6 +51,12 @@ export default defineConfig({
             // GlobalHotKeys_default. Alias directly to the real ESM entry.
             'react-hotkeys': 'react-hotkeys/es/index.js',
         },
+        // The monorepo root has react@18 hoisted (transitive from older
+        // @cmds/* deps); the website wants react@19. Without dedupe, packages
+        // served from /@fs/.../packages/* resolve react upward to the root
+        // copy while the website resolves its local copy, loading two Reacts
+        // and triggering "React Element from an older version" errors.
+        dedupe: ['react', 'react-dom'],
     },
     server: {
         host: '0.0.0.0',

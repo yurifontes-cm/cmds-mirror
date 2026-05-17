@@ -4,16 +4,24 @@ import postcssImport from 'postcss-import';
 import postcssVars from 'postcss-advanced-variables';
 
 // Inline replacement for postcss-functions — registers CSS functions toPx/toRem/toEm.
-const customFunctions = (functions) => ({
-    postcssPlugin: 'custom-functions',
-    Declaration(decl) {
-        const pattern = new RegExp(`\\b(${Object.keys(functions).join('|')})\\(([^()]*)\\)`, 'g');
-        decl.value = decl.value.replace(pattern, (_, name, argStr) => {
+const customFunctions = (functions) => {
+    const pattern = new RegExp(`\\b(${Object.keys(functions).join('|')})\\(([^()]*)\\)`, 'g');
+    const replace = (input) =>
+        input.replace(pattern, (_, name, argStr) => {
             const args = argStr.split(',').map((s) => s.trim());
             return String(functions[name](...args));
         });
-    },
-});
+    return {
+        postcssPlugin: 'custom-functions',
+        Declaration(decl) {
+            decl.value = replace(decl.value);
+        },
+        // Also resolve in @media/@supports params, e.g. `@media (min-width: toRem(1024))`.
+        AtRule(atRule) {
+            if (atRule.params) atRule.params = replace(atRule.params);
+        },
+    };
+};
 customFunctions.postcss = true;
 
 const discardCharset = () => ({
@@ -53,6 +61,14 @@ const cssFunctions = {
         return value / 16 + 'em';
     },
 };
+
+// Short-name aliases. Some published @cmds/*/dist/component.css files were
+// emitted before the rename to toPx/toRem/toEm and still contain literal
+// px(N)/rem(N)/em(N) calls. Keep them resolvable until those packages are
+// rebuilt and republished.
+cssFunctions.px = cssFunctions.toPx;
+cssFunctions.rem = cssFunctions.toRem;
+cssFunctions.em = cssFunctions.toEm;
 
 export default {
     ident: 'postcss',
