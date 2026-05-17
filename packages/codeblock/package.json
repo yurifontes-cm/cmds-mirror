@@ -12,9 +12,8 @@
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
-    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.mjs && npx webpack --mode production --config ../../build/base.js",
-    "preview": "npx webpack serve --env dev --hot --progress --config ../../build/preview.js",
-    "vite:preview": "npx vite --config vite.preview-config.ts",
+    "prepublishOnly": "npx rimraf dist && tsc && npx vite build --config ../../build/vite.lib.config.mjs",
+    "preview": "npx vite --config ../../build/vite.preview.config.mjs",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
     "vars": "node -r esm ../../scripts/createvariables.js",
@@ -38,7 +37,6 @@
   "cmds:component": "codeblock",
   "cmds:menuname": "Codeblock",
   "cmds:shortdesc": "A Codeblock renders snippets of code inline and applies syntax highlighting depending on the language.",
-  "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
     "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
@@ -57,6 +55,6 @@
     "postcss": "^8.3.7"
   },
   "peerDependencies": {
-    "react": "^18.3.1"
+    "react": "^18.3.1 || ^19.0.0"
   }
 }

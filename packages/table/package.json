@@ -12,9 +12,8 @@
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
-    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.mjs && npx webpack --mode production --config ../../build/base.js",
-    "preview": "npx webpack serve --env dev --hot --progress --config ../../build/preview.js",
-    "vite:preview": "npx vite --config vite.preview-config.ts",
+    "prepublishOnly": "npx rimraf dist && tsc && npx vite build --config ../../build/vite.lib.config.mjs",
+    "preview": "npx vite --config ../../build/vite.preview.config.mjs",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
     "vars": "node -r esm ../../scripts/createvariables.js",
@@ -50,7 +49,6 @@
     "th",
     "td"
   ],
-  "webpack:entry": "src/index.ts",
   "publishConfig": {
     "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
   },
@@ -61,12 +59,12 @@
     "@solar/react-preview-app": "^3.0.0"
   },
   "peerDependencies": {
-    "react": "^18.3.1"
+    "react": "^18.3.1 || ^19.0.0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
     "@cmds/icon": "^16.0.0",
-    "@cmds/overflow-menu": "^15.0.0",
+    "@cmds/overflow-menu": "^16.0.0",
     "@solar/react-checkbox": "^2.0.0",
     "cross-env": "^7.0.3",
     "np": "3.0.4"

@@ -10,9 +10,8 @@
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
-    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.mjs && npx webpack --mode production --config ../../build/base.js",
-    "preview": "npx webpack serve --env dev --hot --progress --config ../../build/preview.js",
-    "vite:preview": "npx vite --config vite.preview-config.ts",
+    "prepublishOnly": "npx rimraf dist && tsc && npx vite build --config ../../build/vite.lib.config.mjs",
+    "preview": "npx vite --config ../../build/vite.preview.config.mjs",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
     "release:patch": "yarn publish --new-version patch",
@@ -28,7 +27,6 @@
   "cmds:component": "form-label",
   "cmds:menuname": "FormLabel",
   "cmds:shortdesc": "A primitive for applying labelling to form elements.",
-  "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
     "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
@@ -43,6 +41,6 @@
     "cross-env": "^7.0.3"
   },
   "peerDependencies": {
-    "react": "^18.3.1"
+    "react": "^18.3.1 || ^19.0.0"
   }
 }

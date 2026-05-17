@@ -13,9 +13,8 @@
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
-    "prepublishOnly": "npx rimraf dist && tsc && npx rollup --config ../../build/rollup.config.mjs && npx webpack --mode production --config ../../build/base.js",
-    "preview": "npx webpack serve --env dev --hot --progress --config ../../build/preview.js",
-    "vite:preview": "npx vite --config vite.preview-config.ts",
+    "prepublishOnly": "npx rimraf dist && tsc && npx vite build --config ../../build/vite.lib.config.mjs",
+    "preview": "npx vite --config ../../build/vite.preview.config.mjs",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
     "vars": "node -r esm ../../scripts/createvariables.js",
@@ -36,7 +35,6 @@
   "cmds:component": "calendar",
   "cmds:menuname": "Calendar",
   "cmds:shortdesc": "A component primitive to build calendars and date-based pickers from.",
-  "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
     "registry": "https://nexus.dev.engr.cm/nexus/repository/cmds-components/"
@@ -57,12 +55,12 @@
     "luxon": "^3.3.0"
   },
   "devDependencies": {
-    "@cmds/inline-dialog": "7.0.0",
+    "@cmds/inline-dialog": "9.0.0",
     "@solar/react-input": "^3.0.0",
     "@types/luxon": "^3.3.0",
     "cross-env": "^7.0.3"
   },
   "peerDependencies": {
-    "react": "^18.3.1"
+    "react": "^18.3.1 || ^19.0.0"
   }
 }
