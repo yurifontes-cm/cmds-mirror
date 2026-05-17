@@ -14,7 +14,8 @@
         "test": "cross-env NODE_ENV=test jest --env=jsdom --no-watchman --no-cache --runInBand",
         "vars": "node noop.js",
         "makepublic": "node makepublic.js",
-        "deploy:public": "node publish.js"
+        "deploy:public": "node publish.js",
+        "vite:deploy:ci": "node docgen.js && yarn run test && vite build"
     },
     "resolutions": {
         "**/caniuse-lite": "1.0.30001792",
